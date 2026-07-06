@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-07-06
+
+* Rebuilt `/marsscape/` from a generated single-file page into a source-based MarsScape app: shared game engine, API-first browser client, dependency-free Node authority server, HMAC-signed canonical session responses, file-backed persistence, command idempotency, offline command queue replay, state sanitization, and engine tests.
+* Reworked MarsScape visuals into an isometric MMO-style colony board with low-poly terrain tiles, modeled buildings/resource nodes, responsive panels, accessible meters/logs/tabs, keyboard focus states, and mobile map scaling.
+
 ## 2026-07-03
 
 * Extended the AV domain-view layer across Power Plan, Network Plan, and RF Coordination with load-map, address-map, and frequency-map cards that surface circuits, draw, VLAN/IP, ports, wireless frequencies, owner zones, backup paths, selected-row sync, and mobile scan layouts above the editable tables.
