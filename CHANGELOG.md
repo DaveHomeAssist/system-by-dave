@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-10-26
+
+- Add Equipment Lab as a standalone AV module and four native workspace panels.
+- Import the hash-pinned 43-entry shared catalog and unchanged Cartoni reference GLB.
+- Preserve existing model links and control IDs, with generic Panasonic context.
+
+
 ## 2026-10-23 — Boxlens social preview
 
 - Give the Boxlens page a dedicated camera-model social card and metadata for its interactive guide and PDF download.
