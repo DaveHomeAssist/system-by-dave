@@ -8,7 +8,7 @@ Daily publication reconciles missing dates and chronological edition numbers bef
 
 UX fixes from the October 28 audit: a filtered selection notice with explicit reveal; a default Summary combining the fact, context and practical check; model condition and illustrated output beside lab controls. Existing detail URLs, calendar selection and lab scenario links remain supported.
 
-Acceptance: desktop and phone journeys, both themes, complete Summary text through pagination, retained query before reveal, matching lab output, no page overflow, unchanged edition data and card bytes. The full archive/card and Signal lab checks remain required in addition to focused journeys. Chromium emulation is distinct from physical phone and human acceptance.
+Acceptance: desktop and phone journeys, both themes, complete single-column edition text and keyboard-operated comparison, retained query before reveal, matching lab output, no page overflow, unchanged edition data and card bytes. The full archive/card and Signal lab checks remain required in addition to focused journeys. Chromium emulation is distinct from physical phone and human acceptance.
 
 Public release uses the repository's normal Pages workflow. A local export or a successful push alone does not establish deployment.
 
@@ -25,3 +25,5 @@ The parent demos hub uses the existing public subject reader for Daily, Frame sy
 The blog gives AV by Dave readers the same edition library, calendar, diagrams and Signal lab at https://avbydave.com/blog/. Pages stages this view from the verified daily snapshot, so the existing authoring command and schedule feed both addresses. Edition data and card bytes are shared. The existing System by Dave archive continues to serve old edition links. Acceptance checks both routes, archive and asset parity, and the standard responsive reader checks.
 
 For regular editions, put the initial illustration in `body` and the changed state in `alternateBody`. Supply `alternateCaption`, `toggleLabel`, and `resetLabel`. Both drawings use the same viewBox and SVG allowlist. Verify both states using the keyboard and show both in the story card with a practical takeaway.
+
+The edition reader presents the initial condition, interactive diagram, field check, source and card in one scrollable column. Legacy section links scroll to the relevant content. Calendar remains the default entry.
