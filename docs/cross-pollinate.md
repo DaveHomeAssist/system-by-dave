@@ -6,7 +6,7 @@ playtest preview. The page includes up-front site navigation, a skip link,
 social metadata, and a CSP pinning the inline game script.
 
 The build owner is the Cross-Pollinate repository. The export was built
-from revision `89890ab4973f3a7c8e1959d9bad85bed0af28a97` with
+from revision `5f6f2664d3b65494f6ffcc444061e26258e24ff2` with
 `npm run build -- --system-by-dave`. Copy the whole `dist/system-by-dave/`
 folder into `puzzle/` for updates: `index.html`, `manifest.webmanifest`,
 `sw.js` and `icons/`. Changes to the game or its hosted markup belong in the
@@ -36,3 +36,8 @@ offline fallback, and the worker removes only caches named `cross-pollinate-`
 because other tools share this origin. Its cache name changes with every
 release. The page policy adds `manifest-src 'self'` and `worker-src 'self'`.
 Saved attempt keys are unchanged.
+
+Later on November 28 the challenge grid was replaced with a harder 11 by 11
+grid (71 open squares, 34 clues) after the first was solved in under five
+minutes. It keeps the same picker button and `#challenge` link and saves under
+a new key, so the first challenge solve is not overwritten.

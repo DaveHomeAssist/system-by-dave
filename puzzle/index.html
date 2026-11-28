@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tU15aoDDMHxE8wM4vR1Gs1qgjKBWR3Id4K/nTsEfESQ='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Jo/d3gKjcK6KeEz4r2pLQdPROXFHxMQ8sJDZalDHi8='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -688,26 +688,42 @@ YEW|Evergreen with red cups surrounding its seeds
     "##BIO######/##ERR######/##TIC######/##ASH######/####ACE####/####ROT####/####DOE####/######RYE##/######NAY##/######ALE##/######LED##"
   ];
   var challengeGridDate = "2026-11-28";
-  var challengeLayout = "#####AREA/#####TEAR/####ALARM/####SADLY/##DAISY##/SPEND####/HINGE####/ELSE#####/DEER#####";
+  var challengeLayout = "#######CREW/#GOLD##HAVE/#AREA##OVEN/#SEAM##SENT/####ABSENT#/####GET####/#CAREER####/MERE##EVER#/IDEA##SAGA#/SAND##STOP#/TRAY#######";
   var challengeClues = `
-ALARM|It goes off to get you going|readiness
-ANGER|It can make you see red|emotion
-AREA|Specialty, or what acres measure|maps
-ARMY|Force to be reckoned with?|readiness
-ASIDE|Stage whisper meant for the audience|performance
-ATLAS|It holds the world between two covers|maps
-DAISY|Flower plucked to settle \u201Cloves me, loves me not\u201D|nature/plants
-DEER|White-tailed garden raider|nature/wildlife nature/outdoors
-DENSE|Hard to see through, like fog or a thicket|nature/plants nature/outdoors weather
-EARL|Peer who outranks a viscount|titles
-ELSE|Word after \u201Cor\u201D in an ultimatum|speech
-HINGE|Turning point for a gate|tools
-PILE|Raked-up heap, or a fortune, informally|money nature/outdoors
-READY|Word before \u201Cset\u201D and \u201Cgo\u201D|readiness
-SADLY|How bad news is often broken|emotion
-SHED|Drop, as antlers, or where the rake hangs|nature/wildlife tools
-SPEND|Part with, as money or an afternoon|money
-TEAR|It might run down a cheek or through a sheet|emotion
+ABSENT|Unable to answer \u201CHere!\u201D|school
+AREA|Word before rug or code|maps
+ARENA|Field of combat, sporting or political|contests
+BEE|Spelling contest, or its buzzing namesake|nature/wildlife
+CAREER|Life\u2019s work, or to lurch wildly|work
+CEDAR|Wood that moths can\u2019t stand|nature/plants
+CHOSE|Settled on|judgment
+CREW|They pull together on the river|sports
+DAMAGE|The bill, jokingly: \u201CWhat\u2019s the ___?\u201D|money
+EGO|It can be bruised without being touched|psychology
+EVENT|Shot put or pole vault|sports
+EVER|Word between \u201Chappily\u201D and \u201Cafter\u201D|stories
+GAS|It\u2019s stepped on to speed up|transport
+GET|Catch, as a joke or a cold|speech
+GOLD|Standard that money left behind|mining
+HAVE|Partner of hold, at the altar|gatherings
+IDEA|It may be bright or half-baked|psychology
+LEA|Meadow, in verse|nature/outdoors
+MERE|Nothing more than, or a lake in an old poem|water
+MIST|Fog\u2019s thinner cousin|water weather
+ORE|Miner\u2019s haul, bound for the smelter|mining
+OVEN|Proverbial place for a bun|food
+RAP|Sharp knock, or what a sheet may list|law
+RAVEN|Poe\u2019s one-word visitor|literature
+READY|Primed and waiting|readiness
+SAGA|Tale too long for one sitting|stories-long
+SAND|Take the edge off, in the woodshop|tools
+SEAM|It may split under pressure, in a mine or in your pants|mining
+SENT|In the outbox no more|mail
+STOP|Telegram\u2019s period|mail-old
+STRESS|Emphasis, or what a deadline brings|work
+TRAY|Waiter\u2019s balancing act|food-service
+VAT|Where grapes are stomped, or a British sales tax|money-tax
+WENT|Left|movement
 `.trim();
   var november27Edition = starterEditions.length;
   var monthlyStart = november27Edition + 1;
@@ -1160,7 +1176,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var latestChallengeDate = (today2) => challengeGridDate <= today2 ? challengeGridDate : void 0;
   function challengeForDay(day2) {
     if (!hasChallengeGrid(day2)) throw new Error(`No challenge grid for ${day2}`);
-    const puzzle2 = authoredPuzzle(challengeEdition, true, day2, challengeEntries);
+    const puzzle2 = authoredPuzzle(challengeEdition, false, day2, challengeEntries);
     if (planSeeds(puzzle2).length < 4) throw new Error(`No reachable seeds for the ${day2} challenge grid`);
     return puzzle2;
   }
@@ -1393,7 +1409,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   }
   var originalKey = () => {
     const dateKey = `cross-pollinate:v1:${day}`;
-    if (challenge) return `${dateKey}:challenge`;
+    if (challenge) return `${dateKey}:challenge-2`;
     return day === secondGridDate && !firstGrid ? `${dateKey}:new-grid` : dateKey;
   };
   var viewKey = () => `${originalKey()}:view`;
