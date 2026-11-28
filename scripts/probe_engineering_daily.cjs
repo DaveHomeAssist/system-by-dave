@@ -1,6 +1,84 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+
+async function checkQuadSdi(browser,url,errors) {
+ const matrix=[[1440,900],[375,812],[320,256]];
+ for(const [width,height] of matrix){
+  const page=await browser.newPage({viewport:{width,height},reducedMotion:width===1440?'no-preference':'reduce'});
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(url+'#view=reader&edition=42&section=fact&month=2026-11');
+  const reader=page.locator('#readerSdiMonitor');
+  const status=reader.getByRole('status');
+  const rate=index=>reader.getByRole('combobox',{name:'SDI '+index+' frame rate'});
+  const mapping=index=>reader.getByRole('combobox',{name:'SDI '+index+' pixel mapping'});
+  const path=index=>reader.locator('[data-input="'+index+'"] path');
+  assert.equal(await rate(4).inputValue(),'60');
+  assert.match(await status.textContent(),/BLOCKED.*SDI 4: 60p vs 59.94p/);
+  assert.notEqual(await path(1).getAttribute('d'),await path(4).getAttribute('d'),'The offset must be visible on the initial scope');
+  assert.equal(await path(4).evaluate(node=>getComputedStyle(node).stroke),'rgb(255, 203, 136)');
+  const initialPath=await path(4).getAttribute('d');
+  await reader.getByRole('slider').fill('9');
+  assert.notEqual(await path(4).getAttribute('d'),initialPath,'Time scrubbing must expose fractional rate drift');
+  await rate(4).press('ArrowUp');
+  assert.equal(await rate(4).inputValue(),'59.94','Keyboard can match the frame rate');
+  assert.match(await status.textContent(),/ELIGIBLE/);
+  assert.equal(await path(1).getAttribute('d'),await path(4).getAttribute('d'));
+  await mapping(2).selectOption('sqd');
+  assert.match(await status.textContent(),/BLOCKED.*SDI 2: SQD vs 2SI/);
+  assert.equal(await path(1).getAttribute('d'),await path(2).getAttribute('d'),'A mapping change does not change frame timing');
+  await rate(3).selectOption('off');
+  assert.match(await status.textContent(),/SDI 3: no signal/);
+  assert.equal(await path(3).getAttribute('d'),'M0 22H320');
+  await rate(1).selectOption('50');
+  assert.match(await status.textContent(),/Compared with SDI 1/);
+  await rate(1).selectOption('59.94');
+  await page.waitForFunction(()=>location.hash.includes('sdi=')&&location.hash.includes('sditime=9'));
+  await page.reload();
+  await reader.waitFor();
+  assert.equal(await mapping(2).inputValue(),'sqd');
+  assert.equal(await rate(3).inputValue(),'off');
+  assert.equal(await reader.getByRole('slider').inputValue(),'9');
+  await reader.getByRole('button',{name:'Open 3D Signal Lab'}).click();
+  assert.match(page.url(),/view=lab.*model=sdi/);
+  await page.waitForFunction(()=>signalLab.snapshot().mode==='sdi'&&signalLab.snapshot().drawn>0);
+  assert.equal(await page.evaluate(()=>signalLab.snapshot().packets?.output),false);
+  const angle=await page.evaluate(()=>signalLab.snapshot().angle);
+  await page.locator('#labStage').press('ArrowRight');
+  assert(await page.evaluate(angle=>signalLab.snapshot().angle>angle,angle),'3D model keeps the existing keyboard orbit');
+  const lab=page.locator('#labSdiMonitor');
+  if(!await lab.isVisible()) await page.getByRole('button',{name:'Adjust inputs',exact:true}).click();
+  assert.equal(await lab.getByRole('slider').inputValue(),'9','Opening 3D must preserve elapsed time');
+  assert.equal(await lab.getByRole('combobox',{name:'SDI 2 pixel mapping'}).inputValue(),'sqd');
+  assert.equal(await lab.getByRole('combobox',{name:'SDI 3 frame rate'}).inputValue(),'off');
+  await lab.getByRole('combobox',{name:'SDI 2 pixel mapping'}).selectOption('2si');
+  await lab.getByRole('combobox',{name:'SDI 3 frame rate'}).selectOption('59.94');
+  assert.match(await lab.getByRole('status').textContent(),/ELIGIBLE/);
+  await page.getByRole('button',{name:'3D view',exact:true}).click();
+  await page.waitForFunction(()=>signalLab.snapshot().packets?.output===true);
+  if(width===1440){
+   const prior=await page.evaluate(()=>signalLab.snapshot().progress);
+   await page.getByRole('button',{name:'Play',exact:true}).click();
+   await page.waitForFunction(prior=>signalLab.snapshot().progress>prior+.02,prior);
+   await page.getByRole('button',{name:'Pause',exact:true}).click();
+   assert.equal(await page.evaluate(()=>signalLab.snapshot().playing),false);
+   await lab.getByRole('slider').fill('9');
+  }else assert(await page.getByRole('button',{name:'Play',exact:true}).isDisabled());
+
+  const fitted=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight);
+  assert(fitted,'Quad Link Lab must keep the viewport shell contained');
+  if(!await lab.isVisible()) await page.getByRole('button',{name:'Adjust inputs',exact:true}).click();
+  await lab.getByRole('button',{name:'Read Edition 042'}).click();
+  assert.equal(await reader.getByRole('slider').inputValue(),'9','Returning to the reader must preserve elapsed time');
+  assert.equal(await rate(3).inputValue(),'59.94');
+  assert.match(await status.textContent(),/ELIGIBLE/);
+  await reader.getByRole('button',{name:'Reset example'}).click();
+  assert.equal(await rate(4).inputValue(),'60');
+  assert.match(await status.textContent(),/BLOCKED/);
+  await page.close();
+ }
+}
+
 (async()=>{
  const base=(process.env.BASE_URL||'http://127.0.0.1:8000').replace(/\/$/,''),url=base+'/demos/engineering-daily/';
  const launch={headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']};
@@ -86,6 +164,7 @@ const {chromium}=require('playwright');
   await page.reload();await page.waitForFunction(()=>window.signalLab);assert.equal(await page.locator('#labMode').inputValue(),'redundancy');assert.match(await page.locator('#labControlCondition').textContent(),/interrupted/);
   await page.close();
  }
+ await checkQuadSdi(browser,process.env.SDI_BLOG_URL||url,errors);
  assert.deepEqual(errors,[]);const report={url,browser:browser.version(),views,errors};console.log(JSON.stringify(report));
  if(process.env.EVIDENCE_DIR)require('node:fs').writeFileSync(process.env.EVIDENCE_DIR+'/public-results.json',JSON.stringify(report,null,2));
  await browser.close();
