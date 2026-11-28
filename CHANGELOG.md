@@ -1,5 +1,10 @@
 # Changelog
 
+## November 28, 2026. Cross-Pollinate harder challenge grid
+
+- Replaces the November 28 Cross-Pollinate challenge grid with a much harder one after the first was solved in under five minutes. It is 11 by 11 with 71 open squares and 34 clues, up from 41 and 18, with harder clues and fewer free letters.
+- Same place: tap the date and choose **Open challenge grid**, or open `https://systembydave.com/puzzle/#challenge`. The scheduled puzzle and earlier solves are untouched.
+
 ## November 28, 2026. Cross-Pollinate installs as an app
 
 - Cross-Pollinate can now be installed from the browser. In Chrome on Android, open the menu and choose **Install app** or **Add to Home screen** to get a home screen icon that opens the game full screen.
