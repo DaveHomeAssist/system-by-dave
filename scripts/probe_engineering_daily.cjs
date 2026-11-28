@@ -32,10 +32,21 @@ const {chromium}=require('playwright');
    await targets();
    assert.equal(await page.locator('#search').inputValue(),'');assert(await page.locator('#selectionContext').isHidden());
    await page.evaluate(()=>{showWorkspace('reader');setReaderTab('fact');});await page.waitForTimeout(30);
-   const complete=await page.evaluate(()=>{
-    const expected='Fact: '+selected.fact+' Why it matters: '+selected.why+' Practical takeaway: '+selected.takeaway;
-    const parts=[];textIndex=0;paginateText();for(let i=0;i<textPages.length;i++){textIndex=i;paginateText();parts.push(document.getElementById('readerText').textContent);}return parts.join(' ')===expected;
-   });assert(complete);
+   assert.equal(await page.locator('.reader [role="tab"]').count(),0);
+   const complete=await page.evaluate(()=>['#readerFact','#readerWhy p','#readerCheck p'].every((selector,index)=>document.querySelector(selector).textContent===[selected.fact,selected.why,selected.takeaway][index]));
+   assert(complete);
+   assert(await page.locator('#source a').isVisible());
+   await page.evaluate(()=>{const edition=facts.find(f=>f.illustration?.alternateBody);if(edition)display(edition);});
+   const control=page.locator('.diagramModes button').last();
+   if(await control.count()){
+    await control.press('Enter');
+    assert.equal(await control.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#editionIllustration figcaption').textContent(),await page.evaluate(()=>selected.illustration.alternateCaption));
+    const before=page.getByRole('button',{name:'Before',exact:true});
+    await before.press('Space');
+    assert.equal(await before.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#editionIllustration figcaption').textContent(),await page.evaluate(()=>selected.illustration.caption));
+   }
    await targets();
    await page.evaluate(()=>{showWorkspace('lab');signalLab.setPage('controls');});
    await page.selectOption('#labMode','redundancy');if(await page.locator('#labFailure').getAttribute('aria-pressed')==='true')await page.locator('#labFailure').click();await page.locator('#labFailure').click();

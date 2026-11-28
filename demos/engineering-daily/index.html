@@ -226,6 +226,24 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .illustration [fill][font-size]{fill:inherit; font-size:15px}.illustration text[fill="#eff8fa"]{fill:#eff8fa}.illustration text[fill="#8be9f6"]{fill:#8be9f6}.illustration text[fill="#9bf6cb"]{fill:#9bf6cb}.illustration text[fill="#ffbf78"]{fill:#ffbf78}.illustration text[fill="#b8cbd4"]{fill:#b8cbd4}
 .illustration text[fill="#e9f6fa"]{fill:#e9f6fa;font-size:15px}.editionDiagramToggle{min-height:44px;margin:4px auto 0;padding:4px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px}
 
+.app:is([data-workspace="reader"],[data-workspace="archive"]) .workbench{grid-template-columns:minmax(0,1fr)}
+.app[data-workspace="reader"] .archive,.app[data-workspace="archive"] .reader{display:none}
+.app .reader{grid-template-rows:auto minmax(0,1fr)}
+.app .reader .readerBody{display:block;min-height:0;overflow:auto;padding:clamp(12px,3vw,30px);overscroll-behavior:contain}
+.app .reader .readerBody>*{width:min(100%,700px);margin:0 auto 18px}
+.app .reader .illustration{display:block!important;overflow:visible;max-height:none;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--ground)}
+.app .reader .illustration svg{display:block;width:min(100%,390px);height:auto;max-height:none;margin:auto}
+.app .reader .illustration figcaption{margin:10px auto 0;max-width:48ch}
+.diagramModes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.diagramModes button{min-height:44px;min-width:64px;padding:6px 12px}
+.diagramModes button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.editionNotes h3,#sourcePanel h3{margin:0 0 4px;font-size:16px}
+.editionNotes p,#sourcePanel p{margin:0 0 12px}
+.app .reader #sourcePanel{display:block!important;padding:0;overflow:visible}
+.app .reader #selectedStory{display:flex;align-items:center;min-height:44px}
+@media print{.app .reader .readerBody{overflow:visible}.diagramModes{display:none}}
+
+
 
 .app button,.app select,.app input {min-height:44px;min-width:44px}
 .app input[type="range"] {height:44px}
@@ -315,9 +333,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     </section>
     <article class="reader featured" data-section="fact" aria-label="Selected edition">
       <div class="readerHeader"><div class="topline"><span id="editionLabel"></span><span id="trackLabel"></span><span id="editionState" class="editionState"></span></div><h2 id="title" tabindex="-1"></h2><label class="sameDay" id="sameDayControl" hidden>Same date<select id="sameDayEditions" aria-label="Choose edition from this date"></select></label></div>
-      <div class="tabbar" role="tablist" aria-label="Edition details"><button type="button" role="tab" id="tab-fact" data-section="fact" aria-selected="true" aria-controls="textPanel">Summary</button><button type="button" role="tab" id="tab-why" data-section="why" aria-selected="false" aria-controls="textPanel" tabindex="-1">Context</button><button type="button" role="tab" id="tab-takeaway" data-section="takeaway" aria-selected="false" aria-controls="textPanel" tabindex="-1">Check</button><button type="button" role="tab" id="tab-diagram" data-section="diagram" aria-selected="false" aria-controls="editionIllustration" tabindex="-1">Diagram</button><button type="button" role="tab" id="tab-source" data-section="source" aria-selected="false" aria-controls="sourcePanel" tabindex="-1">Source</button></div>
-      <div class="readerBody"><div class="textPanel" id="textPanel" role="tabpanel" aria-labelledby="tab-fact"><p id="readerText"></p></div><figure class="illustration" id="editionIllustration" role="tabpanel" aria-labelledby="tab-diagram" data-web2-scroll tabindex="0" aria-label="Engineering diagram and caption" hidden><svg viewBox="0 0 240 100" role="img" aria-label="Illustration pending"><text x="120" y="55" text-anchor="middle">Illustration pending</text></svg><figcaption>Choose an edition.</figcaption></figure><section class="sourcePanel" id="sourcePanel" role="tabpanel" aria-labelledby="tab-source" data-web2-scroll tabindex="0" hidden><p id="basis"></p><p id="source"></p><p id="status" class="mono"></p><p id="backfillNote" class="mono"></p></section></div>
-      <div class="readerFooter"><a id="selectedStory" target="_blank" rel="noopener">Story card ↗</a><div class="textPager"><button id="textPrev" type="button" aria-label="Previous text page">←</button><span id="textPage"></span><button id="textNext" type="button" aria-label="Next text page">→</button></div></div>
+      <div class="readerBody"><p id="readerFact"></p><figure class="illustration" id="editionIllustration" aria-label="Engineering diagram and caption"><svg viewBox="0 0 240 100" role="img" aria-label="Illustration pending"><text x="120" y="55" text-anchor="middle">Illustration pending</text></svg><figcaption>Choose an edition.</figcaption></figure><div class="editionNotes"><section id="readerWhy"><h3>Why it matters</h3><p></p></section><section id="readerCheck"><h3>Field check</h3><p></p></section></div><section class="sourcePanel" id="sourcePanel"><h3>Source</h3><p id="basis"></p><p id="source"></p><p id="status" class="mono"></p><p id="backfillNote" class="mono"></p></section><a id="selectedStory" target="_blank" rel="noopener">Story card ↗</a></div>
     </article>
     <aside class="archive" aria-label="Edition archive"><div class="panelHead"><h2>Edition archive</h2><span id="filterCount" class="count"></span></div><div class="searchRow"><input id="search" type="search" placeholder="Search title, topic or date" aria-label="Search archive"></div><div id="selectionContext" class="selectionContext" hidden><span id="selectionContextText" role="status"></span><button id="revealSelection" type="button">Reveal selected edition</button></div><div class="tableViewport"><table><caption>All editions and story card links</caption><thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Title</th><th scope="col">Card</th></tr></thead><tbody id="list"></tbody></table><p id="emptySearch" class="empty" hidden>No matching editions.</p></div><div class="archiveFooter"><span class="mono" id="tableRange"></span><div class="pagination"><button id="tablePrev" type="button" aria-label="Previous archive page">←</button><span id="tablePage"></span><button id="tableNext" type="button" aria-label="Next archive page">→</button></div></div></aside>
     <section id="signalLab" class="labShell" data-page="view" aria-label="Interactive 3D signal lab">
@@ -1259,47 +1275,53 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
         toggle.textContent = drawing.toggleLabel;
         caption.setAttribute("aria-live", "polite");
         let matched = false;
-        toggle.addEventListener("click", () => {
-          matched = !matched;
+        const showState = (next) => {
+          matched = next;
           const state = matched ? alternate : content;
           svg.replaceChildren(...Array.from(state.childNodes, node => document.importNode(node, true)));
           caption.textContent = matched ? drawing.alternateCaption : drawing.caption;
-          toggle.textContent = matched ? drawing.resetLabel : drawing.toggleLabel;
-        });
-        figure.append(toggle);
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            svg.animate([{opacity:0.65},{opacity:1}], {duration:180});
+          }
+          before.setAttribute("aria-pressed", String(!matched));
+          toggle.setAttribute("aria-pressed", String(matched));
+        };
+        const modes = document.createElement("div");
+        modes.className = "diagramModes";
+        const before = document.createElement("button");
+        before.type = "button";
+        before.textContent = "Before";
+        before.setAttribute("aria-pressed", "true");
+        toggle.setAttribute("aria-pressed", "false");
+        before.addEventListener("click", () => showState(false));
+        toggle.addEventListener("click", () => showState(true));
+        modes.append(before, toggle);
+        figure.insertBefore(modes, svg);
       }
       figure.dataset.edition = String(fact.id);
     };
 
 
 const storyPath = fact => "Story Cards/Edition " + String(fact.id).padStart(3,"0") + ".png";
-let readerSection = "fact", textIndex = 0, textPages = [], tableIndex = 0, pageSize = 8, search = "", printing = false;
+let readerSection = "fact", tableIndex = 0, pageSize = 8, search = "", printing = false;
 let calendarPage=0,calendarPageSize=31,calendarPageMonth="",calendarPageSelection="",controlPage=0;
-let restoringNavigation = true, routeQueued = false, libraryWorkspace = "reader";
+let restoringNavigation = true, routeQueued = false;
 const newYorkDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 let calendarMonth=selected?.date.slice(0,7)||newYorkDate().slice(0,7);
 const app = document.querySelector(".app");
 function showWorkspace(workspace) {
   if(!["calendar","reader","archive","lab"].includes(workspace)) workspace="calendar";
   app.dataset.workspace = workspace;
-  if(["reader","archive"].includes(workspace)) libraryWorkspace=workspace;
   document.querySelector(".toolbar").hidden=workspace==="lab";
   document.querySelectorAll("[data-workspace]").forEach(button => {if(button.tagName === "BUTTON") button.setAttribute("aria-pressed", String(button.dataset.workspace === workspace));});
   document.getElementById("latestButton").setAttribute("aria-pressed",String(["reader","archive"].includes(workspace)));
   renderCalendar();
-  requestAnimationFrame(() => {paginateTable(); paginateText();});
+  requestAnimationFrame(() => {paginateTable();});
   queueNavigation();
 }
-function setReaderTab(section, reset = true) {
-  readerSection = section; if(reset) textIndex = 0;
+function setReaderTab(section) {
+  readerSection = section;
   document.querySelector(".reader").dataset.section = section;
-  document.querySelectorAll("[role=tab]").forEach(tab => {const active=tab.dataset.section===section;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;});
-  document.getElementById("textPanel").hidden = !["fact","why","takeaway"].includes(section);
-  document.getElementById("textPanel").setAttribute("aria-labelledby","tab-"+section);
-  document.getElementById("editionIllustration").hidden = section!=="diagram";
-  document.getElementById("sourcePanel").hidden = section!=="source";
-  document.querySelector(".textPager").hidden = !["fact","why","takeaway"].includes(section);
-  paginateText();
   queueNavigation();
 }
 function navigationHash() {
@@ -1309,7 +1331,6 @@ function navigationHash() {
   if(tableIndex) state.set("page",String(tableIndex));
   if(calendarPage)state.set("daypage",String(calendarPage));
   if(controlPage)state.set("controlpage",String(controlPage));
-  if(textIndex) state.set("text",String(textIndex));
   if(window.signalLab) {
     state.set("model",document.getElementById("labMode").value);
     state.set("panel",document.getElementById("signalLab").dataset.page);
@@ -1360,9 +1381,13 @@ function restoreNavigation() {
   }
   showWorkspace(["calendar","reader","archive","lab"].includes(route.get("view"))?route.get("view"):"calendar");
   const index=key=>Math.min(100000,Math.max(0,Number.parseInt(route.get(key),10)||0));
-  tableIndex=index("page");textIndex=index("text");
-  paginateTable();paginateText();
-  requestAnimationFrame(()=>{paginateTable();paginateText();});
+  tableIndex=index("page");
+  paginateTable();
+  requestAnimationFrame(()=>{paginateTable();});
+  if (app.dataset.workspace === "reader" && readerSection !== "fact") {
+    const target = {diagram:"editionIllustration", source:"sourcePanel", why:"readerWhy", takeaway:"readerCheck"}[readerSection];
+    requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({block:"nearest"}));
+  }
   restoringNavigation=false;
 }
 window.initializeNavigation=()=>{
@@ -1371,28 +1396,13 @@ window.initializeNavigation=()=>{
 };
 window.addEventListener("popstate",restoreNavigation);
 window.addEventListener("hashchange",restoreNavigation);
-function paginateText() {
-  if(printing) return;
-  if(!selected || !["fact","why","takeaway"].includes(readerSection)) return;
-  const node=document.getElementById("readerText"),panel=document.getElementById("textPanel");
-  if(!panel.clientHeight) return;
-  const style=getComputedStyle(panel),available=panel.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
-  const lesson=readerSection==="fact"?"Fact: "+selected.fact+" Why it matters: "+selected.why+" Practical takeaway: "+selected.takeaway:selected[readerSection];
-  const words=lesson.split(/\s+/);textPages=[];
-  let offset=0;
-  while(offset<words.length) {
-    let low=1,high=words.length-offset,best=1;
-    while(low<=high) {const mid=Math.floor((low+high)/2);node.textContent=words.slice(offset,offset+mid).join(" ");if(node.getBoundingClientRect().height<=available+1){best=mid;low=mid+1;}else high=mid-1;}
-    textPages.push(words.slice(offset,offset+best).join(" "));offset+=best;
-  }
-  textIndex=Math.min(textIndex,Math.max(0,textPages.length-1));node.textContent=textPages[textIndex]||"";
-  document.getElementById("textPage").textContent=(textIndex+1)+" / "+textPages.length;
-  document.getElementById("textPrev").disabled=textIndex===0;
-  document.getElementById("textNext").disabled=textIndex>=textPages.length-1;
-}
 function display(fact) {
   if(!restoringNavigation){const notice=document.getElementById("archiveMessage");notice.textContent=archiveProblem;notice.hidden=!archiveProblem;}
-  selected=fact;renderIllustration(fact);textIndex=0;
+  selected=fact;renderIllustration(fact);
+  document.getElementById("readerFact").textContent=fact.fact;
+  document.querySelector("#readerWhy p").textContent=fact.why;
+  document.querySelector("#readerCheck p").textContent=fact.takeaway;
+  document.querySelector(".readerBody").scrollTop=0;
   document.getElementById("title").textContent=fact.title;
   document.getElementById("editionLabel").textContent=String(fact.id).padStart(3,"0")+" / "+fact.date;
   document.getElementById("trackLabel").textContent=fact.trackShort;
@@ -1490,7 +1500,7 @@ function renderList() {
     const row=document.createElement("tr");
     const cell=text=>{const td=document.createElement("td");td.textContent=text;row.append(td);return td;};
     cell(String(fact.id).padStart(3,"0"));cell(fact.date.slice(5).replace("-","/")+"/"+fact.date.slice(2,4));
-    const td=cell(""),button=document.createElement("button");button.type="button";button.className="entry";button.dataset.edition=String(fact.id);button.setAttribute("aria-pressed",String(selected?.id===fact.id));const title=document.createElement("span");title.className="entryTitle";title.textContent=fact.title;button.append(title);button.addEventListener("click",()=>{display(fact);if(matchMedia("(max-width:999px)").matches){showWorkspace("reader");document.getElementById("title").focus({preventScroll:true});}});td.append(button);
+    const td=cell(""),button=document.createElement("button");button.type="button";button.className="entry";button.dataset.edition=String(fact.id);button.setAttribute("aria-pressed",String(selected?.id===fact.id));const title=document.createElement("span");title.className="entryTitle";title.textContent=fact.title;button.append(title);button.addEventListener("click",()=>{display(fact);setReaderTab("fact");showWorkspace("reader");document.getElementById("title").focus({preventScroll:true});});td.append(button);
     const card=cell(""),link=document.createElement("a");link.href=storyPath(fact);link.textContent="PNG ↗";link.className="storyLink";link.target="_blank";link.rel="noopener";link.setAttribute("aria-label","Open story card for edition "+fact.id);card.append(link);return row;
   }));
   document.getElementById("filterCount").textContent=visible.length+" records";
@@ -1526,12 +1536,10 @@ document.getElementById("revealSelection").onclick=()=>{revealEdition(selected.i
 category.addEventListener("change",()=>{filter=category.value;renderList();renderCalendar();queueNavigation();});
 document.getElementById("search").addEventListener("input",e=>{search=e.target.value.toLowerCase().trim();renderList();queueNavigation("replace");});
 document.getElementById("tablePrev").onclick=()=>{tableIndex--;paginateTable();queueNavigation();};document.getElementById("tableNext").onclick=()=>{tableIndex++;paginateTable();queueNavigation();};
-document.getElementById("textPrev").onclick=()=>{textIndex--;paginateText();queueNavigation();};document.getElementById("textNext").onclick=()=>{textIndex++;paginateText();queueNavigation();};
 document.querySelectorAll(".workspaceNav button").forEach(b=>b.onclick=()=>showWorkspace(b.dataset.workspace));
-document.querySelectorAll("[role=tab]").forEach((tab,index,tabs)=>{tab.onclick=()=>setReaderTab(tab.dataset.section);tab.addEventListener("keydown",e=>{let next;if(e.key==="ArrowRight")next=(index+1)%tabs.length;if(e.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;if(e.key==="Home")next=0;if(e.key==="End")next=tabs.length-1;if(next!==undefined){e.preventDefault();tabs[next].focus();setReaderTab(tabs[next].dataset.section);}});});
 const themeButton=document.getElementById("themeButton");function setTheme(theme){document.documentElement.dataset.theme=theme;themeButton.textContent=theme==="light"?"Dark":"Light";themeButton.setAttribute("aria-label","Switch to "+(theme==="light"?"dark":"light")+" theme");try{localStorage.setItem("videoEngineeringTheme",theme);}catch{}}
 let initialTheme="light";try{initialTheme=localStorage.getItem("videoEngineeringTheme")||"light";}catch{}setTheme(initialTheme==="dark"?"dark":"light");themeButton.onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
-document.getElementById("latestButton").onclick=()=>showWorkspace(libraryWorkspace);
+document.getElementById("latestButton").onclick=()=>showWorkspace("archive");
 document.getElementById("latestEditionButton").onclick=()=>{if(facts[0]){revealEdition(facts[0].id);display(facts[0]);setReaderTab("fact");showWorkspace("reader");}};
 document.getElementById("latestDate").textContent=facts.length?"Updated "+facts[0].date:"No editions available";
 const datePager=document.getElementById('calendarDatePager');
@@ -1557,9 +1565,9 @@ document.getElementById("entryCount").textContent=facts.length+" editions";
 const message=document.getElementById("archiveMessage");message.textContent=archiveProblem||(facts.length?"":"No editions have been archived yet.");message.hidden=!message.textContent;
 document.querySelector(".featured").hidden=!selected;
 renderList();if(selected)display(selected);
-new ResizeObserver(()=>{paginateTable();paginateText();paginateCalendarDates();updateControlSteps();}).observe(document.querySelector(".workbench"));
-window.addEventListener("beforeprint",()=>{printing=true;document.getElementById("readerText").textContent=selected?[selected.fact,selected.why,selected.takeaway].join("\n\n"):"";document.querySelectorAll("#list tr").forEach(r=>r.hidden=false);});
-window.addEventListener("afterprint",()=>{printing=false;paginateText();paginateTable();});
+new ResizeObserver(()=>{paginateTable();paginateCalendarDates();updateControlSteps();}).observe(document.querySelector(".workbench"));
+window.addEventListener("beforeprint",()=>{printing=true;document.querySelectorAll("#list tr").forEach(r=>r.hidden=false);});
+window.addEventListener("afterprint",()=>{printing=false;paginateTable();});
 </script>
 <!-- Local vendor bundles: GSAP 3.15.0 and Three.js. Original notices retained. -->
 <!-- Three.js license:

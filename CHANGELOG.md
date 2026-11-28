@@ -499,6 +499,10 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Add a five-display startup coordinator with stable-identity matching, bounded restoration/readback stages, explicit Millumin routing verification and warm read-only checks.
 - Add same-run crew readiness evidence, deterministic portable packaging and missing-display/changed-ID regression fixtures. Native Studio integration and installation remain pending.
 
+## November 28, 2026: Single-column daily edition reader
+
+- Replaced edition tabs with a continuous reader and visible before and after controls.
+
 ## November 28, 2026: Interactive Edition 042
 
 - Edition 042 adds a reversible SDI input monitor and a before-and-after story card.
