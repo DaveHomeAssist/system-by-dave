@@ -204,9 +204,11 @@
   }
 
   .name-block h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 40px;
-    letter-spacing: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
     line-height: 1;
     color: var(--white);
   }
@@ -907,8 +909,8 @@
     }
 
     body {
+      display: block;
       padding: 0 0 88px;
-      align-items: stretch;
     }
 
     .page {
@@ -950,7 +952,6 @@
 
     .sidebar::before { display: none; }
 
-    .name-block h1 { font-size: 34px; }
     .title-line { font-size: 12px; }
     .hero-panel {
       padding: 22px 18px 18px;
@@ -1197,7 +1198,9 @@
     .skip-link,
     .theme-toggle,
     .mobile-action-bar,
-    .cta-row {
+    .cta-row,
+    .next-step-hint,
+    .interaction-feedback {
       display: none !important;
     }
 
@@ -1233,8 +1236,7 @@
     }
 
     .name-block h1 {
-      font-size: 28px;
-      letter-spacing: 2px;
+      font-size: 26px;
     }
 
     .title-line {
@@ -1300,6 +1302,11 @@
 
     .skills-disclosure summary {
       display: none !important;
+    }
+
+    .skills-disclosure::details-content {
+      content-visibility: visible;
+      block-size: auto;
     }
 
     .skills-disclosure-body {
@@ -1455,6 +1462,14 @@
     .credits-grid {
       gap: 3px 10px;
       line-height: 1.28;
+    }
+
+    .credit-item {
+      padding: 0;
+    }
+
+    .credit-item .credit-name {
+      font-size: inherit;
     }
 
     a {
