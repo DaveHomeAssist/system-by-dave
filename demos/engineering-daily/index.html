@@ -1260,8 +1260,14 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
       svg.setAttribute("viewBox", box);
       svg.setAttribute("role", "img");
       svg.setAttribute("aria-label", drawing ? fact.title : "Illustration pending");
-      // SVG markup is maintained locally with its edition; captions use textContent.
-      if (content) svg.replaceChildren(...Array.from(content.childNodes, (node) => document.importNode(node, true)));
+      const drawState = (state) => {
+        svg.replaceChildren(...Array.from(state.childNodes, node => document.importNode(node, true)));
+        for (const label of svg.querySelectorAll("text[fill]")) {
+          const color = label.getAttribute("fill");
+          if (/^#[0-9a-f]{6}$/i.test(color)) label.style.setProperty("fill", color);
+        }
+      };
+      if (content) drawState(content);
       else svg.innerHTML = '<rect class="node" x="10" y="80" width="220" height="90" rx="5"/><text x="120" y="120" text-anchor="middle">Illustration pending</text><text x="120" y="148" text-anchor="middle">for this edition</text>';
       const caption = document.createElement("figcaption");
       caption.textContent = drawing ? drawing.caption : `Illustration pending for ${fact.title}.`;
@@ -1278,7 +1284,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
         const showState = (next) => {
           matched = next;
           const state = matched ? alternate : content;
-          svg.replaceChildren(...Array.from(state.childNodes, node => document.importNode(node, true)));
+          drawState(state);
           caption.textContent = matched ? drawing.alternateCaption : drawing.caption;
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
             svg.animate([{opacity:0.65},{opacity:1}], {duration:180});
