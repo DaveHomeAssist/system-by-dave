@@ -39,6 +39,11 @@ const {chromium}=require('playwright');
    await page.evaluate(()=>{const edition=facts.find(f=>f.illustration?.alternateBody);if(edition)display(edition);});
    const control=page.locator('.diagramModes button').last();
    if(await control.count()){
+    const colors=await page.locator('#editionIllustration text[fill]').evaluateAll(labels=>labels.map(label=>[label.getAttribute('fill'),getComputedStyle(label).fill]));
+    for(const [hex,css] of colors){
+     const rgb=hex.slice(1).match(/../g).map(channel=>parseInt(channel,16));
+     assert.equal(css,'rgb('+rgb.join(', ')+')','Instrument label must retain its specified color');
+    }
     await control.press('Enter');
     assert.equal(await control.getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('#editionIllustration figcaption').textContent(),await page.evaluate(()=>selected.illustration.alternateCaption));
