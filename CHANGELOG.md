@@ -1,5 +1,9 @@
 # Changelog
 
+## November 28, 2026. AV résumé one page PDF
+
+- Keeps David Robertson’s name within the sidebar on screen and in print. The US Letter PDF includes all résumé sections and omits the website prompts.
+
 ## November 28, 2026. Cross-Pollinate harder challenge grid
 
 - Replaces the November 28 Cross-Pollinate challenge grid with a much harder one after the first was solved in under five minutes. It is 11 by 11 with 71 open squares and 34 clues, up from 41 and 18, with harder clues and fewer free letters.
