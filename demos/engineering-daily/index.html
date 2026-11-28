@@ -309,6 +309,115 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
  .archive th {padding:2px;font-size:9px}.archive td {padding:2px}.archive th:first-child {width:32px}.archive th:nth-child(2) {width:66px}.archive th:last-child {width:48px}
  .archive .entry {font-size:11px}.archive .storyLink {font-size:9px}
 }
+/* Diagnostic instrument shared by the reader and Signal Lab. */
+.sdiMonitor {
+  --sdi-bg:#101a22; --sdi-well:#091119; --sdi-edge:#344958;
+  --sdi-text:#eef7fc; --sdi-muted:#b3c8d7; --sdi-accent:#91dcf3;
+  --sdi-ok:#91ebc4; --sdi-fault:#ffcb88;
+  color-scheme:dark; color:var(--sdi-text); background:var(--sdi-bg);
+  border:1px solid var(--sdi-edge); border-radius:8px; min-width:0;
+  padding:14px; container-type:inline-size;
+}
+.sdiMonitor header, .sdiMonitor footer {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px}
+.sdiMonitor h3 {margin:0; color:var(--sdi-text); font-size:clamp(16px,4cqi,22px); letter-spacing:-.02em}
+.sdiMonitor .sdiEyebrow {color:var(--sdi-accent); font:11px/1.4 var(--mono); letter-spacing:.07em}
+.sdiMonitor .sdiReceiver {
+  display:grid; gap:3px; padding:10px 12px; margin:12px 0;
+  color:var(--sdi-fault); background:var(--sdi-well);
+  border:1px solid var(--sdi-edge); border-inline-start:3px solid currentColor; border-radius:4px;
+}
+.sdiMonitor[data-ready="true"] .sdiReceiver {color:var(--sdi-ok)}
+.sdiReceiver strong {font:700 13px/1.4 var(--mono)}
+.sdiMonitor .sdiReceiver p {
+  display:block; color:var(--sdi-text); margin:0; font-size:13px; line-height:1.45; overflow-wrap:anywhere;
+}
+.sdiScope {
+  margin:0; padding:10px; min-width:0; border:1px solid var(--sdi-edge); border-radius:5px;
+  background:var(--sdi-well);
+}
+.sdiScopeHead {display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; font:10px/1.4 var(--mono); color:var(--sdi-muted)}
+.sdiScopeHead strong {color:var(--sdi-text)}
+.sdiTrace {
+  --sdi-trace:var(--sdi-ok);
+  display:grid; grid-template-columns:42px minmax(0,1fr) 50px; align-items:center; gap:6px;
+  font:11px/1.4 var(--mono); padding:4px 0; color:var(--sdi-trace);
+}
+.sdiTrace[data-state="mismatch"] {--sdi-trace:var(--sdi-fault)}
+.sdiTrace[data-state="missing"] {--sdi-trace:var(--sdi-muted)}
+.sdiTrace span:last-child {text-align:end}
+.sdiTrace:first-of-type {margin-top:4px}
+.app .sdiMonitor .sdiTrace svg {
+  display:block; width:100%; max-width:none; min-width:0; height:27px; margin:0; border:0;
+  background:repeating-linear-gradient(90deg,#263e4e 0 1px,transparent 1px 25%), linear-gradient(0deg,transparent 49%,#1e313e 50%,transparent 53%);
+}
+.sdiTrace path {fill:none; stroke:var(--sdi-trace); stroke-width:1.6; vector-effect:non-scaling-stroke}
+.sdiTrace[data-state="missing"] path {stroke-dasharray:3 4; opacity:.6}
+.sdiTime {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:8px; margin-top:4px}
+.sdiTime span, .sdiTime output {font:11px/1.4 var(--mono); color:var(--sdi-muted)}
+.sdiMonitor .sdiTime input {grid-column:1/-1; width:100%; min-height:44px; padding:0; accent-color:var(--sdi-accent)}
+.sdiSettings {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:10px 0}
+.sdiInput {
+  min-width:0; border:1px solid var(--sdi-edge); border-radius:5px; background:var(--sdi-well);
+  padding:8px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; column-gap:6px;
+}
+.sdiInput[data-state="mismatch"] {border-color:#ad7e48}
+.sdiInput[data-state="missing"] {border-style:dashed}
+.sdiInput strong {grid-column:1/-1; color:var(--sdi-text); font:700 12px/1.4 var(--mono); margin-bottom:4px}
+.sdiMonitor .sdiInput label {display:grid; gap:3px; font-size:11px; color:var(--sdi-muted); min-width:0}
+.sdiMonitor select, .sdiMonitor button {
+  background:#182a37; color:var(--sdi-text); border:1px solid #547185; min-height:44px; min-width:44px;
+  font-size:12px; padding:5px 7px; border-radius:4px;
+}
+.sdiMonitor select {width:100%}
+.sdiMonitor button:hover {border-color:var(--sdi-accent)}
+.sdiMonitor :is(button,input,select):focus-visible {outline:2px solid var(--sdi-accent); outline-offset:2px}
+.sdiMonitor .sdiOpen {border-color:var(--sdi-accent); color:var(--sdi-accent)}
+.sdiMonitor .sdiNote {display:block; color:var(--sdi-muted); font-size:12px; line-height:1.45; margin:10px 0 0}
+.sdiMonitor [hidden], #labSdiMonitor[hidden], #readerSdiMonitor[hidden] {display:none!important}
+.app .reader #editionIllustration[data-monitor="true"] .sdiMonitor {width:100%; margin:0}
+.app .reader #editionIllustration[data-monitor="true"] {padding:0; border:0; background:transparent}
+.app .reader #editionIllustration[data-monitor="true"] > svg[hidden],
+.app .reader #editionIllustration[data-monitor="true"] > figcaption[hidden] {display:none!important}
+#labSdiMonitor {min-width:0; width:100%}
+#labSdiControls[hidden] {display:none}
+.labShell[data-mode="sdi"] .labControls {
+  height:100%; max-width:none; min-height:0; align-self:stretch; align-content:start;
+  grid-template-columns:minmax(0,1fr); grid-template-rows:none; overflow:auto; overscroll-behavior:contain;
+}
+.labShell[data-mode="sdi"] .labControlPager {display:none}
+.labShell[data-mode="sdi"] #labCameraControls {display:grid}
+.labShell[data-mode="sdi"] #labCameraControls .controlStep {display:grid; grid-row:auto; margin:0}
+.labShell[data-mode="sdi"] #labCameraControls .buttonRow {display:flex}
+.labShell[data-mode="sdi"] #labCameraControls label {grid-template-columns:minmax(0,1fr)}
+.labShell[data-mode="sdi"] #labCameraControls :is(button,input) {min-height:44px}
+.labShell[data-mode="sdi"] .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto auto}
+@media(max-width:480px) {
+  .sdiMonitor {padding:9px}
+  .sdiScope {padding:7px}
+  .sdiTrace {padding:2px 0}
+  .app .sdiMonitor .sdiTrace svg {height:21px}
+  .sdiInput {padding:4px; column-gap:3px}
+  .sdiMonitor select {padding-inline:3px}
+  .labShell[data-mode="sdi"] .labTransport {gap:4px}
+  .labShell[data-mode="sdi"] #labPlay {min-width:44px}
+}
+@media(min-width:1100px) and (min-height:650px) {
+  .labShell[data-mode="sdi"][data-page="view"] .labBody {grid-template-columns:minmax(0,1fr) minmax(350px,430px)}
+  .labShell[data-mode="sdi"][data-page="view"] .labControls {
+    display:grid; grid-column:2; grid-row:1; border-inline-start:1px solid var(--line); padding:12px;
+  }
+  .labShell[data-mode="sdi"][data-page="view"] .labGuide,
+  .labShell[data-mode="sdi"] .labTransport #labSdiControls {display:none}
+  .labShell[data-mode="sdi"] .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto}
+}
+@media(max-height:330px) {
+  .labShell[data-mode="sdi"] #labLegend {display:none}
+}
+@media print {
+  #readerSdiMonitor {display:none}
+  .app .reader #editionIllustration[data-monitor="true"] > svg[hidden],
+  .app .reader #editionIllustration[data-monitor="true"] > figcaption[hidden] {display:block!important}
+}
 .dailySkip {position:fixed;top:-100px;left:8px;z-index:100;background:var(--surface);padding:12px;color:var(--ink)}
 .dailySkip:focus {top:8px}
 .appIdentity h1 a {color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -336,8 +445,8 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
       <div class="readerBody"><p id="readerFact"></p><figure class="illustration" id="editionIllustration" aria-label="Engineering diagram and caption"><svg viewBox="0 0 240 100" role="img" aria-label="Illustration pending"><text x="120" y="55" text-anchor="middle">Illustration pending</text></svg><figcaption>Choose an edition.</figcaption></figure><div class="editionNotes"><section id="readerWhy"><h3>Why it matters</h3><p></p></section><section id="readerCheck"><h3>Field check</h3><p></p></section></div><section class="sourcePanel" id="sourcePanel"><h3>Source</h3><p id="basis"></p><p id="source"></p><p id="status" class="mono"></p><p id="backfillNote" class="mono"></p></section><a id="selectedStory" target="_blank" rel="noopener">Story card ↗</a></div>
     </article>
     <aside class="archive" aria-label="Edition archive"><div class="panelHead"><h2>Edition archive</h2><span id="filterCount" class="count"></span></div><div class="searchRow"><input id="search" type="search" placeholder="Search title, topic or date" aria-label="Search archive"></div><div id="selectionContext" class="selectionContext" hidden><span id="selectionContextText" role="status"></span><button id="revealSelection" type="button">Reveal selected edition</button></div><div class="tableViewport"><table><caption>All editions and story card links</caption><thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Title</th><th scope="col">Card</th></tr></thead><tbody id="list"></tbody></table><p id="emptySearch" class="empty" hidden>No matching editions.</p></div><div class="archiveFooter"><span class="mono" id="tableRange"></span><div class="pagination"><button id="tablePrev" type="button" aria-label="Previous archive page">←</button><span id="tablePage"></span><button id="tableNext" type="button" aria-label="Next archive page">→</button></div></div></aside>
-    <section id="signalLab" class="labShell" data-page="view" aria-label="Interactive 3D signal lab">
-      <div class="labBar"><select id="labMode" aria-label="Choose engineering model"><option value="sync">Frame synchronization</option><option value="redundancy">Redundant packet paths</option></select><nav class="labTabs" aria-label="Signal lab panels"><button type="button" data-lab-page="view" aria-pressed="true">3D view</button><button type="button" data-lab-page="controls" aria-pressed="false">Controls</button><button type="button" data-lab-page="guide" aria-pressed="false">Guide</button></nav></div>
+    <section id="signalLab" class="labShell" data-page="view" data-mode="sync" aria-label="Interactive 3D signal lab">
+      <div class="labBar"><select id="labMode" aria-label="Choose engineering model"><option value="sync">Frame synchronization</option><option value="redundancy">Redundant packet paths</option><option value="sdi">Quad-link SDI</option></select><nav class="labTabs" aria-label="Signal lab panels"><button type="button" data-lab-page="view" aria-pressed="true">3D view</button><button type="button" data-lab-page="controls" aria-pressed="false">Controls</button><button type="button" data-lab-page="guide" aria-pressed="false">Guide</button></nav></div>
       <div class="labBody">
         <section class="labView" aria-label="3D model and playback">
           <div class="labReadout"><strong id="labReadout"></strong><span class="labBadge">Interactive engineering model</span><span id="labLegend"></span></div>
@@ -345,12 +454,13 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
             <div class="labHint">DRAG TO ORBIT · WHEEL TO ZOOM · CONTROLS FOR KEYBOARD ALTERNATIVES</div>
             <div class="labFallback" id="labFallback" hidden><strong>Static model available</strong><p id="labFallbackReason"></p><p>Open Guide for the mechanism, limitations and reference.</p></div>
           </div>
-          <div class="labTransport"><button type="button" id="labPlay" aria-pressed="false">Play</button><input type="range" id="labProgress" min="0" max="1000" step="1" value="0" aria-label="Scrub illustrated sequence"><output id="labPercent" for="labProgress">0%</output></div>
+          <div class="labTransport"><button type="button" id="labPlay" aria-pressed="false">Play</button><input type="range" id="labProgress" min="0" max="1000" step="1" value="0" aria-label="Scrub illustrated sequence"><output id="labPercent" for="labProgress">0%</output><button id="labSdiControls" type="button" hidden>Adjust inputs</button></div>
         </section>
         <section class="labControls" aria-label="Model and camera controls">
           <div class="labControlFeedback"><strong id="labControlCondition"></strong><p id="labControlOutcome"></p></div>
-          <fieldset><legend>Signal model</legend><label id="labPhaseControl">Input phase <span id="labPhaseValue">45%</span><input id="labPhase" type="range" min="0" max="100" value="45" aria-label="Input phase in the illustrative reference interval"></label><div id="labFailureControl" hidden><button id="labFailure" type="button" aria-pressed="false">Interrupt Path A</button></div><button id="labReset" type="button">Reset sequence</button><p id="labMotionNote">Slowed illustration. Distances and timing are not to scale.</p></fieldset>
-          <fieldset><legend>Camera</legend><div class="buttonRow"><button id="labOrbitLeft" type="button" aria-label="Orbit left">Orbit ←</button><button id="labOrbitRight" type="button" aria-label="Orbit right">Orbit →</button></div><label>Zoom<input id="labZoom" type="range" min="10" max="23" value="15" aria-label="Camera distance"></label><button id="labCameraReset" type="button">Reset camera</button><p>Full horizontal orbit. No device settings are changed.</p></fieldset>
+          <div id="labSdiMonitor" hidden></div>
+          <fieldset id="labSignalModel"><legend>Signal model</legend><label id="labPhaseControl">Input phase <span id="labPhaseValue">45%</span><input id="labPhase" type="range" min="0" max="100" value="45" aria-label="Input phase in the illustrative reference interval"></label><div id="labFailureControl" hidden><button id="labFailure" type="button" aria-pressed="false">Interrupt Path A</button></div><button id="labReset" type="button">Reset sequence</button><p id="labMotionNote">Slowed illustration. Distances and timing are not to scale.</p></fieldset>
+          <fieldset id="labCameraControls"><legend>Camera</legend><div class="buttonRow"><button id="labOrbitLeft" type="button" aria-label="Orbit left">Orbit ←</button><button id="labOrbitRight" type="button" aria-label="Orbit right">Orbit →</button></div><label>Zoom<input id="labZoom" type="range" min="10" max="23" value="15" aria-label="Camera distance"></label><button id="labCameraReset" type="button">Reset camera</button><p>Full horizontal orbit. No device settings are changed.</p></fieldset>
         </section>
         <section class="labGuide" aria-label="Static engineering guide">
           <div class="labBadge" id="labModeTitle">Frame synchronization</div><div><h3 id="labGuideTitle"></h3><p id="labGuideText"></p></div>
@@ -363,6 +473,30 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
   <footer class="statusbar"><span>LOCAL REFERENCE / <span id="statusSelection"></span></span><span>AMERICA/NEW_YORK · SOURCES RETAINED</span></footer>
   <nav class="workspaceNav" aria-label="Calendar, library and signal lab"><button type="button" data-workspace="calendar" aria-pressed="true">Calendar</button><button type="button" data-workspace="reader" aria-pressed="false">Read</button><button type="button" data-workspace="archive" aria-pressed="false">List</button><button type="button" data-workspace="lab" aria-pressed="false">Signal lab</button></nav>
 </div>
+<template id="sdiMonitorTemplate">
+  <div class="sdiMonitor">
+    <header><h3>Quad Link input monitor</h3><span class="sdiEyebrow">ILLUSTRATIVE FORMAT CHECK</span></header>
+    <div class="sdiReceiver" role="status"><strong></strong><p></p></div>
+    <div class="sdiScope" role="group" aria-label="Four inputs on a shared timebase">
+      <div class="sdiScopeHead"><strong>FRAME STARTS</strong><span>64 ms window</span></div>
+      <div class="sdiTraces"></div>
+      <label class="sdiTime"><span>Elapsed time</span><output aria-hidden="true"></output><input type="range" min="0" max="12" step="0.1" aria-label="Elapsed time since the inputs started, in seconds"></label>
+    </div>
+    <div class="sdiSettings" role="group" aria-label="Independent SDI input settings"></div>
+    <footer><button type="button" class="sdiReset">Reset example</button><button type="button" class="sdiOpen"></button></footer>
+    <p class="sdiNote">All inputs start in phase. Adjust a rate and scrub time to watch the frame starts drift. Mapping changes can block Quad Link even when the frame starts line up. 2SI means Two Sample Interleave. SQD means Square Division. On site, check link timing and the complete format.</p>
+  </div>
+</template>
+<template id="sdiInputTemplate">
+  <div class="sdiInput">
+    <strong></strong>
+    <label>Rate<select data-setting="rate"><option value="50">50p</option><option value="59.94">59.94p</option><option value="60">60p</option><option value="off">No signal</option></select></label>
+    <label>Mapping<select data-setting="mapping"><option value="2si">2SI</option><option value="sqd">SQD</option></select></label>
+  </div>
+</template>
+<template id="sdiTraceTemplate">
+  <div class="sdiTrace" aria-hidden="true"><span></span><svg viewBox="0 0 320 28" preserveAspectRatio="none"><path></path></svg><span></span></div>
+</template>
 <script id="archive-data" type="application/json">
 [
   {
@@ -385,7 +519,8 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
       "alternateBody": "<rect width=\"240\" height=\"270\" rx=\"8\" fill=\"#101d25\"/><text x=\"14\" y=\"27\" fill=\"#8be9f6\" font-size=\"15\">12GM INPUT MONITOR</text><rect x=\"12\" y=\"45\" width=\"216\" height=\"34\" rx=\"3\" fill=\"#21333e\"/><path d=\"M65 26h12V12h12v14h12V12h12v14h12V12h10\" transform=\"translate(0 45)\" stroke=\"#9bf6cb\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"20\" y=\"68\" fill=\"#e9f6fa\" font-size=\"15\">SDI 1</text><text x=\"148\" y=\"68\" fill=\"#9bf6cb\" font-size=\"15\">59.94p</text><rect x=\"12\" y=\"84\" width=\"216\" height=\"34\" rx=\"3\" fill=\"#21333e\"/><path d=\"M65 26h12V12h12v14h12V12h12v14h12V12h10\" transform=\"translate(0 84)\" stroke=\"#9bf6cb\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"20\" y=\"107\" fill=\"#e9f6fa\" font-size=\"15\">SDI 2</text><text x=\"148\" y=\"107\" fill=\"#9bf6cb\" font-size=\"15\">59.94p</text><rect x=\"12\" y=\"123\" width=\"216\" height=\"34\" rx=\"3\" fill=\"#21333e\"/><path d=\"M65 26h12V12h12v14h12V12h12v14h12V12h10\" transform=\"translate(0 123)\" stroke=\"#9bf6cb\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"20\" y=\"146\" fill=\"#e9f6fa\" font-size=\"15\">SDI 3</text><text x=\"148\" y=\"146\" fill=\"#9bf6cb\" font-size=\"15\">59.94p</text><rect x=\"12\" y=\"162\" width=\"216\" height=\"34\" rx=\"3\" fill=\"#21333e\"/><path d=\"M65 26h12V12h12v14h12V12h12v14h12V12h10\" transform=\"translate(0 162)\" stroke=\"#9bf6cb\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"20\" y=\"185\" fill=\"#e9f6fa\" font-size=\"15\">SDI 4</text><text x=\"148\" y=\"185\" fill=\"#9bf6cb\" font-size=\"15\">59.94p</text><text x=\"14\" y=\"225\" fill=\"#9bf6cb\" font-size=\"15\">RATE CHECK: MATCH</text><text x=\"14\" y=\"251\" fill=\"#b8cbd4\" font-size=\"15\">Illustrative traces</text>",
       "alternateCaption": "All four frame rates now match. Auto can select Quad Link if the other required parameters also match.",
       "toggleLabel": "Set input 4 to 59.94p",
-      "resetLabel": "Restore input 4 to 60p"
+      "resetLabel": "Restore input 4 to 60p",
+      "interactive": "quad-sdi"
     }
   },
   {
@@ -1250,9 +1385,184 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
       }
       return parsed.documentElement;
     };
+const quadSdi = (() => {
+  const duration = 12;
+  const initialTime = 6;
+  const rates = {"50":50, "59.94":60000/1001, "60":60, off:0};
+  const mappings = { "2si":"2SI", sqd:"SQD" };
+  const resetInputs = () => ["59.94","59.94","59.94","60"].map(rate => ({rate,mapping:"2si"}));
+  const validSetting = (name, value) => Object.hasOwn(name === "rate" ? rates : mappings, value);
+  const rateLabel = rate => rate === "off" ? "No signal" : rate + "p";
+  const clone = id => document.getElementById(id).content.firstElementChild.cloneNode(true);
+  const views = new Map();
+  let inputs = resetInputs();
+  let elapsed = initialTime;
+
+  function diagnose() {
+    const referenceIndex = inputs.findIndex(input => input.rate !== "off");
+    const reference = inputs[referenceIndex];
+    const issues = [];
+    const states = inputs.map((input, index) => {
+      if (input.rate === "off") {
+        issues.push("SDI " + (index + 1) + ": no signal");
+        return "missing";
+      }
+      const differences = [];
+      if (input.rate !== reference.rate) differences.push(rateLabel(input.rate) + " vs " + rateLabel(reference.rate));
+      if (input.mapping !== reference.mapping) differences.push(mappings[input.mapping] + " vs " + mappings[reference.mapping]);
+      if (!differences.length) return "match";
+      issues.push("SDI " + (index + 1) + ": " + differences.join(", "));
+      return "mismatch";
+    });
+    const eligible = issues.length === 0;
+    const title = eligible ? "AUTO / QUAD LINK ELIGIBLE" : "AUTO / QUAD LINK BLOCKED";
+    let detail = eligible ? "All four inputs agree on the settings shown." : issues.join(" · ") + ".";
+    if (states.includes("mismatch")) detail += " Compared with SDI " + (referenceIndex + 1) + ".";
+    return {eligible,title,detail,states,referenceIndex};
+  }
+
+  let result = diagnose();
+
+  function trace(rate, start) {
+    if (!rate) return "M0 22H320";
+    const windowSeconds = .064;
+    const x = seconds => Math.round(3200 * (seconds-start) / windowSeconds) / 10;
+    let path = "M0 22";
+    for (let frame = Math.ceil(start*rate); frame/rate < start+windowSeconds; frame++) {
+      const edge = x(frame/rate);
+      path += "H" + edge + "V6H" + Math.min(320, edge+8) + "V22";
+    }
+    return path + "H320";
+  }
+
+  function showTime(view) {
+    const referenceRate = rates[inputs[result.referenceIndex]?.rate] || rates["59.94"];
+    const start = Math.floor(elapsed * referenceRate) / referenceRate - .014;
+    view.time.value = String(elapsed);
+    view.time.setAttribute("aria-valuetext", elapsed.toFixed(1) + " seconds");
+    view.seconds.textContent = elapsed.toFixed(1) + " s";
+    inputs.forEach((input,index) => view.paths[index].setAttribute("d",trace(rates[input.rate],start)));
+  }
+
+  function showSettings(view) {
+    view.root.dataset.ready = String(result.eligible);
+    view.statusTitle.textContent = result.title;
+    view.statusDetail.textContent = result.detail;
+    inputs.forEach((input,index) => {
+      const control = view.controls[index];
+      control.row.dataset.state = view.traces[index].dataset.state = result.states[index];
+      control.rate.value = input.rate;
+      control.mapping.value = input.mapping;
+      control.mapping.disabled = input.rate === "off";
+      view.traces[index].lastElementChild.textContent = input.rate === "off" ? "OFF" : rateLabel(input.rate);
+    });
+    showTime(view);
+  }
+
+  function refresh() {
+    result = diagnose();
+    views.forEach(showSettings);
+  }
+
+  function seek(value) {
+    const next = Math.round(Math.min(duration,Math.max(0,Number(value) || 0))*100)/100;
+    if (next === elapsed) return;
+    elapsed = next;
+    views.forEach(showTime);
+  }
+
+  function notify(kind) {
+    window.signalLab?.updateSdi(kind);
+    queueNavigation(kind === "time" ? "replace" : "push");
+  }
+
+  function mount(host, action, onOpen) {
+    const root = clone("sdiMonitorTemplate");
+    const settings = root.querySelector(".sdiSettings");
+    const traces = [];
+    const controls = inputs.map((_,index) => {
+      const name = "SDI " + (index+1);
+      const strip = clone("sdiTraceTemplate");
+      strip.firstElementChild.textContent = name;
+      strip.dataset.input = String(index+1);
+      root.querySelector(".sdiTraces").append(strip);
+      traces.push(strip);
+      const row = clone("sdiInputTemplate");
+      row.querySelector("strong").textContent = name;
+      const rate = row.querySelector('[data-setting="rate"]');
+      const mapping = row.querySelector('[data-setting="mapping"]');
+      for (const [control,label] of [[rate,"frame rate"],[mapping,"pixel mapping"]]) {
+        control.setAttribute("aria-label", name + " " + label);
+        control.addEventListener("change", () => {
+          const field = control.dataset.setting;
+          if (!validSetting(field,control.value)) return;
+          inputs[index][field] = control.value;
+          refresh();
+          notify("settings");
+        });
+      }
+      settings.append(row);
+      return {row,rate,mapping};
+    });
+    const view = {root,controls,traces,paths:traces.map(row=>row.querySelector("path")),
+      time:root.querySelector('input[type="range"]'),seconds:root.querySelector("output"),
+      statusTitle:root.querySelector(".sdiReceiver strong"),statusDetail:root.querySelector(".sdiReceiver p")};
+    view.time.addEventListener("input",() => {seek(view.time.value);notify("time");});
+    root.querySelector(".sdiReset").onclick = () => {
+      inputs=resetInputs(); elapsed=initialTime; refresh(); notify("reset");
+    };
+    const open = root.querySelector(".sdiOpen");
+    open.textContent = action;
+    open.onclick = onOpen;
+    host.replaceChildren(root);
+    views.set(host,view);
+    showSettings(view);
+  }
+
+  function restore(route) {
+    const fields = route.get("sdi")?.split(",").map(value => value.split(":"));
+    const valid = fields?.length === 4 && fields.every(pair => pair.length === 2 &&
+      validSetting("rate",pair[0]) && validSetting("mapping",pair[1]));
+    inputs = valid ? fields.map(([rate,mapping]) => ({rate,mapping})) : resetInputs();
+    const time = route.get("sditime");
+    elapsed = time !== null && time.trim() !== "" && Number.isFinite(Number(time))
+      ? Math.round(Math.min(duration,Math.max(0,Number(time)))*100)/100 : initialTime;
+    refresh();
+  }
+
+  function save(route) {
+    const changed = resetInputs().some((input,index) => input.rate !== inputs[index].rate || input.mapping !== inputs[index].mapping);
+    if (changed) route.set("sdi",inputs.map(input => input.rate + ":" + input.mapping).join(","));
+    if (elapsed !== initialTime) route.set("sditime",String(elapsed));
+  }
+
+  return {duration,mount,unmount:host=>views.delete(host),restore,save,seek,
+    snapshot:()=>({elapsed,inputs:inputs.map(input=>({...input})),...result})};
+})();
+
+function openQuadSdiLab() {
+  const mode = document.getElementById("labMode");
+  if (mode.value !== "sdi") {
+    mode.value = "sdi";
+    mode.dispatchEvent(new Event("change"));
+  }
+  window.signalLab.setPage("view");
+  showWorkspace("lab");
+  document.getElementById("labStage").focus({preventScroll:true});
+}
+function openQuadSdiEdition() {
+  const edition = facts.find(fact => fact.illustration?.interactive === "quad-sdi");
+  if (!edition) return;
+  display(edition);
+  setReaderTab("fact");
+  showWorkspace("reader");
+  document.getElementById("title").focus({preventScroll:true});
+}
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
+      quadSdi.unmount(figure.querySelector("#readerSdiMonitor"));
+      delete figure.dataset.monitor;
       const content = parseIllustration(fact.illustration);
       const drawing = content ? fact.illustration : null;
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1274,7 +1584,15 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
       // Replace immediately: no delayed callbacks can restore an earlier edition.
       figure.replaceChildren(svg, caption);
       const alternate = drawing && parseIllustration({ body: drawing.alternateBody, caption: drawing.alternateCaption });
-      if (alternate) {
+      if (drawing?.interactive === "quad-sdi") {
+        const host = document.createElement("div");
+        host.id = "readerSdiMonitor";
+        figure.insertBefore(host, caption);
+        quadSdi.mount(host, "Open 3D Signal Lab", openQuadSdiLab);
+        svg.setAttribute("hidden", "");
+        caption.hidden = true;
+        figure.dataset.monitor = "true";
+      } else if (alternate) {
         const toggle = document.createElement("button");
         toggle.type = "button";
         toggle.className = "editionDiagramToggle";
@@ -1337,6 +1655,7 @@ function navigationHash() {
   if(tableIndex) state.set("page",String(tableIndex));
   if(calendarPage)state.set("daypage",String(calendarPage));
   if(controlPage)state.set("controlpage",String(controlPage));
+  quadSdi.save(state);
   if(window.signalLab) {
     state.set("model",document.getElementById("labMode").value);
     state.set("panel",document.getElementById("signalLab").dataset.page);
@@ -1361,6 +1680,7 @@ function queueNavigation(mode = "push") {
 function restoreNavigation() {
   restoringNavigation=true;
   const route=new URLSearchParams(location.hash.slice(1));
+  quadSdi.restore(route);
   controlPage=Math.max(0,Math.min(5,Number.parseInt(route.get('controlpage'),10)||0));
   const month=route.get("month")||"";
   calendarMonth=/^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&Number(month.slice(0,4))>=100?month:(facts.find(f=>String(f.id)===route.get("edition"))||facts[0])?.date.slice(0,7)||newYorkDate().slice(0,7);
@@ -1379,7 +1699,7 @@ function restoreNavigation() {
   renderList();
   setReaderTab(["fact","why","takeaway","diagram","source"].includes(route.get("section"))?route.get("section"):"fact");
   if(window.signalLab) {
-    const mode=route.get("model")==="redundancy"?"redundancy":"sync";
+    const mode=["sync","redundancy","sdi"].includes(route.get("model")) ? route.get("model") : "sync";
     const select=document.getElementById("labMode");
     if(select.value!==mode) {select.value=mode;select.dispatchEvent(new Event("change"));}
     signalLab.restoreScenario(route);
@@ -1405,7 +1725,11 @@ window.addEventListener("hashchange",restoreNavigation);
 function display(fact) {
   if(!restoringNavigation){const notice=document.getElementById("archiveMessage");notice.textContent=archiveProblem;notice.hidden=!archiveProblem;}
   selected=fact;renderIllustration(fact);
-  document.getElementById("readerFact").textContent=fact.fact;
+  const readerFact = document.getElementById("readerFact");
+  readerFact.textContent = fact.fact;
+  const diagram = document.getElementById("editionIllustration");
+  if (diagram.dataset.monitor) diagram.after(readerFact);
+  else diagram.before(readerFact);
   document.querySelector("#readerWhy p").textContent=fact.why;
   document.querySelector("#readerCheck p").textContent=fact.takeaway;
   document.querySelector(".readerBody").scrollTop=0;
@@ -5740,11 +6064,18 @@ void main() {
       ["Remove one route","In Controls, interrupt Path A. Its copy disappears, while the matching B copy can still reach the receiver."],
       ["Select one copy","The receiver uses an available matching copy. One packet 42 leaves the selector. The model does not forward two copies into the output."],
       ["Check the real limits","Hitless reconstruction depends on matching streams and receiver timing limits. Route diversity is a design requirement, not something two colored lines can prove."]
+    ],
+    sdi:[
+      ["Four links make one picture","The source splits one UHD picture across four 3G-SDI paths. At the receiver, Auto checks that they describe the same signal."],
+      ["Find the odd input","In Controls, change any input. The status compares it with the first connected input. A 60p input among 59.94p inputs blocks the format check."],
+      ["Watch the timing drift","Frame-start traces share one time axis. Scrub Elapsed time to see a fractional rate move against a whole rate. Change the mapping to see a fault with the same cadence."],
+      ["Confirm the complete format","In Mini-Config, compare all four Input Details. Verify the other format parameters and measure link timing before relying on the actual Quad Link output."]
     ]
   };
   let guideIndex=0,guidePart=0,guideParts=[], scene, camera, renderer, model, packetA, packetB, outputPacket, reference, labels=[];
   let timeline=null, ready=false, error="", drawn=0;
-  const modelTitle=()=>state.mode==="sync"?"Frame synchronization":"Redundant packet paths";
+  const modelTitles = {sync:"Frame synchronization", redundancy:"Redundant packet paths", sdi:"Quad-link SDI"};
+  const modelTitle = () => modelTitles[state.mode];
   const visible=()=>app.dataset.workspace==="lab" && panel.dataset.page==="view" && !document.hidden;
   const fallback=message=>{
     error=message;$("labFallback").hidden=false;$("labFallbackReason").textContent=message;
@@ -5763,21 +6094,28 @@ void main() {
     guidePart=Math.min(guidePart,guideParts.length-1);node.textContent=guideParts[guidePart];
     $("labGuideCount").textContent=(guideIndex+1)+" / 4"+(guideParts.length>1?' · '+(guidePart+1)+'/'+guideParts.length:'');
     $("labGuidePrev").disabled=guideIndex===0&&guidePart===0;$("labGuideNext").disabled=guideIndex===3&&guidePart===guideParts.length-1;
-    const f=facts.find(f=>f.title===(state.mode==="sync"?"Frame synchronizer latency":"ST 2022-7 packet redundancy"));
-    $("labSource").href=f?.sourceUrl||"https://www.smpte.org/standards/st2022-7";
+    const f = state.mode === "sdi"
+      ? facts.find(edition => edition.illustration?.interactive === "quad-sdi")
+      : facts.find(edition => edition.title === (state.mode === "sync" ? "Frame synchronizer latency" : "ST 2022-7 packet redundancy"));
+    $("labSource").href = f?.sourceUrl || (state.mode === "sdi"
+      ? "https://www.aja.com/products/12gm" : "https://www.smpte.org/standards/st2022-7");
     $("labSource").textContent="Reference ↗";
   }
-  function readout() {
+  function readout(diagnostic = state.mode === "sdi" ? quadSdi.snapshot() : null) {
     let text;
     if(state.mode==="sync"){
       const arrival=.22+state.phase*.26;
       text=state.t<arrival?"F042: input picture":state.t<.66?"F042: held in frame store":state.t<.96?"F042: released on reference":"F042: output picture";
       $("labLegend").textContent="BLUE: MEDIA · AMBER: TIMING REFERENCE";
+    } else if (diagnostic) {
+      text = diagnostic.title;
+      $("labLegend").textContent = "MINT: MATCH · AMBER: MISMATCH · GRAY: NO SIGNAL";
     } else {
       text=state.t<.7?(state.failed?"A interrupted · B copy available":"Packet 42: matching A/B copies"):state.t<.96?"Packet 42: one selected output":"Packet 42: output complete";
       $("labLegend").textContent="BLUE: PATH A · AMBER: PATH B · WHITE: SELECTED COPY";
     }
-    $("labReadout").textContent=text;$("labProgress").value=String(Math.round(state.t*1000));$("labPercent").value=Math.round(state.t*100)+"%";
+    $("labReadout").textContent=text;$("labProgress").value=String(Math.round(state.t*1000));$("labPercent").value = diagnostic ? diagnostic.elapsed.toFixed(1) + " s" : Math.round(state.t*100)+"%";
+    $("labProgress").setAttribute("aria-valuetext",diagnostic ? diagnostic.elapsed.toFixed(1) + " seconds" : $("labPercent").value);
     $("labControlCondition").textContent=state.mode==="sync"?"Input phase: "+Math.round(state.phase*100)+"% of illustrative interval":"Path A: "+(state.failed?"interrupted":"available")+". Path B: available.";
     $("labControlOutcome").textContent="Illustrated output: "+text;
     $("labModeTitle").textContent=modelTitle();
@@ -5821,7 +6159,8 @@ void main() {
     const edge=new THREE.LineSegments(new THREE.EdgesGeometry(surface.geometry),new THREE.LineBasicMaterial({color:0xf2f5f8}));g.add(edge);
     model.add(g);return g;
   }
-  let pathA,pathB,pathOut;
+  let pathA,pathB,pathOut,quadLinks = [];
+  const sdiColors = {match:0x65d3a5,mismatch:0xf0ae60,missing:0x484f58};
   function clearModel(){
     if(!model)return;
     model.traverse(o=>{o.geometry?.dispose();if(o.material){const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>{m.map?.dispose();m.dispose();});}});
@@ -5840,6 +6179,21 @@ void main() {
       reference=mesh(new THREE.TorusGeometry(.43,.025,8,40),amber,0,1.55,-.4);reference.rotation.x=Math.PI/2;
       label("REFERENCE",0,.45,-3.4,2.7);
       for(let i=0;i<3;i++)box(.7,.05,.45,0x71859b,(i-1)*.8,.9,0);
+    }else if (state.mode === "sdi") {
+      equipment("quad-source",-4.8,0,"QUAD SOURCE",2.8);
+      equipment("quad-receiver",1.1,0,"RECEIVER",2.8);
+      equipment("single-output",5.15,0,"12G OUT",2.15);
+      quadLinks = [-2.85,-.95,.95,2.85].map((z,index) => {
+        const portOffset = (index-1.5)*.35;
+        const cable = route([point(-4.25,1,portOffset),point(-2.85,1.15,z),
+          point(-1.15,1.1,z),point(.7,1,portOffset)],sdiColors.match,.045);
+        label(String(index+1),-1.85,1.52,z);
+        const marker = tile(sdiColors.match);
+        const lamp = box(.14,.09,.05,sdiColors.match,.87+index*.24,.63,.82);
+        return {cable,marker,lamp};
+      });
+      pathOut = route([point(1.35,1.08,0),point(2.75,1.3,.2),point(4.95,1.05,0)],white,.05);
+      reference = null;
     }else{
       equipment("source",-5,0,"SENDER");equipment("receiver",5,0,"SELECTOR");
       pathA=route([point(-4.5,1,0),point(-2.5,.65,-2),point(2.5,.65,-2),point(4.5,1,0)],blue);
@@ -5859,7 +6213,9 @@ void main() {
     camera.lookAt(state.mode==="sync"?0:.6,.4,0);
   }
   function render(){
-    readout();if(!renderer||!visible())return;
+    if (state.mode === "sdi") quadSdi.seek(state.t * quadSdi.duration);
+    const diagnostic = state.mode === "sdi" ? quadSdi.snapshot() : null;
+    readout(diagnostic);if(!renderer||!visible())return;
     const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
     if(renderer.domElement.width!==Math.floor(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);
     camera.aspect=w/h;camera.updateProjectionMatrix();pose();
@@ -5870,6 +6226,20 @@ void main() {
       else if(t<.66)packetA.position.set(0,1.1,0);
       else packetA.position.copy(pathOut.curve.getPoint(Math.min(1,(t-.66)/.3)));
       reference.scale.setScalar(t>=.62&&t<.72?1.5:1);
+    }else if (diagnostic) {
+      packetA.visible = packetB.visible = false;
+      quadLinks.forEach(({cable,marker,lamp},index) => {
+        const channel = diagnostic.states[index];
+        const color = sdiColors[channel];
+        cable.line.material.color.setHex(color);
+        lamp.material.color.setHex(color);
+        marker.visible = channel !== "missing";
+        marker.children[0].material.color.setHex(color);
+        marker.position.copy(cable.curve.getPoint((t*1.5 + index*.12)%1));
+      });
+      outputPacket.visible = diagnostic.eligible;
+      pathOut.line.material.color.setHex(diagnostic.eligible ? 0x91ebc4 : sdiColors.missing);
+      outputPacket.position.copy(pathOut.curve.getPoint((t*1.5)%1));
     }else{
       packetA.visible=t<.72&&!(state.failed&&t>=.3);packetB.visible=t<.72;outputPacket.visible=t>=.72;
       packetA.position.copy(pathA.curve.getPoint(Math.min(1,t/.72)));
@@ -5877,7 +6247,7 @@ void main() {
       outputPacket.position.copy(pathOut.curve.getPoint(Math.max(0,Math.min(1,(t-.72)/.24))));
       pathA.line.material.color.setHex(state.failed?0x7c6060:0x6c9ac6);
     }
-    labels.forEach(sprite=>{const pixels=stage.clientWidth<500?24:28;const worldHeight=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.distanceTo(sprite.position)*pixels/h;sprite.scale.set(worldHeight*sprite.userData.aspect,worldHeight,1);});
+    labels.forEach(sprite=>{const pixels=state.mode==="sdi" ? Math.min(28,Math.max(10,h*.1)) : stage.clientWidth<500?24:28;const worldHeight=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.distanceTo(sprite.position)*pixels/h;sprite.scale.set(worldHeight*sprite.userData.aspect,worldHeight,1);});
     renderer.render(scene,camera);drawn++;
   }
   function init(){
@@ -5892,7 +6262,7 @@ void main() {
       renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();fallback("The 3D context was lost. Reload to restore it. Static guidance remains available.");});
       build();ready=true;
     }catch(e){fallback("WebGL is unavailable. Use Guide for the same mechanism in static steps.");}
-    if(typeof gsap!=="undefined")timeline=gsap.timeline({paused:true,onUpdate:render,onComplete:stop}).to(state,{t:1,duration:7,ease:"none"});
+    if(typeof gsap!=="undefined")timeline=gsap.timeline({paused:true,onUpdate:render,onComplete:stop}).fromTo(state,{t:0},{t:1,duration:7,ease:"none",immediateRender:false});
     else fallback("The animation library could not load. Static guidance remains available.");
     if(reduced.matches){$("labPlay").disabled=true;$("labMotionNote").textContent="Reduced motion: use scrub or Guide. No automatic playback.";}
     updateGuide();readout();
@@ -5908,11 +6278,27 @@ void main() {
     document.querySelectorAll("[data-lab-page]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.labPage===page)));
     requestAnimationFrame(()=>{updateGuide();render();});
   }
+  $("labSdiControls").onclick = () => {
+    setPage("controls");
+    queueNavigation();
+    $("labSdiMonitor").querySelector("select").focus({preventScroll:true});
+  };
   $("labPlay").onclick=play;
   $("labProgress").oninput=e=>{stop();if(timeline)timeline.progress(Number(e.target.value)/1000);else{state.t=Number(e.target.value)/1000;render();}};
   $("labMode").onchange=e=>{
-    stop();state.mode=e.target.value;state.t=0;timeline?.progress(0);guideIndex=0;guidePart=0;build();updateGuide();
-    $("labPhaseControl").hidden=state.mode!=="sync";$("labFailureControl").hidden=state.mode!=="redundancy";readout();
+    stop();
+    state.mode = e.target.value;
+    panel.dataset.mode = state.mode;
+    const sdi = state.mode === "sdi";
+    state.t = sdi ? quadSdi.snapshot().elapsed / quadSdi.duration : 0;
+    timeline?.progress(state.t,true);
+    guideIndex=0;guidePart=0;
+    $("labPhaseControl").hidden=state.mode!=="sync";
+    $("labFailureControl").hidden=state.mode!=="redundancy";
+    $("labSignalModel").hidden = $("labControlCondition").parentElement.hidden = sdi;
+    $("labSdiMonitor").hidden = $("labSdiControls").hidden = !sdi;
+    $("labProgress").setAttribute("aria-label",sdi ? "Scrub SDI elapsed time" : "Scrub illustrated sequence");
+    build();updateGuide();readout();
   };
   $("labPhase").oninput=e=>{state.phase=Number(e.target.value)/100;$("labPhaseValue").textContent=e.target.value+"%";render();};
   $("labFailure").onclick=()=>{state.failed=!state.failed;$("labFailure").setAttribute("aria-pressed",String(state.failed));$("labFailure").textContent=state.failed?"Restore Path A":"Interrupt Path A";build();};
@@ -5943,20 +6329,31 @@ void main() {
   new ResizeObserver(()=>requestAnimationFrame(render)).observe(stage);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else render();});
   window.addEventListener("beforeprint",stop);
-  window.addEventListener("pagehide",event=>{stop();if(!event.persisted){timeline?.kill();renderer?.dispose();}});
+  window.addEventListener("pagehide",event=>{stop();if(!event.persisted){timeline?.kill();clearModel();renderer?.dispose();}});
   function restoreScenario(route){
     stop();
     const number=(key,fallback,min,max)=>{const raw=route.get(key),value=Number(raw);return raw!==null&&raw.trim()!==""&&Number.isFinite(value)?Math.min(max,Math.max(min,value)):fallback;};
     state.phase=number("phase",.45,0,1);state.failed=route.get("failed")==="true";
     state.angle=number("angle",.65,-100000,100000);state.elevation=number("elevation",.58,.12,1.25);state.radius=number("radius",15,10,23);
     guideIndex=Math.floor(number("guide",0,0,3));
-    const progress=number("progress",0,0,1);
+    const progress=state.mode === "sdi" ? quadSdi.snapshot().elapsed / quadSdi.duration : number("progress",0,0,1);
     if(timeline)timeline.progress(progress);state.t=progress;
     $("labPhase").value=String(state.phase*100);$("labPhaseValue").textContent=Math.round(state.phase*100)+"%";$("labZoom").value=String(state.radius);
     $("labFailure").setAttribute("aria-pressed",String(state.failed));$("labFailure").textContent=state.failed?"Restore Path A":"Interrupt Path A";
     build();updateGuide();render();guidePart=Math.floor(number('guidepart',0,0,10000));
   }
-  window.signalLab={state,stop,render,setPage,restoreScenario,snapshot:()=>({ready,error,drawn,playing:!!timeline&&!timeline.paused(),mode:state.mode,progress:state.t,phase:state.phase,failed:state.failed,angle:state.angle,elevation:state.elevation,radius:state.radius,guide:guideIndex,guidePart,packets:renderer?{a:packetA.visible,b:packetB.visible,output:outputPacket.visible}:null})};
+  function updateSdi(kind) {
+    if (state.mode !== "sdi") return;
+    if (kind !== "settings") {
+      stop();
+      state.t = quadSdi.snapshot().elapsed / quadSdi.duration;
+      timeline?.progress(state.t,true);
+    }
+    render();
+  }
+  quadSdi.mount($("labSdiMonitor"),"Read Edition 042",openQuadSdiEdition);
+  $("labSdiMonitor").querySelector(".sdiOpen").hidden = !facts.some(edition => edition.illustration?.interactive === "quad-sdi");
+  window.signalLab={state,stop,render,setPage,restoreScenario,updateSdi,snapshot:()=>({ready,error,drawn,playing:!!timeline&&!timeline.paused(),mode:state.mode,progress:state.t,phase:state.phase,failed:state.failed,angle:state.angle,elevation:state.elevation,radius:state.radius,guide:guideIndex,guidePart,packets:renderer?{a:packetA.visible,b:packetB.visible,output:outputPacket.visible}:null})};
   init();window.initializeNavigation();
   new ResizeObserver(()=>{if(panel.dataset.page==='guide')updateGuide();}).observe(document.querySelector('.labBody'));
   document.querySelectorAll("[data-lab-page]").forEach(button=>button.addEventListener("click",queueNavigation));
