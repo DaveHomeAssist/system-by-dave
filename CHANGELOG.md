@@ -1,8 +1,9 @@
 # Changelog
 
-## 2026-11-28 | Interactive Edition 042
+## November 28, 2026. Cross-Pollinate installs as an app
 
-- Edition 042 adds a reversible SDI input monitor and a before-and-after story card.
+- Cross-Pollinate can now be installed from the browser. In Chrome on Android, open the menu and choose **Install app** or **Add to Home screen** to get a home screen icon that opens the game full screen.
+- The installed game reopens without a connection after its first visit. Page loads still check the network first, so new puzzles and fixes arrive as before. Saved solves and replays are unchanged.
 
 ## November 28, 2026. Cross-Pollinate challenge grid
 
@@ -492,6 +493,10 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 
 - Add a five-display startup coordinator with stable-identity matching, bounded restoration/readback stages, explicit Millumin routing verification and warm read-only checks.
 - Add same-run crew readiness evidence, deterministic portable packaging and missing-display/changed-ID regression fixtures. Native Studio integration and installation remain pending.
+
+## November 28, 2026: Interactive Edition 042
+
+- Edition 042 adds a reversible SDI input monitor and a before-and-after story card.
 
 ## November 15, 2026: Video Engineering Daily
 
