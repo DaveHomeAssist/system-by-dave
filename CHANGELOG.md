@@ -1,5 +1,9 @@
 # Changelog
 
+## November 28, 2026. AV résumé interaction feedback
+
+- Keeps mobile résumé shortcuts stable, adds opt-in PDF suggestions and a contextual credits link, and gives controls and the mobile proof-card rail immediate feedback.
+
 ## November 28, 2026. AV résumé one page PDF
 
 - Keeps David Robertson’s name within the sidebar on screen and in print. The US Letter PDF includes all résumé sections and omits the website prompts.

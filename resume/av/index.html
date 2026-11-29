@@ -20,6 +20,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="no-referrer">
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    const legacy = saved === null && JSON.parse(localStorage.getItem('avResumeState'));
+    if (saved === 'dark' || (legacy && legacy.theme === 'dark')) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch {}
+</script>
 <title>David Robertson — Video &amp; Lighting Technician</title>
 <link rel="icon" href="../../svg/system_by_dave_logo_rust.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/sbd-public-nav.css">
@@ -75,10 +84,11 @@
     --action-bg: var(--gold);
     --action-text: #13110d;
     --surface-muted: rgba(138, 104, 24, 0.04);
-    --motion-fast: 120ms;
-    --motion-press: 90ms;
-    --motion-emphasis: 180ms;
-    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-hover: 100ms;
+    --motion-press: 70ms;
+    --motion-release: 110ms;
+    --motion-feedback: 120ms;
+    --error-ink: #9a312d;
     color-scheme: light dark;
   }
 
@@ -87,6 +97,7 @@
     --bg: #1a1a1a;
     --black: #0a0a0a;
     --white: #f0ece4;
+    --error-ink: #ff9f93;
     --cream: #d8d2c6;
     --gold: #d4a843;
     --gold-dim: #c49a38;
@@ -274,9 +285,14 @@
     border-bottom: 1px solid transparent;
   }
 
-  .contact-list a:hover,
   .contact-list a:focus-visible {
     border-bottom-color: var(--gold);
+  }
+
+  @media (hover: hover) {
+    .contact-list a:hover {
+      border-bottom-color: var(--gold);
+    }
   }
 
   .contact-list .label {
@@ -478,12 +494,6 @@
     letter-spacing: 0.4px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
     border: 1px solid transparent;
-    transition:
-      transform var(--motion-fast) var(--ease-standard),
-      background-color var(--motion-fast) ease-out,
-      border-color var(--motion-fast) ease-out,
-      color var(--motion-fast) ease-out,
-      box-shadow var(--motion-fast) ease-out;
   }
 
   .cta-link.secondary {
@@ -496,65 +506,6 @@
   button.cta-link {
     font-family: inherit;
     cursor: pointer;
-  }
-
-  .cta-link:hover,
-  .cta-link:focus-visible {
-    transform: translateY(-1px);
-  }
-
-  .cta-link:not(.secondary):hover,
-  .cta-link:not(.secondary):focus-visible {
-    background: color-mix(in srgb, var(--action-bg) 88%, var(--white) 12%);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
-  }
-
-  .cta-link.secondary:hover,
-  .cta-link.secondary:focus-visible {
-    background: var(--surface-muted);
-    border-color: var(--tag-hl-border);
-  }
-
-  .cta-link:active {
-    transform: scale(0.98);
-  }
-
-  .cta-link.is-likely {
-    border-color: var(--tag-hl-border);
-    box-shadow: 0 0 0 1px var(--tag-hl-border), 0 14px 28px rgba(0, 0, 0, 0.16);
-  }
-
-  .cta-link.secondary.is-likely {
-    background: var(--tag-hl-bg);
-  }
-
-  .next-step-hint,
-  .interaction-feedback {
-    margin-top: 12px;
-    font-size: 13px;
-    line-height: 1.5;
-    min-height: 1.5em;
-  }
-
-  .next-step-hint {
-    color: var(--cream);
-  }
-
-  .interaction-feedback {
-    color: var(--gray);
-    transition:
-      color var(--motion-fast) ease-out,
-      transform var(--motion-fast) var(--ease-standard),
-      opacity var(--motion-fast) ease-out;
-  }
-
-  .interaction-feedback.is-success {
-    color: var(--gold);
-    transform: translateY(-1px);
-  }
-
-  .interaction-feedback.is-error {
-    color: #c4554c;
   }
 
   .signal-list {
@@ -600,17 +551,6 @@
     border: 1px solid var(--tag-border);
     background: rgba(0, 0, 0, 0.04);
     backdrop-filter: blur(8px);
-    transition:
-      transform var(--motion-fast) var(--ease-standard),
-      border-color var(--motion-fast) ease-out,
-      background-color var(--motion-fast) ease-out;
-  }
-
-  .proof-card:hover,
-  .proof-card:focus-within {
-    transform: translateY(-1px);
-    border-color: var(--tag-hl-border);
-    background: color-mix(in srgb, var(--surface-muted) 72%, transparent);
   }
 
   .proof-kicker {
@@ -757,16 +697,6 @@
     font-weight: 400;
     padding: 4px 0;
     border-radius: 10px;
-    transition:
-      transform var(--motion-fast) var(--ease-standard),
-      color var(--motion-fast) ease-out,
-      background-color var(--motion-fast) ease-out;
-  }
-
-  .credit-item:hover {
-    transform: translateX(2px);
-    color: var(--white);
-    background: color-mix(in srgb, var(--surface-muted) 68%, transparent);
   }
 
   .credit-item .credit-name {
@@ -840,25 +770,6 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    transition:
-      transform var(--motion-fast) var(--ease-standard),
-      opacity var(--motion-fast) ease-out,
-      border-color var(--motion-fast) ease-out,
-      background-color var(--motion-fast) ease-out;
-  }
-  .theme-toggle:hover {
-    opacity: 0.95;
-    transform: translateY(-1px);
-    border-color: var(--tag-hl-border);
-  }
-
-  .theme-toggle:active {
-    transform: scale(0.98);
-  }
-
-  .theme-toggle.is-likely,
-  .theme-toggle.is-success {
-    border-color: var(--tag-hl-border);
   }
 
   /* ── Focus visible ─────────────────────────────────── */
@@ -869,30 +780,154 @@
 
   .section {
     scroll-margin-top: 24px;
+  }
+
+  .resume-control {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--tag-border);
+    border-radius: 8px;
+    background: var(--black);
+    color: var(--white);
+    font: 600 13px/1.3 'Barlow', sans-serif;
+    cursor: pointer;
+  }
+
+  .credits-shortcut {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .resume-preferences:not([hidden]) {
+    display: grid;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .rail-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .resume-control:disabled,
+  .resume-control[aria-disabled="true"] {
+    opacity: 0.68;
+    cursor: default;
+  }
+
+  .suggestion-badge {
+    visibility: hidden;
+    margin-inline-start: 8px;
+    font-size: 11px;
+    color: var(--gold-dim);
+  }
+
+  [data-suggested] .suggestion-badge { visibility: visible; }
+
+  :is(.cta-link, .mobile-action-link, .theme-toggle, .resume-control, .skills-disclosure summary, .sbd-public-nav a, .sbd-public-nav button) {
     transition:
-      background-color var(--motion-emphasis) ease-out,
-      outline-color var(--motion-emphasis) ease-out;
+      scale var(--motion-release) ease-out,
+      background-color var(--motion-hover) ease-out,
+      border-color var(--motion-hover) ease-out,
+      outline-color var(--motion-feedback) ease-out;
   }
 
-  .section.is-targeted {
-    background: color-mix(in srgb, var(--surface-muted) 88%, transparent);
-    outline: 1px solid var(--tag-hl-border);
-    border-radius: 14px;
+  @media (hover: hover) {
+    :is(.cta-link, .mobile-action-link, .theme-toggle, .resume-control, .skills-disclosure summary):hover:not(:disabled, [aria-disabled="true"]) {
+      background-color: color-mix(in srgb, var(--gold) 13%, var(--black));
+      color: var(--white);
+      border-color: var(--gold);
+    }
   }
 
-  .is-success {
-    box-shadow: 0 0 0 1px var(--tag-hl-border), 0 0 0 6px color-mix(in srgb, var(--tag-hl-bg) 52%, transparent);
+  :is(.cta-link, .mobile-action-link, .theme-toggle, .resume-control, .skills-disclosure summary, .sbd-public-nav a, .sbd-public-nav button):active:not(:disabled, [aria-disabled="true"]) {
+    scale: 0.98;
+    background-color: color-mix(in srgb, var(--gold) 25%, var(--black));
+    color: var(--white);
+    transition-duration: var(--motion-press);
   }
 
-  .is-error {
+  .contact-list a:active,
+  .sbd-site-return a:active {
+    color: var(--gold-dim);
+    text-decoration: underline;
+  }
+
+  :is([data-suggested], [aria-pressed="true"], [data-context-highlight]) {
+    border-color: var(--gold) !important;
+    background-color: var(--tag-hl-bg);
+  }
+
+  .section-title { scroll-margin-top: 84px; }
+
+  .section-title[data-arrived] {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+  }
+
+  [data-feedback-state="success"] {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    animation: interaction-confirm var(--motion-feedback) ease-out;
+  }
+
+  @keyframes interaction-confirm {
+    from { outline-color: transparent; }
+  }
+
+  [data-feedback-state="error"] {
+    outline: 2px solid var(--error-ink);
+    outline-offset: 2px;
     animation: interaction-shake 140ms ease-out;
-    border-color: #c4554c !important;
   }
 
   @keyframes interaction-shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
+    0%, 100% { translate: 0; }
+    25% { translate: -2px; }
+    75% { translate: 2px; }
+  }
+
+  .interaction-feedback {
+    color: var(--gold-dim);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .interaction-feedback:not(:empty) { margin-top: 10px; }
+  .interaction-feedback[data-status="error"] { color: var(--error-ink); }
+
+  .theme-feedback:not(:empty) {
+    position: fixed;
+    top: 64px;
+    right: 16px;
+    z-index: 100;
+    max-width: min(250px, calc(100vw - 32px));
+    padding: 8px 10px;
+    border: 1px solid var(--tag-border);
+    border-radius: 8px;
+    background: var(--black);
+  }
+
+  .mobile-action-bar .interaction-feedback {
+    grid-column: 1 / -1;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    inset-inline: 0;
+  }
+
+  .mobile-action-bar .interaction-feedback:not(:empty) {
+    padding: 8px 10px;
+    border: 1px solid var(--tag-border);
+    border-radius: 8px;
+    background: var(--black);
+  }
+
+  .proof-grid:is([data-dragging="true"], [data-rebounding]) .proof-card {
+    translate: var(--rail-resistance, 0px);
   }
 
   /* ── Mobile ────────────────────────────────────────── */
@@ -910,7 +945,7 @@
 
     body {
       display: block;
-      padding: 0 0 88px;
+      padding: 0 0 calc(96px + env(safe-area-inset-bottom));
     }
 
     .page {
@@ -1014,13 +1049,21 @@
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+    }
+    .proof-grid[data-enhanced] {
+      touch-action: pan-y pinch-zoom;
       cursor: grab;
     }
     .proof-grid::-webkit-scrollbar {
       display: none;
     }
+    .proof-grid[data-dragging="true"],
+    .proof-grid[data-snapping] {
+      scroll-snap-type: none;
+    }
     .proof-grid[data-dragging="true"] {
       cursor: grabbing;
+      user-select: none;
     }
     .proof-card {
       flex: 0 0 84%;
@@ -1082,7 +1125,8 @@
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--gold);
-      display: inline-flex;
+      display: flex;
+      min-height: 44px;
       align-items: center;
       gap: 8px;
     }
@@ -1091,7 +1135,7 @@
       position: fixed;
       left: 12px;
       right: 12px;
-      bottom: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
       z-index: 90;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1129,12 +1173,6 @@
       white-space: normal;
       overflow-wrap: anywhere;
       line-height: 1.15;
-      transition:
-        transform var(--motion-fast) var(--ease-standard),
-        background-color var(--motion-fast) ease-out,
-        border-color var(--motion-fast) ease-out,
-        color var(--motion-fast) ease-out,
-        box-shadow var(--motion-fast) ease-out;
     }
 
     button.mobile-action-link {
@@ -1143,27 +1181,12 @@
       cursor: pointer;
     }
 
-    .mobile-action-link:hover,
-    .mobile-action-link:focus-visible {
-      transform: translateY(-1px);
-    }
-
-    .mobile-action-link:active {
-      transform: scale(0.98);
-    }
-
     .mobile-action-link.secondary {
       background: transparent;
       border: 1px solid var(--tag-border);
       color: var(--white);
     }
 
-    .mobile-action-link.secondary:hover,
-    .mobile-action-link.secondary:focus-visible,
-    .mobile-action-link.is-likely {
-      background: var(--tag-hl-bg);
-      border-color: var(--tag-hl-border);
-    }
   }
 
   /* ── Reduced motion ────────────────────────────────── */
@@ -1171,6 +1194,7 @@
     *, *::before, *::after {
       transition: none !important;
       animation: none !important;
+      scale: none !important;
     }
   }
 
@@ -1199,8 +1223,11 @@
     .theme-toggle,
     .mobile-action-bar,
     .cta-row,
-    .next-step-hint,
-    .interaction-feedback {
+    .interaction-feedback,
+    .theme-feedback,
+    .resume-preferences,
+    .rail-controls,
+    .credits-shortcut {
       display: none !important;
     }
 
@@ -1504,7 +1531,7 @@
     <div class="sidebar-section" id="contact">
       <h2 class="sidebar-section-title">Contact</h2>
       <ul class="contact-list">
-        <li><span class="label">Email</span> <a href="mailto:avbydave@gmail.com?subject=Production%20Inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-action="email">avbydave@gmail.com</a></li>
+        <li><span class="label">Email</span> <a href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email title="Opens an email draft" aria-description="Opens an email draft">avbydave@gmail.com</a></li>
         <li><span class="label">Union</span> IATSE Local 8</li>
         <li><span class="label">Base</span> Philadelphia, PA</li>
       </ul>
@@ -1593,6 +1620,11 @@
     </div>
 
     <div class="union-badge" aria-label="IATSE Local 8 member"><span class="dot" aria-hidden="true"></span> IATSE LOCAL 8</div>
+    <div class="resume-preferences" hidden>
+      <button class="resume-control" type="button" data-remember aria-pressed="false">Remember résumé suggestions</button>
+      <button class="resume-control" type="button" data-clear-suggestions>Clear suggestion history</button>
+      <p class="interaction-feedback" data-preference-feedback role="status"></p>
+    </div>
   </aside>
 
   <!-- RIGHT MAIN -->
@@ -1604,13 +1636,12 @@
         Union stage technician and crew lead with 9+ years of experience operating IMAG, LED walls, projection, switching, and signal systems under show conditions. Trusted by touring leads, house teams, and national event crews to keep video and lighting infrastructure moving cleanly.
       </p>
       <div class="cta-row" aria-label="Primary actions">
-        <a class="cta-link" href="mailto:avbydave@gmail.com?subject=Production%20Inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-action="email">Email David</a>
-        <button class="cta-link secondary" type="button" data-generate-pdf data-action="pdf" title="Opens your browser print dialog to save a PDF">Download Resume PDF</button>
-        <a class="cta-link secondary" href="#experience" data-action="experience" data-target-section="experience">View Experience</a>
+        <a class="cta-link" href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email title="Opens an email draft" aria-description="Opens an email draft">Email David</a>
+        <button class="cta-link secondary" type="button" data-generate-pdf title="Opens your browser print dialog to save a PDF">Download Resume PDF<span class="suggestion-badge" aria-hidden="true">Suggested</span></button>
+        <a class="cta-link secondary" href="#experience" data-target-section="experience">View Experience</a>
         <a class="cta-link secondary" href="../">Systems Resume · infrastructure &amp; software</a>
       </div>
-      <p class="next-step-hint" data-next-step></p>
-      <p class="interaction-feedback" data-feedback aria-live="polite"></p>
+      <p class="interaction-feedback" data-feedback role="status"></p>
       <ul class="signal-list" aria-label="At a glance">
         <li class="signal-pill is-likely"><strong>IATSE Local 8</strong></li>
         <li class="signal-pill is-likely"><strong>Philadelphia Based</strong></li>
@@ -1618,7 +1649,7 @@
         <li class="signal-pill"><strong>Touring Integration</strong></li>
         <li class="signal-pill"><strong>Broadcast + Corporate</strong></li>
       </ul>
-      <div class="proof-grid" aria-label="Selection highlights" data-drag-rail>
+      <div class="proof-grid" id="proof-rail" aria-label="Résumé highlights" data-drag-rail>
         <article class="proof-card">
           <p class="proof-kicker">Experience</p>
           <p class="proof-value">9+ Years</p>
@@ -1635,6 +1666,11 @@
           <p class="proof-copy">The Mann Center, Wells Fargo Center, NASA / Kennedy Space Center, and nationally televised political events.</p>
         </article>
       </div>
+      <div class="rail-controls" hidden>
+        <button class="resume-control" type="button" data-rail-step="-1" aria-controls="proof-rail">Previous</button>
+        <span data-rail-position role="status">1 of 3</span>
+        <button class="resume-control" type="button" data-rail-step="1" aria-controls="proof-rail">Next</button>
+      </div>
     </section>
 
     <section class="section" id="profile">
@@ -1645,7 +1681,7 @@
     </section>
 
     <section class="section" id="experience">
-      <h2 class="section-title">Experience</h2>
+      <h2 class="section-title" tabindex="-1">Experience</h2>
 
       <article class="job">
         <div class="job-header">
@@ -1688,10 +1724,11 @@
           <li>Managed equipment inventory, fixture maintenance, and venue technical documentation</li>
         </ul>
       </article>
+      <a class="credits-shortcut resume-control" href="#credits" data-target-section="credits">See notable credits</a>
     </section>
 
     <section class="section" id="credits">
-      <h2 class="section-title">Notable Credits</h2>
+      <h2 class="section-title" tabindex="-1">Notable Credits</h2>
       <div class="credits-grid">
         <div class="credit-item venue-highlight">
           <span class="credit-name">The Mann Center</span>
@@ -1728,577 +1765,436 @@
   </main>
 </div>
 <div class="mobile-action-bar" aria-label="Quick actions">
-  <a class="mobile-action-link" href="mailto:avbydave@gmail.com?subject=Production%20Inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-action="email">Email David</a>
-  <button class="mobile-action-link secondary" type="button" data-mobile-secondary data-action="pdf" title="Opens your browser print dialog to save a PDF">Download PDF</button>
+  <p class="interaction-feedback" data-mobile-feedback role="status"></p>
+  <a class="mobile-action-link" href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email title="Opens an email draft" aria-description="Opens an email draft">Email David</a>
+  <button class="mobile-action-link secondary" type="button" data-generate-pdf title="Opens your browser print dialog to save a PDF">Download PDF</button>
 </div>
 <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
   <span class="theme-toggle-icon" aria-hidden="true"></span>
   <span class="theme-toggle-label"></span>
 </button>
+<p class="interaction-feedback theme-feedback" data-theme-feedback role="status"></p>
+<span id="pdf-suggestion" hidden>Suggested based on your previous PDF requests.</span>
 <script>
-  (function () {
-    var STATE_KEY = 'avResumeState';
-    var defaultState = {
-      theme: 'light',
-      preferredCta: 'email',
-      lastSection: 'hero',
-      skillsExpanded: false,
-      counts: {
-        email: 0,
-        pdf: 0,
-        experience: 0,
-        credits: 0
-      }
-    };
-    var root = document.documentElement;
-    var btn = document.querySelector('.theme-toggle');
-    var icon = btn.querySelector('.theme-toggle-icon');
-    var label = btn.querySelector('.theme-toggle-label');
-    var feedback = document.querySelector('[data-feedback]');
-    var nextStep = document.querySelector('[data-next-step]');
-    var disclosures = document.querySelectorAll('[data-mobile-collapsed]');
-    var pdfButtons = document.querySelectorAll('[data-generate-pdf]');
-    var emailLinks = document.querySelectorAll('a[data-action="email"]');
-    var targetLinks = document.querySelectorAll('[data-target-section]');
-    var ctaActions = document.querySelectorAll('.cta-row [data-action]');
-    var mobileSecondary = document.querySelector('[data-mobile-secondary]');
-    var dragRails = document.querySelectorAll('[data-drag-rail]');
-    var originalTitle = document.title;
-    var feedbackTimer = 0;
-    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var state = loadState();
-    var storedTheme = readValue('theme');
-    if (storedTheme === 'dark' || (!storedTheme && state.theme === 'dark')) {
-      root.setAttribute('data-theme', 'dark');
-    }
+  (() => {
+    const key = 'avResumeState:v2';
+    const legacyKey = 'avResumeState';
+    const retention = 30 * 24 * 60 * 60 * 1000;
+    const root = document.documentElement;
+    const mobile = matchMedia('(max-width: 680px)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const pdfButtons = document.querySelectorAll('[data-generate-pdf]');
+    const remember = document.querySelector('[data-remember]');
+    const clearSuggestions = document.querySelector('[data-clear-suggestions]');
+    const preferenceFeedback = document.querySelector('[data-preference-feedback]');
+    const themeToggle = document.querySelector('.theme-toggle');
+    const themeFeedback = document.querySelector('[data-theme-feedback]');
+    const pageFeedback = document.querySelector('[data-feedback]');
+    const mobileFeedback = document.querySelector('[data-mobile-feedback]');
+    const skills = document.querySelector('[data-mobile-collapsed]');
+    const experience = document.querySelector('#experience');
+    const creditsShortcut = experience.querySelector('.credits-shortcut');
+    const feedbackTimers = new WeakMap();
 
-    function cloneDefaults() {
-      return JSON.parse(JSON.stringify(defaultState));
-    }
-
-    function readValue(key) {
+    function readRecord(storageKey) {
       try {
-        return localStorage.getItem(key);
-      } catch (error) {
+        return JSON.parse(localStorage.getItem(storageKey));
+      } catch {
         return null;
       }
     }
 
-    function writeValue(key, value) {
+    function write(storageKey, value) {
       try {
-        localStorage.setItem(key, value);
+        localStorage.setItem(storageKey, value);
         return true;
-      } catch (error) {
+      } catch {
         return false;
       }
     }
 
-    function loadState() {
-      var base = cloneDefaults();
-      var raw = readValue(STATE_KEY);
+    function recentRequests(values, now = Date.now()) {
+      if (!Array.isArray(values)) return [];
+      return values.filter(time => Number.isSafeInteger(time) && time > now - retention && time <= now)
+        .sort((a, b) => a - b).slice(-2);
+    }
 
-      if (!raw) {
-        return base;
-      }
+    const stored = readRecord(key);
+    const legacy = readRecord(legacyKey);
+    const state = {
+      skillsExpanded: (stored ?? legacy)?.skillsExpanded === true,
+      rememberSuggestions: stored?.rememberSuggestions === true,
+      pdfRequests: stored?.rememberSuggestions === true ? recentRequests(stored.pdfRequests) : [],
+    };
 
+    function persistPreferences(changes, saved = readRecord(key)) {
+      return write(key, JSON.stringify({
+        skillsExpanded: saved?.skillsExpanded === true,
+        rememberSuggestions: saved?.rememberSuggestions === true,
+        pdfRequests: saved?.rememberSuggestions === true ? recentRequests(saved.pdfRequests) : [],
+        ...changes,
+      }));
+    }
+
+    if (legacy) {
+      let themeMigrated = true;
       try {
-        var parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object') {
-          return base;
+        if (localStorage.getItem('theme') === null && ['light', 'dark'].includes(legacy.theme)) {
+          themeMigrated = write('theme', legacy.theme);
         }
-
-        if (parsed.theme === 'dark') {
-          base.theme = 'dark';
-        }
-
-        if (typeof parsed.preferredCta === 'string') {
-          base.preferredCta = parsed.preferredCta;
-        }
-
-        if (typeof parsed.lastSection === 'string') {
-          base.lastSection = parsed.lastSection;
-        }
-
-        if (typeof parsed.skillsExpanded === 'boolean') {
-          base.skillsExpanded = parsed.skillsExpanded;
-        }
-
-        if (parsed.counts && typeof parsed.counts === 'object') {
-          Object.keys(base.counts).forEach(function (key) {
-            if (typeof parsed.counts[key] === 'number') {
-              base.counts[key] = parsed.counts[key];
-            }
-          });
-        }
-      } catch (error) {
-        return base;
+        if (persistPreferences(state) && themeMigrated) localStorage.removeItem(legacyKey);
+      } catch {
+        // The page remains usable when storage is unavailable.
       }
-
-      return base;
+    } else if (Array.isArray(stored?.pdfRequests) &&
+      (stored.pdfRequests.length !== state.pdfRequests.length ||
+        stored.pdfRequests.some((time, index) => time !== state.pdfRequests[index]))) {
+      persistPreferences({ pdfRequests: state.pdfRequests }, stored);
     }
 
-    function saveState() {
-      state.theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      var savedState = writeValue(STATE_KEY, JSON.stringify(state));
-      var savedTheme = writeValue('theme', state.theme);
-      return savedState && savedTheme;
-    }
-
-    function pulse(element, type) {
-      if (!element) {
-        return;
+    function showFeedback(region, message, status, trigger) {
+      clearTimeout(feedbackTimers.get(region));
+      region.dataset.status = status;
+      region.textContent = message;
+      if (trigger) {
+        clearTimeout(feedbackTimers.get(trigger));
+        trigger.dataset.feedbackState = status;
+        feedbackTimers.set(trigger, setTimeout(() => delete trigger.dataset.feedbackState, 170));
       }
-
-      var className = type === 'error' ? 'is-error' : 'is-success';
-      element.classList.remove('is-success', 'is-error');
-      void element.offsetWidth;
-      element.classList.add(className);
-      window.setTimeout(function () {
-        element.classList.remove(className);
-      }, type === 'error' ? 160 : 180);
-    }
-
-    function showFeedback(message, type) {
-      if (!feedback) {
-        return;
-      }
-
-      feedback.textContent = message || '';
-      feedback.classList.remove('is-success', 'is-error');
-
-      if (type === 'success') {
-        feedback.classList.add('is-success');
-      } else if (type === 'error') {
-        feedback.classList.add('is-error');
-      }
-
-      window.clearTimeout(feedbackTimer);
-      if (message) {
-        feedbackTimer = window.setTimeout(function () {
-          feedback.textContent = '';
-          feedback.classList.remove('is-success', 'is-error');
-        }, 2200);
+      if (status !== 'error') {
+        feedbackTimers.set(region, setTimeout(() => {
+          region.textContent = '';
+        }, 3500));
       }
     }
 
-    function swapLabel(element, nextLabel, timeout) {
-      if (!element) {
-        return;
+    function renderSuggestions(suggested) {
+      remember.setAttribute('aria-pressed', String(state.rememberSuggestions));
+      for (const button of pdfButtons) {
+        button.toggleAttribute('data-suggested', suggested);
+        if (suggested) button.setAttribute('aria-describedby', 'pdf-suggestion');
+        else button.removeAttribute('aria-describedby');
       }
-
-      var original = element.getAttribute('data-default-label');
-      if (!original) {
-        original = element.textContent.trim();
-        element.setAttribute('data-default-label', original);
-      }
-
-      element.textContent = nextLabel;
-
-      window.setTimeout(function () {
-        if (element.getAttribute('data-default-label')) {
-          element.textContent = element.getAttribute('data-default-label');
-        }
-      }, timeout || 1400);
     }
 
-    function restorePdfState() {
+    document.querySelector('.resume-preferences').hidden = false;
+    renderSuggestions(state.pdfRequests.length === 2);
+
+    remember.addEventListener('click', () => {
+      state.rememberSuggestions = !state.rememberSuggestions;
+      if (!state.rememberSuggestions) state.pdfRequests = [];
+      const saved = persistPreferences({ rememberSuggestions: state.rememberSuggestions, pdfRequests: [] });
+      if (!saved) state.rememberSuggestions = false;
+      renderSuggestions(false);
+      showFeedback(preferenceFeedback, saved
+        ? (state.rememberSuggestions ? 'Suggestions will be remembered on this device.' : 'Remembered suggestions turned off.')
+        : 'This browser couldn’t save the suggestion setting.', saved ? 'success' : 'error', remember);
+    });
+
+    clearSuggestions.addEventListener('click', () => {
+      state.pdfRequests = [];
+      const saved = persistPreferences({ pdfRequests: [] });
+      renderSuggestions(false);
+      showFeedback(preferenceFeedback, saved ? 'Suggestion history cleared.' : 'This browser couldn’t clear the saved history.',
+        saved ? 'success' : 'error', clearSuggestions);
+    });
+
+    window.addEventListener('storage', event => {
+      if (event.key !== key && event.key !== null) return;
+      const saved = readRecord(key);
+      state.rememberSuggestions = saved?.rememberSuggestions === true;
+      state.pdfRequests = state.rememberSuggestions ? recentRequests(saved.pdfRequests) : [];
+      const wasSuggested = pdfButtons[0].hasAttribute('data-suggested');
+      renderSuggestions(wasSuggested && state.pdfRequests.length === 2);
+    });
+
+    function syncSkills() {
+      skills.open = !mobile.matches || state.skillsExpanded;
+    }
+
+    syncSkills();
+    mobile.addEventListener('change', syncSkills);
+    skills.querySelector('summary').addEventListener('click', () => {
+      if (!mobile.matches) return;
+      state.skillsExpanded = !skills.open;
+      persistPreferences({ skillsExpanded: state.skillsExpanded });
+    });
+
+    function renderTheme() {
+      const dark = root.dataset.theme === 'dark';
+      themeToggle.querySelector('.theme-toggle-icon').textContent = dark ? '☀' : '☽';
+      themeToggle.querySelector('.theme-toggle-label').textContent = dark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    renderTheme();
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (theme === 'dark') root.dataset.theme = 'dark';
+      else delete root.dataset.theme;
+      renderTheme();
+      const saved = write('theme', theme);
+      showFeedback(themeFeedback, saved ? 'Theme saved.' : 'Theme changed for this visit. Your browser couldn’t save it.',
+        saved ? 'success' : 'error', themeToggle);
+    });
+
+    let reviewingExperience = location.hash === '#experience';
+    let experienceVisible = false;
+    function highlightCredits() {
+      creditsShortcut.toggleAttribute('data-context-highlight', reviewingExperience && experienceVisible);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        experienceVisible = entry.isIntersecting;
+        highlightCredits();
+      }, { rootMargin: '-15% 0px -15% 0px' });
+      observer.observe(experience);
+    }
+
+    window.addEventListener('hashchange', () => {
+      reviewingExperience = location.hash === '#experience';
+      highlightCredits();
+    });
+
+    const arrivalTimers = new WeakMap();
+    for (const link of document.querySelectorAll('[data-target-section]')) {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const sectionId = link.dataset.targetSection;
+        const heading = document.getElementById(sectionId)?.querySelector('h2');
+        if (!heading) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        reviewingExperience = sectionId === 'experience';
+        highlightCredits();
+        heading.scrollIntoView({ behavior: 'instant', block: 'start' });
+        heading.focus({ preventScroll: true });
+        heading.setAttribute('data-arrived', '');
+        clearTimeout(arrivalTimers.get(heading));
+        arrivalTimers.set(heading, setTimeout(() => heading.removeAttribute('data-arrived'), 700));
+      });
+    }
+
+    for (const link of document.querySelectorAll('[data-email]')) {
+      link.addEventListener('click', () => {
+        showFeedback(mobile.matches ? mobileFeedback : pageFeedback, 'Opening a prefilled email draft.', 'success');
+      });
+    }
+
+    const originalTitle = document.title;
+    let openingPrint = false;
+    let restoreTitleTimer;
+
+    function restoreTitle() {
+      clearTimeout(restoreTitleTimer);
       document.title = originalTitle;
-      pdfButtons.forEach(function (button) {
-        var defaultLabel = button.getAttribute('data-default-label');
-        if (defaultLabel) {
-          button.textContent = defaultLabel;
-        }
-      });
-      if (mobileSecondary && mobileSecondary.getAttribute('data-mode') === 'pdf') {
-        var mobileLabel = mobileSecondary.getAttribute('data-default-label');
-        if (mobileLabel) {
-          mobileSecondary.textContent = mobileLabel;
-        }
-      }
-      applyPredictionUI();
     }
 
-    function syncDisclosureState(isMobile) {
-      disclosures.forEach(function (details) {
-        if (isMobile) {
-          if (state.skillsExpanded) {
-            details.setAttribute('open', '');
-          } else {
-            details.removeAttribute('open');
+    window.addEventListener('afterprint', restoreTitle);
+
+    for (const button of pdfButtons) {
+      button.addEventListener('click', () => {
+        if (openingPrint) return;
+        const feedback = button.closest('.mobile-action-bar') ? mobileFeedback : pageFeedback;
+        const showError = () => showFeedback(feedback,
+          'Couldn’t open the print dialog. Try Print from your browser menu.', 'error', button);
+        if (typeof window.print !== 'function') {
+          showError();
+          return;
+        }
+
+        openingPrint = true;
+        showFeedback(feedback, 'Opening print dialog… Choose Save as PDF in your browser.', 'pending');
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          clearTimeout(restoreTitleTimer);
+          document.title = 'David-Robertson-Resume';
+          try {
+            window.print();
+            const saved = state.rememberSuggestions && readRecord(key);
+            if (saved?.rememberSuggestions === true) {
+              const now = Date.now();
+              const requests = recentRequests(saved.pdfRequests, now);
+              requests.push(now);
+              persistPreferences({ pdfRequests: requests.slice(-2) }, saved);
+            }
+            showFeedback(feedback, 'Print requested.', 'success', button);
+            restoreTitleTimer = setTimeout(restoreTitle, 1500);
+          } catch {
+            restoreTitle();
+            showError();
+          } finally {
+            openingPrint = false;
           }
-        } else {
-          details.setAttribute('open', '');
+        }));
+      });
+    }
+
+    function bindRail(rail) {
+      const cards = Array.from(rail.children);
+      const controls = rail.nextElementSibling;
+      const previous = controls.querySelector('[data-rail-step="-1"]');
+      const next = controls.querySelector('[data-rail-step="1"]');
+      const position = controls.querySelector('[data-rail-position]');
+      let offsets = [];
+      let current = 0;
+      let frame = 0;
+      let scrollTimer;
+      let drag;
+
+      function renderPosition(index) {
+        current = index;
+        const label = (index + 1) + ' of ' + cards.length;
+        if (position.textContent !== label) position.textContent = label;
+        previous.setAttribute('aria-disabled', String(index === 0));
+        next.setAttribute('aria-disabled', String(index === cards.length - 1));
+      }
+
+      function measure() {
+        const limit = rail.scrollWidth - rail.clientWidth;
+        const start = cards[0].offsetLeft;
+        offsets = cards.map(card => Math.min(card.offsetLeft - start, limit));
+        controls.hidden = !mobile.matches || limit < 2;
+        rail.toggleAttribute('data-enhanced', !controls.hidden && 'PointerEvent' in window);
+        rail.tabIndex = controls.hidden ? -1 : 0;
+        if (!controls.hidden) renderPosition(nearest());
+      }
+
+      function nearest() {
+        return offsets.reduce((index, left, i) =>
+          Math.abs(left - rail.scrollLeft) < Math.abs(offsets[index] - rail.scrollLeft) ? i : index, 0);
+      }
+
+      function stopSnap() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        rail.removeAttribute('data-snapping');
+      }
+
+      // Evaluate cubic-bezier(0.2, 0.8, 0.2, 1) at the elapsed fraction.
+      function snapEase(progress) {
+        let low = 0;
+        let high = 1;
+        for (let i = 0; i < 10; i++) {
+          const t = (low + high) / 2;
+          const x = 0.6 * (1 - t) * t + t ** 3;
+          if (x < progress) low = t;
+          else high = t;
         }
-      });
-    }
-
-    function updateThemeToggle() {
-      var dark = root.getAttribute('data-theme') === 'dark';
-      icon.textContent = dark ? '\u2600' : '\u263D';
-      label.textContent = dark ? 'Light' : 'Dark';
-      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    }
-
-    function getActionScores() {
-      var scores = {
-        email: 3,
-        pdf: mobileQuery.matches ? 3 : 2,
-        experience: 1,
-        credits: 1
-      };
-
-      Object.keys(state.counts).forEach(function (key) {
-        scores[key] = (scores[key] || 0) + state.counts[key];
-      });
-
-      if (state.lastSection === 'experience') {
-        scores.experience += 2;
+        const t = (low + high) / 2;
+        return 2.4 * (1 - t) ** 2 * t + 3 * (1 - t) * t ** 2 + t ** 3;
       }
 
-      if (state.lastSection === 'credits') {
-        scores.credits += 2;
-      }
-
-      if (scores[state.preferredCta] != null) {
-        scores[state.preferredCta] += 1;
-      }
-
-      return scores;
-    }
-
-    function getTopAction(exclude) {
-      var scores = getActionScores();
-      if (exclude) {
-        delete scores[exclude];
-      }
-
-      return Object.keys(scores).sort(function (a, b) {
-        return scores[b] - scores[a];
-      })[0];
-    }
-
-    function getHintForAction(action) {
-      if (action === 'email') {
-        return 'Staffing now? Email David directly. The subject line is already filled in for a quick handoff.';
-      }
-
-      if (action === 'pdf') {
-        return 'Forwarding this to production or a PM? Download the one-sheet PDF next.';
-      }
-
-      if (action === 'credits') {
-        return 'Need quick credibility signals? Jump straight to the notable credits list.';
-      }
-
-      return 'Need recent role fit fast? Jump straight to the experience section.';
-    }
-
-    function applyPredictionUI() {
-      var likelyAction = getTopAction();
-      var mobileAction = getTopAction('email');
-
-      ctaActions.forEach(function (action) {
-        action.classList.toggle('is-likely', action.getAttribute('data-action') === likelyAction);
-      });
-
-      if (nextStep) {
-        nextStep.textContent = getHintForAction(likelyAction);
-      }
-
-      if (!mobileSecondary) {
-        return;
-      }
-
-      mobileSecondary.classList.remove('is-likely');
-
-      if (mobileAction === 'credits') {
-        mobileSecondary.textContent = 'See Credits';
-        mobileSecondary.setAttribute('data-default-label', 'See Credits');
-        mobileSecondary.setAttribute('data-mode', 'credits');
-        mobileSecondary.setAttribute('data-action', 'credits');
-        mobileSecondary.setAttribute('title', 'Jump to notable credits');
-      } else if (mobileAction === 'experience') {
-        mobileSecondary.textContent = 'View Experience';
-        mobileSecondary.setAttribute('data-default-label', 'View Experience');
-        mobileSecondary.setAttribute('data-mode', 'experience');
-        mobileSecondary.setAttribute('data-action', 'experience');
-        mobileSecondary.setAttribute('title', 'Jump to experience');
-      } else {
-        mobileSecondary.textContent = 'Download PDF';
-        mobileSecondary.setAttribute('data-default-label', 'Download PDF');
-        mobileSecondary.setAttribute('data-mode', 'pdf');
-        mobileSecondary.setAttribute('data-action', 'pdf');
-        mobileSecondary.setAttribute('title', 'Opens your browser print dialog to save a PDF');
-      }
-
-      mobileSecondary.classList.add('is-likely');
-    }
-
-    function recordAction(action) {
-      if (!state.counts[action] && state.counts[action] !== 0) {
-        state.counts[action] = 0;
-      }
-
-      if (state.counts[action] != null) {
-        state.counts[action] += 1;
-      }
-
-      state.preferredCta = action;
-      saveState();
-      applyPredictionUI();
-    }
-
-    function setLastSection(sectionId) {
-      if (!sectionId || state.lastSection === sectionId) {
-        return;
-      }
-
-      state.lastSection = sectionId;
-      saveState();
-      applyPredictionUI();
-    }
-
-    function highlightSection(sectionId) {
-      var section = document.getElementById(sectionId);
-      if (!section) {
-        return false;
-      }
-
-      section.classList.remove('is-targeted');
-      void section.offsetWidth;
-      section.classList.add('is-targeted');
-      window.setTimeout(function () {
-        section.classList.remove('is-targeted');
-      }, 220);
-      return true;
-    }
-
-    function goToSection(sectionId, actionName, trigger) {
-      var section = document.getElementById(sectionId);
-      if (!section) {
-        pulse(trigger, 'error');
-        showFeedback('That section is not available right now.', 'error');
-        return;
-      }
-
-      section.scrollIntoView({
-        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
-        block: 'start'
-      });
-      window.history.replaceState(null, '', '#' + sectionId);
-      highlightSection(sectionId);
-      setLastSection(sectionId);
-      recordAction(actionName || sectionId);
-      pulse(trigger, 'success');
-      showFeedback('Jumped to ' + section.querySelector('h2').textContent + '.', 'success');
-      swapLabel(trigger, sectionId === 'credits' ? 'Opening Credits…' : 'Opening Experience…', 1200);
-    }
-
-    function handlePdfRequest(trigger) {
-      if (typeof window.print !== 'function') {
-        pulse(trigger, 'error');
-        showFeedback('Print is not available in this browser.', 'error');
-        return;
-      }
-
-      document.title = 'David-Robertson-Resume';
-      swapLabel(trigger, 'Opening PDF…', 1500);
-      pdfButtons.forEach(function (button) {
-        if (button !== trigger) {
-          swapLabel(button, 'Opening PDF…', 1500);
-        }
-      });
-
-      if (mobileSecondary && mobileSecondary.getAttribute('data-mode') === 'pdf' && mobileSecondary !== trigger) {
-        swapLabel(mobileSecondary, 'Opening PDF…', 1500);
-      }
-
-      pulse(trigger, 'success');
-      recordAction('pdf');
-      showFeedback('Print dialog opened. Save as PDF to share the one-sheet.', 'success');
-
-      try {
-        window.print();
-        window.setTimeout(restorePdfState, 1500);
-      } catch (error) {
-        restorePdfState();
-        pulse(trigger, 'error');
-        showFeedback('Could not open the print dialog.', 'error');
-      }
-    }
-
-    function bindDragRail(rail) {
-      if (!window.PointerEvent) {
-        return;
-      }
-
-      var dragState = {
-        active: false,
-        startX: 0,
-        startScrollLeft: 0
-      };
-
-      function snapRail() {
-        if (!mobileQuery.matches) {
+      function snap(index, resistance = 0) {
+        stopSnap();
+        clearTimeout(scrollTimer);
+        rail.setAttribute('data-snapping', '');
+        const from = rail.scrollLeft;
+        const to = offsets[index];
+        const finish = () => {
+          rail.scrollLeft = to;
+          rail.style.removeProperty('--rail-resistance');
+          rail.removeAttribute('data-rebounding');
+          stopSnap();
+          renderPosition(index);
+        };
+        if (reducedMotion.matches || (Math.abs(to - from) < 1 && !resistance)) {
+          finish();
           return;
         }
-
-        var cards = rail.querySelectorAll('.proof-card');
-        if (!cards.length) {
-          return;
-        }
-
-        var nearestLeft = 0;
-        var nearestDistance = Infinity;
-
-        cards.forEach(function (card) {
-          var distance = Math.abs(card.offsetLeft - rail.scrollLeft);
-          if (distance < nearestDistance) {
-            nearestDistance = distance;
-            nearestLeft = card.offsetLeft;
+        if (resistance) rail.setAttribute('data-rebounding', '');
+        const start = performance.now();
+        const tick = now => {
+          const progress = (now - start) / 160;
+          if (progress >= 1) {
+            finish();
+            return;
           }
-        });
-
-        rail.scrollTo({
-          left: nearestLeft,
-          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
-        });
+          const eased = snapEase(progress);
+          rail.scrollLeft = from + (to - from) * eased;
+          if (resistance) rail.style.setProperty('--rail-resistance', resistance * (1 - eased) + 'px');
+          frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
       }
 
-      function endDrag() {
-        if (!dragState.active) {
-          return;
-        }
-
-        dragState.active = false;
-        rail.setAttribute('data-dragging', 'false');
-        snapRail();
+      function step(delta) {
+        const target = Math.min(cards.length - 1, Math.max(0, current + delta));
+        if (target !== current) snap(target);
       }
 
-      rail.addEventListener('pointerdown', function (event) {
-        if (!mobileQuery.matches) {
-          return;
-        }
+      previous.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+      rail.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        step(event.key === 'ArrowLeft' ? -1 : 1);
+      });
+      rail.addEventListener('scroll', () => {
+        if (frame || drag?.active || controls.hidden) return;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => renderPosition(nearest()), 100);
+      }, { passive: true });
 
-        if (event.pointerType === 'mouse' && event.button !== 0) {
-          return;
-        }
-
-        dragState.active = true;
-        dragState.startX = event.clientX;
-        dragState.startScrollLeft = rail.scrollLeft;
-        rail.setAttribute('data-dragging', 'true');
-        if (rail.setPointerCapture) {
-          rail.setPointerCapture(event.pointerId);
-        }
+      rail.addEventListener('pointerdown', event => {
+        if (!rail.hasAttribute('data-enhanced') || !event.isPrimary || event.button !== 0) return;
+        // Capture only after horizontal intent, so vertical touch gestures stay native.
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, active: false };
       });
 
-      rail.addEventListener('pointermove', function (event) {
-        if (!dragState.active) {
-          return;
+      rail.addEventListener('pointermove', event => {
+        if (event.pointerId !== drag?.id) return;
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+        if (!drag.active) {
+          if (Math.abs(dy) >= 6 && Math.abs(dy) >= Math.abs(dx)) {
+            drag = undefined;
+            return;
+          }
+          if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(dy)) return;
+          stopSnap();
+          rail.removeAttribute('data-rebounding');
+          drag.active = true;
+          drag.start = rail.scrollLeft;
+          drag.origin = nearest();
+          rail.dataset.dragging = 'true';
+          rail.setPointerCapture(drag.id);
         }
-
-        var delta = event.clientX - dragState.startX;
-        var nextLeft = dragState.startScrollLeft - delta;
-        var maxLeft = rail.scrollWidth - rail.clientWidth;
-
-        if (nextLeft < 0) {
-          nextLeft *= 0.35;
-        } else if (nextLeft > maxLeft) {
-          nextLeft = maxLeft + (nextLeft - maxLeft) * 0.35;
-        }
-
-        rail.scrollLeft = nextLeft;
+        event.preventDefault();
+        const desired = drag.start - dx;
+        const limit = rail.scrollWidth - rail.clientWidth;
+        const clamped = Math.min(limit, Math.max(0, desired));
+        drag.resistance = reducedMotion.matches ? 0 : Math.max(-10, Math.min(10, (clamped - desired) * 0.3));
+        rail.scrollLeft = clamped;
+        rail.style.setProperty('--rail-resistance', drag.resistance + 'px');
       });
+
+      function endDrag(event) {
+        if (event.pointerId !== drag?.id) return;
+        const active = drag;
+        drag = undefined;
+        if (!active.active) return;
+        const target = event.type === 'pointerup' ? nearest() : active.origin;
+        snap(target, active.resistance);
+        rail.removeAttribute('data-dragging');
+      }
 
       rail.addEventListener('pointerup', endDrag);
       rail.addEventListener('pointercancel', endDrag);
-      rail.addEventListener('lostpointercapture', endDrag);
+      rail.addEventListener('lostpointercapture', event => {
+        // Touch implicitly captures on the card before the rail takes capture.
+        if (event.target === rail) endDrag(event);
+      });
+      rail.addEventListener('pointerleave', event => {
+        if (!drag?.active) endDrag(event);
+      });
+
+      measure();
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(rail);
+      else window.addEventListener('resize', measure);
     }
 
-    var mobileQuery = window.matchMedia('(max-width: 680px)');
-    syncDisclosureState(mobileQuery.matches);
-    applyPredictionUI();
-
-    if (mobileQuery.addEventListener) {
-      mobileQuery.addEventListener('change', function (event) {
-        syncDisclosureState(event.matches);
-        applyPredictionUI();
-      });
-    } else if (mobileQuery.addListener) {
-      mobileQuery.addListener(function (event) {
-        syncDisclosureState(event.matches);
-        applyPredictionUI();
-      });
-    }
-
-    disclosures.forEach(function (details) {
-      details.addEventListener('toggle', function () {
-        if (!mobileQuery.matches) {
-          return;
-        }
-
-        state.skillsExpanded = details.open;
-        saveState();
-      });
-    });
-
-    btn.addEventListener('click', function () {
-      var isDark = root.getAttribute('data-theme') === 'dark';
-      if (isDark) {
-        root.removeAttribute('data-theme');
-      } else {
-        root.setAttribute('data-theme', 'dark');
-      }
-
-      if (saveState()) {
-        pulse(btn, 'success');
-        showFeedback('Color preference saved for your next visit.', 'success');
-      } else {
-        pulse(btn, 'error');
-        showFeedback('Theme changed, but the preference could not be saved.', 'error');
-      }
-
-      updateThemeToggle();
-    });
-
-    emailLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        recordAction('email');
-        pulse(link, 'success');
-        showFeedback('Opening your email app with a prefilled subject line.', 'success');
-      });
-    });
-
-    pdfButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        handlePdfRequest(button);
-      });
-    });
-
-    targetLinks.forEach(function (link) {
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-        goToSection(link.getAttribute('data-target-section'), link.getAttribute('data-action'), link);
-      });
-    });
-
-    if (mobileSecondary) {
-      mobileSecondary.addEventListener('click', function () {
-        var mode = mobileSecondary.getAttribute('data-mode') || 'pdf';
-        if (mode === 'pdf') {
-          handlePdfRequest(mobileSecondary);
-        } else {
-          goToSection(mode, mode, mobileSecondary);
-        }
-      });
-    }
-
-    dragRails.forEach(bindDragRail);
-
-    window.addEventListener('afterprint', restorePdfState);
-
-    updateThemeToggle();
+    bindRail(document.querySelector('[data-drag-rail]'));
   })();
 </script>
 </body>
