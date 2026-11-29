@@ -139,6 +139,33 @@ try {
     await fallback.close();
     console.log(`${route}: layout, theme, routing, keyboard, find and print passed`);
   }
+  const resume = await browser.newPage({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const resumeErrors = [];
+  resume.on('pageerror', error => resumeErrors.push(error.message));
+  try {
+    await resume.goto(base + '/resume/av/');
+    await resume.evaluate(() => document.fonts.ready);
+    const rail = resume.locator('#proof-rail');
+    await rail.scrollIntoViewIfNeeded();
+    const bounds = await rail.boundingBox();
+    assert(bounds, 'Proof card rail is visible');
+    const x = bounds.x + bounds.width * 0.8;
+    const y = bounds.y + bounds.height * 0.45;
+    const touch = await resume.context().newCDPSession(resume);
+    // A real touch starts on the card, whose implicit capture the rail takes over.
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (const distance of [12, 50, 100, 175]) {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - distance, y }] });
+    }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await resume.waitForFunction(() => document.querySelector('[data-rail-position]').textContent === '2 of 3');
+    assert.equal(await rail.getAttribute('data-dragging'), null);
+    assert.deepEqual(await resume.locator('.mobile-action-bar :is(a, button)').allTextContents(), ['Email David', 'Download PDF']);
+    assert.deepEqual(resumeErrors, []);
+    console.log('/resume/av/: touch capture, card snap and stable shortcuts passed');
+  } finally {
+    await resume.close();
+  }
   console.log(`Public viewport: ${views} content-page views passed`);
 } finally {
   await browser.close();
