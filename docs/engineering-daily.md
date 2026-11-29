@@ -24,7 +24,7 @@ The parent demos hub uses the existing public subject reader for Daily, Frame sy
 
 The blog gives AV by Dave readers the same edition library, calendar, diagrams and Signal lab at https://avbydave.com/blog/. Pages stages this view from the verified daily snapshot, so the existing authoring command and schedule feed both addresses. Edition data and card bytes are shared. The existing System by Dave archive continues to serve old edition links. Acceptance checks both routes, archive and asset parity, and the standard responsive reader checks.
 
-Use Signal Lab as the baseline for regular editions. Reuse the existing model geometry, camera, playback and controls where they fit the lesson. Directly in the reader, give the user an input they can change and a readout and visual that respond. Show the initial and corrected conditions on the story card with a practical takeaway. The static illustration uses `body` and `caption`, and an existing `alternateBody` comparison remains supported for older lessons. Verify the actual controls and rendered feedback using the keyboard.
+Start regular editions by finding a sourced fact an existing Signal Lab model or AV by Dave demo can show. Reuse its geometry, camera, playback and controls. Add only the settings and readouts the lesson needs, and share their state between the reader and Signal Lab. Directly in the reader, give the user an input they can change and a readout and visual that respond. Show the initial and corrected conditions on the story card with a practical takeaway. The static illustration uses `body` and `caption`, and an existing `alternateBody` comparison remains supported for older lessons. Verify the actual controls and rendered feedback using the keyboard.
 
 The edition reader presents the initial condition, interactive diagram, field check, source and card in one scrollable column. Legacy section links scroll to the relevant content. Calendar remains the default entry.
 
@@ -35,3 +35,7 @@ The lesson needs a format diagnosis that responds to the four actual inputs in t
 The 3D view adds a four-path layout using the Signal Lab equipment, cable, packet, camera, and playback primitives. The receivers and sources are the existing illustrative shapes. No new equipment definition, physical port layout, live device command, or rated latency is introduced under ECP-1.0 revision 1.0. The format check compares rate and pixel mapping with other signal characteristics held constant. See [AJA 12GM Manual v1.16](https://www.aja.com/support/item-download/9586/AJA_12GM_Manual_v1.16.pdf), pages 12 and 15.
 
 Acceptance covers mixed and matched rates, mapping mismatch with matched frame timing, disconnected inputs, restoration across reader and Lab, rendered 3D feedback, keyboard controls, and layout at desktop and phone widths.
+
+### Edition 043 Frame Cadence
+
+The same frame-store scene, camera, and playback controls used for frame synchronization also show rate conversion. The reader and Lab share input rate, conversion mode, and output slot. Start at the repeated picture, step back one slot to see that the picture is unchanged, then turn Frame Rate Off to compare the output. The example uses aligned clocks to illustrate the rate ratio. See [AJA 12GM Manual v1.16, p. 20](https://www.aja.com/support/item-download/9586/AJA_12GM_Manual_v1.16.pdf#page=20).
