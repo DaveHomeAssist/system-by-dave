@@ -2,7 +2,7 @@
 // Page loads go to the network first, so a new puzzle or fix shows up at once. The cached
 // copy is only the fallback when the network is down or slower than `patience`.
 // The build stamps the cache name, so every release installs a fresh worker and cache.
-const CACHE = 'cross-pollinate-ef0312a993bd';
+const CACHE = 'cross-pollinate-75e8de3843c4';
 const BASE = new URL('./', self.location).pathname;
 const PRECACHE = ["", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"].map(path => BASE + path);
 const patience = 6000;

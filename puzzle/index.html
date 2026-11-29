@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Jo/d3gKjcK6KeEz4r2pLQdPROXFHxMQ8sJDZalDHi8='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+MRcIxD8mqww08ugwgvlT+elm2jEHeT2U2LxJO3krXA='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -1325,6 +1325,11 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
   }
 
+  // src/reporting.json
+  var reporting_default = {
+    solveUrl: "https://cross-pollinate-times.systembydave.workers.dev/solve"
+  };
+
   // src/game.ts
   function byId(id) {
     return document.getElementById(id);
@@ -1391,6 +1396,9 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var time = 0;
   var availableKinds = /* @__PURE__ */ new Set();
   var sessionSaves = /* @__PURE__ */ new Map();
+  var playerKey = "cross-pollinate:player";
+  var idleCap = 6e4;
+  var lastAction = Date.now();
   function read(key) {
     if (sessionSaves.has(key)) return sessionSaves.get(key) ?? null;
     try {
@@ -1420,6 +1428,34 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   }
   function save() {
     store(saveKey(), JSON.stringify(garden));
+  }
+  function countTime() {
+    const now = Date.now();
+    if (garden.solved.length < puzzle.slots.length) {
+      garden.ms = (garden.ms ?? 0) + Math.min(Math.max(now - lastAction, 0), idleCap);
+    }
+    lastAction = now;
+  }
+  var solveSeconds = () => Math.max(1, Math.round((garden.ms ?? 0) / 1e3));
+  var solveClock = () => `${Math.floor(solveSeconds() / 60)}:${String(solveSeconds() % 60).padStart(2, "0")}`;
+  function sendTime() {
+    const token = read(playerKey);
+    if (!reporting_default.solveUrl || !token || attempt !== "original" || garden.sent || !garden.ms || garden.solved.length !== puzzle.slots.length) return;
+    const finished = garden;
+    const key = saveKey();
+    const body = JSON.stringify({
+      token,
+      day,
+      grid: challenge ? "challenge" : firstGrid ? "first" : "daily",
+      size: puzzle.size,
+      clues: puzzle.slots.length,
+      seconds: solveSeconds(),
+      hints: garden.hints.length
+    });
+    fetch(reporting_default.solveUrl, { method: "POST", mode: "no-cors", keepalive: true, body }).then(() => {
+      finished.sent = true;
+      store(key, JSON.stringify(finished));
+    }).catch(() => void 0);
   }
   function setTheme(dark) {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -1468,6 +1504,8 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     tiles.style.setProperty("--grid-size", String(puzzle.size));
     document.querySelector("main").dataset.gridSize = String(puzzle.size);
     garden = restore();
+    lastAction = Date.now();
+    sendTime();
     availableKinds = new Set(puzzle.slots.map((item) => plantKind(item.cells.length)));
     byId("plant-collection").style.setProperty("--types", String(availableKinds.size));
     const center = Math.floor(puzzle.soil.length / 2);
@@ -1633,7 +1671,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
     draw();
   }
-  var wonMessage = () => hasChallengeGrid(day) && !challenge ? "Garden complete! Ready for more? Tap the date for the challenge grid." : "Garden complete! Every clue is in bloom.";
+  var wonMessage = () => `Garden complete${garden.ms ? ` in ${solveClock()}` : ""}! ` + (hasChallengeGrid(day) && !challenge ? "Ready for more? Tap the date for the challenge grid." : "Every clue is in bloom.");
   function reportGrowth(count, oldSeeds) {
     const newSeeds = garden.seeds.filter((seed) => activeSeed(puzzle, garden, seed)).length - oldSeeds;
     if (garden.solved.length === puzzle.slots.length) status(wonMessage());
@@ -1651,6 +1689,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const target = editable.includes(focus) ? focus : slot.cells.slice(pos + 1).find((cell) => editable.includes(cell) && !garden.ink[cell]) ?? editable.find((cell) => !garden.ink[cell]) ?? editable[0];
     if (target === void 0) return;
     const oldSeeds = garden.seeds.filter((seed) => activeSeed(puzzle, garden, seed)).length;
+    countTime();
     garden.ink[target] = letter;
     const added = collectBlooms(puzzle, garden);
     if (added || slot.cells.every((cell) => garden.ink[cell])) reportGrowth(added, oldSeeds);
@@ -1659,6 +1698,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const remaining = slot.cells.find((cell) => !locked(puzzle, garden, cell) && !garden.ink[cell]);
     focus = forward ?? remaining ?? target;
     save();
+    sendTime();
     update();
     tileNodes[focus]?.focus({ preventScroll: true });
   }
@@ -1667,6 +1707,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const editable = (cell) => !locked(puzzle, garden, cell);
     const target = editable(focus) && garden.ink[focus] ? focus : slot.cells.slice(0, offset).reverse().find(editable);
     if (target === void 0) return;
+    countTime();
     garden.ink[target] = "";
     focus = target;
     status("");
@@ -1701,6 +1742,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       status("No reachable landing in that direction.");
       return;
     }
+    countTime();
     seed.cell = destination;
     status(`Seed slid to row ${Math.floor(destination / puzzle.size) + 1}, column ${destination % puzzle.size + 1}.`);
     save();
@@ -1710,12 +1752,14 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   function useSeed() {
     const seed = currentSeed();
     if (!seed) return;
+    countTime();
     const hint = plantSeed(puzzle, garden, seed);
     if (!hint) {
       status("There are no unrevealed letters within reach.");
       return;
     }
     save();
+    sendTime();
     choose(hint.target, hint.cell, true);
     if (garden.solved.length === puzzle.slots.length) status(wonMessage());
     else status(`Seed revealed a letter in ${hint.target.number} ${hint.target.direction}.`);
@@ -1816,7 +1860,10 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   directionButtons.forEach((button) => button.addEventListener("click", () => changeDirection(button.dataset.direction)));
   slideButtons.forEach((button) => button.addEventListener("click", () => throwSeed(button.dataset.slide)));
   setTheme(read("cross-pollinate:theme") === "dark");
-  var linkedChallenge = location.hash === "#challenge" ? latestChallengeDate(today) : void 0;
+  var linkParts = location.hash.slice(1).split("&");
+  var playerLink = linkParts.find((part) => part.startsWith("player="))?.slice(7);
+  if (playerLink && /^[0-9a-f]{16,64}$/.test(playerLink)) store(playerKey, playerLink);
+  var linkedChallenge = linkParts.includes("challenge") ? latestChallengeDate(today) : void 0;
   openDay(linkedChallenge ?? day, false, Boolean(linkedChallenge));
   new ResizeObserver(draw).observe(byId("board"));
   var hooks = window;
@@ -1825,6 +1872,8 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     day,
     challenge,
     attempt,
+    seconds: garden.ms ? solveSeconds() : 0,
+    sent: Boolean(garden.sent),
     size: puzzle.size,
     coordinates: "Zero-based cells, row-major from top left",
     grid: garden.ink.map((letter, cell) => puzzle.soil[cell] ? "#" : letter || ".").join("").match(new RegExp(`.{${puzzle.size}}`, "g")),
