@@ -1,5 +1,10 @@
 # Changelog
 
+## November 28, 2026. Cross-Pollinate solve timer
+
+- Cross-Pollinate now times each solve and shows it at the finish, as in "Garden complete in 6:42!". It counts active solving: a pause longer than a minute counts as one minute.
+- A browser opened through a private player link also reports its solve times to a private endpoint. Everyone else sends nothing. Saved solves and replays are unchanged.
+
 ## November 28, 2026. AV résumé interaction feedback
 
 - Keeps mobile résumé shortcuts stable, adds opt-in PDF suggestions and a contextual credits link, and gives controls and the mobile proof-card rail immediate feedback.

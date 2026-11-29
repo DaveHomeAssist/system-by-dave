@@ -6,7 +6,7 @@ playtest preview. The page includes up-front site navigation, a skip link,
 social metadata, and a CSP pinning the inline game script.
 
 The build owner is the Cross-Pollinate repository. The export was built
-from revision `5f6f2664d3b65494f6ffcc444061e26258e24ff2` with
+from revision `f0b7384841976e7e1cdca597659ff26be1889aea` with
 `npm run build -- --system-by-dave`. Copy the whole `dist/system-by-dave/`
 folder into `puzzle/` for updates: `index.html`, `manifest.webmanifest`,
 `sw.js` and `icons/`. Changes to the game or its hosted markup belong in the
@@ -41,3 +41,11 @@ Later on November 28 the challenge grid was replaced with a harder 11 by 11
 grid (71 open squares, 34 clues) after the first was solved in under five
 minutes. It keeps the same picker button and `#challenge` link and saves under
 a new key, so the first challenge solve is not overwritten.
+
+The November 28 solve timer counts active solving time and shows it at the
+finish. Each action adds the gap since the last one, and a gap longer than a
+minute counts as one minute. A browser that opened a private player link also
+reports each first solve (date, grid, size, clue count, seconds and hint
+letters) to one endpoint on `workers.dev`; every other visitor sends nothing.
+The page policy adds `connect-src` for that single origin. Saved attempt keys
+are unchanged.
