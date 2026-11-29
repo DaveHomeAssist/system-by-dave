@@ -2,6 +2,72 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 
+async function checkFrameCadence(browser, url, errors) {
+ for (const [width,height] of [[1440,900],[680,900],[375,812],[320,256]]) {
+  const reducedMotion = width === 1440 ? 'no-preference' : 'reduce';
+  const page = await browser.newPage({viewport:{width,height},reducedMotion});
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(url+'#view=reader&edition=43&section=fact&month=2026-11');
+  const reader = page.locator('#readerCadenceMonitor');
+  const mode = reader.getByRole('combobox',{name:'Frame Rate mode'});
+  const slot = reader.getByRole('slider',{name:'Output frame slot'});
+  const status = reader.getByRole('status');
+  const picture = reader.locator('.cadencePictureId');
+  assert.equal(await slot.inputValue(),'1002');
+  assert.match(await status.textContent(),/REPEATED PICTURE.*F1000/);
+  const markerPosition = await reader.locator('.cadenceMarker').evaluate(node=>node.style.left);
+  await slot.press('ArrowLeft');
+  assert.equal(await slot.inputValue(),'1001');
+  assert.equal(await picture.textContent(),'F1000');
+  assert.equal(await reader.locator('.cadenceMarker').evaluate(node=>node.style.left),markerPosition);
+  await mode.press('ArrowUp');
+  assert.equal(await mode.inputValue(),'off');
+  assert.match(await status.textContent(),/NEXT PICTURE.*F1001/);
+  assert.equal(await reader.locator('.cadenceRate').textContent(),'59.94p output');
+  await reader.getByRole('combobox',{name:'Cadence input rate'}).selectOption('60');
+  await mode.selectOption('fractional');
+  await slot.fill('1000');
+  assert.match(await status.textContent(),/SKIPPED PICTURE.*F1000 is skipped/);
+  await page.reload();
+  assert.equal(await slot.inputValue(),'1000');
+  assert.equal(await mode.inputValue(),'fractional');
+  await reader.getByRole('button',{name:'Open 3D Signal Lab'}).click();
+  await page.waitForFunction(()=>signalLab.snapshot().mode==='cadence' && signalLab.snapshot().drawn>0);
+  assert.match(await page.locator('#labReadout').textContent(),/59.94p.*F1000 is skipped/);
+  await page.locator('#labProgress').press('ArrowRight');
+  assert.match(await page.locator('#labReadout').textContent(),/F1002/);
+  if (reducedMotion === 'reduce') {
+   assert(await page.locator('#labPlay').isDisabled());
+  } else {
+   await page.locator('#labPlay').click();
+   await page.waitForFunction(()=>signalLab.snapshot().progress>.54);
+   await page.locator('#labPlay').click();
+   assert.equal(await page.evaluate(()=>signalLab.snapshot().playing),false);
+  }
+  const lab = page.locator('#labCadenceMonitor');
+  if (!await lab.isVisible()) await page.locator('[data-lab-page="controls"]').click();
+  assert.equal(await lab.getByRole('combobox',{name:'Frame Rate mode'}).inputValue(),'fractional');
+  await lab.getByRole('button',{name:'Reset example'}).click();
+  assert.match(await lab.getByRole('status').textContent(),/REPEATED PICTURE.*F1000/);
+  await lab.getByRole('button',{name:'Read Edition 043'}).click();
+  assert.equal(await slot.inputValue(),'1002');
+  assert.equal(await mode.inputValue(),'integer');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.match(await page.locator('#source a').getAttribute('href'),/aja\.com.*12GM_Manual_v1\.16\.pdf/);
+  const [card] = await Promise.all([
+   page.context().waitForEvent('page'),
+   page.locator('#selectedStory').click()
+  ]);
+  await card.waitForLoadState();
+  assert.match(card.url(),/Edition%20043\.png$/);
+  assert.deepEqual(await card.locator('img').evaluate(async image => {
+   await image.decode();
+   return [image.naturalWidth,image.naturalHeight];
+  }),[1080,1920]);
+  await page.close();
+ }
+}
+
 async function checkQuadSdi(browser,url,errors) {
  const matrix=[[1440,900],[375,812],[320,256]];
  for(const [width,height] of matrix){
@@ -165,6 +231,7 @@ async function checkQuadSdi(browser,url,errors) {
   await page.close();
  }
  await checkQuadSdi(browser,process.env.SDI_BLOG_URL||url,errors);
+ await checkFrameCadence(browser,process.env.SDI_BLOG_URL||url,errors);
  assert.deepEqual(errors,[]);const report={url,browser:browser.version(),views,errors};console.log(JSON.stringify(report));
  if(process.env.EVIDENCE_DIR)require('node:fs').writeFileSync(process.env.EVIDENCE_DIR+'/public-results.json',JSON.stringify(report,null,2));
  await browser.close();

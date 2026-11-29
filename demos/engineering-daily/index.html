@@ -373,24 +373,24 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .sdiMonitor :is(button,input,select):focus-visible {outline:2px solid var(--sdi-accent); outline-offset:2px}
 .sdiMonitor .sdiOpen {border-color:var(--sdi-accent); color:var(--sdi-accent)}
 .sdiMonitor .sdiNote {display:block; color:var(--sdi-muted); font-size:12px; line-height:1.45; margin:10px 0 0}
-.sdiMonitor [hidden], #labSdiMonitor[hidden], #readerSdiMonitor[hidden] {display:none!important}
+.sdiMonitor [hidden], #labSdiMonitor[hidden], #labCadenceMonitor[hidden], #readerSdiMonitor[hidden] {display:none!important}
 .app .reader #editionIllustration[data-monitor="true"] .sdiMonitor {width:100%; margin:0}
 .app .reader #editionIllustration[data-monitor="true"] {padding:0; border:0; background:transparent}
 .app .reader #editionIllustration[data-monitor="true"] > svg[hidden],
 .app .reader #editionIllustration[data-monitor="true"] > figcaption[hidden] {display:none!important}
-#labSdiMonitor {min-width:0; width:100%}
+#labSdiMonitor, #labCadenceMonitor {min-width:0; width:100%}
 #labSdiControls[hidden] {display:none}
-.labShell[data-mode="sdi"] .labControls {
+.labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labControls {
   height:100%; max-width:none; min-height:0; align-self:stretch; align-content:start;
   grid-template-columns:minmax(0,1fr); grid-template-rows:none; overflow:auto; overscroll-behavior:contain;
 }
-.labShell[data-mode="sdi"] .labControlPager {display:none}
-.labShell[data-mode="sdi"] #labCameraControls {display:grid}
-.labShell[data-mode="sdi"] #labCameraControls .controlStep {display:grid; grid-row:auto; margin:0}
-.labShell[data-mode="sdi"] #labCameraControls .buttonRow {display:flex}
-.labShell[data-mode="sdi"] #labCameraControls label {grid-template-columns:minmax(0,1fr)}
-.labShell[data-mode="sdi"] #labCameraControls :is(button,input) {min-height:44px}
-.labShell[data-mode="sdi"] .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto auto}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labControlPager {display:none}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls {display:grid}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls .controlStep {display:grid; grid-row:auto; margin:0}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls .buttonRow {display:flex}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls label {grid-template-columns:minmax(0,1fr)}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls :is(button,input) {min-height:44px}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto auto}
 @media(max-width:480px) {
   .sdiMonitor {padding:9px}
   .sdiScope {padding:7px}
@@ -398,26 +398,56 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
   .app .sdiMonitor .sdiTrace svg {height:21px}
   .sdiInput {padding:4px; column-gap:3px}
   .sdiMonitor select {padding-inline:3px}
-  .labShell[data-mode="sdi"] .labTransport {gap:4px}
-  .labShell[data-mode="sdi"] #labPlay {min-width:44px}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labTransport {gap:4px}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labPlay {min-width:44px}
 }
 @media(min-width:1100px) and (min-height:650px) {
-  .labShell[data-mode="sdi"][data-page="view"] .labBody {grid-template-columns:minmax(0,1fr) minmax(350px,430px)}
-  .labShell[data-mode="sdi"][data-page="view"] .labControls {
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"])[data-page="view"] .labBody {grid-template-columns:minmax(0,1fr) minmax(350px,430px)}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"])[data-page="view"] .labControls {
     display:grid; grid-column:2; grid-row:1; border-inline-start:1px solid var(--line); padding:12px;
   }
-  .labShell[data-mode="sdi"][data-page="view"] .labGuide,
-  .labShell[data-mode="sdi"] .labTransport #labSdiControls {display:none}
-  .labShell[data-mode="sdi"] .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"])[data-page="view"] .labGuide,
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labTransport #labSdiControls {display:none}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto}
 }
 @media(max-height:330px) {
-  .labShell[data-mode="sdi"] #labLegend {display:none}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labLegend {display:none}
 }
 @media print {
   #readerSdiMonitor {display:none}
   .app .reader #editionIllustration[data-monitor="true"] > svg[hidden],
   .app .reader #editionIllustration[data-monitor="true"] > figcaption[hidden] {display:block!important}
 }
+/* Frame cadence uses the reader's existing instrument surfaces and controls. */
+.cadenceScope {
+  padding:8px 10px; min-width:0; border:1px solid var(--sdi-edge);
+  border-radius:5px; background:var(--sdi-well);
+}
+.cadencePicture {
+  position:relative; height:clamp(54px,12cqi,92px); margin:8px 0;
+  overflow:hidden; border:1px solid var(--sdi-edge); border-radius:3px;
+  background:repeating-linear-gradient(90deg,#263e4e 0 1px,transparent 1px 12.5%),#0c1720;
+}
+.cadenceMarker {
+  position:absolute; top:14%; bottom:14%; width:6%; border:2px solid var(--sdi-ok);
+  background:#266250; border-radius:3px;
+}
+.cadenceMonitor[data-ready="false"] .cadenceMarker {background:#6e4a26;border-color:var(--sdi-fault)}
+.cadencePictureId {
+  position:absolute; right:4px; bottom:4px; padding:3px 5px;
+  background:var(--sdi-well); color:var(--sdi-text); font:700 12px var(--mono);
+}
+.cadenceFrames {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.cadenceFrame {
+  display:grid; gap:2px; min-width:0; padding:4px 2px; text-align:center;
+  border:1px solid var(--sdi-edge); border-radius:3px; color:var(--sdi-muted); font:10px/1.3 var(--mono);
+}
+.cadenceFrame strong {font-size:clamp(10px,3.8cqi,14px);color:var(--sdi-text)}
+.cadenceFrame[data-event="repeat"],.cadenceFrame[data-event="drop"] {border-color:var(--sdi-fault)}
+.cadenceFrame[aria-current="step"] {background:#233c4d;outline:1px solid var(--sdi-accent);outline-offset:-1px}
+.cadenceControls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.cadenceControls label {min-width:0;display:grid;gap:4px;color:var(--sdi-muted);font-size:11px}
+@media print {#readerCadenceMonitor {display:none}}
 .dailySkip {position:fixed;top:-100px;left:8px;z-index:100;background:var(--surface);padding:12px;color:var(--ink)}
 .dailySkip:focus {top:8px}
 .appIdentity h1 a {color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -446,7 +476,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     </article>
     <aside class="archive" aria-label="Edition archive"><div class="panelHead"><h2>Edition archive</h2><span id="filterCount" class="count"></span></div><div class="searchRow"><input id="search" type="search" placeholder="Search title, topic or date" aria-label="Search archive"></div><div id="selectionContext" class="selectionContext" hidden><span id="selectionContextText" role="status"></span><button id="revealSelection" type="button">Reveal selected edition</button></div><div class="tableViewport"><table><caption>All editions and story card links</caption><thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Title</th><th scope="col">Card</th></tr></thead><tbody id="list"></tbody></table><p id="emptySearch" class="empty" hidden>No matching editions.</p></div><div class="archiveFooter"><span class="mono" id="tableRange"></span><div class="pagination"><button id="tablePrev" type="button" aria-label="Previous archive page">←</button><span id="tablePage"></span><button id="tableNext" type="button" aria-label="Next archive page">→</button></div></div></aside>
     <section id="signalLab" class="labShell" data-page="view" data-mode="sync" aria-label="Interactive 3D signal lab">
-      <div class="labBar"><select id="labMode" aria-label="Choose engineering model"><option value="sync">Frame synchronization</option><option value="redundancy">Redundant packet paths</option><option value="sdi">Quad-link SDI</option></select><nav class="labTabs" aria-label="Signal lab panels"><button type="button" data-lab-page="view" aria-pressed="true">3D view</button><button type="button" data-lab-page="controls" aria-pressed="false">Controls</button><button type="button" data-lab-page="guide" aria-pressed="false">Guide</button></nav></div>
+      <div class="labBar"><select id="labMode" aria-label="Choose engineering model"><option value="sync">Frame synchronization</option><option value="redundancy">Redundant packet paths</option><option value="sdi">Quad-link SDI</option><option value="cadence">59.94p and 60p cadence</option></select><nav class="labTabs" aria-label="Signal lab panels"><button type="button" data-lab-page="view" aria-pressed="true">3D view</button><button type="button" data-lab-page="controls" aria-pressed="false">Controls</button><button type="button" data-lab-page="guide" aria-pressed="false">Guide</button></nav></div>
       <div class="labBody">
         <section class="labView" aria-label="3D model and playback">
           <div class="labReadout"><strong id="labReadout"></strong><span class="labBadge">Interactive engineering model</span><span id="labLegend"></span></div>
@@ -459,6 +489,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
         <section class="labControls" aria-label="Model and camera controls">
           <div class="labControlFeedback"><strong id="labControlCondition"></strong><p id="labControlOutcome"></p></div>
           <div id="labSdiMonitor" hidden></div>
+          <div id="labCadenceMonitor" hidden></div>
           <fieldset id="labSignalModel"><legend>Signal model</legend><label id="labPhaseControl">Input phase <span id="labPhaseValue">45%</span><input id="labPhase" type="range" min="0" max="100" value="45" aria-label="Input phase in the illustrative reference interval"></label><div id="labFailureControl" hidden><button id="labFailure" type="button" aria-pressed="false">Interrupt Path A</button></div><button id="labReset" type="button">Reset sequence</button><p id="labMotionNote">Slowed illustration. Distances and timing are not to scale.</p></fieldset>
           <fieldset id="labCameraControls"><legend>Camera</legend><div class="buttonRow"><button id="labOrbitLeft" type="button" aria-label="Orbit left">Orbit ←</button><button id="labOrbitRight" type="button" aria-label="Orbit right">Orbit →</button></div><label>Zoom<input id="labZoom" type="range" min="10" max="23" value="15" aria-label="Camera distance"></label><button id="labCameraReset" type="button">Reset camera</button><p>Full horizontal orbit. No device settings are changed.</p></fieldset>
         </section>
@@ -497,8 +528,47 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <template id="sdiTraceTemplate">
   <div class="sdiTrace" aria-hidden="true"><span></span><svg viewBox="0 0 320 28" preserveAspectRatio="none"><path></path></svg><span></span></div>
 </template>
+<template id="cadenceMonitorTemplate">
+  <div class="sdiMonitor cadenceMonitor">
+    <header><h3>Frame cadence</h3><span class="sdiEyebrow">SLOWED ILLUSTRATION</span></header>
+    <div class="sdiReceiver" role="status"><strong></strong><p></p></div>
+    <div class="cadenceScope" role="group" aria-label="Output picture and neighboring frame slots">
+      <div class="sdiScopeHead"><strong>OUTPUT PICTURE</strong><span class="cadenceRate"></span></div>
+      <div class="cadencePicture" aria-hidden="true"><span class="cadenceMarker"></span><span class="cadencePictureId"></span></div>
+      <div class="sdiScopeHead"><span>Slot number above picture ID</span></div>
+      <div class="cadenceFrames" aria-label="Output slots and the input pictures they show"></div>
+      <label class="sdiTime"><span>Scrub output slot</span><output aria-hidden="true"></output><input type="range" step="1" aria-label="Output frame slot"></label>
+    </div>
+    <div class="cadenceControls">
+      <label>Input rate<select aria-label="Cadence input rate"><option value="59.94">59.94p</option><option value="60">60p</option></select></label>
+      <label>Frame Rate mode<select aria-label="Frame Rate mode"><option value="off">Off</option><option value="integer">Integer</option><option value="fractional">Fractional</option></select></label>
+    </div>
+    <footer><button type="button" class="sdiReset">Reset example</button><button type="button" class="sdiOpen"></button></footer>
+    <p class="sdiNote">Move one slot at a time. When the same picture fills two slots, the marker holds still. Try Frame Rate Off to see a new picture in every slot.</p>
+  </div>
+</template>
 <script id="archive-data" type="application/json">
 [
+  {
+    "id": 43,
+    "date": "2026-11-29",
+    "track": "Resolution, frame rates, bandwidth, and compression",
+    "trackShort": "Bandwidth",
+    "title": "59.94p to 60p repeats a frame",
+    "fact": "In Integer mode, the AJA 12GM converts a supported 59.94p input to 60p by periodically repeating one complete picture.",
+    "why": "A moving object can pause for one output frame while the SDI signal stays locked. The converter needs 1,001 output slots for every 1,000 input pictures at these two rates.",
+    "takeaway": "Compare the detected input and output frame rates in Mini-Config. If the downstream chain accepts the input rate, turn Frame Rate Off and confirm the output follows it.",
+    "sourceLabel": "AJA 12GM Mini-Converter Manual v1.16, p. 20, Frame Rate",
+    "sourceUrl": "https://www.aja.com/support/item-download/9586/AJA_12GM_Manual_v1.16.pdf",
+    "basis": "Manufacturer documentation",
+    "current": true,
+    "illustration": {
+      "caption": "The 60p output has one extra slot for every 1,000 input pictures. One input picture fills two consecutive output slots.",
+      "body": "<rect width=\"240\" height=\"400\" rx=\"8\" fill=\"#101d25\"/><text x=\"14\" y=\"32\" fill=\"#8be9f6\" font-size=\"15\">CADENCE MONITOR</text><text x=\"14\" y=\"68\" fill=\"#e9f6fa\" font-size=\"15\">OFF / 59.94p</text><rect x=\"14\" y=\"82\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M21 102h23\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"18\" y=\"122\" fill=\"#9bf6cb\" font-size=\"15\">F999</text><rect x=\"67\" y=\"82\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M74 102h8\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"71\" y=\"122\" fill=\"#9bf6cb\" font-size=\"15\">F1000</text><rect x=\"120\" y=\"82\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M127 102h13\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"124\" y=\"122\" fill=\"#9bf6cb\" font-size=\"15\">F1001</text><rect x=\"173\" y=\"82\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M180 102h18\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"177\" y=\"122\" fill=\"#9bf6cb\" font-size=\"15\">F1002</text><text x=\"14\" y=\"159\" fill=\"#b8cbd4\" font-size=\"15\">New picture each slot</text><text x=\"14\" y=\"213\" fill=\"#e9f6fa\" font-size=\"15\">INTEGER / 60p</text><rect x=\"14\" y=\"230\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M21 250h18\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"18\" y=\"270\" fill=\"#9bf6cb\" font-size=\"15\">F998</text><rect x=\"67\" y=\"230\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M74 250h23\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"71\" y=\"270\" fill=\"#9bf6cb\" font-size=\"15\">F999</text><rect x=\"120\" y=\"230\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffbf78\"/><path d=\"M127 250h8\" fill=\"none\" stroke=\"#ffbf78\" stroke-width=\"3\"/><text x=\"124\" y=\"270\" fill=\"#ffbf78\" font-size=\"15\">F1000</text><rect x=\"173\" y=\"230\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffbf78\"/><path d=\"M180 250h8\" fill=\"none\" stroke=\"#ffbf78\" stroke-width=\"3\"/><text x=\"177\" y=\"270\" fill=\"#ffbf78\" font-size=\"15\">F1000</text><text x=\"14\" y=\"307\" fill=\"#ffbf78\" font-size=\"15\">F1000 shown twice</text><text x=\"14\" y=\"372\" fill=\"#b8cbd4\" font-size=\"15\">Illustrative picture IDs</text>",
+      "viewBox": "0 0 240 400",
+      "interactive": "frame-cadence"
+    }
+  },
   {
     "id": 42,
     "date": "2026-11-28",
@@ -511,7 +581,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "AJA 12GM Manual v1.16, Input SDI and Input Details, pp. 12 and 15",
     "sourceUrl": "https://www.aja.com/support/item-download/9586/AJA_12GM_Manual_v1.16.pdf",
     "basis": "Manufacturer documentation",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 270",
       "body": "<rect width=\"240\" height=\"270\" rx=\"8\" fill=\"#101d25\"/><text x=\"14\" y=\"27\" fill=\"#8be9f6\" font-size=\"15\">12GM INPUT MONITOR</text><rect x=\"12\" y=\"45\" width=\"216\" height=\"34\" rx=\"3\" fill=\"#21333e\"/><path d=\"M65 26h12V12h12v14h12V12h12v14h12V12h10\" transform=\"translate(0 45)\" stroke=\"#9bf6cb\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"20\" y=\"68\" fill=\"#e9f6fa\" font-size=\"15\">SDI 1</text><text x=\"148\" y=\"68\" fill=\"#9bf6cb\" font-size=\"15\">59.94p</text><rect x=\"12\" y=\"84\" width=\"216\" height=\"34\" rx=\"3\" fill=\"#21333e\"/><path d=\"M65 26h12V12h12v14h12V12h12v14h12V12h10\" transform=\"translate(0 84)\" stroke=\"#9bf6cb\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"20\" y=\"107\" fill=\"#e9f6fa\" font-size=\"15\">SDI 2</text><text x=\"148\" y=\"107\" fill=\"#9bf6cb\" font-size=\"15\">59.94p</text><rect x=\"12\" y=\"123\" width=\"216\" height=\"34\" rx=\"3\" fill=\"#21333e\"/><path d=\"M65 26h12V12h12v14h12V12h12v14h12V12h10\" transform=\"translate(0 123)\" stroke=\"#9bf6cb\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"20\" y=\"146\" fill=\"#e9f6fa\" font-size=\"15\">SDI 3</text><text x=\"148\" y=\"146\" fill=\"#9bf6cb\" font-size=\"15\">59.94p</text><rect x=\"12\" y=\"162\" width=\"216\" height=\"34\" rx=\"3\" fill=\"#21333e\"/><path d=\"M65 26h8V12h10v14h10V12h10v14h10V12h10v14h12\" transform=\"translate(0 162)\" stroke=\"#ffbf78\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"20\" y=\"185\" fill=\"#e9f6fa\" font-size=\"15\">SDI 4</text><text x=\"148\" y=\"185\" fill=\"#ffbf78\" font-size=\"15\">60p</text><text x=\"14\" y=\"225\" fill=\"#ffbf78\" font-size=\"15\">RATE CHECK: MISMATCH</text><text x=\"14\" y=\"251\" fill=\"#b8cbd4\" font-size=\"15\">Illustrative traces</text>",
@@ -1540,28 +1610,149 @@ const quadSdi = (() => {
     snapshot:()=>({elapsed,inputs:inputs.map(input=>({...input})),...result})};
 })();
 
-function openQuadSdiLab() {
+function openLabModel(name) {
   const mode = document.getElementById("labMode");
-  if (mode.value !== "sdi") {
-    mode.value = "sdi";
+  if (mode.value !== name) {
+    mode.value = name;
     mode.dispatchEvent(new Event("change"));
   }
   window.signalLab.setPage("view");
   showWorkspace("lab");
   document.getElementById("labStage").focus({preventScroll:true});
 }
-function openQuadSdiEdition() {
-  const edition = facts.find(fact => fact.illustration?.interactive === "quad-sdi");
+function openModelEdition(scenario) {
+  const edition = facts.find(fact => fact.illustration?.interactive === scenario);
   if (!edition) return;
   display(edition);
   setReaderTab("fact");
   showWorkspace("reader");
   document.getElementById("title").focus({preventScroll:true});
 }
+const frameCadence = (() => {
+  const firstSlot = 997;
+  const lastSlot = 1005;
+  const example = {input:"59.94", mode:"integer", slot:1002};
+  const inputs = ["59.94","60"];
+  const modes = ["off","integer","fractional"];
+  const views = new Map();
+  let settings = {...example};
+
+  function sequence() {
+    const {input,mode,slot} = settings;
+    const toInteger = input === "59.94" && mode === "integer";
+    const toFractional = input === "60" && mode === "fractional";
+    // Sample aligned clocks at the exact rate ratio. Frame positions are illustrative.
+    const pictureAt = toInteger ? n => Math.floor(n*1000/1001)
+      : toFractional ? n => Math.floor(n*1001/1000) : n => n;
+    const eventAt = n => {
+      const step = pictureAt(n) - pictureAt(n-1);
+      return step === 0 ? "repeat" : step > 1 ? "drop" : "next";
+    };
+    const picture = pictureAt(slot);
+    const event = eventAt(slot);
+    const output = toInteger ? "60" : toFractional ? "59.94" : input;
+    const detail = event === "repeat" ? "F" + picture + " fills two output slots in a row."
+      : event === "drop" ? "F" + (picture-1) + " is skipped. Output steps to F" + picture + "."
+      : "This slot shows a new picture, F" + picture + ".";
+    return {input,mode,slot,output,picture,event,pictureAt,eventAt,detail,
+      progress:(slot-firstSlot)/(lastSlot-firstSlot)};
+  }
+
+  function render(view, result) {
+    const {root, rate, mode, scrub, cells} = view;
+    rate.value = result.input;
+    mode.value = result.mode;
+    scrub.value = String(result.slot);
+    scrub.setAttribute("aria-valuetext","Slot " + result.slot + ", picture " + result.picture);
+    root.dataset.ready = String(result.event === "next");
+    root.querySelector(".sdiReceiver strong").textContent =
+      result.event === "repeat" ? "REPEATED PICTURE" : result.event === "drop" ? "SKIPPED PICTURE" : "NEXT PICTURE";
+    root.querySelector(".sdiReceiver p").textContent = result.detail;
+    root.querySelector(".cadenceRate").textContent = result.output + "p output";
+    root.querySelector(".cadencePictureId").textContent = "F" + result.picture;
+    root.querySelector(".cadenceMarker").style.left = (8 + ((result.picture-990)%16)*5.2) + "%";
+    cells.forEach((cell,index) => {
+      const slot = result.slot + index - 2;
+      const event = result.eventAt(slot);
+      cell.dataset.event = result.eventAt(slot+1) === "repeat" ? "repeat" : event;
+      cell.firstElementChild.textContent = String(slot);
+      cell.lastElementChild.textContent = "F" + result.pictureAt(slot);
+      if (slot === result.slot) cell.setAttribute("aria-current","step");
+      else cell.removeAttribute("aria-current");
+    });
+    root.querySelector("output").textContent = String(result.slot);
+  }
+
+  function refresh() {
+    const result = sequence();
+    views.forEach(view => render(view,result));
+  }
+
+  function change(next, replace = false) {
+    Object.assign(settings,next);
+    refresh();
+    window.signalLab?.updateCadence();
+    queueNavigation(replace ? "replace" : "push");
+  }
+
+  function mount(host, action, onOpen) {
+    const root = document.getElementById("cadenceMonitorTemplate").content.firstElementChild.cloneNode(true);
+    const rate = root.querySelector('[aria-label="Cadence input rate"]');
+    const mode = root.querySelector('[aria-label="Frame Rate mode"]');
+    const scrub = root.querySelector('input[type="range"]');
+    const frames = root.querySelector(".cadenceFrames");
+    const cells = Array.from({length:5}, () => {
+      const cell = document.createElement("span");
+      cell.className = "cadenceFrame";
+      cell.append(document.createElement("span"),document.createElement("strong"));
+      frames.append(cell);
+      return cell;
+    });
+    const view = {root,rate,mode,scrub,cells};
+    rate.onchange = () => change({input:rate.value});
+    mode.onchange = () => change({mode:mode.value});
+    scrub.min = String(firstSlot);
+    scrub.max = String(lastSlot);
+    scrub.oninput = () => change({slot:Number(scrub.value)},true);
+    root.querySelector(".sdiReset").onclick = () => change(example);
+    const open = root.querySelector(".sdiOpen");
+    open.textContent = action;
+    open.onclick = onOpen;
+    host.replaceChildren(root);
+    views.set(host,view);
+    render(view,sequence());
+  }
+
+  function seek(progress) {
+    const slot = firstSlot + Math.round(progress*(lastSlot-firstSlot));
+    if (slot === settings.slot) return;
+    settings.slot = slot;
+    refresh();
+  }
+
+  function restore(route) {
+    const [input,mode,rawSlot] = (route.get("cadence") || "").split(":");
+    const slot = Number(rawSlot);
+    settings = inputs.includes(input) && modes.includes(mode) && Number.isInteger(slot)
+      && slot >= firstSlot && slot <= lastSlot ? {input,mode,slot} : {...example};
+    refresh();
+  }
+
+  function save(route) {
+    const {input, mode, slot} = settings;
+    if (input !== example.input || mode !== example.mode || slot !== example.slot) {
+      route.set("cadence",[input,mode,slot].join(":"));
+    }
+  }
+
+  return {mount,unmount:host=>views.delete(host),seek,restore,save,snapshot:sequence};
+})();
+
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
       quadSdi.unmount(figure.querySelector("#readerSdiMonitor"));
+      frameCadence.unmount(figure.querySelector("#readerCadenceMonitor"));
       delete figure.dataset.monitor;
       const content = parseIllustration(fact.illustration);
       const drawing = content ? fact.illustration : null;
@@ -1584,11 +1775,13 @@ function openQuadSdiEdition() {
       // Replace immediately: no delayed callbacks can restore an earlier edition.
       figure.replaceChildren(svg, caption);
       const alternate = drawing && parseIllustration({ body: drawing.alternateBody, caption: drawing.alternateCaption });
-      if (drawing?.interactive === "quad-sdi") {
+      if (["quad-sdi","frame-cadence"].includes(drawing?.interactive)) {
         const host = document.createElement("div");
-        host.id = "readerSdiMonitor";
+        const isQuadSdi = drawing.interactive === "quad-sdi";
+        host.id = isQuadSdi ? "readerSdiMonitor" : "readerCadenceMonitor";
         figure.insertBefore(host, caption);
-        quadSdi.mount(host, "Open 3D Signal Lab", openQuadSdiLab);
+        if (isQuadSdi) quadSdi.mount(host, "Open 3D Signal Lab", () => openLabModel("sdi"));
+        else frameCadence.mount(host, "Open 3D Signal Lab", () => openLabModel("cadence"));
         svg.setAttribute("hidden", "");
         caption.hidden = true;
         figure.dataset.monitor = "true";
@@ -1656,6 +1849,7 @@ function navigationHash() {
   if(calendarPage)state.set("daypage",String(calendarPage));
   if(controlPage)state.set("controlpage",String(controlPage));
   quadSdi.save(state);
+  frameCadence.save(state);
   if(window.signalLab) {
     state.set("model",document.getElementById("labMode").value);
     state.set("panel",document.getElementById("signalLab").dataset.page);
@@ -1681,6 +1875,7 @@ function restoreNavigation() {
   restoringNavigation=true;
   const route=new URLSearchParams(location.hash.slice(1));
   quadSdi.restore(route);
+  frameCadence.restore(route);
   controlPage=Math.max(0,Math.min(5,Number.parseInt(route.get('controlpage'),10)||0));
   const month=route.get("month")||"";
   calendarMonth=/^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&Number(month.slice(0,4))>=100?month:(facts.find(f=>String(f.id)===route.get("edition"))||facts[0])?.date.slice(0,7)||newYorkDate().slice(0,7);
@@ -1699,7 +1894,7 @@ function restoreNavigation() {
   renderList();
   setReaderTab(["fact","why","takeaway","diagram","source"].includes(route.get("section"))?route.get("section"):"fact");
   if(window.signalLab) {
-    const mode=["sync","redundancy","sdi"].includes(route.get("model")) ? route.get("model") : "sync";
+    const mode=["sync","redundancy","sdi","cadence"].includes(route.get("model")) ? route.get("model") : "sync";
     const select=document.getElementById("labMode");
     if(select.value!==mode) {select.value=mode;select.dispatchEvent(new Event("change"));}
     signalLab.restoreScenario(route);
@@ -6065,6 +6260,12 @@ void main() {
       ["Select one copy","The receiver uses an available matching copy. One packet 42 leaves the selector. The model does not forward two copies into the output."],
       ["Check the real limits","Hitless reconstruction depends on matching streams and receiver timing limits. Route diversity is a design requirement, not something two colored lines can prove."]
     ],
+    cadence:[
+      ["Two rates, two clocks","The frame store receives 59.94p. Integer mode sends 60p. For every 1,000 input pictures the output has 1,001 slots to fill."],
+      ["Find the repeated picture","Scrub across slots 1001 and 1002. Both output slots show F1000. The position stays the same even though the slot advances."],
+      ["Turn conversion off","In Controls, set Frame Rate mode to Off. The output follows the input and every slot shows a new picture. Try 60p input and Fractional mode to see a skip."],
+      ["Check the detected formats","Compare the input and output formats in Mini-Config. Keep conversion off when the downstream chain accepts the source rate."]
+    ],
     sdi:[
       ["Four links make one picture","The source splits one UHD picture across four 3G-SDI paths. At the receiver, Auto checks that they describe the same signal."],
       ["Find the odd input","In Controls, change any input. The status compares it with the first connected input. A 60p input among 59.94p inputs blocks the format check."],
@@ -6074,8 +6275,14 @@ void main() {
   };
   let guideIndex=0,guidePart=0,guideParts=[], scene, camera, renderer, model, packetA, packetB, outputPacket, reference, labels=[];
   let timeline=null, ready=false, error="", drawn=0;
-  const modelTitles = {sync:"Frame synchronization", redundancy:"Redundant packet paths", sdi:"Quad-link SDI"};
+  const modelTitles = {sync:"Frame synchronization", redundancy:"Redundant packet paths", sdi:"Quad-link SDI", cadence:"59.94p and 60p cadence"};
   const modelTitle = () => modelTitles[state.mode];
+  const frameStoreModel = () => state.mode === "sync" || state.mode === "cadence";
+  function instrumentProgress() {
+    if (state.mode === "sdi") return quadSdi.snapshot().elapsed / quadSdi.duration;
+    if (state.mode === "cadence") return frameCadence.snapshot().progress;
+    return null;
+  }
   const visible=()=>app.dataset.workspace==="lab" && panel.dataset.page==="view" && !document.hidden;
   const fallback=message=>{
     error=message;$("labFallback").hidden=false;$("labFallbackReason").textContent=message;
@@ -6096,17 +6303,23 @@ void main() {
     $("labGuidePrev").disabled=guideIndex===0&&guidePart===0;$("labGuideNext").disabled=guideIndex===3&&guidePart===guideParts.length-1;
     const f = state.mode === "sdi"
       ? facts.find(edition => edition.illustration?.interactive === "quad-sdi")
-      : facts.find(edition => edition.title === (state.mode === "sync" ? "Frame synchronizer latency" : "ST 2022-7 packet redundancy"));
+      : facts.find(edition => state.mode === "cadence"
+        ? edition.illustration?.interactive === "frame-cadence"
+        : edition.title === (state.mode === "sync" ? "Frame synchronizer latency" : "ST 2022-7 packet redundancy"));
     $("labSource").href = f?.sourceUrl || (state.mode === "sdi"
       ? "https://www.aja.com/products/12gm" : "https://www.smpte.org/standards/st2022-7");
     $("labSource").textContent="Reference ↗";
   }
-  function readout(diagnostic = state.mode === "sdi" ? quadSdi.snapshot() : null) {
+  function readout(diagnostic = state.mode === "sdi" ? quadSdi.snapshot() : null,
+    cadence = state.mode === "cadence" ? frameCadence.snapshot() : null) {
     let text;
     if(state.mode==="sync"){
       const arrival=.22+state.phase*.26;
       text=state.t<arrival?"F042: input picture":state.t<.66?"F042: held in frame store":state.t<.96?"F042: released on reference":"F042: output picture";
       $("labLegend").textContent="BLUE: MEDIA · AMBER: TIMING REFERENCE";
+    } else if (cadence) {
+      text = cadence.output + "p · " + cadence.detail;
+      $("labLegend").textContent = "BLUE: INPUT · AMBER: CADENCE CORRECTION";
     } else if (diagnostic) {
       text = diagnostic.title;
       $("labLegend").textContent = "MINT: MATCH · AMBER: MISMATCH · GRAY: NO SIGNAL";
@@ -6114,8 +6327,12 @@ void main() {
       text=state.t<.7?(state.failed?"A interrupted · B copy available":"Packet 42: matching A/B copies"):state.t<.96?"Packet 42: one selected output":"Packet 42: output complete";
       $("labLegend").textContent="BLUE: PATH A · AMBER: PATH B · WHITE: SELECTED COPY";
     }
-    $("labReadout").textContent=text;$("labProgress").value=String(Math.round(state.t*1000));$("labPercent").value = diagnostic ? diagnostic.elapsed.toFixed(1) + " s" : Math.round(state.t*100)+"%";
-    $("labProgress").setAttribute("aria-valuetext",diagnostic ? diagnostic.elapsed.toFixed(1) + " seconds" : $("labPercent").value);
+    if ($("labReadout").textContent !== text) $("labReadout").textContent = text;
+    $("labProgress").value=String(Math.round(state.t*1000));
+    $("labPercent").value = cadence ? String(cadence.slot)
+      : diagnostic ? diagnostic.elapsed.toFixed(1) + " s" : Math.round(state.t*100)+"%";
+    $("labProgress").setAttribute("aria-valuetext",cadence ? "Output slot " + cadence.slot
+      : diagnostic ? diagnostic.elapsed.toFixed(1) + " seconds" : $("labPercent").value);
     $("labControlCondition").textContent=state.mode==="sync"?"Input phase: "+Math.round(state.phase*100)+"% of illustrative interval":"Path A: "+(state.failed?"interrupted":"available")+". Path B: available.";
     $("labControlOutcome").textContent="Illustrated output: "+text;
     $("labModeTitle").textContent=modelTitle();
@@ -6171,7 +6388,7 @@ void main() {
     const dark=document.documentElement.dataset.theme==="dark";
     const grid=new THREE.GridHelper(18,36,dark?0x4b5059:0xa6abb2,dark?0x30343b:0xd8dbe0);grid.position.y=.015;model.add(grid);
     const blue=0x6c9ac6,amber=0xc5a16b,white=0xdde7f1;
-    if(state.mode==="sync"){
+    if(frameStoreModel()){
       equipment("source",-4.5,0,"INPUT");equipment("frame-store",0,0,"FRAME STORE",2.8);equipment("receiver",4.5,0,"OUTPUT");
       pathA=route([point(-4.4,1,0),point(-3,1.3,0),point(-1.3,1.2,0),point(0,1.1,0)],blue);
       pathOut=route([point(0,1.1,0),point(1.4,1.3,0),point(3,1.3,0),point(4.4,1,0)],blue);
@@ -6210,12 +6427,14 @@ void main() {
     if(!renderer)return;
     const distance=state.radius*Math.max(1,1.5/camera.aspect);
     camera.position.set(Math.sin(state.angle)*Math.cos(state.elevation)*distance,Math.sin(state.elevation)*distance,Math.cos(state.angle)*Math.cos(state.elevation)*distance);
-    camera.lookAt(state.mode==="sync"?0:.6,.4,0);
+    camera.lookAt(frameStoreModel()?0:.6,.4,0);
   }
   function render(){
     if (state.mode === "sdi") quadSdi.seek(state.t * quadSdi.duration);
     const diagnostic = state.mode === "sdi" ? quadSdi.snapshot() : null;
-    readout(diagnostic);if(!renderer||!visible())return;
+    if (state.mode === "cadence") frameCadence.seek(state.t);
+    const cadence = state.mode === "cadence" ? frameCadence.snapshot() : null;
+    readout(diagnostic,cadence);if(!renderer||!visible())return;
     const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
     if(renderer.domElement.width!==Math.floor(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);
     camera.aspect=w/h;camera.updateProjectionMatrix();pose();
@@ -6226,6 +6445,14 @@ void main() {
       else if(t<.66)packetA.position.set(0,1.1,0);
       else packetA.position.copy(pathOut.curve.getPoint(Math.min(1,(t-.66)/.3)));
       reference.scale.setScalar(t>=.62&&t<.72?1.5:1);
+    }else if (cadence) {
+      packetA.visible = outputPacket.visible = true;
+      packetB.visible = false;
+      packetA.position.copy(pathA.curve.getPoint((t*8)%1));
+      const repeated = cadence.event === "repeat" || cadence.eventAt(cadence.slot+1) === "repeat";
+      outputPacket.children[0].material.color.setHex(repeated || cadence.event === "drop" ? 0xf0ae60 : 0xdde7f1);
+      outputPacket.position.copy(pathOut.curve.getPoint(.55 + ((cadence.picture-990)%16)*.027));
+      reference.scale.setScalar(1);
     }else if (diagnostic) {
       packetA.visible = packetB.visible = false;
       quadLinks.forEach(({cable,marker,lamp},index) => {
@@ -6247,7 +6474,7 @@ void main() {
       outputPacket.position.copy(pathOut.curve.getPoint(Math.max(0,Math.min(1,(t-.72)/.24))));
       pathA.line.material.color.setHex(state.failed?0x7c6060:0x6c9ac6);
     }
-    labels.forEach(sprite=>{const pixels=state.mode==="sdi" ? Math.min(28,Math.max(10,h*.1)) : stage.clientWidth<500?24:28;const worldHeight=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.distanceTo(sprite.position)*pixels/h;sprite.scale.set(worldHeight*sprite.userData.aspect,worldHeight,1);});
+    labels.forEach(sprite=>{const pixels=(state.mode==="sdi" || state.mode==="cadence") ? Math.min(28,Math.max(10,h*.1)) : stage.clientWidth<500?24:28;const worldHeight=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.distanceTo(sprite.position)*pixels/h;sprite.scale.set(worldHeight*sprite.userData.aspect,worldHeight,1);});
     renderer.render(scene,camera);drawn++;
   }
   function init(){
@@ -6281,7 +6508,8 @@ void main() {
   $("labSdiControls").onclick = () => {
     setPage("controls");
     queueNavigation();
-    $("labSdiMonitor").querySelector("select").focus({preventScroll:true});
+    const monitor = state.mode === "cadence" ? "labCadenceMonitor" : "labSdiMonitor";
+    $(monitor).querySelector("select").focus({preventScroll:true});
   };
   $("labPlay").onclick=play;
   $("labProgress").oninput=e=>{stop();if(timeline)timeline.progress(Number(e.target.value)/1000);else{state.t=Number(e.target.value)/1000;render();}};
@@ -6290,14 +6518,20 @@ void main() {
     state.mode = e.target.value;
     panel.dataset.mode = state.mode;
     const sdi = state.mode === "sdi";
-    state.t = sdi ? quadSdi.snapshot().elapsed / quadSdi.duration : 0;
+    const cadence = state.mode === "cadence";
+    state.t = instrumentProgress() ?? 0;
     timeline?.progress(state.t,true);
     guideIndex=0;guidePart=0;
     $("labPhaseControl").hidden=state.mode!=="sync";
     $("labFailureControl").hidden=state.mode!=="redundancy";
-    $("labSignalModel").hidden = $("labControlCondition").parentElement.hidden = sdi;
-    $("labSdiMonitor").hidden = $("labSdiControls").hidden = !sdi;
-    $("labProgress").setAttribute("aria-label",sdi ? "Scrub SDI elapsed time" : "Scrub illustrated sequence");
+    $("labSignalModel").hidden = $("labControlCondition").parentElement.hidden = sdi || cadence;
+    $("labSdiMonitor").hidden = !sdi;
+    $("labCadenceMonitor").hidden = !cadence;
+    $("labSdiControls").hidden = !(sdi || cadence);
+    $("labSdiControls").textContent = cadence ? "Adjust rates" : "Adjust inputs";
+    $("labProgress").step = cadence ? "125" : "1";
+    $("labProgress").setAttribute("aria-label",cadence ? "Scrub output frame slot"
+      : sdi ? "Scrub SDI elapsed time" : "Scrub illustrated sequence");
     build();updateGuide();readout();
   };
   $("labPhase").oninput=e=>{state.phase=Number(e.target.value)/100;$("labPhaseValue").textContent=e.target.value+"%";render();};
@@ -6336,7 +6570,7 @@ void main() {
     state.phase=number("phase",.45,0,1);state.failed=route.get("failed")==="true";
     state.angle=number("angle",.65,-100000,100000);state.elevation=number("elevation",.58,.12,1.25);state.radius=number("radius",15,10,23);
     guideIndex=Math.floor(number("guide",0,0,3));
-    const progress=state.mode === "sdi" ? quadSdi.snapshot().elapsed / quadSdi.duration : number("progress",0,0,1);
+    const progress=instrumentProgress() ?? number("progress",0,0,1);
     if(timeline)timeline.progress(progress);state.t=progress;
     $("labPhase").value=String(state.phase*100);$("labPhaseValue").textContent=Math.round(state.phase*100)+"%";$("labZoom").value=String(state.radius);
     $("labFailure").setAttribute("aria-pressed",String(state.failed));$("labFailure").textContent=state.failed?"Restore Path A":"Interrupt Path A";
@@ -6351,9 +6585,17 @@ void main() {
     }
     render();
   }
-  quadSdi.mount($("labSdiMonitor"),"Read Edition 042",openQuadSdiEdition);
+  function updateCadence() {
+    if (state.mode !== "cadence") return;
+    stop();
+    state.t = frameCadence.snapshot().progress;
+    timeline?.progress(state.t,true);
+    render();
+  }
+  quadSdi.mount($("labSdiMonitor"),"Read Edition 042",()=>openModelEdition("quad-sdi"));
+  frameCadence.mount($("labCadenceMonitor"),"Read Edition 043",()=>openModelEdition("frame-cadence"));
   $("labSdiMonitor").querySelector(".sdiOpen").hidden = !facts.some(edition => edition.illustration?.interactive === "quad-sdi");
-  window.signalLab={state,stop,render,setPage,restoreScenario,updateSdi,snapshot:()=>({ready,error,drawn,playing:!!timeline&&!timeline.paused(),mode:state.mode,progress:state.t,phase:state.phase,failed:state.failed,angle:state.angle,elevation:state.elevation,radius:state.radius,guide:guideIndex,guidePart,packets:renderer?{a:packetA.visible,b:packetB.visible,output:outputPacket.visible}:null})};
+  window.signalLab={state,stop,render,setPage,restoreScenario,updateSdi,updateCadence,snapshot:()=>({ready,error,drawn,playing:!!timeline&&!timeline.paused(),mode:state.mode,progress:state.t,phase:state.phase,failed:state.failed,angle:state.angle,elevation:state.elevation,radius:state.radius,guide:guideIndex,guidePart,packets:renderer?{a:packetA.visible,b:packetB.visible,output:outputPacket.visible}:null})};
   init();window.initializeNavigation();
   new ResizeObserver(()=>{if(panel.dataset.page==='guide')updateGuide();}).observe(document.querySelector('.labBody'));
   document.querySelectorAll("[data-lab-page]").forEach(button=>button.addEventListener("click",queueNavigation));
