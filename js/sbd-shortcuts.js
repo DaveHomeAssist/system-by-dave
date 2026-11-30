@@ -94,6 +94,12 @@
     return null;
   }
 
+  function findSearchToggle() {
+    var all = document.querySelectorAll('[data-sbd-search-toggle]');
+    for (var i = 0; i < all.length; i++) if (all[i].getClientRects().length) return all[i];
+    return null;
+  }
+
   function labelFor(el) {
     var t = el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || '';
     return t.replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -180,7 +186,7 @@
     });
     section('This page', rows);
     var global = [[['?'], 'Show this list'], [['Esc'], 'Close this list']];
-    if (findSearch()) global.splice(1, 0, [['/'], 'Jump to search']);
+    if (findSearch() || findSearchToggle()) global.splice(1, 0, [['/'], 'Jump to search']);
     section('Everywhere', global);
     list.appendChild(el('p', { class: 'note' }, 'Shortcuts are off while you type in a field. Ctrl, \u2318 and Alt combinations are left to your browser.'));
   }
@@ -225,10 +231,16 @@
       if (nativeBtn) nativeBtn.click(); else open();
     } else if (e.key === '/') {
       var s = findSearch();
-      if (!s) return;
+      if (s) {
+        e.preventDefault();
+        s.focus();
+        if (typeof s.select === 'function') s.select();
+        return;
+      }
+      var toggle = findSearchToggle();
+      if (!toggle) return;
       e.preventDefault();
-      s.focus();
-      if (typeof s.select === 'function') s.select();
+      toggle.click();
     }
   }
 

@@ -438,7 +438,17 @@
     var launcher=actionButton(documentRef,'Apps',STATIC_ICONS.all,options.onAllApps,'sbd-rail-launcher');
     launcher.setAttribute('aria-haspopup','dialog');
     if(options.appsDialogId) launcher.setAttribute('aria-controls',options.appsDialogId);
-    shell.appendChild(launcher);
+    var phoneSearch=documentRef.createElement('button');
+    phoneSearch.type='button';
+    phoneSearch.className='sbd-rail__search-toggle';
+    phoneSearch.setAttribute('data-sbd-search-toggle','');
+    phoneSearch.setAttribute('aria-label','Search tools, panels, guides');
+    phoneSearch.textContent='Search';
+    var phoneBar=documentRef.createElement('div');
+    phoneBar.className='sbd-rail-phonebar';
+    phoneBar.appendChild(launcher);
+    phoneBar.appendChild(phoneSearch);
+    shell.appendChild(phoneBar);
 
     var nav=documentRef.createElement('nav');
     nav.className='sbd-rail';
@@ -462,6 +472,13 @@
     search.appendChild(searchInput);
     search.appendChild(searchHint);
     search.addEventListener('submit',function(event){if(event&&event.preventDefault) event.preventDefault();});
+    var railSearch=documentRef.createElement('button');
+    railSearch.type='button';
+    railSearch.className='sbd-rail__search-toggle sbd-rail__search-toggle--rail';
+    railSearch.setAttribute('data-sbd-search-toggle','');
+    railSearch.setAttribute('aria-label','Search tools, panels, guides');
+    railSearch.textContent='Search';
+    nav.appendChild(railSearch);
     nav.appendChild(search);
     nav.appendChild(searchList);
 
@@ -585,13 +602,25 @@
       searchList.hidden=false;
     }
     searchInput.addEventListener('input',function(){paintSearch(searchInput.value);});
+    function openSearch(source){
+      var narrow=false;
+      try{narrow=!!(root.matchMedia&&root.matchMedia('(max-width: 1439px)').matches);}catch(error){narrow=false;}
+      if(!narrow){searchInput.focus();if(typeof searchInput.select==='function') searchInput.select();return;}
+      if(typeof options.onAllApps==='function') options.onAllApps({currentTarget:source||phoneSearch});
+      setTimeout(function(){
+        var input=documentRef.querySelector('.sbd-rail-dialog__search input');
+        if(input&&typeof input.focus==='function') input.focus();
+      },0);
+    }
+    phoneSearch.addEventListener('click',function(){openSearch(phoneSearch);});
+    railSearch.addEventListener('click',function(){openSearch(railSearch);});
     function slashFocus(event){
       if(!event||event.key!=='/'||event.metaKey||event.ctrlKey||event.altKey) return;
       var target=event.target;
       var tag=target&&target.tagName?String(target.tagName).toLowerCase():'';
       if(tag==='input'||tag==='textarea'||(target&&target.isContentEditable)) return;
       if(event.preventDefault) event.preventDefault();
-      searchInput.focus();
+      openSearch(phoneSearch);
     }
     if(documentRef.addEventListener) documentRef.addEventListener('keydown',slashFocus);
 

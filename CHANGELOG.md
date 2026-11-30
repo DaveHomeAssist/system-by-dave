@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Console search on phones and layout shortcuts
+
+- Press `?` in the console to see the layout keys the menus already use: arrows, Home, End, and Escape.
+- `/` opens search on a phone as well as a desktop. A Search button sits beside Apps, and in the rail when the search field is hidden.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
