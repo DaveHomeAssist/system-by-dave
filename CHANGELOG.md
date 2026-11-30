@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Frame-sync delay caption
+
+- The demos hub frame-sync card now cites the AJA FS4 spec sheet: about 2 frames at low frame rates and 4 frames at high frame rates.
+
 ## November 28, 2026. Cross-Pollinate solve timer
 
 - Cross-Pollinate now times each solve and shows it at the finish, as in "Garden complete in 6:42!". It counts active solving: a pause longer than a minute counts as one minute.
