@@ -1,5 +1,11 @@
 # Changelog
 
+## November 30, 2026. Homepage visual refresh
+
+- Give the homepage one colour per product line (AV green, Prompt Lab blue, Notion red) across card tops, tags, chips, stats and links, with a soft colour wash behind the hero. Copy is unchanged.
+- Rule each section heading with a divider, set the approach as a tinted callout below its own divider, and give the footer a top rule in the reader.
+- Fix three reader display faults: the Featured tab's first desktop page showed only its heading (now three cards on one page), "The approach" label rendered at heading size, and the dark chip fill showed in light mode.
+
 ## November 30, 2026. Matching Tools illustrations
 
 - Use nine illustrations from Dave’s supplied sheet on the remaining Tools cards.
