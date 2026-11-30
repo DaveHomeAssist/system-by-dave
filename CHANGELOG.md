@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Input borders meet the 3:1 boundary
+
+- Text fields, including the Lighting search, use a border of at least 3:1 against the field fill in every AV palette. The console’s dark search no longer reads as a black box.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
