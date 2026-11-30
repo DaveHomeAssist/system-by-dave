@@ -1,5 +1,11 @@
 # Changelog
 
+## November 30, 2026. Rehearsal Capture phone header
+
+- The published page no longer requests `catalog.json` or `source/config.json`.
+- The phone header wraps the breadcrumb so it stays inside a 360px and 390px screen.
+- Appearance events use `rehearsal-capture:themechange`. Earlier `wst.frozen.*` and `projctl.*` theme values are copied into rehearsal-capture keys on read.
+
 ## November 30, 2026. Public equipment labels
 
 - The AV rail handoff that opens housevideo.app is labeled Video operations. Its id, destination and hidden All-apps treatment stay.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-cRE/KOXW9UiUtL5nuAPeBxydQT7sJ8mCsQJh5HVuH7w=' 'sha256-G6auCkzCU5Io/iHBTZ6Au56AQ6h7DtZ9qKSpyiaUPd8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IbZ77Po1UF98hxOpYB7LhpaINQ0UA2sGlrURTsic/nQ=' 'sha256-Y4VHTToRExv9UqNIT+x7FgL6t/riVNCGgoXokahwY3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Rehearsal Capture | AV by Dave">
 <meta name="twitter:description" content="Step through a rehearsal capture cue by cue: photos, MIDI firings and observations, with review marks and notes kept in this browser.">
-<script>// Shared browser preference for the workspace, controller, login and Monitor.
+<script>// Rehearsal Capture appearance, shared with the console. Earlier browser keys are copied forward on read.
 // Loaded before styles so a remembered dark choice does not flash light first.
 (() => {
   if (window.FrozenTheme) return;
@@ -35,8 +35,17 @@
       if (valid(saved)) return saved;
       if (saved === 'white') return 'light';
       if (saved === 'black') return 'dark';
-      const legacy = [localStorage.getItem('wst.frozen.theme.v1'), localStorage.getItem('projctl.monitor.theme.v1'), localStorage.getItem('theme')];
-      try { legacy.unshift(JSON.parse(localStorage.getItem('projctl.ui.v1') || 'null')?.theme); } catch { /* Another preference may still be valid. */ }
+      function carry(nextKey, previousKey) {
+        try {
+          const current = localStorage.getItem(nextKey);
+          if (current != null) return current;
+          const previous = localStorage.getItem(previousKey);
+          if (previous != null) localStorage.setItem(nextKey, previous);
+          return previous;
+        } catch { return null; }
+      }
+      const legacy = [carry('rehearsal-capture.theme.v1', 'wst.frozen.theme.v1'), carry('rehearsal-capture.monitor-theme.v1', 'projctl.monitor.theme.v1'), localStorage.getItem('theme')];
+      try { legacy.unshift(JSON.parse(carry('rehearsal-capture.ui.v1', 'projctl.ui.v1') || 'null')?.theme); } catch { /* Another preference may still be valid. */ }
       return legacy.find(valid) || (legacy.includes('deep-freeze') ? 'dark' : 'light');
     } catch { persisted = false; return 'light'; }
   }
@@ -45,7 +54,7 @@
     document.documentElement.dataset.theme = theme();
     document.documentElement.dataset.themePreference = mode;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme() === 'dark' ? '#0f0f0e' : '#f3f2ec');
-    window.dispatchEvent(new CustomEvent('frozen:themechange', { detail: { mode, theme: theme(), persisted } }));
+    window.dispatchEvent(new CustomEvent('rehearsal-capture:themechange', { detail: { mode, theme: theme(), persisted } }));
   }
   function set(value, { save = true } = {}) {
     if (!valid(value)) return;
@@ -82,7 +91,7 @@
     document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
       set(button.dataset.themeChoice); if (menu?.matches(':popover-open')) { menu.hidePopover(); trigger.focus(); }
     }));
-    window.addEventListener('frozen:themechange', refresh); refresh();
+    window.addEventListener('rehearsal-capture:themechange', refresh); refresh();
   });
 })();
 </script>
@@ -604,6 +613,10 @@ dialog h2 { margin: 0 0 10px; font-size: var(--fs-l); }
 }
 html, body { font-family: var(--font-sans); }
 .brand h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .top, .brand, .brand h1 { min-width: 0; max-width: 100%; }
+  .brand h1 { white-space: normal; overflow-wrap: anywhere; }
+}
 .brand h1 a { color: inherit; }
 .brand h1 a.avd-crumb-home { color: var(--ink); }
 .brand h1 a.avd-crumb-parent { color: var(--ink-muted); font-weight: 600; }
@@ -2519,7 +2532,7 @@ code, kbd { font-family: var(--font-mono); }
   async function autoOpen() {
     if (!/^https?:$/.test(location.protocol)) return;
     try {
-      const catalogResponse = await fetch('catalog.json', { cache: 'no-store' });
+      const catalogResponse = { status: 404, ok: false };
       if (catalogResponse.status !== 404) {
         if (!catalogResponse.ok) throw new Error('catalog.json: HTTP ' + catalogResponse.status);
         S.catalog = FRC.hosted.catalog(await catalogResponse.json(), location.href);
@@ -2535,7 +2548,7 @@ code, kbd { font-family: var(--font-mono); }
         }
         return;
       }
-      const res = await fetch('source/config.json', { cache: 'no-store' });
+      const res = { status: 404, ok: false };
       if (res.status === 404) return; // Optional when using a static server.
       if (!res.ok) throw new Error(`source/config.json: HTTP ${res.status}. Check the local server configuration.`);
       const cfg = await res.json();
@@ -2719,7 +2732,7 @@ code, kbd { font-family: var(--font-mono); }
     const legacyTheme = store.get('frc-theme') || store.get('frozen-review-theme');
     if (!['light', 'dark', 'system', 'white', 'black'].includes(sharedTheme) && ['light', 'dark'].includes(legacyTheme)) window.FrozenTheme.set(legacyTheme);
     paintTheme(window.FrozenTheme.theme);
-    addEventListener('frozen:themechange', event => paintTheme(event.detail.theme));
+    addEventListener('rehearsal-capture:themechange', event => paintTheme(event.detail.theme));
     wireReviewControls();
     $('#theme-btn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
     $('#help-btn').addEventListener('click', () => $('#help-dialog').showModal());
