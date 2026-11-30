@@ -1,0 +1,860 @@
+{
+  "losslessSizePass": {
+    "geometriesBefore": 1609,
+    "geometriesAfter": 344,
+    "texturesBefore": 129,
+    "texturesAfter": 105,
+    "verticesBefore": 246996,
+    "verticesAfter": 222020
+  },
+  "excludedFromExport": {
+    "presentationFloorAndContactShadow": 4,
+    "hiddenInDefaultView": 0,
+    "instancedMeshesExpanded": 6,
+    "instancesExpanded": 1184
+  },
+  "triangles": 208834,
+  "meshes": 1609,
+  "perEntry": {
+    "R01": {
+      "parts": 45,
+      "meshes": 137,
+      "triangles": 44654,
+      "bounds": {
+        "min": [
+          -0.39956,
+          1.036,
+          -0.17922
+        ],
+        "max": [
+          -0.00615,
+          1.326,
+          0.1804
+        ],
+        "size": [
+          0.39341,
+          0.29,
+          0.35963
+        ]
+      }
+    },
+    "R02": {
+      "parts": 12,
+      "meshes": 260,
+      "triangles": 18348,
+      "bounds": {
+        "min": [
+          -0.37784,
+          1.02578,
+          0.10971
+        ],
+        "max": [
+          -0.16915,
+          1.233,
+          0.42771
+        ],
+        "size": [
+          0.20869,
+          0.20722,
+          0.318
+        ]
+      }
+    },
+    "R03": {
+      "parts": 12,
+      "meshes": 48,
+      "triangles": 16034,
+      "bounds": {
+        "min": [
+          -0.45891,
+          1.1253,
+          -0.2946
+        ],
+        "max": [
+          -0.05139,
+          1.574,
+          0.0901
+        ],
+        "size": [
+          0.40752,
+          0.4487,
+          0.3847
+        ]
+      }
+    },
+    "R04": {
+      "parts": 10,
+      "meshes": 86,
+      "triangles": 51818,
+      "bounds": {
+        "min": [
+          -0.51181,
+          0.00524,
+          -0.42771
+        ],
+        "max": [
+          -0.16865,
+          1.2965,
+          -0.14179
+        ],
+        "size": [
+          0.34316,
+          1.29126,
+          0.28593
+        ]
+      }
+    },
+    "R05": {
+      "parts": 15,
+      "meshes": 1013,
+      "triangles": 38082,
+      "bounds": {
+        "min": [
+          0.37872,
+          0,
+          -0.1852
+        ],
+        "max": [
+          0.58902,
+          0.09234,
+          0.1852
+        ],
+        "size": [
+          0.2103,
+          0.09234,
+          0.3704
+        ]
+      }
+    },
+    "R06": {
+      "parts": 6,
+      "meshes": 19,
+      "triangles": 7358,
+      "bounds": {
+        "min": [
+          -0.35005,
+          0.842,
+          -0.11559
+        ],
+        "max": [
+          -0.15865,
+          0.99735,
+          0.05826
+        ],
+        "size": [
+          0.1914,
+          0.15535,
+          0.17384
+        ]
+      }
+    },
+    "R07": {
+      "parts": 1,
+      "meshes": 6,
+      "triangles": 4854,
+      "bounds": {
+        "min": [
+          -0.58902,
+          0,
+          -0.2339
+        ],
+        "max": [
+          0.07872,
+          0.8855,
+          0.34571
+        ],
+        "size": [
+          0.66773,
+          0.8855,
+          0.57961
+        ]
+      }
+    },
+    "R08": {
+      "parts": 1,
+      "meshes": 3,
+      "triangles": 254,
+      "bounds": {
+        "min": [
+          -0.25715,
+          1.0505,
+          0.27271
+        ],
+        "max": [
+          -0.21465,
+          1.103,
+          0.30671
+        ],
+        "size": [
+          0.0425,
+          0.0525,
+          0.034
+        ]
+      }
+    },
+    "R09": {
+      "parts": 1,
+      "meshes": 7,
+      "triangles": 2396,
+      "bounds": {
+        "min": [
+          -0.42296,
+          0.84287,
+          -0.356
+        ],
+        "max": [
+          -0.34655,
+          1.0915,
+          0.20231
+        ],
+        "size": [
+          0.07641,
+          0.24863,
+          0.55832
+        ]
+      }
+    },
+    "R10": {
+      "parts": 3,
+      "meshes": 12,
+      "triangles": 6914,
+      "bounds": {
+        "min": [
+          -0.24385,
+          0.82213,
+          -0.36284
+        ],
+        "max": [
+          -0.05211,
+          1.0525,
+          0.29641
+        ],
+        "size": [
+          0.19174,
+          0.23037,
+          0.65926
+        ]
+      }
+    },
+    "R11": {
+      "parts": 1,
+      "meshes": 4,
+      "triangles": 15480,
+      "bounds": {
+        "min": [
+          -0.38844,
+          0.8633,
+          -0.40878
+        ],
+        "max": [
+          -0.11665,
+          0.9875,
+          -0.04679
+        ],
+        "size": [
+          0.27179,
+          0.1242,
+          0.36199
+        ]
+      }
+    },
+    "R12": {
+      "parts": 4,
+      "meshes": 10,
+      "triangles": 962,
+      "bounds": {
+        "min": [
+          -0.32865,
+          0.9855,
+          -0.22479
+        ],
+        "max": [
+          -0.16015,
+          1.0435,
+          0.16621
+        ],
+        "size": [
+          0.1685,
+          0.058,
+          0.391
+        ]
+      }
+    },
+    "R13": {
+      "parts": 1,
+      "meshes": 4,
+      "triangles": 1680,
+      "bounds": {
+        "min": [
+          -0.57322,
+          0.004,
+          -0.22341
+        ],
+        "max": [
+          0.06292,
+          0.02425,
+          0.32771
+        ],
+        "size": [
+          0.63613,
+          0.02025,
+          0.55112
+        ]
+      }
+    }
+  },
+  "components": {
+    "body": {
+      "meshes": 17,
+      "triangles": 2910
+    },
+    "nd-filter": {
+      "meshes": 2,
+      "triangles": 1872
+    },
+    "body-power": {
+      "meshes": 3,
+      "triangles": 110
+    },
+    "settings-selector": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "settings-wheel": {
+      "meshes": 2,
+      "triangles": 720
+    },
+    "body-menu": {
+      "meshes": 3,
+      "triangles": 1218
+    },
+    "body-back": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "forward-lock": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "body-gain": {
+      "meshes": 3,
+      "triangles": 110
+    },
+    "body-shutter": {
+      "meshes": 3,
+      "triangles": 110
+    },
+    "body-wb": {
+      "meshes": 3,
+      "triangles": 110
+    },
+    "body-f1": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "body-f2": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "body-hfr": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "body-rec": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "body-auto-wb": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "handle": {
+      "meshes": 5,
+      "triangles": 676
+    },
+    "lcd": {
+      "meshes": 12,
+      "triangles": 1262
+    },
+    "door-status": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-speaker": {
+      "meshes": 2,
+      "triangles": 732
+    },
+    "door-channel": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "door-lock": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "door-still": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-hold": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-reset": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-timecode": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-bright": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-iris": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-focus": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-pgm": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-prev": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-play": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-next": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "door-audio1": {
+      "meshes": 3,
+      "triangles": 1218
+    },
+    "door-audio2": {
+      "meshes": 3,
+      "triangles": 1218
+    },
+    "mount": {
+      "meshes": 5,
+      "triangles": 398
+    },
+    "fluid-head": {
+      "meshes": 6,
+      "triangles": 3026
+    },
+    "pan-lock": {
+      "meshes": 2,
+      "triangles": 252
+    },
+    "tilt-lock": {
+      "meshes": 2,
+      "triangles": 252
+    },
+    "tilt-drag": {
+      "meshes": 3,
+      "triangles": 1276
+    },
+    "pan-drag": {
+      "meshes": 3,
+      "triangles": 1276
+    },
+    "counterbalance": {
+      "meshes": 3,
+      "triangles": 1276
+    },
+    "plate-clamp": {
+      "meshes": 2,
+      "triangles": 252
+    },
+    "plate-release": {
+      "meshes": 2,
+      "triangles": 252
+    },
+    "plate-safety": {
+      "meshes": 1,
+      "triangles": 60
+    },
+    "tripod": {
+      "meshes": 6,
+      "triangles": 4854
+    },
+    "spreader": {
+      "meshes": 4,
+      "triangles": 1680
+    },
+    "pan-bars": {
+      "meshes": 4,
+      "triangles": 15480
+    },
+    "zoom-demand": {
+      "meshes": 7,
+      "triangles": 2396
+    },
+    "focus-clamp": {
+      "meshes": 4,
+      "triangles": 2672
+    },
+    "focus-demand": {
+      "meshes": 6,
+      "triangles": 3186
+    },
+    "lens-barrel": {
+      "meshes": 60,
+      "triangles": 3358
+    },
+    "iris": {
+      "meshes": 59,
+      "triangles": 3104
+    },
+    "zoom": {
+      "meshes": 60,
+      "triangles": 3228
+    },
+    "focus": {
+      "meshes": 59,
+      "triangles": 3104
+    },
+    "hood": {
+      "meshes": 4,
+      "triangles": 2752
+    },
+    "grip": {
+      "meshes": 3,
+      "triangles": 890
+    },
+    "rocker": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "iris-mode": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "push-auto": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "ret": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "zoom-mode": {
+      "meshes": 3,
+      "triangles": 254
+    },
+    "back-focus": {
+      "meshes": 4,
+      "triangles": 1410
+    },
+    "focus-module": {
+      "meshes": 3,
+      "triangles": 254
+    },
+    "focus-cable": {
+      "meshes": 2,
+      "triangles": 1056
+    },
+    "front-sdi": {
+      "meshes": 4,
+      "triangles": 6264
+    },
+    "accessory-power": {
+      "meshes": 4,
+      "triangles": 696
+    },
+    "lanc": {
+      "meshes": 2,
+      "triangles": 384
+    },
+    "lens-control": {
+      "meshes": 2,
+      "triangles": 1152
+    },
+    "camera-fiber": {
+      "meshes": 8,
+      "triangles": 3186
+    },
+    "fiber-return-controls": {
+      "meshes": 8,
+      "triangles": 4288
+    },
+    "fiber-camera-controls": {
+      "meshes": 8,
+      "triangles": 716
+    },
+    "fiber-intercom": {
+      "meshes": 19,
+      "triangles": 7340
+    },
+    "fiber-audio": {
+      "meshes": 9,
+      "triangles": 1216
+    },
+    "fiber-loop-outs": {
+      "meshes": 6,
+      "triangles": 1340
+    },
+    "fiber-utility": {
+      "meshes": 8,
+      "triangles": 1332
+    },
+    "fiber-side-controls": {
+      "meshes": 6,
+      "triangles": 4230
+    },
+    "fiber-camera-links": {
+      "meshes": 7,
+      "triangles": 18798
+    },
+    "fiber-hybrid": {
+      "meshes": 7,
+      "triangles": 9372
+    },
+    "viewfinder": {
+      "meshes": 6,
+      "triangles": 1708
+    },
+    "vf-sunshade": {
+      "meshes": 1,
+      "triangles": 240
+    },
+    "vf-handles": {
+      "meshes": 2,
+      "triangles": 2304
+    },
+    "vf-mount": {
+      "meshes": 4,
+      "triangles": 4774
+    },
+    "vf-tally": {
+      "meshes": 3,
+      "triangles": 180
+    },
+    "vf-brightness": {
+      "meshes": 5,
+      "triangles": 1022
+    },
+    "vf-contrast": {
+      "meshes": 5,
+      "triangles": 1022
+    },
+    "vf-peaking": {
+      "meshes": 5,
+      "triangles": 1022
+    },
+    "vf-menu": {
+      "meshes": 6,
+      "triangles": 1084
+    },
+    "vf-functions": {
+      "meshes": 4,
+      "triangles": 186
+    },
+    "vf-power": {
+      "meshes": 4,
+      "triangles": 128
+    },
+    "vf-cables": {
+      "meshes": 3,
+      "triangles": 2364
+    },
+    "rear-sdi-out": {
+      "meshes": 4,
+      "triangles": 7032
+    },
+    "rear-sdi-in": {
+      "meshes": 4,
+      "triangles": 7032
+    },
+    "reference": {
+      "meshes": 4,
+      "triangles": 7032
+    },
+    "dc-in": {
+      "meshes": 4,
+      "triangles": 696
+    },
+    "headset": {
+      "meshes": 2,
+      "triangles": 384
+    },
+    "usb": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "studio-body": {
+      "meshes": 966,
+      "triangles": 8968
+    },
+    "studio-audio": {
+      "meshes": 4,
+      "triangles": 2592
+    },
+    "studio-ac": {
+      "meshes": 3,
+      "triangles": 300
+    },
+    "studio-intercom": {
+      "meshes": 3,
+      "triangles": 1136
+    },
+    "studio-ptz": {
+      "meshes": 3,
+      "triangles": 624
+    },
+    "studio-optical": {
+      "meshes": 2,
+      "triangles": 180
+    },
+    "studio-ethernet": {
+      "meshes": 3,
+      "triangles": 600
+    },
+    "studio-out": {
+      "meshes": 3,
+      "triangles": 3568
+    },
+    "studio-returns": {
+      "meshes": 3,
+      "triangles": 5352
+    },
+    "studio-ref": {
+      "meshes": 3,
+      "triangles": 3568
+    },
+    "studio-lcd": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "studio-menu": {
+      "meshes": 5,
+      "triangles": 248
+    },
+    "studio-power": {
+      "meshes": 4,
+      "triangles": 124
+    },
+    "studio-usb": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "studio-hybrid": {
+      "meshes": 7,
+      "triangles": 10640
+    }
+  },
+  "partSizes": {
+    "body": [
+      0.1466,
+      0.2025,
+      0.2603
+    ],
+    "lens-barrel": [
+      0.0987,
+      0.0987,
+      0.0855
+    ],
+    "hood": [
+      0.172,
+      0.14,
+      0.089
+    ],
+    "focus": [
+      0.1217,
+      0.1217,
+      0.0694
+    ],
+    "viewfinder": [
+      0.322,
+      0.214,
+      0.0557
+    ],
+    "camera-fiber": [
+      0.173,
+      0.265,
+      0.182
+    ],
+    "studio-body": [
+      0.2103,
+      0.09234,
+      0.34177
+    ],
+    "tripod": [
+      0.66773,
+      0.8855,
+      0.57961
+    ],
+    "fluid-head": [
+      0.142,
+      0.15535,
+      0.149
+    ],
+    "focus-module": [
+      0.0425,
+      0.0525,
+      0.034
+    ],
+    "zoom-demand": [
+      0.07641,
+      0.24863,
+      0.55832
+    ],
+    "focus-demand": [
+      0.0466,
+      0.05963,
+      0.10253
+    ],
+    "pan-bars": [
+      0.27179,
+      0.1242,
+      0.36199
+    ],
+    "mount": [
+      0.15035,
+      0.0535,
+      0.391
+    ],
+    "spreader": [
+      0.63613,
+      0.02025,
+      0.55112
+    ]
+  },
+  "bounds": {
+    "min": [
+      -0.58902,
+      0,
+      -0.42771
+    ],
+    "max": [
+      0.58902,
+      1.574,
+      0.42771
+    ],
+    "size": [
+      1.17803,
+      1.574,
+      0.85543
+    ]
+  },
+  "offset": [
+    0.25515,
+    -0.939,
+    -0.02071
+  ],
+  "studioShift": [
+    0.73912,
+    -0.93572,
+    -0.13899
+  ]
+}

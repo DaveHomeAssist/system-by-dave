@@ -1,5 +1,14 @@
 # Changelog
 
+## November 30, 2026. Equipment Lab camera rig model
+
+- R01–R13 open in the Equipment Lab inspector on one shared 3D rig. Selecting a row lights every part of that row. R01 opens on the camera body (45 parts). The other twelve rows open on their own main part. The model is not reloaded when the row changes.
+- The package is 208,834 triangles, 1,609 meshes and 11.63 MB. The Khronos validator reports 0 errors and 0 warnings. Evidence shipped with the package is kept. Each card uses its own preview instead of the shared rig still.
+- The rig joins the offline set. Cache generation is `v20261130-equipment-lab-r-family`.
+- The full model loads at every width. It was not simplified.
+
+- At 1440×900 in headless Chromium on SwiftShader, three cold loads of R01 reached a ready canvas in 1705 ms, 693 ms and 648 ms from navigation. The GLB transferred in 35 ms, 35 ms and 34 ms on the local server. At 390×844, three cold loads reached a ready canvas in 777 ms, 675 ms and 677 ms from navigation, and in 512 ms, 508 ms and 507 ms after Inspect. The GLB transferred in 26 ms, 33 ms and 39 ms. Over about 5 s of requestAnimationFrame samples, half orbiting and half idle, the median was 59.9 FPS and the 5th percentile was 59.5 FPS. The orbit contained one frame of 1833 ms, 2167 ms and 2117 ms; the other sampled frames were 17 ms.
+
 ## November 30, 2026. Equipment Lab FMP standalone models
 
 - F01–F04 open in the Equipment Lab inspector with a 3D canvas and a control or part list. F01 is the ATEM Television Studio HD8 ISO (227 controls). F02 is the ATEM Camera Control Panel (138). F03 is the BirdDog P240 (22 parts). F04 is the PTZOptics SuperJoy G1 (60 controls).

@@ -27,8 +27,19 @@ export function useEquipmentLabPack(host: PackHost): Pack {
   /* `wanted` is a state someone asked for by name. Without it the chosen item decides: one that is hidden while the
      equipment is closed opens the state that shows it, any other item leaves the model as it stands, and a change of
      equipment starts at rest. */
-  function choose(next: Entry, control = component, wanted?: string) {
-    const target = packageOf(next), id = target ? target.ids.includes(control) ? control : target.first : '';
+  function choose(selectedEntry: Entry, control?: string, wanted?: string) {
+    /* A new row of a shared package opens on its own main part. A part picked from the list follows that part's row. */
+    let next = selectedEntry;
+    const requested = control !== undefined ? control : next === entry ? component : '';
+    let target = packageOf(next);
+    if (target && requested) {
+      const ownerId = target.controls.find(item => item.id === requested)?.entry;
+      if (ownerId && ownerId !== next.inventoryId) {
+        const owner = ENTRIES.find(row => row.inventoryId === ownerId);
+        if (owner && packageOf(owner)?.id === target.id) { next = owner; target = packageOf(owner); }
+      }
+    }
+    const id = target ? requested && target.ids.includes(requested) ? requested : target.first : '';
     const known = (name?: string) => Boolean(name && target?.states?.some(item => item.id === name));
     const home = target?.controls.find(item => item.id === id)?.state;
     const state = !target?.states ? '' : known(wanted) ? wanted! : known(home) ? home! : next === entry ? selection.state : restState(target);

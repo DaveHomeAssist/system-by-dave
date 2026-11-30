@@ -29,6 +29,9 @@ const PREVIEWS: Record<string, string> = {
   I01: 'etc-ion.jpg', I02: 'etc-2x20-wing.jpg', I03: 'etc-smartfade-1248.jpg', C01: 'fujinon-xa66.jpg', C02: 'cartoni-maxima30.jpg',
   C03: 'generic-camera-body.jpg', C04: 'generic-studio-finder.jpg', C05: 'generic-lens-cradle.jpg', C06: 'generic-tripod.jpg', C07: 'cartoni-pan-bars.jpg',
   P01: 'barco-udm-4k22.jpg', P02: 'panasonic-pt-dw830.jpg', P03: 'panasonic-pt-rz970.jpg',
+  R01: 'ursa-broadcast-g2.jpg', R02: 'fujinon-la16x8brm.jpg', R03: 'ursa-studio-viewfinder-g2.jpg', R04: 'camera-fiber-converter.jpg',
+  R05: 'studio-fiber-converter.jpg', R06: 'vinten-pan-head.jpg', R07: 'vinten-tripod.jpg', R08: 'fujinon-fmm-x1.jpg',
+  R09: 'zoom-demand.jpg', R10: 'focus-demand.jpg', R11: 'rig-pan-bars.jpg', R12: 'camera-plate.jpg', R13: 'tripod-spreader.jpg',
 };
 // Assembly renders, shared by every entry that opens in the same viewer.
 const SHARED_PREVIEWS: Record<string, { file: string; pos: string }> = {
