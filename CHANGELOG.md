@@ -1,5 +1,11 @@
 # Changelog
 
+## November 30, 2026. Public reader: scroll to turn pages
+
+- The homepage, profile and demos reader now turns pages with the mouse wheel or trackpad, a swipe, or Page Down/Up and the arrow keys. Stepping past the end of a subject opens the next one; each step is a history entry.
+- Subjects that fit on one page hide the Previous/Next bar.
+- On phones, homepage card images are shorter so each subject's first card shares a page with its heading (Products and Featured drop a page).
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.

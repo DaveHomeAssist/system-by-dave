@@ -50,10 +50,22 @@ without JavaScript. Enhancement supplies semantic subject tabs, CSS-column
 content pages, Previous/Next controls, fragment/history routing and focus reveal.
 Phone subject navigation is a bottom rail. Printing expands every subject.
 
+Previous/Next appear only when a subject runs past one page; a one-page subject
+hides the pager and its row. The page does not scroll, so scrolling input steps
+through it instead: one wheel or trackpad gesture anywhere in the reader, a swipe
+on the content, or Page Down/Up and the arrow keys outside the tab list and form
+fields each turn one page. Stepping past a subject's last page opens the next
+subject; stepping back from its first page opens the previous subject at its last
+page. Every step is a history entry. Tab-list arrows, Home and End still choose
+subjects. On the homepage, phone layouts keep each subject's first card on the
+same page as its heading.
+
 System marketing preferences use `sbd-theme` and default light. AV uses its
 existing `av-theme-mode.v1` owner and the approved Stage Slate first-use choice.
 The visible controls remain authoritative; layout must not reset either choice.
 
 `npm run test:public-viewport` checks both themes and all content pages at six
-viewport sizes, plus routing, keyboard, find-event, print and no-script behavior.
+viewport sizes, plus routing, keyboard, find-event, print and no-script behavior,
+and on the homepage the hidden pager, wheel and key stepping across subjects,
+history, and phone first-card fit.
 Browser-chrome Find and physical-device interaction remain separate acceptance.

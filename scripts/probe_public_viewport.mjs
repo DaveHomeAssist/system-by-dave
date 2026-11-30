@@ -71,7 +71,9 @@ try {
           await tabs.nth(i).click();
           const previous = page.getByRole('button', { name: '← Previous', exact: true });
           const next = page.getByRole('button', { name: 'Next →', exact: true });
-          while (await previous.isEnabled()) await previous.click();
+          // A subject that fits on one page has no pager.
+          const paged = await page.locator('.public-pager').isVisible();
+          if (paged) while (await previous.isEnabled()) await previous.click();
           let pages = 0;
           do {
             const result = await page.evaluate(() => {
@@ -92,7 +94,7 @@ try {
             });
             assert.deepEqual(result, { overflowX: 0, overflowY: 0, clipped: [] }, `${route} ${width}×${height} ${mode} tab ${i} page ${pages + 1}`);
             views++; pages++;
-            if (await next.isDisabled()) break;
+            if (!paged || await next.isDisabled()) break;
             assert(pages < 150, 'Pagination must terminate');
             await next.click();
           } while (true);
@@ -105,6 +107,66 @@ try {
     assert.equal(await page.getByRole('tab').last().getAttribute('aria-selected'), 'true');
     await page.keyboard.press('Home');
     assert.equal(await page.getByRole('tab').first().getAttribute('aria-selected'), 'true');
+    if (route === '/') {
+      const where = () => page.evaluate(() => {
+        const tab = document.querySelector('[role="tab"][aria-selected="true"]').textContent;
+        const pager = document.querySelector('.public-pager');
+        return pager.hidden ? tab + ' · 1 / 1' : pager.querySelector('span').textContent;
+      });
+      // Phone: each subject's first card shares page 1 with its heading.
+      for (const [width, height] of [[390, 844], [375, 812]]) {
+        await page.setViewportSize({ width, height });
+        for (const name of ['Find a tool', 'Products', 'Featured', 'About']) {
+          await page.getByRole('tab', { name, exact: true }).click();
+          while (await page.locator('.public-pager').isVisible() && await page.getByRole('button', { name: '← Previous', exact: true }).isEnabled()) {
+            await page.getByRole('button', { name: '← Previous', exact: true }).click();
+          }
+          assert(await page.evaluate(() => {
+            const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
+            const frame = panel.querySelector('.public-frame').getBoundingClientRect();
+            const card = panel.querySelector('.card').getBoundingClientRect();
+            return card.left >= frame.left - 1 && card.right <= frame.right + 1 && card.bottom <= frame.bottom + 1;
+          }), `${name} first card on page 1 at ${width}×${height}`);
+        }
+      }
+      // Desktop: one-page subjects hide the pager; wheel, keys and swipes step
+      // through pages and across subjects; history records each step.
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.getByRole('tab', { name: 'Start', exact: true }).click();
+      assert.equal(await page.locator('.public-pager').isVisible(), false, 'One-page subject hides the pager');
+      const stageBox = await page.locator('.public-stage').boundingBox();
+      await page.mouse.move(stageBox.x + stageBox.width / 2, stageBox.y + stageBox.height / 2);
+      const gesture = async dy => { for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, dy); await page.waitForTimeout(25); } await page.waitForTimeout(260); };
+      await gesture(60);
+      assert.equal(await where(), 'Find a tool · 1 / 1', 'One wheel gesture turns one step');
+      await gesture(-60);
+      assert.equal(await where(), 'Start · 1 / 1', 'Wheel back returns');
+      await gesture(-60);
+      assert.equal(await where(), 'Start · 1 / 1', 'First page stays put');
+      await page.getByRole('tab', { name: 'Featured', exact: true }).click();
+      await gesture(60);
+      assert.equal(await where(), 'About · 1 / 2', 'Stepping past a subject opens the next');
+      await gesture(-60);
+      await gesture(60);
+      await gesture(60);
+      assert.equal(await where(), 'About · 2 / 2', 'Wheel turns pages inside a subject');
+      await gesture(60);
+      assert.equal(await where(), 'About · 2 / 2', 'Last page stays put');
+      await gesture(-60);
+      await gesture(-60);
+      assert.equal(await where(), 'Featured · 1 / 1', 'Stepping back opens the previous subject');
+      await page.goBack();
+      assert.equal(await where(), 'About · 1 / 2', 'Back restores the previous step');
+      await page.locator('.public-stage').focus();
+      await page.keyboard.press('PageUp');
+      assert.equal(await where(), 'Featured · 1 / 1', 'PageUp steps back');
+      await page.keyboard.press('ArrowDown');
+      assert.equal(await where(), 'About · 1 / 2', 'ArrowDown steps forward');
+      await page.getByRole('tab', { name: 'About', exact: true }).focus();
+      await page.keyboard.press('ArrowLeft');
+      assert.equal(await where(), 'Featured · 1 / 1', 'Tab list arrows still choose subjects');
+      await page.setViewportSize({ width: 375, height: 812 });
+    }
     // Native beforematch reveals hidden-until-found subjects. window.find covers
     // selection/page reveal within the active subject, without browser chrome.
     await page.locator('[data-public-panel]').last().dispatchEvent('beforematch');

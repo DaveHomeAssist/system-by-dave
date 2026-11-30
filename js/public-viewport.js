@@ -82,6 +82,8 @@
     record.pages.style.transform = 'translateX(' + (-record.page * width) + 'px)';
     previous.disabled = record.page === 0;
     next.disabled = record.page === record.count - 1;
+    // A subject that fits on one page needs no pager; its row collapses.
+    pager.hidden = record.count === 1;
     status.textContent = record.panel.dataset.publicPanel + ' · ' + (record.page + 1) + ' / ' + record.count;
   }
   function activate(index, push) {
@@ -119,6 +121,61 @@
   function turn(delta) {
     records[active].page += delta; render(); writeHistory();
   }
+  // One step forward or back. At either end of a subject it opens the
+  // neighbouring subject (its last page when stepping back).
+  function step(delta) {
+    var record = records[active];
+    if (delta > 0 && record.page < record.count - 1) return turn(1);
+    if (delta < 0 && record.page > 0) return turn(-1);
+    var target = active + (delta > 0 ? 1 : -1);
+    if (target < 0 || target >= records.length) return;
+    records[target].page = delta > 0 ? 0 : Infinity;
+    activate(target, true);
+  }
+  // Wheel and trackpad anywhere in the reader: one gesture turns one page.
+  // Events closer together than 180 ms belong to the same gesture, including
+  // trackpad momentum. Sideways scrolling over the tab rail scrolls the rail.
+  var wheelSum = 0, wheelLast = 0, wheelDone = false;
+  shell.addEventListener('wheel', function (event) {
+    if (event.ctrlKey) return;
+    var sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    if (sideways && event.target.closest && event.target.closest('.public-tabs')) return;
+    var delta = sideways ? event.deltaX : event.deltaY;
+    var now = event.timeStamp;
+    if (now - wheelLast > 180) { wheelSum = 0; wheelDone = false; }
+    wheelLast = now;
+    if (wheelDone || !delta) return;
+    wheelSum += event.deltaMode ? delta * 40 : delta;
+    if (Math.abs(wheelSum) < 40) return;
+    wheelDone = true;
+    step(wheelSum > 0 ? 1 : -1);
+  }, { passive: true });
+  // Touch: a swipe up or left turns forward, down or right turns back.
+  var touchStart = null;
+  stage.addEventListener('touchstart', function (event) {
+    touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+  }, { passive: true });
+  stage.addEventListener('touchend', function (event) {
+    if (!touchStart || !event.changedTouches.length) return;
+    var dx = event.changedTouches[0].clientX - touchStart.x;
+    var dy = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dy) >= 60 && Math.abs(dy) > Math.abs(dx) * 1.5) step(dy < 0 ? 1 : -1);
+    else if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  // Keys turn pages from the content and page chrome; the tab list keeps its
+  // own arrow, Home and End handling, and form fields keep their keys.
+  var forwardKeys = { PageDown: 1, ArrowDown: 1, ArrowRight: 1 };
+  var backKeys = { PageUp: 1, ArrowUp: 1, ArrowLeft: 1 };
+  document.addEventListener('keydown', function (event) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    var target = event.target;
+    if (target.closest && target.closest('[role="tablist"], input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+    var delta = forwardKeys[event.key] ? 1 : backKeys[event.key] ? -1 : 0;
+    if (!delta) return;
+    event.preventDefault();
+    step(delta);
+  });
   previous.addEventListener('click', function () { turn(-1); });
   next.addEventListener('click', function () { turn(1); });
   stage.addEventListener('focusin', function (event) { reveal(event.target); });

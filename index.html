@@ -259,6 +259,11 @@
     [data-public-site="system"] .public-pages .feat-side{display:contents;}
     [data-public-site="system"] .public-pages .feat-shot img,[data-public-site="system"] .public-pages .card-shot img{max-height:180px;}
   }
+  /* Phone reader: shorter card images so each subject's first card fits on
+     the same page as its heading (short screens keep the reader's own cap) */
+  @media (max-width:680px) and (min-height:501px){
+    [data-public-site="system"] .public-pages .card-shot img,[data-public-site="system"] .public-pages .feat-shot img{max-height:104px;}
+  }
   @media (max-width:680px){
     .section-head{padding-bottom:14px;}
     .approach,[data-public-site="system"] .public-pages .approach{border-left-width:3px;}
