@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Show Control setup from the calling desk
+
+- On Deck’s “Open Setup to add cues” is a button and opens the Setup panel.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
