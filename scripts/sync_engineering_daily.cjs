@@ -51,6 +51,7 @@ const calendarTitleCss=`/* calendar-title-clamp */
 if(html.includes('/* calendar-title-clamp */'))html=html.replace(/\/\* calendar-title-clamp \*\/[\s\S]*?\/\* end-calendar-title-clamp \*\//,calendarTitleCss);
 else html=html.replace('noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}\n</style>','noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}\n'+calendarTitleCss+'\n</style>');
 html=html.replace('const paged=grid.clientWidth<314||available<weeks*44;','const paged=grid.clientWidth<480||available<weeks*44;');
+html=require('./engineering_daily_polish.cjs').applyPolish(html);
 html=html.split('\n').map(line=>line.replace(/[ \t]+$/,'').replace(/^ +(?=\t)/,'')).join('\n');
 if(html.includes('/'+'Users/'))throw Error('Private local path in export');
 fs.mkdirSync(path.join(root,'Story Cards'),{recursive:true});
