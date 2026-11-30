@@ -6,6 +6,42 @@
 - Subjects that fit on one page hide the Previous/Next bar.
 - On phones, homepage card images are shorter so each subject's first card shares a page with its heading (Products and Featured drop a page).
 
+## November 30, 2026. Offline guide icons and homepage tap target
+
+- The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.
+- The avbydave.com homepage Privacy link is at least 44px wide.
+
+## November 30, 2026. Shared site favicons
+
+- Publish `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png` at the root of systembydave.com and the staged avbydave.com site. The artwork is the existing AV by Dave mark (`av-home/favicon.svg`).
+- Public HTML pages link those three icons with root-absolute paths, including the blog source, so browsers stop requesting a missing `/favicon.ico`.
+
+## November 30, 2026. Cross-Pollinate challenge clues
+
+- Rewrote all 34 clues in the 11×11 challenge with double meanings and wordplay. Existing solves and replays carry forward.
+
+## November 30, 2026. AV by Dave page polish
+
+- avbydave.com tool pages that still said System by Dave in og:site_name now say AV by Dave, including the staged blog. systembydave.com-only pages are unchanged.
+- The PlotForge handoff title is PlotForge | AV by Dave.
+- Homepage footer links and the PlotForge header and action links are at least 44px tall.
+
+## November 30, 2026. AV console first-visit card on phones
+
+- On a short landscape screen the first-visit card sits below the overlaid header, so it no longer covers the title, menu or workspace switcher.
+- On phone widths the card starts collapsed. "New to AV by Dave?" opens it, Hide closes it again, and Dismiss still remembers the visit.
+
+## November 30, 2026. Rehearsal Capture phone header
+
+- The published page no longer requests `catalog.json` or `source/config.json`.
+- The phone header wraps the breadcrumb so it stays inside a 360px and 390px screen.
+- Appearance events use `rehearsal-capture:themechange`. Earlier `wst.frozen.*` and `projctl.*` theme values are copied into rehearsal-capture keys on read.
+
+## November 30, 2026. Public equipment labels
+
+- The AV rail handoff that opens housevideo.app is labeled Video operations. Its id, destination and hidden All-apps treatment stay.
+- Equipment catalog rows no longer name private repositories or Ion Workbench Site. Gear Reference no longer ships that internal copy check, the unused evidence chip, or a frame of housevideo.app. The check remains in `scripts/verify_gear_reference.js`.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.

@@ -6,7 +6,7 @@ playtest preview. The page includes up-front site navigation, a skip link,
 social metadata, and a CSP pinning the inline game script.
 
 The build owner is the Cross-Pollinate repository. The export was built
-from revision `f0b7384841976e7e1cdca597659ff26be1889aea` with
+from revision `52bfad534f106462dc84e6e575a2966bc121f61e` with
 `npm run build -- --system-by-dave`. Copy the whole `dist/system-by-dave/`
 folder into `puzzle/` for updates: `index.html`, `manifest.webmanifest`,
 `sw.js` and `icons/`. Changes to the game or its hosted markup belong in the
@@ -49,3 +49,8 @@ reports each first solve (date, grid, size, clue count, seconds and hint
 letters) to one endpoint on `workers.dev`; every other visitor sends nothing.
 The page policy adds `connect-src` for that single origin. Saved attempt keys
 are unchanged.
+
+On November 30 the challenge's 34 clues were rewritten with secondary meanings,
+wordplay, and a few direct footholds. The grid, seed rules, and saved attempts
+carry forward. Players who finished the original attempt can use **Replay** to
+try the new clues on a fresh board.
