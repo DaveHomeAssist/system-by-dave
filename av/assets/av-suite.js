@@ -147,9 +147,10 @@ Export first if you need a backup.`)){z("Replacement canceled. The current run w
 <meta name="twitter:title" content="AV Calculator">
 <meta name="twitter:description" content="Six browser based AV calculators for audio delay, projection, record storage, power, voltage drop, and SPL distance.">
 <meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
-<link rel="icon" href="svg/system_by_dave_logo_rust.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="profile/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/av-calculator.css">
 <link rel="stylesheet" href="css/sbd-public-nav.css">
 <link rel="stylesheet" href="css/av-theme.css">

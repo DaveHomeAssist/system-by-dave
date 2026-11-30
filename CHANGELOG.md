@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Shared site favicons
+
+- Publish `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png` at the root of systembydave.com and the staged avbydave.com site. The artwork is the existing AV by Dave mark (`av-home/favicon.svg`).
+- Public HTML pages link those three icons with root-absolute paths, including the blog source, so browsers stop requesting a missing `/favicon.ico`.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.

@@ -12,6 +12,7 @@
 //                                                     from a frozen-rehearsal-capture
 //                                                     checkout, then write
 import { createHash } from 'node:crypto';
+import { FAVICON_LINKS } from './favicon_links.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,7 +58,7 @@ export function buildRehearsalCapture(upstream, skin) {
   html = once(html, '<meta name="description" content="Review Frozen rehearsal photos, individual MIDI firings and recorded observations.">', `<meta name="description" content="${DESCRIPTION}">`, 'description');
   html = once(html, '<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="noindex,follow">', 'robots policy');
   html = once(html, '<meta name="theme-color" content="#edf5fa">', '<meta name="theme-color" content="#f3f2ec">', 'theme color');
-  html = once(html, '<link rel="canonical" href="https://wst.housevideo.app/run-review/">', `<link rel="canonical" href="${CANONICAL}">\n<link rel="icon" href="../av-home/favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="../css/avd/tokens.css">`, 'canonical link');
+  html = once(html, '<link rel="canonical" href="https://wst.housevideo.app/run-review/">', `<link rel="canonical" href="${CANONICAL}">\n${FAVICON_LINKS}\n<link rel="stylesheet" href="../css/avd/tokens.css">`, 'canonical link');
   html = once(html, '<meta property="og:title" content="Frozen Rehearsal Review">', '<meta property="og:title" content="Rehearsal Capture | AV by Dave">', 'Open Graph title');
   html = once(html, '<meta property="og:description" content="Rehearsal photos and observations, organized by session and firing.">', `<meta property="og:description" content="${DESCRIPTION}">`, 'Open Graph description');
   html = once(html, '<meta property="og:url" content="https://wst.housevideo.app/run-review/">', `<meta property="og:url" content="${CANONICAL}">\n<meta property="og:site_name" content="AV by Dave">`, 'Open Graph address');
@@ -94,6 +95,7 @@ export function buildLegacyForward() {
 <title>Rehearsal Capture | AV by Dave</title><meta name="robots" content="noindex,follow">
 <meta name="description" content="Run Review is now Rehearsal Capture on AV by Dave.">
 <link rel="canonical" href="${CANONICAL}">
+${FAVICON_LINKS}
 <meta property="og:title" content="Rehearsal Capture | AV by Dave"><meta name="twitter:title" content="Rehearsal Capture | AV by Dave">
 <meta http-equiv="refresh" content="0;url=${target}">
 <link rel="stylesheet" href="../css/avd/tokens.css">

@@ -113,6 +113,9 @@
         "console-guide/"
       ],
       "assets": [
+        "favicon.svg",
+        "favicon.ico",
+        "apple-touch-icon.png",
         "img/av-by-dave-og.png",
         "img/ontrack-share.jpg",
         "js/av-landing-theme.js",
