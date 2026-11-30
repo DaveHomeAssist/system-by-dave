@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Honest console offline status
+
+- The console footer reports offline readiness only after a service worker controls the page, and says whether this browser will keep saved shows.
+- Install appears when the browser offers it. Export, the application’s existing show file, sits beside Menu.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.

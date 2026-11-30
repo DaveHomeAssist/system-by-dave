@@ -34,6 +34,7 @@
    panel list shrinks, so the last choice stays reachable inside that list. */
 .suite-app .console-chooser>*{flex-shrink:0}
 .suite-app .console-chooser .console-choices{flex-shrink:1}
+.suite-utilities{display:flex;gap:6px;align-items:center}.suite-utilities button{min-height:44px;min-width:44px}
 .suite-app .message{flex-shrink:0}
 [data-pack-dialogs]{display:contents}
 /* Pack panels fill their console body the way their own pages did. */
