@@ -1,0 +1,2978 @@
+{
+  "schema": "equipment.reference.v1",
+  "revision": "1.0.0",
+  "assetId": "F03",
+  "representation": "inspection",
+  "native": {
+    "definition": {
+      "schema": "equipment.inspection.v1",
+      "revision": "1.0.0",
+      "equipment_id": "birddog.p240",
+      "guide_id": "fmp-p240",
+      "guide_revision": "1.0.1",
+      "catalog_schema": "1.1",
+      "units": "m",
+      "up": "+Y",
+      "forward": "+Z",
+      "origin": "base centre of this entry's bounds",
+      "geometry": "FMP procedural geometry, unchanged; approximate, not CAD",
+      "geometry_revision": "2026-11-30 extraction of FMP standalone model geometry"
+    },
+    "components": [
+      {
+        "id": "p240.chassis",
+        "component_id": "p240.chassis",
+        "label": "Base / pan chassis",
+        "category": "Enclosure",
+        "kind": "chassis",
+        "purpose": "Fixed lower body and connector platform, and the base the pan axis turns on. Everything that plugs into the camera lands here, so it is the part that never moves while the head above it does.",
+        "confidence": "Documented",
+        "geometry_status": "documented_geometry",
+        "source_ids": [
+          "birddog-techspec",
+          "birddog-overview"
+        ],
+        "limits": "Overall 163 × 199 × 231 mm envelope is published; curves and seam placement are approximate.",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.pan-axis",
+        "component_id": "p240.pan-axis",
+        "label": "Pan axis",
+        "category": "Motion",
+        "kind": "axis",
+        "purpose": "Rotates the upper assembly horizontally, ±350 degrees of continuous travel at up to 150 degrees per second. Never turn the head by hand while the camera is powered — the guide warns this can damage the drive.",
+        "confidence": "Documented",
+        "geometry_status": "documented_motion",
+        "source_ids": [
+          "birddog-techspec"
+        ],
+        "limits": "Published travel ±175°. Training slider is bounded to that range.",
+        "action": "pan",
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.tilt-axis",
+        "component_id": "p240.tilt-axis",
+        "label": "Tilt axis / camera head",
+        "category": "Motion",
+        "kind": "axis",
+        "purpose": "Tilts the lens head through ±120 degrees, independently of the pan base. On a ceiling or rail mount, E-Flip inverts the image so the picture stays the right way up and the controls still push the way you expect.",
+        "confidence": "Documented",
+        "geometry_status": "documented_motion",
+        "source_ids": [
+          "birddog-techspec"
+        ],
+        "limits": "Published tilt travel +90° to -30°. Geometry is reconstructed from product imagery.",
+        "action": "tilt",
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.lens",
+        "component_id": "p240.lens",
+        "label": "20× optical lens",
+        "category": "Imaging",
+        "kind": "lens",
+        "purpose": "4.4-88.4 mm zoom. Field of view runs 70.2 degrees wide to 4.1 degrees tight, at f/2.0 wide and f/3.8 tight, so long shots lose almost two stops. Tele Convert changes what \"40x\" means: off gives 20x true optical zoom, on crops the sensor to reach 40x in HD. The crop is not extra lens.",
+        "confidence": "Documented",
+        "geometry_status": "photo_approximation",
+        "source_ids": [
+          "birddog-techspec",
+          "birddog-guide"
+        ],
+        "limits": "Do not describe Tele Convert as a 40× optical lens; native optical zoom is about 20×.",
+        "action": "zoom",
+        "aliases": [
+          "tele convert",
+          "4.4 88.4"
+        ],
+        "shape": {}
+      },
+      {
+        "id": "p240.tally.mohawk",
+        "component_id": "p240.tally.mohawk",
+        "label": "360° mohawk tally",
+        "category": "Tally",
+        "kind": "light",
+        "purpose": "Bi-colour mohawk tally, readable overhead and from behind, so talent and floor crew can see the state of the camera from any angle. Tally has to be enabled on the camera before it lights at all.",
+        "confidence": "Documented",
+        "geometry_status": "photo_grounded",
+        "source_ids": [
+          "birddog-overview",
+          "birddog-techspec"
+        ],
+        "limits": "Illumination is simulated and is not the venue’s current tally state.",
+        "action": "tally",
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.camera-id",
+        "component_id": "p240.camera-id",
+        "label": "Rear illuminated camera ID",
+        "category": "Tally",
+        "kind": "display",
+        "purpose": "Illuminated rear number built from the supplied 0-9 silicone plugs. It is changed by hand, which means it can disagree with the input the camera is patched to — worth checking whenever cameras are re-patched.",
+        "confidence": "Documented",
+        "geometry_status": "photo_grounded",
+        "source_ids": [
+          "birddog-overview",
+          "birddog-guide"
+        ],
+        "limits": "Training number is synthetic and does not assert a saved FMP camera ID.",
+        "action": "cameraId",
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.oled",
+        "component_id": "p240.oled",
+        "label": "5-line RGB OLED",
+        "category": "System",
+        "kind": "display",
+        "purpose": "Five-line colour OLED on the base showing device, network and video state. It is how you read the camera’s IP address without a computer, which is the quickest way to find a camera that has moved to a different address.",
+        "confidence": "Documented",
+        "geometry_status": "photo_grounded",
+        "source_ids": [
+          "birddog-techspec",
+          "birddog-overview"
+        ],
+        "limits": "Training text uses synthetic values; no FMP IP or firmware is embedded.",
+        "action": "oled",
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.ir",
+        "component_id": "p240.ir",
+        "label": "IR sensor",
+        "category": "Front controls",
+        "kind": "sensor",
+        "purpose": "Infrared sensor for the handheld remote. It answers to whichever ID the rear selector is set to, so two cameras sharing an ID will both respond to the same handset.",
+        "confidence": "Documented",
+        "geometry_status": "photo_grounded",
+        "source_ids": [
+          "birddog-guide"
+        ],
+        "limits": "No remote configuration is modeled.",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.usb",
+        "component_id": "p240.io.usb",
+        "label": "USB 2.0 service",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "USB 2.0, used for firmware upgrade only. It carries no video and no control, so nothing here will help during a show.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.format",
+        "component_id": "p240.io.format",
+        "label": "Video format selector",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "Rotary switch setting the SDI and HDMI video format. The guide warns that this switch and the on-screen menu override each other: whichever was changed last is what the camera uses at boot. Set it to the format you normally run, then make changes in the BirdUI rather than here.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.remote-id",
+        "component_id": "p240.io.remote-id",
+        "label": "IR remote ID selector",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "Sets which ID this camera answers to on the infrared remote. Give each camera in a room its own ID or one handset will drive several heads at once.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.audio-in",
+        "component_id": "p240.io.audio-in",
+        "label": "3.5 mm audio input",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "3.5 mm analogue input, stereo and unbalanced, at line level unless the adjacent selector is switched to microphone. Unbalanced means it will pick up hum over a long cable run.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.audio-out",
+        "component_id": "p240.io.audio-out",
+        "label": "3.5 mm audio output",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "3.5 mm analogue output, stereo and unbalanced. Useful for a local monitor feed; for anything travelling a distance use the balanced breakout instead.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.audio-mode",
+        "component_id": "p240.io.audio-mode",
+        "label": "Line / mic selector",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "Switches the 3.5 mm input between line level and microphone with 48 V phantom power. Get this wrong in the phantom direction and you can damage a source that is not expecting voltage on its pins, so set it before plugging anything in.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.balanced-audio",
+        "component_id": "p240.io.balanced-audio",
+        "label": "Balanced audio breakout",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "LEMO connector carrying balanced XLR audio in and out through a breakout cable, which BirdDog does not supply. The guide names two compatible Atomos cables: ATOMCAM016 for input and output, ATOMCAM017 for input only.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.dc",
+        "component_id": "p240.io.dc",
+        "label": "12 V DC",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "12 V DC input. The guide specifies the supplied JEITA type 4 adaptor and no other. It also notes that DC runs cooler than PoE, which is the reason to choose it for a camera in a hot position.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.rs232",
+        "component_id": "p240.io.rs232",
+        "label": "RS-232 RJ45",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "RJ45 carrying RS-232 serial control, VISCA or Pelco D. The base DIP switch chooses RS-232 over RS-422 and sets the baud rate and address, and the camera has to be power cycled before a change takes effect. RS-232 daisy-chains up to seven cameras.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.rs422",
+        "component_id": "p240.io.rs422",
+        "label": "RS-422/485 RJ45",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "RJ45 carrying RS-422 / RS-485 serial control. Same DIP switch, baud rate and address rules as RS-232, and the same reboot after changing them. RS-422 is the one to use over long cable runs, where RS-232 becomes unreliable.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.ethernet",
+        "component_id": "p240.io.ethernet",
+        "label": "Ethernet / PoE+",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "Network port for NDI video and VISCA over IP control, and the camera’s power inlet when running PoE+ (802.3at). One Cat5e or Cat6 run therefore carries picture, control and power. PoE runs warmer than DC.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": "output",
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.hdmi",
+        "component_id": "p240.io.hdmi",
+        "label": "HDMI output",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "HDMI output, 4:2:2 12-bit, running at the same time as SDI and NDI rather than instead of them. If it feeds a DVI converter, DIP switch B4 has to be set accordingly.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec"
+        ],
+        "limits": "",
+        "action": "output",
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.io.sdi",
+        "component_id": "p240.io.sdi",
+        "label": "3G-SDI output",
+        "category": "Connections",
+        "kind": "connector",
+        "purpose": "3G-SDI output, 4:2:2 10-bit, available simultaneously with HDMI and NDI. Dave confirms SDI video to ATEM Input 4; intermediate cable landings and the final patch remain untraced.",
+        "confidence": "Documented",
+        "geometry_status": "documented_type_approximate_position",
+        "source_ids": [
+          "birddog-guide",
+          "birddog-techspec",
+          "dave-sdi-2026-09-23"
+        ],
+        "limits": "Manufacturer output capability does not establish the current venue endpoint patch.",
+        "action": "output",
+        "aliases": [],
+        "shape": {}
+      },
+      {
+        "id": "p240.mount",
+        "component_id": "p240.mount",
+        "label": "Installed mount interface",
+        "category": "FMP installed context",
+        "kind": "mount",
+        "purpose": "Represents the camera attachment point to the rear-bowl/catwalk support.",
+        "confidence": "Confirmed",
+        "geometry_status": "illustrative",
+        "source_ids": [
+          "fmp-gear"
+        ],
+        "limits": "FMP installed location is documented. Mount make, structural rating, safety certification and approved travel are not established.",
+        "action": null,
+        "aliases": [],
+        "shape": {}
+      }
+    ],
+    "unmodeled": [
+      {
+        "id": "p240.path.control",
+        "label": "FMP VISCA/IP control path",
+        "kind": "virtual",
+        "reason": "source hides it in the default view (shown only in another source view); not exported"
+      },
+      {
+        "id": "p240.path.video",
+        "label": "FMP Camera 4 SDI path · patches Unknown",
+        "kind": "virtual",
+        "reason": "source hides it in the default view (shown only in another source view); not exported"
+      }
+    ],
+    "sources": {
+      "bmdHd8Spec": {
+        "label": "Blackmagic Design, ATEM Television Studio HD8 ISO tech specs (physical section renders as an image; text figures below via resellers)",
+        "url": "https://www.blackmagicdesign.com/products/atemtelevisionstudio/techspecs/W-APS-21"
+      },
+      "thomannHd8": {
+        "label": "Thomann, ATEM Television Studio HD8 ISO: W x D x H 585.2 x 375.2 x 161.2 mm, 6.76 kg",
+        "url": "https://www.thomannmusic.com/blackmagic_design_atem_television_studio_hd8_iso.htm"
+      },
+      "bhHd8": {
+        "label": "B&H, ATEM Television Studio HD8 ISO 2TB: 23 x 14.8 x 6.35 in, 6.8 kg",
+        "url": "https://www.bhphotovideo.com/c/product/1971566-REG/blackmagic_design_swatemtvstc_hd08iso_2_atem_television_studio_hd8.html"
+      },
+      "bmdCcuSpec": {
+        "label": "Blackmagic Design, ATEM Camera Control Panel tech specs",
+        "url": "https://www.blackmagicdesign.com/products/atemcameracontrolpanel/techspecs"
+      },
+      "fmpCcuCatalog": {
+        "label": "FMP CCU4 guide catalog (sources/fmp/models/ccu4.html, source blackmagic-physical): 430 x 141.7 x 389 mm from the Blackmagic physical-spec drawing",
+        "url": "sources/fmp/models/ccu4.html#equipment-catalog"
+      },
+      "thomannCcu": {
+        "label": "Thomann, ATEM Camera Control Panel: 430 x 389 x 142 mm, 6.65 kg",
+        "url": "https://www.thomannmusic.com/blackmagic_design_atem_camera_control_panel.htm"
+      },
+      "birddogSpec": {
+        "label": "BirdDog, P240 tech specs: Dimensions 163x199x231mm, Weight 2.395kg",
+        "url": "https://birddog.tv/p240-techspecs/"
+      },
+      "fmpP240Catalog": {
+        "label": "FMP P240 guide catalog (sources/fmp/models/p240.html): dimensions_mm [163, 231, 199] with x camera right, y up, z front",
+        "url": "sources/fmp/models/p240.html#equipment-catalog"
+      },
+      "ptzSpecs": {
+        "label": "PTZOptics docs, SuperJoy technical specs: 180 mm L x 354 mm W x 101 mm H, 1.70 kg",
+        "url": "https://docs.ptzoptics.com/docs/controllers/superjoy/technical-specs/"
+      },
+      "ptzGuide": {
+        "label": "PTZOptics PT-SUPERJOY-G1 User Guide V1.1: 354 W x 180 D x 50 H mm (101 mm H including joystick)",
+        "url": "https://www.fullcompass.com/common/files/59840-PTSuperJoyG1UserGuide.pdf"
+      },
+      "fmpSuperjoyReadme": {
+        "label": "FMP SuperJoy tool README: published envelope X=354.1, Y=101.1, Z=180.1 mm",
+        "url": "sources/fmp/tools/superjoy/README.md"
+      }
+    },
+    "views": {
+      "overview": {
+        "label": "Overview",
+        "direction": [
+          0.45,
+          0.95,
+          1
+        ]
+      },
+      "top": {
+        "label": "Top",
+        "direction": [
+          0,
+          1,
+          0.05
+        ],
+        "up": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "front": {
+        "label": "Front",
+        "direction": [
+          0,
+          0.3,
+          1
+        ]
+      },
+      "rear": {
+        "label": "Rear",
+        "direction": [
+          0,
+          0.35,
+          -1
+        ]
+      }
+    }
+  },
+  "componentMap": {
+    "p240.chassis": "p240.chassis",
+    "p240.oled": "p240.oled",
+    "p240.mount": "p240.mount",
+    "p240.pan-axis": "p240.pan-axis",
+    "p240.tilt-axis": "p240.tilt-axis",
+    "p240.lens": "p240.lens",
+    "p240.ir": "p240.ir",
+    "p240.tally.mohawk": "p240.tally.mohawk",
+    "p240.camera-id": "p240.camera-id",
+    "p240.io.usb": "p240.io.usb",
+    "p240.io.format": "p240.io.format",
+    "p240.io.remote-id": "p240.io.remote-id",
+    "p240.io.audio-in": "p240.io.audio-in",
+    "p240.io.audio-out": "p240.io.audio-out",
+    "p240.io.audio-mode": "p240.io.audio-mode",
+    "p240.io.balanced-audio": "p240.io.balanced-audio",
+    "p240.io.dc": "p240.io.dc",
+    "p240.io.rs232": "p240.io.rs232",
+    "p240.io.rs422": "p240.io.rs422",
+    "p240.io.ethernet": "p240.io.ethernet",
+    "p240.io.hdmi": "p240.io.hdmi",
+    "p240.io.sdi": "p240.io.sdi"
+  },
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "base centre of the entry bounds (bounds centre in X and Z, lowest point at Y = 0)",
+    "nativeToPortable": [
+      0.001,
+      0,
+      0,
+      0,
+      0,
+      0.001,
+      0,
+      0,
+      0,
+      0,
+      0.001,
+      0,
+      0,
+      0.009,
+      0.0047,
+      1
+    ],
+    "nativeOrigin": "origin of the source model root (before its presentation pose)",
+    "sourceUnits": "mm",
+    "metresPerSourceUnit": 0.001,
+    "widthFit": null,
+    "sourceTransform": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0.15,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "note": "The source turns the whole camera 0.15 rad about Y for presentation; that pose is removed so the lens faces +Z."
+    }
+  },
+  "dimensions": {
+    "published": {
+      "widthHeightDepth_mm": [
+        163,
+        231,
+        199
+      ],
+      "massKg": 2.395,
+      "source": [
+        "birddogSpec",
+        "fmpP240Catalog"
+      ],
+      "status": "Confirmed"
+    },
+    "modelStatus": "Likely",
+    "note": "BirdDog prints 163x199x231 mm without axis names; the source assigns W 163, H 231, D 199. Form follows product imagery inside that envelope; curves, seams and connector placement are approximate.",
+    "modeled": {
+      "min": [
+        -0.0836,
+        0,
+        -0.0939
+      ],
+      "max": [
+        0.0836,
+        0.222,
+        0.0939
+      ],
+      "size": [
+        0.1672,
+        0.222,
+        0.1878
+      ]
+    },
+    "order": "x width, y height, z depth (m)"
+  },
+  "rig": {
+    "kind": "rigid hierarchy",
+    "bones": 0,
+    "skins": 0,
+    "clips": 0,
+    "joints": {},
+    "context": "Controls are exported at the source's initial state; interaction and travel are not exported."
+  },
+  "materials": [
+    {
+      "name": "p240.material.p240.extrude.0003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.01444,
+        0.01938,
+        0.0185
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.12,
+      "roughness": 0.54,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.extrude.0004",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.01444,
+        0.01938,
+        0.0185
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.12,
+      "roughness": 0.54,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0008",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.02956,
+        0.0382,
+        0.0356
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.04,
+      "roughness": 0.68,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.extrude.0005",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.01444,
+        0.01938,
+        0.0185
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.12,
+      "roughness": 0.54,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0009",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.02956,
+        0.0382,
+        0.0356
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.04,
+      "roughness": 0.68,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.label.0003",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0004",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0005",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0006",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0007",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0008",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0009",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0010",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0011",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0012",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0013",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0014",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.label.0015",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.extrude.0001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.extrude.0002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0004",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.label.0001",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.box.0003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0005",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0006",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.02956,
+        0.0382,
+        0.0356
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.04,
+      "roughness": 0.68,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0007",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.sphere.0001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.01444,
+        0.01938,
+        0.0185
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.12,
+      "roughness": 0.54,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0010",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00561,
+        0.01096,
+        0.016
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.28,
+      "roughness": 0.22,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0011",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0012",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.01444,
+        0.01938,
+        0.0185
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.12,
+      "roughness": 0.54,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0013",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00561,
+        0.01096,
+        0.016
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.28,
+      "roughness": 0.22,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0014",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0015",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.7454,
+        0.39157,
+        0.07421
+      ],
+      "emissive": [
+        0.14413,
+        0.06125,
+        0.00605
+      ],
+      "metalness": 0,
+      "roughness": 1,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0004",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.extrude.0006",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.03071,
+        0.61721,
+        0.13014
+      ],
+      "emissive": [
+        0.007,
+        0.10224,
+        0.02519
+      ],
+      "metalness": 0,
+      "roughness": 0.36,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0016",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00857,
+        0.01096,
+        0.01033
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0,
+      "roughness": 0.85,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.label.0002",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "emissive": null,
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "p240.material.p240.box.0005",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0006",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0017",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.02956,
+        0.0382,
+        0.0356
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.04,
+      "roughness": 0.68,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0018",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0007",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.81485,
+        0.8388,
+        0.80695
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.05,
+      "roughness": 0.5,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0019",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.02956,
+        0.0382,
+        0.0356
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.04,
+      "roughness": 0.68,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0020",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0008",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.81485,
+        0.8388,
+        0.80695
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.05,
+      "roughness": 0.5,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0021",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0022",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0023",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0024",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0009",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0010",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.81485,
+        0.8388,
+        0.80695
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.05,
+      "roughness": 0.5,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0025",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0026",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0027",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0028",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0029",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0011",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0012",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0013",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.03071,
+        0.61721,
+        0.13014
+      ],
+      "emissive": [
+        0.007,
+        0.10224,
+        0.02519
+      ],
+      "metalness": 0,
+      "roughness": 0.36,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0014",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.7454,
+        0.39157,
+        0.07421
+      ],
+      "emissive": [
+        0.14413,
+        0.06125,
+        0.00605
+      ],
+      "metalness": 0,
+      "roughness": 1,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0015",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0016",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0017",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.03071,
+        0.61721,
+        0.13014
+      ],
+      "emissive": [
+        0.007,
+        0.10224,
+        0.02519
+      ],
+      "metalness": 0,
+      "roughness": 0.36,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0018",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.7454,
+        0.39157,
+        0.07421
+      ],
+      "emissive": [
+        0.14413,
+        0.06125,
+        0.00605
+      ],
+      "metalness": 0,
+      "roughness": 1,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0019",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0020",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0021",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.03071,
+        0.61721,
+        0.13014
+      ],
+      "emissive": [
+        0.007,
+        0.10224,
+        0.02519
+      ],
+      "metalness": 0,
+      "roughness": 0.36,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0022",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.7454,
+        0.39157,
+        0.07421
+      ],
+      "emissive": [
+        0.14413,
+        0.06125,
+        0.00605
+      ],
+      "metalness": 0,
+      "roughness": 1,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0023",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.box.0024",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00478,
+        0.007,
+        0.007
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.18,
+      "roughness": 0.45,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0030",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.33716,
+        0.38133,
+        0.36625
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.72,
+      "roughness": 0.32,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0031",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.81485,
+        0.8388,
+        0.80695
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "metalness": 0.05,
+      "roughness": 0.5,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "p240.material.p240.cylinder.0032",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.7454,
+        0.39157,
+        0.07421
+      ],
+      "emissive": [
+        0.14413,
+        0.06125,
+        0.00605
+      ],
+      "metalness": 0,
+      "roughness": 1,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    }
+  ],
+  "textures": [
+    {
+      "name": "p240.texture.p240.label.0003.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0004.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0005.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0006.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0007.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0008.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0009.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0010.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0011.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0012.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0013.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0014.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0015.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0001.color",
+      "width": 600,
+      "height": 248,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0002.color",
+      "width": 256,
+      "height": 180,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "p240.extrude.0001",
+      "geometry": "p240.extrude.0001.geometry",
+      "owner": "F03",
+      "component": "p240.chassis",
+      "role": "extrude",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.extrude.0002",
+      "geometry": "p240.extrude.0002.geometry",
+      "owner": "F03",
+      "component": "p240.chassis",
+      "role": "extrude",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0001",
+      "geometry": "p240.box.0001.geometry",
+      "owner": "F03",
+      "component": "p240.chassis",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0002",
+      "geometry": "p240.box.0002.geometry",
+      "owner": "F03",
+      "component": "p240.chassis",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0001",
+      "geometry": "p240.cylinder.0001.geometry",
+      "owner": "F03",
+      "component": "p240.chassis",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0002",
+      "geometry": "p240.cylinder.0002.geometry",
+      "owner": "F03",
+      "component": "p240.chassis",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0003",
+      "geometry": "p240.cylinder.0003.geometry",
+      "owner": "F03",
+      "component": "p240.chassis",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0004",
+      "geometry": "p240.cylinder.0004.geometry",
+      "owner": "F03",
+      "component": "p240.chassis",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0001",
+      "geometry": "p240.label.0001.geometry",
+      "owner": "F03",
+      "component": "p240.oled",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.box.0003",
+      "geometry": "p240.box.0003.geometry",
+      "owner": "F03",
+      "component": "p240.mount",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0005",
+      "geometry": "p240.cylinder.0005.geometry",
+      "owner": "F03",
+      "component": "p240.mount",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0006",
+      "geometry": "p240.cylinder.0006.geometry",
+      "owner": "F03",
+      "component": "p240.pan-axis",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0007",
+      "geometry": "p240.cylinder.0007.geometry",
+      "owner": "F03",
+      "component": "p240.pan-axis",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.extrude.0003",
+      "geometry": "p240.extrude.0003.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "extrude",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.extrude.0004",
+      "geometry": "p240.extrude.0004.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "extrude",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0008",
+      "geometry": "p240.cylinder.0008.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.extrude.0005",
+      "geometry": "p240.extrude.0005.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "extrude",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0009",
+      "geometry": "p240.cylinder.0009.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.sphere.0001",
+      "geometry": "p240.sphere.0001.geometry",
+      "owner": "F03",
+      "component": "p240.tilt-axis",
+      "role": "sphere",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0010",
+      "geometry": "p240.cylinder.0010.geometry",
+      "owner": "F03",
+      "component": "p240.tilt-axis",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0011",
+      "geometry": "p240.cylinder.0011.geometry",
+      "owner": "F03",
+      "component": "p240.lens",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0012",
+      "geometry": "p240.cylinder.0012.geometry",
+      "owner": "F03",
+      "component": "p240.lens",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0013",
+      "geometry": "p240.cylinder.0013.geometry",
+      "owner": "F03",
+      "component": "p240.lens",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0014",
+      "geometry": "p240.cylinder.0014.geometry",
+      "owner": "F03",
+      "component": "p240.lens",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0015",
+      "geometry": "p240.cylinder.0015.geometry",
+      "owner": "F03",
+      "component": "p240.ir",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0004",
+      "geometry": "p240.box.0004.geometry",
+      "owner": "F03",
+      "component": "p240.tally.mohawk",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.extrude.0006",
+      "geometry": "p240.extrude.0006.geometry",
+      "owner": "F03",
+      "component": "p240.tally.mohawk",
+      "role": "extrude",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0016",
+      "geometry": "p240.cylinder.0016.geometry",
+      "owner": "F03",
+      "component": "p240.camera-id",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0002",
+      "geometry": "p240.label.0002.geometry",
+      "owner": "F03",
+      "component": "p240.camera-id",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.box.0005",
+      "geometry": "p240.box.0005.geometry",
+      "owner": "F03",
+      "component": "p240.io.usb",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0006",
+      "geometry": "p240.box.0006.geometry",
+      "owner": "F03",
+      "component": "p240.io.usb",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0003",
+      "geometry": "p240.label.0003.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.cylinder.0017",
+      "geometry": "p240.cylinder.0017.geometry",
+      "owner": "F03",
+      "component": "p240.io.format",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0018",
+      "geometry": "p240.cylinder.0018.geometry",
+      "owner": "F03",
+      "component": "p240.io.format",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0007",
+      "geometry": "p240.box.0007.geometry",
+      "owner": "F03",
+      "component": "p240.io.format",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0004",
+      "geometry": "p240.label.0004.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.cylinder.0019",
+      "geometry": "p240.cylinder.0019.geometry",
+      "owner": "F03",
+      "component": "p240.io.remote-id",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0020",
+      "geometry": "p240.cylinder.0020.geometry",
+      "owner": "F03",
+      "component": "p240.io.remote-id",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0008",
+      "geometry": "p240.box.0008.geometry",
+      "owner": "F03",
+      "component": "p240.io.remote-id",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0005",
+      "geometry": "p240.label.0005.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.cylinder.0021",
+      "geometry": "p240.cylinder.0021.geometry",
+      "owner": "F03",
+      "component": "p240.io.audio-in",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0022",
+      "geometry": "p240.cylinder.0022.geometry",
+      "owner": "F03",
+      "component": "p240.io.audio-in",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0006",
+      "geometry": "p240.label.0006.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.cylinder.0023",
+      "geometry": "p240.cylinder.0023.geometry",
+      "owner": "F03",
+      "component": "p240.io.audio-out",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0024",
+      "geometry": "p240.cylinder.0024.geometry",
+      "owner": "F03",
+      "component": "p240.io.audio-out",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0007",
+      "geometry": "p240.label.0007.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.box.0009",
+      "geometry": "p240.box.0009.geometry",
+      "owner": "F03",
+      "component": "p240.io.audio-mode",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0010",
+      "geometry": "p240.box.0010.geometry",
+      "owner": "F03",
+      "component": "p240.io.audio-mode",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0008",
+      "geometry": "p240.label.0008.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.cylinder.0025",
+      "geometry": "p240.cylinder.0025.geometry",
+      "owner": "F03",
+      "component": "p240.io.balanced-audio",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0026",
+      "geometry": "p240.cylinder.0026.geometry",
+      "owner": "F03",
+      "component": "p240.io.balanced-audio",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0009",
+      "geometry": "p240.label.0009.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.cylinder.0027",
+      "geometry": "p240.cylinder.0027.geometry",
+      "owner": "F03",
+      "component": "p240.io.dc",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0028",
+      "geometry": "p240.cylinder.0028.geometry",
+      "owner": "F03",
+      "component": "p240.io.dc",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0029",
+      "geometry": "p240.cylinder.0029.geometry",
+      "owner": "F03",
+      "component": "p240.io.dc",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0010",
+      "geometry": "p240.label.0010.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.box.0011",
+      "geometry": "p240.box.0011.geometry",
+      "owner": "F03",
+      "component": "p240.io.rs232",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0012",
+      "geometry": "p240.box.0012.geometry",
+      "owner": "F03",
+      "component": "p240.io.rs232",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0013",
+      "geometry": "p240.box.0013.geometry",
+      "owner": "F03",
+      "component": "p240.io.rs232",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0014",
+      "geometry": "p240.box.0014.geometry",
+      "owner": "F03",
+      "component": "p240.io.rs232",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0011",
+      "geometry": "p240.label.0011.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.box.0015",
+      "geometry": "p240.box.0015.geometry",
+      "owner": "F03",
+      "component": "p240.io.rs422",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0016",
+      "geometry": "p240.box.0016.geometry",
+      "owner": "F03",
+      "component": "p240.io.rs422",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0017",
+      "geometry": "p240.box.0017.geometry",
+      "owner": "F03",
+      "component": "p240.io.rs422",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0018",
+      "geometry": "p240.box.0018.geometry",
+      "owner": "F03",
+      "component": "p240.io.rs422",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0012",
+      "geometry": "p240.label.0012.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.box.0019",
+      "geometry": "p240.box.0019.geometry",
+      "owner": "F03",
+      "component": "p240.io.ethernet",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0020",
+      "geometry": "p240.box.0020.geometry",
+      "owner": "F03",
+      "component": "p240.io.ethernet",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0021",
+      "geometry": "p240.box.0021.geometry",
+      "owner": "F03",
+      "component": "p240.io.ethernet",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0022",
+      "geometry": "p240.box.0022.geometry",
+      "owner": "F03",
+      "component": "p240.io.ethernet",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0013",
+      "geometry": "p240.label.0013.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.box.0023",
+      "geometry": "p240.box.0023.geometry",
+      "owner": "F03",
+      "component": "p240.io.hdmi",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.box.0024",
+      "geometry": "p240.box.0024.geometry",
+      "owner": "F03",
+      "component": "p240.io.hdmi",
+      "role": "box",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0014",
+      "geometry": "p240.label.0014.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    },
+    {
+      "name": "p240.cylinder.0030",
+      "geometry": "p240.cylinder.0030.geometry",
+      "owner": "F03",
+      "component": "p240.io.sdi",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0031",
+      "geometry": "p240.cylinder.0031.geometry",
+      "owner": "F03",
+      "component": "p240.io.sdi",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.cylinder.0032",
+      "geometry": "p240.cylinder.0032.geometry",
+      "owner": "F03",
+      "component": "p240.io.sdi",
+      "role": "cylinder",
+      "policy": "rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake"
+    },
+    {
+      "name": "p240.label.0015",
+      "geometry": "p240.label.0015.geometry",
+      "owner": "F03",
+      "component": null,
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV"
+    }
+  ],
+  "evidence": {
+    "identity": {
+      "status": "Confirmed",
+      "sources": [
+        "https://birddog.tv/p240-techspecs/",
+        "sources/fmp/models/p240.html#equipment-catalog"
+      ]
+    },
+    "geometry": {
+      "status": "approximate",
+      "basis": "Unchanged pinned FMP geometry; extracted, not re-authored",
+      "sourceRevision": "541af46c184ad056e141afe6f47ff0d53c9f23f5"
+    },
+    "physical": {
+      "status": "Not run",
+      "note": "No physical comparison. Dave owns physical acceptance."
+    }
+  }
+}

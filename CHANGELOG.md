@@ -1,5 +1,13 @@
 # Changelog
 
+## November 30, 2026. Equipment Lab FMP standalone models
+
+- F01–F04 open in the Equipment Lab inspector with a 3D canvas and a control or part list. F01 is the ATEM Television Studio HD8 ISO (227 controls). F02 is the ATEM Camera Control Panel (138). F03 is the BirdDog P240 (22 parts). F04 is the PTZOptics SuperJoy G1 (60 controls).
+- Parts the source hides in its default view stay unmodelled: F02's two signal-path overlays, F03's two path overlays, and F04's seven rear connectors. F04's invisible click areas stay out of the model. F01 was not simplified: 51,122 triangles, 2.96 MB.
+- Each card uses that package's preview. I01–I03 now keep the evidence stills that sit beside the camera packages.
+- The four packages join the offline set. Cache generation is `v20261130-equipment-lab-f-family`.
+- At 390×844 in headless Chromium on SwiftShader, a cold load of F01 reached a ready canvas in 791 ms from navigation, 492 ms after Inspect opened the viewer. The GLB transferred in 17 ms on the local server. Two more cold launches were 611 ms and 722 ms from navigation, with no console errors.
+
 ## November 30, 2026. Equipment Lab camera rig and console models
 
 - C01 and C03–C07 open in the Equipment Lab inspector with a 3D canvas and a part list. C01 is the Fujinon XA66 box lens (eight parts). C03–C07 are one part each: camera body, studio viewfinder, lens cradle, tripod and pan bars.

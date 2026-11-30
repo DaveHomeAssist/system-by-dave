@@ -616,8 +616,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/blackmagic.atemtvshd8iso.inspection/",
+        "manifest": "blackmagic.atemtvshd8iso.manifest.json"
       }
     },
     {
@@ -653,8 +654,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/blackmagic.atemcameracontrolpanel.inspection/",
+        "manifest": "blackmagic.atemcameracontrolpanel.manifest.json"
       }
     },
     {
@@ -690,8 +692,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/birddog.p240.inspection/",
+        "manifest": "birddog.p240.manifest.json"
       }
     },
     {
@@ -714,8 +717,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/ptzoptics.superjoyg1.inspection/",
+        "manifest": "ptzoptics.superjoyg1.manifest.json"
       }
     },
     {
