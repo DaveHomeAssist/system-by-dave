@@ -1302,7 +1302,7 @@ function resolveStageTransfer(){
   // Position, room, and catalog identity round-trip through job-sheet links (px, tx, rw, rd, rh; projector/lens/profile).
   const catalog = validIds ? {projector:projectorId,lens:lensId,profile:profile?.optical_profile_id||''} : undefined;
   const room = {clearance:boundedLength('clr',1,0,10),width:length('rw',undefined),depth:length('rd',undefined),height:length('rh',undefined)};
-  const base = {w:screenWidth,bottom:boundedLength('bottom',4,0,100),ar:screenAspect,basisW:basisWidth,basisScale:basisWidth/screenWidth,rasterAr:rasterAspect,lh:boundedLength('lh',6,0,100),dist:boundedLength('dist',22,1,300),x:boundedLength('px',0,-100,100),targetX:boundedLength('tx',0,-100,100),linkUnit,shift,shiftSource,tolerance:bounded('tolPct',5,0,15),body:catalogBody||paramBody,room,catalog};
+  const base = {w:screenWidth,bottom:boundedLength('bottom',4,0,100),ar:screenAspect,basisW:basisWidth,basisScale:basisWidth/screenWidth,rasterAr:rasterAspect,lh:boundedLength('lh',6,0,100),dist:boundedLength('dist',22,1,300),x:boundedLength('px',0,-100,100),targetX:boundedLength('tx',0,-100,100),linkUnit,shift,shiftSource,tolerance:bounded('tolPct',5,0,15),body:catalogBody||paramBody,room,catalog,orientation:['landscape','portrait-left','portrait-right'].includes(params.get('ori'))?params.get('ori'):'landscape',lane:params.get('lane')||''};
   const ratio = number('ratio',NaN), stamp = params.get('stamp') || '';
   if (requestedMode === 'field_verified' && hasIds && (!STAGE_CATALOG.ok || !validIds)) return {...base,mode:'blocked',wide:NaN,tele:NaN,allowed:false,label:'Invalid field transfer',reason:'CAN’T CALCULATE YET · this link names a projector and lens that don’t match a known pair.',profile:null};
   if (requestedMode === 'field_verified') {
@@ -1405,6 +1405,7 @@ let sceneState = SceneState.createSceneState({
   basisW:STAGE_TRANSFER.basisW,rasterAr:STAGE_TRANSFER.rasterAr,
   wide:STAGE_TRANSFER.wide,tele:STAGE_TRANSFER.tele,lh:STAGE_TRANSFER.lh,
   dist:STAGE_TRANSFER.dist,x:STAGE_TRANSFER.x,targetX:STAGE_TRANSFER.targetX,catalog:STAGE_TRANSFER.catalog,mode:STAGE_TRANSFER.mode,allowed:STAGE_TRANSFER.allowed,
+  orientation:STAGE_TRANSFER.orientation,lane:STAGE_TRANSFER.lane,
   label:STAGE_TRANSFER.label,reason:STAGE_TRANSFER.reason,shift:STAGE_TRANSFER.shift,verification:STAGE_TRANSFER.verification,tolerance:STAGE_TRANSFER.tolerance,
   body:STAGE_TRANSFER.body,room:STAGE_TRANSFER.room
 });
@@ -1873,8 +1874,8 @@ function openJobSheet(){buildJobSheet();if(typeof jobSheetDialog.showModal==='fu
 els('jobSheetOpen').onclick=openJobSheet;els('mobileJobSheet').onclick=openJobSheet;
 els('jobSheetClose').onclick=()=>{if(typeof jobSheetDialog.close==='function')jobSheetDialog.close();else jobSheetDialog.removeAttribute('open');};
 els('jobSheetPrint').onclick=()=>window.print();
-els('saveScene').onclick=()=>{try{localStorage.setItem(SceneState.STORAGE_KEY,JSON.stringify(sceneState));announce('Scene saved on this device');}catch{announce('Scene could not be saved');}};
-els('restoreScene').onclick=()=>{try{const saved=localStorage.getItem(SceneState.STORAGE_KEY);if(!saved)throw new Error('No saved scene');sceneState=SceneState.normalizeSceneState(JSON.parse(saved));scenarioHistory=SceneState.commitScenario(scenarioHistory,sceneState,'Restored local scene');commissioningInputRecordKey='';syncInputsFromState();rebuild();announce('Saved scene restored');}catch(error){announce(error.message);}};
+els('saveScene').onclick=()=>{try{SceneState.saveStoredScene(sceneState,(key,value)=>localStorage.setItem(key,value));announce('Scene saved on this device');}catch{announce('Scene could not be saved');}};
+els('restoreScene').onclick=()=>{try{const saved=SceneState.loadStoredScene(key=>localStorage.getItem(key));if(!saved)throw new Error('No saved scene');sceneState=saved;scenarioHistory=SceneState.commitScenario(scenarioHistory,sceneState,'Restored local scene');commissioningInputRecordKey='';syncInputsFromState();rebuild();announce('Saved scene restored');}catch(error){announce(error.message);}};
 function downloadArtifact(filename,content,type){const blob=content instanceof Blob?content:new Blob([content],{type}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),0);}
 function csvCell(value){const raw=value??'';let text=String(raw);if(typeof raw==='string'&&/^[=+\-@\t\r]/.test(text))text=`'${text}`;return /[",\n]/.test(text)?`"${text.replaceAll('"','""')}"`:text;}
 function exportCommissioningCsv(){

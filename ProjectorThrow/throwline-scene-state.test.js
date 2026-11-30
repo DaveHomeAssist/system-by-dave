@@ -635,7 +635,7 @@ test('commissioning invalidation is selective and non-geometric edits preserve e
 
 test('new commissioning records supersede old evidence while schema-v1 scenes still import', () => {
   const legacy = Scene.normalizeSceneState({ schemaVersion: 1, screen: { width: 12 }, projectors: [{ id: 'legacy-unit' }] });
-  assert.equal(legacy.schemaVersion, 1);
+  assert.equal(legacy.schemaVersion, 2);
   assert.deepEqual(legacy.projectors[0].commissioningRecords, []);
   const unverifiedImport = Scene.normalizeSceneState({ projectors: [{ commissioningRecords: [{ planned: {}, measured: {}, verifiedBy: '', verifiedAt: 'not-a-date' }] }] });
   assert.deepEqual(unverifiedImport.projectors[0].commissioningRecords, [], 'imports never invent missing commissioning evidence');
@@ -675,4 +675,185 @@ test('named scenario snapshots compare state and provide bounded undo and redo',
   history = Scene.redoScenario(history);
   assert.equal(history.present.name, 'Raised screen');
   assert.equal(history.future.length, 0);
+});
+
+// Show Rig fixtures. Numbers are synthetic lane records. Ratios are cited from maker spec sheets,
+// not copied out of a venue page.
+// ET-DLE170: Panasonic spec p.1, WUXGA 1.71–2.41:1 and WXGA 1.80–2.54:1.
+// https://eu.connect.panasonic.com/sites/default/files/media/document/2025-03/et-dle170_spec_en.pdf
+// ET-DLE085: Panasonic PT-RZ970 spec p.8 (16:10), 0.782–0.977:1.
+// https://eu.connect.panasonic.com/sites/default/files/media/document/2024-04/PT-RZ970G_STE_04%28sec%29_0.pdf
+// PT-RZ970 light output on that spec's p.2 is 9,400 lm (ISO 21118). The 10,000 lm figure is the centre value.
+// These fixtures do not carry lumens. Brightness stays out of scope.
+const DLE170_SPEC = 'https://eu.connect.panasonic.com/sites/default/files/media/document/2025-03/et-dle170_spec_en.pdf';
+const RZ970_SPEC = 'https://eu.connect.panasonic.com/sites/default/files/media/document/2024-04/PT-RZ970G_STE_04%28sec%29_0.pdf';
+const PORTRAIT_D_HEIGHT_FT = (19 * 12 + 11) / 12;
+const PORTRAIT_D_WIDTH_FT = (12 * 12 + 5) / 12;
+const SHOW_RIG_ALIAS_PRESET = {
+  dave: { A: 'P2', B: 'P4', C: 'P1', D: 'P3' },
+  kylee: { A: 'P3', B: 'P2', C: 'P1', D: 'P4' },
+  'scaler-asbuilt-3.1': { name: 'Scaler As-Built 3.1', lanes: { A: 'P1', B: 'P2', C: 'P3', D: 'P4' } }
+};
+
+test('portrait D uses the chip long axis and the WXGA ET-DLE170 band', () => {
+  // Throw basis is the vertical size, 19 ft 11 in = 239/12 ft.
+  // Nominal band is the WXGA ratio 1.80–2.54 times that basis (exact products, not rounded feet-and-inches).
+  // The comfort band is the existing 5% interior: wide × 1.05 through tele × 0.95.
+  // 35.85 ft is 35 ft 10.2 in and 50.5883… ft is 50 ft 7.06 in, the "about 35'10\"–50'7\"" reading.
+  const wide = 1.8 * PORTRAIT_D_HEIGHT_FT;
+  const tele = 2.54 * PORTRAIT_D_HEIGHT_FT;
+  const comfortNear = wide * 1.05;
+  const comfortFar = tele * 0.95;
+  assert.equal(wide, 35.85);
+  near(tele, 50.5883333333, 1e-9);
+  near(comfortNear, 37.6425, 1e-9);
+  const scene = Scene.createSceneState({
+    w: PORTRAIT_D_WIDTH_FT,
+    ar: PORTRAIT_D_WIDTH_FT / PORTRAIT_D_HEIGHT_FT,
+    basisW: PORTRAIT_D_WIDTH_FT,
+    rasterAr: PORTRAIT_D_WIDTH_FT / PORTRAIT_D_HEIGHT_FT,
+    wide: 1.8,
+    tele: 2.54,
+    orientation: 'portrait-right',
+    chipClass: 'WXGA',
+    lane: 'D',
+    dist: 38.5,
+    mode: 'manual',
+    allowed: true,
+    source: DLE170_SPEC
+  });
+  const geometry = Scene.calculateProjectorGeometry(scene);
+  near(geometry.envelope.throwBasis, PORTRAIT_D_HEIGHT_FT);
+  near(geometry.envelope.wideDistance, wide);
+  near(geometry.envelope.teleDistance, tele);
+  near(geometry.envelope.safeLow, comfortNear);
+  near(geometry.envelope.safeHigh, comfortFar);
+  [38, 39].forEach(feet => {
+    assert.ok(feet >= wide && feet <= tele, `${feet} ft is outside the nominal band`);
+    assert.ok(feet >= comfortNear && feet <= comfortFar, `${feet} ft is outside the 5% comfort band`);
+  });
+  const at = Scene.calculateProjectorGeometry(Scene.applyIntent(scene, { type: 'set-distance', value: 38.5 }));
+  assert.equal(at.placement.kind, 'safe');
+});
+
+test('ET-DLE170 on a PT-DW830 uses the WXGA range, and a single-ratio lens is unchanged', () => {
+  // Lanes A and D are WXGA PT-DW830 bodies. The older list's 1.71–2.41 (shown as 1.710–2.410) stays the WUXGA entry.
+  const wxga = Scene.ratioForChipClass({ model: 'ET-DLE170', min: 1.71, max: 2.41 }, 'PT-DW830');
+  assert.equal(Scene.chipClassForProjector('PT-DW830'), 'WXGA');
+  assert.deepEqual([wxga.min, wxga.max, wxga.chipClass], [1.8, 2.54, 'WXGA']);
+  const wuxga = Scene.ratioForChipClass({ model: 'ET-DLE170', min: 1.71, max: 2.41 }, 'WUXGA');
+  assert.deepEqual([wuxga.min, wuxga.max], [1.71, 2.41]);
+  const single = Scene.ratioForChipClass({ model: 'ET-DLE105', min: 0.978, max: 1.32 }, 'WXGA');
+  assert.equal(single.ranged, false);
+  assert.deepEqual([single.min, single.max], [0.978, 1.32]);
+  const dle085 = Scene.ratioForChipClass({ model: 'ET-DLE085' }, 'PT-RZ970');
+  assert.deepEqual([dle085.min, dle085.max, dle085.chipClass], [0.782, 0.977, 'WUXGA']);
+  assert.equal(DLE170_SPEC.includes('et-dle170_spec_en.pdf'), true);
+  assert.equal(RZ970_SPEC.includes('PT-RZ970'), true);
+});
+
+test('lane C with no placement zone does not raise Fix before you hang it', () => {
+  const open = Scene.placementZoneVerdict({ lane: 'C', zoneSet: false, resultCount: 0 });
+  assert.equal(open.stop, false);
+  assert.equal(open.label, '');
+  assert.equal(open.text, '');
+  const set = Scene.placementZoneVerdict({ lane: 'C', zoneSet: true, resultCount: 0 });
+  assert.equal(set.stop, true);
+  assert.equal(set.label, 'Fix before you hang it');
+});
+
+test('a bare P-number and an unknown scheme are refused, and lane A shows each scheme by its display name', () => {
+  assert.throws(() => Scene.parseAliasEntry('P3', SHOW_RIG_ALIAS_PRESET), /bare P-number/);
+  assert.throws(() => Scene.parseAliasEntry({ label: 'P3' }, SHOW_RIG_ALIAS_PRESET), /no default scheme/);
+  assert.throws(() => Scene.parseAliasEntry({ scheme: 'not-a-scheme', label: 'P3' }, SHOW_RIG_ALIAS_PRESET), /Unknown alias scheme/);
+  const laneA = Scene.aliasesForLane('A', SHOW_RIG_ALIAS_PRESET);
+  assert.deepEqual(laneA.map(item => [item.name, item.label]), [
+    ['dave', 'P2'],
+    ['kylee', 'P3'],
+    ['Scaler As-Built 3.1', 'P1']
+  ]);
+  assert.equal(laneA.find(item => item.name === 'Scaler As-Built 3.1').scheme, 'scaler-asbuilt-3.1');
+  assert.equal(Scene.SHOW_RIG_DEFAULTS.defaultAliasScheme, null);
+});
+
+test('editing a Verified value makes it Pending and says why', () => {
+  const verified = { value: 38, status: 'Verified', source: 'tape', asOf: '2026-11-01T00:00:00.000Z', by: 'qa' };
+  const edited = Scene.editVerifiedEvidence(verified, 39);
+  assert.equal(edited.evidence.status, 'Pending');
+  assert.equal(edited.evidence.value, 39);
+  assert.match(edited.reason, /pending/i);
+  assert.deepEqual(Scene.editVerifiedEvidence(null, ''), { evidence: Scene.blankEvidence(), reason: '' });
+  let scene = Scene.normalizeSceneState({
+    projectors: [{ id: 'lane-a', lane: 'A', allowed: true, optical: { min: 1, max: 2, basisWidth: 10, rasterAspect: 1.6 }, provenance: { mode: 'manual' }, position: { distance: 22 }, evidence: { throw: verified } }]
+  });
+  scene = Scene.applyIntent(scene, { type: 'set-distance', value: 24 });
+  assert.equal(Scene.activeProjector(scene).evidence.throw.status, 'Pending');
+  assert.match(Scene.activeProjector(scene).evidenceNotes.throw, /pending/i);
+});
+
+test('a saved v1 scene migrates to v2 with the same throw numbers', () => {
+  const v1 = {
+    schemaVersion: 1,
+    tolerance: 5,
+    screen: { width: 20, aspect: 1.6, bottom: 4 },
+    projectors: [{
+      id: 'projector-a',
+      position: { distance: 22.8, lensHeight: 6, x: 0, targetX: 0 },
+      optical: { min: 0.978, max: 1.32, basisWidth: 20, rasterAspect: 1.6 },
+      allowed: true,
+      provenance: { mode: 'manual' }
+    }]
+  };
+  const before = Scene.calculateProjectorGeometry(v1);
+  const migrated = Scene.normalizeSceneState(v1);
+  assert.equal(migrated.schemaVersion, 2);
+  assert.equal(migrated.projectors[0].orientation, 'landscape');
+  assert.equal(migrated.projectors[0].lane, 'A');
+  const after = Scene.calculateProjectorGeometry(migrated);
+  assert.equal(after.envelope.wideDistance, before.envelope.wideDistance);
+  assert.equal(after.envelope.teleDistance, before.envelope.teleDistance);
+  assert.equal(after.image.width, before.image.width);
+  assert.equal(after.placement.kind, before.placement.kind);
+  const store = { 'throwline:stage-scene:v1': JSON.stringify(v1) };
+  const loaded = Scene.loadStoredScene(key => store[key] || null);
+  assert.equal(Scene.calculateProjectorGeometry(loaded).envelope.wideDistance, before.envelope.wideDistance);
+  const link = Scene.createSceneState({ w: 20, ar: 1.6, basisW: 20, rasterAr: 1.6, wide: 0.978, tele: 1.32, dist: 22.8, mode: 'manual', allowed: true });
+  assert.equal(Scene.calculateProjectorGeometry(link).envelope.wideDistance, before.envelope.wideDistance);
+  assert.equal(Scene.transferParamsFor(link).ori, undefined);
+});
+
+test('fitted and candidate lenses stay side by side, and pending lanes are not auto-picked', () => {
+  const fixture = Scene.SHOW_RIG_DEFAULTS.laneDFixture;
+  assert.deepEqual([fixture.fitted, fixture.candidate, fixture.chipClass], ['ET-DLE170', 'ET-DLE150', 'WXGA']);
+  const pending = (source) => ({ value: null, status: 'Pending', source, asOf: '2026-11-14T00:00:00.000Z', by: 'fixture' });
+  const scene = Scene.normalizeSceneState({
+    aliasSchemes: SHOW_RIG_ALIAS_PRESET,
+    projectors: [
+      { id: 'a', lane: 'A', chipClass: 'WXGA', projectorModel: 'PT-DW830', lens: { fitted: { model: 'ET-DLE170', chipClass: 'WXGA' } } },
+      {
+        id: 'b', lane: 'B', chipClass: 'WUXGA', projectorModel: 'PT-RZ970',
+        // Fitted lens is Pending because ET-DLE080 and ET-DLE085 disagree. DLE080 stays a candidate.
+        evidence: { lens: { value: 'ET-DLE085', status: 'Pending', source: `${RZ970_SPEC} p.8`, asOf: '2026-11-14T00:00:00.000Z', by: 'fixture' } },
+        lens: { fitted: { model: 'ET-DLE085', chipClass: 'WUXGA' }, candidates: [{ model: 'ET-DLE080' }] }
+      },
+      {
+        id: 'c', lane: 'C', chipClass: '4K',
+        evidence: { model: pending('unsettled'), lens: pending('unsettled'), position: pending('unsettled'), throw: pending('unsettled'), shift: pending('unsettled'), orientation: pending('unsettled') }
+      },
+      {
+        id: 'd', lane: 'D', chipClass: 'WXGA', orientation: 'portrait-right', projectorModel: 'PT-DW830',
+        lens: { fitted: { model: fixture.fitted, chipClass: 'WXGA' }, candidates: [{ model: fixture.candidate, min: 1.3, max: 1.89 }] }
+      }
+    ]
+  });
+  assert.equal(scene.projectors[0].chipClass, 'WXGA');
+  assert.equal(scene.projectors[1].evidence.lens.status, 'Pending');
+  assert.equal(scene.projectors[1].lens.candidates[0].model, 'ET-DLE080');
+  assert.ok(Scene.EVIDENCE_FIELDS.every(field => scene.projectors[2].evidence[field].status === 'Pending'));
+  const compared = Scene.lensComparison(scene.projectors[3], { basis: PORTRAIT_D_HEIGHT_FT, tolerance: 5 });
+  assert.deepEqual(compared.map(row => row.role), ['fitted', 'candidate']);
+  assert.equal(compared.every(row => row.picked === false), true);
+  assert.deepEqual([compared[0].ratio.min, compared[0].ratio.max], [1.8, 2.54]);
+  assert.deepEqual([compared[1].model, compared[1].ratio.min, compared[1].ratio.max], ['ET-DLE150', 1.3, 1.89]);
+  assert.notEqual(compared[0].band.wide, compared[1].band.wide);
 });

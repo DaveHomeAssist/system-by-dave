@@ -2943,6 +2943,15 @@
     .sbd-skip-link:focus {
       transform: translateY(0);
     }
+
+    .evidence-board, .lens-compare { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .evidence-chip, .lens-compare article { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: transparent; color: var(--chalk); }
+    .evidence-chip { display: inline-flex; align-items: center; gap: 6px; }
+    .evidence-chip select { min-height: 32px; }
+    .lens-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .lens-compare .role { display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+    #aliasError:not([hidden]) { margin-top: 8px; }
+    @media (max-width: 680px) { .lens-compare { grid-template-columns: 1fr; } }
   </style>
 <!-- AV workspace styles:start -->
 <style>
@@ -3195,6 +3204,24 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
           <div class="f wide"><label for="job">Job / room</label><input id="job" type="text" autocomplete="off"
               placeholder="Ballroom A · GS 1"></div>
         </div>
+        <div class="row compact">
+          <div class="f"><label for="lane">Lane</label><select id="lane" aria-describedby="laneHint">
+              <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option>
+            </select></div>
+          <div class="f"><label for="orientation">Mounting</label><select id="orientation">
+              <option value="landscape">Landscape</option>
+              <option value="portrait-left">Portrait left</option>
+              <option value="portrait-right">Portrait right</option>
+            </select></div>
+        </div>
+        <p class="hint" id="laneHint">The lane letter is the unit ID. Portrait throw uses the chip’s long axis, which is vertical, and lens shift swaps axes with the roll.</p>
+        <div class="row compact">
+          <div class="f"><label for="aliasScheme">P-number scheme</label><input id="aliasScheme" type="text" autocomplete="off" placeholder="scheme name"></div>
+          <div class="f"><label for="aliasLabel">P-number</label><input id="aliasLabel" type="text" autocomplete="off" placeholder="P3"></div>
+        </div>
+        <div class="inline-actions"><button class="chip" id="addAlias" type="button">add alias</button></div>
+        <p class="notice bad" id="aliasError" role="alert" hidden></p>
+        <ul id="aliasList"></ul>
         <div class="row">
           <div class="f wide"><label for="preset">Screen preset · viewing area</label><select id="preset">
               <option value="">Custom size…</option>
@@ -3258,8 +3285,15 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
             </select></div>
         </div>
         <div class="inline-actions"><button class="chip" id="inventoryToggle" type="button" aria-pressed="false">add
-            lens to crew inventory</button></div>
+            lens to crew inventory</button><button class="chip" id="addCandidate" type="button">add as candidate</button></div>
+        <p class="hint">A candidate is compared beside the fitted lens. Adding one does not replace the fitted lens.</p>
         <div class="row compact">
+          <div class="f"><label for="chipClass">Chip class</label><select id="chipClass">
+              <option value="">Not set</option>
+              <option value="WXGA">WXGA</option>
+              <option value="WUXGA">WUXGA</option>
+              <option value="4K">4K</option>
+            </select></div>
           <div class="f"><label for="trmin">Ratio wide</label><input id="trmin" type="number" step="0.001" min="0.05"
               placeholder="0.978"></div>
           <div class="f"><label for="trmax">Ratio tele</label><input id="trmax" type="number" step="0.001" min="0.05"
@@ -3465,6 +3499,9 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
               class="badge dim">unverified</span></div>
         </div>
         <div class="rd-note" id="rdNote"></div>
+        <div id="evidenceBoard" class="evidence-board" aria-label="Evidence status"></div>
+        <p class="notice warn" id="evidenceReason" hidden></p>
+        <div id="lensCompare" class="lens-compare" aria-label="Fitted lens and candidates"></div>
         <div class="zoom">
           <div class="zoom-track" id="zoomTrack">
             <div class="zoom-nominal" id="zoomNominal"></div>
@@ -3587,9 +3624,14 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE035 / DLE030", "WUXGA · fixed", 0.380, 0.380],
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE055", "WUXGA · fixed", 0.785, 0.785],
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE060", "WUXGA", 0.600, 0.801],
+      // ET-DLE085 0.782–0.977:1 is the PT-RZ970 spec p.8 figure for a 16:10 picture.
+      // https://eu.connect.panasonic.com/sites/default/files/media/document/2024-04/PT-RZ970G_STE_04%28sec%29_0.pdf
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE085", "WUXGA", 0.782, 0.977],
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE105", "WUXGA", 0.978, 1.32],
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE150", "WUXGA", 1.30, 1.89],
+      // ET-DLE170 WUXGA 1.71–2.41 is the figure already in this list (shown as 1.710–2.410).
+      // WXGA 1.80–2.54 is used when the chip class is WXGA. Panasonic spec p.1:
+      // https://eu.connect.panasonic.com/sites/default/files/media/document/2025-03/et-dle170_spec_en.pdf
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE170", "WUXGA", 1.71, 2.41],
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE250", "WUXGA", 2.27, 3.62],
       ["Panasonic", "1-chip DLP · RZ990/RCQ10 class", "ET-DLE350", "WUXGA", 3.58, 5.45],
@@ -3775,6 +3817,18 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       else if (!finite(inches) && bodyAutoFilled) { el.body.value = ""; bodyAutoFilled = false; }
     }
     let unit = "ftin";
+    let unitAliases = [];
+    let lensCandidates = [];
+    const evidenceFields = () => window.ThrowlineSceneState?.EVIDENCE_FIELDS || ["model", "lens", "position", "throw", "shift", "orientation"];
+    let unitEvidence = {};
+    function resetEvidence() { unitEvidence = {}; evidenceFields().forEach(field => { unitEvidence[field] = window.ThrowlineSceneState?.blankEvidence?.() || { value: null, status: "", source: "", asOf: "", by: "" }; }); }
+    resetEvidence();
+    function noteEvidence(field, value) {
+      const result = window.ThrowlineSceneState?.editVerifiedEvidence?.(unitEvidence[field], value);
+      if (!result) return;
+      unitEvidence[field] = result.evidence;
+      if (result.reason) { el.evidenceReason.hidden = false; el.evidenceReason.textContent = result.reason; }
+    }
     let lastCalc = null;
     let renderQueued = false;
     let hashTimer = null;
@@ -3788,14 +3842,14 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
 
     const $ = id => document.getElementById(id);
     const el = {
-      job: $("job"), preset: $("preset"), sw: $("sw"), sh: $("sh"), sbottom: $("sbottom"), sasp: $("sasp"), sdiag: $("sdiag"), diagUnit: $("diagUnit"),
+      job: $("job"), lane: $("lane"), orientation: $("orientation"), aliasScheme: $("aliasScheme"), aliasLabel: $("aliasLabel"), aliasError: $("aliasError"), aliasList: $("aliasList"), preset: $("preset"), sw: $("sw"), sh: $("sh"), sbottom: $("sbottom"), sasp: $("sasp"), sdiag: $("sdiag"), diagUnit: $("diagUnit"),
       catalogProjector: $("catalogProjector"), catalogLens: $("catalogLens"), catalogEvidence: $("catalogEvidence"), catalogEvidenceBody: $("catalogEvidenceBody"), calculationGate: $("calculationGate"), verifyReset: $("verifyReset"),
-      family: $("family"), familyNotice: $("familyNotice"), lens: $("lens"), trmin: $("trmin"), trmax: $("trmax"), raster: $("raster"),
+      family: $("family"), familyNotice: $("familyNotice"), lens: $("lens"), chipClass: $("chipClass"), trmin: $("trmin"), trmax: $("trmax"), raster: $("raster"),
       inventoryToggle: $("inventoryToggle"), shiftProfile: $("shiftProfile"), projectorModel: $("projectorModel"), shiftUp: $("shiftUp"), shiftDown: $("shiftDown"), shiftLeft: $("shiftLeft"), shiftRight: $("shiftRight"), shiftSource: $("shiftSource"), shiftCatalogNote: $("shiftCatalogNote"),
       lumens: $("lumens"), qty: $("qty"), gain: $("gain"), includeEstimated: $("includeEstimated"), dist: $("dist"), depth: $("depth"), lensHeight: $("lensHeight"), body: $("body"), tol: $("tol"),
       eff: $("eff"), stackEff: $("stackEff"), targetFl: $("targetFl"), fitMode: $("fitMode"), nPlusOne: $("nPlusOne"),
       actualDist: $("actualDist"), actualWidth: $("actualWidth"), actualFl: $("actualFl"), verifiedBy: $("verifiedBy"), solverNear: $("solverNear"), solverFar: $("solverFar"), solverScope: $("solverScope"),
-      rdLabel: $("rdLabel"), rdBig: $("rdBig"), rdSub: $("rdSub"), rdNote: $("rdNote"), fitBadge: $("fitBadge"), verifyBadge: $("verifyBadge"),
+      rdLabel: $("rdLabel"), rdBig: $("rdBig"), rdSub: $("rdSub"), rdNote: $("rdNote"), evidenceBoard: $("evidenceBoard"), evidenceReason: $("evidenceReason"), lensCompare: $("lensCompare"), fitBadge: $("fitBadge"), verifyBadge: $("verifyBadge"),
       zoomNominal: $("zoomNominal"), zoomSafe: $("zoomSafe"), zoomPin: $("zoomPin"), zoomA: $("zoomA"), zoomB: $("zoomB"),
       plan: $("plan"), stage: $("stage"), drawingTitle: $("drawingTitle"), drawingTip: $("drawingTip"), cameraControls: $("cameraControls"), drawingLive: $("drawingLive"),
       imageOut: $("imageOut"), brightOut: $("brightOut"), verifyOut: $("verifyOut"), solverOut: $("solverOut"), finderOut: $("finderOut"), showOut: $("showOut"), warningsOut: $("warningsOut"), summary: $("summary"), showPrint: $("showPrint"),
@@ -3977,9 +4031,10 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       const exceptions = data.researchExceptions.filter(item => entityIds.some(id => String(item.entity_identifier || "").includes(id)));
       return { projector, lens, compatibility, profile, source, exceptions };
     }
-    function calculationInputFor({ profile, legacyLens, rawMin, rawMax, observedRatio, verificationStamp, hasCatalogSelection }) {
+    function calculationInputFor({ profile, legacyLens, rawMin, rawMax, observedRatio, verificationStamp, hasCatalogSelection, chipRatio }) {
       if (verificationStamp && finite(observedRatio) && observedRatio > 0) return { min: observedRatio, max: observedRatio, calculationState: "field_verified", source: "job-scoped field measurement" };
       if (eligibleProfile(profile)) return { min: Number(profile.throw_ratio_min), max: Number(profile.throw_ratio_max), calculationState: profile.calculationState, source: profile.primary_source_id || "catalog" };
+      if (chipRatio?.ranged) return { min: chipRatio.min, max: chipRatio.max, calculationState: "manual", source: "chip-class ratio" };
       if (hasCatalogSelection || (legacyLens && legacyLens.calculationState === "legacy_unverified")) return null;
       const min = Number(rawMin), maxRaw = Number(rawMax), max = finite(maxRaw) && maxRaw > 0 ? maxRaw : min;
       if (finite(min) && min > 0 && finite(max) && max >= min) return { min, max, calculationState: "manual", source: legacyLens?.status === "custom" ? "local custom lens" : "operator input" };
@@ -4241,15 +4296,16 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       const actualDist = readLen("actualDist"), actualWidth = readLen("actualWidth"), actualFl = el.actualFl.value === "" ? NaN : Number(el.actualFl.value);
       const result = { actualDist, actualWidth, actualFl: finite(actualFl) && actualFl >= 0 ? actualFl : NaN, verifiedBy: el.verifiedBy.value.trim(), verifiedAt };
       if (c.img && finite(actualDist) && actualDist > 0 && finite(actualWidth) && actualWidth > 0) {
-        result.observedRatio = actualDist / actualWidth; result.desiredDist = result.observedRatio * c.img.w; result.move = result.desiredDist - actualDist; result.widthError = (actualWidth - c.img.w) / c.img.w * 100;
+        result.observedRatio = actualDist / actualWidth; result.desiredDist = result.observedRatio * (c.throwBasis || c.img.w); result.move = result.desiredDist - actualDist; result.widthError = (actualWidth - (c.throwBasis || c.img.w)) / (c.throwBasis || c.img.w) * 100;
         const error = Math.abs(result.widthError); result.kind = error <= .5 ? "go" : error <= 5 ? "warn" : "bad"; result.label = error <= .5 ? "picture matches the plan" : error <= 5 ? "small adjustment needed" : "fix before the show";
       } else { result.kind = "info"; result.label = "waiting for measurements"; }
       if (c.brightness && finite(result.actualFl)) result.lightFactor = result.actualFl / c.brightness.fl;
       return result;
     }
     function solveGear(c) {
-      const zoneNear = readLen("solverNear"), zoneFarRaw = readLen("solverFar"), zoneFar = finite(zoneFarRaw) ? zoneFarRaw : zoneNear, scope = el.solverScope.value;
-      if (!c.img || !finite(zoneNear) || !finite(zoneFar) || zoneNear <= 0 || zoneFar < zoneNear) return { zoneNear, zoneFar, scope, results: [] };
+      const zoneNear = readLen("solverNear"), zoneFar = readLen("solverFar"), scope = el.solverScope.value;
+      const zoneSet = el.solverNear.value.trim() !== "" && el.solverFar.value.trim() !== "" && finite(zoneNear) && finite(zoneFar) && zoneNear > 0 && zoneFar >= zoneNear;
+      if (!c.img || !zoneSet) return { zoneNear, zoneFar, zoneSet: false, scope, results: [] };
       let pool = CATALOG.data.opticalProfiles.filter(profile => eligibleProfile(profile)).map(profile => {
         const projector = CATALOG.data.projectors.find(item => item.projector_id === profile.projector_id), catalogLens = CATALOG.data.lenses.find(item => item.lens_id === profile.lens_id);
         return { id: profile.optical_profile_id, brand: projector?.manufacturer_name || "Catalog", family: projector?.model_number || profile.projector_id, familyId: profile.projector_id, model: catalogLens?.lens_model_number || profile.lens_id, note: profile.profile_name, min: Number(profile.throw_ratio_min), max: Number(profile.throw_ratio_max), status: "verified", calculationState: profile.calculationState, automaticCalculationAllowed: true, catalogProjectorId: profile.projector_id, catalogLensId: profile.lens_id, basisAspect: profile.basisAspect, basisAspectLabel: profile.basisAspectLabel };
@@ -4259,17 +4315,18 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       const results = [];
       pool.forEach(lens => {
         const expected = expectedRasterForLens(lens), candidateImg = expected ? rasterFor(c.w, c.h, expected.asp, c.fitMode) : c.img; if (!candidateImg) return;
-        const nominalNear = lens.min * candidateImg.w, nominalFar = lens.max * candidateImg.w;
+        const basis = c.throwBasis || candidateImg.w;
+        const nominalNear = lens.min * basis, nominalFar = lens.max * basis;
         const overlapNear = Math.max(zoneNear, nominalNear), overlapFar = Math.min(zoneFar, nominalFar); if (overlapNear > overlapFar + 1e-6) return;
         const fixed = Math.abs(nominalFar - nominalNear) < .001;
-        const safeNear = fixed ? nominalNear * (1 - c.tol) : lens.min * candidateImg.w * (1 + c.tol), safeFar = fixed ? nominalFar * (1 + c.tol) : lens.max * candidateImg.w * (1 - c.tol);
+        const safeNear = fixed ? nominalNear * (1 - c.tol) : lens.min * basis * (1 + c.tol), safeFar = fixed ? nominalFar * (1 + c.tol) : lens.max * basis * (1 - c.tol);
         const safeOverlapNear = Math.max(zoneNear, safeNear), safeOverlapFar = Math.min(zoneFar, safeFar), hasSafe = safeOverlapNear <= safeOverlapFar;
-        const pick = hasSafe ? (safeOverlapNear + safeOverlapFar) / 2 : (overlapNear + overlapFar) / 2, ratio = pick / candidateImg.w, span = lens.max - lens.min, zoom = span > .0001 ? (ratio - lens.min) / span : .5, edge = span > .0001 ? Math.min(zoom, 1 - zoom) : .5;
+        const pick = hasSafe ? (safeOverlapNear + safeOverlapFar) / 2 : (overlapNear + overlapFar) / 2, ratio = pick / basis, span = lens.max - lens.min, zoom = span > .0001 ? (ratio - lens.min) / span : .5, edge = span > .0001 ? Math.min(zoom, 1 - zoom) : .5;
         const sourceScore = lens.status === "verified" ? 15 : lens.status === "custom" ? 5 : 0, inventoryScore = inventory.has(lens.id) ? 8 : 0, score = (hasSafe ? 100 : 45) + edge * 40 + sourceScore + inventoryScore;
         results.push({ lens, pick, ratio, zoom, hasSafe, score, overlapNear, overlapFar, candidateImg });
       });
       results.sort((a, b) => b.score - a.score || a.pick - b.pick || a.lens.model.localeCompare(b.lens.model));
-      return { zoneNear, zoneFar, scope, results };
+      return { zoneNear, zoneFar, zoneSet: true, scope, results };
     }
 
     function readState() {
@@ -4284,9 +4341,13 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
         lumens: Number(el.lumens.value), qty: clamp(Math.round(Number(el.qty.value) || 1), 1, 8), gain: Math.max(.1, Number(el.gain.value) || 1),
         tol: clamp(Number(el.tol.value) || 0, 0, 15) / 100, eff: clamp(Number(el.eff.value) || 85, 1, 100), stackEff: clamp(Number(el.stackEff.value) || 92, 1, 100),
         targetFl: Number(el.targetFl.value) || 30, fitMode: el.fitMode.value === "raster" ? "raster" : "screen", includeEstimated: el.includeEstimated.checked, nPlusOne: el.nPlusOne.checked,
-        solverNear: readLen("solverNear"), solverFar: readLen("solverFar"), solverScope: el.solverScope.value
+        solverNear: readLen("solverNear"), solverFar: readLen("solverFar"), solverScope: el.solverScope.value,
+        lane: el.lane.value || "A", orientation: ["portrait-left", "portrait-right"].includes(el.orientation.value) ? el.orientation.value : "landscape", chipClass: el.chipClass.value || ""
       };
-      state.img = rasterFor(w, h, raster.asp, state.fitMode);
+      const portrait = state.orientation !== "landscape";
+      const rasterAsp = portrait ? 1 / raster.asp : raster.asp;
+      state.img = rasterFor(w, h, rasterAsp, state.fitMode);
+      state.throwBasis = state.img ? (portrait ? state.img.h : state.img.w) : NaN;
       state.fieldVerification = fieldVerificationFor(state);
       const sceneApi = window.ThrowlineSceneState;
       const resolvedProfile = catalogSelection.profile && sceneApi ? sceneApi.resolveProfileRatio(catalogSelection.profile, raster.asp) : null;
@@ -4297,7 +4358,8 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       state.calculationInput = calculationInputFor({
         profile: profileForCalc, legacyLens: lens, rawMin, rawMax,
         observedRatio: state.fieldVerification.observedRatio, verificationStamp: state.fieldVerification.verifiedAt,
-        hasCatalogSelection: !!(catalogSelection.projector || catalogSelection.lens)
+        hasCatalogSelection: !!(catalogSelection.projector || catalogSelection.lens),
+        chipRatio: window.ThrowlineSceneState && lens && state.chipClass ? window.ThrowlineSceneState.ratioForChipClass({ model: lens.model, min: lens.min, max: lens.max }, state.chipClass) : null
       });
       state.calculationMode = state.calculationInput?.calculationState || profileForCalc?.calculationState || lens?.calculationState || "blocked";
       state.calculationGate = state.calculationInput ? null : {
@@ -4309,7 +4371,7 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       state.expected = resolvedProfile && Number.isFinite(resolvedProfile.aspect) ? { asp: resolvedProfile.aspect, label: `${resolvedProfile.label || "maker"} basis` } : expectedRasterForLens(lens);
       state.basisMismatch = resolvedProfile ? (resolvedProfile.eligible && !resolvedProfile.matched) : !!(state.expected && Math.abs(state.expected.asp - raster.asp) > .02);
       if (state.img && finite(trA)) {
-        state.near = trA * state.img.w; state.far = trB * state.img.w; state.mid = (state.near + state.far) / 2;
+        state.near = trA * state.throwBasis; state.far = trB * state.throwBasis; state.mid = (state.near + state.far) / 2;
         state.fixed = Math.abs(state.far - state.near) < .001;
         if (state.fixed) {
           state.tolNear = state.near * (1 - state.tol); state.tolFar = state.near * (1 + state.tol); state.safeNear = NaN; state.safeFar = NaN;
@@ -4329,7 +4391,7 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
         else if (finite(state.safeNear) && state.dist >= state.safeNear && state.dist <= state.safeFar) state.place = { code: "safe", label: "good distance", kind: "go" };
         else state.place = { code: "edge", label: "close to the lens limit", kind: "warn" };
         state.zoomPos = state.fixed ? .5 : clamp((state.shown - state.near) / Math.max(.001, state.far - state.near), 0, 1);
-        state.requiredRatio = state.shown / state.img.w;
+        state.requiredRatio = state.shown / state.throwBasis;
         state.rearValid = finite(state.bodyDepth) && state.bodyDepth > 0 && !(state.lens?.folded);
         state.rear = state.rearValid ? state.shown + state.bodyDepth : NaN;
         state.ppi = state.raster.pxW / state.img.w;
@@ -4343,8 +4405,9 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
         }
       }
       state.shiftProfile = resolveShiftProfile(lens);
-      if (finite(state.verticalShift) && state.shiftProfile) {
-        const direction = state.shiftInches >= 0 ? "up" : "down", required = Math.abs(state.verticalShift), limit = direction === "up" ? state.shiftProfile.up : state.shiftProfile.down, utilization = limit > 0 ? required / limit * 100 : Infinity;
+      const shiftEnvelope = state.shiftProfile && window.ThrowlineSceneState?.orientedShiftEnvelope ? window.ThrowlineSceneState.orientedShiftEnvelope({ up: state.shiftProfile.up, down: state.shiftProfile.down, left: state.shiftProfile.left, right: state.shiftProfile.right, combined: state.shiftProfile.combined }, state.orientation) : state.shiftProfile;
+      if (finite(state.verticalShift) && shiftEnvelope) {
+        const direction = state.shiftInches >= 0 ? "up" : "down", required = Math.abs(state.verticalShift), limit = direction === "up" ? shiftEnvelope.up : shiftEnvelope.down, utilization = limit > 0 ? required / limit * 100 : Infinity;
         let kind = required > limit + .001 ? "bad" : utilization >= 90 || state.shiftProfile.status !== "verified" ? "warn" : "go";
         state.shiftGuard = { direction, required, limit, utilization, remaining: limit - required, kind, label: kind === "bad" ? "outside shift envelope" : kind === "warn" ? "verify shift reserve" : "inside shift envelope", profile: state.shiftProfile };
       } else state.shiftGuard = { kind: "info", label: finite(state.verticalShift) ? "shift envelope unknown" : "add optical heights", profile: state.shiftProfile };
@@ -4357,10 +4420,30 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       if (renderQueued) return; renderQueued = true;
       requestAnimationFrame(() => { renderQueued = false; render(); });
     }
+    function renderRig(c) {
+      const statuses = window.ThrowlineSceneState?.EVIDENCE_STATUSES || ["Recorded", "Verified", "Pending", "Superseded"];
+      el.evidenceBoard.innerHTML = evidenceFields().map(field => {
+        const item = unitEvidence[field] || {};
+        const kind = item.status === "Verified" ? "go" : item.status === "Pending" ? "warn" : item.status === "Recorded" ? "info" : "dim";
+        const options = ["", ...statuses].map(status => `<option value="${esc(status)}"${item.status === status ? " selected" : ""}>${esc(status || "Blank")}</option>`).join("");
+        return `<label class="evidence-chip"><span class="badge ${kind}">${esc(field)}</span><select data-evidence="${esc(field)}" aria-label="${esc(field)} evidence status">${options}</select></label>`;
+      }).join("");
+      el.evidenceBoard.querySelectorAll("[data-evidence]").forEach(select => select.addEventListener("change", () => {
+        const field = select.dataset.evidence;
+        const status = select.value;
+        unitEvidence[field] = status ? { ...(unitEvidence[field] || {}), status, value: unitEvidence[field]?.value ?? null } : (window.ThrowlineSceneState?.blankEvidence?.() || { value: null, status: "", source: "", asOf: "", by: "" });
+        if (!status) el.evidenceReason.hidden = true;
+        render();
+      }));
+      const api = window.ThrowlineSceneState;
+      const rows = api?.lensComparison ? api.lensComparison({ lens: { fitted: { model: c.lens?.model || "Typed ratio", chipClass: c.chipClass, min: c.trA, max: c.trB }, candidates: lensCandidates } }, { basis: (c.throwBasis || 0) / 12, tolerance: (c.tol || 0) * 100 }) : [];
+      el.lensCompare.innerHTML = rows.map(row => `<article><span class="role">${esc(row.role)}</span><strong>${esc(row.model)}</strong><br><span class="mk">${row.band ? `${esc(fmtLen(row.band.wide * 12))} – ${esc(fmtLen(row.band.tele * 12))}` : "ratio not set"}</span></article>`).join("") || "";
+      el.aliasList.innerHTML = unitAliases.map(alias => `<li>${esc(alias.name || alias.scheme)} · ${esc(alias.label)}</li>`).join("");
+    }
     function render() {
       const c = readState(); lastCalc = c;
       el.stage3dLink.href = stage3dUrlFor(c);
-      renderCatalogEvidence(c); renderReadout(c); renderPlan(c); renderStage(c); renderImage(c); renderBrightness(c); renderVerification(c); renderSolver(c); renderFinder(c); renderShowBoard(c); renderWarnings(c); renderSummary(c); renderMethod(c); renderSavedJobs(); updateInventoryToggle();
+      renderCatalogEvidence(c); renderReadout(c); renderRig(c); renderPlan(c); renderStage(c); renderImage(c); renderBrightness(c); renderVerification(c); renderSolver(c); renderFinder(c); renderShowBoard(c); renderWarnings(c); renderSummary(c); renderMethod(c); renderSavedJobs(); updateInventoryToggle();
       clearTimeout(hashTimer); hashTimer = setTimeout(() => writeHash(c), 120);
     }
 
@@ -4690,7 +4773,7 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
     function renderSolver(c) {
       const s = c.solver, scopeLabel = s.scope === "family" ? "current family" : s.scope === "inventory" ? "crew inventory" : "manufacturer-sourced library";
       let html = `<div class="feature-kicker"><span class="badge info">placement intersection</span><span class="micro">${esc(scopeLabel)}</span></div>`;
-      if (!finite(s.zoneNear) || !finite(s.zoneFar)) { el.solverOut.innerHTML = html + '<p class="empty">Enter the legal near and far placement limits to rank compatible projector/lens solutions.</p>'; return; }
+      if (!finite(s.zoneNear) || !finite(s.zoneFar) || !s.zoneSet) { el.solverOut.innerHTML = html + '<p class="empty">Enter the legal near and far placement limits to rank compatible projector/lens solutions. No zone is assumed, and nothing is marked until you set one.</p>'; return; }
       html += `<p class="hint" style="margin:0 0 11px">Placement zone ${esc(fmtLen(s.zoneNear))} → ${esc(fmtLen(s.zoneFar))}. Results favour lenses with a comfortable middle distance, maker-sourced data, and lenses you already own.</p>`;
       if (!s.results.length) { el.solverOut.innerHTML = html + '<div class="result-banner bad">No projector and lens in the catalog can reach this zone. Older reference lenses stay paused until their maker data is confirmed.</div>'; return; }
       const winner = s.results[0];
@@ -4712,7 +4795,7 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       const target = finite(c.dist) ? c.dist : (finite(c.depth) ? c.depth : NaN);
       if (!finite(target)) { el.finderOut.innerHTML = '<p class="empty">Enter a set distance or usable room depth to search the selected projector family.</p>'; return; }
       if (!c.family) { el.finderOut.innerHTML = '<p class="empty">Select a projector family before searching lenses.</p>'; return; }
-      const need = target / c.img.w;
+      const need = target / (c.throwBasis || c.img.w);
       const candidates = allLenses().filter(l => l.familyId === c.family.id && eligibleProfile(l));
       const fits = candidates.filter(l => need >= l.min - 1e-9 && need <= l.max + 1e-9).map(l => {
         const span = l.max - l.min, head = span > .0001 ? (need - l.min) / span : .5, edge = span > .0001 ? Math.min(head, 1 - head) : .5;
@@ -4791,7 +4874,10 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       if (c.qty > 1) list.push({ kind: "info", text: `Brightness assumes ${c.qty} projectors stacked and lined up on the same picture, at ${c.stackEff}% combined efficiency.` });
       if (finite(c.fieldVerification.observedRatio) && c.fieldVerification.kind !== "go") list.push({ kind: c.fieldVerification.kind, text: `Your on-site measurement says ${Math.abs(c.fieldVerification.move) < .25 ? "keep the projector where it is" : `move the projector ${c.fieldVerification.move > 0 ? "back" : "forward"} ${fmtLen(Math.abs(c.fieldVerification.move))}`}.` });
       if (c.fieldVerification.verifiedAt && !c.fieldVerification.verifiedBy) list.push({ kind: "warn", text: "The on-site check was saved without a name or initials." });
-      if (finite(c.solver.zoneNear) && finite(c.solver.zoneFar) && !c.solver.results.length) list.push({ kind: "bad", text: "No projector and lens in the catalog can reach the placement zone you entered." });
+      if (finite(c.solver.zoneNear) && finite(c.solver.zoneFar) && c.solver.zoneSet && !c.solver.results.length) {
+        const zone = window.ThrowlineSceneState?.placementZoneVerdict?.({ lane: c.lane, zoneSet: true, resultCount: 0 });
+        if (zone?.stop) list.push({ kind: "bad", text: zone.text });
+      }
       list.push({ kind: "info", text: "Before you hang it, double-check: exact projector model, that the lens fits it, the maker’s distance formula, where the lens sits on the body, lens shift, orientation, and rigging clearance." });
       return list;
     }
@@ -4909,7 +4995,7 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
         const option = [...el.raster.options].find(o => Math.abs(Number(o.value.split("|")[0]) - expected.asp) < .02);
         if (option) el.raster.value = option.value;
       }
-      updateFamilyNotice(); renderNow ? render() : scheduleRender();
+      updateFamilyNotice(); applyChipClassRatio(); renderNow ? render() : scheduleRender();
     }
     function setUnit(next) {
       if (!["ftin", "ft", "m"].includes(next) || next === unit) return;
@@ -4930,6 +5016,8 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       const bodyForStage = c.catalogSelection?.projector?.body;
       if (bodyForStage && c.catalogSelection.lens) { put("bw", cleanNum(bodyForStage.width_mm / 304.8, 3)); put("bh", cleanNum(bodyForStage.height_mm / 304.8, 3)); put("bd", cleanNum(bodyForStage.depth_mm / 304.8, 3)); put("lp", cleanNum((Number(c.catalogSelection.lens.lens_protrusion_mm) || 0) / 304.8, 3)); }
       if (c.calculationMode === "manual") { put("min", cleanNum(c.trA, 5)); put("max", cleanNum(c.trB, 5)); }
+      if (c.orientation && c.orientation !== "landscape") put("ori", c.orientation);
+      if (c.lane) put("lane", c.lane);
       if (c.calculationMode === "field_verified") { put("ratio", cleanNum(c.trA, 5)); put("stamp", c.fieldVerification.verifiedAt); put("md", cleanNum(c.fieldVerification.actualDist / 12, 4)); put("mw", cleanNum(c.fieldVerification.actualWidth / 12, 4)); put("vb", c.fieldVerification.verifiedBy); }
       return `Stage3D.html?${p.toString()}`;
     }
@@ -5070,7 +5158,7 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
       const screen = SCREENS.find(s => s.w === 240 && s.h === 135 && s.group.includes("Heavy-Duty")) || SCREENS[0]; el.preset.value = screen.id; setLenInput(el.sw, screen.w); setLenInput(el.sh, screen.h); setLenInput(el.sbottom, 48);
       el.catalogProjector.value = ""; buildCatalogLensOptions();
       const lens = BUILTIN_LENSES.find(l => l.brand === "Panasonic" && l.model === "ET-DLE105" && l.note === "WUXGA") || BUILTIN_LENSES[0]; el.family.value = lens.familyId; buildLensOptions(); el.lens.value = ""; el.trmin.value = cleanNum(lens.min, 3); el.trmax.value = cleanNum(lens.max, 3); el.raster.value = "1.6|1920|1200"; buildShiftProfileOptions(); applyShiftProfile(null, { renderNow: false });
-      ["dist", "depth", "body", "lumens", "actualDist", "actualWidth", "actualFl", "verifiedBy"].forEach(id => el[id].value = ""); verifiedAt = ""; setLenInput(el.lensHeight, 72); setLenInput(el.solverNear, 240); setLenInput(el.solverFar, 360); el.solverScope.value = "all"; el.qty.value = "1"; el.gain.value = "1"; el.tol.value = "5"; el.eff.value = "85"; el.stackEff.value = "92"; el.targetFl.value = "30"; el.fitMode.value = "screen"; el.includeEstimated.checked = false; el.nPlusOne.checked = true; drawingView = "plan"; stageCamera = "three-quarter"; setDrawingView("plan", { announce: false, persist: false }); setStageCamera("three-quarter", { announce: false, persist: false }); suppress = false; syncDiag(); updateFamilyNotice();
+      ["dist", "depth", "body", "lumens", "actualDist", "actualWidth", "actualFl", "verifiedBy"].forEach(id => el[id].value = ""); verifiedAt = ""; setLenInput(el.lensHeight, 72); el.solverNear.value = ""; el.solverFar.value = ""; el.solverScope.value = "all"; el.lane.value = "A"; el.orientation.value = "landscape"; el.chipClass.value = ""; unitAliases = []; lensCandidates = []; resetEvidence(); el.aliasError.hidden = true; el.evidenceReason.hidden = true; el.qty.value = "1"; el.gain.value = "1"; el.tol.value = "5"; el.eff.value = "85"; el.stackEff.value = "92"; el.targetFl.value = "30"; el.fitMode.value = "screen"; el.includeEstimated.checked = false; el.nPlusOne.checked = true; drawingView = "plan"; stageCamera = "three-quarter"; setDrawingView("plan", { announce: false, persist: false }); setStageCamera("three-quarter", { announce: false, persist: false }); suppress = false; syncDiag(); updateFamilyNotice();
     }
 
     el.preset.addEventListener("change", () => { noteDrivingEdit(); applyPreset(true); });
@@ -5082,15 +5170,39 @@ window.AVWorkspaceVersion="v20261127-av-console-shortcuts";
     ["sw", "sh"].forEach(id => el[id].addEventListener("input", () => { if (suppress) return; noteDrivingEdit(); el.preset.value = ""; lockAspect(id === "sw" ? "w" : "h"); syncDiag(); scheduleRender(); }));
     el.sdiag.addEventListener("input", () => { if (suppress || !Number(el.sasp.value)) return; el.preset.value = ""; lockAspect("d"); scheduleRender(); });
     el.sasp.addEventListener("change", () => { noteDrivingEdit(); lockAspect("w"); syncDiag(); el.preset.value = ""; scheduleRender(); });
-    ["trmin", "trmax"].forEach(id => el[id].addEventListener("input", () => { activateManualMode(); scheduleRender(); }));
-    ["job", "sbottom", "body", "dist", "depth", "lensHeight", "lumens", "qty", "gain", "tol", "eff", "stackEff", "projectorModel", "shiftUp", "shiftDown", "shiftLeft", "shiftRight", "shiftSource", "solverNear", "solverFar"].forEach(id => el[id].addEventListener("input", scheduleRender));
+    ["trmin", "trmax"].forEach(id => el[id].addEventListener("input", () => { activateManualMode(); noteEvidence("lens", el[id].value); noteEvidence("throw", el[id].value); scheduleRender(); }));
+    ["job", "sbottom", "body", "dist", "depth", "lensHeight", "lumens", "qty", "gain", "tol", "eff", "stackEff", "projectorModel", "shiftUp", "shiftDown", "shiftLeft", "shiftRight", "shiftSource", "solverNear", "solverFar"].forEach(id => el[id].addEventListener("input", () => { if (id === "dist" || id === "lensHeight") { noteEvidence("position", el[id].value); noteEvidence("throw", el.dist.value); } if (id === "projectorModel") noteEvidence("model", el.projectorModel.value); if (id.startsWith("shift")) noteEvidence("shift", el.shiftUp.value); scheduleRender(); }));
     ["actualDist", "actualWidth", "actualFl", "verifiedBy"].forEach(id => el[id].addEventListener("input", () => { verifiedAt = ""; verificationReset = ""; scheduleRender(); }));
     el.body.addEventListener("input", () => { bodyAutoFilled = false; });
-    ["raster", "targetFl", "fitMode", "solverScope"].forEach(id => el[id].addEventListener("change", scheduleRender));
+    ["raster", "targetFl", "fitMode", "solverScope", "orientation", "lane", "chipClass"].forEach(id => el[id].addEventListener("change", () => { if (id === "orientation") { noteDrivingEdit(); noteEvidence("orientation", el.orientation.value); } if (id === "chipClass") applyChipClassRatio(); scheduleRender(); }));
     ["sbottom", "dist", "lensHeight"].forEach(id => el[id].addEventListener("input", noteDrivingEdit));
     ["raster", "fitMode"].forEach(id => el[id].addEventListener("change", noteDrivingEdit));
     [el.includeEstimated, el.nPlusOne].forEach(node => node.addEventListener("change", scheduleRender));
     el.inventoryToggle.addEventListener("click", () => { const lens = getLens(); if (!lens) return; if (inventory.has(lens.id)) { inventory.delete(lens.id); toast("Lens removed from crew inventory"); } else { inventory.add(lens.id); toast("Lens added to crew inventory"); } saveInventoryStorage(); render(); });
+    function applyChipClassRatio() {
+      if (suppress || el.catalogProjector.value) return;
+      const lens = getLens();
+      const chip = el.chipClass.value || window.ThrowlineSceneState?.chipClassForProjector?.(el.projectorModel.value) || "";
+      if (!lens || !chip) return;
+      const ratio = window.ThrowlineSceneState.ratioForChipClass({ model: lens.model, min: lens.min, max: lens.max }, chip);
+      if (!ratio?.ranged) return;
+      el.trmin.value = cleanNum(ratio.min, 3); el.trmax.value = cleanNum(ratio.max, 3);
+    }
+    $("addAlias").addEventListener("click", () => {
+      const scheme = el.aliasScheme.value.trim(), label = el.aliasLabel.value.trim();
+      try {
+        const alias = window.ThrowlineSceneState.parseAliasEntry(scheme ? { scheme, label } : label);
+        if (!alias) return;
+        unitAliases.push(alias); el.aliasError.hidden = true; el.aliasLabel.value = ""; render();
+      } catch (error) { el.aliasError.hidden = false; el.aliasError.textContent = error.message; }
+    });
+    $("addCandidate").addEventListener("click", () => {
+      const lens = getLens(); if (!lens) { toast("Select the candidate lens first"); return; }
+      const chip = el.chipClass.value;
+      const ratio = window.ThrowlineSceneState.ratioForChipClass({ model: lens.model, min: lens.min, max: lens.max }, chip) || { min: lens.min, max: lens.max };
+      lensCandidates.push({ model: lens.model, min: ratio.min, max: ratio.max, chipClass: chip });
+      toast("Candidate added beside the fitted lens"); render();
+    });
     $("saveProfile").addEventListener("click", () => {
       const candidate = sanitizeProfile({ familyId: el.family.value, model: el.projectorModel.value, up: el.shiftUp.value, down: el.shiftDown.value, left: el.shiftLeft.value, right: el.shiftRight.value, source: el.shiftSource.value }); if (!candidate) { toast("Enter the exact model and its up and down shift limits first"); return; }
       const selected = getShiftProfile(); if (selected && !selected.builtin) { candidate.id = selected.id; customProfiles = customProfiles.map(profile => profile.id === selected.id ? candidate : profile); } else customProfiles.push(candidate);
