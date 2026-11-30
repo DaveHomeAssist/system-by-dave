@@ -44,6 +44,12 @@ function once(html, from, to, label) {
   return html.replace(from, () => to);
 }
 
+function replaceCount(html, from, to, expected, label) {
+  const count = html.split(from).length - 1;
+  if (count !== expected) throw new Error(`Rehearsal Capture shell: expected ${expected} ${label} in the upstream viewer, found ${count}. Update scripts/build_rehearsal_capture.mjs for the new viewer.`);
+  return html.replaceAll(from, to);
+}
+
 const DESCRIPTION = 'Step through a rehearsal capture cue by cue: photos, MIDI firings and observations, with review marks and notes kept in this browser.';
 const BRAND = '<h1><a id="workspace-link" class="avd-crumb-home frozen-home-link" href="/">AV by Dave</a><span class="brand-divider" aria-hidden="true"> / </span><a class="avd-crumb-parent frozen-home-link" href="/av/">Console</a><span class="brand-divider" aria-hidden="true"> / </span><span class="avd-crumb-current" aria-current="page">Rehearsal Capture</span></h1>';
 
@@ -66,6 +72,22 @@ export function buildRehearsalCapture(upstream, skin) {
   // One theme owner per origin: avbydave.com tools share av-theme-mode.v1.
   // The console's White and Black read as light and dark here.
   html = once(html, "const KEY = 'frozen.theme.v1';", "const KEY = 'av-theme-mode.v1';", 'theme storage key');
+  html = once(html, '<script>// Shared browser preference for the workspace, controller, login and Monitor.', '<script>// Rehearsal Capture appearance, shared with the console. Earlier browser keys are copied forward on read.', 'theme comment');
+  html = once(html,
+    "const legacy = [localStorage.getItem('wst.frozen.theme.v1'), localStorage.getItem('projctl.monitor.theme.v1'), localStorage.getItem('theme')];\n      try { legacy.unshift(JSON.parse(localStorage.getItem('projctl.ui.v1') || 'null')?.theme); } catch { /* Another preference may still be valid. */ }",
+    `function carry(nextKey, previousKey) {
+        try {
+          const current = localStorage.getItem(nextKey);
+          if (current != null) return current;
+          const previous = localStorage.getItem(previousKey);
+          if (previous != null) localStorage.setItem(nextKey, previous);
+          return previous;
+        } catch { return null; }
+      }
+      const legacy = [carry('rehearsal-capture.theme.v1', 'wst.frozen.theme.v1'), carry('rehearsal-capture.monitor-theme.v1', 'projctl.monitor.theme.v1'), localStorage.getItem('theme')];
+      try { legacy.unshift(JSON.parse(carry('rehearsal-capture.ui.v1', 'projctl.ui.v1') || 'null')?.theme); } catch { /* Another preference may still be valid. */ }`,
+    'theme key migration');
+  html = replaceCount(html, 'frozen:themechange', 'rehearsal-capture:themechange', 3, 'theme events');
   html = once(html, 'if (valid(saved)) return saved;', "if (valid(saved)) return saved;\n      if (saved === 'white') return 'light';\n      if (saved === 'black') return 'dark';", 'saved theme read');
   html = once(html, "theme() === 'dark' ? '#102438' : '#edf5fa'", "theme() === 'dark' ? '#0f0f0e' : '#f3f2ec'", 'theme color switch');
   html = once(html, "store.get('frozen.theme.v1')", "store.get('av-theme-mode.v1')", 'shared theme migration');
@@ -80,6 +102,10 @@ export function buildRehearsalCapture(upstream, skin) {
   // Hosted mode reads a production's catalog, manifests and photos from beside
   // the page. Upstream pins that to /run-review/; here the page lives at ROUTE.
   html = once(html, "!url.pathname.startsWith('/run-review/')", `!url.pathname.startsWith('${ROUTE}')`, 'hosted asset path');
+  // This page does not ship catalog.json or source/config.json. Probing them logs a 404
+  // on every visit. Hosted capture stays unwired (docs/rehearsal-capture.md).
+  html = once(html, "const catalogResponse = await fetch('catalog.json', { cache: 'no-store' });", 'const catalogResponse = { status: 404, ok: false };', 'catalog probe');
+  html = once(html, "const res = await fetch('source/config.json', { cache: 'no-store' });", 'const res = { status: 404, ok: false };', 'local source probe');
   return withReviewCsp(html);
 }
 

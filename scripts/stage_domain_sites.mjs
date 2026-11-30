@@ -424,6 +424,7 @@ function stageEngineeringBlog(dir, origin) {
   const output = html
     .replaceAll(oldRoute, blog)
     .replace('<title>Video Engineering Daily | System by Dave</title>', '<title>AV by Dave Blog</title>')
+    .replace('<meta property="og:site_name" content="System by Dave">', '<meta property="og:site_name" content="AV by Dave">')
     .replaceAll('content="Video Engineering Daily"', 'content="AV by Dave Blog"')
     .replace('aria-label="System by Dave home"', 'aria-label="AV by Dave home"')
     .replace('<a href="/demos/" aria-label="AV demos, parent of Video Engineering Daily">Video Engineering</a>', '<a href="/blog/">AV by Dave Blog</a>')

@@ -68,15 +68,21 @@ function isGenericIcon(tag) {
   return false;
 }
 
+// Root-absolute, or only `../` steps up to the same file. The Projctl relay
+// pages use the parent-relative form so they stay valid behind a path prefix.
+function iconHref(href, name) {
+  return href === `/${name}` || (href.endsWith(name) && /^(?:\.\.\/)+$/.test(href.slice(0, -name.length)));
+}
+
 export function hasFaviconLinks(html) {
   const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]);
   const iconTags = tags.filter((tag) => rels(tag).includes('icon') && !rels(tag).includes('apple-touch-icon'));
   const svg = iconTags.some((tag) => /image\/svg\+xml/i.test(attribute(tag, 'type')) && attribute(tag, 'href'));
-  const ico = iconTags.some((tag) => attribute(tag, 'href') === '/favicon.ico' && attribute(tag, 'sizes') === 'any');
-  const apple = tags.some((tag) => rels(tag).includes('apple-touch-icon') && attribute(tag, 'href') === '/apple-touch-icon.png');
+  const ico = iconTags.some((tag) => iconHref(attribute(tag, 'href'), 'favicon.ico') && attribute(tag, 'sizes') === 'any');
+  const apple = tags.some((tag) => rels(tag).includes('apple-touch-icon') && iconHref(attribute(tag, 'href'), 'apple-touch-icon.png'));
   const frozen = html.includes('data-frozen-favicon');
   if (frozen) return svg && ico && apple;
-  const rootSvg = iconTags.some((tag) => attribute(tag, 'href') === '/favicon.svg' && /image\/svg\+xml/i.test(attribute(tag, 'type')));
+  const rootSvg = iconTags.some((tag) => iconHref(attribute(tag, 'href'), 'favicon.svg') && /image\/svg\+xml/i.test(attribute(tag, 'type')));
   return rootSvg && ico && apple;
 }
 
