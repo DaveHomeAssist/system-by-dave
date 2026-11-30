@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Field Kit tear-test note
+
+- The download page says what the tear-test page shows: moving bars, a frame counter and a refresh-rate readout on any screen. The $12 price, Payment Link and download check are unchanged.
+
 ## November 30, 2026. Phone chrome, Field Kit checkout state, and scorecard import
 
 - Teleprompter "Hide controls" and Show Timer Stage View hide the fixed tool bar, so a tap there no longer leaves the page. On a phone the bar is a Tools button instead of a four-link strip.
