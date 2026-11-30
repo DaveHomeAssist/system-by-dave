@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Tools directory illustrations
+
+- Restore original illustrated card artwork in the Tools directory. Cards with dedicated illustrations keep their own images.
+
 ## November 30, 2026. AV by Dave console walkthrough
 
 - Add a short recording of Signal Flow and Lighting Fixtures in the same console workspace.
