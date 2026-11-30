@@ -857,3 +857,39 @@ test('fitted and candidate lenses stay side by side, and pending lanes are not a
   assert.deepEqual([compared[1].model, compared[1].ratio.min, compared[1].ratio.max], ['ET-DLE150', 1.3, 1.89]);
   assert.notEqual(compared[0].band.wide, compared[1].band.wide);
 });
+
+test('portrait body extents swap width and height around the lens axis', () => {
+  const landscape = Scene.bodyExtents({
+    orientation: 'landscape',
+    position: { x: 0, distance: 20, lensHeight: 8 },
+    body: { width: 1.6, height: 0.66, depth: 1.7, lensProtrusion: 0.1 }
+  });
+  const portrait = Scene.bodyExtents({
+    orientation: 'portrait-right',
+    position: { x: 0, distance: 20, lensHeight: 8 },
+    body: { width: 1.6, height: 0.66, depth: 1.7, lensProtrusion: 0.1 }
+  });
+  near(landscape.left, -0.8);
+  near(landscape.top, 8 + 0.33);
+  near(portrait.left, -0.33);
+  near(portrait.right, 0.33);
+  near(portrait.top, 8 + 0.8);
+  near(portrait.bottom, 8 - 0.8);
+  near(portrait.front, landscape.front);
+  near(portrait.rear, landscape.rear);
+});
+
+test('formatUnitCaption uses the lane letter and names each P-number scheme', () => {
+  const scene = Scene.createSceneState({
+    w: 12.4166666667, ar: 12.4166666667 / 19.9166666667, lane: 'D', orientation: 'portrait-right'
+  });
+  const projector = Scene.activeProjector(scene);
+  assert.equal(projector.lane, 'D');
+  assert.match(projector.label, /Lane D/);
+  const caption = Scene.formatUnitCaption(projector, Scene.SHOW_RIG_ALIAS_SCHEMES);
+  assert.match(caption, /^Lane D/);
+  assert.match(caption, /P3 \(Dave\)/);
+  assert.match(caption, /P4 \(Kylee\)/);
+  assert.match(caption, /P4 \(Scaler As-Built 3\.1\)/);
+  assert.doesNotMatch(caption, /(?<!Lane )D\/P[0-9]/);
+});

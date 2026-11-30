@@ -27,8 +27,14 @@
     unitId: 'lane-letter',
     defaultAliasScheme: null,
     aliasPreset: null,
+    // Display-only maps. The public page does not register these as a default import scheme.
     decisions: Object.freeze({ 'FC-D6': 'A', 'FC-D7': 'A', 'FC-D8': 'A', 'FC-D9': 'A' }),
     laneDFixture: Object.freeze({ lane: 'D', fitted: 'ET-DLE170', candidate: 'ET-DLE150', chipClass: 'WXGA' })
+  });
+  const SHOW_RIG_ALIAS_SCHEMES = Object.freeze({
+    dave: Object.freeze({ name: 'Dave', lanes: Object.freeze({ A: 'P2', B: 'P4', C: 'P1', D: 'P3' }) }),
+    kylee: Object.freeze({ name: 'Kylee', lanes: Object.freeze({ A: 'P3', B: 'P2', C: 'P1', D: 'P4' }) }),
+    'scaler-asbuilt-3.1': Object.freeze({ name: 'Scaler As-Built 3.1', lanes: Object.freeze({ A: 'P1', B: 'P2', C: 'P3', D: 'P4' }) })
   });
   // Chip-class ranges. A lens with only min/max keeps that single range.
   // ET-DLE170, Panasonic spec p.1: WUXGA 1.71–2.41:1 (the figure already in Throwline's older list) and WXGA 1.80–2.54:1.
@@ -191,6 +197,18 @@
     Object.keys(schemes || {}).forEach(name => { aliasSchemes[name] = schemes[name]; });
     return Object.keys(aliasSchemes);
   }
+  // Lane letter is the only unit ID. Any P-number must name its scheme.
+  function formatUnitCaption(projector, schemes) {
+    const maps = schemes && typeof schemes === 'object' ? schemes : aliasSchemes;
+    let lane = '';
+    try { if (projector && projector.lane) lane = parseLane(projector.lane); } catch (err) { lane = ''; }
+    const fromUnit = projector && Array.isArray(projector.aliases) ? projector.aliases.filter(Boolean) : [];
+    const aliases = fromUnit.length ? fromUnit : (lane ? aliasesForLane(lane, maps) : []);
+    const aliasText = aliases.map(item => `${item.label} (${item.name || item.scheme})`).join(' · ');
+    const head = lane ? `Lane ${lane}` : String((projector && projector.label) || 'Unit').slice(0, 80);
+    return aliasText ? `${head} · ${aliasText}` : head;
+  }
+
   function aliasesForLane(lane, schemes = aliasSchemes) {
     const letter = parseLane(lane);
     return Object.keys(schemes || {}).sort().map(scheme => {
@@ -561,7 +579,7 @@
       projectors: [{
         id: 'projector-a',
         lane: transfer.lane,
-        label: transfer.label || 'Lane A',
+        label: transfer.label || (LANES.includes(String(transfer.lane || '').trim().toUpperCase()) ? `Lane ${String(transfer.lane).trim().toUpperCase()}` : 'Lane A'),
         orientation: transfer.orientation,
         chipClass: transfer.chipClass,
         surfaceId: transfer.surfaceId,
@@ -638,10 +656,14 @@
     const body = projector.body;
     if (!body) return undefined;
     const front = projector.position.distance + body.lensProtrusion;
+    // Portrait rolls the body about the lens axis, so world width and height swap.
+    const portrait = isPortrait(projector.orientation);
+    const worldW = portrait ? body.height : body.width;
+    const worldH = portrait ? body.width : body.height;
     return {
       front, rear: front + body.depth,
-      top: projector.position.lensHeight + body.height / 2, bottom: projector.position.lensHeight - body.height / 2,
-      left: projector.position.x - body.width / 2, right: projector.position.x + body.width / 2
+      top: projector.position.lensHeight + worldH / 2, bottom: projector.position.lensHeight - worldH / 2,
+      left: projector.position.x - worldW / 2, right: projector.position.x + worldW / 2
     };
   }
 
@@ -1188,5 +1210,5 @@
     return normalizeSceneState(scene);
   }
 
-  return Object.freeze({ SCHEMA_VERSION, STORAGE_KEY, STORAGE_KEY_V2, SHOW_RIG_DEFAULTS, EVIDENCE_STATUSES, EVIDENCE_FIELDS, EVIDENCE_PENDING_REASON, LANES, ORIENTATIONS, CHIP_CLASSES, PLACEMENT_TOLERANCE, COVERAGE_TOLERANCE, ASPECT_TOLERANCE, COMMISSIONING_VERSION, COMMISSIONING_FIELDS, COMMISSIONING_IMPACTS, SCENARIO_SNAPSHOT_VERSION, SCENARIO_HISTORY_VERSION, normalizeProvenance, normalizeSceneState, createSceneState, activeProjector, calculateProjectorGeometry, calculateMultiProjectorLayout, roomConflicts, bodyExtents, assessInstallation, assessCombinedShift, resolveProfileRatio, transferParamsFor, FIELD_VERIFICATION, invalidatesFieldVerification, lengthToFeet, LENGTH_UNITS, obstacleIntersectsBeam, applyIntent, commissioningRecordFor, stampCommissioningRecord, createScenarioSnapshot, compareScenarioSnapshots, createScenarioHistory, commitScenario, undoScenario, redoScenario, stampFieldVerification, ratioForChipClass, chipClassForProjector, orientedShiftEnvelope, throwBasisFeet, editVerifiedEvidence, blankEvidence, parseAliasEntry, parseLane, aliasesForLane, registerAliasSchemes, lensComparison, placementZoneVerdict, loadStoredScene, saveStoredScene });
+  return Object.freeze({ SCHEMA_VERSION, STORAGE_KEY, STORAGE_KEY_V2, SHOW_RIG_DEFAULTS, SHOW_RIG_ALIAS_SCHEMES, EVIDENCE_STATUSES, EVIDENCE_FIELDS, EVIDENCE_PENDING_REASON, LANES, ORIENTATIONS, CHIP_CLASSES, PLACEMENT_TOLERANCE, COVERAGE_TOLERANCE, ASPECT_TOLERANCE, COMMISSIONING_VERSION, COMMISSIONING_FIELDS, COMMISSIONING_IMPACTS, SCENARIO_SNAPSHOT_VERSION, SCENARIO_HISTORY_VERSION, normalizeProvenance, normalizeSceneState, createSceneState, activeProjector, calculateProjectorGeometry, calculateMultiProjectorLayout, roomConflicts, bodyExtents, assessInstallation, assessCombinedShift, resolveProfileRatio, transferParamsFor, FIELD_VERIFICATION, invalidatesFieldVerification, lengthToFeet, LENGTH_UNITS, obstacleIntersectsBeam, applyIntent, commissioningRecordFor, stampCommissioningRecord, createScenarioSnapshot, compareScenarioSnapshots, createScenarioHistory, commitScenario, undoScenario, redoScenario, stampFieldVerification, ratioForChipClass, chipClassForProjector, orientedShiftEnvelope, throwBasisFeet, editVerifiedEvidence, blankEvidence, parseAliasEntry, parseLane, aliasesForLane, formatUnitCaption, registerAliasSchemes, lensComparison, placementZoneVerdict, loadStoredScene, saveStoredScene });
 });
