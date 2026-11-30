@@ -37,10 +37,12 @@ const PRIVATE_PAGES = new Set([
   'flooring-contract-review.html',
 ]);
 
-// The standalone camera-sim file inlines every asset and refuses network loads.
-// Its build strips these root links; the served camera-sim/index.html keeps them.
-const SELF_CONTAINED = new Set([
+// Opened from disk under a CSP that allows only data: and blob: images.
+// Root-absolute icon links resolve to file:///favicon.svg and fail those probes.
+// Each build keeps an inline data: icon instead. The served pages keep the shared links.
+export const SELF_CONTAINED = new Set([
   'camera-sim/fmp-camera-simulator-offline.html',
+  'switcher/guide/atem-hd8-iso-guide-offline.html',
 ]);
 
 function attribute(tag, name) {
@@ -143,6 +145,8 @@ export function stampFavicons(dir, root = ROOT) {
         // The package hash covers these files. fmp, NoteForge and cheesesteaks
         // are stamped here because their source trees cannot be edited.
         if (rel.startsWith('equipment-lab/data/models/')) continue;
+        // Republishing must not put root icon links back onto a file:// page.
+        if (SELF_CONTAINED.has(rel)) continue;
         const html = fs.readFileSync(absolute, 'utf8');
         const next = ensureFaviconLinks(html);
         if (next !== html) fs.writeFileSync(absolute, next);

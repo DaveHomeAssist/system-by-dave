@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Offline guide icons and homepage tap target
+
+- The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.
+- The avbydave.com homepage Privacy link is at least 44px wide.
+
 ## November 30, 2026. Shared site favicons
 
 - Publish `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png` at the root of systembydave.com and the staged avbydave.com site. The artwork is the existing AV by Dave mark (`av-home/favicon.svg`).
