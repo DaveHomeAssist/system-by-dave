@@ -1,5 +1,11 @@
 # Changelog
 
+## November 30, 2026. AV by Dave page polish
+
+- avbydave.com tool pages that still said System by Dave in og:site_name now say AV by Dave, including the staged blog. systembydave.com-only pages are unchanged.
+- The PlotForge handoff title is PlotForge | AV by Dave.
+- Homepage footer links and the PlotForge header and action links are at least 44px tall.
+
 ## November 30, 2026. AV console first-visit card on phones
 
 - On a short landscape screen the first-visit card sits below the overlaid header, so it no longer covers the title, menu or workspace switcher.
