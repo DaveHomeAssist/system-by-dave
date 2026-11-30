@@ -11,6 +11,7 @@ import {
   ensureFaviconLinks,
   hasFaviconLinks,
   publicHtmlFiles,
+  SELF_CONTAINED,
   stampFavicons,
 } from './favicon_links.mjs';
 
@@ -59,6 +60,23 @@ for (const file of ['scripts/stage_public_site.mjs', 'scripts/stage_domain_sites
   const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
   if (!source.includes('stampFavicons')) fail(`${file} does not stamp favicon links onto published HTML`);
 }
+for (const rel of SELF_CONTAINED) {
+  const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  if (/href="\/(?:favicon\.(?:svg|ico)|apple-touch-icon\.png)"/.test(html)) {
+    fail(`${rel} is opened from disk and cannot link root icons`);
+  }
+  const stampTarget = path.join(stampDir, rel);
+  fs.mkdirSync(path.dirname(stampTarget), { recursive: true });
+  fs.writeFileSync(stampTarget, html);
+}
+stampFavicons(stampDir);
+for (const rel of SELF_CONTAINED) {
+  const stampTarget = path.join(stampDir, rel);
+  if (fs.readFileSync(stampTarget, 'utf8') !== fs.readFileSync(path.join(ROOT, rel), 'utf8')) {
+    fail(`stampFavicons rewrote the offline page ${rel}`);
+  }
+}
+
 const daily = fs.readFileSync(path.join(ROOT, 'demos/engineering-daily/index.html'), 'utf8');
 if (!hasFaviconLinks(daily)) fail('demos/engineering-daily/index.html is missing favicon links, so the avbydave blog would 404 /favicon.ico');
 
