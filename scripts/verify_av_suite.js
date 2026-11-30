@@ -163,7 +163,7 @@ function assertRailRegistryContracts(registry) {
   const expectedExternals = [
     ['cueforge', 'CueForge', 'handoff', 'https://systembydave.com/cueforge.html', 'Desktop app'],
     ['plotforge', 'PlotForge', 'handoff', 'plotforge.html', 'Own app'],
-    ['housevideo', 'House Video / FMP', 'handoff', 'https://housevideo.app/', 'Link out'],
+    ['housevideo', 'Video operations', 'handoff', 'https://housevideo.app/', 'Link out'],
     ['rehearsal-capture', 'Rehearsal Capture', 'handoff', 'rehearsal-capture/', 'Own app']
   ];
   const actualExternals = (registry.externals || []).map((external) => [
