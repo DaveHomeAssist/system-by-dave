@@ -74,7 +74,7 @@
   .tc-art{display:block;width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;object-position:center top;border-radius:6px;background:var(--soft);}
   span.tc-art{background-image:url('img/tools-card-atlas.webp');background-size:500% 700%;background-position:var(--art-x) var(--art-y);background-repeat:no-repeat;}
   span.tc-art--unique{background-image:url('img/tools-card-unique-atlas.webp');background-size:auto 300%;}
-  .tc-art--center{object-position:center;}
+  .tc-art--illustration{object-fit:contain;object-position:center;background:#030615;}
   .tool-card h2{font-size:clamp(15px,1.4vw,19px);font-weight:650;line-height:1.18;letter-spacing:-.025em;overflow-wrap:anywhere;}
   .tc-badge{display:inline-flex;gap:7px;align-items:center;min-height:18px;color:var(--muted);font-size:12px;font-weight:550;line-height:1.25;}
   .tc-badge::before{content:'';width:7px;height:7px;border-radius:50%;flex:none;background:var(--accent);}
@@ -149,13 +149,13 @@
           <span class="sr-only">One console: video, audio, show control, show ops, front office, the shop, infrastructure, lighting and the specialist tools as resizable panels with saved views.</span>
         </a>
         <a class="tool-card" data-registry-id="ontrack" data-chips="AV Apps" data-tone="teal" data-track-cta="tools:ontrack" href="ontrack.html">
-          <img class="tc-art tc-art--shot tc-art--center" src="img/ontrack-card.webp" alt="A DJ turntable and mixer." width="448" height="320" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/ontrack.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>OnTrack</h2>
           <span class="tc-badge">Music</span>
           <span class="sr-only">DJ set intelligence — import a rekordbox library, plan sets, log played history, and debrief gigs with per-track notes.</span>
         </a>
         <a class="tool-card" data-chips="AV" data-tone="teal" data-track-cta="tools:back-focus" href="backfocus/">
-          <img class="tc-art tc-art--shot" src="img/back-focus-card.webp" alt="" width="448" height="320" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/back-focus.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Back Focus</h2>
           <span class="tc-badge">AV apps</span>
           <span class="sr-only">Preshow camera field guide — diagnose flange back focus, step through the electronic or mechanical Fujinon procedure, verify it, and hand the camera back.</span>
@@ -173,7 +173,7 @@
           <span class="sr-only">Offline per-device field sheets with schematics, procedures, consumables, intake checks, and source confidence.</span>
         </a>
         <a class="tool-card" data-registry-id="av-video" data-chips="AV Apps" data-tone="teal" data-track-cta="tools:av-video" href="av-video/">
-          <img class="tc-art tc-art--shot tc-art--center" src="img/av-video-card.webp" alt="A projector lens beside a screen in a blue-lit projection booth." width="448" height="320" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/av-video.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>AV Video</h2>
           <span class="tc-badge">Video</span>
           <span class="sr-only">Signal Flow, Video Patch, Displays and Projection in one plan: connected routes, destination plans, checks, and optional modules.</span>
@@ -197,7 +197,7 @@
           <span class="sr-only">AI skills that run natively inside Notion AI — no external apps or plugins to break.</span>
         </a>
         <a class="tool-card" data-chips="Notion" data-tone="teal" data-track-cta="tools:notion-agents" href="agents.html">
-          <img class="tc-art tc-art--shot" src="img/agents/notion-agents-card.webp" alt="Notion Agents catalog with four illustrated workflow choices." width="640" height="360" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/notion-agents.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Notion Agents</h2>
           <span class="tc-badge">Notion</span>
           <span class="sr-only">Agents that triage your inbox, assemble briefings and keep your prompts organized — inside Notion.</span>
@@ -209,7 +209,7 @@
           <span class="sr-only">Self-contained widgets that embed in Notion pages via iframe. Free and open source.</span>
         </a>
         <a class="tool-card" data-chips="Notion" data-tone="violet" data-track-cta="tools:prompts" href="prompts/">
-          <img class="tc-art tc-art--shot" src="img/prompt-library-card.webp" alt="" width="448" height="320" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/prompts.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Prompts</h2>
           <span class="tc-badge">Notion</span>
           <span class="sr-only">Search reusable prompts, fill in variables, or export an image prompt to Envision.</span>
@@ -269,13 +269,13 @@
           <span class="sr-only">Serverless WebRTC screen share, file transfer, and remote view — locator-not-password session codes, verbal peer authentication, and capability-scoped consent.</span>
         </a>
         <a class="tool-card" data-chips="Labs" data-tone="violet" data-track-cta="tools:theme-organizer" href="https://davehomeassist.github.io/theme-organizer-resource/" target="_blank" rel="noopener noreferrer">
-          <img class="tc-art tc-art--shot tc-art--center" src="img/theme-organizer-card.webp" alt="Theme Organizer filters above the shortlist and three theme cards." width="560" height="400" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/theme-organizer.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Theme Organizer</h2>
           <span class="tc-badge">Labs</span>
           <span class="sr-only">Browse, filter, compare, and shortlist 58 UI themes. Inspect color tokens, copy CSS custom properties, and preview a theme across the page. Saved in the browser, with JSON export and import. Opens davehomeassist.github.io/theme-organizer-resource in a new tab.</span>
         </a>
         <a class="tool-card" data-chips="Apps Games" data-tone="green" data-track-cta="tools:garden-os" href="https://davehomeassist.github.io/garden-os/" target="_blank" rel="noopener noreferrer">
-          <img class="tc-art tc-art--shot tc-art--center" src="img/garden-os-card.webp" alt="A raised garden bed divided into sections of leafy vegetables." width="448" height="320" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/garden-os.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Garden OS</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
           <span class="sr-only">Plan a raised-bed garden with an explainable, deterministic crop-scoring engine. Spec-first showcase. Opens davehomeassist.github.io/garden-os in a new tab.</span>
@@ -305,7 +305,7 @@
           <span class="sr-only">A local-first writing workspace for structured notes, reusable documents, and focused drafting.</span>
         </a>
         <a class="tool-card" data-chips="Apps Trackers" data-tone="green" data-track-cta="tools:trailkeeper" href="https://davehomeassist.github.io/trailkeeper/" target="_blank" rel="noopener noreferrer">
-          <img class="tc-art tc-art--shot" src="img/trailkeeper-card.webp" alt="" width="448" height="320" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/trailkeeper.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Trailkeeper</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
           <span class="sr-only">Plan, shortlist and log hiking trails with live weather and nearby-trail discovery. Opens davehomeassist.github.io/trailkeeper in a new tab.</span>
@@ -317,7 +317,7 @@
           <span class="sr-only">Browse, route and journal music festivals — 43 USA festivals seeded with 2026 dates. (Prototype.) Opens davehomeassist.github.io/festival-atlas in a new tab.</span>
         </a>
         <a class="tool-card" data-chips="Trackers" data-tone="teal" data-track-cta="tools:hat-in-ring-radar" href="https://hatinring.com/" target="_blank" rel="noopener noreferrer">
-          <img class="tc-art tc-art--shot tc-art--center" src="img/hat-in-ring-card.webp" alt="Press microphones on a lectern in an empty room." width="448" height="320" loading="lazy" decoding="async">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/hat-in-ring-radar.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Hat-in-Ring Radar</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
           <span class="sr-only">A 2028 presidential signal tracker — who is stepping into the ring, scored by how serious the move is. Opens hatinring.com in a new tab.</span>

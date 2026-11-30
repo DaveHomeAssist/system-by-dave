@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Matching Tools illustrations
+
+- Use nine illustrations from Dave’s supplied sheet on the remaining Tools cards.
+
 ## November 30, 2026. Tools directory illustrations
 
 - Restore original illustrated card artwork in the Tools directory. Cards with dedicated illustrations keep their own images.
