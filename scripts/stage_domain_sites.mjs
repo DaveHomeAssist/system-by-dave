@@ -25,6 +25,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { FIELD_KIT_PAGE, stagedFieldKitPage } from './field_kit_launch.mjs';
+import { stampFavicons } from './favicon_links.mjs';
 import { applyManagedSiteMirrors } from './managed_site_mirrors.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -817,6 +818,7 @@ function stageSite(site, closed, policy, options) {
   writeFile(dir, 'robots.txt', robots(site, origin, options.cutover, hasSitemap, blockedImages));
   writeFile(dir, 'CNAME', `${site.domain}\n`);
   writeFile(dir, '.nojekyll', '');
+  stampFavicons(dir);
   const hashes = {};
   const listing = [];
   const walk = (base, prefix) => {

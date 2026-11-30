@@ -11,6 +11,7 @@
 // Usage: node scripts/build_switcher_guide.mjs          (write)
 //        node scripts/build_switcher_guide.mjs --check  (fail if the committed files are stale)
 import { createHash } from 'node:crypto';
+import { FAVICON_LINKS } from './favicon_links.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -83,6 +84,7 @@ function head({ csp, extra, robots, canonical }) {
 <meta name="twitter:image" content="${ORIGIN}/fmp/fmp-social-card.png">
 <meta name="theme-color" content="#f1eee7">
 ${icon()}
+${FAVICON_LINKS}
 ${extra}
 </head>`;
 }

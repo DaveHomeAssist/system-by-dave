@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+// Fails when a public HTML page is missing the shared favicon links, or when
+// the root icon files derived from av-home/favicon.svg are absent.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  ROOT,
+  FAVICON_FILES,
+  MANAGED_PREFIXES,
+  ensureFaviconLinks,
+  hasFaviconLinks,
+  publicHtmlFiles,
+  stampFavicons,
+} from './favicon_links.mjs';
+
+const failures = [];
+const fail = (message) => failures.push(message);
+
+const sourceSvg = fs.readFileSync(path.join(ROOT, 'av-home/favicon.svg'));
+for (const name of FAVICON_FILES) {
+  const file = path.join(ROOT, name);
+  if (!fs.existsSync(file) || fs.statSync(file).size < 32) fail(`missing root icon ${name}`);
+}
+const rootSvg = fs.existsSync(path.join(ROOT, 'favicon.svg')) ? fs.readFileSync(path.join(ROOT, 'favicon.svg')) : Buffer.alloc(0);
+if (!rootSvg.equals(sourceSvg)) fail('favicon.svg must be the existing av-home/favicon.svg artwork');
+
+const domain = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/domain-sites.json'), 'utf8'));
+const av = domain.sites.find((site) => site.id === 'avbydave');
+for (const name of FAVICON_FILES) {
+  if (!av?.assets?.includes(name)) fail(`avbydave staged assets omit ${name}`);
+}
+
+for (const rel of publicHtmlFiles()) {
+  const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  if (!hasFaviconLinks(html)) fail(`${rel} is missing the favicon links`);
+}
+
+const managedSamples = ['fmp/index.html', 'noteforge/index.html', 'cheesesteaks/index.html'];
+const stampDir = fs.mkdtempSync(path.join(os.tmpdir(), 'favicon-stamp-'));
+for (const rel of managedSamples) {
+  const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  if (!hasFaviconLinks(ensureFaviconLinks(html))) fail(`publish stamp would leave ${rel} without favicon links`);
+  const target = path.join(stampDir, rel);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, html);
+}
+const lockedRel = 'equipment-lab/data/models/cartoni.maxima30.reference/checklist.html';
+const lockedTarget = path.join(stampDir, lockedRel);
+fs.mkdirSync(path.dirname(lockedTarget), { recursive: true });
+const lockedBytes = fs.readFileSync(path.join(ROOT, lockedRel));
+fs.writeFileSync(lockedTarget, lockedBytes);
+stampFavicons(stampDir);
+for (const rel of managedSamples) {
+  if (!hasFaviconLinks(fs.readFileSync(path.join(stampDir, rel), 'utf8'))) fail(`stampFavicons left ${rel} without favicon links`);
+}
+if (!fs.readFileSync(lockedTarget).equals(lockedBytes)) fail('stampFavicons rewrote a hashed Equipment Lab checklist');
+for (const file of ['scripts/stage_public_site.mjs', 'scripts/stage_domain_sites.mjs']) {
+  const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  if (!source.includes('stampFavicons')) fail(`${file} does not stamp favicon links onto published HTML`);
+}
+const daily = fs.readFileSync(path.join(ROOT, 'demos/engineering-daily/index.html'), 'utf8');
+if (!hasFaviconLinks(daily)) fail('demos/engineering-daily/index.html is missing favicon links, so the avbydave blog would 404 /favicon.ico');
+
+const bare = '<html><head><title>x</title></head><body></body></html>';
+if (!hasFaviconLinks(ensureFaviconLinks(bare))) fail('ensureFaviconLinks did not add the three icon links');
+if (ensureFaviconLinks(ensureFaviconLinks(bare)) !== ensureFaviconLinks(bare)) fail('ensureFaviconLinks is not idempotent');
+const frozen = '<html><head><link rel="icon" type="image/svg+xml" href="favicons/favicon-01-classic.svg" data-frozen-favicon></head></html>';
+const stampedFrozen = ensureFaviconLinks(frozen);
+if (!stampedFrozen.includes('data-frozen-favicon') || !stampedFrozen.includes('href="/favicon.ico"') || stampedFrozen.includes('href="/favicon.svg"')) {
+  fail('frozen favicon picker pages must keep their svg icon and gain the root ico');
+}
+if (MANAGED_PREFIXES.length < 4) fail('managed export prefixes were dropped');
+
+if (failures.length) {
+  console.error(`Favicon check failed:\n- ${failures.join('\n- ')}`);
+  process.exit(1);
+}
+console.log(`Favicon check passed (${publicHtmlFiles().length} public HTML pages, root icons present).`);
