@@ -63,14 +63,22 @@ try {
     }, INTRO);
     if (!s) { fail(`${tag} first visit shows no explainer`); await context.close(); continue; }
     if (!s.labelled || s.role !== 'SECTION' || s.modal) fail(`${tag} explainer should be a labelled, non-modal section (${JSON.stringify({ labelled: s.labelled, role: s.role, modal: s.modal })})`);
-    // The demos live on systembydave.com (Dave, c4b517e); the Field Kit is same-site.
-    const want = [['Try a demo', 'https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console'], ['See the Field Kit', '/field-kit/'], ['Dismiss', null]];
+    // Try a demo stays in this console. The Field Kit is a same-site page.
+    const want = [['Try a demo', '/av/'], ['See the Field Kit', '/field-kit/'], ['Dismiss', null]];
     if (JSON.stringify(s.ctl.map((c) => [c.text, c.href])) !== JSON.stringify(want)) fail(`${tag} controls ${JSON.stringify(s.ctl)}`);
     for (const c of s.ctl) if (!c.visible || c.h < 44 || c.right > s.vw) fail(`${tag} ${c.text} not a visible 44px target in view (${JSON.stringify(c)})`);
     if (s.sw > s.vw) fail(`${tag} page overflows ${s.sw}/${s.vw}`);
     if (s.wsTop < s.bottom - 1) fail(`${tag} explainer overlaps the workspace (${s.bottom} > ${s.wsTop})`);
     if (s.addHit === false) fail(`${tag} workspace Add panel is covered`);
     if (s.wsH < viewport.height * 0.3) fail(`${tag} workspace squeezed to ${Math.round(s.wsH)}px`);
+    const sample = await page.evaluate(() => ({
+      label: document.querySelector('.console-strip .topic-menu-trigger')?.textContent?.replace(/\s+/g, ' ').trim() || '',
+      panels: document.querySelectorAll('.console-panel').length,
+      plan: localStorage.getItem('sbd.avVideo.v1') || '',
+    }));
+    if (!/Sample show/.test(sample.label)) fail(`${tag} first visit is not labelled Sample show (${sample.label})`);
+    if (sample.panels < 1) fail(`${tag} first visit has no sample panels`);
+    if (!sample.plan.includes('Sample show')) fail(`${tag} sample plan was not loaded`);
     if (errors.length) fail(`${tag} errors: ${errors.join(' | ')}`);
 
     // Keyboard dismiss: focus goes to the workspace, choice survives a reload.
@@ -84,11 +92,14 @@ try {
     await context.close();
   }
 
-  // Following a link also counts as seen.
+  // Try a demo stays in the console, opens the sample, and counts as seen.
   {
     const { context, page } = await open({ width: 390, height: 844 });
     await page.getByRole('link', { name: 'Try a demo' }).click();
-    await page.waitForURL(/systembydave\.com\/demos\//);
+    await page.waitForTimeout(200);
+    if (!page.url().includes('/av/')) fail(`Try a demo left the console for ${page.url()}`);
+    if (await page.locator(INTRO).count()) fail('explainer still shown after Try a demo');
+    if (await page.locator('.console-panel').count() < 1) fail('Try a demo did not leave the sample show open');
     await page.goto(`${BASE}/av/`, { waitUntil: 'load' }); await page.locator('#workspace').waitFor(); await page.waitForTimeout(300);
     if (await page.locator(INTRO).count()) fail('explainer shown again after following Try a demo');
     await context.close();

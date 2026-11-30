@@ -64,12 +64,15 @@ async function assertNoOverflow(width, height, label) {
 try {
   await page.goto(url);
   await heading().waitFor();
-  // The console opens on an empty Workspace: no application, no panels, one Add panel.
+  // A first visit opens the labelled Sample show inside the console. Workspace stays empty and is recalled from the Rail.
   assert.equal(await heading().textContent(), 'AV by Dave');
   assert.equal(await page.locator('[data-sbd-rail-host]').getAttribute('data-rail-state'), 'ready');
   assert.equal(await page.locator('.console-strip').count(), 1, 'exactly one console strip');
-  assert.equal(await page.locator('.console-empty').count(), 1, 'the Workspace view starts empty');
-  assert.equal(await page.locator('.console-panel').count(), 0);
+  assert.match(await page.locator('.console-strip .topic-menu-trigger').innerText(), /Sample show/);
+  assert.equal(await page.locator('.console-empty').count(), 0, 'a first visit is not an empty grid');
+  assert.ok(await page.locator('.console-panel').count() >= 1, 'the sample show has panels');
+  const samplePlan = await storage('sbd.avVideo.v1');
+  assert.match(samplePlan || '', /Sample show/);
   assert.equal(await page.locator('.sbd-rail__toolbox').getAttribute('aria-current'), 'page', 'Workspace is current on the Rail');
   assert.equal(new URL(await page.locator('.sbd-rail__toolbox').getAttribute('href'), BASE).pathname, '/av/');
   assert.equal(await page.locator('iframe').count(), 0, 'no application iframes on the empty view');
@@ -240,7 +243,7 @@ try {
   assert.equal(stored.version, 1);
   const mixed = stored.views.find(view => view.panels.some(panel => panel.type === 'lighting:fixtures') && view.panels.some(panel => panel.type === 'video:flow'));
   assert.ok(mixed, 'mixed view stored by the shell');
-  assert.equal(await storage('sbd.avVideo.v1'), null, 'storing a view writes no application document');
+  assert.equal(await storage('sbd.avVideo.v1'), samplePlan, 'storing a view writes no application document');
   assert.equal(await storage('sbd.avLighting.v1'), null);
   await page.reload();
   await heading().waitFor();
@@ -277,7 +280,7 @@ try {
   await savePack(page);
   await page.waitForFunction(() => /Saved/.test(document.querySelector('.suite-plan')?.textContent || ''));
   assert.equal(JSON.parse(await storage('sbd.avLighting.v1')).items.length, 1, 'Lighting saved one fixture');
-  assert.equal(await storage('sbd.avVideo.v1'), null, 'Lighting Save never writes the Video plan');
+  assert.equal(await storage('sbd.avVideo.v1'), samplePlan, 'Lighting Save never writes the Video plan');
   assert.equal(await storage('sbd.avAudio.v1'), null);
 
   // Disabled Video modules remain selectable without mutating their flags.
@@ -429,10 +432,12 @@ try {
     const menuPage = await menuContext.newPage();
     menuPage.on('pageerror', error => errors.push(error.message));
     await menuPage.goto(`${BASE}/av/`);
+    await menuPage.locator('.sbd-rail__toolbox').click();
+    await menuPage.locator('.console-empty').waitFor();
     const menu = menuPage.getByRole('dialog', { name: 'Add panel' });
     const openMenu = async () => {
       if (await menuPage.locator('.console-panel').count()) {
-        await menuPage.locator('.console-panel .console-bar-actions button[aria-haspopup="menu"]').click();
+        await menuPage.locator('.console-panel .console-bar-actions button[aria-haspopup="menu"]').first().click();
         await menuPage.getByRole('menuitem', { name: 'Change panel…' }).click();
       } else await menuPage.locator('.console-tools').getByRole('button', { name: /Add panel/ }).click();
     };
@@ -476,6 +481,8 @@ try {
         const addPage = await addContext.newPage();
         addPage.on('pageerror', error => errors.push(error.message));
         await addPage.goto(`${BASE}/av/`);
+        await selectView(addPage, 'Workspace');
+        await addPage.locator('.console-empty').waitFor();
         await suiteTopic(addPage, 'Appearance');
         await addPage.getByLabel('Palette').selectOption(theme);
         await closeTopics(addPage);

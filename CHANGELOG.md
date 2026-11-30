@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Sample show on a first console visit
+
+- A browser with no saved workspace opens on a view named Sample show, with signal flow, multiview and the switcher bus, and a video plan titled Sample show. The empty Workspace view stays on the Rail.
+- Try a demo stays in the console and opens that sample. The intro hides once a panel is opened or the view changes.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
