@@ -1,10 +1,7 @@
 {
   "schema": "equipment-lab.previews.v1",
   "description": "Renders of approximate 3D models for the Equipment Lab splash. They are not product photographs and prove nothing about physical accuracy.",
-  "pending": [
-    "I01",
-    "I02"
-  ],
+  "pending": [],
   "images": [
     {
       "file": "atem-hd8-iso.jpg",
@@ -27,14 +24,8 @@
     },
     {
       "file": "camera-rig.jpg",
-      "inventoryIds": [
-        "C03",
-        "C04",
-        "C05",
-        "C06",
-        "C07"
-      ],
-      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage",
+      "inventoryIds": [],
+      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage; no longer used by C03-C07, which have their own package previews",
       "bytes": 25700,
       "sha256": "b9cf2583605d6de39583d276abdd92472602e4e7c3e3787a2f0e2178504cc944"
     },
@@ -48,6 +39,16 @@
       "sha256": "b935235dbc91561273d587450b73c6c6a6c4c1ba9c8438ea421a6aefd66b68c8"
     },
     {
+      "file": "cartoni-pan-bars.jpg",
+      "inventoryIds": [
+        "C07"
+      ],
+      "source": "equipment-lab/data/models/cartoni.panbars.inspection/preview.jpg, copied unchanged",
+      "bytes": 9563,
+      "sha256": "c185b8b713d2de825c67689dd8740a4cbb89589db0295957e4b8fb8d2be35106",
+      "geometrySourceSha256": "9fee2784ba6694df8c38dd77cbe31f39d865146920b5b44aed5e04ee4e2760d3"
+    },
+    {
       "file": "ccu4.jpg",
       "inventoryIds": [
         "F02"
@@ -55,6 +56,36 @@
       "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized",
       "bytes": 40767,
       "sha256": "425dc1e4be86ec42f5be6ea899ff263e01ed6a184fde97fb5e8ad43c00659f5a"
+    },
+    {
+      "file": "etc-2x20-wing.jpg",
+      "inventoryIds": [
+        "I02"
+      ],
+      "source": "equipment-lab/data/models/etc.fadewing2x20.inspection/preview.jpg, copied unchanged",
+      "bytes": 23775,
+      "sha256": "c796e37fbcf135bfc7a52033c6e70b194bd08c83a6a3d8f69bad09c1feaf7562",
+      "geometrySourceSha256": "2ad54c7b667393bc78e64596e4103683f9b914a273c7eb26b7742d0a5efe3ab3"
+    },
+    {
+      "file": "etc-ion.jpg",
+      "inventoryIds": [
+        "I01"
+      ],
+      "source": "equipment-lab/data/models/etc.ion.inspection/preview.jpg, copied unchanged",
+      "bytes": 19043,
+      "sha256": "880410dafbad7cf508e5f3e7f9abf4b177e01ec65b721ec7e16ab42513fe4476",
+      "geometrySourceSha256": "8f94c6e5be23b9d1d1319af856a8e692b5a296faea0b809a3558607a615ec327"
+    },
+    {
+      "file": "etc-smartfade-1248.jpg",
+      "inventoryIds": [
+        "I03"
+      ],
+      "source": "equipment-lab/data/models/etc.smartfade1248.inspection/preview.jpg, copied unchanged",
+      "bytes": 24181,
+      "sha256": "59cac94bbccc64c8e45545a134be6e1cc0ac612d703b7d1be71191bfc423c484",
+      "geometrySourceSha256": "75919b2561f713fc124371ff02777cd706666bd386f52262a2370dd6e8862a2f"
     },
     {
       "file": "fmp-rig.jpg",
@@ -79,12 +110,60 @@
     },
     {
       "file": "fujinon-digipower66.jpg",
+      "inventoryIds": [],
+      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage; no longer used by C01, which has its own package preview",
+      "bytes": 22168,
+      "sha256": "13aaa2825a47e8dae6ef0119d90880770be097364545fdc34ed10160c652ab08"
+    },
+    {
+      "file": "fujinon-xa66.jpg",
       "inventoryIds": [
         "C01"
       ],
-      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage",
-      "bytes": 22168,
-      "sha256": "13aaa2825a47e8dae6ef0119d90880770be097364545fdc34ed10160c652ab08"
+      "source": "equipment-lab/data/models/fujinon.xa66.inspection/preview.jpg, copied unchanged",
+      "bytes": 13944,
+      "sha256": "2a9d904c5f6d96256b81a353ac2553e440a445d0ba5e94b0e7238434dbb7714c",
+      "geometrySourceSha256": "7641d24dfaa91843a6fcfabba1b4ce6adb117a7da5d92d030fb9555b6d4839ba"
+    },
+    {
+      "file": "generic-camera-body.jpg",
+      "inventoryIds": [
+        "C03"
+      ],
+      "source": "equipment-lab/data/models/generic.camerabody.inspection/preview.jpg, copied unchanged",
+      "bytes": 11915,
+      "sha256": "9e0b18a1aaac5cf7266f3438baff7d4acc92cc7da691ede8747f1143db9eb0c0",
+      "geometrySourceSha256": "d20c6f233c304b04ce995beed6de41bb165dc176bae595b449e761d5e7d27218"
+    },
+    {
+      "file": "generic-lens-cradle.jpg",
+      "inventoryIds": [
+        "C05"
+      ],
+      "source": "equipment-lab/data/models/generic.lenscradle.inspection/preview.jpg, copied unchanged",
+      "bytes": 7586,
+      "sha256": "9c3d17df67efd9f5add59dd87d8912296f7acde64187a5b5cd67e771110c5386",
+      "geometrySourceSha256": "2051b233003c1acdc2bae820fc6873e6f2e7ca553e9f75ce4d2fe3ca8532cea8"
+    },
+    {
+      "file": "generic-studio-finder.jpg",
+      "inventoryIds": [
+        "C04"
+      ],
+      "source": "equipment-lab/data/models/generic.studiofinder.inspection/preview.jpg, copied unchanged",
+      "bytes": 9556,
+      "sha256": "6ffaa796df7e38dbcfac0621a0bd4b528a22c6f9b2fa164be6ee20d6a4fe24cc",
+      "geometrySourceSha256": "eb7b65e84cc4160998fd05ce83754e7e26963dd9ba3da2bcff2d4d706e0286e4"
+    },
+    {
+      "file": "generic-tripod.jpg",
+      "inventoryIds": [
+        "C06"
+      ],
+      "source": "equipment-lab/data/models/generic.tripod.inspection/preview.jpg, copied unchanged",
+      "bytes": 10599,
+      "sha256": "b43946608702885d9794152308d72c3f767ca1142289aac1b8b0d86b0f854825",
+      "geometrySourceSha256": "ec9360e18a2adc17d558bb64b22ad2a261fcc1e45f355674d614bff1c2f54e86"
     },
     {
       "file": "nnc-cdj-3000.jpg",
@@ -277,10 +356,8 @@
     },
     {
       "file": "smartfade-1248.jpg",
-      "inventoryIds": [
-        "I03"
-      ],
-      "source": "Ion Workbench SmartFade 1248 viewer capture, cropped to the stage",
+      "inventoryIds": [],
+      "source": "Ion Workbench SmartFade 1248 viewer capture, cropped to the stage; no longer used by I03, which has its own package preview",
       "bytes": 62733,
       "sha256": "c046d18bafacbbdec2d53cc58031978f0a4f9042a003a3abd046cea935294d1c"
     },

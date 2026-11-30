@@ -26,7 +26,9 @@ const PREVIEWS: Record<string, string> = {
   N07: 'nnc-xdj-xz.jpg', N08: 'nnc-prime-4.jpg', N09: 'nnc-cva-118.jpg', N10: 'nnc-ekx-15sp.jpg', N11: 'nnc-j-six.jpg', N12: 'nnc-vertigo-tri-led.jpg',
   N13: 'nnc-haze-1dx.jpg', N14: 'nnc-lasercube-2w.jpg', N15: 'nnc-tl60.jpg', N16: 'nnc-sm58.jpg',
   F01: 'atem-hd8-iso.jpg', F02: 'ccu4.jpg', F03: 'p240.jpg', F04: 'superjoy-g1.jpg',
-  I03: 'smartfade-1248.jpg', C01: 'fujinon-digipower66.jpg', C02: 'cartoni-maxima30.jpg', P01: 'barco-udm-4k22.jpg', P02: 'panasonic-pt-dw830.jpg', P03: 'panasonic-pt-rz970.jpg',
+  I01: 'etc-ion.jpg', I02: 'etc-2x20-wing.jpg', I03: 'etc-smartfade-1248.jpg', C01: 'fujinon-xa66.jpg', C02: 'cartoni-maxima30.jpg',
+  C03: 'generic-camera-body.jpg', C04: 'generic-studio-finder.jpg', C05: 'generic-lens-cradle.jpg', C06: 'generic-tripod.jpg', C07: 'cartoni-pan-bars.jpg',
+  P01: 'barco-udm-4k22.jpg', P02: 'panasonic-pt-dw830.jpg', P03: 'panasonic-pt-rz970.jpg',
 };
 // Assembly renders, shared by every entry that opens in the same viewer.
 const SHARED_PREVIEWS: Record<string, { file: string; pos: string }> = {

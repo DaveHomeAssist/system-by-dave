@@ -131,7 +131,7 @@ try {
    await page.goto(`${base}/equipment-lab/?equipment=${pack.id}&state=not-a-state`);await settle(pack.states[0][1]);
   }
   await page.getByLabel('Find equipment').fill('Panasonic');assert.equal(await page.locator('.lab-card').count(),3);
-  await page.getByLabel('Find equipment').fill('Generic Panasonic');assert.equal(await page.locator('.lab-card').count(),1);await page.locator('.lab-card').click();await page.getByText('This is a generic context model.',{exact:false}).waitFor();assert.equal(await page.locator('.lab-canvas').count(),0);
+  await page.getByLabel('Find equipment').fill('Generic Panasonic');assert.equal(await page.locator('.lab-card').count(),1);await page.locator('.lab-card').click();await page.locator('.lab-canvas[data-ready=true][data-controls="1"][data-selected="camera.body"]').waitFor();
   await page.getByLabel('Find equipment').fill(pack.find);await page.locator('.lab-card').click();await ready(pack);
   assert.equal(await page.locator('.lab-control select').inputValue(),pack.first);
   for(const theme of ['light','dark']) {
@@ -178,9 +178,9 @@ try {
  await page.setViewportSize({width:1440,height:900});await page.goto(base+'/equipment-lab/');await page.locator('.lab-splash').waitFor();
  assert.equal(await page.locator('.splash-card').count(),ENTRIES);assert.equal(await page.locator('.lab-canvas').count(),0);
  const tabCounts=await page.locator('.splash-tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.count)));assert.equal(tabCounts[0],ENTRIES);assert.equal(tabCounts.slice(1).reduce((sum,count)=>sum+count,0),ENTRIES);
- const previews=await page.locator('.splash-window img').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.getAttribute('src')))]);assert.equal(previews.length,28);
+  const previews=await page.locator('.splash-window img').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.getAttribute('src')))]);assert.equal(previews.length,34);
  for(const src of previews) assert.equal((await page.request.get(new URL(src,base).href)).status(),200,src);
- assert.equal(await page.locator('.splash-grid .splash-window.pending').count(),2);
+ assert.equal(await page.locator('.splash-grid .splash-window.pending').count(),0);
  await page.getByLabel('Find equipment').fill('Panasonic');assert.equal(await page.locator('.splash-card').count(),3);
  await page.getByLabel('Find equipment').fill('Generic Panasonic');assert.equal(await page.locator('.splash-card').count(),1);await page.locator('.splash-card').click();await page.locator('.splash-sheet').getByText('Generic context model.',{exact:false}).waitFor();await page.getByLabel('Find equipment').fill('');
  for(const theme of ['light','dark']) {

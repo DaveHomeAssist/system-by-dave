@@ -1,5 +1,13 @@
 # Changelog
 
+## November 30, 2026. Equipment Lab camera rig and console models
+
+- C01 and C03–C07 open in the Equipment Lab inspector with a 3D canvas and a part list. C01 is the Fujinon XA66 box lens (eight parts). C03–C07 are one part each: camera body, studio viewfinder, lens cradle, tripod and pan bars.
+- I01, I02 and I03 open the same way with a control list: ETC Ion (119 controls), the Universal 2x20 wing (120) and SmartFade 1248 (81). Six rear SmartFade ports stay unmodelled.
+- Each card uses that package's preview. C03–C07 no longer share the camera-rig still. I01 and I02 are no longer pending, and I03 uses its package preview.
+- The nine packages join the offline set. Cache generation is `v20261130-equipment-lab-native-models`.
+- The packages are approximate and not qualified. C07 is drawn with two symmetric long pan bars. Cartoni's standard is one telescopic bar plus a short front handle. SmartFade keeps the source viewer's mesh count. The geometry is unchanged, pending Dave's decision.
+
 ## November 30, 2026. Offline guide icons and homepage tap target
 
 - The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.

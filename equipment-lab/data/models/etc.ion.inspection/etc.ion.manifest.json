@@ -1,0 +1,65 @@
+{
+  "schema": "equipment.reference.manifest.v1",
+  "revision": "1.0.0",
+  "assetId": "I01",
+  "representation": "inspection",
+  "owner": "Equipment Lab",
+  "generator": "sources/ion/dist/app.js buildIon() (unchanged) via gen-I/harness.mjs",
+  "adapter": "none; exported in the portable frame",
+  "consumer": "none qualified",
+  "runtime": "Three.js r180 (source vendor copy)",
+  "validator": "Khronos glTF-Validator 2.0.0-dev.3.10",
+  "browser": "Chromium 149.0.7827.55 with SwiftShader",
+  "files": {
+    "model": {
+      "name": "etc.ion.inspection.glb",
+      "bytes": 1505880,
+      "sha256": "8f94c6e5be23b9d1d1319af856a8e692b5a296faea0b809a3558607a615ec327"
+    },
+    "definition": {
+      "name": "etc.ion.definition.json",
+      "bytes": 401128,
+      "sha256": "012187b8b1d06aaa29befc1737fdab7b2ef83c4942b19aa1bb1e9bece594afd0"
+    }
+  },
+  "sourceHashes": {
+    "injected line appended to app.js when served": "ed49c4c0947ec3fc4963f9e0315573fcfb7c1b6d7a13f8c8cb238cf23c0924a5",
+    "sources/ion/dist/app.js": "387bcda25a76f279cd4833ab25c721b9b7e6a88c328ec34a547d0f021ab6dfb7",
+    "sources/ion/dist/control-catalog.js": "6c3cce0db59b9ebd1cd1b1b0f99d462cd3bf6209144515ef7f4d3f067c1c79cf",
+    "sources/ion/dist/rear-io.js": "27f6e2c40755858e6a71ca46c945dcdc4ecf97bd99eba532bef16852fa422dfd",
+    "sources/ion/dist/ion-control-help.js": "96e826f39f80128fb0d9666311359e19c25d8b9be316978f3347d49c97f722ef",
+    "sources/ion/dist/equipment/smartfade1248-model.js": "27757950330a99b26b166c162e4a44f94d48d92bad05240d2e77945b6d3be763",
+    "sources/ion/dist/equipment/smartfade1248.js": "d27920cee20c1aa6b0b9992a0a0c213342718da71262ca0c743588402de70164",
+    "sources/ion/dist/vendor/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+    "sources/ion/dist/vendor/three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+    "sources/ion/dist/vendor/addons/exporters/GLTFExporter.js": "c3462aec753006797689fef9ce8ec121d982b0956ff08527060f8d75bca784b9",
+    "sources/ion/dist/vendor/addons/loaders/GLTFLoader.js": "979269c237f704ffa4a37d3800ec21f237c017e40f8e28b1cd7accf5b2377574",
+    "gen-I/entries.mjs": "9351d3224eabc382eefcb6cd01a8e611098492af5eecf236773a5620e2956f7f",
+    "gen-I/facts.mjs": "6f0c1337443109e30888d14b4608e05553fab26b2a3c0eedb4b394c58dd9935f",
+    "gen-I/harness.mjs": "eb335ccb000e561dbbda052d86839028a0ac4837b7b9d1e4ccb87517fd8ec7fd",
+    "gen-I/serve.mjs": "e545ed64d1782fb5b2b6a2a0cbe4219d286deb27f254943559b0b01d550965fb",
+    "gen-I/canonical.mjs": "fb52c7caf92f6870adc8041ff9b41c837ac4d0cff648b63e828bdcab5220ee3f",
+    "gen-I/build.mjs": "4a15b427bd06d0a6b93ea95012c5c188a0d9a72f783b3df9179c4e0f0749771d"
+  },
+  "included": [
+    "I01"
+  ],
+  "excluded": [
+    "I02",
+    "I03",
+    "lights",
+    "grid",
+    "selection outline",
+    "helpers"
+  ],
+  "export": {
+    "binary": true,
+    "trs": true,
+    "onlyVisible": false,
+    "maxTextureSize": "unbounded; retain generated texture dimensions",
+    "animations": [],
+    "includeCustomExtensions": false,
+    "compression": "none"
+  },
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned Ion Workbench source; no physical comparison."
+}
