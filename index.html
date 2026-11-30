@@ -199,6 +199,70 @@
     .card:hover{transform:none;}
     .btn:hover .arrow,.card:hover .cta .arrow{transform:none;}
   }
+
+  /* Visual layer: one accent per product line (AV green, Prompt Lab blue,
+     Notion red), tinted callouts, ruled section dividers and one card,
+     tag, chip and heading treatment. Selectors under .public-pages restate
+     values the shared reader flattens (public-viewport.css loads later). */
+  .accent-green{--accent:var(--green);} .accent-blue{--accent:var(--blue);} .accent-red{--accent:var(--red);} .accent-neutral{--accent:var(--ink-3);}
+  .page,.public-shell{--card-surface:var(--surface);--tri:linear-gradient(90deg,var(--green) 0 33.3%,var(--blue) 33.3% 66.6%,var(--red) 66.6%);}
+  [data-public-site="system"] .public-shell{--card-surface:var(--reader-surface);}
+
+  .btn--primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg));color:var(--bg);}
+  .badge{border-color:color-mix(in srgb,var(--green) 35%,var(--line));background:color-mix(in srgb,var(--green) 9%,transparent);color:var(--ink);}
+
+  /* Section heads: eyebrow, heading, then a rule carrying the three-line mark */
+  .section-head{position:relative;padding-bottom:18px;border-bottom:1px solid var(--line);}
+  .section-head::after{content:"";position:absolute;left:0;bottom:-2px;width:54px;height:3px;border-radius:2px;background:var(--tri);}
+  .eyebrow{color:var(--ink-2);}
+  .approach .eyebrow,[data-public-site="system"] .public-pages .approach h2.eyebrow{font-family:var(--ff-mono);font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin:0;}
+
+  /* Cards: accent rule on top, a faint wash of the accent, tag as a pill */
+  .card,[data-public-site="system"] .public-pages .card,[data-public-site="system"] .public-pages .card:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--line)) 7%,var(--card-surface)) 0,var(--card-surface) 9rem);}
+  .card[class*="accent-"],[data-public-site="system"] .public-pages .card[class*="accent-"]{border-top:3px solid var(--accent);}
+  .line::before{content:none;}
+  .card .tag{align-self:flex-start;display:inline-flex;align-items:center;min-height:24px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent,var(--ink-3)) 12%,transparent);color:var(--accent,var(--ink-2));line-height:1.3;}
+  .accent-neutral .tag{color:var(--ink-2);}
+  .card h3,.line h3,.feat-main h3{font-size:22px;line-height:1.25;margin-bottom:8px;}
+  .line h3{font-size:24px;}
+  .line .meta{border-top:1px dashed color-mix(in srgb,var(--accent) 35%,var(--line));margin-top:auto;padding-top:14px;}
+  .chip{border-color:color-mix(in srgb,var(--accent,var(--ink-3)) 38%,var(--line));background:color-mix(in srgb,var(--accent,var(--ink-3)) 8%,var(--card-surface));color:var(--ink);}
+  .chip:hover{border-color:var(--accent,var(--line-2));background:color-mix(in srgb,var(--accent,var(--ink-3)) 16%,var(--card-surface));}
+  .feat-links a{gap:6px;color:var(--accent);text-decoration:none;}
+  .feat-links a:hover{text-decoration:underline;}
+  .card-shot img.card-shot--portrait{object-position:center 30%;}
+
+  /* Stats: each figure keeps its product colour and gains a matching rule */
+  .stats,[data-public-site="system"] .public-pages .stats{padding:0;background:var(--card-surface);}
+  .stat{box-shadow:inset 0 3px 0 var(--stat-accent,var(--line-2));}
+  .stat:has(.c-green){--stat-accent:var(--green);} .stat:has(.c-blue){--stat-accent:var(--blue);} .stat:has(.c-red){--stat-accent:var(--red);}
+
+  /* Hero wash: soft product-colour light behind the headline */
+  .hero:not([hidden]){background:radial-gradient(ellipse 50% 40% at 50% 12%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 72%),radial-gradient(ellipse 30% 28% at 78% 30%,color-mix(in srgb,var(--green) 9%,transparent),transparent 72%),radial-gradient(ellipse 30% 28% at 22% 34%,color-mix(in srgb,var(--red) 7%,transparent),transparent 72%);}
+
+  /* The approach: a callout set apart from the proof cards by a divider */
+  section section::before{content:"";display:block;height:1px;margin:4px 0 28px;background:var(--line);}
+  .approach,[data-public-site="system"] .public-pages .approach{border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));border-left:4px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--card-surface));}
+  .point{border-left-color:color-mix(in srgb,var(--blue) 45%,var(--line));}
+  .point h3{color:var(--ink);}
+
+  /* Footer divider, restated for the reader, which strips footer borders */
+  .site-footer,[data-public-site="system"] .public-pages .site-footer{position:relative;border-top:1px solid var(--line);}
+  .site-footer::before{content:"";position:absolute;left:var(--gutter);top:-2px;width:54px;height:3px;border-radius:2px;background:var(--tri);}
+  [data-public-site="system"] .public-pages .site-footer::before{content:none;}
+  [data-public-site="system"] .public-pages .footer-inner{padding-top:20px;}
+  [data-public-site="system"] .public-pages .site-footer{break-inside:avoid-column;}
+
+  /* Featured fits one reader page on desktop: three equal cards */
+  @media (min-width:961px){
+    [data-public-site="system"] .public-pages .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+    [data-public-site="system"] .public-pages .feat-side{display:contents;}
+    [data-public-site="system"] .public-pages .feat-shot img,[data-public-site="system"] .public-pages .card-shot img{max-height:180px;}
+  }
+  @media (max-width:680px){
+    .section-head{padding-bottom:14px;}
+    .approach,[data-public-site="system"] .public-pages .approach{border-left-width:3px;}
+  }
 </style>
 <script src="js/public-theme.js"></script>
 <link rel="stylesheet" href="css/public-viewport.css">
@@ -242,7 +306,7 @@
       <ul class="stats" role="list" aria-label="At a glance">
         <li class="stat"><div class="stat-num c-green">19</div><p class="stat-label">Browser AV tools that keep working offline</p></li>
         <li class="stat"><div class="stat-num c-red">4</div><p class="stat-label">Notion AI agents, set up with Dave</p></li>
-        <li class="stat"><div class="stat-num">4</div><p class="stat-label">Notion widgets, free and open source</p></li>
+        <li class="stat"><div class="stat-num c-red">4</div><p class="stat-label">Notion widgets, free and open source</p></li>
         <li class="stat"><div class="stat-num c-blue">7</div><p class="stat-label">Enhancement modes in Prompt Lab</p></li>
       </ul>
     </section>
