@@ -202,11 +202,10 @@
 
   /* Visual layer: one accent per product line (AV green, Prompt Lab blue,
      Notion red), tinted callouts, ruled section dividers and one card,
-     tag, chip and heading treatment. Selectors under .public-pages restate
-     values the shared reader flattens (public-viewport.css loads later). */
+     tag, chip and heading treatment. The homepage scrolls as one document;
+     public-viewport.css still supplies the theme tokens and toggle. */
   .accent-green{--accent:var(--green);} .accent-blue{--accent:var(--blue);} .accent-red{--accent:var(--red);} .accent-neutral{--accent:var(--ink-3);}
-  .page,.public-shell{--card-surface:var(--surface);--tri:linear-gradient(90deg,var(--green) 0 33.3%,var(--blue) 33.3% 66.6%,var(--red) 66.6%);}
-  [data-public-site="system"] .public-shell{--card-surface:var(--reader-surface);}
+  .page{--card-surface:var(--surface);--tri:linear-gradient(90deg,var(--green) 0 33.3%,var(--blue) 33.3% 66.6%,var(--red) 66.6%);}
 
   .btn--primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg));color:var(--bg);}
   .badge{border-color:color-mix(in srgb,var(--green) 35%,var(--line));background:color-mix(in srgb,var(--green) 9%,transparent);color:var(--ink);}
@@ -215,11 +214,11 @@
   .section-head{position:relative;padding-bottom:18px;border-bottom:1px solid var(--line);}
   .section-head::after{content:"";position:absolute;left:0;bottom:-2px;width:54px;height:3px;border-radius:2px;background:var(--tri);}
   .eyebrow{color:var(--ink-2);}
-  .approach .eyebrow,[data-public-site="system"] .public-pages .approach h2.eyebrow{font-family:var(--ff-mono);font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin:0;}
+  .approach .eyebrow{font-family:var(--ff-mono);font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin:0;}
 
   /* Cards: accent rule on top, a faint wash of the accent, tag as a pill */
-  .card,[data-public-site="system"] .public-pages .card,[data-public-site="system"] .public-pages .card:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--line)) 7%,var(--card-surface)) 0,var(--card-surface) 9rem);}
-  .card[class*="accent-"],[data-public-site="system"] .public-pages .card[class*="accent-"]{border-top:3px solid var(--accent);}
+  .card,.card:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--line)) 7%,var(--card-surface)) 0,var(--card-surface) 9rem);}
+  .card[class*="accent-"]{border-top:3px solid var(--accent);}
   .line::before{content:none;}
   .card .tag{align-self:flex-start;display:inline-flex;align-items:center;min-height:24px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent,var(--ink-3)) 12%,transparent);color:var(--accent,var(--ink-2));line-height:1.3;}
   .accent-neutral .tag{color:var(--ink-2);}
@@ -233,7 +232,7 @@
   .card-shot img.card-shot--portrait{object-position:center 30%;}
 
   /* Stats: each figure keeps its product colour and gains a matching rule */
-  .stats,[data-public-site="system"] .public-pages .stats{padding:0;background:var(--card-surface);}
+  .stats{padding:0;background:var(--card-surface);}
   .stat{box-shadow:inset 0 3px 0 var(--stat-accent,var(--line-2));}
   .stat:has(.c-green){--stat-accent:var(--green);} .stat:has(.c-blue){--stat-accent:var(--blue);} .stat:has(.c-red){--stat-accent:var(--red);}
 
@@ -242,31 +241,44 @@
 
   /* The approach: a callout set apart from the proof cards by a divider */
   section section::before{content:"";display:block;height:1px;margin:4px 0 28px;background:var(--line);}
-  .approach,[data-public-site="system"] .public-pages .approach{border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));border-left:4px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--card-surface));}
+  .approach{border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));border-left:4px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--card-surface));}
   .point{border-left-color:color-mix(in srgb,var(--blue) 45%,var(--line));}
   .point h3{color:var(--ink);}
 
   /* Footer divider, restated for the reader, which strips footer borders */
-  .site-footer,[data-public-site="system"] .public-pages .site-footer{position:relative;border-top:1px solid var(--line);}
+  .site-footer{position:relative;border-top:1px solid var(--line);}
   .site-footer::before{content:"";position:absolute;left:var(--gutter);top:-2px;width:54px;height:3px;border-radius:2px;background:var(--tri);}
-  [data-public-site="system"] .public-pages .site-footer::before{content:none;}
-  [data-public-site="system"] .public-pages .footer-inner{padding-top:20px;}
-  [data-public-site="system"] .public-pages .site-footer{break-inside:avoid-column;}
 
-  /* Featured fits one reader page on desktop: three equal cards */
+  /* Anchor jumps land below the sticky header */
+  .hero,.section{scroll-margin-top:84px;}
+
+  /* Shared header follows the light theme (same treatment as Tools) */
+  html[data-theme="light"] .sbd-site-header{background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink);border-bottom-color:var(--line);}
+  html[data-theme="light"] .sbd-site-brand__mark{border-color:var(--line-2);}
+  html[data-theme="light"] .sbd-site-links a{color:var(--ink-2);}
+  html[data-theme="light"] .sbd-site-links a:hover{color:var(--ink);background:var(--surface-2);}
+
+  /* Featured: three equal cards, like the other sections */
   @media (min-width:961px){
-    [data-public-site="system"] .public-pages .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
-    [data-public-site="system"] .public-pages .feat-side{display:contents;}
-    [data-public-site="system"] .public-pages .feat-shot img,[data-public-site="system"] .public-pages .card-shot img{max-height:180px;}
+    .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .feat-side{display:contents;}
   }
+  .feat-shot{display:grid;place-items:center;aspect-ratio:16/10;background:var(--card-surface);}
+  .feat-shot img{position:static;width:100%;height:100%;max-width:100%;object-fit:contain;opacity:1;}
+  .feat-shot::after{content:none;}
   @media (max-width:680px){
+    .sbd-site-header__inner{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"brand toggle" "links links";row-gap:2px;}
+    .sbd-site-brand{grid-area:brand;}
+    .sbd-site-brand__word{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;}
+    .public-theme-toggle{grid-area:toggle;justify-self:end;}
+    .sbd-site-links{grid-area:links;}
+    .hero,.section{scroll-margin-top:116px;}
     .section-head{padding-bottom:14px;}
-    .approach,[data-public-site="system"] .public-pages .approach{border-left-width:3px;}
+    .approach{border-left-width:3px;}
   }
 </style>
 <script src="js/public-theme.js"></script>
 <link rel="stylesheet" href="css/public-viewport.css">
-<script src="js/public-viewport.js" defer></script>
 </head>
 <body data-public-site="system">
 <a class="sbd-skip-link" href="#main-content">Skip to content</a>
@@ -293,7 +305,7 @@
 
     <main>
     <!-- HERO -->
-    <section data-public-panel="Start" id="main-content" class="hero wrap" tabindex="-1" aria-labelledby="hero-title">
+    <section id="main-content" class="hero wrap" tabindex="-1" aria-labelledby="hero-title">
       <p class="badge"><span class="badge-dot" aria-hidden="true"></span><span>Built and maintained by Dave Robertson</span></p>
       <h1 id="hero-title">Tools that do <span class="muted">the unglamorous work.</span></h1>
       <p class="hero-sub">Offline-capable browser tools for live-show crews, a prompt-engineering workbench, and agents and widgets for Notion. Built by a live-event and broadcast technologist.</p>
@@ -312,7 +324,7 @@
     </section>
 
     <!-- START HERE -->
-    <section data-public-panel="Find a tool" id="audiences" class="section wrap" aria-labelledby="audiences-title">
+    <section id="audiences" class="section wrap" aria-labelledby="audiences-title">
       <div class="section-head">
         <div>
           <span class="eyebrow">Start here</span>
@@ -342,7 +354,7 @@
     </section>
 
     <!-- PRODUCT LINES -->
-    <section data-public-panel="Products" id="lines" class="section wrap" aria-labelledby="lines-title">
+    <section id="lines" class="section wrap" aria-labelledby="lines-title">
       <div class="section-head">
         <div>
           <span class="eyebrow">Products</span>
@@ -397,7 +409,7 @@
     </section>
 
     <!-- FEATURED -->
-    <section data-public-panel="Featured" id="featured" class="section wrap" aria-labelledby="featured-title">
+    <section id="featured" class="section wrap" aria-labelledby="featured-title">
       <div class="section-head">
         <div>
           <span class="eyebrow">Featured</span>
@@ -443,7 +455,7 @@
     </section>
 
     <!-- PROOF SURFACES -->
-    <section data-public-panel="About" id="about" class="section wrap" aria-labelledby="proof-title">
+    <section id="about" class="section wrap" aria-labelledby="proof-title">
       <div class="section-head">
         <div>
           <span class="eyebrow">Check the work</span>
