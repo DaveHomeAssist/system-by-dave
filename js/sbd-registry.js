@@ -322,7 +322,7 @@
   var EXTERNALS=[
     {id:'cueforge',label:'CueForge',kind:'handoff',destination:'https://systembydave.com/cueforge.html',badge:'Desktop app'},
     {id:'plotforge',label:'PlotForge',kind:'handoff',destination:'plotforge.html',badge:'Own app'},
-    {id:'housevideo',label:'House Video / FMP',kind:'handoff',destination:'https://housevideo.app/',badge:'Link out'},
+    {id:'housevideo',label:'Video operations',kind:'handoff',destination:'https://housevideo.app/',badge:'Link out'},
     {id:'rehearsal-capture',label:'Rehearsal Capture',kind:'handoff',destination:'rehearsal-capture/',badge:'Own app'}
   ];
 

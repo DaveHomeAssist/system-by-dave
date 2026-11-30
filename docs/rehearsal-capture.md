@@ -48,14 +48,17 @@ changes. Commit the refreshed `apps/rehearsal-capture/` and `rehearsal-capture/i
   is uploaded.
 - **Review marks and notes are per browser.** They live in this browser's storage and
   leave as CSV, Markdown or JSON exports. There is no shared sync and no save API.
-- **Hosted mode is a seam, not wired.** The viewer turns on hosted mode when
-  `/rehearsal-capture/catalog.json` and its manifests and photos exist on the same origin
-  (`hosted.js`). Nothing publishes a production's capture to avbydave.com. The Frozen
+- **Hosted mode is a seam, not wired.** The published page does not request
+  `catalog.json` or `source/config.json`, so a visit does not 404 those files.
+  Nothing publishes a production's capture to avbydave.com. The Frozen
   evidence stays in the WST Worker's R2 bucket behind `wst.housevideo.app/run-review/`.
 - **Per-production names come from the files.** Show, session and cue names are read from
   the archive and snapshot. No Frozen wording shows on the page; only CSS comments and internal names keep it.
-- **Theme.** The page shares `av-theme-mode.v1` with the console. White and Black read
-  as light and dark. The viewer's light, dark and system control writes the same key.
+- **Theme.** The page shares `av-theme-mode.v1` with the console and announces changes
+  as `rehearsal-capture:themechange`. White and Black read as light and dark. On read,
+  `rehearsal-capture.theme.v1`, `rehearsal-capture.monitor-theme.v1` and
+  `rehearsal-capture.ui.v1` are filled from the earlier `wst.frozen.*` and `projctl.*`
+  keys when the new key is empty.
 
 ## Boundaries
 
