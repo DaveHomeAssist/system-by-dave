@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Multiview and On Deck use the bus tally colours
+
+- Multiview program and preview were #e65b4c and #4fb37c. The switcher bus uses the palette danger red and success green, which in the console’s dark theme are #f08d7d and #78c997. On Deck was the ink accent, #f2f0e9. Program and live tiles now use the program red, preview tiles and On Deck use the preview green, and On Hold uses the warning colour.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
