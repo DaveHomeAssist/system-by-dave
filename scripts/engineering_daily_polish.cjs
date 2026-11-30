@@ -26,7 +26,7 @@ const CSS=`/* daily-polish */
 .dailyRail{display:none}
 .app[data-workspace="calendar"] .dailyRail{display:flex}
 .dailyRail{flex-direction:column;gap:16px;min-width:0;min-height:0;overflow:auto;padding-bottom:4px}
-@media (max-width:1099px){.dailyRail{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));overflow:visible;align-items:start}}
+@media (max-width:1099px){.app[data-workspace="calendar"] .dailyRail{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));overflow:visible;align-items:start}}
 @media (max-height:500px){.app[data-workspace="calendar"] .dailyRail{display:none!important}}
 .railCard{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px;display:grid;gap:10px;min-width:0}
 .railCard h2,.railCard h3{margin:0;font-size:15px;line-height:1.3}
@@ -57,7 +57,8 @@ const CSS=`/* daily-polish */
 @media (prefers-reduced-motion:reduce){.calendarDay{transition:none}.calendarDay:not(:disabled):hover,.calendarDay:not(:disabled):focus-visible{transform:none}}
 @media (max-height:500px){#labBackToEdition{display:none!important}}
 #labBackToEdition{margin-left:auto;min-height:44px}
-@media print{.dailyRail,/* end-daily-polish */`;
+@media print{.dailyRail{display:none!important}}
+/* end-daily-polish */`;
 
 const LABLINK=`<!-- daily-lab-link --><button type="button" id="labBackToEdition">Today's edition</button><!-- end-daily-lab-link -->`;
 const RAIL=`<!-- daily-rail -->
@@ -130,7 +131,7 @@ function dailyPolish(){
   const mo=new MutationObserver(()=>{const m=grid.querySelector('.calendarDay')?.dataset.date.slice(0,7)||'';if(m&&m!==last&&app.dataset.workspace==='calendar'){last=m;reveal(dir);g.fromTo('#calendarMonth',{autoAlpha:0,x:dir*10},{autoAlpha:1,x:0,duration:.3,clearProps:'all'});dir=0;}});
   mo.observe(grid,{childList:true});
   let ws=app.dataset.workspace;
-  const wo=new MutationObserver(()=>{const n=app.dataset.workspace;if(n===ws)return;const prev=ws;ws=n;
+  const wo=new MutationObserver(()=>{const n=app.dataset.workspace;if(n===ws)return;const prev=ws;ws=n;document.documentElement.scrollTop=0;document.body.scrollTop=0;if(typeof scrollTo==='function')scrollTo(0,0);
    if(n==='reader'&&prev==='calendar')g.fromTo('.reader',{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.35,ease:'power2.out',clearProps:'transform,opacity,visibility'});
    if(n==='calendar'){reveal();g.fromTo('.dailyRail > .railCard',{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.35,stagger:.05,clearProps:'transform,opacity,visibility'});}
    if(n==='lab')g.fromTo('.labShell',{autoAlpha:0,scale:.985},{autoAlpha:1,scale:1,duration:.35,ease:'power2.out',clearProps:'transform,opacity,visibility'});});
