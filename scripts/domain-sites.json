@@ -112,6 +112,14 @@
         "run-review/",
         "console-guide/"
       ],
+      "redirects": [
+        {
+          "path": "demos/",
+          "target": "https://systembydave.com/demos/",
+          "title": "AV demos",
+          "description": "The AV demos live at systembydave.com/demos/."
+        }
+      ],
       "assets": [
         "img/av-by-dave-og.png",
         "img/ontrack-share.jpg",

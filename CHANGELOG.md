@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. avbydave.com demos redirect
+
+- avbydave.com/demos/ is a noindex page that refreshes to the demos hub at systembydave.com/demos/. It is staged with the AV by Dave site and left out of that site's sitemap. Nothing is published from this change.
+
 ## November 28, 2026. Cross-Pollinate solve timer
 
 - Cross-Pollinate now times each solve and shows it at the finish, as in "Garden complete in 6:42!". It counts active solving: a pause longer than a minute counts as one minute.
