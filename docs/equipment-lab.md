@@ -107,9 +107,8 @@ host presentation data in `apps/equipment-lab/src/splash.ts` because the shared
 catalog does not carry them. Practice and generic flags and assembly grouping
 derive from catalog role, geometry confidence and viewer link.
 
-Previews in `/equipment-lab/previews/` are renders of approximate models, listed
-with source revision and hash in its `manifest.json`. Ion and the fader wing
-have no render and show a pending state. The sixteen NNC renders were regenerated from approved No Nonsense source
+Previews in `/equipment-lab/previews/` are renders of approximate models, or crops of those renders, listed
+with source revision and hash in its `manifest.json`. I01 and I02 use host stand-ins on the paper stage, because those entries have no model render. R01–R13 each crop a different part of the shared rig render. The Godox TL60 preview is that same render turned and framed so the tube fills the card. C01 and C03–C07 keep their existing camera previews. The sixteen NNC renders were regenerated from approved No Nonsense source
 `3cfdc6e1c76872336cc217237e29834af834e342` on 6 November 2026, on the
 light Equipment Lab stage. The manifest records each source file hash. The camera bench captures are
 cropped from viewer screenshots and still show a viewer label.

@@ -1,5 +1,13 @@
 # Changelog
 
+## November 30, 2026. Equipment Lab library loading
+
+- An entry without a native model shows its preview and an Open model viewer button that says it opens in a new tab.
+- A deep link scrolls the selected card into the Equipment library list.
+- I01 and I02 have previews. R01–R13 each use their own crop of the rig render, and the Godox TL60 preview is framed on the tube. Camera entries keep their existing previews.
+- On a phone the Equipment Lab results scroll with the page.
+- Offline cache generation is `v20261130-equipment-lab-library`.
+
 ## November 30, 2026. Offline guide icons and homepage tap target
 
 - The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.
