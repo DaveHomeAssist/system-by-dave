@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. AV by Dave teleprompter reader
+
+- Add a noindex script reader at avbydave.com/teleprompter/. It loads the demo episode, scrolls white text on black with a reading line, and keeps a pasted script in this browser.
+- The registry tool at teleprompter.html is unchanged, including its saved scripts.
+
 ## November 30, 2026. Offline guide icons and homepage tap target
 
 - The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.

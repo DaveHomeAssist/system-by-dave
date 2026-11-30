@@ -81,6 +81,7 @@ const REQUIRED_SKIP_LINKS = new Map([
   ['noteforge/index.html', 'app'],
   ['prompts/index.html', 'prompt-library'],
   ['teleprompter.html', 'teleprompter-workspace'],
+  ['teleprompter/index.html', 'teleprompter-workspace'],
   ['thephilly/index.html', 'stage'],
   ['rehearsal-capture/index.html', 'rehearsal-capture-workspace']
 ]);
