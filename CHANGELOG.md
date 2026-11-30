@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. AV console first-visit card on phones
+
+- On a short landscape screen the first-visit card sits below the overlaid header, so it no longer covers the title, menu or workspace switcher.
+- On phone widths the card starts collapsed. "New to AV by Dave?" opens it, Hide closes it again, and Dismiss still remembers the visit.
+
 ## November 30, 2026. Rehearsal Capture phone header
 
 - The published page no longer requests `catalog.json` or `source/config.json`.
