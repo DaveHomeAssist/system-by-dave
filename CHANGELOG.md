@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Ultra-wide reader centering
+
+- On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
+
 ## November 30, 2026. Homepage visual refresh
 
 - Give the homepage one colour per product line (AV green, Prompt Lab blue, Notion red) across card tops, tags, chips, stats and links, with a soft colour wash behind the hero. Copy is unchanged.
