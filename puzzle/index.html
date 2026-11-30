@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+MRcIxD8mqww08ugwgvlT+elm2jEHeT2U2LxJO3krXA='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K4rwrJJ35NL9L4yrbbz6RwSr/7b4w+5JbMDDETtIW+g='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -693,40 +693,40 @@ YEW|Evergreen with red cups surrounding its seeds
   var challengeGridDate = "2026-11-28";
   var challengeLayout = "#######CREW/#GOLD##HAVE/#AREA##OVEN/#SEAM##SENT/####ABSENT#/####GET####/#CAREER####/MERE##EVER#/IDEA##SAGA#/SAND##STOP#/TRAY#######";
   var challengeClues = `
-ABSENT|Unable to answer \u201CHere!\u201D|school
-AREA|Word before rug or code|maps
-ARENA|Field of combat, sporting or political|contests
-BEE|Spelling contest, or its buzzing namesake|nature/wildlife
-CAREER|Life\u2019s work, or to lurch wildly|work
-CEDAR|Wood that moths can\u2019t stand|nature/plants
-CHOSE|Settled on|judgment
-CREW|They pull together on the river|sports
-DAMAGE|The bill, jokingly: \u201CWhat\u2019s the ___?\u201D|money
-EGO|It can be bruised without being touched|psychology
-EVENT|Shot put or pole vault|sports
-EVER|Word between \u201Chappily\u201D and \u201Cafter\u201D|stories
-GAS|It\u2019s stepped on to speed up|transport
-GET|Catch, as a joke or a cold|speech
-GOLD|Standard that money left behind|mining
-HAVE|Partner of hold, at the altar|gatherings
-IDEA|It may be bright or half-baked|psychology
-LEA|Meadow, in verse|nature/outdoors
-MERE|Nothing more than, or a lake in an old poem|water
-MIST|Fog\u2019s thinner cousin|water weather
-ORE|Miner\u2019s haul, bound for the smelter|mining
-OVEN|Proverbial place for a bun|food
-RAP|Sharp knock, or what a sheet may list|law
-RAVEN|Poe\u2019s one-word visitor|literature
-READY|Primed and waiting|readiness
-SAGA|Tale too long for one sitting|stories-long
-SAND|Take the edge off, in the woodshop|tools
-SEAM|It may split under pressure, in a mine or in your pants|mining
-SENT|In the outbox no more|mail
-STOP|Telegram\u2019s period|mail-old
-STRESS|Emphasis, or what a deadline brings|work
-TRAY|Waiter\u2019s balancing act|food-service
-VAT|Where grapes are stomped, or a British sales tax|money-tax
-WENT|Left|movement
+ABSENT|On the roll and off the premises|school
+AREA|What a perimeter keeps to itself|maps
+ARENA|Venue whose floor might hold a ring or a rink|contests
+BEE|Worker with a collection route and no paycheck?|nature/wildlife
+CAREER|Rush headlong, as down a steep hill|work
+CEDAR|Closet lining with a second job in pest control|nature/plants
+CHOSE|Made the call with two good options left|judgment
+CREW|People who go forward by facing backward|sports
+DAMAGE|It gets assessed after a crash or asked for after dinner|money
+EGO|What swells when the applause goes to your head|psychology
+EVENT|One tenth of a decathlon|sports
+EVER|Word that makes \u2018best\u2019 a bigger claim|stories
+GAS|What you give it to make the speedometer needle climb|transport
+GET|Follow, as a bit of reasoning|speech
+GOLD|What second place can see from one step down|mining
+HAVE|Entertain at home, with \u2018over\u2019|gatherings
+IDEA|What a cartoonist can draw with a filament|psychology
+LEA|Pasture a poet can fit into a single beat|nature/outdoors
+MERE|Word that gives a technicality less weight|water
+MIST|What a spray bottle can make without a cloud|water weather
+ORE|Rock whose value has to be extracted|mining
+OVEN|Where proofed dough gets its crust|food
+RAP|Something to beat in court, informally|law
+RAVEN|Literary visitor with a one-word vocabulary|literature
+READY|What \u2018stand by\u2019 asks you to be|readiness
+SAGA|Story that can take generations to finish|stories-long
+SAND|What you might do between coats|tools
+SEAM|It can be worked underground, but it isn\u2019t a shift|mining
+SENT|Where correspondence stays once it goes|mail
+STOP|A dot on a transit map, perhaps|mail-old
+STRESS|What shifts when a REcord becomes something you reCORD|work
+TRAY|Part of a printer you pull out to feed it|food-service
+VAT|What an industrial dye job can be done in|money-tax
+WENT|What the guest who said \u2018I\u2019m off\u2019 did|movement
 `.trim();
   var november27Edition = starterEditions.length;
   var monthlyStart = november27Edition + 1;
@@ -1520,7 +1520,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     text("day-caption", `${challenge ? "CHALLENGE" : firstGrid ? "FIRST GRID" : value === today ? "TODAY" : "ARCHIVE"} \xB7 ${formatSize(puzzle.size)}`);
     text("day-label", dateFormat.format(/* @__PURE__ */ new Date(`${day}T12:00:00Z`)));
     updateDateArrows();
-    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : challenge ? "Challenge grid: longer answers, trickier clues. The center word is planted." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
+    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
     buildTiles();
     fillClues();
     update();
