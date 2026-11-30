@@ -141,6 +141,11 @@ function verifyData() {
   const index = readJson('data/gear/index.json');
   if (!index || !Array.isArray(index.entries)) return fail('Gear Reference index has no entries array.');
   if (/\bfmp\b|housevideo\.app|freedom mortgage/i.test(JSON.stringify(index))) fail('Public index exposes workspace content.');
+  const page = read('gear-reference.html');
+  if (/\bfmp\b|housevideo\.app|freedom mortgage|fmp-evidence|FMP rig|kept-with-fmp|fmpEvidence|hv-fmp/i.test(page)) {
+    fail('Gear Reference page ships internal strings. Keep that check in this script.');
+  }
+  if (/frame-src\s+https:\/\/housevideo\.app/.test(page)) fail('Gear Reference CSP still allows a housevideo.app frame.');
   const ids = new Set();
   index.entries.forEach((entry) => {
     if (!entry.id || ids.has(entry.id)) fail('Gear Reference index has a missing or duplicate id.');
