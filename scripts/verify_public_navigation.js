@@ -290,7 +290,8 @@ function verifyNavigationContract() {
     // Pages also published on another domain (scripts/domain-sites.json) name
     // their systembydave.com destinations absolutely.
     ['/tools.html', '/av/', '/notion.html', '/prompt-lab.html', '/profile/'].forEach((href) => {
-      if (!source.includes(`href="${href}"`) && !source.includes(`href="${SITE_ORIGIN}${href}"`)) fail(`${file} is missing global destination ${href}.`);
+      const direct = href === '/av/' && source.includes('href="https://avbydave.com/av/"');
+      if (!direct && !source.includes(`href="${href}"`) && !source.includes(`href="${SITE_ORIGIN}${href}"`)) fail(`${file} is missing global destination ${href}.`);
     });
     if (active === 'Home') {
       if (!source.includes('<a class="sbd-site-brand" href="/" aria-current="page">')) fail(`${file} does not mark Home current.`);

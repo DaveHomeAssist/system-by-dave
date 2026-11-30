@@ -10,11 +10,11 @@
   --ok: var(--state-done); --fix: var(--state-blocked); --q: var(--state-active);
 }
 html, body { font-family: var(--font-sans); }
-.brand h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
-.brand h1 a { color: inherit; }
+.brand h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; display: flex; align-items: center; min-width: 0; overflow: hidden; }
+.brand h1 a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; flex: 0 0 auto; }
 .brand h1 a.avd-crumb-home { color: var(--ink); }
 .brand h1 a.avd-crumb-parent { color: var(--ink-muted); font-weight: 600; }
-.brand h1 .avd-crumb-current { color: var(--ink); }
+.brand h1 .avd-crumb-current { color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 code, kbd { font-family: var(--font-mono); }
 .btn.primary { background: var(--tape); color: var(--on-tape); border-color: var(--tape); }
 .btn.primary:hover { background: var(--action-hover); border-color: var(--action-hover); color: var(--on-tape); }

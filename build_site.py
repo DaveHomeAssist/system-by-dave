@@ -267,7 +267,7 @@ def page_shell(current_path: str, title: str, description: str, body: str) -> st
 {site_return}
           <header class="site-header">
             <div class="shell header-inner">
-              <a class="brand" href="{index_href}" aria-label="Davai overview">
+              <a class="brand" href="{index_href}">
                 <span class="brand-mark" aria-hidden="true">D</span>
                 <span>
                   <strong>systembydave.com</strong>

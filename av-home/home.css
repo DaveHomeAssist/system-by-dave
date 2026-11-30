@@ -116,9 +116,10 @@ html.avd-locked[data-hp-tab="brief"] #brief { display: grid; }
 /* Phones: one column. The header links fold away (the section rail stays),
    and the one action moves to the bar at the bottom. */
 @media (max-width: 720px) {
-  .hp-shell .avd-site-header { min-height: 52px; padding: var(--space-1) var(--space-4); gap: var(--space-3); row-gap: 0; }
-  .hp-shell .avd-site-header__nav { display: flex; justify-content: space-between; margin: 0 calc(var(--space-2) * -1); }
-  .hp-shell .avd-site-header__link { padding: 0 var(--space-2); }
+  .hp-shell .avd-site-header { height: auto; min-height: 52px; padding: var(--space-1) var(--space-4); gap: var(--space-3); row-gap: 0; padding-left: max(var(--space-4), env(safe-area-inset-left)); padding-right: max(var(--space-4), env(safe-area-inset-right)); }
+  .hp-shell .avd-site-header__nav { display: flex; flex-wrap: wrap; justify-content: flex-start; align-content: center; max-width: 100%; min-width: 0; margin: 0; }
+  .hp-shell .avd-site-header__link { padding: 0 var(--space-2); letter-spacing: 0.04em; }
+  .hp-shell .avd-shell__actionbar { padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
   .hp-wide-only, .hp-wide-cell, .hp-tools__note, .hp-fit .avd-panel__head, .hp-brief__send, .hp-panel-foot { display: none; }
   .hp-split, .hp-split--even { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: var(--space-4); }
   .hp-fit, .hp-lines { align-self: start; }

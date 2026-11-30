@@ -257,7 +257,7 @@ html[data-sbd-embed="panel"] .sbd-site-header {
   .sbd-section-nav a {
     min-width: 0;
     padding: 0 4px;
-    font-size: 10px;
+    font-size: 12px;
     white-space: normal;
     text-align: center;
   }
@@ -283,6 +283,17 @@ html[data-sbd-embed="panel"] .sbd-site-header {
 
   .sbd-public-nav[data-shift="up"] {
     bottom: max(112px, calc(112px + env(safe-area-inset-bottom)));
+  }
+}
+
+button:disabled,
+[aria-disabled="true"] { cursor: not-allowed; }
+select { cursor: pointer; }
+
+/* iOS Safari zooms the page when a focused field is under 16px. */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: max(16px, 1em) !important;
   }
 }
 

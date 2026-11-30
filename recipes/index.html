@@ -21,7 +21,9 @@
   <style>
     body { display: flex; flex-direction: column; min-height: 0; height: 100dvh; margin: 0; }
     .recipe-top { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; padding: 4px clamp(8px, 2vw, 24px); border-bottom: 1px solid currentColor; }
-    .recipe-top .sbd-site-return { position: static; margin: 0; padding: 0; }
+    .recipe-top .sbd-site-return { position: static; margin: 0; padding: 0; width: auto; max-width: 100%; min-width: 0; flex: 1 1 auto; }
+    .recipe-top .sbd-site-return__current { min-width: 0; overflow: visible; white-space: normal; }
+    iframe:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
     .recipe-top a { display: inline-flex; align-items: center; min-height: 44px; }
     .recipe-full { font-weight: 700; padding-inline: .5rem; }
     .recipe-main { flex: 1; width: 100%; min-height: 0; display: flex; }

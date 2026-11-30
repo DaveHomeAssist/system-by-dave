@@ -66,15 +66,27 @@
     try { history.replaceState(null, '', location.pathname); } catch (error) {}
   }
 
+  var settled = false;
+  function showMissing() {
+    var checking = document.getElementById('ty-checking');
+    if (checking) checking.hidden = true;
+    document.getElementById('ty-missing').hidden = false;
+    document.documentElement.setAttribute('data-kit-link', 'unregistered');
+  }
+  // If the hash check never finishes, say so instead of leaving "Checking…".
+  var giveUp = window.setTimeout(function () { if (!settled) showMissing(); }, 4000);
+
   // A link in the address is tried first; an unregistered one never hides a
   // registered link this tab already holds.
   registered(fromQuery).then(function (ok) {
     if (ok) return fromQuery;
     return registered(kept).then(function (stillOk) { return stillOk ? kept : null; });
   }).then(function (link) {
+    settled = true;
+    window.clearTimeout(giveUp);
     if (!link) {
       try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(PAID); } catch (error) {}
-      document.documentElement.setAttribute('data-kit-link', 'unregistered');
+      showMissing();
       return;
     }
     // Only say the payment went through when Stripe's redirect brought the
@@ -86,6 +98,8 @@
       sessionStorage.setItem(KEY, link);
       if (paid) sessionStorage.setItem(PAID, '1');
     } catch (error) {}
+    var checking = document.getElementById('ty-checking');
+    if (checking) checking.hidden = true;
     document.getElementById('ty-download').href = link;
     document.getElementById('ty-ready').hidden = false;
     document.getElementById('ty-missing').hidden = true;
@@ -95,7 +109,8 @@
     }
     document.documentElement.setAttribute('data-kit-link', 'registered');
   }).catch(function () {
-    // Anything unexpected keeps the safe default: the "email me" card.
-    document.documentElement.setAttribute('data-kit-link', 'unregistered');
+    settled = true;
+    window.clearTimeout(giveUp);
+    showMissing();
   });
 })();

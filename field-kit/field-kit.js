@@ -1,10 +1,12 @@
 /* Field Kit page (docs/launch/checkout.md).
-   Checkout stays disabled until fieldKit.checkoutOpen is true, AND
-   fieldKit.checkout names a provider and a valid link on that provider's site
-   (js/sbd-checkout.js), AND no block is still marked data-dave-placeholder,
-   AND fieldKit.priceLabel is a real price. checkoutOpen is the switch: false
-   leaves "Checkout opens soon" in place and does not point the Buy button at
-   the Payment Link. Events go to the no-op dispatcher (js/sbd-events.js). */
+   The committed page shows the live $12 Buy link so a no-JS visit and a link
+   preview match checkout. field-kit.js still closes that button unless
+   fieldKit.checkoutOpen is true, AND fieldKit.checkout names a provider and a
+   valid link on that provider's site (js/sbd-checkout.js), AND no block is
+   still marked data-dave-placeholder, AND fieldKit.priceLabel is a real price.
+   checkoutOpen false puts "Checkout opens soon" back and does not leave the
+   Buy button pointed at a Payment Link. Events go to the no-op dispatcher
+   (js/sbd-events.js). */
 (function () {
   'use strict';
   var cfg = (window.SBD_LAUNCH && window.SBD_LAUNCH.fieldKit) || {};
@@ -30,21 +32,30 @@
   var buy = document.getElementById('kit-buy');
   var off = document.getElementById('kit-buy-disabled');
   var note = document.getElementById('kit-buy-note');
-  // The one switch. false keeps the static "Checkout opens soon" state and
-  // never writes the Payment Link onto the Buy button.
-  if (cfg.checkoutOpen !== true || !checkout || !buy) return;
-  if (!priceSet) {
-    if (window.console) console.warn('Field Kit checkout is configured but the price is still a placeholder; checkout stays closed.');
-    return;
+  var status = document.getElementById('kit-status');
+  var closedNote = 'Want it when it\'s ready? Email <a href="mailto:avbydave@gmail.com?subject=Field%20Kit">avbydave@gmail.com</a>.';
+  function showClosed() {
+    if (buy) {
+      buy.hidden = true;
+      buy.removeAttribute('target');
+      buy.href = '#';
+    }
+    if (off) off.hidden = false;
+    if (status) status.hidden = false;
+    if (note) note.innerHTML = closedNote;
   }
-  if (placeholders) {
-    if (window.console) console.warn('Field Kit checkout is configured but ' + placeholders + ' [DAVE] placeholder(s) remain; checkout stays closed.');
+  // The one switch. false (or a placeholder price, a bad link, or a leftover
+  // [DAVE] block) puts the closed state back, including over the committed
+  // open Buy link, and never leaves a Payment Link on the button.
+  if (cfg.checkoutOpen !== true || !checkout || !buy || !priceSet || placeholders) {
+    if (cfg.checkoutOpen === true && buy && !priceSet && window.console) console.warn('Field Kit checkout is configured but the price is still a placeholder; checkout stays closed.');
+    if (cfg.checkoutOpen === true && buy && placeholders && window.console) console.warn('Field Kit checkout is configured but ' + placeholders + ' [DAVE] placeholder(s) remain; checkout stays closed.');
+    showClosed();
     return;
   }
   buy.href = checkout.url;
   buy.hidden = false;
   if (off) off.hidden = true;
-  var status = document.getElementById('kit-status');
   if (status) status.hidden = true;
   if (note) note.textContent = 'Secure checkout by ' + checkout.label + '. Your download link appears right after payment.';
   buy.addEventListener('click', function () { events.track('kit_click', { placement: 'field-kit', provider: checkout.provider }); });

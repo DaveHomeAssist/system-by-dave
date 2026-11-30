@@ -302,11 +302,11 @@ function assertPageContracts(registry) {
   ['./av/?app=show-control', './av/'].forEach((url) => {
     if (!shortcutUrls.includes(url)) fail(`PWA manifest is missing shortcut ${url}.`);
   });
-  if (!index.includes('href="av/"') || !/Open AV by Dave/.test(index)) {
+  if (!/href="(?:https:\/\/avbydave\.com\/)?av\/"/.test(index) || !/Open AV by Dave/.test(index)) {
     fail('Homepage is missing the AV by Dave console doorway.');
   }
   if (/av-suite\.html\?entry=/.test(index + tools)) fail('Public copy still links the retired Toolbox or Show Console doorways.');
-  if (!/<a class="tool-card"[^>]*\shref="av\/"[^>]*>[\s\S]*?<h2>AV by Dave<\/h2>/.test(tools)) {
+  if (!/<a class="tool-card"[^>]*\shref="(?:https:\/\/avbydave\.com\/)?av\/"[^>]*>[\s\S]*?<h2>AV by Dave<\/h2>/.test(tools)) {
     fail('Tools directory is missing the AV by Dave console entry.');
   }
   // Tools directory cards for registry tools carry the registry id and its navigation department.
@@ -317,7 +317,8 @@ function assertPageContracts(registry) {
     badge: match[2]
   }));
   toolCards.forEach((card) => {
-    const tool = registry.tools.find((candidate) => candidate.href === card.href);
+    const route = String(card.href || '').replace(/^https:\/\/(?:avbydave\.com|housevideo\.app)\//, '');
+    const tool = registry.tools.find((candidate) => candidate.href === route);
     if (!tool) {
       if (card.registryId) fail(`Tools card ${card.href} names registry id ${card.registryId} but is not a registry route.`);
       return;

@@ -98,6 +98,7 @@
   .code-block { margin: 24px 0 28px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: var(--manual-code); box-shadow: var(--shadow-md); }
   .code-head { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 14px 0 18px; border-bottom: 1px solid rgba(255,255,255,0.09); color: #b9b7af; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; }
   .copy-code { min-width: 62px; min-height: 28px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #e7e4dd; font: inherit; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   .copy-code:hover { border-color: #e7e4dd; }
   .code-block pre { max-width: 100%; padding: 20px; overflow-x: auto; color: #ece9e1; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; tab-size: 2; }
   .code-block code { padding: 0; background: none; color: inherit; font-size: inherit; overflow-wrap: normal; }
@@ -195,7 +196,7 @@
   </nav>
 </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="manual-hero" aria-labelledby="manual-title">
       <div class="container">
         <div class="manual-hero-grid">
@@ -232,6 +233,7 @@
           <div class="manual-tools">
             <button type="button" class="manual-action" id="printManual">Print</button>
             <button type="button" class="manual-action" id="copyLink">Copy link</button>
+            <span class="sr-only" id="copy-status" role="status"></span>
           </div>
         </nav>
       </aside>
@@ -379,7 +381,8 @@ sudo tailscale up --advertise-tags=tag:server --force-reauth</code></pre></div><
       var value = target ? target.innerText : '';
       navigator.clipboard.writeText(value).then(function () {
         button.textContent = 'Copied';
-        window.setTimeout(function () { button.textContent = 'Copy'; }, 1400);
+        var status = document.getElementById('copy-status'); if (status) status.textContent = 'Copied';
+        window.setTimeout(function () { button.textContent = 'Copy'; if (status) status.textContent = ''; }, 1400);
       }).catch(function () {
         button.textContent = 'Select';
         if (target) {
@@ -398,7 +401,8 @@ sudo tailscale up --advertise-tags=tag:server --force-reauth</code></pre></div><
     var button = this;
     navigator.clipboard.writeText(window.location.href).then(function () {
       button.textContent = 'Copied';
-      window.setTimeout(function () { button.textContent = 'Copy link'; }, 1400);
+      var status = document.getElementById('copy-status'); if (status) status.textContent = 'Link copied';
+      window.setTimeout(function () { button.textContent = 'Copy link'; if (status) status.textContent = ''; }, 1400);
     }).catch(function () {
       button.textContent = 'Use address bar';
       window.setTimeout(function () { button.textContent = 'Copy link'; }, 1800);

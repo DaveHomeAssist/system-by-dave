@@ -1,5 +1,15 @@
 # Changelog
 
+## November 30, 2026. Phone chrome, Field Kit checkout state, and scorecard import
+
+- Teleprompter "Hide controls" and Show Timer Stage View hide the fixed tool bar, so a tap there no longer leaves the page. On a phone the bar is a Tools button instead of a four-link strip.
+- The avbydave.com home header wraps Blog, Console, Throwline and PixelForge so PixelForge is not cut off on a phone.
+- The Field Kit page shows the live $12 Buy link without JavaScript. The AV by Dave tools list marks Field Kit Live. Turning `checkoutOpen` off still closes the button.
+- systembydave.com home and tools send AV and House Video links straight to avbydave.com and housevideo.app.
+- A scorecard file can no longer run script from an imported note, total or lineup position.
+- Form fields on a phone stay at least 16px, so iOS does not zoom the page on focus. Scorecard toolbar buttons are large enough to tap.
+- The Field Kit page paints the open $12 checkout, and the download page says it is checking the link before it says the link is missing. The resume stays visible in print and without JavaScript. A saved theme is applied before the first paint on Equipment Lab, the demos, the blog and Notion Agents. PixelForge no longer greets every visitor by name.
+
 ## November 28, 2026. Cross-Pollinate solve timer
 
 - Cross-Pollinate now times each solve and shows it at the finish, as in "Garden complete in 6:42!". It counts active solving: a pause longer than a minute counts as one minute.
