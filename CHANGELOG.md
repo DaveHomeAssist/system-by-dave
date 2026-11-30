@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Public equipment labels
+
+- The AV rail handoff that opens housevideo.app is labeled Video operations. Its id, destination and hidden All-apps treatment stay.
+- Equipment catalog rows no longer name private repositories or Ion Workbench Site. Gear Reference no longer ships that internal copy check, the unused evidence chip, or a frame of housevideo.app. The check remains in `scripts/verify_gear_reference.js`.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
