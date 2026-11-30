@@ -47,8 +47,17 @@
     var main = document.getElementById('main');
     var links = Array.prototype.slice.call(document.querySelectorAll('.hp-tabs .avd-tab'));
     var toggle = document.getElementById('themeToggle');
-    var barAction = document.getElementById('barAction');
+    var briefBar = document.getElementById('briefActionBar');
     var briefSend = document.getElementById('briefSend');
+
+    if (briefBar && briefSend) {
+      var dockedBrief = briefSend.cloneNode(true);
+      dockedBrief.removeAttribute('id');
+      dockedBrief.classList.remove('hp-brief__send');
+      dockedBrief.classList.add('avd-btn--block');
+      briefBar.appendChild(dockedBrief);
+      root.classList.add('hp-brief-action-ready');
+    }
 
     function showTab(id, moveFocus) {
       root.setAttribute('data-hp-tab', id);
@@ -56,8 +65,6 @@
         if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       });
-      /* On the Brief screen the phone action bar sends the brief; elsewhere it opens that screen. */
-      if (barAction && briefSend) barAction.setAttribute('href', id === 'brief' ? briefSend.getAttribute('href') : '#brief');
       if (main) main.scrollTop = 0;
       window.scrollTo(0, 0);
       if (moveFocus) {

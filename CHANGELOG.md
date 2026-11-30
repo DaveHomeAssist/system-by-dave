@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. AV by Dave tools and contact
+
+- Group homepage tools by job and keep their descriptions readable on phones. Add direct links to published tools and Signal Lab, plus the AV directory.
+- Keep one primary email action in Brief and fit all four site links in the phone header.
+
 ## November 28, 2026. Cross-Pollinate solve timer
 
 - Cross-Pollinate now times each solve and shows it at the finish, as in "Garden complete in 6:42!". It counts active solving: a pause longer than a minute counts as one minute.
