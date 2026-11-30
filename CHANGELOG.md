@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Phone chips keep Home and AV by Dave in view
+
+- On a phone the tool bar still collapses department links behind Tools, and Home and AV by Dave stay beside that button. The LED wall keeps its own bar.
+- Home status chips, the Tools button and the small header and tag chips are at least 44px, stay on one line, and keep a visible focus ring at 320, 360 and 390px wide.
+
 ## November 30, 2026. Phone chrome, Field Kit checkout state, and scorecard import
 
 - Teleprompter "Hide controls" and Show Timer Stage View hide the fixed tool bar, so a tap there no longer leaves the page. On a phone the bar is a Tools button instead of a four-link strip.
