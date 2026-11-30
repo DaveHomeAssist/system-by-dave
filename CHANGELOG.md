@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Phone Apps sheet scrolls every tile
+
+- The phone Apps sheet lists every tile in a scrolling sheet, with search on its own row. App names wrap on spaces, so AV Calculator no longer breaks mid-word.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
