@@ -1,5 +1,11 @@
 # Changelog
 
+## November 30, 2026. AV by Dave page polish
+
+- avbydave.com tool pages that still said System by Dave in og:site_name now say AV by Dave, including the staged blog. systembydave.com-only pages are unchanged.
+- The PlotForge handoff title is PlotForge | AV by Dave.
+- Homepage footer links and the PlotForge header and action links are at least 44px tall.
+
 ## November 30, 2026. Ultra-wide reader centering
 
 - On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
