@@ -1,0 +1,18 @@
+{
+  "revision": "0.11",
+  "layout_source": "ion-dimensioned-plan.png",
+  "photo_sources": [
+    "ion-keypad-photo.jpg",
+    "ion-encoder-photo.jpg"
+  ],
+  "claims": {
+    "control_positions": "Traced from drawing; approximate, not measured CAD",
+    "key_labels": "Shift and Tab retained; supported by supplied console photographs",
+    "encoders": "Dish and offset finger grip approximated from photographs",
+    "rear_housing": "Approximate enclosure and connector geometry. Rear I/O arrangement follows Eos 2.9.1 manual printed page 12, dual Ethernet / DisplayPort layout.",
+    "fader_caps": "Retained from intact reference; supplied sale unit lacks caps",
+    "venue_revision": "Not established by sale photographs",
+    "rear_ports": "Manual reference configuration, not a verified venue revision. Audio sockets are reserved; no enabled audio workflow claimed. Pin geometry is illustrative, not a wiring diagram."
+  },
+  "rear_source": "geography.png"
+}

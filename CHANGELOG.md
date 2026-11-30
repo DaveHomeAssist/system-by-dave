@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Self-hosted Ion viewer
+
+- The Ion Workbench viewer, including the camera rig and SmartFade (`?gear=smartfade1248`), is published at `/equipment-lab/viewers/ion/` on avbydave.com.
+- Equipment Lab, Box Lens, and the AV console gear panels open that same-origin viewer. The retired external host is no longer requested.
+
 ## November 30, 2026. Offline guide icons and homepage tap target
 
 - The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.

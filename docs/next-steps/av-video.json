@@ -924,7 +924,7 @@
     "scope": "Standalone camera inspection reference requested directly by Dave; existing Stream/Record and other product gates remain unchanged.",
     "sourceBrief": "docs/boxlens.md",
     "route": "https://avbydave.com/boxlens/",
-    "viewer": "https://ion-workbench.davein4k.chatgpt.site/camera/",
+    "viewer": "https://avbydave.com/equipment-lab/viewers/ion/camera/",
     "viewerSource": "9a7620ac8f6da3a67a318025f5343164746ae9b0",
     "state": "Merged in PR #363; current publication and live-acceptance evidence is maintained in its release receipt.",
     "verification": "Dominic Chromium: five embedded viewports, 23 controls, selection, back-focus/F.f lock, balance reset, head views, both themes and no root overflow. Very short phone viewport shows direct-viewer recovery. Host navigation/copy/indexing/domain staging and deterministic sitemap pass.",

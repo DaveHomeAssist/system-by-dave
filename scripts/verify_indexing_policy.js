@@ -102,7 +102,9 @@ const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // The public Recipe Journal mirror is intentionally outside the sitemap.
 // The six temporary Retreat Series preview pages are direct access only.
 // Cross-Pollinate adds one direct-link playtest route at /puzzle/.
-const expectedUnlisted = fieldKitListed ? 235 : 236;
+// The self-hosted Ion viewer adds four noindex pages under equipment-lab/viewers/ion/
+// (workbench, camera rig, panel preview, and the Cartoni checklist).
+const expectedUnlisted = fieldKitListed ? 239 : 240;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;
