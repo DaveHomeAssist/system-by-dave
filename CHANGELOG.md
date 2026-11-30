@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. AV by Dave console walkthrough
+
+- Add a short recording of Signal Flow and Lighting Fixtures in the same console workspace.
+
 ## November 30, 2026. AV by Dave tools and contact
 
 - Group homepage tools by job and keep their descriptions readable on phones. Add direct links to published tools and Signal Lab, plus the AV directory.
