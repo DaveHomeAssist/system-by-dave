@@ -49,6 +49,7 @@
     var toggle = document.getElementById('themeToggle');
     var briefBar = document.getElementById('briefActionBar');
     var briefSend = document.getElementById('briefSend');
+    var consoleDemo = document.getElementById('consoleDemo');
 
     if (briefBar && briefSend) {
       var dockedBrief = briefSend.cloneNode(true);
@@ -60,6 +61,7 @@
     }
 
     function showTab(id, moveFocus) {
+      if (id !== 'console' && consoleDemo) consoleDemo.pause();
       root.setAttribute('data-hp-tab', id);
       links.forEach(function (link) {
         if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');
