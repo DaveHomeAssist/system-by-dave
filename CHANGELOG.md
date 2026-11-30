@@ -1,5 +1,11 @@
 # Changelog
 
+## November 30, 2026. System by Dave studio refresh
+
+- Give the homepage a studio introduction, direct AV by Dave navigation, product cards, and recent releases.
+- Keep Tools search and category links while surfacing card descriptions, Throwline, and the early Rehearsal Capture viewer.
+- Give the Notion overview dedicated agent and widget tabs, shared visual styles, and the saved light or dark preference.
+
 ## November 30, 2026. Offline guide icons and homepage tap target
 
 - The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.

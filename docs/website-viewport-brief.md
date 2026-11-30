@@ -22,3 +22,22 @@ Acceptance: light/dark, 1440×900, 375×812, 680 breakpoint, 844×390,
 page, keyboard focus, contact links, history, theme persistence, print expansion,
 no-script fallback and console errors on Dominic. Automated browser coverage is
 not physical-device or Dave's final product acceptance.
+
+## Studio refresh, November 2026
+
+Visitors should be able to recognize System by Dave as Dave Robertson's
+independent software studio and reach its public products in one or two clicks.
+The homepage introduces the studio, shows the product lines and links to recent
+work. Its AV links go to the AV by Dave site, while the console retains its own
+URL. The directory keeps the existing search and category state, presents
+descriptions alongside the illustrated cards, and includes missing public AV
+tools with established destinations. The Notion overview keeps its product
+links and explains setup in plain language.
+
+Preserve the static Pages pipeline, reader, artwork, public URLs, fragments,
+filter query and category state, and saved theme. Application data, private
+products, infrastructure and unrelated product pages are outside this pass.
+Accept when direct destinations and metadata resolve, images load, filters and
+history work, keyboard and theme controls remain usable, and the three pages
+fit their responsive shells. Source checks, the Pages pipeline and published
+browser readback are separate release evidence.
