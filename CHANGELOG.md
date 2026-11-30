@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. AV console rail at short window heights
+
+- Show tools, Reference and Learn stay open when the window is 800px tall or shorter. The left rail scrolls to them instead of collapsing those groups into strips that cannot be opened. Taller windows keep the same rail.
+- Resizing across that height rebuilds the rail and keeps its scroll position.
+
 ## November 28, 2026. Cross-Pollinate solve timer
 
 - Cross-Pollinate now times each solve and shows it at the finish, as in "Garden complete in 6:42!". It counts active solving: a pause longer than a minute counts as one minute.

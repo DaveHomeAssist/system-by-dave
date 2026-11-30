@@ -196,7 +196,7 @@
 .sbd-rail__search-results{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
 .sbd-rail__search-hit{min-height:44px;text-align:left;background:transparent}
 .sbd-rail__heading,.sbd-rail__section>summary{margin:10px 8px 4px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--av-muted,#6d645c)}
-.sbd-rail__section{display:flex;flex-direction:column;gap:2px}
+.sbd-rail__section{display:flex;flex:0 0 auto;flex-direction:column;gap:2px;min-height:44px}
 .sbd-rail__blurb{display:block;color:var(--av-muted,#6d645c);font-size:11px;font-weight:400;letter-spacing:0;text-transform:none}
 .sbd-rail__badge{margin-left:auto;font-size:9px;letter-spacing:.04em}
 .sbd-rail__entry--featured{background:color-mix(in srgb,var(--av-accent,#e48a4c) 14%,transparent)}
