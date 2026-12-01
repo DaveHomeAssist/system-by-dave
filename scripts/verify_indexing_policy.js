@@ -41,6 +41,16 @@ function refreshTarget(source) {
   return match ? match[1] : '';
 }
 
+const domainConfig = JSON.parse(read('scripts/domain-sites.json'));
+for (const site of domainConfig.sites) {
+  for (const redirect of site.redirects || []) {
+    const route = `/${String(redirect.path || '').replace(/^\/+/, '')}`;
+    const xml = siteSitemap(site.id);
+    const listed = `<loc>https://${site.domain}${route}</loc>`;
+    if (xml.includes(listed)) fail(`${listed} is a noindex redirect and must stay out of the sitemap.`);
+  }
+}
+
 const sitemap = read('sitemap.xml');
 const sitemapRoutes = new Set(
   Array.from(sitemap.matchAll(/<loc>https:\/\/systembydave\.com([^<]*)<\/loc>/g), (match) => match[1] || '/')
@@ -102,7 +112,11 @@ const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // The public Recipe Journal mirror is intentionally outside the sitemap.
 // The six temporary Retreat Series preview pages are direct access only.
 // Cross-Pollinate adds one direct-link playtest route at /puzzle/.
-const expectedUnlisted = fieldKitListed ? 235 : 236;
+// The self-hosted Ion viewer adds four noindex pages under equipment-lab/viewers/ion/
+// (workbench, camera rig, panel preview, and the Cartoni checklist).
+// The noindex reader at teleprompter/ (avbydave.com/teleprompter/) adds one.
+// It stays out of both sitemaps. The registry tool remains teleprompter.html.
+const expectedUnlisted = fieldKitListed ? 240 : 241;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;

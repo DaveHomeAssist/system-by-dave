@@ -84,6 +84,7 @@ jobs:
           npm run test:fmp-hygiene
           npm run verify:domain-sites
           npm run test:camera-training-links
+          npm run test:teleprompter-remote
 
       - name: Verify Throwline release contract
         run: npm run verify:throwline
@@ -141,6 +142,11 @@ jobs:
 
       - name: Verify AV bounded workspaces
         run: npm run test:av-workspace
+
+      - name: Verify the teleprompter phone remote
+        run: |
+          npx playwright install --only-shell chromium
+          npm run probe:teleprompter-remote -- --no-sandbox
 
   site-runtimes:
     name: Throwline and Shader practice in a browser

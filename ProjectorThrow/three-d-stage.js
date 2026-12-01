@@ -59,6 +59,9 @@
  *   selectManipulationTarget(id), clearManipulationSelection()
  *   setDimensionAnnotations(items), setDimensionView(view)
  *   capturePng(options) / captureImage(options) -> Promise<Blob>
+ *   parseOrientation(value), isPortraitOrientation(value),
+ *   portraitRollRadians(value), uprightRasterSize(width, height, ori),
+ *   applyProjectorOrientation(group, ori)  — roll a body about its lens axis
  *
  * Additive composed events:
  *   stage-manipulation       { version, id, type, projectorId, obstacleId,
@@ -357,6 +360,49 @@
         '*'
       );
     } catch (e) {}
+  }
+
+
+  // Orientation helpers used by Stage 3D. Portrait-right is clockwise from
+  // behind the projector (chip-up lands on screen-right). The roll is about
+  // the throw / lens axis, not a width/height swap of the mesh.
+  const STAGE_ORIENTATIONS = Object.freeze(['landscape', 'portrait-left', 'portrait-right']);
+  function parseOrientation(value) {
+    return STAGE_ORIENTATIONS.includes(value) ? value : 'landscape';
+  }
+  function isPortraitOrientation(value) {
+    const ori = parseOrientation(value);
+    return ori === 'portrait-left' || ori === 'portrait-right';
+  }
+  function portraitRollRadians(value) {
+    const ori = parseOrientation(value);
+    if (ori === 'portrait-right') return -Math.PI / 2;
+    if (ori === 'portrait-left') return Math.PI / 2;
+    return 0;
+  }
+  function uprightRasterSize(width, height, value) {
+    const w = Number(width), h = Number(height);
+    if (!isPortraitOrientation(value) || !Number.isFinite(w) || !Number.isFinite(h)) {
+      return { width: w, height: h };
+    }
+    return w > h ? { width: h, height: w } : { width: w, height: h };
+  }
+  function applyProjectorOrientation(group, value, THREE) {
+    if (!group) return group;
+    const ori = parseOrientation(value);
+    const roll = portraitRollRadians(ori);
+    group.userData = group.userData || {};
+    group.userData.orientation = ori;
+    if (!roll || !THREE) return group;
+    const ly = Number(group.userData.lensY) || 0;
+    const localRoll = new THREE.Matrix4()
+      .makeTranslation(0, ly, 0)
+      .multiply(new THREE.Matrix4().makeRotationZ(roll))
+      .multiply(new THREE.Matrix4().makeTranslation(0, -ly, 0));
+    group.updateMatrix();
+    group.matrix.multiply(localRoll);
+    group.matrix.decompose(group.position, group.quaternion, group.scale);
+    return group;
   }
 
   class ThreeDStage extends HTMLElement {
@@ -745,6 +791,19 @@
       const p = object.getWorldPosition(new this._THREE.Vector3()).project(this._camera);
       const rect = this._renderer.domElement.getBoundingClientRect();
       return { x: rect.left + (p.x + 1) * rect.width / 2, y: rect.top + (1 - p.y) * rect.height / 2, visible: p.z >= -1 && p.z <= 1 };
+    }
+
+
+    parseOrientation(value) { return parseOrientation(value); }
+    isPortraitOrientation(value) { return isPortraitOrientation(value); }
+    portraitRollRadians(value) { return portraitRollRadians(value); }
+    uprightRasterSize(width, height, value) { return uprightRasterSize(width, height, value); }
+    /** Roll a projector group about its lens / throw axis to match `ori`.
+     *  Call after the group already faces the screen (rotation.y = Math.PI).
+     *  Does not swap mesh width and height. */
+    applyProjectorOrientation(group, value) {
+      if (!this._THREE) throw new Error('three-d-stage: not ready — await stage.ready first');
+      return applyProjectorOrientation(group, value, this._THREE);
     }
 
     /** Show (and own) the object. Replaces any previous object, enables
@@ -1731,5 +1790,12 @@
     }
   }
 
+  ThreeDStage.parseOrientation = parseOrientation;
+  ThreeDStage.isPortraitOrientation = isPortraitOrientation;
+  ThreeDStage.portraitRollRadians = portraitRollRadians;
+  ThreeDStage.uprightRasterSize = uprightRasterSize;
+  ThreeDStage.applyProjectorOrientation = function (group, value, THREE) {
+    return applyProjectorOrientation(group, value, THREE);
+  };
   customElements.define('three-d-stage', ThreeDStage);
 })();

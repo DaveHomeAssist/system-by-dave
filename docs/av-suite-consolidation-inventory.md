@@ -1,6 +1,6 @@
 # AV Suite consolidation source inventory
 
-Generated from `js/sbd-registry.js` version `v20261130-equipment-lab-r-family`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
+Generated from `js/sbd-registry.js` version `v20261201-pr680`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
 
 The feature text and declared keys come from the registry. Export, print, and keyboard columns identify only source-code signals in the route file. “Not found” does not prove absence; “Source signal” does not prove working behavior. Offline means the route is named by the registry manifest, not that every dependency is cached. Each behavior still needs browser and field-parity verification before a legacy route can be retired.
 
@@ -44,7 +44,7 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **Video Patch** — retired 2026-10-13; redirect stub into the video panels | `/video-patch.html` → `/av/?app=video` | https://avbydave.com | sbd.videoPatch.v1 (import once from the console) | — | — | — | not cached |
 | **Display Plan** — retired 2026-10-13; redirect stub into the video panels | `/display-plan.html` → `/av/?app=video` | https://avbydave.com | display-plan.v1 (import once from the console) | — | — | — | not cached |
 | **Projection Plan** — retired 2026-10-13; redirect stub into the video panels | `/projection-plan.html` → `/av/?app=video` | https://avbydave.com | sbd.projectionPlan.v1 (import once from the console) | — | — | — | not cached |
-| **Throwline** — Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff. | `/ProjectorThrow/` | https://avbydave.com | throwline:lenses:v2, throwline:jobs:v2, throwline:shift-profiles:v1, throwline:inventory:v1, throwline:show:v1, throwline:stage-scene:v1, throwline:stage-onboarding:v1, throwline:stage-units:v1, throwline:theme:v1 | Source signal | Source signal | Source signal | Named |
+| **Throwline** — Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff. | `/ProjectorThrow/` | https://avbydave.com | throwline:lenses:v2, throwline:jobs:v2, throwline:shift-profiles:v1, throwline:inventory:v1, throwline:show:v1, throwline:stage-scene:v1, throwline:stage-scene:v2, throwline:stage-onboarding:v1, throwline:stage-units:v1, throwline:theme:v1 | Source signal | Source signal | Source signal | Named |
 | **Lighting Patch** — retired 2026-10-13; redirect stub into the lighting panels | `/lighting-patch.html` → `/av/?app=lighting` | https://avbydave.com | lighting-patch.v1 (import once from the console) | — | — | — | not cached |
 | **Cable Plan** — retired 2026-10-13; redirect stub into the infrastructure panels | `/cable-plan.html` → `/av/?app=infrastructure` | https://avbydave.com | cable-plan.v1 (import once from the console) | — | — | — | not cached |
 | **RF Coordination** — retired 2026-10-13; redirect stub into the audio panels | `/rf-coordination.html` → `/av/?app=audio` | https://avbydave.com | rf-coordination.v1 (import once from the console) | — | — | — | not cached |
@@ -58,9 +58,9 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **Strike Plan** — retired 2026-10-13; redirect stub into the shop panels | `/strike-plan.html` → `/av/?app=shop` | https://avbydave.com | strike-plan.v1 (import once from the console) | — | — | — | not cached |
 | **AV Calculator** — Working calculation and summary panels with named field sets and configurable views. | `/av-calculator.html` | https://avbydave.com | avCalculator.v1, avCalculator.fieldSets.v1, avCalculator.views.v1, avCalculator.layout.v1 | Source signal | Not found | Not found | Named |
 | **LED Wall Calculator** — Cabinet-aware wall geometry, native raster, content fit, processor port, viewing, and power planning. | `/led-wall-calculator.html` | https://avbydave.com | avCalculator.ledProfiles.v1; working state in avCalculator.v1 (declared under av-calculator) | Source signal | Not found | Not found | Named |
-| **OnTrack** — DJ set intelligence — rekordbox library import, planned vs played sets, tags, and per-track debrief notes. | `/ontrack.html` | https://avbydave.com | ontrack_v1 | Source signal | Not found | Source signal | Named |
+| **OnTrack** — DJ set intelligence — rekordbox library import, planned vs played sets, tags, and per-track debrief notes. | `/ontrack.html` | https://avbydave.com | ontrack_v1 | Source signal | Source signal | Source signal | Named |
 
-**Count:** 53 registry tools (19 live, 34 retired redirect stubs); 83 declared local-storage keys.
+**Count:** 53 registry tools (19 live, 34 retired redirect stubs); 84 declared local-storage keys.
 
 ## Unresolved mapping and proof
 

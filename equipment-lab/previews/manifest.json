@@ -204,6 +204,24 @@
       "geometrySourceSha256": "ec9360e18a2adc17d558bb64b22ad2a261fcc1e45f355674d614bff1c2f54e86"
     },
     {
+      "file": "ion-classic.jpg",
+      "inventoryIds": [
+        "I01"
+      ],
+      "source": "Host stand-in on the Equipment Lab paper stage #e9eae0. This entry has no model render.",
+      "bytes": 11040,
+      "sha256": "9183ff85208eefac48afda3fa305f811c88221b58f7bde256902065f4d014fbe"
+    },
+    {
+      "file": "ion-fader-wing.jpg",
+      "inventoryIds": [
+        "I02"
+      ],
+      "source": "Host stand-in on the Equipment Lab paper stage #e9eae0. This entry has no model render.",
+      "bytes": 10595,
+      "sha256": "d3dfabb15bda77531787a3bf32d69c47e8e375af029b4c9e6cfcf5efb2d525c9"
+    },
+    {
       "file": "nnc-cdj-3000.jpg",
       "inventoryIds": [
         "N05"
@@ -328,9 +346,9 @@
       "inventoryIds": [
         "N15"
       ],
-      "source": "DaveHomeAssist/nononsensephilly@3cfdc6e1c76872336cc217237e29834af834e342, approved main; rendered on Dominic on 2026-11-06, light stage #e9eae0, grid hidden",
-      "bytes": 8045,
-      "sha256": "5571bfa66577c42a8ceb408e253be0ef87ea4824eebb5d507eeddc769dd773ab",
+      "source": "Reframed from the 2026-11-06 Godox TL60 render: the tube is turned horizontal and scaled so it fills the card instead of sitting as a thin vertical line. Same geometry source.",
+      "bytes": 5070,
+      "sha256": "904a793c6dac8ae94d1a7113b4fb934163d8099876d90cae0e638aeed66917d8",
       "geometrySourceSha256": "5ebe5349ccfb62acd9a7e39f395381386c221222f5cec9e52c6f0b58cc11aa4e"
     },
     {
