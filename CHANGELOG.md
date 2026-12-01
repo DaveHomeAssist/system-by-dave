@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-10-30: OnTrack keyboard and responsive workspace
+
+- Added first-focus workspace access, keyboard track opening, sortable column
+  buttons, debrief selection buttons and focus restoration after note edits.
+- Kept navigation within the viewport, moved mobile views to a bottom rail,
+  grouped filters and data actions into disclosures, and expanded set/debrief
+  panels on ultrawide screens.
+- Added a visible light/dark control with light as OnTrack's fresh default,
+  respecting the shared AV preference. Existing saved data and import/export
+  shapes remain unchanged.
+- Added a disposable browser regression for keyboard workflows, imports,
+  notes, backup/reload, theme persistence and responsive containment.
+
 ## December 1, 2026. Equipment Lab after the library and model merges
 
 - Rebuild the Equipment Lab bundle from merged source. The library-loading fix and the camera rig and console models both changed the built file, and the text merge declared one identifier twice, so the page threw on load.
