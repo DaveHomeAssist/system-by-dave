@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Teleprompter | AV by Dave</title>
+<meta name="description" content="Full-screen script reader for AV by Dave. White text on black, a reading line, mirror, and the demo episode loaded.">
+<link rel="canonical" href="https://avbydave.com/teleprompter/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AV by Dave">
+<meta property="og:title" content="Teleprompter | AV by Dave">
+<meta property="og:description" content="Full-screen script reader for AV by Dave. White text on black, a reading line, mirror, and the demo episode loaded.">
+<meta property="og:url" content="https://avbydave.com/teleprompter/">
+<meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AV by Dave: free AV tools for live-show crews">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Teleprompter | AV by Dave">
+<meta name="twitter:description" content="Full-screen script reader for AV by Dave. White text on black, a reading line, mirror, and the demo episode loaded.">
+<meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<meta name="twitter:image:alt" content="AV by Dave: free AV tools for live-show crews">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<style>
+:root { color-scheme: dark; --ink: #fff; --bg: #0B0B0C; --red: #E10600; --line: #2a2a2e; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; height: 100%; }
+body {
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 16px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body.fs-fallback { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; }
+.sbd-skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 8;
+  min-height: 44px;
+  padding: 12px 16px;
+  background: #fff;
+  color: #0B0B0C;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sbd-skip-link:focus { top: max(8px, env(safe-area-inset-top)); outline: 3px solid var(--red); outline-offset: 2px; }
+.top, .controls { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-top: env(safe-area-inset-top);
+  background: #111114;
+  border-bottom: 1px solid var(--line);
+}
+.mark, .console {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mark img { display: block; height: 22px; width: auto; }
+.location { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #d0d0d6; }
+.console { margin-left: auto; padding: 0 8px; font-size: 15px; }
+.console:hover { text-decoration: underline; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: #111114;
+  border-bottom: 1px solid var(--line);
+}
+.controls button, .slider {
+  min-height: 44px;
+  min-width: 44px;
+}
+.controls button {
+  padding: 0 14px;
+  border: 1px solid #3a3a40;
+  border-radius: 6px;
+  background: #1c1c21;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+#play { background: var(--red); border-color: var(--red); font-weight: 700; }
+#play[aria-pressed="true"] { background: #1c1c21; border-color: #3a3a40; }
+.controls button[aria-pressed="true"] { border-color: var(--red); }
+.slider { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #eee; }
+.slider input { width: 112px; height: 44px; margin: 0; accent-color: var(--red); }
+.slider span { min-width: 4.5em; font-variant-numeric: tabular-nums; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+#teleprompter-workspace { position: relative; min-height: 0; display: flex; flex-direction: column; }
+.stage { position: relative; flex: 1; min-height: 0; overflow: auto; }
+.stage.is-playing { overflow: hidden; touch-action: none; }
+.guide {
+  position: absolute;
+  top: 30%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 0;
+  pointer-events: none;
+}
+.guide::before, .guide::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 64px;
+  height: 14px;
+  background: var(--red);
+}
+.guide::before {
+  left: max(6px, env(safe-area-inset-left));
+  clip-path: polygon(0 6px, 46px 6px, 46px 0, 64px 7px, 46px 14px, 46px 8px, 0 8px);
+}
+.guide::after {
+  right: max(6px, env(safe-area-inset-right));
+  clip-path: polygon(64px 6px, 18px 6px, 18px 0, 0 7px, 18px 14px, 18px 8px, 64px 8px);
+}
+.stage.is-editing .guide { visibility: hidden; }
+#demo-script, .script {
+  margin: 0 auto;
+  padding-left: max(20px, 7vw);
+  padding-right: max(20px, 7vw);
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#demo-script {
+  white-space: pre-wrap;
+  font-size: 32px;
+  padding-top: 18vh;
+  padding-bottom: 40vh;
+}
+.script { font-size: 52px; user-select: none; -webkit-user-select: none; }
+.script p, .script h2 { margin: 0; }
+.script .line + .line { margin-top: 0.28em; }
+.script .gap { height: 0.65em; }
+.script .take {
+  display: block;
+  width: min(18em, 86%);
+  margin: 0.9em auto 0.45em;
+  padding-top: 0.4em;
+  border-top: 2px solid var(--red);
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--red);
+}
+.script .cue { color: #c8c8d0; font-size: 0.5em; font-weight: 500; }
+.script .placeholder { background: var(--red); color: #fff; border-radius: 0.12em; padding: 0 0.14em; font-weight: 700; }
+.script.is-mirror .line { transform: scaleX(-1); }
+.script.is-flip .line { transform: scaleY(-1); }
+.script.is-mirror.is-flip .line { transform: scale(-1, -1); }
+#editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 24px max(20px, 7vw) 24px;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 18px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  resize: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 700px) {
+  .script { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="sbd-skip-link" href="#teleprompter-workspace">Skip to script</a>
+<header class="top">
+  <a class="mark" href="/"><img src="wordmark.svg" alt="AV by Dave" width="60" height="22"></a>
+  <h1 class="location" aria-current="page">Teleprompter</h1>
+  <a class="console" href="/av/">Console</a>
+</header>
+<div class="controls">
+  <button type="button" id="play" aria-pressed="false">Start</button>
+  <label class="slider">Speed
+    <input id="speed" type="range" min="20" max="180" step="5" value="60" aria-label="Scroll speed">
+    <span id="speed-value">60 px/s</span>
+  </label>
+  <label class="slider">Size
+    <input id="size" type="range" min="24" max="96" step="2" value="52" aria-label="Font size">
+    <span id="size-value">52 px</span>
+  </label>
+  <button type="button" id="mirror" aria-pressed="false">Mirror</button>
+  <button type="button" id="flip" aria-pressed="false" aria-label="Flip vertical">Flip</button>
+  <button type="button" id="full" aria-pressed="false">Full screen</button>
+  <button type="button" id="reset" aria-label="Reset to the top">Reset</button>
+  <button type="button" id="edit" aria-pressed="false">Edit</button>
+  <button type="button" id="demo">Load demo script</button>
+</div>
+<main id="teleprompter-workspace" tabindex="-1">
+  <div class="guide" aria-hidden="true"></div>
+  <div id="stage" class="stage">
+    <div id="reader"><pre id="demo-script">AV BY DAVE — DEMO EPISODE
+(read only the lines in plain text; fill brackets before recording)
+
+— TAKE 1 —
+
+Hey, I'm Dave.
+
+This is AV by Dave.
+
+A channel about video and lighting...
+from someone who actually works the shows.
+
+No hype.
+Just how the gear works...
+and how to use it on a real call.
+
+— TAKE 2 —
+
+Today is a quick demo.
+
+I'll walk through one piece of gear...
+show you where it sits in the signal chain...
+and give you the one thing I wish someone had told me...
+the first time I used it.
+
+— TAKE 3 —
+
+Every video system comes down to the same path.
+
+A source goes into a switcher.
+The switcher feeds a processor.
+And the processor drives the display.
+
+If the picture's wrong...
+it's broken somewhere on that path.
+
+So you work it...
+one step at a time.
+
+— TAKE 4 —
+
+This is the [GEAR NAME].
+
+It's a [WHAT IT IS]...
+and on a show, it sits [WHERE IT SITS IN THE CHAIN].
+
+The spec that matters here is [KEY SPEC]...
+because [WHY IT MATTERS ON A CALL].
+
+— TAKE 5 —
+
+Here's the tip.
+
+[YOUR TIP].
+
+It takes about ten seconds...
+and it'll save you a lot of pain at call time.
+
+— TAKE 6 —
+
+That's the demo.
+
+If you want me to break down a specific piece of gear...
+or a show look...
+put it in the comments.
+
+Subscribe if this helped...
+and I'll see you on the next one.
+
+— END —
+</pre></div>
+    <label class="sr-only" for="editor">Script</label>
+    <textarea id="editor" hidden spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+  </div>
+</main>
+<p id="status" class="sr-only" aria-live="polite"></p>
+<p class="sr-only">Space starts and pauses. Arrow keys nudge the scroll. Tap the script to start or pause.</p>
+<script src="teleprompter.js"></script>
+</body>
+</html>

@@ -6,8 +6,57 @@
 })(typeof window !== 'undefined' ? window : undefined, function () {
   'use strict';
 
-  const SCHEMA_VERSION = 1;
+  const SCHEMA_VERSION = 2;
+  // v1 stays the legacy key so saved scenes and existing links still load. New saves use v2.
   const STORAGE_KEY = 'throwline:stage-scene:v1';
+  const STORAGE_KEY_V2 = 'throwline:stage-scene:v2';
+  const LANES = Object.freeze(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']);
+  const ORIENTATIONS = Object.freeze(['landscape', 'portrait-left', 'portrait-right']);
+  const CHIP_CLASSES = Object.freeze(['WXGA', 'WUXGA', '4K']);
+  // One list, so the words can be renamed in a single place. Blank is not a status.
+  const EVIDENCE_STATUSES = Object.freeze(['Recorded', 'Verified', 'Pending', 'Superseded']);
+  const EVIDENCE_FIELDS = Object.freeze(['model', 'lens', 'position', 'throw', 'shift', 'orientation']);
+  const EVIDENCE_PENDING_REASON = 'Edited after it was verified, so this value is pending until it is checked again.';
+  const BARE_P_NUMBER = /^P\d+$/i;
+  // No scheme is registered in the public build. Tests and an optional preset pass their own maps.
+  let aliasSchemes = Object.create(null);
+  // Provisional defaults. Flip one field here; the public page does not embed show mappings.
+  const SHOW_RIG_DEFAULTS = Object.freeze({
+    releaseOrder: 'after-show-2.1-hardening',
+    evidenceStatuses: EVIDENCE_STATUSES,
+    unitId: 'lane-letter',
+    defaultAliasScheme: null,
+    aliasPreset: null,
+    // Display-only maps. The public page does not register these as a default import scheme.
+    decisions: Object.freeze({ 'FC-D6': 'A', 'FC-D7': 'A', 'FC-D8': 'A', 'FC-D9': 'A' }),
+    laneDFixture: Object.freeze({ lane: 'D', fitted: 'ET-DLE170', candidate: 'ET-DLE150', chipClass: 'WXGA' })
+  });
+  const SHOW_RIG_ALIAS_SCHEMES = Object.freeze({
+    dave: Object.freeze({ name: 'Dave', lanes: Object.freeze({ A: 'P2', B: 'P4', C: 'P1', D: 'P3' }) }),
+    kylee: Object.freeze({ name: 'Kylee', lanes: Object.freeze({ A: 'P3', B: 'P2', C: 'P1', D: 'P4' }) }),
+    'scaler-asbuilt-3.1': Object.freeze({ name: 'Scaler As-Built 3.1', lanes: Object.freeze({ A: 'P1', B: 'P2', C: 'P3', D: 'P4' }) })
+  });
+  // Chip-class ranges. A lens with only min/max keeps that single range.
+  // ET-DLE170, Panasonic spec p.1: WUXGA 1.71–2.41:1 (the figure already in Throwline's older list) and WXGA 1.80–2.54:1.
+  // https://eu.connect.panasonic.com/sites/default/files/media/document/2025-03/et-dle170_spec_en.pdf
+  // ET-DLE085, Panasonic PT-RZ970 spec p.8 (16:10 distance table): 0.782–0.977:1. RZ970 light output on p.2 is
+  // 9,400 lm to ISO 21118; the 10,000 lm figure is the centre value and is not used.
+  // https://eu.connect.panasonic.com/sites/default/files/media/document/2024-04/PT-RZ970G_STE_04%28sec%29_0.pdf
+  const CHIP_CLASS_RATIO_TABLE = Object.freeze({
+    ETDLE170: Object.freeze({
+      WUXGA: Object.freeze({ min: 1.71, max: 2.41 }),
+      WXGA: Object.freeze({ min: 1.80, max: 2.54 })
+    }),
+    ETDLE085: Object.freeze({
+      WUXGA: Object.freeze({ min: 0.782, max: 0.977 })
+    })
+  });
+  // PT-DW830 is a WXGA imager (fixtures use it on lanes A and D). PT-RZ970 is WUXGA.
+  const PROJECTOR_CHIP_CLASS = Object.freeze({
+    PTDW830: 'WXGA', PTDW830U: 'WXGA', PTDW830K: 'WXGA', PTDW830KU: 'WXGA',
+    PTRZ970: 'WUXGA', PTRZ970U: 'WUXGA', PTRZ970K: 'WUXGA', PTRZ970KU: 'WUXGA',
+    UDM4K22: '4K'
+  });
   const MODES = new Set(['manual', 'verified_image_width', 'field_verified', 'manufacturer_unspecified', 'conflicting', 'partial', 'legacy_unverified', 'blocked']);
   const finite = value => (typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')) && Number.isFinite(Number(value));
   const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value)));
@@ -25,6 +74,206 @@
       item.id = id; seen.add(id);
     });
     return items;
+  }
+
+  const modelKey = value => String(value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  function chipClassForProjector(model) {
+    return PROJECTOR_CHIP_CLASS[modelKey(model)] || '';
+  }
+  function ratioForChipClass(lens = {}, chipClass = '') {
+    const resolved = CHIP_CLASSES.includes(chipClass) ? chipClass : chipClassForProjector(chipClass);
+    const key = modelKey(lens.model || lens.name || '');
+    const known = CHIP_CLASS_RATIO_TABLE[key] || (key.includes('ETDLE170') ? CHIP_CLASS_RATIO_TABLE.ETDLE170 : null);
+    const authored = lens.ratio && typeof lens.ratio === 'object' ? lens.ratio : null;
+    const classTable = authored && CHIP_CLASSES.some(name => authored[name]) ? authored : known;
+    if (classTable && resolved && classTable[resolved] && finite(classTable[resolved].min) && finite(classTable[resolved].max)) {
+      return { min: Number(classTable[resolved].min), max: Number(classTable[resolved].max), chipClass: resolved, ranged: true };
+    }
+    const single = authored && finite(authored.min) && finite(authored.max) ? authored : (finite(lens.min) && finite(lens.max) ? lens : null);
+    if (!single) return null;
+    return { min: Number(single.min), max: Number(single.max), chipClass: resolved, ranged: false };
+  }
+  function isPortrait(orientation) { return orientation === 'portrait-left' || orientation === 'portrait-right'; }
+  // Portrait rolls the chip so its long axis is vertical. Throw then uses that axis.
+  // Landscape keeps the historical width basis (optical.min * optical.basisWidth).
+  function throwBasisFeet(optical, orientation) {
+    if (!optical || !isPortrait(orientation)) return optical ? optical.basisWidth : NaN;
+    const aspect = finite(optical.rasterAspect) && Number(optical.rasterAspect) > 0 ? Number(optical.rasterAspect) : 1;
+    return optical.basisWidth / aspect;
+  }
+  // Shift limits are published in chip space. Portrait swaps them onto the screen axes.
+  // portrait-right is clockwise from behind the projector: chip-up lands on screen-right, chip-left on screen-up.
+  // portrait-left is the opposite roll.
+  function orientedShiftEnvelope(shift, orientation) {
+    if (!shift || !isPortrait(orientation)) return shift;
+    const swapped = orientation === 'portrait-right'
+      ? { up: shift.left, down: shift.right, left: shift.down, right: shift.up }
+      : { up: shift.right, down: shift.left, left: shift.up, right: shift.down };
+    if (shift.combined) swapped.combined = shift.combined;
+    return swapped;
+  }
+  function blankEvidence() { return { value: null, status: '', source: '', asOf: '', by: '' }; }
+  function isBlankEvidence(input) {
+    if (input == null || input === '') return true;
+    if (typeof input !== 'object') return false;
+    const valueBlank = input.value == null || input.value === '';
+    return valueBlank && !input.status && !input.source && !input.asOf && !input.by;
+  }
+  function normalizeEvidence(input) {
+    if (isBlankEvidence(input)) return blankEvidence();
+    return {
+      value: input.value == null ? null : input.value,
+      status: EVIDENCE_STATUSES.includes(input.status) ? input.status : '',
+      source: String(input.source || '').slice(0, 240),
+      asOf: validTimestamp(input.asOf) || '',
+      by: String(input.by || '').slice(0, 120)
+    };
+  }
+  function evidenceRecord(input) {
+    const source = input && typeof input === 'object' ? input : {};
+    return Object.fromEntries(EVIDENCE_FIELDS.map(field => [field, normalizeEvidence(source[field])]));
+  }
+  function normalizeEvidenceNotes(input) {
+    if (!input || typeof input !== 'object') return {};
+    const notes = {};
+    EVIDENCE_FIELDS.forEach(field => { if (input[field]) notes[field] = String(input[field]).slice(0, 240); });
+    return notes;
+  }
+  function editVerifiedEvidence(current, nextValue, reason = EVIDENCE_PENDING_REASON) {
+    if (isBlankEvidence(current)) return { evidence: blankEvidence(), reason: '' };
+    const prev = normalizeEvidence(current);
+    if (prev.status === 'Verified' && JSON.stringify(prev.value) !== JSON.stringify(nextValue)) {
+      return { evidence: { value: nextValue, status: 'Pending', source: prev.source, asOf: prev.asOf, by: prev.by }, reason };
+    }
+    return { evidence: { ...prev, value: nextValue }, reason: '' };
+  }
+  function withEvidenceEdit(projector, field, nextValue) {
+    const edited = editVerifiedEvidence(projector.evidence?.[field], nextValue);
+    const notes = { ...(projector.evidenceNotes || {}) };
+    if (edited.reason) notes[field] = edited.reason;
+    else delete notes[field];
+    return { ...projector, evidence: { ...evidenceRecord(projector.evidence), [field]: edited.evidence }, evidenceNotes: notes };
+  }
+  function barePNumber(value) { return BARE_P_NUMBER.test(String(value || '').trim().replace(/\s+/g, '').toUpperCase()); }
+  function aliasRefusal(kind, detail) {
+    if (kind === 'bare') return `“${detail}” is a bare P-number. Name its scheme. Lane letters A–H are the only unit ID, and there is no default scheme.`;
+    if (kind === 'unknown') return `Unknown alias scheme “${detail}”. There is no default scheme.`;
+    return detail;
+  }
+  function parseLane(value) {
+    const text = String(value || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (barePNumber(text)) throw new TypeError(aliasRefusal('bare', text));
+    if (!LANES.includes(text)) throw new TypeError(`“${text}” is not a lane. Unit IDs are the letters A–H.`);
+    return text;
+  }
+  function schemeRecord(id, entry) {
+    if (!entry || typeof entry !== 'object') return { id, name: id, lanes: {} };
+    if (entry.lanes && typeof entry.lanes === 'object') return { id, name: String(entry.name || id), lanes: entry.lanes };
+    const lanes = {};
+    Object.keys(entry).forEach(key => { if (LANES.includes(key)) lanes[key] = entry[key]; });
+    return { id, name: String(entry.name || id), lanes };
+  }
+  function parseAliasEntry(input, schemes = aliasSchemes) {
+    const known = schemes && typeof schemes === 'object' ? schemes : {};
+    if (input == null || input === '') return null;
+    if (typeof input !== 'object') {
+      const label = String(input).trim().replace(/\s+/g, '').toUpperCase();
+      if (barePNumber(label)) throw new TypeError(aliasRefusal('bare', label));
+      throw new TypeError(`“${String(input).trim()}” is not an alias. A P-number alias must be { scheme, label }.`);
+    }
+    const scheme = String(input.scheme || '').trim();
+    const label = String(input.label || '').trim().replace(/\s+/g, '').toUpperCase();
+    if (!scheme) {
+      if (barePNumber(label)) throw new TypeError(aliasRefusal('bare', label));
+      throw new TypeError('A P-number alias must name its scheme. There is no default scheme.');
+    }
+    if (!Object.prototype.hasOwnProperty.call(known, scheme)) throw new TypeError(aliasRefusal('unknown', scheme));
+    if (!/^P\d+$/.test(label)) throw new TypeError(`Alias label “${label || String(input.label || '').trim()}” is not a P-number.`);
+    const record = schemeRecord(scheme, known[scheme]);
+    return { scheme, name: String(input.name || record.name || scheme), label };
+  }
+  function registerAliasSchemes(schemes) {
+    aliasSchemes = Object.create(null);
+    Object.keys(schemes || {}).forEach(name => { aliasSchemes[name] = schemes[name]; });
+    return Object.keys(aliasSchemes);
+  }
+  // Lane letter is the only unit ID. Any P-number must name its scheme.
+  function formatUnitCaption(projector, schemes) {
+    const maps = schemes && typeof schemes === 'object' ? schemes : aliasSchemes;
+    let lane = '';
+    try { if (projector && projector.lane) lane = parseLane(projector.lane); } catch (err) { lane = ''; }
+    const fromUnit = projector && Array.isArray(projector.aliases) ? projector.aliases.filter(Boolean) : [];
+    const aliases = fromUnit.length ? fromUnit : (lane ? aliasesForLane(lane, maps) : []);
+    const aliasText = aliases.map(item => `${item.label} (${item.name || item.scheme})`).join(' · ');
+    const head = lane ? `Lane ${lane}` : String((projector && projector.label) || 'Unit').slice(0, 80);
+    return aliasText ? `${head} · ${aliasText}` : head;
+  }
+
+  function aliasesForLane(lane, schemes = aliasSchemes) {
+    const letter = parseLane(lane);
+    return Object.keys(schemes || {}).sort().map(scheme => {
+      const record = schemeRecord(scheme, schemes[scheme]);
+      const label = record.lanes[letter];
+      return label ? { scheme, name: record.name, label: String(label).replace(/\s+/g, '').toUpperCase() } : null;
+    }).filter(Boolean);
+  }
+  function normalizeLensChoice(input) {
+    if (!input || typeof input !== 'object' || !input.model) return undefined;
+    const chipClass = CHIP_CLASSES.includes(input.chipClass) ? input.chipClass : chipClassForProjector(input.chipClass || input.projector || '');
+    const ratio = ratioForChipClass({ ...input, chipClass }, chipClass);
+    if (!ratio) return { model: String(input.model).slice(0, 80), chipClass, ratio: undefined };
+    return { model: String(input.model).slice(0, 80), chipClass: ratio.chipClass || chipClass, ratio: { min: ratio.min, max: ratio.max } };
+  }
+  function normalizeUnitLens(input) {
+    if (!input || typeof input !== 'object') return { fitted: undefined, candidates: [] };
+    const candidates = (Array.isArray(input.candidates) ? input.candidates : []).slice(0, 12).map(normalizeLensChoice).filter(Boolean);
+    return { fitted: normalizeLensChoice(input.fitted), candidates };
+  }
+  function throwBand(min, max, basis, tolerance = 5) {
+    const wide = Number(min) * Number(basis);
+    const tele = Number(max) * Number(basis);
+    const factor = Number(tolerance) / 100;
+    const fixed = Math.abs(tele - wide) < 0.001;
+    return { wide, tele, comfortNear: fixed ? wide * (1 - factor) : wide * (1 + factor), comfortFar: fixed ? tele * (1 + factor) : tele * (1 - factor), fixed };
+  }
+  // Candidates are listed beside the fitted lens. Nothing in this list is chosen for the unit.
+  function lensComparison(unit, options = {}) {
+    const basis = Number(options.basis);
+    const tolerance = finite(options.tolerance) ? Number(options.tolerance) : 5;
+    const lens = unit?.lens || {};
+    const rows = [];
+    const push = (entry, role) => {
+      if (!entry) return;
+      const ratio = entry.ratio && finite(entry.ratio.min) ? entry.ratio : ratioForChipClass(entry, entry.chipClass || options.chipClass || '');
+      if (!ratio) { rows.push({ role, model: String(entry.model || ''), chipClass: entry.chipClass || '', ratio: null, band: null, picked: false }); return; }
+      rows.push({ role, model: String(entry.model || ''), chipClass: entry.chipClass || ratio.chipClass || '', ratio: { min: Number(ratio.min), max: Number(ratio.max) }, band: throwBand(ratio.min, ratio.max, basis, tolerance), picked: false });
+    };
+    push(lens.fitted, 'fitted');
+    (Array.isArray(lens.candidates) ? lens.candidates : []).forEach(candidate => push(candidate, 'candidate'));
+    return rows;
+  }
+  function placementZoneVerdict(input = {}) {
+    if (input.zoneSet !== true) return { lane: String(input.lane || ''), stop: false, label: '', text: '' };
+    if (!input.resultCount) return { lane: String(input.lane || ''), stop: true, label: 'Fix before you hang it', text: 'No projector and lens in the catalog can reach the placement zone you entered.' };
+    return { lane: String(input.lane || ''), stop: false, label: '', text: '' };
+  }
+  function normalizeSurface(input = {}, index = 0) {
+    return {
+      id: cleanId(input.id, `surface-${index + 1}`),
+      label: String(input.label || `Surface ${index + 1}`).slice(0, 80),
+      width: finite(input.width) ? clamp(input.width, 0.1, 200) : undefined,
+      height: finite(input.height) ? clamp(input.height, 0.1, 200) : undefined
+    };
+  }
+  function loadStoredScene(getItem) {
+    if (typeof getItem !== 'function') return null;
+    const current = getItem(STORAGE_KEY_V2);
+    const raw = current || getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return normalizeSceneState(typeof raw === 'string' ? JSON.parse(raw) : raw);
+  }
+  function saveStoredScene(scene, setItem) {
+    setItem(STORAGE_KEY_V2, JSON.stringify(normalizeSceneState(scene)));
   }
 
   function normalizeProvenance(input = {}) {
@@ -161,6 +410,8 @@
       if (shift.combined) params.sc = `${shift.combined.shape}.${shift.combined.basis}`;
     }
     if (projector.body && projector.body.source === 'manual') { params.bw = num(projector.body.width, 3); params.bh = num(projector.body.height, 3); params.bd = num(projector.body.depth, 3); params.lp = num(projector.body.lensProtrusion, 3); }
+    if (projector.lane) params.lane = projector.lane;
+    if (isPortrait(projector.orientation)) params.ori = projector.orientation;
     return Object.fromEntries(Object.entries(params).filter(([, value]) => value !== undefined && value !== ''));
   }
 
@@ -172,9 +423,21 @@
     const inverted = finite(min) && finite(max) && Number(optical.max) < Number(optical.min);
     const provenance = normalizeProvenance(inverted ? { mode: 'conflicting', reason: 'CAN\u2019T CALCULATE YET · the tele ratio is smaller than the wide ratio. Please check the lens numbers.' } : (input.provenance || { mode: optical.mode }));
     const allowed = input.allowed === true && !inverted && finite(min) && finite(max) && max >= min && ['manual', 'verified_image_width', 'field_verified'].includes(provenance.mode);
+    const lane = input.lane == null || input.lane === '' ? (LANES[index] || 'H') : parseLane(input.lane);
+    const orientation = ORIENTATIONS.includes(input.orientation) ? input.orientation : 'landscape';
+    const chipClass = CHIP_CLASSES.includes(input.chipClass) ? input.chipClass : chipClassForProjector(input.chipClass || input.projectorModel || input.model || '');
+    const aliases = Array.isArray(input.aliases) ? input.aliases.map(item => parseAliasEntry(item, input.aliasSchemes)).filter(Boolean) : [];
     return {
       id: cleanId(input.id, `projector-${index + 1}`),
-      label: String(input.label || `Unit ${String.fromCharCode(65 + index)}`).slice(0, 80),
+      lane,
+      label: String(input.label || `Lane ${lane}`).slice(0, 80),
+      orientation,
+      chipClass,
+      surfaceId: input.surfaceId ? cleanId(input.surfaceId, '') : '',
+      aliases,
+      evidence: evidenceRecord(input.evidence),
+      evidenceNotes: normalizeEvidenceNotes(input.evidenceNotes),
+      lens: normalizeUnitLens(input.lens),
       position: {
         x: finite(position.x) ? clamp(position.x, -100, 100) : index * 2,
         distance: finite(position.distance) ? clamp(position.distance, 1, 300) : 22,
@@ -258,8 +521,9 @@
   function normalizeSceneState(input = {}) {
     const screen = input.screen || {};
     const room = input.room || {};
-    const projectors = uniqueIds((Array.isArray(input.projectors) && input.projectors.length ? input.projectors : [{}]).slice(0, 8).map(normalizeProjector), 'projector');
+    const projectors = uniqueIds((Array.isArray(input.projectors) && input.projectors.length ? input.projectors : [{}]).slice(0, 8).map((item, index) => normalizeProjector({ ...item, aliasSchemes: input.aliasSchemes }, index)), 'projector');
     const obstacles = uniqueIds((Array.isArray(input.obstacles) ? input.obstacles : []).slice(0, 24).map(normalizeObstacle), 'obstacle');
+    const surfaces = uniqueIds((Array.isArray(input.surfaces) ? input.surfaces : []).slice(0, 24).map(normalizeSurface), 'surface');
     const requestedActive = cleanId(input.activeProjectorId, projectors[0].id);
     return {
       schemaVersion: SCHEMA_VERSION,
@@ -277,6 +541,8 @@
       },
       tolerance: finite(input.tolerance) ? clamp(input.tolerance, 0, 15) : 5,
       projectors,
+      surfaces,
+      rig: { meta: { name: String(input.rig?.meta?.name || '').slice(0, 120), note: String(input.rig?.meta?.note || '').slice(0, 500) } },
       activeProjectorId: projectors.some(projector => projector.id === requestedActive) ? requestedActive : projectors[0].id,
       obstacles,
       activeObstacleId: obstacles.some(obstacle => obstacle.id === input.activeObstacleId) ? cleanId(input.activeObstacleId, '') : obstacles[0]?.id,
@@ -312,7 +578,14 @@
       tolerance: transfer.tolerance,
       projectors: [{
         id: 'projector-a',
-        label: transfer.label || 'Unit A',
+        lane: transfer.lane,
+        label: transfer.label || (LANES.includes(String(transfer.lane || '').trim().toUpperCase()) ? `Lane ${String(transfer.lane).trim().toUpperCase()}` : 'Lane A'),
+        orientation: transfer.orientation,
+        chipClass: transfer.chipClass,
+        surfaceId: transfer.surfaceId,
+        aliases: transfer.aliases,
+        evidence: transfer.evidence,
+        lens: transfer.lens,
         position: { x: transfer.x, distance: transfer.dist, lensHeight: transfer.lh, targetX: transfer.targetX },
         body: transfer.body,
         optical: { min: transfer.wide, max: transfer.tele, basisWidth: transfer.basisW, rasterAspect: transfer.rasterAr, shift: transfer.shift, mode },
@@ -383,10 +656,14 @@
     const body = projector.body;
     if (!body) return undefined;
     const front = projector.position.distance + body.lensProtrusion;
+    // Portrait rolls the body about the lens axis, so world width and height swap.
+    const portrait = isPortrait(projector.orientation);
+    const worldW = portrait ? body.height : body.width;
+    const worldH = portrait ? body.width : body.height;
     return {
       front, rear: front + body.depth,
-      top: projector.position.lensHeight + body.height / 2, bottom: projector.position.lensHeight - body.height / 2,
-      left: projector.position.x - body.width / 2, right: projector.position.x + body.width / 2
+      top: projector.position.lensHeight + worldH / 2, bottom: projector.position.lensHeight - worldH / 2,
+      left: projector.position.x - worldW / 2, right: projector.position.x + worldW / 2
     };
   }
 
@@ -442,8 +719,10 @@
     };
     if (!allowed) return { ...base, placement: { kind: 'blocked', label: 'Can\u2019t calculate yet', tone: 'bad' }, reason: projector.provenance.reason, envelope: undefined, image: undefined, collisions: [] };
 
-    const wideDistance = optical.min * optical.basisWidth;
-    const teleDistance = optical.max * optical.basisWidth;
+    const portrait = isPortrait(projector.orientation);
+    const throwBasis = throwBasisFeet(optical, projector.orientation);
+    const wideDistance = portrait ? optical.min * throwBasis : optical.min * optical.basisWidth;
+    const teleDistance = portrait ? optical.max * throwBasis : optical.max * optical.basisWidth;
     const tolerance = scene.tolerance;
     const factor = tolerance / 100;
     let safeLow = wideDistance * (1 + factor);
@@ -454,10 +733,11 @@
     const nominal = (wideDistance + teleDistance) / 2;
     if (fixed) { safeLow = nominal; safeHigh = nominal; }
     const distance = projector.position.distance;
-    const requiredRatio = distance / optical.basisWidth;
+    const requiredRatio = distance / throwBasis;
     const currentRatio = clamp(requiredRatio, optical.min, optical.max);
-    const imageWidth = distance / currentRatio;
-    const imageHeight = imageWidth / optical.rasterAspect;
+    const longAxis = distance / currentRatio;
+    const imageWidth = portrait ? longAxis * optical.rasterAspect : longAxis;
+    const imageHeight = portrait ? longAxis : longAxis / optical.rasterAspect;
     let kind = 'near-limit'; let rawLabel = 'In range, but close to the lens limit'; let tone = 'warn';
     const measured = projector.provenance.mode === 'field_verified';
     const verifyLow = fixed && !measured ? nominal * (1 - factor) : wideDistance, verifyHigh = fixed && !measured ? nominal * (1 + factor) : teleDistance;
@@ -473,8 +753,9 @@
     const shiftPercent = ((base.screen.centerY - projector.position.lensHeight) / imageHeight) * 100;
     const horizontalShiftPercent = ((projector.position.targetX - projector.position.x) / imageWidth) * 100;
     const image = { width: imageWidth, height: imageHeight, centerX: projector.position.targetX, requiredRatio, currentRatio, shiftPercent, horizontalShiftPercent };
-    const shift = { vertical: assessShift(shiftPercent, optical.shift, 'up', 'down'), horizontal: assessShift(horizontalShiftPercent, optical.shift, 'right', 'left') };
-    shift.combined = assessCombinedShift(shift.vertical, shift.horizontal, optical.shift);
+    const shiftEnvelope = orientedShiftEnvelope(optical.shift, projector.orientation);
+    const shift = { vertical: assessShift(shiftPercent, shiftEnvelope, 'up', 'down'), horizontal: assessShift(horizontalShiftPercent, shiftEnvelope, 'right', 'left') };
+    shift.combined = assessCombinedShift(shift.vertical, shift.horizontal, shiftEnvelope);
     const collisions = scene.obstacles.filter(obstacle => obstacleIntersectsBeam(obstacle, scene, projector, image)).map(obstacle => ({ obstacleId: obstacle.id, label: obstacle.label, kind: 'beam-obstruction' }));
     const screenLeft = -scene.screen.width / 2, screenRight = scene.screen.width / 2;
     const imageLeft = image.centerX - imageWidth / 2, imageRight = image.centerX + imageWidth / 2;
@@ -484,7 +765,7 @@
       missing: Math.max(0, imageLeft - screenLeft, screenRight - imageRight, -heightVariance)
     };
     coverage.maxEdgeVariance = Math.max(coverage.spill, coverage.missing);
-    return { ...base, placement: { kind, label, tone }, reason: collisions.length ? `${collisions.length} obstruction${collisions.length === 1 ? '' : 's'} block${collisions.length === 1 ? 's' : ''} the light path.` : '', envelope: { wideDistance, teleDistance, safeLow, safeHigh, tolerance, fixed, nominal }, image, shift, shiftEnvelope: optical.shift, coverage, collisions };
+    return { ...base, placement: { kind, label, tone }, reason: collisions.length ? `${collisions.length} obstruction${collisions.length === 1 ? '' : 's'} block${collisions.length === 1 ? 's' : ''} the light path.` : '', envelope: { wideDistance, teleDistance, safeLow, safeHigh, tolerance, fixed, nominal, throwBasis }, image, shift, shiftEnvelope, coverage, collisions };
   }
 
   function rectangleIntersection(first, second) {
@@ -694,7 +975,7 @@
   // installation, so any edit that moves the picture or the projector (a driving edit) drops the stamp and says why.
   const FIELD_VERIFICATION = Object.freeze({
     reason: 'MANUAL ESTIMATE · something changed after the on-site check, so please measure again.',
-    drivingIntents: Object.freeze(['set-distance', 'snap-distance', 'set-lens-height', 'set-projector-x', 'set-projector-target-x', 'set-screen-width', 'set-screen-bottom', 'set-screen-aspect', 'set-optical-range', 'set-body', 'clear-body', 'arrange-projectors'])
+    drivingIntents: Object.freeze(['set-distance', 'snap-distance', 'set-lens-height', 'set-projector-x', 'set-projector-target-x', 'set-screen-width', 'set-screen-bottom', 'set-screen-aspect', 'set-optical-range', 'set-body', 'clear-body', 'arrange-projectors', 'set-orientation'])
   });
   function invalidatesFieldVerification(intentType) { return FIELD_VERIFICATION.drivingIntents.includes(String(intentType || '')); }
 
@@ -725,7 +1006,8 @@
       const updated = keepOrDrop(next);
       scene.projectors[index >= 0 ? index : 0] = changed ? invalidateCommissioning(updated, type, changedAt) : updated;
     };
-    if (type === 'set-distance') updateProjector({ ...projector, position: { ...projector.position, distance: clamp(stepped(intent.value, 0.25), 1, 300) } });
+    if (type === 'set-distance') updateProjector(withEvidenceEdit({ ...projector, position: { ...projector.position, distance: clamp(stepped(intent.value, 0.25), 1, 300) } }, 'throw', clamp(stepped(intent.value, 0.25), 1, 300)));
+    else if (type === 'set-orientation' && ORIENTATIONS.includes(intent.value)) updateProjector(withEvidenceEdit({ ...projector, orientation: intent.value }, 'orientation', intent.value));
     else if (type === 'snap-distance' && projector.allowed && finite(projector.optical.min) && finite(projector.optical.max)) {
       // Optical stops are exact ratios times the basis width; quarter-foot rounding would push a stop outside its own envelope.
       const { min, max, basisWidth } = projector.optical;
@@ -928,5 +1210,5 @@
     return normalizeSceneState(scene);
   }
 
-  return Object.freeze({ SCHEMA_VERSION, STORAGE_KEY, PLACEMENT_TOLERANCE, COVERAGE_TOLERANCE, ASPECT_TOLERANCE, COMMISSIONING_VERSION, COMMISSIONING_FIELDS, COMMISSIONING_IMPACTS, SCENARIO_SNAPSHOT_VERSION, SCENARIO_HISTORY_VERSION, normalizeProvenance, normalizeSceneState, createSceneState, activeProjector, calculateProjectorGeometry, calculateMultiProjectorLayout, roomConflicts, bodyExtents, assessInstallation, assessCombinedShift, resolveProfileRatio, transferParamsFor, FIELD_VERIFICATION, invalidatesFieldVerification, lengthToFeet, LENGTH_UNITS, obstacleIntersectsBeam, applyIntent, commissioningRecordFor, stampCommissioningRecord, createScenarioSnapshot, compareScenarioSnapshots, createScenarioHistory, commitScenario, undoScenario, redoScenario, stampFieldVerification });
+  return Object.freeze({ SCHEMA_VERSION, STORAGE_KEY, STORAGE_KEY_V2, SHOW_RIG_DEFAULTS, SHOW_RIG_ALIAS_SCHEMES, EVIDENCE_STATUSES, EVIDENCE_FIELDS, EVIDENCE_PENDING_REASON, LANES, ORIENTATIONS, CHIP_CLASSES, PLACEMENT_TOLERANCE, COVERAGE_TOLERANCE, ASPECT_TOLERANCE, COMMISSIONING_VERSION, COMMISSIONING_FIELDS, COMMISSIONING_IMPACTS, SCENARIO_SNAPSHOT_VERSION, SCENARIO_HISTORY_VERSION, normalizeProvenance, normalizeSceneState, createSceneState, activeProjector, calculateProjectorGeometry, calculateMultiProjectorLayout, roomConflicts, bodyExtents, assessInstallation, assessCombinedShift, resolveProfileRatio, transferParamsFor, FIELD_VERIFICATION, invalidatesFieldVerification, lengthToFeet, LENGTH_UNITS, obstacleIntersectsBeam, applyIntent, commissioningRecordFor, stampCommissioningRecord, createScenarioSnapshot, compareScenarioSnapshots, createScenarioHistory, commitScenario, undoScenario, redoScenario, stampFieldVerification, ratioForChipClass, chipClassForProjector, orientedShiftEnvelope, throwBasisFeet, editVerifiedEvidence, blankEvidence, parseAliasEntry, parseLane, aliasesForLane, formatUnitCaption, registerAliasSchemes, lensComparison, placementZoneVerdict, loadStoredScene, saveStoredScene });
 });
