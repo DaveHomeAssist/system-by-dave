@@ -437,6 +437,7 @@ html[data-av-workspace=stage] .mobile-dock{grid-area:dock;position:static;displa
 html[data-av-workspace=stage] .mobile-dock button{min-height:44px;font-size:11px;padding:4px}
 html[data-av-workspace=stage] .workspace-links{grid-area:links;display:flex;align-items:center;justify-content:space-around;gap:4px;min-height:44px;border-top:1px solid var(--line);background:var(--case)}
 html[data-av-workspace=stage] .workspace-links a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:11px;padding:4px}
+@media (min-width:961px){html[data-av-workspace=stage]:not([data-workspace-short=true]) .workspace-links{justify-content:flex-start;gap:0 16px;padding-inline:12px}html[data-av-workspace=stage]:not([data-workspace-short=true]) .workspace-links .av-offline-status{margin-left:auto;padding-inline:4px}}
 html[data-av-workspace=stage][data-workspace-shape=stack] .app{grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(var(--av-preview-min),1.2fr) minmax(0,1fr) 44px 44px;grid-template-areas:"header" "stage" "controls" "dock" "links"}
 html[data-av-workspace=stage][data-workspace-shape=stack] .header-actions button{padding-inline:4px}
 html[data-av-workspace=stage][data-workspace-shape=stack] .field-verify-toggle{font-size:9px}

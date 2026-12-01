@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html class="studio" lang="en" data-theme="light">
 <head>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -7,277 +7,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>System by Dave — Tools that do the unglamorous work</title>
+<title>System by Dave | Independent Software Studio</title>
 <meta name="robots" content="index,follow">
-<meta name="twitter:title" content="System by Dave — Tools that do the unglamorous work">
-<meta name="twitter:description" content="Offline-capable browser tools for live-show crews, the Prompt Lab prompt workbench, and agents and widgets for Notion. Built by Dave Robertson.">
+<meta name="twitter:title" content="System by Dave | Independent Software Studio">
+<meta name="twitter:description" content="An independent software studio by Dave Robertson. Explore tools for live production, prompt writing, Notion workspaces, and everyday projects.">
 <meta name="twitter:image" content="https://systembydave.com/img/card-cover-banner-wide.png">
-<meta name="description" content="Offline-capable browser tools for live-show crews, the Prompt Lab prompt workbench, and agents and widgets for Notion. Built by Dave Robertson.">
+<meta name="description" content="An independent software studio by Dave Robertson. Explore tools for live production, prompt writing, Notion workspaces, and everyday projects.">
 <link rel="canonical" href="https://systembydave.com/">
-<meta name="theme-color" content="#0A0D14">
+<meta name="theme-color" content="#f4f6f8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="System by Dave">
-<meta property="og:title" content="System by Dave — Tools that do the unglamorous work">
-<meta property="og:description" content="Offline-capable browser tools for live-show crews, the Prompt Lab prompt workbench, and agents and widgets for Notion. Built by Dave Robertson.">
+<meta property="og:title" content="System by Dave | Independent Software Studio">
+<meta property="og:description" content="An independent software studio by Dave Robertson. Explore tools for live production, prompt writing, Notion workspaces, and everyday projects.">
 <meta property="og:url" content="https://systembydave.com/">
 <meta property="og:image" content="https://systembydave.com/img/card-cover-banner-wide.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/fonts.css">
 <script src="js/sbd-clean-index-url.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"System by Dave","url":"https://systembydave.com/","description":"Offline-capable browser tools for live-show crews, the Prompt Lab prompt workbench, and agents and widgets for Notion. Built by Dave Robertson.","publisher":{"@type":"Person","name":"Dave Robertson"},"sameAs":["https://github.com/DaveHomeAssist/system-by-dave","https://promptlab.tools"]}
+{"@context":"https://schema.org","@type":"WebSite","name":"System by Dave","url":"https://systembydave.com/","description":"An independent software studio by Dave Robertson. Explore tools for live production, prompt writing, Notion workspaces, and everyday projects.","publisher":{"@type":"Person","name":"Dave Robertson"},"sameAs":["https://github.com/DaveHomeAssist/system-by-dave","https://promptlab.tools"]}
 </script>
 <link rel="stylesheet" href="css/sbd-public-nav.css">
-<style>
-  :root{
-    --bg:#0A0D14; --surface:#0F131D; --surface-2:#141926;
-    --ink:#F3F4F7; --ink-2:rgba(243,244,247,0.74); --ink-3:rgba(243,244,247,0.6);
-    --line:rgba(255,255,255,0.09); --line-2:rgba(255,255,255,0.18);
-    --blue:oklch(0.7 0.16 256); --red:oklch(0.7 0.17 36); --green:oklch(0.74 0.13 158);
-    --ff-display:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    --ff-body:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    --ff-mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-    --radius:14px; --radius-sm:10px;
-    --wrap:1160px; --gutter:clamp(20px,4vw,40px);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{background:var(--bg);}
-  body{font-family:var(--ff-body);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-  ::selection{background:oklch(0.66 0.17 256 / 0.32);color:#fff;}
-  a{color:inherit;}
-  img{max-width:100%;display:block;}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px;}
-
-  .page{position:relative;min-height:100vh;overflow-x:clip;}
-  .page-bg{position:absolute;inset:0 0 auto;height:900px;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(ellipse 60% 55% at 50% 0%, oklch(0.66 0.17 256 / 0.16), transparent 70%),
-      repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 88px),
-      repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 88px);
-    -webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent);}
-  .page-inner{position:relative;z-index:1;}
-  .wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter);}
-
-  /* Type */
-  .eyebrow{font-family:var(--ff-mono);font-weight:400;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);}
-  .h2{font-family:var(--ff-display);font-weight:500;font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-0.02em;}
-  .lede{font-size:16px;color:var(--ink-2);max-width:60ch;}
-
-  /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--radius-sm);font-family:var(--ff-body);font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;border:1px solid transparent;transition:background-color .2s ease,border-color .2s ease,color .2s ease;}
-  .btn--primary{background:var(--ink);color:var(--bg);}
-  .btn--primary:hover{background:#fff;}
-  .btn--ghost{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,0.02);}
-  .btn--ghost:hover{border-color:rgba(243,244,247,0.5);background:rgba(255,255,255,0.06);}
-  .btn .arrow{transition:transform .2s ease;}
-  .btn:hover .arrow{transform:translateX(3px);}
-
-  /* Hero */
-  .hero{padding-top:clamp(56px,9vw,112px);padding-bottom:clamp(40px,6vw,64px);text-align:center;}
-  .badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;margin-bottom:28px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,0.02);font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;color:var(--ink-2);}
-  .badge-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);}
-  .hero h1{font-family:var(--ff-display);font-weight:500;font-size:clamp(40px,7vw,84px);line-height:1.02;letter-spacing:-0.035em;margin:0 auto 24px;text-wrap:balance;}
-  .hero h1 .muted{display:block;color:var(--ink-2);}
-  .hero-sub{font-size:clamp(16px,1.6vw,19px);line-height:1.65;color:var(--ink-2);max-width:62ch;margin:0 auto 36px;text-wrap:pretty;}
-  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
-
-  .stats{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,7vw,80px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;text-align:left;}
-  .stat{padding:22px 24px;border-left:1px solid var(--line);}
-  .stat:first-child{border-left:0;}
-  .stat-num{font-family:var(--ff-display);font-weight:500;font-size:40px;line-height:1;letter-spacing:-0.02em;margin-bottom:10px;}
-  .stat-label{font-size:14px;line-height:1.45;color:var(--ink-2);}
-  .c-blue{color:var(--blue);} .c-green{color:var(--green);} .c-red{color:var(--red);}
-
-  /* Sections */
-  .section{padding-top:clamp(48px,7vw,88px);}
-  .section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:28px;}
-  .section-head .eyebrow{display:block;margin-bottom:10px;}
-  .section-head .lede{margin-top:10px;}
-
-  /* Cards (stretched-link pattern: the CTA link covers the card) */
-  .card{position:relative;display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface-2),var(--surface));transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;}
-  .card:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(0,0,0,0.8);}
-  .card:has(.card-link:focus-visible){outline:2px solid var(--blue);outline-offset:3px;}
-  .card-link{text-decoration:none;}
-  .card-link::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;}
-  .card-link:focus-visible{outline:none;}
-  .card .tag{font-family:var(--ff-mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;}
-  .card h3{font-family:var(--ff-display);font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-0.01em;margin-bottom:8px;}
-  .card p{font-size:15px;line-height:1.6;color:var(--ink-2);}
-  .card .cta{margin-top:auto;padding-top:20px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;}
-  .card .cta .arrow{transition:transform .2s ease;}
-  .card:hover .cta .arrow{transform:translateX(3px);}
-  .card .cta{color:var(--ink);}
-  .card .cta .card-link{color:inherit;}
-  .accent-blue .tag,.accent-blue .cta{color:var(--blue);}
-  .accent-green .tag,.accent-green .cta{color:var(--green);}
-  .accent-red .tag,.accent-red .cta{color:var(--red);}
-  .accent-neutral .tag{color:var(--ink-2);}
-  .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  .accent-blue .card-link,.accent-green .card-link,.accent-red .card-link{color:inherit;}
-
-  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
-  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-
-  /* Product lines */
-  .line{min-height:100%;padding:26px 24px;overflow:hidden;}
-  .line::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:currentColor;opacity:0.9;}
-  .line.accent-red{color:var(--red);} .line.accent-green{color:var(--green);} .line.accent-blue{color:var(--blue);}
-  .line > *{color:var(--ink);}
-  .line .tag{color:inherit;}
-  .line .line-mark{position:absolute;top:22px;right:24px;font-family:var(--ff-mono);font-size:44px;font-weight:400;line-height:1;opacity:0.18;color:inherit;}
-  .card-shot{margin:-24px -24px 16px;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;background:#0B0E16;}
-  .line .card-shot{margin:-26px -24px 16px;}
-  .line:has(.card-shot) .line-mark{display:none;}
-  .card-shot img{width:100%;height:100%;object-fit:cover;object-position:center top;}
-  .card-shot img.card-shot--portrait{object-position:center;}
-  .line h3{font-size:26px;margin-bottom:10px;}
-  .line h3 a{text-decoration:none;}
-  .line .meta{font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin:auto 0 0;padding-top:20px;}
-  .chips{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;padding-top:14px;list-style:none;}
-  .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(10,13,20,0.6);font-size:13.5px;font-weight:500;line-height:1.1;text-decoration:none;color:var(--ink);transition:border-color .2s ease,background-color .2s ease;}
-  .chip:hover{border-color:rgba(243,244,247,0.55);background:rgba(255,255,255,0.07);}
-  .chip:focus-visible{border-radius:999px;}
-
-  /* Featured */
-  .feat-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;}
-  .feat-side{display:grid;gap:16px;}
-  .card.feat-main{padding:0;overflow:hidden;}
-  .feat-shot{position:relative;aspect-ratio:16/8;overflow:hidden;border-bottom:1px solid var(--line);background:#0B0E16;}
-  .feat-shot img{position:absolute;right:-1%;top:-14%;width:auto;height:225%;max-width:none;opacity:0.95;}
-  .feat-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--surface-2) 0%,rgba(20,25,38,0.6) 30%,transparent 60%);pointer-events:none;}
-  .feat-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px;}
-  .feat-main h3{font-size:26px;}
-  .feat-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:20px;}
-  .feat-links a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;color:var(--green);text-underline-offset:3px;}
-
-  /* Approach */
-  .approach{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(28px,5vw,64px);padding:clamp(28px,5vw,52px);border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.005));}
-  .approach-quote{font-family:var(--ff-display);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-0.015em;margin-top:16px;}
-  .approach-quote em{font-style:normal;color:var(--blue);}
-  .points{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;}
-  .point{padding-left:16px;border-left:2px solid var(--line-2);}
-  .point h3{font-size:16px;font-weight:500;margin-bottom:6px;}
-  .point p{font-size:15px;line-height:1.6;color:var(--ink-2);}
-
-  /* Footer */
-  .site-footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);}
-  .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:36px;padding-bottom:36px;}
-  .footer-brand{display:flex;align-items:center;gap:12px;font-family:var(--ff-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-2);}
-  .footer-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:8px;font-family:var(--ff-display);font-weight:500;font-size:13px;letter-spacing:0;color:var(--ink);}
-  .footer-links{display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none;}
-  .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14px;color:var(--ink-2);text-decoration:none;transition:color .2s ease;}
-  .footer-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
-  .footer-copy{font-family:var(--ff-mono);font-size:12px;color:var(--ink-3);}
-
-  @media (max-width:960px){
-    .grid-4{grid-template-columns:repeat(2,1fr);}
-    .grid-3,.feat-grid{grid-template-columns:1fr;}
-    .approach{grid-template-columns:1fr;}
-    .stats{grid-template-columns:repeat(2,1fr);}
-    .stat:nth-child(3){border-left:0;}
-    .stat:nth-child(n+3){border-top:1px solid var(--line);}
-  }
-  @media (max-width:680px){
-    .hero{text-align:left;}
-    .hero h1{margin-left:0;}
-    .hero-sub{margin-left:0;}
-    .badge{border-radius:12px;align-items:flex-start;line-height:1.4;}
-    .badge-dot{margin-top:5px;}
-    .hero-actions{display:grid;grid-template-columns:1fr;}
-    .grid-4,.points{grid-template-columns:1fr;}
-    .stat{padding:18px;}
-    .stat-num{font-size:32px;}
-    .card{padding:20px;}
-    .line{padding:24px 20px;}
-    .card-shot,.line .card-shot{margin:-20px -20px 14px;}
-    .line .card-shot{margin:-24px -20px 14px;}
-    .feat-shot{aspect-ratio:16/10;}
-    .footer-inner{flex-direction:column;align-items:flex-start;}
-    .footer-links{margin-left:-8px;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{transition:none!important;animation:none!important;}
-    .card:hover{transform:none;}
-    .btn:hover .arrow,.card:hover .cta .arrow{transform:none;}
-  }
-
-  /* Visual layer: one accent per product line (AV green, Prompt Lab blue,
-     Notion red), tinted callouts, ruled section dividers and one card,
-     tag, chip and heading treatment. Selectors under .public-pages restate
-     values the shared reader flattens (public-viewport.css loads later). */
-  .accent-green{--accent:var(--green);} .accent-blue{--accent:var(--blue);} .accent-red{--accent:var(--red);} .accent-neutral{--accent:var(--ink-3);}
-  .page,.public-shell{--card-surface:var(--surface);--tri:linear-gradient(90deg,var(--green) 0 33.3%,var(--blue) 33.3% 66.6%,var(--red) 66.6%);}
-  [data-public-site="system"] .public-shell{--card-surface:var(--reader-surface);}
-
-  .btn--primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg));color:var(--bg);}
-  .badge{border-color:color-mix(in srgb,var(--green) 35%,var(--line));background:color-mix(in srgb,var(--green) 9%,transparent);color:var(--ink);}
-
-  /* Section heads: eyebrow, heading, then a rule carrying the three-line mark */
-  .section-head{position:relative;padding-bottom:18px;border-bottom:1px solid var(--line);}
-  .section-head::after{content:"";position:absolute;left:0;bottom:-2px;width:54px;height:3px;border-radius:2px;background:var(--tri);}
-  .eyebrow{color:var(--ink-2);}
-  .approach .eyebrow,[data-public-site="system"] .public-pages .approach h2.eyebrow{font-family:var(--ff-mono);font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin:0;}
-
-  /* Cards: accent rule on top, a faint wash of the accent, tag as a pill */
-  .card,[data-public-site="system"] .public-pages .card,[data-public-site="system"] .public-pages .card:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent,var(--line)) 7%,var(--card-surface)) 0,var(--card-surface) 9rem);}
-  .card[class*="accent-"],[data-public-site="system"] .public-pages .card[class*="accent-"]{border-top:3px solid var(--accent);}
-  .line::before{content:none;}
-  .card .tag{align-self:flex-start;display:inline-flex;align-items:center;min-height:24px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent,var(--ink-3)) 12%,transparent);color:var(--accent,var(--ink-2));line-height:1.3;}
-  .accent-neutral .tag{color:var(--ink-2);}
-  .card h3,.line h3,.feat-main h3{font-size:22px;line-height:1.25;margin-bottom:8px;}
-  .line h3{font-size:24px;}
-  .line .meta{border-top:1px dashed color-mix(in srgb,var(--accent) 35%,var(--line));margin-top:auto;padding-top:14px;}
-  .chip{border-color:color-mix(in srgb,var(--accent,var(--ink-3)) 38%,var(--line));background:color-mix(in srgb,var(--accent,var(--ink-3)) 8%,var(--card-surface));color:var(--ink);}
-  .chip:hover{border-color:var(--accent,var(--line-2));background:color-mix(in srgb,var(--accent,var(--ink-3)) 16%,var(--card-surface));}
-  .feat-links a{gap:6px;color:var(--accent);text-decoration:none;}
-  .feat-links a:hover{text-decoration:underline;}
-  .card-shot img.card-shot--portrait{object-position:center 30%;}
-
-  /* Stats: each figure keeps its product colour and gains a matching rule */
-  .stats,[data-public-site="system"] .public-pages .stats{padding:0;background:var(--card-surface);}
-  .stat{box-shadow:inset 0 3px 0 var(--stat-accent,var(--line-2));}
-  .stat:has(.c-green){--stat-accent:var(--green);} .stat:has(.c-blue){--stat-accent:var(--blue);} .stat:has(.c-red){--stat-accent:var(--red);}
-
-  /* Hero wash: soft product-colour light behind the headline */
-  .hero:not([hidden]){background:radial-gradient(ellipse 50% 40% at 50% 12%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 72%),radial-gradient(ellipse 30% 28% at 78% 30%,color-mix(in srgb,var(--green) 9%,transparent),transparent 72%),radial-gradient(ellipse 30% 28% at 22% 34%,color-mix(in srgb,var(--red) 7%,transparent),transparent 72%);}
-
-  /* The approach: a callout set apart from the proof cards by a divider */
-  section section::before{content:"";display:block;height:1px;margin:4px 0 28px;background:var(--line);}
-  .approach,[data-public-site="system"] .public-pages .approach{border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));border-left:4px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--card-surface));}
-  .point{border-left-color:color-mix(in srgb,var(--blue) 45%,var(--line));}
-  .point h3{color:var(--ink);}
-
-  /* Footer divider, restated for the reader, which strips footer borders */
-  .site-footer,[data-public-site="system"] .public-pages .site-footer{position:relative;border-top:1px solid var(--line);}
-  .site-footer::before{content:"";position:absolute;left:var(--gutter);top:-2px;width:54px;height:3px;border-radius:2px;background:var(--tri);}
-  [data-public-site="system"] .public-pages .site-footer::before{content:none;}
-  [data-public-site="system"] .public-pages .footer-inner{padding-top:20px;}
-  [data-public-site="system"] .public-pages .site-footer{break-inside:avoid-column;}
-
-  /* Featured fits one reader page on desktop: three equal cards */
-  @media (min-width:961px){
-    [data-public-site="system"] .public-pages .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
-    [data-public-site="system"] .public-pages .feat-side{display:contents;}
-    [data-public-site="system"] .public-pages .feat-shot img,[data-public-site="system"] .public-pages .card-shot img{max-height:180px;}
-  }
-  @media (max-width:680px){
-    .section-head{padding-bottom:14px;}
-    .approach,[data-public-site="system"] .public-pages .approach{border-left-width:3px;}
-  }
-</style>
-<script src="js/public-theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/public-viewport.css">
+<script src="js/public-theme.js"></script>
 <script src="js/public-viewport.js" defer></script>
+<style>
+  .studio-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 5vw, 72px); padding-block: clamp(16px, 7dvh, 72px); }
+  .studio-hero #hero-title { margin: 8px 0 16px; font-size: clamp(38px, 5.6vw, 82px); line-height: .99; letter-spacing: -.04em; }
+  #hero-title .muted { display: block; color: var(--reader-muted); }
+  .studio-hero img { display: block; width: 100%; height: auto; border: 1px solid var(--reader-line); border-radius: var(--studio-radius); }
+  .studio-hero figcaption { margin-top: 6px; color: var(--reader-muted); font-size: .83rem; }
+  .studio-card--av { border-top: 3px solid var(--green); }
+  .studio-card--prompt { border-top: 3px solid var(--blue); }
+  .studio-card--notion { border-top: 3px solid var(--red); }
+  .studio-card .studio-button { margin-top: 8px; }
+  .studio-card h3 a { color: inherit; }
+  .studio-notes { display: grid; gap: 12px; margin-top: 16px; }
+  @media (max-width: 680px), (max-height: 500px) {
+    .studio-hero { display: block; padding-block: 0; }
+    .studio-hero #hero-title { font-size: clamp(32px, 8vw, 48px); }
+  }
+  @media (max-width: 680px) and (min-height: 501px) {
+    .studio-hero img { max-height: min(29dvh, 220px); object-fit: contain; background: #101820; }
+  }
+  @media (max-height: 500px) {
+    .studio-hero #hero-title { font-size: 23px; margin-block: 4px; }
+    .studio-hero .studio-actions { margin-block: 5px; }
+    .studio-hero img { width: auto; }
+  }
+  @media (max-height: 340px) { .studio-hero figure { display: none; } }
+</style>
 </head>
 <body data-public-site="system">
 <a class="sbd-skip-link" href="#main-content">Skip to content</a>
-<div class="page">
-  <div class="page-bg" aria-hidden="true"></div>
-  <div class="page-inner">
-
-    <!-- NAV -->
-    <header class="sbd-site-header">
+<header class="sbd-site-header">
   <nav class="sbd-site-header__inner" aria-label="Primary">
     <a class="sbd-site-brand" href="/" aria-current="page">
       <span class="sbd-site-brand__mark" aria-hidden="true">SD</span>
@@ -285,244 +69,94 @@
     </a>
     <div class="sbd-site-links">
       <a href="/tools.html">Tools</a>
-      <a href="/av/">AV Suite</a>
+      <a href="https://avbydave.com/" rel="noopener noreferrer">AV Suite</a>
       <a href="/notion.html">Notion</a>
       <a href="/prompt-lab.html">Prompt Lab</a>
       <a href="/profile/">Dave</a>
     </div>
   </nav>
 </header>
-
-    <main>
-    <!-- HERO -->
-    <section data-public-panel="Start" id="main-content" class="hero wrap" tabindex="-1" aria-labelledby="hero-title">
-      <p class="badge"><span class="badge-dot" aria-hidden="true"></span><span>Built and maintained by Dave Robertson</span></p>
-      <h1 id="hero-title">Tools that do <span class="muted">the unglamorous work.</span></h1>
-      <p class="hero-sub">Offline-capable browser tools for live-show crews, a prompt-engineering workbench, and agents and widgets for Notion. Built by a live-event and broadcast technologist.</p>
-      <div class="hero-actions">
-        <a href="av/" class="btn btn--primary" data-track-cta="home:browse-av-tools">Open AV by Dave <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="#lines" class="btn btn--ghost" data-track-cta="home:audience-paths">See all three products</a>
-      </div>
-
-      <!-- spec strip -->
-      <ul class="stats" role="list" aria-label="At a glance">
-        <li class="stat"><div class="stat-num c-green">19</div><p class="stat-label">Browser AV tools that keep working offline</p></li>
-        <li class="stat"><div class="stat-num c-red">4</div><p class="stat-label">Notion AI agents, set up with Dave</p></li>
-        <li class="stat"><div class="stat-num c-red">4</div><p class="stat-label">Notion widgets, free and open source</p></li>
-        <li class="stat"><div class="stat-num c-blue">7</div><p class="stat-label">Enhancement modes in Prompt Lab</p></li>
-      </ul>
-    </section>
-
-    <!-- START HERE -->
-    <section data-public-panel="Find a tool" id="audiences" class="section wrap" aria-labelledby="audiences-title">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Start here</span>
-          <h2 id="audiences-title" class="h2">What do you need to get done?</h2>
+<main>
+  <section class="studio-panel" data-public-panel="Studio" id="main-content" tabindex="-1" aria-labelledby="hero-title">
+    <div class="studio-content studio-hero">
+      <div>
+        <p class="studio-kicker">Independent software studio</p>
+        <h1 id="hero-title">Tools for work <span class="muted">and play.</span></h1>
+        <p class="studio-lead">Dave Robertson builds software for live production, better prompts, and organized workspaces. The studio also makes apps, games, and trackers for life outside the booth.</p>
+        <div class="studio-actions">
+          <a class="studio-button studio-button--primary" href="/tools.html" data-track-cta="home:browse-tools">Explore the tools</a>
+          <a class="studio-button" href="https://avbydave.com/" rel="noopener noreferrer" data-track-cta="home:browse-av-tools">Visit AV by Dave</a>
         </div>
       </div>
-      <div class="grid-3">
-        <article class="card accent-green">
-          <p class="tag">Live-show operators</p>
-          <h3>Run a show</h3>
-          <p>One console: call up video, audio, show control, show ops, front office, the shop, infrastructure, lighting and the specialist tools as resizable panels, and save your arrangements as views.</p>
-          <p class="cta"><a class="card-link" href="av/?app=show-control" data-track-cta="audience:run-show">Open the console <span class="arrow" aria-hidden="true">→</span></a></p>
+      <figure>
+        <img src="img/av-by-dave-console.webp" alt="The AV by Dave console shows an equipment library and a 3D preview of a camera head." width="1600" height="1000" fetchpriority="high">
+        <figcaption>Equipment Lab in the AV by Dave console</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="studio-panel" data-public-panel="Products" id="lines" aria-labelledby="lines-title">
+    <div class="studio-content">
+      <h2 id="lines-title">Products</h2>
+      <div class="studio-grid" id="audiences">
+        <article class="studio-card studio-card--av">
+          <img src="img/av-video-card.webp" alt="" width="448" height="320" loading="lazy">
+          <h3><a href="https://avbydave.com/" rel="noopener noreferrer" data-track-cta="lines:av-suite">AV by Dave</a></h3>
+          <p>Plan and run live shows with browser tools for video, audio, lighting, show control, and more.</p>
+          <a class="studio-button" href="/av/">Open the console</a>
         </article>
-        <article class="card accent-blue">
-          <p class="tag">Anyone writing prompts</p>
-          <h3>Write better prompts</h3>
-          <p>Write, enhance, score, and compare prompts in a browser sidebar or the web app, and keep the good ones in a library.</p>
-          <p class="cta"><a class="card-link" href="prompt-lab.html" data-track-cta="audience:prompt-lab">See Prompt Lab <span class="arrow" aria-hidden="true">→</span></a></p>
+        <article class="studio-card studio-card--prompt">
+          <img src="img/prompt-lab.webp" alt="" width="1600" height="1000" loading="lazy">
+          <h3><a href="/prompt-lab.html" data-track-cta="lines:prompt-lab">Prompt Lab</a></h3>
+          <p>Write, refine, score, and organize prompts in the browser extension or the hosted workbench.</p>
+          <a class="studio-button" href="https://promptlab.tools/app" rel="noopener noreferrer">Open Prompt Lab</a>
         </article>
-        <article class="card accent-red">
-          <p class="tag">Notion workspaces</p>
-          <h3>Build in Notion</h3>
-          <p>Agents, embeddable widgets, skills, and prompt systems that live inside Notion instead of another app.</p>
-          <p class="cta"><a class="card-link" href="notion.html" data-track-cta="audience:notion">Browse the Notion tools <span class="arrow" aria-hidden="true">→</span></a></p>
-        </article>
-      </div>
-    </section>
-
-    <!-- PRODUCT LINES -->
-    <section data-public-panel="Products" id="lines" class="section wrap" aria-labelledby="lines-title">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Products</span>
-          <h2 id="lines-title" class="h2">Three product lines</h2>
-          <p class="lede">Each one stands on its own. Pick the one that fits the work.</p>
-        </div>
-      </div>
-      <div class="grid-3">
-        <article class="card line accent-green">
-          <div class="card-shot">
-            <img src="img/av-by-dave-console.webp" alt="AV by Dave console open to Equipment Lab, with a searchable equipment library on the left and a 3D model of a Cartoni Maxima 30 fluid head in the inspector." width="1600" height="1000" loading="lazy" decoding="async">
-          </div>
-          <span class="line-mark" aria-hidden="true">AV</span>
-          <p class="tag">Live shows</p>
-          <h3><a class="card-link" href="av/" data-track-cta="lines:av-suite">AV by Dave</a></h3>
-          <p>One console for live-show operators: every application and specialist tool as resizable panels in a shared workspace. Save your work in the browser and keep going without a connection.</p>
-          <p class="meta">19 tools · one console · offline</p>
-          <ul class="chips" role="list" aria-label="AV by Dave links">
-            <li><a class="chip" href="av/?app=show-control">Show Control</a></li>
-            <li><a class="chip" href="av/?app=video">AV Video</a></li>
-            <li><a class="chip" href="tools.html">All tools</a></li>
-          </ul>
-        </article>
-        <article class="card line accent-blue">
-          <span class="line-mark" aria-hidden="true">PL</span>
-          <p class="tag">Web · extension · source build</p>
-          <h3><a class="card-link" href="prompt-lab.html" data-track-cta="lines:prompt-lab">Prompt Lab</a></h3>
-          <p>A prompt-engineering workbench in your browser sidebar. Write, enhance, score, compare, and organize prompts. The hosted web app requires sign-in.</p>
-          <p class="meta">Free editor · optional Pro</p>
-          <ul class="chips" role="list" aria-label="Prompt Lab links">
-            <li><a class="chip" href="prompt-lab.html">Overview</a></li>
-            <li><a class="chip" href="https://promptlab.tools/app" target="_blank" rel="noopener noreferrer">Web app <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li>
-            <li><a class="chip" href="https://promptlab.tools/#pricing" target="_blank" rel="noopener noreferrer">Pricing <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li>
-          </ul>
-        </article>
-        <article class="card line accent-red">
-          <div class="card-shot">
-            <img src="img/notion.webp" alt="System by Dave Notion page headed &quot;Tools for Notion people&quot;, with agent and widget counts and the start of the agents gallery." width="1600" height="1000" loading="lazy" decoding="async">
-          </div>
-          <span class="line-mark" aria-hidden="true">N</span>
-          <p class="tag">Workspace</p>
-          <h3><a class="card-link" href="notion.html" data-track-cta="lines:notion">Notion</a></h3>
-          <p>AI agents that run on Notion AI for triage, briefings, and formatting, plus widgets you embed in any page for live dashboards.</p>
-          <p class="meta">4 agents · 4 free widgets</p>
-          <ul class="chips" role="list" aria-label="Notion links">
-            <li><a class="chip" href="agents.html">Agents</a></li>
-            <li><a class="chip" href="widgets.html">Widgets</a></li>
-            <li><a class="chip" href="skills.html">Skills</a></li>
-          </ul>
+        <article class="studio-card studio-card--notion">
+          <img src="img/notion-agents.webp" alt="" width="1600" height="1000" loading="lazy">
+          <h3><a href="/notion.html" data-track-cta="lines:notion">Notion tools</a></h3>
+          <p>Set up agents for everyday workspace tasks and embed free widgets in your Notion pages.</p>
+          <a class="studio-button" href="/agents.html">Meet the agents</a>
         </article>
       </div>
-    </section>
-
-    <!-- FEATURED -->
-    <section data-public-panel="Featured" id="featured" class="section wrap" aria-labelledby="featured-title">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Featured</span>
-          <h2 id="featured-title" class="h2">Worth a closer look</h2>
-        </div>
+    </div>
+  </section>
+  <section class="studio-panel" data-public-panel="What’s new" id="featured" aria-labelledby="featured-title">
+    <div class="studio-content">
+      <h2 id="featured-title">What’s new</h2>
+      <div class="studio-grid">
+        <a class="studio-card studio-card--av" href="https://avbydave.com/rehearsal-capture/" rel="noopener noreferrer">
+          <time datetime="2026-11">November 2026</time>
+          <h3>Rehearsal Capture review</h3>
+          <p>Review recorded runs alongside the cue timeline in the browser.</p>
+        </a>
+        <a class="studio-card studio-card--notion" href="/agents.html">
+          <time datetime="2026-11">November 2026</time>
+          <h3>Illustrated Notion Agents catalog</h3>
+          <p>Browse the agents for inbox triage, briefings, formatting, and prompt management.</p>
+        </a>
+        <a class="studio-card studio-card--prompt" href="https://avbydave.com/" rel="noopener noreferrer">
+          <time datetime="2026-11">November 2026</time>
+          <h3>AV by Dave has its own home</h3>
+          <p>Find the console, specialist tools, and the engineering blog in one place.</p>
+        </a>
       </div>
-      <div class="feat-grid">
-        <article class="card feat-main accent-blue">
-          <div class="feat-shot">
-            <img src="img/promptlab-extension-preview.webp" alt="The Prompt Lab sidebar open next to a web page, with quick prompts, an input box, and Enhance and Save to Library buttons." loading="lazy" width="1280" height="736">
-          </div>
-          <div class="feat-body">
-            <p class="tag">Prompt Lab</p>
-            <h3>A prompt workbench that lives in your sidebar</h3>
-            <p>Seven enhancement modes, live quality scoring, and a prompt library stored in your browser. A/B Compare is part of the optional Pro plan.</p>
-            <p class="cta"><a class="card-link" href="prompt-lab.html" data-track-cta="featured:prompt-lab">See what's inside <span class="arrow" aria-hidden="true">→</span></a></p>
-          </div>
-        </article>
-        <div class="feat-side">
-          <article class="card accent-green">
-            <div class="card-shot">
-              <img src="img/cue-sheet.webp" alt="Cue Sheet edit view with the sample corporate session: numbered cues with times, departments, actions, sources, owners and Ready/Standby/Hold status." width="1600" height="730" loading="lazy" decoding="async">
-            </div>
-            <p class="tag">AV by Dave</p>
-            <h3>Cue Sheet and Show Advance</h3>
-            <p>Cue Sheet runs the rundown with preview, playback, and print or CSV export. Show Advance collects contacts, access, schedule, power, network, and open questions before you arrive.</p>
-            <div class="feat-links">
-              <a href="cue-sheet.html" data-track-cta="featured:cue-sheet">Open Cue Sheet <span aria-hidden="true">→</span></a>
-              <a href="show-advance.html" data-track-cta="featured:show-advance">Open Show Advance <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="card accent-red">
-            <div class="card-shot">
-              <img class="card-shot--portrait" src="img/sort-inbox.webp" alt="Sort Inbox agent card: an illustrated man carrying a tray of sorted envelopes, with a short description of weekly Notion inbox triage." width="534" height="948" loading="lazy" decoding="async">
-            </div>
-            <p class="tag">Notion agent</p>
-            <h3>Sort Inbox</h3>
-            <p>Scheduled inbox triage for Notion. It classifies new entries, applies your routing rules, and leaves a short review queue.</p>
-            <p class="cta"><a class="card-link" href="agents.html#sort-inbox-details" data-track-cta="featured:sort-inbox">Read about Sort Inbox <span class="arrow" aria-hidden="true">→</span></a></p>
-          </article>
-        </div>
+    </div>
+  </section>
+  <section class="studio-panel" data-public-panel="About" id="about" aria-labelledby="proof-title">
+    <div class="studio-content">
+      <h2 id="proof-title">About the studio</h2>
+      <div class="studio-notes">
+        <p class="studio-lead" id="approach-title">System by Dave is the independent software studio of Dave Robertson, a live-event and broadcast technologist. The studio’s production tools come from jobs operators need to do on real shows.</p>
+        <p class="studio-lead">The AV by Dave console brings 19 tools into a shared workspace. Tools that support offline use save work in the browser.</p>
       </div>
-    </section>
-
-    <!-- PROOF SURFACES -->
-    <section data-public-panel="About" id="about" class="section wrap" aria-labelledby="proof-title">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Check the work</span>
-          <h2 id="proof-title" class="h2">Source, background, and how the site runs</h2>
-        </div>
+      <div class="studio-actions">
+        <a class="studio-button" href="/profile/">About Dave</a>
+        <a class="studio-button" href="/project-registry.html">Project registry</a>
+        <a class="studio-button" href="/privacy-policy.html">Privacy</a>
+        <a class="studio-button" href="https://github.com/DaveHomeAssist" rel="noopener noreferrer">GitHub</a>
       </div>
-      <div class="grid-3">
-        <article class="card accent-blue">
-          <p class="tag">Project Registry</p>
-          <h3>Public repo snapshot</h3>
-          <p>A public-safe list of active repositories with their stack, status, and recent activity.</p>
-          <p class="cta"><a class="card-link" href="project-registry.html" data-track-cta="proof:registry">Open the registry <span class="arrow" aria-hidden="true">→</span></a></p>
-        </article>
-        <article class="card accent-red">
-          <p class="tag">About Dave</p>
-          <h3>Operator background</h3>
-          <p>Live events, broadcast, and systems work: the experience these tools come from.</p>
-          <p class="cta"><a class="card-link" href="profile/" data-track-cta="proof:profile">About Dave <span class="arrow" aria-hidden="true">→</span></a></p>
-        </article>
-        <article class="card accent-neutral">
-          <p class="tag">Privacy</p>
-          <h3>Static by design</h3>
-          <p>Most pages are plain HTML served from GitHub Pages.</p>
-          <p class="cta"><a class="card-link" href="privacy-policy.html" data-track-cta="proof:privacy">Read the privacy policy <span class="arrow" aria-hidden="true">→</span></a></p>
-        </article>
-      </div>
-    <!-- APPROACH -->
-    <section class="section wrap" aria-labelledby="approach-title">
-      <div class="approach">
-        <div>
-          <h2 id="approach-title" class="eyebrow">The approach</h2>
-          <p class="approach-quote">Each tool starts from a real job and is built to <em>get out of the way</em> once you know it.</p>
-        </div>
-        <div class="points">
-          <div class="point">
-            <h3>Runs where you work</h3>
-            <p>AV tools run in the browser and keep working offline. Notion agents run on Notion AI, and widgets embed in a Notion page.</p>
-          </div>
-          <div class="point">
-            <h3>Your data stays local</h3>
-            <p>AV tools save to your browser and export to files you keep. Nothing here needs an account on this site.</p>
-          </div>
-          <div class="point">
-            <h3>Works alone or together</h3>
-            <p>Use one tool, or pass show details from one AV tool to the next. Every handoff asks before it imports anything.</p>
-          </div>
-          <div class="point">
-            <h3>Plain pricing</h3>
-            <p>AV tools and widgets are free. Prompt Lab has a free editor and an optional Pro plan at $9/month.</p>
-          </div>
-        </div>
-      </div>
-    </section>    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <div class="footer-brand"><span class="footer-mark" aria-hidden="true">SD</span>System by Dave</div>
-        <nav aria-label="Footer">
-          <ul class="footer-links" role="list">
-            <li><a href="av/">AV Suite</a></li>
-            <li><a href="prompt-lab.html">Prompt Lab</a></li>
-            <li><a href="notion.html">Notion</a></li>
-            <li><a href="tools.html">Tools</a></li>
-            <li><a href="profile/">About Dave</a></li>
-            <li><a href="privacy-policy.html">Privacy</a></li>
-            <li><a href="https://github.com/DaveHomeAssist" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li>
-          </ul>
-        </nav>
-        <span class="footer-copy">© 2026</span>
-      </div>
-    </footer>
-    </section>
-
-    </main>
-
-    <!-- FOOTER -->
-
-  </div>
-</div>
+    </div>
+  </section>
+</main>
 <script src="js/sbd-cta-metrics.js" defer></script>
 <script src="js/sbd-public-nav.js" defer></script>
 <script src="js/sbd-shortcuts.js" defer></script>
