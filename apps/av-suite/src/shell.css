@@ -123,6 +123,8 @@ html[data-av-focus="true"] .suite-actions>button[aria-haspopup="dialog"]{display
 
 /* Short screens share one control row so the panel still has a usable body. */
 @media(max-width:1099px) and (max-height:500px){
+  /* The header row is overlaid on the first 44px. Keep the first-visit card below it. */
+  .suite-intro{margin-top:44px}
   html .suite-app .suite-header{position:relative;height:0;min-height:0;flex:0 0 0;padding:0;border:0}
   .suite-header .suite-identity{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
   .suite-header .suite-actions{position:absolute;top:0;right:4px;z-index:20}
@@ -163,6 +165,10 @@ html[data-av-focus="true"] .suite-actions>button[aria-haspopup="dialog"]{display
 .suite-intro__actions .suite-intro__primary{background:var(--av-accent,#e08a4f);border-color:var(--av-accent,#e08a4f);color:var(--av-primary-ink)}
 .suite-intro__actions a:focus-visible,.suite-intro__actions button:focus-visible{outline:2px solid var(--av-focus,var(--av-accent,#e08a4f));outline-offset:2px}
 html[data-av-focus="true"] .suite-intro{display:none}
+.suite-intro--collapsed{padding:4px 10px}
+.suite-intro--collapsed h2{margin:0}
+.suite-intro--collapsed button{min-height:44px;padding:0 14px;border:1px solid var(--av-line);border-radius:6px;background:var(--av-surface);color:var(--av-text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.suite-intro--collapsed button:focus-visible{outline:2px solid var(--av-focus,var(--av-accent,#e08a4f));outline-offset:2px}
 @media(max-width:680px){
   .suite-intro{padding:8px 10px;gap:8px}
   .suite-intro__text{flex-basis:100%}

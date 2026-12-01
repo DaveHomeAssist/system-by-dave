@@ -34,6 +34,10 @@
     "probe:av-themes": "node scripts/probe_av_themes.js",
     "probe:import-xss": "node scripts/probe_import_xss.mjs",
     "probe:cue-sheet-editing": "node scripts/probe_cue_sheet_editing.mjs",
+    "test:teleprompter-remote": "node --test scripts/teleprompter_remote.test.mjs scripts/teleprompter_relay.test.mjs",
+    "probe:teleprompter-remote": "node scripts/probe_teleprompter_remote.mjs",
+    "relay:teleprompter:dev": "node apps/teleprompter-relay/dev-server.mjs",
+    "relay:teleprompter:deploy": "npx --yes wrangler@4 deploy --config apps/teleprompter-relay/wrangler.toml",
     "probe:thephilly": "node scripts/probe_thephilly.mjs",
     "probe:led-configurator": "node scripts/probe_led_wall_configurator.js",
     "probe:throwline-stage": "node scripts/probe_throwline_stage3d.js",
@@ -54,7 +58,7 @@
     "test:public-viewport": "node scripts/probe_public_viewport.mjs",
     "verify:public-navigation": "node scripts/verify_public_navigation.js && npm run verify:wst-navigation",
     "verify:wst-navigation": "node --test wst/navigation-contract.test.mjs wst/workspace.test.mjs",
-    "verify:public-consistency": "node scripts/verify_public_consistency.js",
+    "verify:public-consistency": "node scripts/verify_public_consistency.js && node scripts/verify_favicons.mjs",
     "probe:console-guide": "node scripts/probe_console_guide.mjs",
     "probe:field-kit": "node scripts/launch/probe_field_kit.mjs",
     "smoke:field-kit-checkout": "node scripts/smoke_field_kit_checkout.mjs",
@@ -142,6 +146,7 @@
     "typescript": "^5.7.2",
     "vite": "^6.4.5",
     "vitest": "4.1.12",
+    "ws": "^8.23.1",
     "zod": "^4.6.7"
   },
   "dependencies": {
