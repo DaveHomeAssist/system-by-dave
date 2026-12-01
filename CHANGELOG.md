@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Frame-sync delay caption
+
+- The demos hub frame-sync card now cites the AJA FS4 spec sheet: about 2 frames at low frame rates and 4 frames at high frame rates.
+
 ## November 30, 2026. Equipment Lab camera rig and console models
 
 - C01 and C03–C07 open in the Equipment Lab inspector with a 3D canvas and a part list. C01 is the Fujinon XA66 box lens (eight parts). C03–C07 are one part each: camera body, studio viewfinder, lens cradle, tripod and pan bars.
