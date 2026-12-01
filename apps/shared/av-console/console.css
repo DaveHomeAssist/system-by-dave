@@ -60,7 +60,7 @@ html[data-av-theme="black"] .console-grid{--av-dot:rgba(255,255,255,.13)}
 .console-bar-icon{flex:none;display:inline-grid;place-items:center;min-width:44px;padding:0;border-color:transparent;background:transparent;color:var(--av-text-2)}
 .console-bar-icon:hover{color:var(--av-text);background:var(--av-surface-3,var(--av-surface-2))}
 .console-bar-icon svg,.console-search svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.console-search,.console-chooser-bar label.console-search{flex:1 1 96px;min-width:0;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;font-size:14px;font-weight:400;min-height:44px;margin-left:auto;padding:0 10px;border:1px solid var(--av-line);border-radius:6px;background:var(--av-control,var(--av-surface-2));color:var(--av-muted);cursor:text}
+.console-search,.console-chooser-bar label.console-search{flex:1 1 96px;min-width:0;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;font-size:14px;font-weight:400;min-height:44px;margin-left:auto;padding:0 10px;border:1px solid var(--av-input-border,var(--av-line-strong));border-radius:6px;background:var(--av-control,var(--av-surface-2));color:var(--av-muted);cursor:text}
 .console-search:hover{border-color:var(--av-line-strong)}
 .console-search:focus-within{border-color:var(--av-focus,var(--av-accent));outline:2px solid var(--av-focus,var(--av-accent));outline-offset:1px;color:var(--av-text)}
 .console-search input,html[data-av-theme] .console-search input{flex:1;width:100%;min-width:0;min-height:0;height:40px;padding:0;border:0;border-radius:0;background:transparent;color:var(--av-text);outline:0;box-shadow:none}

@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stampFavicons } from './favicon_links.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PUBLISH_FILTER = path.join(ROOT, 'scripts/pages-publish.filter');
@@ -23,6 +24,9 @@ export function stagePublicSite(outDir, source = ROOT) {
   fs.rmSync(destination, { recursive: true, force: true });
   fs.mkdirSync(destination, { recursive: true });
   execFileSync('rsync', ['-a', `--filter=merge ${PUBLISH_FILTER}`, `${from}/`, `${destination}/`], { stdio: 'inherit' });
+  // Managed exports (fmp, NoteForge, cheesesteaks) cannot be edited in source.
+  // Stamp the links onto the copy Pages actually serves.
+  stampFavicons(destination, from);
   return destination;
 }
 

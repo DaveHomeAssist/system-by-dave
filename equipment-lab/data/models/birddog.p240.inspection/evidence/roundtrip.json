@@ -1,0 +1,26 @@
+{
+  "idsFound": 22,
+  "missing": [],
+  "textures": 15,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.0836,
+      0,
+      -0.0939
+    ],
+    "max": [
+      0.0836,
+      0.222,
+      0.0939
+    ],
+    "size": [
+      0.1672,
+      0.222,
+      0.1878
+    ]
+  },
+  "triangles": 10502,
+  "rootName": "p240root",
+  "nonFinite": 0
+}

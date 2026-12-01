@@ -3,10 +3,7 @@
    plus previous/next within the tool's department.
    Self-contained, dependency-free. Coexists with js/av-suite-context.js (that
    dock is bottom-left and only appears with ?sbdShow= context; this sits
-   bottom-right and always shows). Opt out with <html data-sbd-nav="off">.
-   The opt-out is live: setting it after the bar renders hides the bar, and
-   clearing it shows the bar again. Narrow screens collapse the bar to a
-   Tools button so it does not cover the page. */
+   bottom-right and always shows). Opt out with <html data-sbd-nav="off">. */
 (function(){
   // Tool data comes from js/sbd-registry.js (single source of truth).
   // Pages must include the registry before this script.
@@ -254,8 +251,8 @@
       var embedded = el('nav', 'sbd-nav sbd-nav-embedded');
       embedded.setAttribute('aria-label', 'Tool navigation');
       embedded.setAttribute('data-sbd-nav', 'true');
-      embedded.appendChild(link('', '/', 'Home'));
-      embedded.appendChild(link('', 'av/', 'AV by Dave'));
+      embedded.appendChild(link('', '/', 'Home', 'Return to this site home'));
+      embedded.appendChild(link('', 'av/', 'AV by Dave', 'Open the AV by Dave console'));
       slot.appendChild(embedded);
       return;
     }
@@ -272,54 +269,28 @@
       '.sbd-nav .sbd-nav-dept{color:#93a1b3;font:700 10px "SFMono-Regular",Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;padding:0 4px;white-space:nowrap}',
       '.sbd-nav .sbd-nav-sep{width:1px;align-self:stretch;margin:2px 1px;background:rgba(120,132,148,.32)}',
       '.sbd-nav .sbd-nav-step{max-width:150px;overflow:hidden;text-overflow:ellipsis}',
-      '.sbd-nav-toggle{display:none}',
-      '.sbd-nav-panel{display:contents}',
-      'html[data-sbd-nav="off"] .sbd-nav{display:none!important}',
-      'html[data-sbd-nav="off"] body.has-sbd-nav{padding-bottom:0!important}',
-      'html[data-av-workspace="led"] .sbd-nav-toggle{display:none!important}',
-      'html[data-av-workspace="led"] .sbd-nav-panel{display:contents!important}',
-      '@media (max-width:980px){html:not([data-av-workspace="led"]) body.has-sbd-nav{padding-bottom:max(calc(72px + env(safe-area-inset-bottom)),var(--sbd-nav-stack-clearance,0px))}html:not([data-av-workspace="led"]) .sbd-nav{left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;width:max-content;max-width:min(420px,calc(100vw - 20px));max-height:70vh;overflow:auto}html:not([data-av-workspace="led"]) .sbd-nav-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 14px;border:1px solid rgba(120,132,148,.4);border-radius:8px;color:#e9eef5;background:rgba(30,37,47,.85);font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}html:not([data-av-workspace="led"]) .sbd-nav-toggle:focus-visible{outline:2px solid #e08a4f;outline-offset:2px}html:not([data-av-workspace="led"]) .sbd-nav:not(.is-open) .sbd-nav-panel{display:none}html:not([data-av-workspace="led"]) .sbd-nav.is-open .sbd-nav-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:5px}html:not([data-av-workspace="led"]) .sbd-nav a{min-width:0;min-height:44px;padding:7px 9px;justify-content:center;text-align:center;white-space:normal}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-sep{display:none}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-dept{grid-column:1/-1;text-align:center;padding-top:2px}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-step{max-width:none;min-width:0}}',
-      '@media (prefers-reduced-motion:reduce){.sbd-nav a,.sbd-nav-toggle{transition:none}}',
+      '@media (max-width:680px){body.has-sbd-nav{padding-bottom:max(calc(126px + env(safe-area-inset-bottom)),var(--sbd-nav-stack-clearance,0px))}.sbd-nav{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;max-height:30vh;overflow:auto}.sbd-nav a{min-width:0;min-height:44px;padding:7px 9px;justify-content:center;text-align:center;white-space:normal}.sbd-nav .sbd-nav-sep{display:none}.sbd-nav .sbd-nav-dept{grid-column:1/-1;text-align:center;padding-top:2px}.sbd-nav .sbd-nav-step{max-width:none;min-width:0}}',
+      '@media (prefers-reduced-motion:reduce){.sbd-nav a{transition:none}}',
       '@media print{.sbd-nav{display:none!important}}'
     ].join('');
 
     var nav = el('nav', 'sbd-nav');
     nav.setAttribute('data-sbd-nav', 'true');
     nav.setAttribute('aria-label', 'Tool navigation');
-    var toggle = el('button', 'sbd-nav-toggle', 'Tools');
-    toggle.type = 'button';
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-controls', 'sbd-nav-links');
-    var panel = el('div', 'sbd-nav-panel');
-    panel.id = 'sbd-nav-links';
 
-    // Visible text is the accessible name. A longer aria-label that does not
-    // contain that text fails the label-in-name check.
-    panel.appendChild(link('', '/', 'Home'));
-    panel.appendChild(link('', withContext('av/'), 'AV by Dave'));
+    nav.appendChild(link('', '/', 'Home', 'Return to this site home'));
+    nav.appendChild(link('', withContext('av/'), 'AV by Dave', 'Open the AV by Dave console'));
 
     var here = locate(route);
     if(here && here.dept.tools.length > 1){
-      panel.appendChild(el('span', 'sbd-nav-sep'));
-      panel.appendChild(el('span', 'sbd-nav-dept', here.dept.label));
+      nav.appendChild(el('span', 'sbd-nav-sep'));
+      nav.appendChild(el('span', 'sbd-nav-dept', here.dept.label));
       var n = here.dept.tools.length;
       var prev = here.dept.tools[(here.index - 1 + n) % n];
       var next = here.dept.tools[(here.index + 1) % n];
-      panel.appendChild(link('sbd-nav-step', withContext(prev.href), 'Previous: ' + prev.name));
-      panel.appendChild(link('sbd-nav-step', withContext(next.href), 'Next: ' + next.name));
+      nav.appendChild(link('sbd-nav-step', withContext(prev.href), 'Previous: ' + prev.name, 'Previous in ' + here.dept.label + ': ' + prev.name));
+      nav.appendChild(link('sbd-nav-step', withContext(next.href), 'Next: ' + next.name, 'Next in ' + here.dept.label + ': ' + next.name));
     }
-    nav.appendChild(toggle);
-    nav.appendChild(panel);
-    toggle.addEventListener('click', function(){
-      var open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('keydown', function(event){
-      if(event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
-      nav.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.focus();
-    });
 
     document.head.appendChild(style);
     document.body.appendChild(nav);
@@ -327,17 +298,8 @@
     keepClearOfShowDock(nav);
   }
 
-  function watchNavMode(){
-    if(typeof MutationObserver !== 'function') return;
-    new MutationObserver(function(){
-      if(document.documentElement.getAttribute('data-sbd-nav') === 'off') return;
-      if(!document.querySelector('nav.sbd-nav')) render();
-    }).observe(document.documentElement, {attributes:true, attributeFilter:['data-sbd-nav']});
-  }
-
   function start(){
     render();
-    watchNavMode();
     guardSaves();
   }
 

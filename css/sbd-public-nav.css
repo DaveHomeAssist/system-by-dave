@@ -257,7 +257,7 @@ html[data-sbd-embed="panel"] .sbd-site-header {
   .sbd-section-nav a {
     min-width: 0;
     padding: 0 4px;
-    font-size: 12px;
+    font-size: 10px;
     white-space: normal;
     text-align: center;
   }
@@ -286,17 +286,6 @@ html[data-sbd-embed="panel"] .sbd-site-header {
   }
 }
 
-button:disabled,
-[aria-disabled="true"] { cursor: not-allowed; }
-select { cursor: pointer; }
-
-/* iOS Safari zooms the page when a focused field is under 16px. */
-@media (pointer: coarse) {
-  input, select, textarea {
-    font-size: max(16px, 1em) !important;
-  }
-}
-
 @media print {
   .sbd-public-nav,
   .sbd-site-header,
@@ -304,5 +293,15 @@ select { cursor: pointer; }
   .sbd-section-nav,
   .sbd-skip-link {
     display: none !important;
+  }
+}
+
+button:disabled,
+[aria-disabled="true"] { cursor: not-allowed; }
+select { cursor: pointer; }
+/* iOS Safari zooms the page when a focused field is under 16px. */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: max(16px, 1em) !important;
   }
 }

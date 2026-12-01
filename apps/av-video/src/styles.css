@@ -42,8 +42,8 @@
 .mv-showing{font:600 12.5px ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mv-name{font-size:11px;color:#9aa6b4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mv-tag{position:absolute;top:5px;left:5px;padding:1px 6px;font:700 10px ui-monospace,monospace;letter-spacing:.08em;background:#c9d2dc;color:#0a0d12}
-.mv-program,.mv-live{border-color:#e65b4c}.mv-program .mv-tag,.mv-live .mv-tag{background:#e65b4c}
-.mv-preview{border-color:#4fb37c}.mv-preview .mv-tag{background:#4fb37c}
+.mv-program,.mv-live{border-color:var(--av-danger)}.mv-program .mv-tag,.mv-live .mv-tag{background:var(--av-danger);color:var(--av-bg)}
+.mv-preview{border-color:var(--av-success)}.mv-preview .mv-tag{background:var(--av-success);color:var(--av-bg)}
 .mv-unset .mv-showing,.mv-unrouted .mv-showing{color:#f0c36f}
 .mv-tile.is-selected{outline:3px solid var(--av-accent);outline-offset:1px}
 .draft-offer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 24px;background:var(--av-warning-soft);border-bottom:1px solid var(--av-warning-line)}

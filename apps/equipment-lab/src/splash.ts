@@ -26,12 +26,17 @@ const PREVIEWS: Record<string, string> = {
   N07: 'nnc-xdj-xz.jpg', N08: 'nnc-prime-4.jpg', N09: 'nnc-cva-118.jpg', N10: 'nnc-ekx-15sp.jpg', N11: 'nnc-j-six.jpg', N12: 'nnc-vertigo-tri-led.jpg',
   N13: 'nnc-haze-1dx.jpg', N14: 'nnc-lasercube-2w.jpg', N15: 'nnc-tl60.jpg', N16: 'nnc-sm58.jpg',
   F01: 'atem-hd8-iso.jpg', F02: 'ccu4.jpg', F03: 'p240.jpg', F04: 'superjoy-g1.jpg',
-  I03: 'smartfade-1248.jpg', C01: 'fujinon-digipower66.jpg', C02: 'cartoni-maxima30.jpg', P01: 'barco-udm-4k22.jpg', P02: 'panasonic-pt-dw830.jpg', P03: 'panasonic-pt-rz970.jpg',
+  I01: 'etc-ion.jpg', I02: 'etc-2x20-wing.jpg', I03: 'etc-smartfade-1248.jpg', C01: 'fujinon-xa66.jpg', C02: 'cartoni-maxima30.jpg',
+  C03: 'generic-camera-body.jpg', C04: 'generic-studio-finder.jpg', C05: 'generic-lens-cradle.jpg', C06: 'generic-tripod.jpg', C07: 'cartoni-pan-bars.jpg',
+  P01: 'barco-udm-4k22.jpg', P02: 'panasonic-pt-dw830.jpg', P03: 'panasonic-pt-rz970.jpg',
+  R01: 'ursa-broadcast-g2.jpg', R02: 'fujinon-la16x8brm.jpg', R03: 'ursa-studio-viewfinder-g2.jpg', R04: 'camera-fiber-converter.jpg',
+  R05: 'studio-fiber-converter.jpg', R06: 'vinten-pan-head.jpg', R07: 'vinten-tripod.jpg', R08: 'fujinon-fmm-x1.jpg',
+  R09: 'zoom-demand.jpg', R10: 'focus-demand.jpg', R11: 'rig-pan-bars.jpg', R12: 'camera-plate.jpg', R13: 'tripod-spreader.jpg',
 };
 // Assembly renders, shared by every entry that opens in the same viewer.
 const SHARED_PREVIEWS: Record<string, { file: string; pos: string }> = {
   'https://housevideo.app/fmp/rig/index.html': { file: 'fmp-rig.jpg', pos: '50% 38%' },
-  'https://ion-workbench.davein4k.chatgpt.site/camera/': { file: 'camera-rig.jpg', pos: '50% 45%' },
+  '/equipment-lab/viewers/ion/camera/': { file: 'camera-rig.jpg', pos: '50% 45%' },
 };
 // Qualified against the reference checklist shipped in its model package.
 const REFERENCE = new Set(['C02']);

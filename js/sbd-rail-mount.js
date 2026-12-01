@@ -166,12 +166,32 @@
       });
       if(eventTarget&&typeof eventTarget.addEventListener==='function') eventTarget.addEventListener(CONSOLE_ACTIVE_EVENT,activeSnapshot);
       renderRail();
+      var alive=true;
+      var shortQuery=null;
+      function onShortChange(){
+        if(!alive||!rendered) return;
+        var top=rendered.rail&&typeof rendered.rail.scrollTop==='number'?rendered.rail.scrollTop:0;
+        renderRail(rendered.state);
+        if(rendered&&rendered.rail) rendered.rail.scrollTop=top;
+      }
+      try{
+        if(root.matchMedia){
+          shortQuery=root.matchMedia('(max-height: 800px)');
+          if(shortQuery.addEventListener) shortQuery.addEventListener('change',onShortChange);
+          else if(shortQuery.addListener) shortQuery.addListener(onShortChange);
+        }
+      }catch(error){shortQuery=null;}
       return {
         ok:true,
         store:store,
         controller:controller,
         rendered:function(){return rendered;},
         destroy:function(){
+          alive=false;
+          if(shortQuery){
+            if(shortQuery.removeEventListener) shortQuery.removeEventListener('change',onShortChange);
+            else if(shortQuery.removeListener) shortQuery.removeListener(onShortChange);
+          }
           if(eventTarget&&typeof eventTarget.removeEventListener==='function') eventTarget.removeEventListener(CONSOLE_ACTIVE_EVENT,activeSnapshot);
           if(controller) controller.destroy();
           if(rendered) rendered.destroy();

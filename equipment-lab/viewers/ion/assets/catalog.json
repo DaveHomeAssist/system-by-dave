@@ -1,0 +1,4310 @@
+{
+  "schema_version": "1.0",
+  "guide_id": "ion-classic-universal-2x20",
+  "revision": "0.13",
+  "limits": "Nominal enclosures. Key grouping from ETC 4310K1110 layout; individual coordinates approximate. Side by side training layout. No hardware output.",
+  "sources": [
+    {
+      "source_id": "key-layout",
+      "locator": "https://support.etcconnect.com/ETC/Consoles/Eos_Family/Eos_Family_General_Topics/Eos_Console_Keycap_Replacement_Guide"
+    }
+  ],
+  "components": [
+    {
+      "component_id": "ion-rear-panel",
+      "label": "Rear I/O panel",
+      "kind": "Rear I/O",
+      "parent_id": "ion-console",
+      "purpose": "Rear connections from the Ion Geography drawing in the Eos 2.9.1 manual, page 12.",
+      "action": "Select a connector to inspect its role. Choose Photo for the source diagram.",
+      "expected_result": "Reference configuration: two Ethernet, two DVI and DisplayPort. Earlier Ion hardware differs; the venue revision is not established.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "view": "rear",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-power-switch",
+      "label": "Hard power switch",
+      "kind": "Power",
+      "parent_id": "ion-console",
+      "purpose": "Rear mains switch.",
+      "action": "Shut down Eos before switching off mains power.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-iec",
+      "label": "IEC power inlet",
+      "kind": "Power",
+      "parent_id": "ion-console",
+      "purpose": "AC mains inlet.",
+      "action": "Use the power rating and approved supply for the actual console.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-usb-a",
+      "label": "USB pair A",
+      "kind": "USB",
+      "parent_id": "ion-console",
+      "purpose": "Two USB peripheral ports.",
+      "action": "Connect supported USB peripherals; this is not a console network port.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [
+        "USB",
+        "peripheral"
+      ],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-usb-b",
+      "label": "USB pair B",
+      "kind": "USB",
+      "parent_id": "ion-console",
+      "purpose": "Two USB peripheral ports.",
+      "action": "USB can connect supported wings, keyboards and pointing devices.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [
+        "USB",
+        "peripheral"
+      ],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-usb-c",
+      "label": "USB pair C",
+      "kind": "USB",
+      "parent_id": "ion-console",
+      "purpose": "Two USB peripheral ports.",
+      "action": "Peripheral support depends on the console system.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [
+        "USB",
+        "peripheral"
+      ],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-ethernet-a",
+      "label": "Ethernet A",
+      "kind": "Network",
+      "parent_id": "ion-console",
+      "purpose": "RJ45 network connector.",
+      "action": "Check the console network settings and the connected lighting network before configuring a remote.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [
+        "network",
+        "RJ45",
+        "LAN"
+      ],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-ethernet-b",
+      "label": "Ethernet B",
+      "kind": "Network",
+      "parent_id": "ion-console",
+      "purpose": "Second RJ45 network connector in this reference layout.",
+      "action": "Check the assigned interface and address. Do not infer its configuration from its position.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [
+        "network",
+        "RJ45",
+        "LAN"
+      ],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-esata",
+      "label": "eSATA",
+      "kind": "Port",
+      "parent_id": "ion-console",
+      "purpose": "eSATA connector identified by the manual.",
+      "action": "Identification only; this guide does not specify a supported storage workflow.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-displayport",
+      "label": "DisplayPort",
+      "kind": "Video",
+      "parent_id": "ion-console",
+      "purpose": "External display connection.",
+      "action": "The reference console supports at most two active monitor ports at once.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-dvi-upper",
+      "label": "DVI upper",
+      "kind": "Video",
+      "parent_id": "ion-console",
+      "purpose": "External DVI monitor connection.",
+      "action": "Check monitor configuration in the console settings.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-dvi-lower",
+      "label": "DVI lower",
+      "kind": "Video",
+      "parent_id": "ion-console",
+      "purpose": "Second external DVI monitor connection.",
+      "action": "Check the actual rear hardware revision before selecting video adapters.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-audio",
+      "label": "Audio sockets · reserved",
+      "kind": "Reserved",
+      "parent_id": "ion-console",
+      "purpose": "The manual marks these audio sockets as reserved for future implementation.",
+      "action": "Do not treat their physical presence as an enabled audio input or output.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-midi-out",
+      "label": "MIDI Out",
+      "kind": "MIDI",
+      "parent_id": "ion-console",
+      "purpose": "MIDI output connector in the documented rear layout.",
+      "action": "Use the Eos show control configuration and the installed version’s documentation.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-midi-in",
+      "label": "MIDI In",
+      "kind": "MIDI",
+      "parent_id": "ion-console",
+      "purpose": "MIDI input connector in the documented rear layout.",
+      "action": "Confirm the connected device and show control settings.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-dmx-1",
+      "label": "DMX output 1",
+      "kind": "DMX",
+      "parent_id": "ion-console",
+      "purpose": "First physical DMX output connector.",
+      "action": "Verify the console port assignment and patch. Its position does not establish the venue’s universe.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [
+        "DMX",
+        "output"
+      ],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-dmx-2",
+      "label": "DMX output 2",
+      "kind": "DMX",
+      "parent_id": "ion-console",
+      "purpose": "Second physical DMX output connector.",
+      "action": "Verify the console port assignment and patch before tracing the line to fixtures.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [
+        "DMX",
+        "output"
+      ],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-remote-trigger",
+      "label": "Remote trigger",
+      "kind": "Trigger",
+      "parent_id": "ion-console",
+      "purpose": "D-sub remote trigger connector.",
+      "action": "Consult the exact console documentation for pinout and contact closure wiring.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-rear-lock",
+      "label": "Security lock slot",
+      "kind": "Physical",
+      "parent_id": "ion-console",
+      "purpose": "Kensington lock position identified by the manual.",
+      "action": "Physical security fitting, not a signal connection.",
+      "expected_result": "Manual reference layout; approximate geometry. No connection or hardware control is performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Eos 2.9.1 operations manual, printed page 12, Ion Geography rear diagram",
+      "view": "rear",
+      "reference_image": "assets/geography.png",
+      "hardware_revision": "Manual dual-Ethernet / DisplayPort layout; venue revision unverified",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "rear"
+      ]
+    },
+    {
+      "component_id": "ion-about",
+      "label": "About",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Show information about the selected channels or the console.",
+      "action": "Clear the command line and press [About] for console information. Select channels first for fixture information.",
+      "expected_result": "The venue photo showed Eos 2.9.1 Build 17. This trainer does not query that console.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-record",
+      "label": "Record",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Store a look in a record target.",
+      "action": "Select the intended channels, then [Record] [Sub] [number] [Enter].",
+      "expected_result": "Selective recording stores only that channel selection. Existing sub content may merge.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-sub",
+      "label": "Sub",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Select a submaster record target.",
+      "action": "Use [Sub] [number]. Press [Sub] twice to open the Submaster List.",
+      "expected_result": "A submaster number is a software target, independent of physical fader slot.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-live",
+      "label": "Live",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Work with the live output state.",
+      "action": "Press [Live] to return to Live programming.",
+      "expected_result": "On a real desk, level changes here can affect the stage.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-blind",
+      "label": "Blind",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Edit stored data without directly changing the stage look.",
+      "action": "Press [Blind] [Sub] [number] [Enter] to edit a stored sub.",
+      "expected_result": "Blind edits store immediately; no Record or Update is required.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-clear",
+      "label": "Clear",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Clear command line entries or selection.",
+      "action": "Use [Clear] to clear the command line before starting a new command.",
+      "expected_result": "Clear does not by itself release manual levels.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-sneak",
+      "label": "Sneak",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Release manual control back to the underlying playback state.",
+      "action": "With no channel selection, [Sneak] [Enter] releases manual data using the configured Sneak time.",
+      "expected_result": "Raise the intended recorded sub first when testing a recorded look.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-enter",
+      "label": "Enter",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Complete the current command.",
+      "action": "Read the command line before pressing [Enter].",
+      "expected_result": "Record target, selection and operation should match your intent.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-fader-control",
+      "label": "Fader Control",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Access fader related controls.",
+      "action": "Use the console fader controls and configuration to inspect the loaded targets.",
+      "expected_result": "Verify physical slot and assigned content separately.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-lcd",
+      "label": "Onboard LCD",
+      "kind": "Display",
+      "parent_id": "ion-console",
+      "purpose": "Displays softkey and encoder context.",
+      "action": "Read the displayed labels; meanings depend on the active console context.",
+      "expected_result": "This display is illustrative, not live Eos.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-level-wheel",
+      "label": "Level wheel",
+      "kind": "Wheel",
+      "parent_id": "ion-console",
+      "purpose": "Adjust selected channels’ intensity.",
+      "action": "Select channels before adjusting the wheel.",
+      "expected_result": "The same physical control affects the current selection.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-grandmaster",
+      "label": "Grandmaster",
+      "kind": "Fader",
+      "parent_id": "ion-console",
+      "purpose": "Masters affected intensity output.",
+      "action": "Check grandmaster and blackout when diagnosing missing intensity.",
+      "expected_result": "Does not independently strike a discharge lamp.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-blackout",
+      "label": "Blackout",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Blackout control associated with the grandmaster.",
+      "action": "Check whether blackout is active before diagnosing absent output.",
+      "expected_result": "This model only identifies the control.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-encoder-01",
+      "label": "Encoder 1",
+      "kind": "Encoder",
+      "parent_id": "ion-console",
+      "purpose": "Adjust a parameter shown in the encoder display.",
+      "action": "Select a fixture and parameter category, then read the assigned parameter.",
+      "expected_result": "Assignment changes with fixture and encoder page.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-encoder-02",
+      "label": "Encoder 2",
+      "kind": "Encoder",
+      "parent_id": "ion-console",
+      "purpose": "Adjust a parameter shown in the encoder display.",
+      "action": "Select a fixture and parameter category, then read the assigned parameter.",
+      "expected_result": "Assignment changes with fixture and encoder page.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-encoder-03",
+      "label": "Encoder 3",
+      "kind": "Encoder",
+      "parent_id": "ion-console",
+      "purpose": "Adjust a parameter shown in the encoder display.",
+      "action": "Select a fixture and parameter category, then read the assigned parameter.",
+      "expected_result": "Assignment changes with fixture and encoder page.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-encoder-04",
+      "label": "Encoder 4",
+      "kind": "Encoder",
+      "parent_id": "ion-console",
+      "purpose": "Adjust a parameter shown in the encoder display.",
+      "action": "Select a fixture and parameter category, then read the assigned parameter.",
+      "expected_result": "Assignment changes with fixture and encoder page.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-master-load",
+      "label": "Master playback Load",
+      "kind": "Playback",
+      "parent_id": "ion-console",
+      "purpose": "Load a playback target.",
+      "action": "Check the target and playback state before operating.",
+      "expected_result": "This trainer does not run a real cue list.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-master-go",
+      "label": "Master playback Go",
+      "kind": "Playback",
+      "parent_id": "ion-console",
+      "purpose": "Operate the master cue playback.",
+      "action": "Check the target and playback state before operating.",
+      "expected_result": "This trainer does not run a real cue list.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-master-stop-back",
+      "label": "Master playback Stop / Back",
+      "kind": "Playback",
+      "parent_id": "ion-console",
+      "purpose": "Operate the master cue playback.",
+      "action": "Check the target and playback state before operating.",
+      "expected_result": "This trainer does not run a real cue list.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "wing-upper-01-fader",
+      "label": "Upper row · fader 1",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-01-button-upper",
+      "label": "Upper 1 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-01-button-lower",
+      "label": "Upper 1 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-02-fader",
+      "label": "Upper row · fader 2",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-02-button-upper",
+      "label": "Upper 2 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-02-button-lower",
+      "label": "Upper 2 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-03-fader",
+      "label": "Upper row · fader 3",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-03-button-upper",
+      "label": "Upper 3 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-03-button-lower",
+      "label": "Upper 3 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-04-fader",
+      "label": "Upper row · fader 4",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-04-button-upper",
+      "label": "Upper 4 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-04-button-lower",
+      "label": "Upper 4 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-05-fader",
+      "label": "Upper row · fader 5",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-05-button-upper",
+      "label": "Upper 5 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-05-button-lower",
+      "label": "Upper 5 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-06-fader",
+      "label": "Upper row · fader 6",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-06-button-upper",
+      "label": "Upper 6 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-06-button-lower",
+      "label": "Upper 6 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-07-fader",
+      "label": "Upper row · fader 7",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-07-button-upper",
+      "label": "Upper 7 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-07-button-lower",
+      "label": "Upper 7 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-08-fader",
+      "label": "Upper row · fader 8",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-08-button-upper",
+      "label": "Upper 8 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-08-button-lower",
+      "label": "Upper 8 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-09-fader",
+      "label": "Upper row · fader 9",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-09-button-upper",
+      "label": "Upper 9 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-09-button-lower",
+      "label": "Upper 9 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-10-fader",
+      "label": "Upper row · fader 10",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-10-button-upper",
+      "label": "Upper 10 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-10-button-lower",
+      "label": "Upper 10 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-11-fader",
+      "label": "Upper row · fader 11",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-11-button-upper",
+      "label": "Upper 11 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-11-button-lower",
+      "label": "Upper 11 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-12-fader",
+      "label": "Upper row · fader 12",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-12-button-upper",
+      "label": "Upper 12 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-12-button-lower",
+      "label": "Upper 12 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-13-fader",
+      "label": "Upper row · fader 13",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-13-button-upper",
+      "label": "Upper 13 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-13-button-lower",
+      "label": "Upper 13 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-14-fader",
+      "label": "Upper row · fader 14",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-14-button-upper",
+      "label": "Upper 14 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-14-button-lower",
+      "label": "Upper 14 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-15-fader",
+      "label": "Upper row · fader 15",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-15-button-upper",
+      "label": "Upper 15 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-15-button-lower",
+      "label": "Upper 15 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-16-fader",
+      "label": "Upper row · fader 16",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-16-button-upper",
+      "label": "Upper 16 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-16-button-lower",
+      "label": "Upper 16 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-17-fader",
+      "label": "Upper row · fader 17",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-17-button-upper",
+      "label": "Upper 17 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-17-button-lower",
+      "label": "Upper 17 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-18-fader",
+      "label": "Upper row · fader 18",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-18-button-upper",
+      "label": "Upper 18 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-18-button-lower",
+      "label": "Upper 18 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-19-fader",
+      "label": "Upper row · fader 19",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-19-button-upper",
+      "label": "Upper 19 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-19-button-lower",
+      "label": "Upper 19 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-20-fader",
+      "label": "Upper row · fader 20",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-20-button-upper",
+      "label": "Upper 20 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-upper-20-button-lower",
+      "label": "Upper 20 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-01-fader",
+      "label": "Lower row · fader 1",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-01-button-upper",
+      "label": "Lower 1 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-01-button-lower",
+      "label": "Lower 1 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-02-fader",
+      "label": "Lower row · fader 2",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-02-button-upper",
+      "label": "Lower 2 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-02-button-lower",
+      "label": "Lower 2 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-03-fader",
+      "label": "Lower row · fader 3",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-03-button-upper",
+      "label": "Lower 3 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-03-button-lower",
+      "label": "Lower 3 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-04-fader",
+      "label": "Lower row · fader 4",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-04-button-upper",
+      "label": "Lower 4 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-04-button-lower",
+      "label": "Lower 4 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-05-fader",
+      "label": "Lower row · fader 5",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-05-button-upper",
+      "label": "Lower 5 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-05-button-lower",
+      "label": "Lower 5 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-06-fader",
+      "label": "Lower row · fader 6",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-06-button-upper",
+      "label": "Lower 6 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-06-button-lower",
+      "label": "Lower 6 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-07-fader",
+      "label": "Lower row · fader 7",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-07-button-upper",
+      "label": "Lower 7 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-07-button-lower",
+      "label": "Lower 7 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-08-fader",
+      "label": "Lower row · fader 8",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-08-button-upper",
+      "label": "Lower 8 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-08-button-lower",
+      "label": "Lower 8 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-09-fader",
+      "label": "Lower row · fader 9",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-09-button-upper",
+      "label": "Lower 9 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-09-button-lower",
+      "label": "Lower 9 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-10-fader",
+      "label": "Lower row · fader 10",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-10-button-upper",
+      "label": "Lower 10 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-10-button-lower",
+      "label": "Lower 10 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-11-fader",
+      "label": "Lower row · fader 11",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-11-button-upper",
+      "label": "Lower 11 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-11-button-lower",
+      "label": "Lower 11 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-12-fader",
+      "label": "Lower row · fader 12",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-12-button-upper",
+      "label": "Lower 12 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-12-button-lower",
+      "label": "Lower 12 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-13-fader",
+      "label": "Lower row · fader 13",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-13-button-upper",
+      "label": "Lower 13 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-13-button-lower",
+      "label": "Lower 13 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-14-fader",
+      "label": "Lower row · fader 14",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-14-button-upper",
+      "label": "Lower 14 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-14-button-lower",
+      "label": "Lower 14 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-15-fader",
+      "label": "Lower row · fader 15",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-15-button-upper",
+      "label": "Lower 15 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-15-button-lower",
+      "label": "Lower 15 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-16-fader",
+      "label": "Lower row · fader 16",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-16-button-upper",
+      "label": "Lower 16 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-16-button-lower",
+      "label": "Lower 16 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-17-fader",
+      "label": "Lower row · fader 17",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-17-button-upper",
+      "label": "Lower 17 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-17-button-lower",
+      "label": "Lower 17 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-18-fader",
+      "label": "Lower row · fader 18",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-18-button-upper",
+      "label": "Lower 18 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-18-button-lower",
+      "label": "Lower 18 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-19-fader",
+      "label": "Lower row · fader 19",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-19-button-upper",
+      "label": "Lower 19 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-19-button-lower",
+      "label": "Lower 19 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-20-fader",
+      "label": "Lower row · fader 20",
+      "kind": "Fader",
+      "parent_id": "wing-2x20",
+      "purpose": "Control the target assigned to this physical slot.",
+      "action": "Select this fader, then move the Practice level slider. On the real wing, [Sub] [number] then both associated buttons together loads the sub.",
+      "expected_result": "Practice level belongs to this slot only. A slot number does not establish the venue’s sub number.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": true,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-20-button-upper",
+      "label": "Lower 20 · upper button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "wing-lower-20-button-lower",
+      "label": "Lower 20 · lower button",
+      "kind": "Fader button",
+      "parent_id": "wing-2x20",
+      "purpose": "One button in this fader’s paired controls.",
+      "action": "On the real wing, press both buttons for this fader together to perform Load. Individual button behavior depends on configuration.",
+      "expected_result": "Do not confuse this pair with buttons on adjacent faders.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "wing"
+      ]
+    },
+    {
+      "component_id": "ion-s1",
+      "label": "S1",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Activate the current function labeled for softkey 1.",
+      "action": "Read the active S1 label in the console’s display, then press this key.",
+      "expected_result": "A softkey’s job changes with the command context. Its number is a position, not a permanent feature name.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Softkeys, p. 25",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-s2",
+      "label": "S2",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Activate the current function labeled for softkey 2.",
+      "action": "Read the active S2 label in the console’s display, then press this key.",
+      "expected_result": "A softkey’s job changes with the command context. Its number is a position, not a permanent feature name.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Softkeys, p. 25",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-s3",
+      "label": "S3",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Activate the current function labeled for softkey 3.",
+      "action": "Read the active S3 label in the console’s display, then press this key.",
+      "expected_result": "A softkey’s job changes with the command context. Its number is a position, not a permanent feature name.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Softkeys, p. 25",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-s4",
+      "label": "S4",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Activate the current function labeled for softkey 4.",
+      "action": "Read the active S4 label in the console’s display, then press this key.",
+      "expected_result": "A softkey’s job changes with the command context. Its number is a position, not a permanent feature name.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Softkeys, p. 25",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-s5",
+      "label": "S5",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Activate the current function labeled for softkey 5.",
+      "action": "Read the active S5 label in the console’s display, then press this key.",
+      "expected_result": "A softkey’s job changes with the command context. Its number is a position, not a permanent feature name.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Softkeys, p. 25",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-s6",
+      "label": "S6",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Activate the current function labeled for softkey 6.",
+      "action": "Read the active S6 label in the console’s display, then press this key.",
+      "expected_result": "A softkey’s job changes with the command context. Its number is a position, not a permanent feature name.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Softkeys, p. 25",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-more-sk",
+      "label": "More SK",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Show another page of context-sensitive softkeys.",
+      "action": "Press [More SK] when additional softkey labels are available, then read the new labels before selecting one.",
+      "expected_result": "This changes the available softkey page. It does not execute every command shown.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Softkeys, p. 25",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-macro",
+      "label": "Macro",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Run a stored sequence of actions, or open the editor to inspect it.",
+      "action": "Use [Macro] [number] [Enter] to run a macro. Press [Macro] twice to open the Macro Editor.",
+      "expected_result": "Learn captures actions; Macro recalls them. Inspect a macro’s contents before running an unfamiliar one.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Macros, pp. 368–373",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-learn",
+      "label": "Learn",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Capture a sequence of console actions as a macro you can run again.",
+      "action": "In Live, enter [Learn] [unused macro number] [Enter]. Perform the intended actions, then press [Learn] again to finish.",
+      "expected_result": "The command area indicates Learning Macro while recording. Live actions execute as you enter them; this is not a dry run.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Macros, pp. 368–372",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-label",
+      "label": "Label Note",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Give a record target a readable name.",
+      "action": "For an existing sub, enter [Sub] [number] [Label], type its name, then [Enter].",
+      "expected_result": "A useful label describes the look. It does not change the sub number or load it onto a physical fader.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Submasters",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-copy-to",
+      "label": "Copy To",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Copy data from a source to a destination.",
+      "action": "Identify the source, press [Copy To], then identify the destination and complete the command. Check both targets before confirming.",
+      "expected_result": "The source remains. A destination may already contain data, so resolve any overwrite or merge prompt deliberately.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Advanced Manual Control / Using Copy To",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-recall-from",
+      "label": "Recall From",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Bring stored values into the current programming state.",
+      "action": "Select the channels, then [Recall From] [Cue] [cue number] [Enter] to recall their data from that cue.",
+      "expected_result": "Recalled values become manual data. In Live they can change output; they have not yet updated the source cue.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Advanced Manual Control / Recall From",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-park",
+      "label": "Park",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Hold channels or parameters at fixed output values outside normal playback control.",
+      "action": "To diagnose a level that ignores playback, inspect the Park display and identify parked channels or addresses.",
+      "expected_result": "Parked output can differ from normal playback values. Releasing a park and changing a cue are separate operations.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Using Park",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-last",
+      "label": "Last",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Step backward through a channel selection.",
+      "action": "Select a group or range, then use [Last] to inspect the previous channel.",
+      "expected_result": "This changes the selected channel, not the previous cue. Use Select Last to regain the broader selection.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Channel Selection",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-delete",
+      "label": "Delete",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Remove the target named on the command line.",
+      "action": "Name the target type and number with [Delete], then read the confirmation before accepting.",
+      "expected_result": "Deleting a cue, group or macro changes stored show data. Clear cancels an unwanted command; it is not the same operation.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Record Targets / Delete",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-help",
+      "label": "Help",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Show contextual help for a console key.",
+      "action": "On the desk, hold [Help] and press the key you want explained.",
+      "expected_result": "The console shows the key’s purpose and examples. Here, selecting a model control opens its explanation in this inspector.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Introduction / Help System, pp. 3–4",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-effect",
+      "label": "Effect",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Select an effect that supplies repeating or changing parameter values.",
+      "action": "Select channels, then [Effect] [effect number] [Enter] to apply an existing effect. Inspect its definition before use.",
+      "expected_result": "An effect supplies changing values rather than a single static look. Effect behavior depends on its type and settings.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Creating and Using Effects",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-go-to-cue",
+      "label": "Go To Cue",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Move directly to a specified cue.",
+      "action": "Use [Go To Cue] [cue number] [Enter] to go to that cue. Verify cue list and transition timing first.",
+      "expected_result": "This changes playback state. It is different from selecting a cue for inspection in Blind.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Cue Playback / Go To Cue",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-block",
+      "label": "Block",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Prevent tracked data from being changed by edits earlier in a cue list.",
+      "action": "Select the cue or channels to be blocked and apply [Block]. Check the block indicators in the cue display.",
+      "expected_result": "A block protects stored instructions from upstream tracking changes; it does not physically hold output like Park.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Cueing / Blocking",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-undo",
+      "label": "Undo",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Reverse eligible recent programming changes.",
+      "action": "Open the Undo list and inspect the operation you intend to reverse before executing the undo.",
+      "expected_result": "Undo is a programming-history tool. It is not a universal emergency stop or an assurance that every action can be reversed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Undo",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-capture",
+      "label": "Capture",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Give selected channel parameters manual priority over playback.",
+      "action": "With channels selected, [Capture] [Enter] captures their parameters. Inspect the captured state before toggling it again.",
+      "expected_result": "Playback cannot override captured values. Releasing Capture does not itself return those values to playback; use the appropriate release action.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Advanced Manual Control / Capture, pp. 281–282",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-next",
+      "label": "Next",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Step forward through a channel selection.",
+      "action": "Select a group or range, then use [Next] to inspect the next channel.",
+      "expected_result": "This is useful during fixture checks. It does not act as the playback Go button.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Channel Selection",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-part",
+      "label": "Part",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Select a part within a multipart cue.",
+      "action": "Use [Cue] [cue number] [Part] [part number] to identify the part before editing its content or timing.",
+      "expected_result": "Cue parts allow different timing for sets of parameters inside one cue. They are not separate cue lists.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Multipart Cues",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-cue",
+      "label": "Cue",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Identify a stored playback step.",
+      "action": "Use [Cue] [number] in a command; use Blind when you want to inspect or edit its stored data without bringing it on stage.",
+      "expected_result": "A cue number identifies stored data. Selecting it is different from executing Go To Cue.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Cueing",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-+",
+      "label": "+",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Add another channel or target to a selection.",
+      "action": "Example: [1] [+] [3] selects channels 1 and 3 for the next operation.",
+      "expected_result": "The selection contains separate entries; Thru includes the intervening range.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Channel Selection",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-thru",
+      "label": "Thru",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Select a continuous range of channels or targets.",
+      "action": "Example: [1] [Thru] [5] selects channels 1 through 5.",
+      "expected_result": "Check both ends of the range before recording or deleting. A mistaken endpoint can include many extra targets.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Channel Selection",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-−",
+      "label": "−",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Exclude an entry from a selection.",
+      "action": "Example: [1] [Thru] [5] [−] [3] selects the range except channel 3.",
+      "expected_result": "The excluded channel is omitted from the following operation; this does not set its intensity to zero.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Channel Selection",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-/",
+      "label": "/",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Separate parts of a compound identifier or value.",
+      "action": "In cue commands, [Cue] [1] [/] [5] identifies cue 5 in list 1.",
+      "expected_result": "The meaning follows the command context. A cue-list separator is not an instruction to divide an intensity.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Cueing / Multiple Cue Lists",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-int-palette",
+      "label": "Int Palette",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Recall or store reusable intensity values.",
+      "action": "Select channels, then [Int Palette] [number] [Enter] to apply an existing palette.",
+      "expected_result": "Palettes store parameter data. They differ from Groups, which store channel selections.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Palettes",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-focus-palette",
+      "label": "Focus Palette",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Recall or store reusable pan and tilt values.",
+      "action": "Select channels, then [Focus Palette] [number] [Enter] to apply an existing palette.",
+      "expected_result": "Palettes store parameter data. They differ from Groups, which store channel selections.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Palettes",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-record-only",
+      "label": "Record Only",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Store manual parameter data in a record target.",
+      "action": "Use [Record Only] with the intended target. Select channels first when the capture should be restricted further.",
+      "expected_result": "Record Only filters by manual data, not by your intention. Unrelated manual values can still be captured.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing Palettes / Record Only; Basic Cueing",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-7",
+      "label": "7",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 7 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-8",
+      "label": "8",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 8 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-9",
+      "label": "9",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 9 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-rem-dim",
+      "label": "Rem Dim",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Temporarily dim other channels while you inspect a selection.",
+      "action": "Select the channels to retain, then [Rem Dim] [Enter]. Press [Rem Dim] again to release the function.",
+      "expected_result": "The remainder uses the configured dim level. This can affect the visible stage; it is not just a screen filter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Remainder Dim, pp. 175–177",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-home",
+      "label": "Home",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Return selected parameters to their home values.",
+      "action": "[1] [Home] [Enter] homes channel 1’s non-intensity parameters. Add a parameter category to restrict the operation.",
+      "expected_result": "Home is a fixture default or configured home reference. It is not necessarily the desired stage position.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Home, p. 171",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-color-palette",
+      "label": "Color Palette",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Recall or store reusable color values.",
+      "action": "Select channels, then [Color Palette] [number] [Enter] to apply an existing palette.",
+      "expected_result": "Palettes store parameter data. They differ from Groups, which store channel selections.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Palettes",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-beam-palette",
+      "label": "Beam Palette",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Recall or store reusable beam values.",
+      "action": "Select channels, then [Beam Palette] [number] [Enter] to apply an existing palette.",
+      "expected_result": "Palettes store parameter data. They differ from Groups, which store channel selections.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Palettes",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-update",
+      "label": "Update",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Write changed data back to existing record targets.",
+      "action": "After changing values, press [Update] and review which cues, palettes or presets will receive them.",
+      "expected_result": "Updates can affect referenced targets and other looks that use them. Check the target list before confirming.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Cueing / Update",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-4",
+      "label": "4",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 4 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-5",
+      "label": "5",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 5 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-6",
+      "label": "6",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 6 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-out",
+      "label": "Out",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Set the selected intensity to zero.",
+      "action": "Select the intended channels, then use [Out] to remove their intensity.",
+      "expected_result": "Zero is a value. It is different from releasing manual control with Sneak or removing stored data in Blind.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Setting Intensity",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-select-last",
+      "label": "Select Last",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Recover a recent channel selection.",
+      "action": "Press [Select Last] to put the previous selection back on the command line, then enter the next operation.",
+      "expected_result": "Inspect the recalled selection before applying a level or recording. It recalls selection, not a cue’s output.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Select Keys, p. 180",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-preset",
+      "label": "Preset",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Recall or store a reusable combination of parameter values.",
+      "action": "Select channels, then [Preset] [number] [Enter] to apply an existing preset.",
+      "expected_result": "A preset can contain several parameter categories. Updating a referenced preset may change multiple cues.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Presets",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-group",
+      "label": "Group",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Recall a stored channel selection.",
+      "action": "[Group] [number] [Enter] selects the channels in an existing group.",
+      "expected_result": "A group chooses channels; it does not bring up their intensity or recall a complete look.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Groups",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-1",
+      "label": "1",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 1 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-2",
+      "label": "2",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 2 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-3",
+      "label": "3",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 3 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-full",
+      "label": "Full",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Set selected intensity to 100%.",
+      "action": "[1] [Full] [Enter] sets channel 1 to full intensity.",
+      "expected_result": "Full addresses intensity. A closed shutter, parked output or unlit discharge lamp may still prevent visible light.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Setting Intensity",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-q-only-track",
+      "label": "Q Only Track",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Override the show’s tracking mode for a specific record or update.",
+      "action": "Add [Q Only / Track] to the record or update command when its changes should follow the alternate tracking rule.",
+      "expected_result": "In Tracking mode it requests cue-only behavior; in Cue Only mode it requests tracking. Check the current mode first.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Tracking vs. Cue Only",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-shift",
+      "label": "Shift",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Access a modified action when held with another control.",
+      "action": "For finer parameter adjustment, hold [Shift] while turning an encoder.",
+      "expected_result": "The modifier lasts while held. Its meaning depends on the paired control.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Encoders, p. 63",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-delay",
+      "label": "Delay",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Set how long a transition waits before starting.",
+      "action": "When editing cue timing, use [Delay] with the intended delay value and target.",
+      "expected_result": "Delay postpones the start; Time controls the duration after the transition begins.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Cueing / Assigning Cue Timing",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-time",
+      "label": "Time",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Assign the duration of a transition.",
+      "action": "When editing cue timing, use [Time] followed by the required duration. Inspect whether the target is a cue, part or individual parameter.",
+      "expected_result": "Time describes how long the change takes. It does not by itself set the destination level.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Cueing / Assigning Cue Timing",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-0",
+      "label": "0",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter the digit 0 in the current command.",
+      "action": "Digits identify channels, record targets or values according to the command already on the line.",
+      "expected_result": "[1] before At selects channel 1; a number after At specifies its value. Read the command context before Enter.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-.",
+      "label": ".",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Enter a decimal point in a number.",
+      "action": "Use the decimal key when entering a cue such as 1.5 or a fractional time value.",
+      "expected_result": "The command context determines whether the number identifies a target or represents a value.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Syntax Structure",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-at",
+      "label": "At",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Separate a channel selection from a value assignment.",
+      "action": "[1] [At] [5] [0] [Enter] sets channel 1’s intensity to 50%.",
+      "expected_result": "Check the selected channels and parameter before committing the value. Live assignments can change output.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Basic Manual Control / Setting Intensity",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-focus",
+      "label": "Focus",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Page the encoders to pan and tilt.",
+      "action": "Select the fixtures, press [Focus], then read the parameter names above the encoders before turning them.",
+      "expected_result": "Available parameters and pages depend on the selected fixture profiles. Shift plus a category key posts that category to the command line.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Console Overview p. 15; System Basics / Encoders pp. 62–63",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-color",
+      "label": "Color",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Page the encoders to color parameters.",
+      "action": "Select the fixtures, press [Color], then read the parameter names above the encoders before turning them.",
+      "expected_result": "Available parameters and pages depend on the selected fixture profiles. Shift plus a category key posts that category to the command line.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Console Overview p. 15; System Basics / Encoders pp. 62–63",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-custom",
+      "label": "Custom",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Page the encoders to custom parameter pages.",
+      "action": "Select the fixtures, press [Custom], then read the parameter names above the encoders before turning them.",
+      "expected_result": "Available parameters and pages depend on the selected fixture profiles. Shift plus a category key posts that category to the command line.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Console Overview p. 15; System Basics / Encoders pp. 62–63",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-form",
+      "label": "Form",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Page the encoders to beam-shaping parameters.",
+      "action": "Select the fixtures, press [Form], then read the parameter names above the encoders before turning them.",
+      "expected_result": "Available parameters and pages depend on the selected fixture profiles. Shift plus a category key posts that category to the command line.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Console Overview p. 15; System Basics / Encoders pp. 62–63",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-image",
+      "label": "Image",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Page the encoders to image and gobo parameters.",
+      "action": "Select the fixtures, press [Image], then read the parameter names above the encoders before turning them.",
+      "expected_result": "Available parameters and pages depend on the selected fixture profiles. Shift plus a category key posts that category to the command line.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Console Overview p. 15; System Basics / Encoders pp. 62–63",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-shutter",
+      "label": "Shutter",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Page the encoders to shutter parameters.",
+      "action": "Select the fixtures, press [Shutter], then read the parameter names above the encoders before turning them.",
+      "expected_result": "Available parameters and pages depend on the selected fixture profiles. Shift plus a category key posts that category to the command line.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Console Overview p. 15; System Basics / Encoders pp. 62–63",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-displays",
+      "label": "Displays",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Open the Central Information Area and display controls.",
+      "action": "Press [Displays] to reach the browser and display softkeys. Choose the workspace or record-target display you need.",
+      "expected_result": "This changes the console interface, not the selected channels’ levels.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Central Information Area",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-format",
+      "label": "Format",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Change the presentation of the active display.",
+      "action": "In Live or Blind, press [Format] to cycle through available formats.",
+      "expected_result": "The same show data is presented in a different view; no cue is recorded by changing the format.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Using Format",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-expand",
+      "label": "Expand",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Add or collapse display frames.",
+      "action": "Hold [Expand] with Page Right or Page Down to add frames; use Page Left or Page Up to collapse them.",
+      "expected_result": "Frames organize the monitor layout. This is separate from changing a channel’s parameter values.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Workspaces",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-data",
+      "label": "Data",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Reveal values beneath palette or preset references.",
+      "action": "Hold [Data] while viewing referenced data to inspect the underlying values.",
+      "expected_result": "You are inspecting the reference’s data, not breaking the reference or changing its value.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Display Conventions",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-tab",
+      "label": "Tab",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Navigate or open numbered display tabs.",
+      "action": "[Tab] [1] [8] opens the Macro Editor. Use the appropriate tab number for other displays.",
+      "expected_result": "Tabs organize tools such as palettes, macros and magic sheets. They do not select physical wing banks.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Display Management; Macros p. 369",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-flexi",
+      "label": "Flexi",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Limit which channels are shown in a display.",
+      "action": "Press [Flexi] to cycle channel-display modes, such as active or patched channels.",
+      "expected_result": "Hidden channels still exist and can still output. A display filter is not a blackout.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Flexichannel",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-scroll-lock",
+      "label": "Scroll Lock",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Switch the page keys between paging and scrolling.",
+      "action": "Press [Scroll Lock], then use the page arrows to scroll the active display. Press it again to change modes.",
+      "expected_result": "The key’s indicator shows the scrolling mode. It affects navigation, not stage output.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Scrolling, p. 34",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-escape",
+      "label": "Escape",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Leave an operation or stop a running macro.",
+      "action": "If a macro is running, press [Escape] to stop it. In other displays it backs out of the current operation.",
+      "expected_result": "Stopping a macro prevents subsequent actions; it does not undo actions already performed.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · Storing and Using Macros / Stop a Macro, p. 373",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-page-↑",
+      "label": "Page ↑",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Navigate up in the active display.",
+      "action": "Use this arrow to page up. Enable Scroll Lock for scrolling where supported.",
+      "expected_result": "These arrows navigate displayed information; they are not pan or tilt controls for a fixture.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Scrolling, p. 34",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-select",
+      "label": "Select",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Confirm a highlighted browser item.",
+      "action": "Highlight the desired browser entry with the page keys, then press [Select] to open it.",
+      "expected_result": "Browser selection is different from choosing channels on the command line.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Using the Browser",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-page-←",
+      "label": "Page ←",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Navigate left in the active display.",
+      "action": "Use this arrow to page left. Enable Scroll Lock for scrolling where supported.",
+      "expected_result": "These arrows navigate displayed information; they are not pan or tilt controls for a fixture.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Scrolling, p. 34",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-page-↓",
+      "label": "Page ↓",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Navigate down in the active display.",
+      "action": "Use this arrow to page down. Enable Scroll Lock for scrolling where supported.",
+      "expected_result": "These arrows navigate displayed information; they are not pan or tilt controls for a fixture.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Scrolling, p. 34",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-page-→",
+      "label": "Page →",
+      "kind": "Hardkey",
+      "parent_id": "ion-console",
+      "purpose": "Navigate right in the active display.",
+      "action": "Use this arrow to page right. Enable Scroll Lock for scrolling where supported.",
+      "expected_result": "These arrows navigate displayed information; they are not pan or tilt controls for a fixture.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "source_section": "Eos 2.9.1 · System Basics / Scrolling, p. 34",
+      "content_status": "guide",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-playback-fader-1",
+      "label": "Playback fader 1",
+      "kind": "Fader",
+      "parent_id": "ion-console",
+      "purpose": "Master playback fader.",
+      "action": "Verify the loaded cue list before use.",
+      "expected_result": "Playback depends on its assigned target.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-playback-fader-2",
+      "label": "Playback fader 2",
+      "kind": "Fader",
+      "parent_id": "ion-console",
+      "purpose": "Master playback fader.",
+      "action": "Verify the loaded cue list before use.",
+      "expected_result": "Playback depends on its assigned target.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-power-button",
+      "label": "Power button",
+      "kind": "Button",
+      "parent_id": "ion-console",
+      "purpose": "Top panel power button.",
+      "action": "Use the shutdown procedure for your installed Eos version.",
+      "expected_result": "Identified from the uploaded Ion photographs.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [],
+      "view_ids": [
+        "keypad"
+      ]
+    },
+    {
+      "component_id": "ion-front-usb",
+      "label": "Top USB port",
+      "kind": "Port",
+      "parent_id": "ion-console",
+      "purpose": "USB connector on the top control surface.",
+      "action": "Identify this connector when locating USB access on the console.",
+      "expected_result": "Connected devices and compatibility depend on the installed system.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525",
+      "geometry_status": "approximate",
+      "evidence": "Manufacturer documented function; simplified geometry",
+      "practice_supported": false,
+      "aliases": [
+        "USB",
+        "peripheral"
+      ],
+      "view_ids": [
+        "keypad"
+      ]
+    }
+  ]
+}

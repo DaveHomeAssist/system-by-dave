@@ -41,7 +41,21 @@ class EventBus {
 }
 
 test('production mount wires typed routes, dialogs, explicit reset, and focus-safe rerenders', () => {
-  const context = { self: { CustomEvent: FakeCustomEvent }, URL };
+  let mediaListener = null;
+  let mediaRemoved = false;
+  const context = {
+    self: {
+      CustomEvent: FakeCustomEvent,
+      matchMedia() {
+        return {
+          matches: false,
+          addEventListener(type, listener) { mediaListener = listener; },
+          removeEventListener() { mediaRemoved = true; mediaListener = null; }
+        };
+      }
+    },
+    URL
+  };
   vm.createContext(context);
   vm.runInContext(source, context, { filename: 'js/sbd-rail-mount.js' });
 
@@ -69,7 +83,7 @@ test('production mount wires typed routes, dialogs, explicit reset, and focus-sa
     render(container, options) {
       assert.equal(container, host);
       renderOptions.push(options);
-      const railNode = { focusCalls: 0, focus() { this.focusCalls += 1; } };
+      const railNode = { scrollTop: 0, focusCalls: 0, focus() { this.focusCalls += 1; } };
       const entries = ['console:av-video', 'console:audio'].map((reference) => ({
         reference,
         focusCalls: 0,
@@ -183,8 +197,15 @@ test('production mount wires typed routes, dialogs, explicit reset, and focus-sa
   assert.equal(replacementAudioEntry.focusCalls, 1, 'Rail selection focuses the replacement entry after rerender');
   assert.deepEqual(controller.currentRefs, ['console:audio', 'console:av-video', 'console:audio']);
 
+  mounted.rendered().rail.scrollTop = 12;
+  const beforeResize = renderOptions.length;
+  mediaListener();
+  assert.equal(renderOptions.length, beforeResize + 1, 'crossing 800px tall re-renders the rail');
+  assert.equal(mounted.rendered().rail.scrollTop, 12, 'a height change keeps the rail scroll position');
+
   const renderCount = renderOptions.length;
   mounted.destroy();
+  assert.equal(mediaRemoved, true, 'destroy drops the short-height listener');
   eventTarget.dispatchEvent(new FakeCustomEvent('sbd:console-snapshot-active', { detail: { ref: 'console:audio' } }));
   assert.equal(renderOptions.length, renderCount, 'destroy removes the active snapshot listener');
 });

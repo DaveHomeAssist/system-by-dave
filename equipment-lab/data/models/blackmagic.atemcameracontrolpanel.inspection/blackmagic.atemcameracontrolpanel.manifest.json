@@ -1,0 +1,67 @@
+{
+  "schema": "equipment.reference.manifest.v1",
+  "revision": "1.0.0",
+  "assetId": "F02",
+  "representation": "inspection",
+  "owner": "Equipment Lab",
+  "generator": "sources/fmp/models/ccu4.html (page unchanged; assets/ccu4-0.js build() on assets/bench-core.js FMPBench.Explorer, default Overview view) via gen-F/harness.mjs",
+  "adapter": "none; exported in the portable frame",
+  "consumer": "none qualified",
+  "runtime": "Three.js r184 (source vendor copy)",
+  "validator": "Khronos glTF-Validator 2.0.0-dev.3.10",
+  "browser": "Chromium 149.0.7827.55 with SwiftShader",
+  "files": {
+    "model": {
+      "name": "blackmagic.atemcameracontrolpanel.inspection.glb",
+      "bytes": 835560,
+      "sha256": "b0dfd79fd3ca9b1e1b8dcf07088153c8b83f49090d56cb227b59f514c7687afa"
+    },
+    "definition": {
+      "name": "blackmagic.atemcameracontrolpanel.definition.json",
+      "bytes": 496442,
+      "sha256": "9fea7a33407f2e2c6e26d34f4abcd15f67fb735f8e394cc3238466b3953100c1"
+    }
+  },
+  "sourceHashes": {
+    "sources/fmp/models/vendor/three.global.min.js": "352cb8634dd2e538826a791fb1b9ce520e0b092e0dd3a5c6eb409f0cee24386b",
+    "sources/fmp/models/ccu4.html": "6e87570782dd2a2ad697154655ea38b196c25902b4a9886ac7076d22b2c72765",
+    "sources/fmp/models/assets/bench-core.js": "6e245bffe2c2c9e3b63ecb6a4d5bc5bc44a016ddcb4bb3404908129a564e0cbf",
+    "sources/fmp/models/assets/ccu4-0.js": "7005192118347731f670b3e860e9ce5ab74e32e724ffa9c5c715c8266123121b",
+    "sources/fmp/models/assets/ccu4-catalog.json": "473ae898a06575db8d57c0dedb57e60a6fc4810dad63a3a6efb6d6a3e4bde851",
+    "gen-F three shim (served as /three-shim.mjs)": "2b58f4a4b1a44079faf044722d964520be262a5148e6961a4d88e11abfa81953",
+    "gen-F capture init script (records factory results; changes nothing)": "22d39b01e74055015c4f714c7619c1786e63c20eb09ca3f508b0f750377755b5",
+    "gen-F stub for absent sources/fmp/theme.js": "0c32098fec8c1e19d1379d639ed1654f33d6c131721500b67bea077e8235bb5c",
+    "node_modules/three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "380af42ac1b503c43e0430dd56ade34e3e76317b1b1cc702f452b87d6fece404",
+    "node_modules/three@0.184.0/examples/jsm/loaders/GLTFLoader.js": "97642d720f16cc9a0c9844934198e4d0c023bea8e89576d0f7545d03b2d103d2",
+    "node_modules/three@0.184.0/examples/jsm/utils/BufferGeometryUtils.js": "d700b4c4584b9ff53a04692624d2363019f6d1df2978a207389168c6ae647a65",
+    "gen-F/entries.mjs": "a0d8a5956df1f4cf4171e0cd0603af263b73ca6803cf7e7570eba980574861b3",
+    "gen-F/facts.mjs": "6da8203801f94906198f85688a8ad8491765f9f05c2c96253ed50470067bdefb",
+    "gen-F/harness.mjs": "05af6eb4d3f91981cf426b13523019853c5a7cf880975cb66c9b6ad46fcd12d5",
+    "gen-F/serve.mjs": "1328dec08f57adaf8f3efe988317d836d04e3c6e3223ee00439f8a659ac9ae13",
+    "gen-F/canonical.mjs": "fb52c7caf92f6870adc8041ff9b41c837ac4d0cff648b63e828bdcab5220ee3f",
+    "gen-F/build.mjs": "533c145639fc01102d85069cb3c29b2f874e89cd2719e9879e1d5de0689ea873",
+    "gen-F/atem.html": "7ef3889f2d263aebf96eb11a1548490720ca269e8a30d661dcffcb32602057a6",
+    "gen-F/superjoy.html": "94499b49a0af9b3c7b5915ad4c8ee0fef9d1597699e9f930eaeb91c31399894c"
+  },
+  "included": [
+    "F02"
+  ],
+  "excluded": [
+    "lights",
+    "grid",
+    "selection highlight",
+    "helpers",
+    "invisible hit areas",
+    "objects hidden in the source default view"
+  ],
+  "export": {
+    "binary": true,
+    "trs": true,
+    "onlyVisible": false,
+    "maxTextureSize": "unbounded; retain generated texture dimensions",
+    "animations": [],
+    "includeCustomExtensions": false,
+    "compression": "none"
+  },
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned FMP source; no physical comparison."
+}
