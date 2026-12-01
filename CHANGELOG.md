@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Contact stays tappable on a phone
+
+- The homepage Contact link stays visible at 390px, with a 44px target. Footer text and contact details are unchanged.
+
 ## November 30, 2026. Phone Apps sheet scrolls every tile
 
 - The phone Apps sheet lists every tile in a scrolling sheet, with search on its own row. App names wrap on spaces, so AV Calculator no longer breaks mid-word.
