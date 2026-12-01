@@ -41,6 +41,16 @@ function refreshTarget(source) {
   return match ? match[1] : '';
 }
 
+const domainConfig = JSON.parse(read('scripts/domain-sites.json'));
+for (const site of domainConfig.sites) {
+  for (const redirect of site.redirects || []) {
+    const route = `/${String(redirect.path || '').replace(/^\/+/, '')}`;
+    const xml = siteSitemap(site.id);
+    const listed = `<loc>https://${site.domain}${route}</loc>`;
+    if (xml.includes(listed)) fail(`${listed} is a noindex redirect and must stay out of the sitemap.`);
+  }
+}
+
 const sitemap = read('sitemap.xml');
 const sitemapRoutes = new Set(
   Array.from(sitemap.matchAll(/<loc>https:\/\/systembydave\.com([^<]*)<\/loc>/g), (match) => match[1] || '/')

@@ -8,6 +8,16 @@
 - The four packages join the offline set. Cache generation is `v20261130-equipment-lab-f-family`.
 - At 390×844 in headless Chromium on SwiftShader, a cold load of F01 reached a ready canvas in 791 ms from navigation, 492 ms after Inspect opened the viewer. The GLB transferred in 17 ms on the local server. Two more cold launches were 611 ms and 722 ms from navigation, with no console errors.
 
+## December 1, 2026. Equipment Lab after the library and model merges
+
+- Rebuild the Equipment Lab bundle from merged source. The library-loading fix and the camera rig and console models both changed the built file, and the text merge declared one identifier twice, so the page threw on load.
+- Repin `catalog.json` in the Equipment Lab manifest and provenance hash after both changes to the catalog landed.
+- The Equipment Lab browser probe now expects native models for I01 (ETC Ion) and C03, which no longer show a still preview.
+
+## November 30, 2026. avbydave.com demos redirect
+
+- avbydave.com/demos/ is a noindex page that refreshes to the demos hub at systembydave.com/demos/. It is staged with the AV by Dave site and left out of that site's sitemap. Nothing is published from this change.
+
 ## November 30, 2026. Frame-sync delay caption
 
 - The demos hub frame-sync card now cites the AJA FS4 spec sheet: about 2 frames at low frame rates and 4 frames at high frame rates.
