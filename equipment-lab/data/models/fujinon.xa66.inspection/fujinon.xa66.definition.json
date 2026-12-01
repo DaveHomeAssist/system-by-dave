@@ -1,0 +1,3169 @@
+{
+  "schema": "equipment.reference.v1",
+  "revision": "1.0.0",
+  "assetId": "C01",
+  "representation": "inspection",
+  "native": {
+    "definition": {
+      "schema": "equipment.inspection.v1",
+      "revision": "1.1.0",
+      "equipment_id": "fujinon66-cartoni30-rig",
+      "compatibility": "ECP-1.0 revision 1.0",
+      "units": "m",
+      "up": "+Y",
+      "forward": "+Z (portable; source factory faces -Z)",
+      "origin": "base centre of this entry's bounds",
+      "lens": {
+        "manufacturer": "Fujinon",
+        "family": "DigiPower 66 / XA66x9.3BESM",
+        "exact_unit_variant": "unknown",
+        "nominal_hood_inclusive_length_m": 0.644
+      },
+      "head": {
+        "manufacturer": "Cartoni",
+        "model": "Maxima 30",
+        "reference": "HM3100"
+      },
+      "camera": {
+        "manufacturer": "Panasonic",
+        "model": "unknown",
+        "geometry": "generic"
+      },
+      "geometry": "Photo-informed shroud and head casting; manufacturer-referenced control layout. Dimensions remain approximate. Not CAD.",
+      "geometry_revision": "2026-11-30 extraction of 2026-10-23 photo refinement",
+      "behavior": "Local illustrative practice only. No optical, payload or hardware calibration."
+    },
+    "components": [
+      {
+        "id": "lens.housing",
+        "label": "DigiPower 66 box lens",
+        "assembly": "lens",
+        "purpose": "Fujinon 66× field zoom, shown with the shroud, hood and two carry handles.",
+        "action": "Select the rear controls to find the F.f adjustment. The pictured unit’s exact suffix is unconfirmed.",
+        "source": "fuji",
+        "geometry": "approximate",
+        "view": "lens"
+      },
+      {
+        "id": "lens.front",
+        "label": "Front hood & optical aperture",
+        "assembly": "lens",
+        "purpose": "The hood shields the front optical aperture. The model’s internal glass is illustrative.",
+        "action": "Inspect from the front. Keep hands and objects clear of the optical surface.",
+        "source": "fuji",
+        "geometry": "approximate",
+        "view": "front"
+      },
+      {
+        "id": "lens.handle",
+        "label": "Carry handles",
+        "assembly": "lens",
+        "purpose": "Two handles are incorporated near the upper sides of the lens housing.",
+        "action": "Use the crew’s handling procedure for the complete supported camera assembly.",
+        "source": "fuji",
+        "geometry": "approximate",
+        "view": "lens"
+      },
+      {
+        "id": "lens.ff.adjust",
+        "label": "F.f adjustment knob",
+        "assembly": "lens",
+        "purpose": "Sets flange focal distance so focus tracks through the zoom range.",
+        "action": "Loosen the concentric F.f lock. Set sharpness at wide angle with this knob; use normal focus at telephoto. Repeat, then secure the lock.",
+        "source": "fuji",
+        "geometry": "approximate",
+        "view": "lensRear",
+        "practice": "ff",
+        "note": "Small rear-side control below the extender; not a large barrel ring."
+      },
+      {
+        "id": "lens.ff.lock",
+        "label": "F.f locking knob",
+        "assembly": "lens",
+        "purpose": "The outer concentric knob secures the flange-focus adjustment.",
+        "action": "Release before adjusting F.f, then secure it after repeating the zoom check. The teaching sequence uses the related XA77 operating manual.",
+        "source": "fuji",
+        "geometry": "approximate",
+        "view": "lensRear",
+        "practice": "ffLock"
+      },
+      {
+        "id": "lens.extender",
+        "label": "Extender selector",
+        "assembly": "lens",
+        "purpose": "Selects the lens’s built-in extender.",
+        "action": "Identify the selector before the show. Confirm the required 1× / 2× state with engineering.",
+        "source": "fuji",
+        "geometry": "approximate",
+        "view": "lensRear",
+        "practice": "extender"
+      },
+      {
+        "id": "lens.indicator",
+        "label": "Zoom / iris / extender indicator",
+        "assembly": "lens",
+        "purpose": "Status markings sit on the rear-side control strip.",
+        "action": "These model markings identify the panel; they do not report real zoom, iris or camera status.",
+        "source": "fuji",
+        "geometry": "approximate",
+        "view": "lensRear"
+      },
+      {
+        "id": "lens.mount",
+        "label": "Camera bayonet interface",
+        "assembly": "lens",
+        "purpose": "The rear mount interfaces with the camera and supported lens assembly.",
+        "action": "Mounting and support should be checked by the camera crew. The camera model and mount implementation remain generic here.",
+        "source": "fuji",
+        "geometry": "approximate",
+        "view": "lensRear"
+      }
+    ],
+    "sources": {
+      "fuji": {
+        "label": "Fujinon XA66 original leaflet · p. 2",
+        "url": "https://optavideo.com/images/pdf/Fileofitems1C/XA66x9.3BESM_Leaflet_2006.08_03.pdf"
+      },
+      "cartoni": {
+        "label": "Cartoni Maxima 30 manual · pp. 5–9",
+        "url": "https://www.cartoni.com/wp-content/uploads/ProductDocuments/FluidHeads/Cartoni_FluidHeads_HM3100_Maxima30_UserManual.pdf"
+      },
+      "procedure": {
+        "label": "Related XA77 operating manual · pp. 8–9",
+        "url": "https://asset.fujifilm.com/global/files/2021-09/f152d99c8a566aebb115a42a36f14ba4/XA77x95BESM.pdf#page=20"
+      },
+      "capacity": {
+        "label": "Cartoni Maxima 30 product & capacity",
+        "url": "https://www.cartoni.com/products/fluid-heads/fluid-heads-flat-base/hm3100-maxima-30/"
+      },
+      "fujiLeaflet": {
+        "label": "Fujinon XA66x9.3BESM leaflet (2006.08) p. 2, specifications",
+        "url": "https://optavideo.com/images/pdf/Fileofitems1C/XA66x9.3BESM_Leaflet_2006.08_03.pdf"
+      },
+      "cartoniManual": {
+        "label": "Cartoni Maxima 30 (HM3100) user manual, June 2019, pp. 3-5",
+        "url": "https://www.cartoni.com/wp-content/uploads/ProductDocuments/FluidHeads/Cartoni_FluidHeads_HM3100_Maxima30_UserManual.pdf"
+      },
+      "cartoniPanBar": {
+        "label": "Cartoni telescopic pan bar (Master MK2 / Master 30 / Maxima 30), technical data",
+        "url": "https://www.cartoni.com/products/accessories/fluid-heads-accessories/telescopic-pan-bar-mastermk2-master-30-maxima-30/"
+      },
+      "cartoniHead": {
+        "label": "Cartoni Maxima 30 (HM3100) product page",
+        "url": "https://www.cartoni.com/products/fluid-heads/fluid-heads-flat-base/hm3100-maxima-30/"
+      }
+    },
+    "views": {
+      "overview": {
+        "label": "Overview",
+        "direction": [
+          0.85,
+          0.65,
+          1
+        ]
+      },
+      "front": {
+        "label": "Front",
+        "direction": [
+          0,
+          0.3,
+          1
+        ]
+      },
+      "side": {
+        "label": "Side",
+        "direction": [
+          1,
+          0.3,
+          0
+        ]
+      },
+      "rear": {
+        "label": "Rear",
+        "direction": [
+          0,
+          0.35,
+          -1
+        ]
+      }
+    }
+  },
+  "componentMap": {
+    "lens.housing": "lens.housing",
+    "lens.front": "lens.front",
+    "lens.handle": "lens.handle",
+    "lens.ff.adjust": "lens.ff.adjust",
+    "lens.ff.lock": "lens.ff.lock",
+    "lens.extender": "lens.extender",
+    "lens.indicator": "lens.indicator",
+    "lens.mount": "lens.mount"
+  },
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "base centre of the entry bounds (bounds centre in X and Z, lowest point at Y = 0)",
+    "nativeToPortable": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0.02299999999464493,
+      -0.21374368037283423,
+      -0.5120499999388121,
+      1
+    ],
+    "nativeOrigin": "Ion factory head tilt axis, -Z forward",
+    "assemblyInC02Frame": {
+      "translation": [
+        -0.02299999999464493,
+        0.4187436803728342,
+        0.5120499999388121
+      ],
+      "rotation": "none",
+      "note": "Add this translation to place the entry in the C02 cartoni.maxima30 portable frame (head base contact plane on pan axis, +Z front)."
+    }
+  },
+  "dimensions": {
+    "published": {
+      "sizeHxWxL_mm": [
+        253,
+        253,
+        644
+      ],
+      "massKg": 21.5,
+      "source": "fujiLeaflet"
+    },
+    "status": "Confirmed",
+    "note": "Leaflet prints Size H x W x L 253 x 253 x 644 mm and mass 21.5 kg. Exact photographed unit suffix is unknown (catalog note).",
+    "modeled": {
+      "min": [
+        -0.1765000000183936,
+        0,
+        -0.3440499999863095
+      ],
+      "max": [
+        0.1765000000183936,
+        0.3242563242763281,
+        0.3440499999863096
+      ],
+      "size": [
+        0.3530000000367872,
+        0.3242563242763281,
+        0.6880999999726191
+      ]
+    },
+    "order": "x width, y height, z length (m)"
+  },
+  "rig": {
+    "kind": "rigid hierarchy",
+    "bones": 0,
+    "skins": 0,
+    "clips": 0,
+    "joints": {},
+    "context": "Standalone entry; the assembled rig is reproduced with assemblyInC02Frame."
+  },
+  "materials": [
+    {
+      "name": "xa66.material.xa66.buffer.001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.6938717612856897,
+        0.6653872982754769,
+        0.5209955731953768
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.4910208498384856,
+        0.48514994004665124,
+        0.38642943377667954
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.8148465722120952,
+        0.7835377915215659,
+        0.6444796819634361
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.5394794890033748,
+        0.5457244613615395,
+        0.4286904966038916
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.box.001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.3005437944049895,
+        0.11953842797895521,
+        0.10224173307914941
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.box.002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.34191442489801843,
+        0.1844749944900301,
+        0.13843161502267545
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.label.001",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.label.002",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.21952619971859377,
+        0.24228112245478564,
+        0.19806931954941637
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.005181516700061659,
+        0.008023192982520563,
+        0.009134058699157796
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.label.003",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.extrude.004",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.8148465722120952,
+        0.7835377915215659,
+        0.6444796819634361
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.box.003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.3005437944049895,
+        0.11953842797895521,
+        0.10224173307914941
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.box.004",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.34191442489801843,
+        0.1844749944900301,
+        0.13843161502267545
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.label.004",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.label.005",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.21952619971859377,
+        0.24228112245478564,
+        0.19806931954941637
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.004",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.005181516700061659,
+        0.008023192982520563,
+        0.009134058699157796
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.label.006",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.extrude.005",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.8148465722120952,
+        0.7835377915215659,
+        0.6444796819634361
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.023",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.8148465722120952,
+        0.7835377915215659,
+        0.6444796819634361
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.label.008",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.label.009",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.extrude.027",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04373502925049377,
+        0.054480276435339814,
+        0.057805430183792694
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.028",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.014443843592229466,
+        0.02028856305209031,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.060",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.029",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04373502925049377,
+        0.054480276435339814,
+        0.057805430183792694
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.030",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.014443843592229466,
+        0.02028856305209031,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.061",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.buffer.002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.6938717612856897,
+        0.6653872982754769,
+        0.5209955731953768
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.buffer.003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.005181516700061659,
+        0.008023192982520563,
+        0.009134058699157796
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": true,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.020",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.8148465722120952,
+        0.7835377915215659,
+        0.6444796819634361
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.021",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.005181516700061659,
+        0.008023192982520563,
+        0.009134058699157796
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.005",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04373502925049377,
+        0.054480276435339814,
+        0.057805430183792694
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.torus.001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.008023192982520563,
+        0.012983032338510335,
+        0.014443843592229466
+      ],
+      "metalness": 0.5,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.006",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.00972121731707524,
+        0.03954623527052923,
+        0.04518620437910499
+      ],
+      "metalness": 0.65,
+      "roughness": 0.12,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.007",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.009134058699157796,
+        0.030713443727452196,
+        0.038204371589236
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.torus.002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04518620437910499,
+        0.09305896283800832,
+        0.09530746662221588
+      ],
+      "metalness": 0.5,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.022",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.16513219449147767,
+        0.2874408377161099,
+        0.28314874041918053
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": true,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.006",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.004776953478513362,
+        0.0069954101845983935,
+        0.006512090790025684
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.007",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04970656597728775,
+        0.059511238155621766,
+        0.05612849004241121
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.008",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.0722718506743852,
+        0.08437621153575764,
+        0.08021982030622662
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.009",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.018500220124016652,
+        0.025186859622305935,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.010",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.018500220124016652,
+        0.025186859622305935,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.011",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.018500220124016652,
+        0.025186859622305935,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.012",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.018500220124016652,
+        0.025186859622305935,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.013",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.004776953478513362,
+        0.0069954101845983935,
+        0.006512090790025684
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.014",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04970656597728775,
+        0.059511238155621766,
+        0.05612849004241121
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.015",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.0722718506743852,
+        0.08437621153575764,
+        0.08021982030622662
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.016",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.018500220124016652,
+        0.025186859622305935,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.017",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.018500220124016652,
+        0.025186859622305935,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.018",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.018500220124016652,
+        0.025186859622305935,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.019",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.018500220124016652,
+        0.025186859622305935,
+        0.023153366173251363
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.025",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04373502925049377,
+        0.054480276435339814,
+        0.057805430183792694
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.026",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.005181516700061659,
+        0.008023192982520563,
+        0.009134058699157796
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.027",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.028",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.029",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.030",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.031",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.032",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.033",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.034",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.035",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.036",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.037",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.038",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.039",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.040",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.041",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.042",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.043",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.044",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.045",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.046",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.047",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.048",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.049",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.050",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.09989872823822872,
+        0.12213877222015301,
+        0.13286832154414627
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.box.005",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.7156935005005721,
+        0.7681511472425809,
+        0.7011018919268015
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.008",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.059511238155621766,
+        0.07618538147321911,
+        0.06480326668529614
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.torus.003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.46207699964472876,
+        0.4969329950515914,
+        0.4232676699760063
+      ],
+      "metalness": 0.5,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.009",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.010",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.011",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.012",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.013",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.014",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.015",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.016",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.017",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.018",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.019",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.020",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.021",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.022",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.023",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.024",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.10461648408208657,
+        0.13286832154414627,
+        0.10702310296918527
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.025",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.0343398068028541,
+        0.04666508633021928,
+        0.038204371589236
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.026",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.3371636150376657,
+        0.38642943377667954,
+        0.3094689228067428
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.extrude.024",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.019382360952473074,
+        0.031896033067374104,
+        0.024157632443547246
+      ],
+      "metalness": 0.12,
+      "roughness": 0.65,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.label.007",
+      "type": "MeshBasicMaterial",
+      "role": "unlit label",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metalness": null,
+      "roughness": null,
+      "transparent": true,
+      "doubleSided": true,
+      "depthWrite": false
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.051",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.052",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.3049873140591091,
+        0.34670405634441115,
+        0.29613827078752575
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.torus.004",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04373502925049377,
+        0.054480276435339814,
+        0.057805430183792694
+      ],
+      "metalness": 0.5,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.053",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.005181516700061659,
+        0.008023192982520563,
+        0.009134058699157796
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.054",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.055",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.056",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.057",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.058",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "xa66.material.xa66.cylinder.059",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.36625259558833256,
+        0.4286904966038916,
+        0.43415363616478553
+      ],
+      "metalness": 0.45,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    }
+  ],
+  "textures": [
+    {
+      "name": "xa66.texture.xa66.label.001.color",
+      "width": 1024,
+      "height": 262,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "xa66.texture.xa66.label.002.color",
+      "width": 1024,
+      "height": 216,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "xa66.texture.xa66.label.003.color",
+      "width": 1024,
+      "height": 288,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "xa66.texture.xa66.label.004.color",
+      "width": 1024,
+      "height": 262,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "xa66.texture.xa66.label.005.color",
+      "width": 1024,
+      "height": 216,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "xa66.texture.xa66.label.006.color",
+      "width": 1024,
+      "height": 288,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "xa66.texture.xa66.label.008.color",
+      "width": 1024,
+      "height": 223,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "xa66.texture.xa66.label.009.color",
+      "width": 1024,
+      "height": 377,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "xa66.texture.xa66.label.007.color",
+      "width": 1024,
+      "height": 3767,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "xa66.buffer.001",
+      "geometry": "xa66.buffer.001.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "buffer",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.001",
+      "geometry": "xa66.extrude.001.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.002",
+      "geometry": "xa66.extrude.002.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.003",
+      "geometry": "xa66.extrude.003.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.box.001",
+      "geometry": "xa66.box.001.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "box",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.box.002",
+      "geometry": "xa66.box.002.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "box",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.label.001",
+      "geometry": "xa66.label.001.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "graphic"
+    },
+    {
+      "name": "xa66.label.002",
+      "geometry": "xa66.label.002.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "FUJINON"
+    },
+    {
+      "name": "xa66.cylinder.001",
+      "geometry": "xa66.cylinder.001.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.002",
+      "geometry": "xa66.cylinder.002.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.label.003",
+      "geometry": "xa66.label.003.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "FUJINON"
+    },
+    {
+      "name": "xa66.extrude.004",
+      "geometry": "xa66.extrude.004.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.box.003",
+      "geometry": "xa66.box.003.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "box",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.box.004",
+      "geometry": "xa66.box.004.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "box",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.label.004",
+      "geometry": "xa66.label.004.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "graphic"
+    },
+    {
+      "name": "xa66.label.005",
+      "geometry": "xa66.label.005.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "FUJINON"
+    },
+    {
+      "name": "xa66.cylinder.003",
+      "geometry": "xa66.cylinder.003.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.004",
+      "geometry": "xa66.cylinder.004.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.label.006",
+      "geometry": "xa66.label.006.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "FUJINON"
+    },
+    {
+      "name": "xa66.extrude.005",
+      "geometry": "xa66.extrude.005.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.006",
+      "geometry": "xa66.extrude.006.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.007",
+      "geometry": "xa66.extrude.007.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.008",
+      "geometry": "xa66.extrude.008.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.009",
+      "geometry": "xa66.extrude.009.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.010",
+      "geometry": "xa66.extrude.010.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.011",
+      "geometry": "xa66.extrude.011.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.012",
+      "geometry": "xa66.extrude.012.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.013",
+      "geometry": "xa66.extrude.013.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.014",
+      "geometry": "xa66.extrude.014.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.015",
+      "geometry": "xa66.extrude.015.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.016",
+      "geometry": "xa66.extrude.016.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.017",
+      "geometry": "xa66.extrude.017.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.018",
+      "geometry": "xa66.extrude.018.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.019",
+      "geometry": "xa66.extrude.019.geometry",
+      "owner": "C01",
+      "component": "lens.handle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.buffer.002",
+      "geometry": "xa66.buffer.002.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "buffer",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.buffer.003",
+      "geometry": "xa66.buffer.003.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "buffer",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.020",
+      "geometry": "xa66.extrude.020.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.021",
+      "geometry": "xa66.extrude.021.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.005",
+      "geometry": "xa66.cylinder.005.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.torus.001",
+      "geometry": "xa66.torus.001.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "torus",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.006",
+      "geometry": "xa66.cylinder.006.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.007",
+      "geometry": "xa66.cylinder.007.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.torus.002",
+      "geometry": "xa66.torus.002.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "torus",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.022",
+      "geometry": "xa66.extrude.022.geometry",
+      "owner": "C01",
+      "component": "lens.front",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.023",
+      "geometry": "xa66.extrude.023.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.024",
+      "geometry": "xa66.extrude.024.geometry",
+      "owner": "C01",
+      "component": "lens.indicator",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.label.007",
+      "geometry": "xa66.label.007.geometry",
+      "owner": "C01",
+      "component": "lens.indicator",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "graphic"
+    },
+    {
+      "name": "xa66.extrude.025",
+      "geometry": "xa66.extrude.025.geometry",
+      "owner": "C01",
+      "component": "lens.extender",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.026",
+      "geometry": "xa66.extrude.026.geometry",
+      "owner": "C01",
+      "component": "lens.extender",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.label.008",
+      "geometry": "xa66.label.008.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "EXT"
+    },
+    {
+      "name": "xa66.cylinder.008",
+      "geometry": "xa66.cylinder.008.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.torus.003",
+      "geometry": "xa66.torus.003.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "torus",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.009",
+      "geometry": "xa66.cylinder.009.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.010",
+      "geometry": "xa66.cylinder.010.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.011",
+      "geometry": "xa66.cylinder.011.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.012",
+      "geometry": "xa66.cylinder.012.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.013",
+      "geometry": "xa66.cylinder.013.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.014",
+      "geometry": "xa66.cylinder.014.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.015",
+      "geometry": "xa66.cylinder.015.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.016",
+      "geometry": "xa66.cylinder.016.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.017",
+      "geometry": "xa66.cylinder.017.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.018",
+      "geometry": "xa66.cylinder.018.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.019",
+      "geometry": "xa66.cylinder.019.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.020",
+      "geometry": "xa66.cylinder.020.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.021",
+      "geometry": "xa66.cylinder.021.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.022",
+      "geometry": "xa66.cylinder.022.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.023",
+      "geometry": "xa66.cylinder.023.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.024",
+      "geometry": "xa66.cylinder.024.geometry",
+      "owner": "C01",
+      "component": "lens.ff.lock",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.label.009",
+      "geometry": "xa66.label.009.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "label",
+      "policy": "intentional open decal plane",
+      "uvPolicy": "unique label UV",
+      "labelText": "F.f"
+    },
+    {
+      "name": "xa66.cylinder.025",
+      "geometry": "xa66.cylinder.025.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.026",
+      "geometry": "xa66.cylinder.026.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.027",
+      "geometry": "xa66.cylinder.027.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.028",
+      "geometry": "xa66.cylinder.028.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.029",
+      "geometry": "xa66.cylinder.029.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.030",
+      "geometry": "xa66.cylinder.030.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.031",
+      "geometry": "xa66.cylinder.031.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.032",
+      "geometry": "xa66.cylinder.032.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.033",
+      "geometry": "xa66.cylinder.033.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.034",
+      "geometry": "xa66.cylinder.034.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.035",
+      "geometry": "xa66.cylinder.035.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.036",
+      "geometry": "xa66.cylinder.036.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.037",
+      "geometry": "xa66.cylinder.037.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.038",
+      "geometry": "xa66.cylinder.038.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.039",
+      "geometry": "xa66.cylinder.039.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.040",
+      "geometry": "xa66.cylinder.040.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.041",
+      "geometry": "xa66.cylinder.041.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.042",
+      "geometry": "xa66.cylinder.042.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.043",
+      "geometry": "xa66.cylinder.043.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.044",
+      "geometry": "xa66.cylinder.044.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.045",
+      "geometry": "xa66.cylinder.045.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.046",
+      "geometry": "xa66.cylinder.046.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.047",
+      "geometry": "xa66.cylinder.047.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.048",
+      "geometry": "xa66.cylinder.048.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.049",
+      "geometry": "xa66.cylinder.049.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.050",
+      "geometry": "xa66.cylinder.050.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.box.005",
+      "geometry": "xa66.box.005.geometry",
+      "owner": "C01",
+      "component": "lens.ff.adjust",
+      "role": "box",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.051",
+      "geometry": "xa66.cylinder.051.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.052",
+      "geometry": "xa66.cylinder.052.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.torus.004",
+      "geometry": "xa66.torus.004.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "torus",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.053",
+      "geometry": "xa66.cylinder.053.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.054",
+      "geometry": "xa66.cylinder.054.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.055",
+      "geometry": "xa66.cylinder.055.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.056",
+      "geometry": "xa66.cylinder.056.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.057",
+      "geometry": "xa66.cylinder.057.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.058",
+      "geometry": "xa66.cylinder.058.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.059",
+      "geometry": "xa66.cylinder.059.geometry",
+      "owner": "C01",
+      "component": "lens.mount",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.027",
+      "geometry": "xa66.extrude.027.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.028",
+      "geometry": "xa66.extrude.028.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.060",
+      "geometry": "xa66.cylinder.060.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.029",
+      "geometry": "xa66.extrude.029.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.extrude.030",
+      "geometry": "xa66.extrude.030.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "xa66.cylinder.061",
+      "geometry": "xa66.cylinder.061.geometry",
+      "owner": "C01",
+      "component": "lens.housing",
+      "role": "cylinder",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    }
+  ],
+  "evidence": {
+    "identity": {
+      "status": "Confirmed",
+      "sources": [
+        "https://optavideo.com/images/pdf/Fileofitems1C/XA66x9.3BESM_Leaflet_2006.08_03.pdf"
+      ]
+    },
+    "geometry": {
+      "status": "approximate",
+      "basis": "Unchanged pinned Ion factory geometry; extracted, not re-authored",
+      "sourceRevision": "26108848220775fe258d1aa6b66c716877ed855c"
+    },
+    "physical": {
+      "status": "Not run",
+      "note": "No physical comparison. Dave owns physical acceptance."
+    }
+  }
+}

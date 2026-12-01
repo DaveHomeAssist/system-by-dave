@@ -28,6 +28,9 @@ the home page, one link from the console; `/av/`, the installed app and every
 saved workspace are unchanged. The previous
 `av-suite-landing.html` was retired (UX-005): it is now a noindex redirect to
 the current home, kept so old links still land, and is no longer cached offline.
+`avbydave.com/demos/` is not a copy of the demos hub. The stager writes a noindex
+redirect there, with a canonical link and a meta refresh, to
+`https://systembydave.com/demos/`. It stays out of the avbydave.com sitemap.
 
 The home page's Tools section groups direct links by the job they help with
 and links to the existing AV directory for more tools. Descriptions remain
