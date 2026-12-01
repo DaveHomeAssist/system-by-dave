@@ -5,7 +5,7 @@ import { ConsoleWorkspace, useConsoleWorkspace } from "../../shared/av-console/W
 import { readLayout, writeLayout, type LayoutState } from "../../shared/av-console/drafts";
 import type { Panel, View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
-import { PACKS, SPECIALISTS, specialistHref } from "./packs";
+import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
 import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
 
@@ -21,6 +21,7 @@ const FOCUS_KEY = "sbd.avSuite.focus.v1";
    links) is remembered; any saved state also marks a returning visitor. It sits in the
    page flow above the workspace, never over it. */
 const INTRO_KEY = "sbd.avSuite.intro.v1";
+const PHONE_INTRO = "(max-width: 719px)";
 function firstVisit(): boolean {
   const query = new URLSearchParams(location.search);
   if (query.has("app") || query.has("gear") || query.has("sbdEmbed")) return false;
@@ -73,6 +74,7 @@ export function App() {
   // PACKS is a module constant, so this hook order never changes between renders.
   const packs: Pack[] = PACKS.map(def => def.use(hosts[def.id]));
   const library = useMemo(() => [...PACKS.flatMap(packLibrary), ...specialistLibrary(), ...GEAR_PANELS], []);
+  const chooserIcons = useMemo(() => groupIcons(), []);
   const [initialViews] = useState(() => loadViews(localStorage, defaultViews(PACKS)));
   const [views, setViews] = useState<View[]>(initialViews.views);
   const [layoutPersist] = useState(() => {
@@ -125,6 +127,18 @@ export function App() {
     ws.setViewId(target.id); setStatus({ app: tool.label, text: `${tool.label} opened as a panel. Open full for its own page.`, error: false }); return true;
   }
   useEffect(() => {
+    (window as Window & { SBD_PANEL_INDEX?: { type: string; name: string; description: string; keywords?: string; app?: string }[] }).SBD_PANEL_INDEX = library.map(def => ({ type: def.type, name: def.name, description: def.description, keywords: def.keywords, app: def.app }));
+  }, [library]);
+  useEffect(() => {
+    const openPanel = (event: Event) => {
+      const type = (event as CustomEvent<{ type?: string }>).detail?.type;
+      if (!type) return;
+      if (ws.show(type)) event.preventDefault();
+    };
+    window.addEventListener("sbd:rail-open-panel", openPanel);
+    return () => window.removeEventListener("sbd:rail-open-panel", openPanel);
+  }, [ws]);
+  useEffect(() => {
     const select = (event: Event) => {
       const detail = (event as CustomEvent<{ ref?: string }>).detail;
       const ref = detail?.ref || "";
@@ -162,6 +176,12 @@ export function App() {
     for (const meta of Array.from(document.querySelectorAll<HTMLMetaElement>("meta[data-av-theme-color]"))) meta.media = value === "system" ? (["light", "dark"].includes(meta.dataset.avThemeColor || "") ? `(prefers-color-scheme: ${meta.dataset.avThemeColor})` : "not all") : meta.dataset.avThemeColor === value ? "all" : "not all";
     try { localStorage.setItem("av-theme-mode.v1", value); } catch { setStatus({ app: "", text: "Theme changed for this visit; browser preferences could not be saved.", error: true }); }
   }
+  /* One tap between light and dark, beside Menu. White and Black swap with each other; Follow system stays in Appearance. */
+  const shownPalette: Palette = theme === "system" ? systemPalette : theme;
+  const lightShown = shownPalette === "light" || shownPalette === "white";
+  function toggleLight() {
+    changeTheme(shownPalette === "white" ? "black" : shownPalette === "black" ? "white" : lightShown ? "dark" : "light");
+  }
   function toggleFocus() {
     const next = !focusMode;
     document.documentElement.dataset.avFocus = next ? "true" : "false"; setFocusMode(next);
@@ -198,6 +218,9 @@ export function App() {
     return () => observer.disconnect();
   }, []);
   const [intro, setIntro] = useState(firstVisit);
+  // Phone widths start collapsed so the workspace switcher is not pushed down.
+  // The heading button opens it again. Dismiss is what remembers a first visit.
+  const [introOpen, setIntroOpen] = useState(() => typeof matchMedia !== "function" || !matchMedia(PHONE_INTRO).matches);
   function closeIntro(moveFocus: boolean) {
     setIntro(false);
     try { localStorage.setItem(INTRO_KEY, "dismissed"); } catch { /* dismissed for this visit */ }
@@ -216,9 +239,10 @@ export function App() {
   };
   return <div className="suite-app" data-active-app={activeApp}>
     <header className="suite-header">
-      <div className="suite-identity"><span className="suite-mark" aria-hidden="true">AV</span><div><h1>{activeTitle}</h1><p className="suite-plan" title={activePack?.title}>{activePack ? `${activePack.title} · ${activePack.dirty ? "Unsaved" : "Saved"}` : activeTool ? "Specialist tool · own saved data" : "Empty workspace · add any panel"}</p></div></div>
+      <div className="suite-identity"><span className="suite-mark" aria-hidden="true">AV</span><div><h1>{activeTitle}</h1><p className="suite-plan" title={activePack?.title}>{activePack ? `${activePack.title} · ${activePack.dirty ? "Unsaved" : "Saved"}` : activeTool ? "Specialist tool · own saved data" : ws.panels.length ? `${ws.panels.length} ${ws.panels.length === 1 ? "panel" : "panels"} open` : "Empty workspace · add any panel"}</p></div></div>
       {context && <span className="suite-context" aria-label="Read-only show context">{context}</span>}
       <div className="suite-actions">
+        <span className="suite-theme-toggle"><button type="button" aria-label={lightShown ? "Switch to dark mode" : "Switch to light mode"} title={lightShown ? "Dark mode" : "Light mode"} onClick={toggleLight}><svg aria-hidden="true" viewBox="0 0 24 24">{lightShown ? <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /> : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}</svg></button></span>
         <TopicMenu label="Menu" topics={[
           { name: "Project", description: "Save, export and edit history", content: <>{activePack?.actions}
             <button type="button" className="primary" disabled={!activePack || activePack.blocked} onClick={() => void activePack?.save()}>Save{activePack?.dirty ? " •" : ""}</button>
@@ -232,15 +256,15 @@ export function App() {
         ]} />
       </div>
     </header>
-    {intro && <section className="suite-intro" aria-labelledby="suite-intro-title">
-      <div className="suite-intro__text"><h2 id="suite-intro-title">New to AV by Dave?</h2><p>This is a working console of AV production tools (video, audio, lighting, show control and more) that runs in your browser. Add any panel to the workspace below; what you save stays in this browser.</p></div>
-      <div className="suite-intro__actions"><a className="suite-intro__primary" href="https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console" onClick={() => closeIntro(false)}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button></div>
+    {intro && <section className={introOpen ? "suite-intro" : "suite-intro suite-intro--collapsed"} aria-labelledby="suite-intro-title">
+      <div className="suite-intro__text"><h2 id="suite-intro-title">{introOpen ? "New to AV by Dave?" : <button type="button" aria-expanded="false" onClick={() => setIntroOpen(true)}>New to AV by Dave?</button>}</h2>{introOpen && <p>This is a working console of AV production tools (video, audio, lighting, show control and more) that runs in your browser. Add any panel to the workspace below; what you save stays in this browser.</p>}</div>
+      {introOpen && <div className="suite-intro__actions"><a className="suite-intro__primary" href="https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console" onClick={() => closeIntro(false)}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
     </section>}
     {offer && activePack && <div className="draft-offer" role="alert"><p><strong>{activePack.label} unsaved edits</strong> from {new Date(offer.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}<span className="draft-more"> were kept on this device. Restore them to keep working, then Save.</span></p><div className="row-actions"><button type="button" className="primary" onClick={() => void activePack.recovery.restore()}>Restore draft</button><button type="button" onClick={() => void activePack.recovery.discard()}>Discard draft</button></div></div>}
     <main id="workspace" tabIndex={-1} className="workspace-host">
       {storageState === "blocked" && <div className="console-notice" role="note">This browser is blocking site storage, so nothing can be saved here. Your work lasts for this visit only. Export anything you need before you leave.</div>}
       {ws.hidden > 0 && <div className="console-notice" role="note">{ws.hidden} unavailable saved slot{ws.hidden === 1 ? " is" : "s are"} retained in this layout. Add panels here; the saved view changes only when you store or update it.</div>}
-      <ConsoleWorkspace compact ws={panelWorkspace} label="AV Suite" quick={quick} render={render} onViewsChange={storeViews} notify={text => setStatus({ app: "", text, error: false })} viewTabs={viewTabs} defaultGroup={activePack?.label || (activeApp === TOOL_PREFIX ? "Tools" : undefined)} />
+      <ConsoleWorkspace compact ws={panelWorkspace} label="AV Suite" quick={quick} render={render} onViewsChange={storeViews} notify={text => setStatus({ app: "", text, error: false })} viewTabs={viewTabs} defaultGroup={activePack?.label || (activeApp === TOOL_PREFIX ? "Show tools" : undefined)} groupIcons={chooserIcons} />
     </main>
     <footer role="status" className={`message ${status.error || activePack?.problem ? "error" : ""}`}>{[...(activePack?.recovery.errors || []), status.app ? `${status.app}: ${status.text}` : status.text].join(" ")}</footer>
     {packs.map(pack => <div key={pack.id} data-pack-dialogs={pack.id}>{pack.dialogs}</div>)}

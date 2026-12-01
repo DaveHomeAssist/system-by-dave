@@ -16,6 +16,12 @@
     "state": "Implemented and browser verified; exact publication evidence belongs to the Pages deployment for this revision",
     "scope": "UX-01 filtered selection recovery, UX-02 complete Summary, UX-03 model feedback beside Controls; calendar and all 21 lessons retained",
     "route": "https://systembydave.com/demos/engineering-daily/",
+    "quadLinkLab": {
+      "date": "2026-11-28",
+      "route": "https://avbydave.com/blog/#view=lab&edition=42&model=sdi",
+      "scope": "Edition 042 exposes independent SDI rate, pixel mapping and signal presence controls. The same scenario feeds the reader scope and a four-link model using existing Signal Lab equipment and camera primitives.",
+      "verification": "The browser probe compares waveform changes, format diagnosis, scenario restoration, shared controls and the 3D output. Live evidence is recorded against the corresponding Pages release."
+    },
     "entryGate": "Demos hub uses the existing subject reader, complete text pages, neutral light/dark themes and the archive preference key; entry and return are checked across six viewports and both themes without changing the simulations.",
     "source": "demos/engineering-daily/release.json",
     "refresh": "The existing daily task runs node scripts/sync_engineering_daily.cjs after complete authoring verification, then uses reviewed PR, CI, Pages and live verification gates.",
