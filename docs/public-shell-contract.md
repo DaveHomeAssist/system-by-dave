@@ -28,6 +28,8 @@ Every public System by Dave route must give a visitor five reliable orientation 
 
 ## Responsive and focus behavior
 
+The System homepage, Tools directory and Notion overview link the AV Suite header item directly to avbydave.com. The homepage Products tab and Tools footer link to the console at `/av/`.
+
 The Tools directory keeps search, category selection, and the result count in view while the project list scrolls. A visitor can combine a name or topic with a category, clear either filter, follow a category link, and return to the same results with Back. All project links remain available when JavaScript is disabled. Check the controls and card artwork at phone, desktop, and ultrawide sizes in both themes. A shared search uses the q query parameter and the existing category fragment. The browser keeps unrelated query parameters and saves the theme under sbd-theme.
 
 - At and below 680 px, primary destinations remain directly available; they must not disappear behind a hamburger-only control.
@@ -44,7 +46,7 @@ The Tools directory keeps search, category selection, and the result count in vi
 
 ## Public subject reader
 
-The System homepage and profile use `public-viewport.css` and
+The System homepage, Notion overview and profile use `public-viewport.css` and
 `public-viewport.js`. Authored sections stay available as a normal document
 without JavaScript. Enhancement supplies semantic subject tabs, CSS-column
 content pages, Previous/Next controls, fragment/history routing and focus reveal.
