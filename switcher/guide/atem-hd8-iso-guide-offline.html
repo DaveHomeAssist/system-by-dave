@@ -319,6 +319,16 @@ html[data-sbd-embed="panel"] .sbd-site-header {
   }
 }
 
+button:disabled,
+[aria-disabled="true"] { cursor: not-allowed; }
+select { cursor: pointer; }
+/* iOS Safari zooms the page when a focused field is under 16px. */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
 :root{color-scheme:light;--model-highlight:#9a4525;--model-bg:#f1eee7;--model-panel:#fffcf6;--model-ink:#262d2c;--model-line:#c9cdc5;--model-muted:#58645e}
 :root[data-theme=dark]{color-scheme:dark;--model-highlight:#edaa85;--model-bg:#19201f;--model-panel:#252e2c;--model-ink:#edf1eb;--model-line:#53615a;--model-muted:#bcc6bd;--model-amber:#e3a24a;--model-accent:#8cc7a8}
 html,body{background:var(--model-bg)!important;color:var(--model-ink);margin:0;padding:0!important}
