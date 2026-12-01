@@ -168,7 +168,7 @@ async function checkQuadSdi(browser,url,errors) {
    const expectedDays=await page.evaluate(()=>{const [year,month]=calendarMonth.split('-').map(Number);return new Date(Date.UTC(year,month,0)).getUTCDate();});assert.equal(dates.size,expectedDays);const last=await page.locator('#calendarDatePage').textContent();await page.reload();await page.waitForFunction(()=>window.signalLab);assert.equal(await page.locator('#calendarDatePage').textContent(),last);
   }
   assert.equal(await page.locator('.dailySkip').getAttribute('href'),'#daily-main');
-  await page.locator('#calendarToday').click();assert(await page.locator('.calendarDay[aria-current="date"]').isVisible(),'Today is hidden behind date pagination');
+  await page.locator('#calendarToday').click();assert(await page.locator('.calendarDay[aria-current="date"]').waitFor({state:'visible',timeout:3000}).then(()=>true,()=>false),'Today is hidden behind date pagination at '+width+'x'+height+': '+JSON.stringify(await page.evaluate(()=>({month:calendarMonth,page:calendarPage,size:calendarPageSize,paged:document.querySelector('.calendarShell').dataset.paged,today:document.querySelector('.calendarDay[aria-current="date"]')?.hidden}))));
   assert(await page.locator('.appHeader a[href="/"]').isVisible());assert(await page.locator('.appHeader a[href="/demos/"]').isVisible());
   for(const theme of ['light','dark']){
    await page.evaluate(theme=>{setTheme(theme);search='optical';document.getElementById('search').value=search;renderList();display(facts.find(f=>![f.title,f.date,f.trackShort,String(f.id).padStart(3,'0')].join(' ').toLowerCase().includes(search)));showWorkspace('archive');},theme);
