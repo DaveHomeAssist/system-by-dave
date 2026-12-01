@@ -508,9 +508,9 @@
       nav.appendChild(block);
       return block;
     }
-    var shortRail=false;
-    try{shortRail=!!(root.matchMedia&&root.matchMedia('(max-height: 800px)').matches);}catch(error){shortRail=false;}
-
+    /* Show tools, Reference and Learn stay expanded at every height. Collapsing
+       them under 800px made <details> whose summaries are display:none below
+       1440px, so the groups became unclickable slivers. The rail scrolls. */
     var featuredBlock=section('Featured',false);
     (registry.featured||[]).forEach(function(item){
       if(item.kind==='panel'){
@@ -535,15 +535,15 @@
     else departmentIds=departmentIds.filter(function(id){return (menu.departments||[]).indexOf(id)!==-1;});
     departmentIds.forEach(function(id){addResolved(departments,'console:'+id);});
 
-    var showTools=section('Show tools',shortRail);
+    var showTools=section('Show tools',false);
     (menu.showTools||[]).forEach(function(id){addResolved(showTools,id.indexOf(':')===-1?'tool:'+id:id);});
 
-    var reference=section('Reference',shortRail);
+    var reference=section('Reference',false);
     (menu.reference||[]).forEach(function(item){
       addResolved(reference,(item.kind==='tool'?'tool:':'console:')+item.id,{blurb:item.blurb||''});
     });
 
-    var learn=section('Learn',shortRail);
+    var learn=section('Learn',false);
     (menu.learn||[]).forEach(function(id){
       var guide=registry.guideById?registry.guideById(id):null;
       if(!guide) return;

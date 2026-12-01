@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. AV console rail at short window heights
+
+- Show tools, Reference and Learn stay open when the window is 800px tall or shorter. The left rail scrolls to them instead of collapsing those groups into strips that cannot be opened. Taller windows keep the same rail.
+- Resizing across that height rebuilds the rail and keeps its scroll position.
+
 ## November 30, 2026. Equipment Lab FMP standalone models
 
 - F01–F04 open in the Equipment Lab inspector with a 3D canvas and a control or part list. F01 is the ATEM Television Studio HD8 ISO (227 controls). F02 is the ATEM Camera Control Panel (138). F03 is the BirdDog P240 (22 parts). F04 is the PTZOptics SuperJoy G1 (60 controls).
