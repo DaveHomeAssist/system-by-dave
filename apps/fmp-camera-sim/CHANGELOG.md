@@ -13,6 +13,10 @@ Minor versions add features or change a saved-file format; patch versions fix or
 
 Versions 1.0.0 to 1.5.3 were numbered after the fact from their merged pull requests.
 
+## 1.13.2 — 2026-11-30 — Site favicon links
+
+- Link the shared root favicon, shortcut icon and apple touch icon from the simulator page so the housevideo.app tab stops requesting a missing /favicon.ico.
+
 ## 1.13.1 — 2026-10-04 — Landscape phones and renderer warning checks
 
 - Keep the picture beside a scrollable controls column on 720–959 px landscape screens. Joystick and zoom remain visible; presets and settings stay reachable without page overflow.

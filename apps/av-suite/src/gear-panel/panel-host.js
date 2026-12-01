@@ -1,9 +1,9 @@
 import {PANEL_PROTOCOL,PANEL_VERSION,EQUIPMENT_ID,EQUIPMENT_TYPES,validEnvelope} from './panel-contract.js';
-export const ION_VIEWER_ORIGIN='https://ion-workbench.davein4k.chatgpt.site';
+export const ION_VIEWER_ORIGIN='/equipment-lab/viewers/ion';
 
 // Shared by the preview and the React workspace adapter. Handshake, not iframe
 // load, establishes readiness; a sign-in/error page can also fire load.
-export function mountGearPanel({container,src=new URL('/',ION_VIEWER_ORIGIN).href,initialState,onState=()=>{},onStatus=()=>{},theme='dark',timeoutMs=15000,workspaceView='default',panelInstanceId}) {
+export function mountGearPanel({container,src=new URL(ION_VIEWER_ORIGIN+'/',location.href).href,initialState,onState=()=>{},onStatus=()=>{},theme='dark',timeoutMs=15000,workspaceView='default',panelInstanceId}) {
  const url=new URL(src,location.href);
  if(![location.origin,ION_VIEWER_ORIGIN].includes(url.origin))throw Error('Unsupported gear viewer origin.');
  const equipment=EQUIPMENT_TYPES[url.searchParams.get('gear')]||EQUIPMENT_ID;

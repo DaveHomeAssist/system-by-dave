@@ -258,7 +258,9 @@ def page_shell(current_path: str, title: str, description: str, body: str) -> st
           <meta name="twitter:title" content="{esc(page_title)}">
           <meta name="twitter:description" content="{esc(description)}">
           <meta name="twitter:image" content="{OG_IMAGE}">
-          <link rel="icon" type="image/svg+xml" href="{rel_url(current_path, 'favicon.svg')}">
+          <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+          <link rel="icon" href="/favicon.ico" sizes="any">
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png">
           <link rel="stylesheet" href="{root}css/sbd-public-nav.css">
           <link rel="stylesheet" href="{stylesheet}">
 </head>

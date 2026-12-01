@@ -1,0 +1,59 @@
+# Ion Workbench device acceptance baseline
+
+Backlog #90 • Baseline revision 0.12 • 2026-10-19
+
+Status: automated source/state/geometry checks available. Browser-rendered and physical-device acceptance PENDING. The test harness substitutes the renderer; it cannot prove pixels, gesture feel, hit accuracy or Safari behavior.
+
+## Run the automated baseline
+
+From the repository root: `node verify-device-baseline.mjs`.
+
+The runner executes fallback/catalog/practice checks, geometry and state checks, panel-origin protocol checks, and named-view persistence checks. It stops at failure. No fixture output or real equipment connection is involved.
+
+## Required environments
+
+| Environment | Input | Layouts | Current result |
+| --- | --- | --- | --- |
+| Surface Pro 9, Windows, installed Edge version recorded | Mouse, keyboard, touch | Landscape, portrait, resized window | Pending physical test |
+| iPad Pro M4, installed iPadOS/Safari version recorded | Touch, optional external keyboard | Landscape, portrait, split view | Pending physical test |
+| Desktop browser, actual browser/version recorded | Mouse and keyboard | Full window and narrow panel | Pending rendered test |
+| AVByDave workspace, authenticated allowed account | Available input devices | Two independent panels, resize/maximize/close | Pending host integration test |
+
+Test both the standalone viewer and panel-preview.html. A preview-frame pass does not establish that the production AVByDave host integration is live. Record actual CSS viewport dimensions; do not substitute device marketing resolution. Browser emulation must be labeled separately from physical-device testing.
+
+## Acceptance cases
+
+| ID | Procedure | Expected result |
+| --- | --- | --- |
+| D01 | Open a fresh viewer | Full-window viewer; Ion left and wing right, facing the same direction; inspector inside the interface. |
+| D02 | Tab through toolbar, open Find control, search About, select it | Visible focus and usable keyboard selection; no focus trap. |
+| D03 | Select an encoder, key and fader | Geometry-following highlight; selected name and inspector agree. |
+| D04 | Orbit, pinch/scroll zoom, use Overview | Predictable camera movement; Overview recovers the assembly. |
+| D05 | Choose Adjust faders and drag one cap | Only intended simulated level changes; camera stays fixed. |
+| D06 | Add/remove second touch, interrupt gesture, resume | No stuck drag, jumps or unintended fader motion; scroll remains available in panels. |
+| D07 | Open Rear I/O, select a port, then About | Rear connector visible; camera returns to front for About. |
+| D08 | Hide/show inspector and index, rotate device, resize | Selected control retained; required actions reachable; viewer remains usable. |
+| D09 | Name and save Programming, Playback and Rear connections | Each name appears; opening reproduces the intended camera, assembly and selected control. |
+| D10 | Change practice faders, then open a named view | Practice levels remain unchanged. |
+| D11 | Reload, rename a view, update its angle, reopen and delete | Saved data survives reload; each action affects only the selected view. |
+| D12 | Save a blank name, duplicate name, and a 21st view | Clear explanation; no silent replacement or loss of existing views. |
+| D13 | Test storage blocked/unavailable in an isolated browser profile | Session-only warning; viewer and temporary saved views remain usable. |
+| D14 | Use Photo view or simulate WebGL loss through authorized browser test tooling | Search and inspection remain accessible; restoring a named view cannot force a broken 3D canvas. |
+| D15 | Open two independent preview panels; change camera and selection in one | Other panel keeps its camera and selection; named-view library refreshes across same-origin panels. |
+| D16 | Maximize/restore panel, hide/reopen tab, close panel | State retained where expected; no frozen viewer or unexpected reset. |
+| D17 | Use VoiceOver/screen reader and increased text size | Saved-view labels, button states and feedback announced; all actions reachable. |
+| D18 | Open Saved views; navigate with keyboard; press Escape | Drawer closes and focus returns to Saved views; underlying inspector state unchanged. |
+| D19 | Save in a wide view and restore in a narrow view | Framing adapts to aspect ratio; camera orientation and target remain consistent. |
+| D20 | Use reduced-motion preference and both palettes | No unnecessary camera animation; focus/status remain understandable without color alone. |
+
+## Record each run
+
+- Date, tester, revision/deployment URL:
+- Device/model, OS version, browser version:
+- Real device / browser emulation / automated harness:
+- Viewport dimensions, orientation, input mode, standalone/panel/host:
+- Per-case result: Pass / Fail / Blocked / Not run:
+- Evidence (screenshot/recording), observed versus expected, reproduction steps:
+- Issue reference and retest result:
+
+A case is complete only with observed results. Do not mark #90 complete until required device and host checks have been performed. Item #1 implementation can be released while rendered/device verification remains explicitly pending.
