@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-av-theme="system" data-av-tool="av-calculator" data-sbd-nav="embedded" data-sbd-public-nav="off">
 <head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -23,9 +26,7 @@
 <meta name="twitter:title" content="AV Calculator">
 <meta name="twitter:description" content="Six browser based AV calculators for audio delay, projection, record storage, power, voltage drop, and SPL distance.">
 <meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
-<link rel="icon" href="svg/system_by_dave_logo_rust.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="profile/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/av-calculator.css">
 <link rel="stylesheet" href="css/sbd-public-nav.css">
 <link rel="stylesheet" href="css/av-theme.css">
@@ -42,7 +43,7 @@
     <nav aria-label="Calculator fallback navigation"><a href="av/">AV by Dave</a> <a </nav>
     <ul>
       <li><strong>Audio Delay:</strong> distance, temperature, frames and samples.</li>
-      <li><strong>Projection:</strong> screen dimensions and lens throw.</li>
+      <li><strong>Throw distance (quick):</strong> screen dimensions and lens throw. Throwline plans the full room.</li>
       <li><strong>Record Storage:</strong> bitrate, recording time and headroom.</li>
       <li><strong>Power Load:</strong> nameplate current or manufacturer power factor.</li>
       <li><strong>Voltage Drop:</strong> cable length and copper conductor estimates.</li>
@@ -382,5 +383,6 @@
 <script type="module" src="av-calculator/assets/av-calculator.js"></script>
 <script src="js/sbd-nav.js" defer></script>
 <script src="js/sbd-public-nav.js" defer></script>
+<script src="js/sbd-shortcuts.js" defer></script>
 </body>
 </html>

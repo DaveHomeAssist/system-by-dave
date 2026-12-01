@@ -76,6 +76,9 @@ handoffs.
 - `ProjectorThrow/`: Throwline planner and Stage 3D companion
 - `depotops/`, `pixelforge/`, `noteforge/`: product-specific public surfaces;
   NoteForge is a managed release artifact synchronized from its own repository
+- `rehearsal-capture/`: Rehearsal Capture on avbydave.com, generated with its `run-review/`
+  forward by `scripts/build_rehearsal_capture.mjs` from the viewer pinned in
+  `apps/rehearsal-capture/`; never hand-edit either (docs/rehearsal-capture.md)
 - `data/`: authored product data such as the Gear Reference library
 - `docs/`: public contracts, product boundaries, audits, and focused plans
 - `scripts/`: generators, release syncs, source verifiers, and browser probes
@@ -189,6 +192,7 @@ Throwline's catalog is synchronized and verified through its dedicated scripts.
 - Sitemap membership: `scripts/gen_sitemap.py`
 - AV Suite doorway (retired 2026-10-13; history): `docs/av-suite-doorway.md`
 - AV Suite shell (one console): `docs/av-suite-shell.md`
+- Teleprompter phone remote, its message contract and relay: `docs/teleprompter-remote.md`
 - Verification commands: `package.json` and `AGENTS.md`
 - Other domains (housevideo.app, avbydave.com), saved-data transfer and
   cutover: `docs/domain-sites.md`

@@ -1,6 +1,6 @@
 # AV Suite consolidation source inventory
 
-Generated from `js/sbd-registry.js` version `v20261122-chooser-bar`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
+Generated from `js/sbd-registry.js` version `v20261127-av-console-shortcuts`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
 
 The feature text and declared keys come from the registry. Export, print, and keyboard columns identify only source-code signals in the route file. “Not found” does not prove absence; “Source signal” does not prove working behavior. Offline means the route is named by the registry manifest, not that every dependency is cached. Each behavior still needs browser and field-parity verification before a legacy route can be retired.
 
@@ -19,7 +19,7 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **Show Timer** — Countdown, count up, clock mode, stage view, warning states, and keyboard control. | `/show-timer.html` | https://avbydave.com | showTimer.preferences.v1 | Source signal | Not found | Source signal | Named |
 | **Cue Sheet** — Browser based rundown control with preview, lightweight layered playback, monitor output, capture inputs, print, JSON, and CSV. | `/cue-sheet.html` | https://avbydave.com | cueSheet.v1 | Source signal | Source signal | Source signal | Named |
 | **Playback Check** — retired 2026-10-13; redirect stub into the video panels | `/playback-check.html` → `/av/?app=video` | https://avbydave.com | playback-check.v1 (import once from the console) | — | — | — | not cached |
-| **PixelForge** — Raster, vector, text, and image-editing workspace for show graphics, signage fixes, simple overlays, and PNG export. | `/pixelforge/` | https://avbydave.com | PixelForge.prefs.v1, pf:palettes:v1 | Not found | Not found | Not found | Named |
+| **PixelForge** — Raster, vector, text, and image-editing workspace for show graphics, signage fixes, simple overlays, and PNG export. | `/pixelforge/` | https://avbydave.com | PixelForge.prefs.v1, pf:palettes:v1 | Source signal | Not found | Not found | Named |
 | **Record Log** — retired 2026-10-13; redirect stub into the video panels | `/record-log.html` → `/av/?app=video` | https://avbydave.com | record-log.v1 (import once from the console) | — | — | — | not cached |
 | **Stream Plan** — retired 2026-10-13; redirect stub into the video panels | `/stream-plan.html` → `/av/?app=video` | https://avbydave.com | sbd.streamPlan.v1 (import once from the console) | — | — | — | not cached |
 | **Show Advance** — retired 2026-10-13; redirect stub into the front-office panels | `/show-advance.html` → `/av/?app=front-office` | https://avbydave.com | show-advance.v1 (import once from the console) | — | — | — | not cached |

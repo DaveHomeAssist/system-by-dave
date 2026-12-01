@@ -29,6 +29,12 @@ saved workspace are unchanged. The previous
 `av-suite-landing.html` was retired (UX-005): it is now a noindex redirect to
 the current home, kept so old links still land, and is no longer cached offline.
 
+The home page's Tools section groups direct links by the job they help with
+and links to the existing AV directory for more tools. Descriptions remain
+visible at phone widths. The Brief section has one primary email action,
+which appears in the bottom bar on phones. The inline link opens the prefilled
+draft when JavaScript is unavailable.
+
 Since its 2026-09-20 cutover the preshow walk has its own origin. The hub's
 Operators view links it there. `housevideo.app/fmpwalk/`
 and `/fmp-walk/` stay reachable as redirects to the new address: a site's

@@ -258,7 +258,9 @@ def page_shell(current_path: str, title: str, description: str, body: str) -> st
           <meta name="twitter:title" content="{esc(page_title)}">
           <meta name="twitter:description" content="{esc(description)}">
           <meta name="twitter:image" content="{OG_IMAGE}">
-          <link rel="icon" type="image/svg+xml" href="{rel_url(current_path, 'favicon.svg')}">
+          <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+          <link rel="icon" href="/favicon.ico" sizes="any">
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png">
           <link rel="stylesheet" href="{root}css/sbd-public-nav.css">
           <link rel="stylesheet" href="{stylesheet}">
 </head>
@@ -306,6 +308,7 @@ def page_shell(current_path: str, title: str, description: str, body: str) -> st
           </main>
         <script src="{rel_url(current_path, 'assets/reference.js')}" defer></script>
         <script src="{root}js/sbd-public-nav.js" defer></script>
+        <script src="{root}js/sbd-shortcuts.js" defer></script>
 </body>
         </html>
         """
@@ -2070,6 +2073,11 @@ def styles_css() -> str:
         .hero-small .shell { margin-inline: auto; }
         .hero, .hero-small { min-height: 0; padding-block: 3rem; }
         h1, .hero-small h1, .layer-hero h1 { font-size: clamp(2rem, 5vw, 5.8rem); overflow-wrap: anywhere; }
+        /* The headline shares a row with the route panel from 1101px up.
+           Size it from that column so "architecture" stays inside it. */
+        .hero-copy { container-type: inline-size; }
+        .hero-title { font-size: clamp(2rem, 10.5cqi, 5.8rem); max-width: 100%; }
+        .hero-title span { width: auto; max-width: 100%; overflow-wrap: anywhere; }
         .band { padding-block: 3rem; }
         .button { min-height: 44px; }
         .site-footer, .site-footer a { color: #eef4ed; }
