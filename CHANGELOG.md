@@ -1,5 +1,9 @@
 # Changelog
 
+## Projctl Power Live and Blind, November 19, 2026
+
+The Power page leads with two all-four buttons, plain status and four lane readings. Show Lock switches the whole page to amber and makes both actions local previews. Power-page run plans and starts require an unlocked relay. Run progress stays on the Power tab.
+
 ## December 1, 2026. Public reader: scroll to turn pages
 
 - The homepage, Notion overview, profile and demos reader now turns pages with the mouse wheel or trackpad, a swipe, or Page Down/Up and the arrow keys. Stepping past the end of a subject opens the next one; each step is a history entry.
