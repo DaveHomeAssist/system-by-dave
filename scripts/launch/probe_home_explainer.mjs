@@ -63,9 +63,29 @@ try {
     }, INTRO);
     if (!s) { fail(`${tag} first visit shows no explainer`); await context.close(); continue; }
     if (!s.labelled || s.role !== 'SECTION' || s.modal) fail(`${tag} explainer should be a labelled, non-modal section (${JSON.stringify({ labelled: s.labelled, role: s.role, modal: s.modal })})`);
-    // Try a demo stays in this console. The Field Kit is a same-site page.
-    const want = [['Try a demo', '/av/'], ['See the Field Kit', '/field-kit/'], ['Dismiss', null]];
-    if (JSON.stringify(s.ctl.map((c) => [c.text, c.href])) !== JSON.stringify(want)) fail(`${tag} controls ${JSON.stringify(s.ctl)}`);
+    // Phone widths start collapsed. Open the card, then check the same actions.
+    if (viewport.width <= 719 && !(await page.getByRole('link', { name: 'Try a demo' }).count())) {
+      const opener = page.getByRole('button', { name: 'New to AV by Dave?' });
+      if (!(await opener.count())) fail(`${tag} collapsed explainer has no way to reopen`);
+      else await opener.click();
+      await page.waitForTimeout(50);
+    }
+    const opened = await page.evaluate((sel) => {
+      const box = document.querySelector(sel);
+      const ctl = [...box.querySelectorAll('a,button')].map((el) => { const b = el.getBoundingClientRect(); return { text: el.textContent.trim(), href: el.getAttribute('href'), h: b.height, right: b.right, visible: b.width > 0 && b.height > 0 }; });
+      const add = [...document.querySelectorAll('#workspace button')].find((b) => /Add panel/.test(b.textContent) && b.getBoundingClientRect().height > 0);
+      let addHit = null;
+      if (add) { const a = add.getBoundingClientRect(); const hit = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2); addHit = !!hit && (hit === add || add.contains(hit)); }
+      const ws = document.getElementById('workspace').getBoundingClientRect();
+      const introBox = document.querySelector(sel).getBoundingClientRect();
+      const strip = document.querySelector('.console-strip')?.getBoundingClientRect();
+      return { ctl, addHit, bottom: introBox.bottom, wsTop: ws.top, wsH: ws.height, stripTop: strip ? strip.top : null, sw: document.documentElement.scrollWidth, vw: innerWidth };
+    }, INTRO);
+    Object.assign(s, opened);
+    // The demos live on systembydave.com (Dave, c4b517e); the Field Kit is same-site.
+    const want = [['Try a demo', 'https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console'], ['See the Field Kit', '/field-kit/'], ['Dismiss', null]];
+    const seen = s.ctl.filter((c) => c.text !== 'Hide' && c.text !== 'New to AV by Dave?').map((c) => [c.text, c.href]);
+    if (JSON.stringify(seen) !== JSON.stringify(want)) fail(`${tag} controls ${JSON.stringify(s.ctl)}`);
     for (const c of s.ctl) if (!c.visible || c.h < 44 || c.right > s.vw) fail(`${tag} ${c.text} not a visible 44px target in view (${JSON.stringify(c)})`);
     if (s.sw > s.vw) fail(`${tag} page overflows ${s.sw}/${s.vw}`);
     if (s.wsTop < s.bottom - 1) fail(`${tag} explainer overlaps the workspace (${s.bottom} > ${s.wsTop})`);
@@ -95,6 +115,8 @@ try {
   // Try a demo stays in the console, opens the sample, and counts as seen.
   {
     const { context, page } = await open({ width: 390, height: 844 });
+    const opener = page.getByRole('button', { name: 'New to AV by Dave?' });
+    if (await opener.count()) await opener.click();
     await page.getByRole('link', { name: 'Try a demo' }).click();
     await page.waitForTimeout(200);
     if (!page.url().includes('/av/')) fail(`Try a demo left the console for ${page.url()}`);

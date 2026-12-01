@@ -22,6 +22,7 @@ const FOCUS_KEY = "sbd.avSuite.focus.v1";
    links) is remembered; any saved state also marks a returning visitor. It sits in the
    page flow above the workspace, never over it. */
 const INTRO_KEY = "sbd.avSuite.intro.v1";
+const PHONE_INTRO = "(max-width: 719px)";
 function firstVisit(): boolean {
   const query = new URLSearchParams(location.search);
   if (query.has("app") || query.has("gear") || query.has("sbdEmbed")) return false;
@@ -235,13 +236,10 @@ export function App() {
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-workspace-offline"] });
     return () => observer.disconnect();
   }, []);
-  const [intro, setIntro] = useState(showIntro);
-  const introBaseline = useRef<string | null>(null);
-  function showSample() {
-    if (!viewsRef.current.some(view => view.id === SAMPLE_VIEW_ID)) return;
-    ws.setViewId(SAMPLE_VIEW_ID);
-    setStatus({ app: "", text: "Sample show. An example plan in this browser.", error: false });
-  }
+  const [intro, setIntro] = useState(firstVisit);
+  // Phone widths start collapsed so the workspace switcher is not pushed down.
+  // The heading button opens it again. Dismiss is what remembers a first visit.
+  const [introOpen, setIntroOpen] = useState(() => typeof matchMedia !== "function" || !matchMedia(PHONE_INTRO).matches);
   function closeIntro(moveFocus: boolean) {
     setIntro(false);
     try { localStorage.setItem(INTRO_KEY, "dismissed"); } catch { /* dismissed for this visit */ }
@@ -283,9 +281,9 @@ export function App() {
         ]} />
       </div>
     </header>
-    {intro && <section className="suite-intro" aria-labelledby="suite-intro-title">
-      <div className="suite-intro__text"><h2 id="suite-intro-title">New to AV by Dave?</h2><p>This is a working console of AV production tools (video, audio, lighting, show control and more) that runs in your browser. Add any panel to the workspace below; what you save stays in this browser.</p></div>
-      <div className="suite-intro__actions"><a className="suite-intro__primary" href="/av/" onClick={event => { event.preventDefault(); showSample(); closeIntro(false); }}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button></div>
+    {intro && <section className={introOpen ? "suite-intro" : "suite-intro suite-intro--collapsed"} aria-labelledby="suite-intro-title">
+      <div className="suite-intro__text"><h2 id="suite-intro-title">{introOpen ? "New to AV by Dave?" : <button type="button" aria-expanded="false" onClick={() => setIntroOpen(true)}>New to AV by Dave?</button>}</h2>{introOpen && <p>This is a working console of AV production tools (video, audio, lighting, show control and more) that runs in your browser. Add any panel to the workspace below; what you save stays in this browser.</p>}</div>
+      {introOpen && <div className="suite-intro__actions"><a className="suite-intro__primary" href="https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console" onClick={() => closeIntro(false)}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
     </section>}
     {offer && activePack && <div className="draft-offer" role="alert"><p><strong>{activePack.label} unsaved edits</strong> from {new Date(offer.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}<span className="draft-more"> were kept on this device. Restore them to keep working, then Save.</span></p><div className="row-actions"><button type="button" className="primary" onClick={() => void activePack.recovery.restore()}>Restore draft</button><button type="button" onClick={() => void activePack.recovery.discard()}>Discard draft</button></div></div>}
     <main id="workspace" tabIndex={-1} className="workspace-host">
