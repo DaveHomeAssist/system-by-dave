@@ -1,13 +1,21 @@
 # projctl: Frozen at WST projector control
 
+For a lightweight Mac-only output-resolution check, see the independent
+[Frozen Screen Check application](../screen-check/README.md). It verifies the
+computer's display outputs at login and on demand, without requiring this relay
+or issuing projector commands.
+
 
 For managed macOS access, use `~/Applications/Open Projctl.command` or
 `http://localhost:8080/`. The service starts at login and recovers after exit.
 See [managed service access and recovery](deploy/RUNBOOK.md#managed-macos-access-and-recovery)
 for installation, the one live settings location, logs and backups.
 
-One workspace contains Notes + tasks, Projector info, Rig and Stage. The controller
-opens a Home landing with four choices; the other tabs stay in the same page. Notes save
+A fresh browser opens on Controls, with shutter, power, quick test patterns,
+Clear pattern and Reset to HDMI on each projector. Reset clears the pattern,
+selects the reported HDMI input and confirms fresh feedback. Tools opens notes,
+reference, stage, presets, thermal watch, log and configuration. The permanent All Projectors tab holds group actions; every group action requires a target review and confirmation. Per-projector Details opens
+the lens pad with Stop lens, picture tiles for every test pattern, the projector's heat reading, a browser session timer, and diagnostic controls. A heat chip and header pill appear only when a projector reports Watch or Hot. Preferences under Tools save the selected lane and view, theme, model-specific pattern favorites and a preset-name template in this browser. Optional next-action hints highlight existing buttons and can be dismissed. See [the operator console](docs/operator-console.md). Notes save
 in this browser at this controller address, with text export. Shared team tasks
 use the public Frozen workspace service at https://wst.housevideo.app/; keep
 sensitive content out of that shared list. Private cross-device notes sync is
@@ -24,6 +32,42 @@ is hosted by the workspace. Enable and verify PJ_PASSCODE on a crew destination
 before wider exposure; the optional app login is absent when it is unset.
 
 Spec: Frozen at WST | Projector Control App Spec.
+
+## Quiet Watch 2
+
+The source release is `Quiet Watch 2` (`2026.11.15.2`). Connection details shows the
+interface and relay versions separately, plus the configured polling interval.
+A successful command means accepted, not physically verified. Cached power reads
+as Unknown with its last reported value; missing pattern and alarm data stays Not
+reported. Read [the hardening brief](docs/quiet-watch.md) for scope and acceptance.
+
+After power or shutter commands, the relay makes bounded follow-up reads until
+the requested state is reported. Shutters are checked every second for up to
+30 seconds; power every five seconds for up to seven minutes. The first check
+starts after 0.4 seconds. These checks never repeat the control command. They
+stop on confirmation, target changes, a newer control command, or
+controller shutdown, then normal background polling continues. A timeout leaves
+the actual reported state intact; it does not turn an acknowledgement into success.
+
+Appearance offers Light, Dark and System across the controller, login, Monitor
+and Frozen workspace. A new browser starts light. Explicit choices win over the
+OS; System tracks OS changes. The shared `frozen.theme.v1` preference persists on
+the same origin and updates other open tabs. Existing preferences migrate without
+changing notes. Embedded views inherit the parent appearance for that view;
+separate website/controller origins do not silently sync their saved choices.
+Blocked browser storage permits a temporary choice and explains the limitation.
+
+Before transferring a source update, run `node scripts/verify-update.js` with the
+package directory. It checks every recorded digest and rejects missing, changed,
+unlisted and unsafe entries. The checksum inventory proves integrity, not a
+publisher signature. Live settings and dependencies are separate from that package.
+
+## Frozen Monitor
+
+`http://<relay-ip>:8080/monitor/` opens the six-page Frozen Monitor: live A–D state, the
+command log, cues, rig, network, notes and the calendar. It reads the relay and sends only
+Stop lens. The controller's header Monitor button and the Frozen Monitor choice on Home open it
+in a new tab. See [the Frozen Monitor](docs/frozen-monitor.md).
 
 ## Run
 
@@ -42,12 +86,11 @@ Env overrides: PORT, OSC_PORT, TCP_PORT, POLL_MS, RIG.
 2. Rig tab: the tile goes live within 10 s once the relay can reach the projector.
 3. Set the rig how you want it, Presets tab, name it, Save current rig.
 
-With DHCP the relay re-finds projectors by MAC every 60 s using PJLink class 2 search. The Find projectors button does it on demand.
+The relay retries saved addresses. Find projectors runs an explicit PJLink Class 2 search; background recovery does not rewrite addresses.
 
 ## Power off and Show Lock
 
-Tap All projectors → Power off twice within three seconds. The first tap lists the reachable
-targets; the second sends one command to each of those targets and reports each result.
+Open All Projectors and choose Power off all. Review the target list and choose Confirm and send. The relay then lists its reachable targets. Choose Confirm power off within three seconds to send the command and report each result.
 An offline slot does not block the others. A projector that comes online after the first tap
 is skipped until a new confirmation, as is a slot whose connection settings changed.
 Individual power-off uses the same two-tap confirmation. Expired or reused confirmations
@@ -56,6 +99,56 @@ require another first tap. Changing Show Lock clears pending confirmations.
 “Command accepted” means the driver acknowledged the request. Watch the reported tile state
 change through Cooling to Standby before removing power. Show Lock blocks power off, input,
 test patterns, lens movement and picture changes; shutter and read-only status remain available.
+
+## Command validation at the write
+
+The relay binds each requested command to the current projector configuration.
+It rechecks that binding, current availability and applicable Show Lock rules
+immediately before each driver write. A protected command waiting on a handshake
+or queue is cancelled if Show Lock changes, including an on/off transition.
+Group actions, cues and preset sequences keep the target bindings captured when
+execution begins. A changed later target receives an error while other results
+remain visible. Shutter, power on and Stop retain their existing Show Lock rules.
+
+Pulse patterns and compound lens moves recheck before each write. If an earlier
+lens move was already attempted, its protective stop can still run after a later
+step is cancelled. A command acknowledgement continues to require separate state
+feedback and physical acceptance.
+
+## Thermal watch
+
+The Thermal watch tab shows air temperature at each lane (A to D) against that projector's rated maximum
+ambient, with headroom, peak, a 30 minute trend, and the tightest unit (least headroom) outlined. Cards are
+keyed by lane, not slot number, because slot numbers have been renumbered between rig records. Outside the
+tab, heat shows only for a current Watch or Hot reading: a chip on that projector's card and a header pill
+that opens Thermal watch ([details controls](docs/details-controls.md)).
+
+- **Readings.** The watch uses the [health reports](docs/health-reports.md)' read-only driver query:
+  Panasonic intake air (`QTM:0`) and the Barco's outside-ambient sensor. PJLink-only projectors report
+  no temperature, and the card says so. The relay takes one sample per projector about once a minute
+  (`PROJCTL_THERMAL_SAMPLE_MS`, default 60000) and only while the unit is on, warming or cooling. It is
+  never part of the 5-second status poll. Status polls, health reports and the watch share one queue per
+  projector (`server/telemetry-reader.js`), so they never query a projector at the same time, and a
+  report's own reading also reaches the watch.
+- **Limits.** The health reports' limits, so the panel and the reports cannot disagree: Barco UDM 4K22
+  40 C, PT-RZ970 45 C, PT-DW830 series 45 C, with per-slot overrides in the private `health-reports.json`
+  beside the rig (`"ratedAmbientC": { "P3": 40, "P4": 40 }` for units hung in portrait). A unit whose
+  model is not recognised shows its temperature with no level.
+- **Levels.** Watch is the health reports' `watchHeadroomC` (default: within 5 C of the limit). Hot is
+  within 2 C, or half the watch margin if that is smaller, with 1 C of hysteresis before a level clears.
+  Hot and the hysteresis exist only in the watch (`server/thermal.js`) and are a proposal, not a Barco or
+  Panasonic specification. A reading outside -20 to 120 C is treated as no reading.
+- **Freshness.** A value is current while the projector is replying and its latest sample is no older
+  than three sampling intervals. Otherwise the card keeps the last sample, marked Last known, with its age.
+- **Log and history.** A change of level is written to the Log tab once (source `thermal`, result `WARN`;
+  recovery is `OK`), so it also appears in the next health report's event list. Eight hours of samples are
+  kept in memory and are lost when the relay restarts; they also reset when a slot's driver or address
+  changes. `GET /api/thermal?minutes=30&points=180` returns the series and `GET /api/thermal.csv` downloads
+  the retained samples. Export the CSV after each show: two shows in a day can span more than eight hours.
+
+This is advisory display only. It sends no command and does not replace the projector's own alarms.
+Checked against the simulator and loopback protocol stand-ins; the readings on the installed projectors
+are part of the health reports' open venue acceptance.
 
 ## Cues from Millumin or QLab
 
@@ -79,6 +172,8 @@ tile states to check execution. Malformed OSC datagrams are ignored; OSC bundles
     server/store.js        data/rig.json read and write
     server/osc.js          OSC and TCP line parsing
     server/drivers/        base.js (interface), pjlink.js, panasonic.js, pulse.js, simulator.js
+    server/thermal.js      levels, in-memory history, CSV
+    public/thermal-watch.js  Thermal watch tab
     public/                index.html, app.css, app.js
 
 ## Status of drivers
@@ -86,7 +181,17 @@ tile states to check execution. Malformed OSC datagrams are ignored; OSC bundles
 - pjlink: complete for power, shutter, input, status, light hours (where the projector answers LAMP).
 - simulator: complete.
 - pulse (Barco): core state, power, shutter, internal patterns, discovered inputs, bounded lens targets and supported picture ranges use the Pulse API. Optional alarm telemetry remains unknown, rather than implying a clear alarm panel.
-- panasonic: PJLink handles power/shutter/input; native port 1024 handles supported patterns, lens and picture controls.
+- panasonic: PJLink handles power/shutter/input; native port 1024 handles supported patterns, lens and picture controls. When another controller holds a projector's PJLink link, power and shutter fall back to the control port ([brief](docs/panasonic-control-port.md)).
+
+PJLink keeps one status connection open per projector between polls. Each poll
+reads power first. Off, cooling and warming states return immediately with
+shutter, input and other unavailable details cleared. Powered-on polls also
+read shutter, input, alarms, lamp hours and the projector name.
+Control commands run after an in-flight poll, close its connection, and use a
+separate connection. Closed or reset status sessions are recovered without replaying a
+control command. Replacing a configured driver releases its held connection.
+Panasonic native replies validate an echoed command name and reject a mismatch
+promptly so the next operation can proceed.
 
 Pulse status requires a successful `system.state` query. Failed core queries count toward the
 relay's offline policy; unsupported optional properties remain unknown rather than preventing
@@ -94,11 +199,24 @@ an otherwise reachable projector from reporting status.
 
 ## Verify changes
 
-From this directory, `npm ci` then `npm test` runs isolated simulator, loopback protocol and
+Run the following development checks from `apps/projctl` in a full
+`DaveHomeAssist/system-by-dave` source checkout. Transfer packages omit `test/`
+and the repository's browser tooling, so their package-script names alone do
+not mean those checks are available in the package. Use the root repository's
+documented dependency setup for browser checks.
+
+From the source directory, `npm ci` then `npm test` runs isolated simulator, loopback protocol and
 confirmation regressions. `npm run test:browser` additionally uses the repository's Playwright
 installation and Chromium to exercise the real controls at desktop, 680px and phone widths
 in both themes. Set `CHROMIUM_PATH` only to use an existing browser binary. Tests use temporary
 rig files and ephemeral ports, and never connect to physical projectors. CI runs both suites.
+
+For an installed package, use the managed-service and venue acceptance checks
+in [the runbook](deploy/RUNBOOK.md#managed-macos-access-and-recovery). Record the
+package revision, configured mode, successful client connection and current
+lane-to-device identities. A health response establishes relay availability.
+Confirm device replies and expected physical results separately, in an agreed
+test window. Keep venue addresses and acceptance records in the private handoff.
 
 Compatibility: ECP-1.0 revision 1.0; Projctl remains the physical-command owner. Rig files,
 slot IDs and cue addresses retain their existing formats. The bulk HTTP first-tap response
@@ -119,6 +237,9 @@ Picture controls come from writable `image` metadata and use its actual ranges a
 Lens taps use bounded encoder targets: Slow 128, Normal 512 and Fast 2048, limited to device
 travel. Slow is the default. The relay waits for stopped feedback, blocks overlapping
 movement, and refreshes position before replying. Stop lens remains available under Show Lock.
+Stop lens opens its own connection to each of the four axes at once, so it does not wait behind
+a status read, and one axis that fails does not leave the others moving. If any axis does not
+acknowledge, the command reports how many.
 An acknowledged request still needs the expected physical result checked on the actual rig.
 
 Shift button labels describe image movement from the audience's view. Setup can reverse
@@ -132,6 +253,17 @@ and mirror arrangements differ even between projectors of the same model.
 The acceptance scope and remaining physical checks are in [Show readiness](docs/show-readiness.md).
 
 ## Building model
+
+Stage starts with an audience-facing view of the set and all projection beams.
+The Stage camera returns to this framing; Projectors keeps the closer unit
+inspection view. Camera changes, room cutaways and local planning leave the
+recorded plot, physical dimensions and rig assignments unchanged. On phones,
+the drawing and planning controls share one scrollable workspace.
+
+Gear and signal-flow cards use the connected relay for model and slot identity,
+including offline devices that still have a saved assignment. Disconnected
+views label the catalog slot as recorded; duplicate or empty live lanes stay
+explicit instead of borrowing a catalog assignment.
 
 Stage includes a Building view when a private venue bundle is present in
 `data/venue/` beside the active rig (`VENUE_MODEL` overrides the directory).
@@ -150,6 +282,7 @@ lifecycle and drawing coexistence using synthetic geometry.
 
 To prepare a synchronized update from a clean source checkout, run
 `node scripts/package-update.js /path/to/new-output /path/to/private-venue`.
+Commit the reviewed source and generated assets first; packaging refuses uncommitted changes.
 Omit the last argument for a code-only update. The resulting directory has a
 source commit/model version manifest and file checksums, without a saved rig.
 For the managed Mac service, run `node deploy/install-service.js` followed by
@@ -184,13 +317,17 @@ an explicit placeholder when a lane has no unique device. Unassigned devices
 remain available in a separate expandable section. Rig and Stage cards use
 the drawing identity and model; relay IDs remain in Setup and control details.
 Cards show the matching magenta, cyan, amber or green accent plus orientation. Labels remain editable;
-slot IDs (P1 through P4), preset keys and OSC/TCP addresses never change.
+ordinary lane edits preserve slot IDs, preset keys and OSC/TCP addresses.
 The adjustment dialog, preset summaries and log retain the slot beside the lane.
 Clear an existing assignment before assigning its lane to another projector.
 Older rig files remain unassigned until the operator chooses their mapping.
 
-The bundled simulator illustrates P2=A, P4=B, P1=C and P3=D. These demo
-assignments do not migrate or verify physical house-projector identities.
+The Frozen numbering convention and bundled simulator use A=P1, B=P2, C=P3
+and D=P4. Existing saved rigs are not silently renumbered on startup. The
+deliberate offline migration in [the runbook](deploy/RUNBOOK.md#align-slot-numbers-with-drawing-lanes)
+keeps device settings and preset values attached to their original projector,
+records previous event numbers, and requires external slot-based cues to be
+reviewed before applying it. Demo assignments do not verify physical devices.
 
 ## Stage view
 
@@ -304,3 +441,19 @@ separate Enable action. Nothing runs on save or page load, no show times are
 supplied, and startup/sleep/missed occurrences are skipped without catch-up.
 Read live status and per-target audit; acknowledgement does not prove actual
 power state. Studio startup, network and physical acceptance remain separate.
+
+## Health reports
+
+The relay writes a projector [health report](docs/health-reports.md) 2 minutes
+after the rig powers on, hourly while any unit is lit, at power off and when the
+relay stops with units lit. Readings are read-only (Panasonic `QTM` temperatures,
+Barco ambient and alarm state, PJLink flags); no command is sent or delayed.
+Reports are saved beside the rig file and, with a private `health-reports.json`
+and a Notion token on the relay machine, added as one row each to a Notion
+database. `GET /api/health-reports` lists recent reports and
+`POST /api/health-reports/run` takes one now.
+
+## Offline check planning
+
+The [source-only check planner](docs/offline-check-plan.md) reads a saved snapshot
+and emits proposed steps. It is not wired to the relay or installed on a rig.

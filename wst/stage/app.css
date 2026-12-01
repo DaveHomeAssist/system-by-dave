@@ -68,19 +68,14 @@ select.avd-input{appearance:none;-webkit-appearance:none;background-image:linear
   .lens>div{grid-template-columns:72px 1fr 1fr}
 }
 
-/* Frozen control desk: static ice and aurora, with operational state colors retained. */
-:root,[data-theme="light"]{
-  --ground:#edf5fa;--surface:#ffffff;--surface-raised:#e2eff7;--surface-sunken:#e8f2f8;
-  --ink:#153149;--ink-muted:#465f73;--ink-faint:#526b7e;--hairline:#c4d9e6;--line-control:#728fa3;
-  --tape:#175778;--on-tape:#ffffff;--focus-ring:#006c96;--action-hover:#10425d;
-  --radius-md:10px;--radius-lg:14px;--aurora:#d8eef0;
+/* Frozen surfaces share a palette with the public workspace and Monitor. */
+:root,[data-theme="light"],[data-theme="dark"]{
+  --ground:var(--frozen-ground);--surface:var(--frozen-surface);--surface-raised:var(--frozen-raised);--surface-sunken:var(--frozen-sunken);
+  --ink:var(--frozen-ink);--ink-muted:var(--frozen-muted);--ink-faint:var(--frozen-faint);--hairline:var(--frozen-hairline);--line-control:var(--frozen-control);
+  --tape:var(--frozen-accent);--on-tape:var(--frozen-on-accent);--focus-ring:var(--frozen-focus);--action-hover:var(--frozen-hover);--aurora:var(--frozen-aurora);
+  --radius-md:10px;--radius-lg:14px;
 }
-[data-theme="dark"]{
-  --ground:#081421;--surface:#102438;--surface-raised:#18334a;--surface-sunken:#0a1b2c;
-  --ink:#edf7ff;--ink-muted:#b1cbdc;--ink-faint:#a2bdd1;--hairline:#2b4b63;--line-control:#7192aa;
-  --tape:#a3e6ee;--on-tape:#0b2536;--focus-ring:#b1f5f5;--action-hover:#d1ffff;--aurora:#173f4c;
-  --state-blocked:#ff9b91;--state-waiting:#ffc18a;--state-done:#79dfa2;
-}
+[data-theme="dark"]{--state-blocked:#ff9b91;--state-waiting:#ffc18a;--state-done:#79dfa2;}
 html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
 .avd-shell{height:100dvh;min-width:0;background:radial-gradient(ellipse at 95% 0,var(--aurora),transparent 45%),var(--ground)}
 .pj-header{padding-block:16px;background:var(--surface);border-top:3px solid var(--tape)}
@@ -239,7 +234,7 @@ button,select,input.avd-input{min-height:44px}button:not(:disabled):hover{filter
 .pj-summary-select{gap:1px;padding:6px 10px}.pj-summary-signal{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pj-selected-dock .pj-lens-pad-label select{width:100%;min-width:0;padding-inline:5px;font-size:12px;height:44px}.pj-selected-dock .pj-lens-optics .avd-btn{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:11px;letter-spacing:.02em;padding-inline:5px}
 .pj-selected-dock [data-lens-feedback]{grid-column:2;grid-row:4;min-height:30px;height:30px;overflow:auto}.pj-selected-dock .pj-lens-details{grid-column:1;grid-row:4}.pj-selected-dock .pj-lens-keyboard small{display:none}.pj-selected-dock:has(.pj-lens-details[open]) [data-lens-feedback]{grid-column:1/-1;grid-row:4}.pj-selected-dock .pj-lens-details[open]{grid-column:1/-1;grid-row:5}
-#tab-rig>.pj-overview .pj-connection-help{display:block;position:relative;flex:none}#tab-rig>.pj-overview .pj-connection-help>summary{font-size:11px;min-height:44px;align-content:center;cursor:pointer}#tab-rig>.pj-overview .pj-connection-help[open]>p{position:relative;z-index:22;background:var(--surface);padding:10px;border:1px solid var(--hairline);border-radius:7px}#tab-rig>.pj-overview .pj-connection-help[open]{position:absolute;left:0;top:0;max-width:min(650px,90vw);box-shadow:var(--shadow-lift)}#tab-rig>.pj-overview{position:relative}#rig-extra-devices[hidden]{display:none!important}
+#tab-rig>.pj-overview .pj-connection-help{display:block;position:relative;flex:none;max-width:100%}#tab-rig>.pj-overview .pj-connection-help>summary{font-size:11px;min-height:44px;align-content:center;cursor:pointer}#tab-rig>.pj-overview .pj-connection-help[open]>p{background:var(--surface);padding:10px;border:1px solid var(--hairline);border-radius:7px;overflow-wrap:anywhere}#tab-rig>.pj-overview .pj-connection-help[open]{flex-basis:100%}#tab-rig>.pj-overview{position:relative;flex-wrap:wrap;align-self:start}#rig-extra-devices[hidden]{display:none!important}
 #tab-rig>.pj-overview{padding-block:0}
 @media(max-width:600px){.pj-selected-dock .pj-lens-optics{grid-template-columns:1fr}}
 #tab-rig.on{gap:8px}.pj-summary-select{gap:0;padding-block:4px}.pj-selected-dock .pj-lens-workspace{padding-block:8px}.pj-selected-dock .pj-lens-details>summary,.pj-secondary-controls summary{min-height:44px}.pj-selected-dock .pj-lens-keyboard-row button{font-size:11px}

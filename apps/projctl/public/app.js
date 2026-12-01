@@ -1,20 +1,66 @@
 import { renderHostDisplays } from './display-readout.js';
+import { diagnosticsHTML, preserveDiagnostics } from './panasonic-diagnostics.js';
+import { RELEASE } from './release.js';
+import { fieldFeedback } from './status-feedback.js';
+import { createAllProjectors } from './all-projectors.js';
+import { createThermalWatch } from './thermal-watch.js';
+import { operatorCard } from './operator-console.js';
+import { createOperatorPreferences, patternPreferenceKey } from './operator-preferences.js';
+import { recoverOutput, supportsPatterns } from './output-recovery.js';
 import { LANES, laneOf, projectorName, orderedProjectors, rigLanes } from './lanes.js';
 import { createStageView } from './stage-view.js';
 import { mountPowerSchedules } from './power-schedules.js';
 import { createLensWorkspace } from './lens-workspace.js';
+import { patternPanelContent, heatPanelContent } from './details-controls.js';
+import { createSessionTimer } from './session-timer.js';
+import { heatNotice, worstHeat } from './heat-notice.js';
+import { patternThumb } from './pattern-thumbs.js';
 import { lensDirection } from './lens-direction.js';
 import { loadReference, mountReference, referenceGearHTML } from './reference-view.js';
 import { createConnectionMonitor } from './projector-connection.js';
 import { startHeaderClock } from './header-clock.js';
 startHeaderClock(document.querySelector('#operator-clock'));
 const $ = (s, r = document) => r.querySelector(s);
+const preferences = createOperatorPreferences();
 let state = { projectors: [], presets: [], events: [], lock: false };
 const confirmTokens = {}; // command key -> one-use token
 const commandsInFlight = new Set();
+const operatorFeedback = new Map();
+const operatorPending = new Set();
+let activeOperatorLane = preferences.value.lastLane;
 let connected = false;
+let allProjectors = null;
 const monitorConnection = createConnectionMonitor();
 const connectionOf = p => monitorConnection(p, connected, state.relay?.pollIntervalMs);
+const thermalWatch = createThermalWatch($('#thermal-watch'), {
+  onOpen: lane => { $('#tab-btn-rig').click(); openProjector(lane); },
+  onClose: () => $('#tab-btn-rig').click(),
+});
+const renderThermal = () => { thermalWatch.update({ projectors: state.projectors, connected, connectionOf }); renderHeatPill(); };
+const sessionTimer = createSessionTimer($('#session-timer'));
+const heatCurrent = p => connected && !!p && !!connectionOf(p).current;
+// Heat shows outside Thermal watch only for a current Watch or Hot reading (heat-notice.js).
+function renderHeatPill() {
+  const pill = $('#heat-pill'), worst = worstHeat(rigLanes(state.projectors).map(({ lane, projector }) => ({ lane, projector, current: heatCurrent(projector) })));
+  pill.hidden = !worst;
+  if (!worst) { delete pill.dataset.level; return; }
+  pill.dataset.level = worst.notice.level;
+  pill.querySelector('.avd-dot').className = `avd-dot avd-dot--${worst.notice.level === 'hot' ? 'blocked' : 'waiting'}`;
+  const text = `${worst.lane} ${worst.notice.text}`, label = `Heat ${worst.notice.word}: projector ${worst.lane}, ${worst.notice.text.split(' · ')[1]}. Open Thermal watch`;
+  if (pill.querySelector('[data-heat-pill-text]').textContent !== text) pill.querySelector('[data-heat-pill-text]').textContent = text;
+  if (pill.getAttribute('aria-label') !== label) pill.setAttribute('aria-label', label);
+}
+function openThermal() { if (selectedDetailLane) closeProjector(); $('#tab-btn-health').click(); }
+$('#heat-pill').onclick = () => openThermal();
+async function loadThermal() {
+  const available = state.projectors.some(p => p.thermal != null);
+  $('#thermal-watch .pj-thermal-csv').hidden = !available;
+  if (!available) return;
+  try {
+    const response = await fetch('/api/thermal?minutes=30&points=180', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (response.ok) { thermalWatch.setSeries(await response.json()); renderThermal(); }
+  } catch { /* Retain live samples if history is unavailable. */ }
+}
 const dirtySetup = new Set();
 let selectedDetailLane = null, lastRigLane = null, referenceData = null, referenceView = null;
 const referenceReady = loadReference('./workspace/projectors.json').then(data => { referenceData = data; if (selectedDetailLane) renderProjectorInfo(); return data; }).catch(() => null);
@@ -30,9 +76,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 // Respect saved operator choice; a fresh browser starts in the light theme.
 const root = document.documentElement;
-root.dataset.theme = 'light';
-try { const t = localStorage.getItem('theme'); if (['light', 'dark'].includes(t)) root.dataset.theme = t; } catch {}
-$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('theme', root.dataset.theme); } catch {} };
+// FrozenTheme owns the shared preference; existing operator preferences remain compatible.
 
 // tabs (WAI-ARIA tabs: arrow keys move, Home/End jump)
 function wireTabs(list, attr, panelFor, onSelect = () => {}) {
@@ -40,11 +84,15 @@ function wireTabs(list, attr, panelFor, onSelect = () => {}) {
   const select = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; const panel = panelFor(x); panel.classList.toggle('on', on); panel.hidden = !on; }); onSelect(t); };
   tabs.forEach((t, i) => {
     t.onclick = () => select(t);
-    t.onkeydown = (e) => { const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null; if (n == null) return; e.preventDefault(); const x = tabs[(n + tabs.length) % tabs.length]; x.focus(); select(x); };
+    t.onkeydown = (e) => { const visible = tabs.filter(x => x.getClientRects().length); const index = visible.indexOf(t); const n = e.key === 'ArrowRight' ? index + 1 : e.key === 'ArrowLeft' ? index - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? visible.length - 1 : null; if (n == null) return; e.preventDefault(); const x = visible[(n + visible.length) % visible.length]; select(x); x.focus(); };
   });
 }
 wireTabs($('.avd-tabs[aria-label="Views"]'), 'tab', (t) => $('#tab-' + t.dataset.tab), t => {
-  if(t.dataset.tab==='rig'){selectedDetailLane=lastRigLane||rigLanes(state.projectors).find(item=>item.projector)?.lane||'A';lastRigLane=selectedDetailLane;$('#tab-projector').hidden=false;$('#tab-projector').classList.add('on');renderGrid();renderProjectorInfo();}else{selectedDetailLane=null;updateLensWorkspace();$('#tab-projector').hidden=true;$('#tab-projector').classList.remove('on');}
+  $('#workspace-nav').classList.remove('tools-open');
+  $('#workspace-menu').setAttribute('aria-expanded', 'false');
+  if (t.dataset.tab !== 'rig') closeProjector();
+  preferences.update({ lastView: t.dataset.tab });
+  renderGrid();
   if (t.dataset.tab === 'info') ensureReference();
   if (t.dataset.tab === 'throw' && !$('#throw-calc-frame').getAttribute('src')) $('#throw-calc-frame').src = 'https://avbydave.com/ProjectorThrow/';
 });
@@ -59,19 +107,23 @@ async function api(path, body) {
 }
 
 function commandFeedback(button,phase,message){if(!button)return;clearTimeout(button._feedbackTimer);button.dataset.commandState=phase;button.setAttribute('aria-busy',String(phase==='sending'));button.title=message;if(['acknowledged','error'].includes(phase))button._feedbackTimer=setTimeout(()=>{if(button.dataset.commandState===phase)delete button.dataset.commandState;},2500);}
-async function cmd(slot, c, arg, source) {
+async function cmd(slot, c, arg, source, { expectedRevision, throwOnError = false } = {}) {
   const key = c === 'lens' ? `${slot}:lens:${arg?.op === 'stop' ? 'stop' : 'move'}` : `${slot}:${c}:${JSON.stringify(arg)}`;
-  if (!connected) { toast('Relay disconnected. Reconnect before sending commands.'); return false; }
-  if (slot !== 'all' && !(c === 'lens' && arg?.op === 'stop') && !connectionOf(state.projectors.find(p=>p.slot===slot)).current) { toast('No fresh projector reply. Waiting for reconnection.'); return false; }
-  if (commandsInFlight.has(key)) return;
+  if (!connected) { const message = 'Relay disconnected. Reconnect before sending commands.'; if (throwOnError) throw new Error(message); toast(message); return false; }
+  if (slot !== 'all' && !(c === 'lens' && arg?.op === 'stop') && !connectionOf(state.projectors.find(p=>p.slot===slot)).current) { const message = 'No fresh projector reply. Waiting for reconnection.'; if (throwOnError) throw new Error(message); toast(message); return false; }
+  if (commandsInFlight.has(key)) { if (throwOnError) throw new Error('A matching command is still running.'); return; }
   commandsInFlight.add(key);commandFeedback(source,'sending','Sending command; waiting for acknowledgement.');
+  setOperatorFeedback(slot, 'sending', 'Sending command...');
   if (c === 'lens') { $('#adj-motion').textContent = arg?.op === 'stop' ? 'Stopping lens...' : 'Lens moving. Waiting for stopped feedback...'; renderAdjust(); }
   try {
-    const out = await api('command', { slot, cmd: c, arg, confirm: confirmTokens[key] });
+    const out = await api('command', { slot, cmd: c, arg, confirm: confirmTokens[key], ...(expectedRevision ? { expectedTargets: [{ slot, revision: expectedRevision }] } : {}) });
     const r = out[slot];
     const errs = Object.entries(out).filter(([, v]) => v.error).map(([k, v]) => `${k}: ${v.error}`);
     if (r?.confirm) {
-      confirmTokens[key] = r.confirm;commandFeedback(source,'confirmation','Confirmation required; no action sent yet.');
+      confirmTokens[key] = r.confirm;
+      setOperatorFeedback(slot, 'confirmation', 'Tap Confirm power off within 3 seconds.');
+      setTimeout(() => { if (operatorFeedback.get(slot)?.phase === 'confirmation') setOperatorFeedback(slot, 'idle', 'Power off confirmation expired.'); }, 3000);
+      commandFeedback(source,'confirmation','Confirmation required; no action sent yet.');
       toast([r.message, ...errs].join(' · '), 3000);
       setTimeout(() => { if (confirmTokens[key] === r.confirm) delete confirmTokens[key]; }, 3000);
       return;
@@ -80,13 +132,91 @@ async function cmd(slot, c, arg, source) {
     if (slot === 'all') toast(Object.entries(out).map(([k, v]) => `${k}: ${v.error || (v.result === 'OK' ? 'command accepted' : v.result)}`).join(' · '), 6000);
     else if (errs.length) toast(errs.join(' · '), 6000);
     else toast(c === 'lens' ? `${slot}: lens command completed; check the reported position and image` : `${slot}: command accepted`);
-    if (r?.status) { const p = state.projectors.find((x) => x.slot === slot); if (p) p.status = r.status; }
+    // HTTP responses may arrive after newer socket readings. Only the live
+    // state stream updates displayed telemetry; an acknowledgement is not a poll.
+    setOperatorFeedback(slot, errs.length ? 'error' : 'sent', errs.length ? errs.join(' · ') : 'Request accepted. Check the projector status above.');
     if (c === 'lens') $('#adj-motion').textContent = errs.length ? errs.join(' · ') : 'Lens command completed. Check the reported position and image; absolute readback may be unavailable.';
+    if (throwOnError && errs.length) throw new Error(errs.join(' · '));
+    if (throwOnError && r?.result !== 'OK') throw new Error('Command acknowledgement was not OK. Check the live state.');
     return !errs.length;
-  } catch (e) { commandFeedback(source,'error',e.message);toast(e.message, 6000); if (c === 'lens') $('#adj-motion').textContent = e.message; return false; }
-  finally { commandsInFlight.delete(key); if (c === 'lens') { if(adjSlot)renderAdjust(); updateLensWorkspace(); } }
+  } catch (e) { setOperatorFeedback(slot, 'error', e.message);commandFeedback(source,'error',e.message);toast(e.message, 6000); if (c === 'lens') $('#adj-motion').textContent = e.message; if (throwOnError) throw e; return false; }
+  finally { commandsInFlight.delete(key); renderGrid(); if (c === 'lens') { if(adjSlot)renderAdjust(); updateLensWorkspace(); } }
 }
-document.querySelectorAll('[data-all]').forEach((b) => b.onclick = () => cmd('all', b.dataset.all, b.dataset.all === 'resetInput' ? undefined : b.dataset.all === 'pattern' ? b.dataset.arg : Number(b.dataset.arg),b));
+function setOperatorFeedback(slot, phase, text) {
+  operatorFeedback.set(slot, { phase, text, at: Date.now() });
+  renderGrid();
+}
+async function operatorAction(projector, action, value, button) {
+  if (!projector) return;
+  const current = state.projectors.find(p => p.slot === projector.slot);
+  if (!current || JSON.stringify([current.driver,current.ip,current.mac]) !== JSON.stringify([projector.driver,projector.ip,projector.mac])) { setOperatorFeedback(projector.slot, 'error', 'Projector assignment changed. Select the projector again.'); return; }
+  const feedback = operatorFeedback.get(projector.slot);
+  if (action === 'power' && value === '0' && feedback?.phase === 'confirmation' && Date.now() - feedback.at < 400) return;
+  if (action !== 'clear' && action !== 'reset') {
+    return cmd(projector.slot, action, action === 'pattern' ? value : Number(value), button);
+  }
+  if (operatorPending.has(projector.slot)) return;
+  operatorPending.add(projector.slot);
+  try {
+    const message = await recoverOutput({
+      projector,
+      reset: action === 'reset',
+      send: (command, argument) => cmd(projector.slot, command, argument, undefined, { expectedRevision: projector.controlRevision, throwOnError: true }),
+      read: async () => {
+        const response = await fetch('/api/state', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+        if (!response.ok) throw new Error('Relay status is unavailable. Reconnect before retrying.');
+        return response.json();
+      },
+      progress: message => setOperatorFeedback(projector.slot, 'sending', message),
+    });
+    setOperatorFeedback(projector.slot, 'confirmed', message);
+  } catch (error) {
+    setOperatorFeedback(projector.slot, 'error', error.message);
+  } finally {
+    operatorPending.delete(projector.slot);
+    renderGrid();
+  }
+}
+$('#workspace-menu').onclick = () => {
+  const open = $('#workspace-nav').classList.toggle('tools-open');
+  $('#workspace-menu').setAttribute('aria-expanded', String(open));
+};
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    const menuFocus = $('#workspace-nav').classList.contains('tools-open') && $('#workspace-nav').contains(document.activeElement);
+    $('#workspace-nav').classList.remove('tools-open');
+    $('#workspace-menu').setAttribute('aria-expanded', 'false');
+    if (menuFocus) $('#workspace-menu').focus();
+  }
+});
+for (const button of document.querySelectorAll('[data-operator-lane]')) {
+  button.onclick = () => {
+    activeOperatorLane = button.dataset.operatorLane;
+    preferences.update({ lastLane: activeOperatorLane });
+    $('#grid').dataset.activeLane = activeOperatorLane;
+    document.querySelectorAll('[data-operator-lane]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  };
+}
+async function recoverAllOutputs(reset, expectedTargets) {
+  const result = {};
+  for (const p of orderedProjectors(state.projectors).map(p => structuredClone(p))) {
+    const live = state.projectors.find(current => current.slot === p.slot);
+    if (!live || !connectionOf(live).current) { result[p.slot] = {error:'No fresh reply; skipped'}; continue; }
+    if (!reset && !supportsPatterns(p)) { result[p.slot] = {error:'Internal patterns unsupported; skipped'}; continue; }
+    try {
+      const detail = await recoverOutput({ projector:p, reset,
+        read:async()=>{const r=await fetch('/api/state',{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!r.ok)throw new Error('Relay status unavailable');return r.json();},
+        send:async(cmd,arg)=>{const out=await api('command',{slot:p.slot,cmd,arg,expectedTargets:expectedTargets?.filter(target=>target.slot===p.slot)});if(out[p.slot]?.error)throw new Error(out[p.slot].error);return out[p.slot]?.result==='OK';},
+        progress:message=>{ $('#all-confirm-note').textContent = `${projectorName(p)}: ${message}`; },
+      });
+      result[p.slot] = {result:'OK',detail};
+    } catch(error) { result[p.slot] = {error:error.message}; }
+  }
+  return result;
+}
+allProjectors = createAllProjectors({ state:()=>state, connected:()=>connected, connectionOf,
+  send:body=>body.cmd==='resetInput' ? recoverAllOutputs(true, body.expectedTargets) : body.cmd==='pattern'&&body.arg==='00' ? recoverAllOutputs(false, body.expectedTargets) : api('command',body),
+});
 
 $('#show-lock').onclick = () => api('lock', { lock: !state.lock }).catch((e) => toast(e.message));
 $('#preset-save').onclick = () => { const n = $('#preset-name').value.trim(); if (!n) return toast('Name the preset first'); api('preset/save', { name: n }).then(() => { $('#preset-name').value = ''; toast(`Saved ${n}`); }).catch((e) => toast(e.message)); };
@@ -101,6 +231,7 @@ function stateOf(p) {
   const s = p.status || {};
   if (!connected) return { st: 'blocked', word: 'Relay disconnected' };
   if (!connectionOf(p).current) return { st: 'blocked', word: connectionOf(p).label };
+  if (!fieldFeedback(p, 'power', connectionOf(p)).current) return { st: 'idle', word: 'Power unknown' };
   if (s.power === 'on') return { st: 'done', word: 'Powered' };
   if (s.power === 'cooling') return { st: 'waiting', word: 'Cooling' };
   if (s.power === 'warming') return { st: 'waiting', word: 'Warming' };
@@ -116,11 +247,16 @@ function renderOverview() {
   $('[data-all="resetInput"]').disabled = !connected || state.lock || !state.projectors.some((p) => p.inputPreference?.available && connectionOf(p).current && !p.busy);
   const online = state.projectors.filter((p) => connectionOf(p).current).length;
   const assigned = rigLanes(state.projectors).filter((x) => x.projector).length;
-  $('#relay-mode').textContent = state.simulation === true ? 'DEMO · simulated devices' : state.simulation === false ? 'REAL RELAY' : 'Connecting…';
+  $('#relay-mode').textContent = state.simulation === true ? 'PRACTICE MODE' : state.simulation === false ? 'LIVE SYSTEM' : 'Connecting…';
   $('#relay-mode').classList.toggle('pj-mode--demo', state.simulation === true);
   const staticPreview = location.pathname.includes('/apps/projctl/public') || ['systembydave.com', 'www.systembydave.com', 'davehomeassist.github.io'].includes(location.hostname);
   $('#local-controller-help').hidden = connected || !staticPreview;
   $('#summary').textContent = connected ? `${online} / ${state.projectors.length} devices replying · ${assigned} / 4 lanes assigned` : 'Relay disconnected · device data unavailable';
+  allProjectors?.update();
+  const interval = Number(state.relay?.pollIntervalMs);
+  $('#polling-note').textContent = connected && Number.isFinite(interval) && interval > 0 ? `Automatic checks about every ${interval / 1000} seconds, plus device response time. Changes made in Millumin or on a remote appear after the next successful check.` : 'Polling interval unavailable while disconnected.';
+  const installed = state.relay?.release;
+  $('#release-id').textContent = `Interface: ${RELEASE.name} (${RELEASE.version}) · Relay: ${installed ? `${installed.name} (${installed.version})` : 'version not reported'}`;
   $('#connection-note').textContent = !connected ? 'Reconnecting automatically. Displayed values are last known; current projector power is unknown.' : online < state.projectors.length ? 'Relay connected. Devices without a reply: check the venue network and projector connection. No reply does not confirm power off.' : state.simulation ? 'Simulator data · no physical projector feedback. Status updates automatically.' : 'Device feedback updates automatically. Each card shows its latest successful reply.';
 }
 // Keep interactive nodes stable through status polls; only changed content is patched.
@@ -168,11 +304,11 @@ function renderGrid() {
     const preference = p.inputPreference;
     const preferredLabel = preference?.label || state.preferredInput || 'HDMI';
     const resetAvailable = preference?.available === true;
-    const shutterAt = new Date(s.connection?.lastSuccessAt || s.updatedAt || NaN).getTime();
-    const freshShutter = Number.isFinite(shutterAt) && Date.now()-shutterAt <= Math.max(15000,(state.relay?.pollIntervalMs||5000)*3) && connected && s.online && (!s.connection || s.connection.state === 'online') && ['open','closed'].includes(s.shutter);
+    const freshShutter = fieldFeedback(p, 'shutter', connection).current && ['open','closed'].includes(s.shutter);
     const shutterActions = freshShutter ? (s.shutter === 'open' ? [['closed','Close shutter']] : [['open','Open shutter']]) : [['open','Open shutter'],['closed','Close shutter']];
 
-    const pat = s.pattern ? ((p.patterns || PATTERNS)[s.pattern] || s.pattern) : '—';
+    const patternReport = fieldFeedback(p, 'pattern', connection);
+    const pat = !patternReport.present ? 'Not reported' : ((p.patterns || PATTERNS)[s.pattern] || s.pattern) + (patternReport.lastKnown ? ' (last known)' : '');
     const card = document.createElement('section'); card.className = 'avd-panel pj-tile' + (off ? ' offline' : ''); card._controlIdentity = JSON.stringify([p.slot,p.driver,p.ip,p.mac]); card.dataset.slot = p.slot; card.dataset.lane = lane ? p.lane : ''; card.setAttribute('aria-label', lane ? projectorName(p) : `Unassigned ${p.label}`);
     card.innerHTML = `
       <div class="avd-panel__head"><h2 class="avd-panel__title"><span class="avd-panel__index">${lane ? esc(p.lane) : '—'}</span>${esc(lane ? 'Projector ' + p.lane : p.label)}<span class="avd-dot avd-dot--${st}" aria-hidden="true"></span></h2></div>
@@ -181,7 +317,7 @@ function renderGrid() {
         <div class="pj-tile-top">${pill(st, word)}<span class="pj-mono">${esc(p.owner)} · ${esc(p.ip || 'no address')}</span></div>
         <div class="pj-telemetry-note pj-mono">${esc(connection.detail)}${off ? ' · values last known' : state.simulation ? ' · simulated feedback' : ''}<span>Last reply: ${esc(connection.lastReply)}${connection.retry ? ' · '+esc(connection.retry) : ''}</span>${off && s.connection?.error ? `<span>${esc(s.connection.error)}</span>` : ''}</div>
         <p class="pj-mono" role="status" ${busy ? '' : 'style="display:none"'}>Lens moving</p>
-        <div class="pj-tile-top" ${errs.length ? '' : 'style="display:none"'}>${errs.map((e) => pill('blocked', e)).join('')}</div>
+        <div class="pj-tile-top" ${errs.length ? '' : 'style="display:none"'}>${errs.map((e) => pill('blocked', (fieldFeedback(p, 'errors', connection).lastKnown ? 'Last known: ' : '') + e)).join('')}</div>
         <div class="pj-two">
           <div class="avd-readout avd-readout--sm"><span class="avd-readout__label avd-eyebrow">Input</span><span class="avd-readout__value">${esc(s.input ? (p.inputs?.[s.input] || s.input) : '—')}</span></div>
           <div class="avd-readout avd-readout--sm"><span class="avd-readout__label avd-eyebrow">Light source</span><span class="avd-readout__value">${s.lightHours != null ? esc(s.lightHours) + '<span class="avd-readout__unit">h</span>' : '—'}</span></div>
@@ -225,16 +361,16 @@ function renderGrid() {
     card.querySelectorAll('button, select').forEach((el, n) => { el.dataset.focusKey = el.hasAttribute('data-reset-input') ? `${p.slot}:reset-input` : el.dataset.c ? `${p.slot}:${el.dataset.c}:${el.dataset.a||''}` : el.dataset.p ? `${p.slot}:pattern:${el.dataset.p}` : el.dataset.adj ? `${p.slot}:adjust:${el.dataset.adj}` : el.dataset.openProjector ? `${p.slot}:info` : `${p.slot}:${n}`; });
     return card;
   }
-  for(const {lane,projector:p,conflict} of rigLanes(state.projectors)){
-    const info=LANES[lane],s=p?.status||{},health=connectionOf(p),online=health.current,card=document.createElement('section');card.className='avd-panel pj-tile pj-summary-tile';card.dataset.lane=lane;card.classList.toggle('offline',!online);if(p)card.dataset.slot=p.slot;card._controlIdentity=p?JSON.stringify([p.slot,p.driver,p.ip,p.mac]):lane;
-    const input=s.input==null?'Unknown':p.inputs?.[s.input]||s.input,signal=p?.displayInfo?.signal;
-    const signalText=signal?.value!=null?reportedValue(signal.value):signal?.state==='unsupported'?'Not reported':'Unknown';
-    const last=`Last reply ${health.lastReply}`;
-    const alarms=Object.entries(s.errors||{}).filter(([,value])=>value>0).sort((a,b)=>b[1]-a[1]).map(([key,value])=>`${key}${value===2?' fault':' warning'}`);
-    const connection=conflict?'Assignment conflict':health.detail;
-    card.innerHTML=`<button type="button" class="pj-summary-select" data-open-projector="${lane}" data-focus-key="lane:${lane}:select" aria-pressed="${selectedDetailLane===lane}"><span class="pj-summary-heading"><b class="pj-summary-letter">${lane}</b><strong>${esc(info.target)}</strong><span class="avd-dot ${online?'avd-dot--done':p?'avd-dot--blocked':'avd-dot--idle'}" aria-hidden="true"></span></span><span class="pj-summary-model">${esc(p?.model||'No assigned device')} · ${esc(info.orientation)}</span><span class="pj-summary-state ${alarms.length?'has-alarms':''}" title="${esc([connection,...alarms].join(' · '))}">${esc([connection,...alarms].join(' · '))}</span><span class="pj-summary-values"><span>Power<strong>${esc(s.power||'Unknown')}</strong></span><span>Shutter<strong>${esc(s.shutter||'Unknown')}</strong></span><span>Input<strong>${esc(input)}</strong></span></span><span class="pj-summary-signal">${!online&&signal?.value!=null?'Last known signal':'Signal'}: ${esc(signalText)}</span><span class="pj-summary-freshness">${esc(last)}${health.retry?' · '+esc(health.retry):''}${!online&&p?' · values last known':''}</span></button>`;
-    card.querySelector('button').onclick=()=>openProjector(lane);output.append(card);
+  for (const { lane, projector, conflict } of rigLanes(state.projectors)) {
+    const connection = conflict ? { current: false, label: 'Assignment conflict', detail: 'Check Configuration', lastReply: 'Unknown' } : connectionOf(projector);
+    output.append(operatorCard({
+      projector, lane, info: LANES[lane], connection, lock: state.lock, patterns: PATTERNS,
+      feedback: operatorFeedback.get(projector?.slot), pending: operatorPending.has(projector?.slot) || [...commandsInFlight].some(key => key.startsWith(projector?.slot + ':')),
+      act: operatorAction, details: openProjector, morePatterns: slot => openAdjust(slot, 'pattern'), heat: conflict ? null : heatNotice(projector, heatCurrent(projector)),
+      preferences: preferences.value, dismissSuggestion: id => { preferences.update({ dismissedSuggestions: [...preferences.value.dismissedSuggestions, id] }); renderGrid(); },
+    }));
   }
+  g.dataset.activeLane = activeOperatorLane;
   const nextSelect = [...output.querySelectorAll('select[data-c="input"]')].find(node => node.closest('[data-slot]')?.dataset.slot === editing?.slot);
   const pathTo = (node, root) => { const path = []; while (node && node !== root) { path.unshift([...node.parentNode.childNodes].indexOf(node)); node = node.parentNode; } return node === root ? path.join('.') : null; };
   const retained = keepSelect && nextSelect && pathTo(active, g) === pathTo(nextSelect, output);
@@ -249,9 +385,10 @@ function renderGrid() {
     } else {
       $('#projector-controls').innerHTML = '<div class="pj-device-note"><h3>No assigned live device</h3><p>This lane remains available for recorded gear and planning information. Controls become available after a unique device is assigned in Configuration.</p></div>';
     }
-    renderDisplayInfo(selected);renderPrimaryControls(selected);
+    renderDisplayInfo(selected);renderPrimaryControls(selected);renderDetailPanels(selected);
   }
   updateLensWorkspace();
+  renderComparison();
   g.scrollTop = scroll;
   if (focusKey && !retained) [...g.querySelectorAll('[data-focus-key]')].find((el) => el.dataset.focusKey === focusKey)?.focus({ preventScroll: true });
 }
@@ -274,8 +411,11 @@ async function ensureReference() {
 }
 function openProjector(lane){
   if(!Object.hasOwn(LANES,lane))return;
+  activeOperatorLane = lane; preferences.update({ lastLane: lane });
   lastRigLane=lane;if($('#tab-btn-rig').getAttribute('aria-selected')!=='true')$('#tab-btn-rig').click();selectedDetailLane=lane;
   const detail=$('#tab-projector');detail.hidden=false;detail.classList.add('on');detail.dataset.lane=lane;
+  if (!detail.open) detail.showModal();
+  sessionTimer.setActive(true);
   $('#projector-detail-title').textContent=`${lane} · ${LANES[lane].target}`;
   document.querySelectorAll('[data-detail-lane]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.detailLane===lane)));
   renderGrid();renderProjectorInfo();
@@ -283,10 +423,18 @@ function openProjector(lane){
 function renderPrimaryControls(p){
  const host=$('#projector-primary-controls'),out=document.createElement('div');
  if(!p){out.innerHTML='<span class="pj-mono">Unassigned · lens controls unavailable</span>';patchControls(host,out);return;}
- const s=p.status||{},off=!connectionOf(p).current,at=new Date(s.connection?.lastSuccessAt||s.updatedAt||NaN).getTime(),fresh=Number.isFinite(at)&&Date.now()-at<=Math.max(15000,(state.relay?.pollIntervalMs||5000)*3)&&!off&&(!s.connection||s.connection.state==='online');
+ const s=p.status||{},connection=connectionOf(p),off=!connection.current,fresh=fieldFeedback(p,'shutter',connection).current;
  const options=fresh&&s.shutter==='open'?[['1','Close shutter']]:fresh&&s.shutter==='closed'?[['0','Open shutter']]:[['0','Open shutter'],['1','Close shutter']];
  for(const[arg,label]of options){const b=document.createElement('button');b.className='avd-btn';b.type='button';b._controlIdentity=JSON.stringify([p.slot,p.driver,p.ip,p.mac]);b.dataset.focusKey=`${p.slot}:dock:shutter:${arg}`;b.dataset.c='shutter';b.dataset.a=arg;b.textContent=label;b.disabled=off;b.onclick=e=>cmd(p.slot,'shutter',Number(arg),e.currentTarget);out.append(b);}
  const input=document.createElement('button');input.type='button';input.className='avd-btn';input._controlIdentity=JSON.stringify([p.slot,p.driver,p.ip,p.mac]);input.dataset.focusKey=`${p.slot}:dock:reset-input`;input.dataset.resetInput='';input.textContent=`Reset to ${p.inputPreference?.label||state.preferredInput||'HDMI'}`;input.disabled=off||state.lock||!!p.busy||!p.inputPreference?.available;input.onclick=e=>cmd(p.slot,'resetInput',undefined,e.currentTarget);out.append(input);patchControls(host,out);
+}
+function renderDetailPanels(p){
+ const connection=p?connectionOf(p):null,off=!p||!connection.current,moving=!!p&&(!!p.busy||commandsInFlight.has(`${p.slot}:lens:move`));
+ const supported=!!p&&supportsPatterns(p),blocked=state.lock||off||moving||(!!p&&operatorPending.has(p.slot));
+ patchControls($('#projector-patterns'),patternPanelContent({projector:p,lane:selectedDetailLane,table:p?.patterns||PATTERNS,supported,current:p?.status?.pattern,stale:fieldFeedback(p,'pattern',connection).lastKnown,
+  favorites:p?preferences.value.favoritePatterns[patternPreferenceKey(p)]||[]:[],disabled:blocked,clearDisabled:blocked,feedback:p?operatorFeedback.get(p.slot)?.text:'',
+  onPattern:(code,button)=>cmd(p.slot,'pattern',code,button),onClear:button=>operatorAction(p,'clear',undefined,button)}));
+ patchControls($('#projector-heat'),heatPanelContent({projector:p,current:heatCurrent(p),onOpenThermal:openThermal}));
 }
 function renderProjectorInfo() {
   const lane=selectedDetailLane;if(!lane)return;
@@ -295,23 +443,32 @@ function renderProjectorInfo() {
 }
 function reportedValue(value) { return value == null || value === '' ? 'Unavailable' : typeof value === 'object' ? JSON.stringify(value) : String(value); }
 function renderDisplayInfo(p) {
+  const restoreDiagnostics = preserveDiagnostics($('#projector-display-info'));
   const info=p?.displayInfo?.scope==='projector'?p.displayInfo:null;
   const status=p?.status||{};
   const input=info?.input || (status.input!=null ? {state:connected&&status.online?'reported':'offline',value:status.input,label:p.inputs?.[status.input]||status.input,observedAt:status.connection?.lastSuccessAt||status.updatedAt} : null),signal=info?.signal,edid=info?.edid;
-  const field=(label,data,fallback)=>{const stale=!connectionOf(p).current||data?.state==='offline';return `<div><dt>${label}</dt><dd>${esc(data?.value!=null ? (data.label || reportedValue(data.value)) : fallback)}<br><span class="pj-mono">${esc(stale&&data?.value!=null?'Last known · ': '')}${esc(data?.state || (p?'unsupported':'unassigned'))}${data?.observedAt?' · '+esc(new Date(data.observedAt).toLocaleString()):''}</span></dd></div>`;};
-  $('#projector-display-info').innerHTML=`<dl>${field('Reported input',input,'No input reported')}${field('Driver signal readout',signal,'Signal information unavailable')}<div><dt>Projector EDID</dt><dd>${esc(edid?.state==='reported'&&edid.value!=null?reportedValue(edid.value):edid?.reason||(p?'EDID is not read by this driver.':'No device is assigned to this lane; projector EDID is unavailable.'))}<br><span class="pj-mono">${esc(edid?.state||(p?'unsupported':'unassigned'))} · projector scope</span></dd></div></dl><p class="pj-detail-unavailable">Input names and signal readings are separate from EDID. No resolution or EDID is inferred from the selected input.</p>`;
+  const field=(label,data,fallback)=>{const stale=!connectionOf(p).current||data?.state==='offline'||(label==='Reported input'&&!fieldFeedback(p,'input',connectionOf(p)).current);return `<div><dt>${label}</dt><dd>${esc(data?.value!=null ? (data.label || reportedValue(data.value)) : fallback)}<br><span class="pj-mono">${esc(stale&&data?.value!=null?'Last known · ': '')}${esc(data?.state || (p?'unsupported':'unassigned'))}${data?.observedAt?' · '+esc(new Date(data.observedAt).toLocaleString()):''}</span></dd></div>`;};
+  $('#projector-display-info').innerHTML=`<dl>${field('Reported input',input,'No input reported')}${field('Driver signal readout',signal,'Signal information unavailable')}<div><dt>Projector EDID</dt><dd>${esc(edid?.state==='reported'&&edid.value!=null?reportedValue(edid.value):edid?.reason||(p?'EDID is not read by this driver.':'No device is assigned to this lane; projector EDID is unavailable.'))}<br><span class="pj-mono">${esc(edid?.state||(p?'unsupported':'unassigned'))} · projector scope</span></dd></div></dl><p class="pj-detail-unavailable">Input names and signal readings are separate from EDID. No resolution or EDID is inferred from the selected input.</p>${diagnosticsHTML(p, !!p && connectionOf(p).current)}`;
+  restoreDiagnostics();
 }
 let powerSchedulesView=null;$('#power-schedule-panel').addEventListener('toggle',()=>{if($('#power-schedule-panel').open&&!powerSchedulesView)powerSchedulesView=mountPowerSchedules($('#power-schedules'),{projectors:()=>state.projectors,connected:()=>connected});});
 $('#rig-extra-devices').onclick=()=>$('#tab-btn-setup').click();
-$('#projector-back').onclick=()=>$('#tab-btn-rig').click();
+function closeProjector() {
+  const detail = $('#tab-projector');
+  detail.close(); detail.hidden = true; detail.classList.remove('on');
+  selectedDetailLane = null; updateLensWorkspace(); sessionTimer.setActive(false);
+}
+$('#projector-back').onclick = closeProjector;
+$('#tab-projector').addEventListener('cancel', () => closeProjector());
 document.querySelectorAll('[data-detail-lane]').forEach(button=>button.onclick=()=>openProjector(button.dataset.detailLane));
 $('#host-displays-load').onclick=async()=>{
   const output=$('#host-display-results');output.textContent='Reading relay computer display records…';
   try{const response=await fetch('/api/host-displays',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(response.status===401){location.href='/login.html';return;}const data=await response.json();if(!response.ok||data.scope!=='relay-computer')throw Error(data.reason||'Computer display information unavailable.');renderHostDisplays(output,data);}catch(error){output.textContent=error.message;}
 };
-window.addEventListener('projctl:navigate',event=>{const {panel,projector}=event.detail||{};if(!['home','notes','info','rig','stage','presets','log','setup','throw'].includes(panel))return;document.querySelector(`#tab-btn-${panel}`)?.click();if(projector&&Object.hasOwn(LANES,projector))openProjector(projector);});
+window.addEventListener('projctl:navigate',event=>{const {panel,projector}=event.detail||{};if(!['home','notes','info','rig','all','stage','presets','log','setup','throw'].includes(panel))return;document.querySelector(`#tab-btn-${panel}`)?.click();if(projector&&Object.hasOwn(LANES,projector))openProjector(projector);});
 
 function slotName(slot) { const p = state.projectors.find((p) => p.slot === slot); return p && laneOf(p) ? `${slot} · ${p.lane} / ${laneOf(p).target}` : slot; }
+function eventSlotName(event) { return slotName(event.slot) + (event.slotBeforeRenumber ? ` (previously ${event.slotBeforeRenumber})` : ''); }
 const presetResults = new Map(), presetConfirmations = new Map();
 async function recallDetailLensPreset(name){
   if(!connected||state.lock)throw new Error('Connect and disable show lock before recalling lenses.');
@@ -357,9 +514,9 @@ function renderPresets() {
 function renderLog() {
   const tb = $('#log tbody'); tb.innerHTML = '';
   const query = $('#log-search').value.toLowerCase();
-  for (const e of [...state.events].reverse().filter((e) => !query || [e.slot, slotName(e.slot), e.command, e.result, e.detail, e.source].join(' ').toLowerCase().includes(query))) {
+  for (const e of [...state.events].reverse().filter((e) => !query || [e.slot, eventSlotName(e), e.command, e.result, e.detail, e.source].join(' ').toLowerCase().includes(query))) {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td class="avd-td--mono">${new Date(e.at).toLocaleTimeString()}</td><td class="avd-td--mono">${esc(slotName(e.slot))}</td><td>${esc(e.command)}</td><td class="${e.result === 'OK' ? 'ok' : e.result === 'ERR' ? 'err' : ''}">${esc(e.result)}${e.detail ? ' · ' + esc(e.detail) : ''}</td><td class="pj-mono">${esc(e.source)}</td>`;
+    tr.innerHTML = `<td class="avd-td--mono">${new Date(e.at).toLocaleTimeString()}</td><td class="avd-td--mono">${esc(eventSlotName(e))}</td><td>${esc(e.command)}</td><td class="${e.result === 'OK' ? 'ok' : e.result === 'ERR' ? 'err' : ''}">${esc(e.result)}${e.detail ? ' · ' + esc(e.detail) : ''}</td><td class="pj-mono">${esc(e.source)}</td>`;
     tb.appendChild(tr);
   }
 }
@@ -402,10 +559,11 @@ function renderAll() {
   lockButton.setAttribute('aria-label', lockLabel); lockButton.title = lockLabel;
   lockButton.dataset.lockState = state.lock ? 'locked' : 'unlocked';
   renderOverview();
-  $('[data-all="resetInput"]').textContent = `Reset all to ${state.preferredInput || 'HDMI'}`;
+  $('[data-all="resetInput"]').textContent = 'Reset all to HDMI';
   $('#count-rig').textContent = state.projectors.length; $('#count-presets').textContent = state.presets.length || '';
   document.querySelectorAll('[data-all="power"][data-arg="0"], [data-all="pattern"]').forEach((b) => b.disabled = state.lock || !connected);
-  renderGrid(); renderPresets(); renderLog(); renderSetup(); stageView.update(state, connected); if (adjSlot) renderAdjust();
+  allProjectors?.update();
+  renderGrid(); renderThermal(); renderPresets(); renderLog(); renderSetup(); stageView.update(state, connected); if (adjSlot) renderAdjust();
 }
 
 // ---- Adjust sheet: patterns, lens, picture ----
@@ -432,18 +590,37 @@ function renderAdjust() {
   const p = state.projectors.find((x) => x.slot === adjSlot); if (!p) return;
   const off = !connectionOf(p).current;
   const moving = p.busy || commandsInFlight.has(`${adjSlot}:lens:move`);
-  const lens = p.status?.lens;
+  const lensFeedback = fieldFeedback(p, 'lens', connectionOf(p));
+  const lens = lensFeedback.value;
   const readback = lens && p.driver === 'pulse' ? Object.entries({ h: 'H', v: 'V', focus: 'Focus', zoom: 'Zoom' }).map(([key, label]) => `${label} ${lens[key] ?? '?'}`).join(' · ') : '';
-  $('#adj-position').textContent = readback;
-  const cur = p.status?.pattern; const table = p.patterns || PATTERNS;
-  $('#adj-pattern-now').textContent = (off ? 'Last reported: ' : 'Showing: ') + (table[cur] || (cur ? cur : 'unknown'));
+  $('#adj-position').textContent = readback ? (lensFeedback.lastKnown ? 'Last known: ' : '') + readback : '';
+  const patternFeedback = fieldFeedback(p, 'pattern', connectionOf(p));
+  const cur = patternFeedback.value; const table = p.patterns || PATTERNS;
+  $('#adj-pattern-now').textContent = patternFeedback.present ? (patternFeedback.current ? 'Reported: ' : 'Last known: ') + (table[cur] || cur) : 'Pattern not reported';
   const el = $('#adj-patterns'), patterns = document.createElement('div');
-  for (const [code, name] of Object.entries(table)) {
-    const b = document.createElement('button'); b.type = 'button'; b.dataset.pattern = code; b.className = 'avd-btn'; b.textContent = name; b.setAttribute('aria-pressed', String(cur === code));
+  const patternFocus = el.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
+  const favoriteCodes = preferences.value.favoritePatterns[patternPreferenceKey(p)] || [];
+  const choices = Object.entries(table).sort(([a], [b]) => Number(favoriteCodes.includes(b)) - Number(favoriteCodes.includes(a)));
+  for (const [code, name] of choices) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.pattern = code; b.className = 'avd-btn pj-pattern-thumbed'; b.innerHTML = `${patternThumb(name)}<span>${esc(name)}</span>`; b.setAttribute('aria-pressed', String(patternFeedback.current && String(cur) === code));
     b._controlIdentity = JSON.stringify([p.slot,p.driver,p.ip,p.mac]); b.dataset.focusKey = `${p.slot}:adjust:pattern:${code}`;
-    b.disabled = state.lock || off || !!moving || !canPattern(p); b.onclick = event => cmd(p.slot, 'pattern', code, event.currentTarget); patterns.appendChild(b);
+    b.disabled = state.lock || off || !!moving || !canPattern(p); b.onclick = event => cmd(p.slot, 'pattern', code, event.currentTarget); const choice = document.createElement('span'); choice.className = 'pj-pattern-choice';
+    const favorite = document.createElement('button');
+    favorite.type = 'button';
+    favorite.className = 'avd-btn pattern-favorite';
+    favorite.textContent = favoriteCodes.includes(code) ? '★' : '☆';
+    favorite.setAttribute('aria-label', `Favorite ${name}`);
+    favorite.setAttribute('aria-pressed', String(favoriteCodes.includes(code)));
+    favorite.dataset.focusKey = `${p.slot}:favorite:${code}`;
+    favorite.onclick = () => {
+      const codes = favoriteCodes.includes(code) ? favoriteCodes.filter(item => item !== code) : [...favoriteCodes, code].slice(-4);
+      preferences.update({ favoritePatterns: { ...preferences.value.favoritePatterns, [patternPreferenceKey(p)]: codes } });
+      renderAdjust();
+    };
+    choice.append(b, favorite); patterns.appendChild(choice);
   }
   patchControls(el, patterns);
+  if (patternFocus) [...el.querySelectorAll('[data-focus-key]')].find(node => node.dataset.focusKey === patternFocus)?.focus({ preventScroll: true });
   $('#adj-speed').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === adjSpeed)));
   document.querySelectorAll('.lens button, #adj-home, #adj-speed button').forEach((b) => b.disabled = state.lock || off || !!moving || p.capabilities?.lens === false || (p.driver === 'pulse' && p.status?.power !== 'on'));
   $('#adj-stop').hidden = p.driver !== 'pulse'; $('#adj-stop').disabled = off;
@@ -508,7 +685,24 @@ async function loadPicture() {
 }
 
 // websocket
-function setConn(on) { connected = on; powerSchedulesView?.connectionChanged(); const d = $('#conn .avd-dot'); d.className = 'avd-dot ' + (on ? 'avd-dot--done' : 'avd-dot--blocked'); $('#conn-word').textContent = on ? 'Relay connected' : 'Relay offline'; $('#show-lock').disabled = !on; document.querySelectorAll('[data-all]').forEach((b) => b.disabled = !on || (state.lock && b.dataset.all !== 'shutter' && !(b.dataset.all === 'power' && b.dataset.arg === '1'))); renderOverview(); renderGrid(); stageView.update(state, connected); if (adjSlot) renderAdjust(); }
+function setConn(on) { connected = on; powerSchedulesView?.connectionChanged(); const d = $('#conn .avd-dot'); d.className = 'avd-dot ' + (on ? 'avd-dot--done' : 'avd-dot--blocked'); $('#conn-word').textContent = on ? 'Relay connected' : 'Relay offline'; $('#show-lock').disabled = !on; document.querySelectorAll('[data-all]').forEach((b) => b.disabled = !on || (state.lock && b.dataset.all !== 'shutter' && !(b.dataset.all === 'power' && b.dataset.arg === '1'))); renderOverview(); renderGrid(); renderThermal(); stageView.update(state, connected); if (adjSlot) renderAdjust(); }
+// The relay sends a status for every projector on every poll. A fast relay (the browser tests poll every
+// 50 ms) can out-run a slow page: if each message were drawn as it arrived, the page would work through a
+// growing backlog of old replies, and the freshness check would read that delay as a stale projector and
+// refuse commands and Picture reads while the relay itself is healthy. Messages are applied to `state` at
+// once; drawing is limited to one pass per LIVE_RENDER_MS of idle time after the previous pass.
+const LIVE_RENDER_MS = 100;
+let liveRenderTimer = null, liveRenderEndedAt = -Infinity;
+function renderLive() {
+  if (liveRenderTimer !== null) return;
+  const draw = () => {
+    liveRenderTimer = null;
+    try { renderGrid(); renderThermal(); stageView.update(state, connected); if (adjSlot) renderAdjust(); renderOverview(); }
+    finally { liveRenderEndedAt = performance.now(); }
+  };
+  const wait = liveRenderEndedAt + LIVE_RENDER_MS - performance.now();
+  if (wait > 0) liveRenderTimer = setTimeout(draw, Math.min(wait, LIVE_RENDER_MS)); else draw();
+}
 let reconnectTimer = null, socketGeneration = 0;
 function scheduleReconnect() {
   if (reconnectTimer !== null) return;
@@ -546,15 +740,70 @@ function connect() {
     if (msg.type === 'snapshot') {
       if (!Array.isArray(msg.projectors) || !msg.projectors.every((p) => p && typeof p.slot === 'string') || !Array.isArray(msg.presets) || !Array.isArray(msg.events)) { recover(); ws.close(); return; }
       clearTimeout(snapshotTimer);
-      markAlive(); state = msg;if(msg.powerSchedules&&typeof msg.powerSchedules==='object'&&Array.isArray(msg.powerSchedules.schedules)&&Array.isArray(msg.powerSchedules.audit))powerSchedulesView?.update(msg.powerSchedules); setConn(true); renderAll();
+      markAlive(); state = msg;if(msg.powerSchedules&&typeof msg.powerSchedules==='object'&&Array.isArray(msg.powerSchedules.schedules)&&Array.isArray(msg.powerSchedules.audit))powerSchedulesView?.update(msg.powerSchedules); setConn(true); renderAll(); loadThermal();
     }
     else if (!connected) return;
-    else if (msg.type === 'heartbeat') { if (typeof msg.at === 'number' || typeof msg.at === 'string') { markAlive(); renderGrid(); renderOverview(); if (adjSlot) renderAdjust(); } }
-    else if (msg.type === 'status' && typeof msg.slot === 'string' && msg.status && typeof msg.status === 'object') { markAlive(); const p = state.projectors.find((x) => x.slot === msg.slot); if (p) { p.status = msg.status; if (msg.displayInfo !== undefined) p.displayInfo = msg.displayInfo; if (msg.inputPreference !== undefined) p.inputPreference = msg.inputPreference; if (msg.inputs) p.inputs = msg.inputs; if (msg.pictureSchema) p.pictureSchema = msg.pictureSchema; renderGrid(); stageView.update(state, connected); if (adjSlot) renderAdjust(); renderOverview(); } }
+    else if (msg.type === 'heartbeat') { if (typeof msg.at === 'number' || typeof msg.at === 'string') { markAlive(); renderGrid(); renderThermal(); renderOverview(); stageView.update(state, connected); if (adjSlot) renderAdjust(); } }
+    else if (msg.type === 'status' && typeof msg.slot === 'string' && msg.status && typeof msg.status === 'object') { markAlive(); const p = state.projectors.find((x) => x.slot === msg.slot); if (p) { p.status = msg.status; if (msg.commandFeedback !== undefined) { if (msg.commandFeedback && msg.commandFeedback.startedAt !== p.commandFeedback?.startedAt && operatorFeedback.get(p.slot)?.phase !== 'sending') operatorFeedback.delete(p.slot); p.commandFeedback = msg.commandFeedback; } if (msg.webDiagnostics !== undefined) p.webDiagnostics = msg.webDiagnostics; if (msg.displayInfo !== undefined) p.displayInfo = msg.displayInfo; if (msg.inputPreference !== undefined) p.inputPreference = msg.inputPreference; if (msg.inputs) p.inputs = msg.inputs; if (msg.pictureSchema) p.pictureSchema = msg.pictureSchema; if (msg.thermal) { p.thermal = msg.thermal; thermalWatch.append(msg.slot, msg.thermal); } renderLive(); } }
     else if (msg.type === 'busy' && typeof msg.slot === 'string') { markAlive(); const p = state.projectors.find((x) => x.slot === msg.slot); if (p) p.busy = msg.busy; renderGrid(); stageView.update(state, connected); if (adjSlot) renderAdjust(); renderOverview(); }
     else if (msg.type === 'powerSchedules' && msg.schedules && typeof msg.schedules === 'object' && Array.isArray(msg.schedules.schedules) && Array.isArray(msg.schedules.audit)) { markAlive(); powerSchedulesView?.update(msg.schedules); }
     else if (msg.type === 'event' && msg.event && typeof msg.event === 'object') { markAlive(); state.events.push(msg.event); if (state.events.length > 200) state.events.shift(); renderLog(); }
   };
 }
+initializePreferences();
 setConn(false);
+$('#tab-btn-' + preferences.value.lastView)?.click();
 connect();
+
+function initializePreferences() {
+  const template = $('#preference-preset-name');
+  const suggestions = $('#preference-suggestions');
+  const message = $('#preference-message');
+  const refresh = () => {
+    template.value = preferences.value.presetNameTemplate;
+    suggestions.checked = preferences.value.showSuggestions;
+    if (!$('#preset-name').value) $('#preset-name').value = preferences.value.presetNameTemplate;
+  };
+  const reportSave = saved => {
+    message.textContent = saved ? 'Preference saved on this browser.' : 'Available for this session. Browser storage is unavailable.';
+  };
+  refresh();
+  document.querySelectorAll('[data-operator-lane]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.operatorLane === activeOperatorLane));
+  });
+  $('#operator-comparison').value = preferences.value.comparisonLane || '';
+  $('#operator-comparison').onchange = event => {
+    preferences.update({ comparisonLane: event.target.value });
+    renderComparison();
+  };
+  template.onchange = () => {
+    reportSave(preferences.update({ presetNameTemplate: template.value }));
+    $('#preset-name').value = preferences.value.presetNameTemplate;
+  };
+  suggestions.onchange = () => {
+    reportSave(preferences.update({ showSuggestions: suggestions.checked, dismissedSuggestions: [] }));
+    renderGrid();
+  };
+  $('#preference-reset').onclick = () => {
+    const saved = preferences.reset();
+    window.FrozenTheme.set('light');
+    activeOperatorLane = preferences.value.lastLane;
+    $('#preset-name').value = preferences.value.presetNameTemplate;
+    $('#operator-comparison').value = '';
+    refresh();
+    renderGrid();
+    message.textContent = saved ? 'Interface preferences reset.' : 'Preferences reset for this session. Browser storage is unavailable.';
+  };
+}
+
+function renderComparison() {
+  const lane = preferences.value.comparisonLane;
+  const output = $('#operator-comparison-status');
+  if (!lane) { output.textContent = 'Choose a projector for a read-only status comparison.'; return; }
+  const projector = rigLanes(state.projectors).find(item => item.lane === lane)?.projector;
+  if (!projector) { output.textContent = `${lane} has no assigned projector.`; return; }
+  const connection = connectionOf(projector);
+  const errors = fieldFeedback(projector, 'errors', connection), power = fieldFeedback(projector, 'power', connection);
+  const alarms = Object.entries(errors.value || {}).filter(([, value]) => value > 0).map(([name, value]) => `${name} ${value === 2 ? 'fault' : 'warning'}`);
+  output.textContent = `${lane} · ${LANES[lane].target} · ${power.current ? power.value : connection.current ? 'Unknown power' : connection.detail} · ${!errors.present ? 'Alarms not reported' : (errors.lastKnown ? 'Last known: ' : '') + (alarms.join(', ') || 'No reported alarms')}`;
+}

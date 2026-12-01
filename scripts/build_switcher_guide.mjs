@@ -11,6 +11,7 @@
 // Usage: node scripts/build_switcher_guide.mjs          (write)
 //        node scripts/build_switcher_guide.mjs --check  (fail if the committed files are stale)
 import { createHash } from 'node:crypto';
+import { FAVICON_LINKS } from './favicon_links.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,7 +60,10 @@ function icon() {
   return match[0];
 }
 
-function head({ csp, extra, robots, canonical }) {
+function head({ csp, extra, robots, canonical, sharedIcons = true }) {
+  // The offline file is opened from disk under img-src data: blob:. Root-absolute
+  // icon links become file:///favicon.svg and the probe treats that as a failure.
+  // It already carries the model's inline data: icon, so the shared links stay on the web page only.
   return `<!doctype html>
 <html lang="en" data-av-theme="light">
 <head>
@@ -83,7 +87,7 @@ function head({ csp, extra, robots, canonical }) {
 <meta name="twitter:image" content="${ORIGIN}/fmp/fmp-social-card.png">
 <meta name="theme-color" content="#f1eee7">
 ${icon()}
-${extra}
+${sharedIcons ? `${FAVICON_LINKS}\n` : ''}${extra}
 </head>`;
 }
 
@@ -150,7 +154,7 @@ function offlinePage() {
   const csp = `default-src 'none'; script-src ${hashes}; style-src 'unsafe-inline'; img-src data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
   const tag = code => `<script>${code}</script>`;
   const note = `<span class="switcher-guide-offline">Offline copy · <a href="${ORIGIN}/switcher/guide/">Open the live guide</a></span>`;
-  return `${head({ csp, robots: 'noindex, nofollow', canonical: `${ORIGIN}/switcher/guide/`, extra: `<style>${css}\n${PAGE_STYLE}</style>\n${tag(headCode)}` })}
+  return `${head({ csp, robots: 'noindex, nofollow', canonical: `${ORIGIN}/switcher/guide/`, sharedIcons: false, extra: `<style>${css}\n${PAGE_STYLE}</style>\n${tag(headCode)}` })}
 <body>
 ${shell(ORIGIN, note)}
 ${explorerBody().replace(/<script src="[^"]+"( defer)?><\/script>\s*/g, '')}

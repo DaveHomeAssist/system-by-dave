@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "displays": [
+    {
+      "id": 10,
+      "connector": "fixture-port-0",
+      "identity": {
+        "vendor": 100,
+        "product": 200,
+        "serial": 300
+      },
+      "active": true,
+      "mode": {
+        "width": 1920,
+        "height": 1080,
+        "pixelWidth": 1920,
+        "pixelHeight": 1080,
+        "refreshRate": 60,
+        "x": 0,
+        "y": 0,
+        "main": true,
+        "mirrored": false,
+        "rotation": 0,
+        "colorMode": "fixture-rgb8"
+      }
+    },
+    {
+      "id": 11,
+      "connector": "fixture-port-1",
+      "identity": {
+        "vendor": 100,
+        "product": 200,
+        "serial": 0
+      },
+      "active": true,
+      "mode": {
+        "width": 1920,
+        "height": 1200,
+        "pixelWidth": 1920,
+        "pixelHeight": 1200,
+        "refreshRate": 59.95,
+        "x": 1920,
+        "y": 0,
+        "main": false,
+        "mirrored": false,
+        "rotation": 0,
+        "colorMode": "fixture-rgb8"
+      }
+    },
+    {
+      "id": 12,
+      "connector": "fixture-port-2",
+      "identity": {
+        "vendor": 100,
+        "product": 200,
+        "serial": 0
+      },
+      "active": true,
+      "mode": {
+        "width": 1920,
+        "height": 1200,
+        "pixelWidth": 1920,
+        "pixelHeight": 1200,
+        "refreshRate": 59.95,
+        "x": 3840,
+        "y": 0,
+        "main": false,
+        "mirrored": false,
+        "rotation": 0,
+        "colorMode": "fixture-rgb8"
+      }
+    },
+    {
+      "id": 13,
+      "connector": "fixture-port-3",
+      "identity": {
+        "vendor": 100,
+        "product": 200,
+        "serial": 0
+      },
+      "active": true,
+      "mode": {
+        "width": 1920,
+        "height": 1200,
+        "pixelWidth": 1920,
+        "pixelHeight": 1200,
+        "refreshRate": 59.95,
+        "x": 5760,
+        "y": 0,
+        "main": false,
+        "mirrored": false,
+        "rotation": 0,
+        "colorMode": "fixture-rgb8"
+      }
+    },
+    {
+      "id": 14,
+      "connector": "fixture-port-4",
+      "identity": {
+        "vendor": 100,
+        "product": 200,
+        "serial": 0
+      },
+      "active": true,
+      "mode": {
+        "width": 1920,
+        "height": 1200,
+        "pixelWidth": 1920,
+        "pixelHeight": 1200,
+        "refreshRate": 59.95,
+        "x": 7680,
+        "y": 0,
+        "main": false,
+        "mirrored": false,
+        "rotation": 0,
+        "colorMode": "fixture-rgb8"
+      }
+    }
+  ],
+  "millumin": {
+    "showSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "controlDisplayID": 10,
+    "fullscreen": true,
+    "routes": {
+      "CH1": 13,
+      "CH2": 14,
+      "CH3": 11,
+      "CH4": 12,
+      "boost": 12
+    }
+  },
+  "watch": {
+    "schemaVersion": 1,
+    "millumin": {
+      "processes": [
+        {
+          "pid": 4242,
+          "startedAt": "Fri Nov 20 18:02:11 2026"
+        }
+      ]
+    },
+    "show": {
+      "exists": true,
+      "size": 1048576,
+      "mtimeNs": 1763679600000000000,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "power": {
+      "systemWide": {
+        "PreventUserIdleSystemSleep": 1
+      },
+      "owners": [
+        {
+          "pid": 4300,
+          "process": "caffeinate",
+          "type": "PreventUserIdleSystemSleep"
+        }
+      ]
+    },
+    "disk": {
+      "path": "/",
+      "totalBytes": 994662584320,
+      "freeBytes": 612000000000
+    },
+    "thermal": {
+      "limits": {
+        "CPU_Speed_Limit": 100
+      }
+    },
+    "memory": {
+      "pressureLevel": 1
+    },
+    "media": {
+      "path": "/fixture/media",
+      "exists": true,
+      "isDir": true,
+      "readable": true
+    },
+    "errors": {}
+  }
+}
