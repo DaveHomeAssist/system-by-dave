@@ -4,8 +4,8 @@
   "catalog": "catalog.json",
   "files": {
     "catalog.json": {
-      "bytes": 44166,
-      "sha256": "87691250f49dbfdfd1926608a7b1b94f4690f58926d1dc218ad2402e66b43a89"
+      "bytes": 43996,
+      "sha256": "5d508b469b55cc2853c5ae9af42f6d8fc938425baa59b44bfa1b71cd2724a18e"
     },
     "models/barco.udm4k22.inspection/README.md": {
       "bytes": 4207,

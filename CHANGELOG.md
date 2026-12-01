@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Self-hosted Ion viewer
+
+- The Ion Workbench viewer, including the camera rig and SmartFade (`?gear=smartfade1248`), is published at `/equipment-lab/viewers/ion/` on avbydave.com.
+- Equipment Lab, Box Lens, and the AV console gear panels open that same-origin viewer. The retired external host is no longer requested.
+
 ## November 30, 2026. Contact stays tappable on a phone
 
 - The homepage Contact link stays visible at 390px, with a 44px target. Footer text and contact details are unchanged.
