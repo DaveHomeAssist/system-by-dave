@@ -5,6 +5,54 @@
 - Press `?` in the console to see the layout keys the menus already use: arrows, Home, End, and Escape.
 - `/` opens search on a phone as well as a desktop. A Search button sits beside Apps, and in the rail when the search field is hidden.
 
+## 2026-10-30: OnTrack keyboard and responsive workspace
+
+- Added first-focus workspace access, keyboard track opening, sortable column
+  buttons, debrief selection buttons and focus restoration after note edits.
+- Kept navigation within the viewport, moved mobile views to a bottom rail,
+  grouped filters and data actions into disclosures, and expanded set/debrief
+  panels on ultrawide screens.
+- Added a visible light/dark control with light as OnTrack's fresh default,
+  respecting the shared AV preference. Existing saved data and import/export
+  shapes remain unchanged.
+- Added a disposable browser regression for keyboard workflows, imports,
+  notes, backup/reload, theme persistence and responsive containment.
+
+## December 1, 2026. Equipment Lab after the library and model merges
+
+- Rebuild the Equipment Lab bundle from merged source. The library-loading fix and the camera rig and console models both changed the built file, and the text merge declared one identifier twice, so the page threw on load.
+- Repin `catalog.json` in the Equipment Lab manifest and provenance hash after both changes to the catalog landed.
+- The Equipment Lab browser probe now expects native models for I01 (ETC Ion) and C03, which no longer show a still preview.
+
+## November 30, 2026. avbydave.com demos redirect
+
+- avbydave.com/demos/ is a noindex page that refreshes to the demos hub at systembydave.com/demos/. It is staged with the AV by Dave site and left out of that site's sitemap. Nothing is published from this change.
+
+## November 30, 2026. Frame-sync delay caption
+
+- The demos hub frame-sync card now cites the AJA FS4 spec sheet: about 2 frames at low frame rates and 4 frames at high frame rates.
+
+## November 30, 2026. Equipment Lab camera rig and console models
+
+- C01 and C03–C07 open in the Equipment Lab inspector with a 3D canvas and a part list. C01 is the Fujinon XA66 box lens (eight parts). C03–C07 are one part each: camera body, studio viewfinder, lens cradle, tripod and pan bars.
+- I01, I02 and I03 open the same way with a control list: ETC Ion (119 controls), the Universal 2x20 wing (120) and SmartFade 1248 (81). Six rear SmartFade ports stay unmodelled.
+- Each card uses that package's preview. C03–C07 no longer share the camera-rig still. I01 and I02 are no longer pending, and I03 uses its package preview.
+- The nine packages join the offline set. Cache generation is `v20261201-pr676`.
+- The packages are approximate and not qualified. C07 is drawn with two symmetric long pan bars. Cartoni's standard is one telescopic bar plus a short front handle. SmartFade keeps the source viewer's mesh count. The geometry is unchanged, pending Dave's decision.
+
+## November 30, 2026. Equipment Lab library loading
+
+- An entry without a native model shows its preview and an Open model viewer button that says it opens in a new tab.
+- A deep link scrolls the selected card into the Equipment library list.
+- I01 and I02 have previews. R01–R13 each use their own crop of the rig render, and the Godox TL60 preview is framed on the tube. Camera entries keep their existing previews.
+- On a phone the Equipment Lab results scroll with the page.
+- Offline cache generation is `v20261201-pr676`.
+
+## November 30, 2026. Honest console offline status
+
+- The console footer reports offline readiness only after a service worker controls the page, and says whether this browser will keep saved shows.
+- Install appears when the browser offers it. Export, the application’s existing show file, sits beside Menu.
+
 ## November 30, 2026. Multiview and On Deck use the bus tally colours
 
 - Multiview program and preview were #e65b4c and #4fb37c. The switcher bus uses the palette danger red and success green, which in the console’s dark theme are #f08d7d and #78c997. On Deck was the ink accent, #f2f0e9. Program and live tiles now use the program red, preview tiles and On Deck use the preview green, and On Hold uses the warning colour.

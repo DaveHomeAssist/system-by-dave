@@ -1,0 +1,355 @@
+{
+  "schema": "equipment.reference.v1",
+  "revision": "1.0.0",
+  "assetId": "C05",
+  "representation": "inspection",
+  "native": {
+    "definition": {
+      "schema": "equipment.inspection.v1",
+      "revision": "1.1.0",
+      "equipment_id": "fujinon66-cartoni30-rig",
+      "compatibility": "ECP-1.0 revision 1.0",
+      "units": "m",
+      "up": "+Y",
+      "forward": "+Z (portable; source factory faces -Z)",
+      "origin": "base centre of this entry's bounds",
+      "lens": {
+        "manufacturer": "Fujinon",
+        "family": "DigiPower 66 / XA66x9.3BESM",
+        "exact_unit_variant": "unknown",
+        "nominal_hood_inclusive_length_m": 0.644
+      },
+      "head": {
+        "manufacturer": "Cartoni",
+        "model": "Maxima 30",
+        "reference": "HM3100"
+      },
+      "camera": {
+        "manufacturer": "Panasonic",
+        "model": "unknown",
+        "geometry": "generic"
+      },
+      "geometry": "Photo-informed shroud and head casting; manufacturer-referenced control layout. Dimensions remain approximate. Not CAD.",
+      "geometry_revision": "2026-11-30 extraction of 2026-10-23 photo refinement",
+      "behavior": "Local illustrative practice only. No optical, payload or hardware calibration."
+    },
+    "components": [
+      {
+        "id": "support.cradle",
+        "label": "Generic lens support cradle",
+        "assembly": "support",
+        "purpose": "Represents the mechanical support beneath the camera and heavy box lens.",
+        "action": "Have engineering confirm the actual support, fasteners, payload and center-of-gravity height.",
+        "source": null,
+        "geometry": "approximate",
+        "view": "rig"
+      }
+    ],
+    "sources": {
+      "fuji": {
+        "label": "Fujinon XA66 original leaflet · p. 2",
+        "url": "https://optavideo.com/images/pdf/Fileofitems1C/XA66x9.3BESM_Leaflet_2006.08_03.pdf"
+      },
+      "cartoni": {
+        "label": "Cartoni Maxima 30 manual · pp. 5–9",
+        "url": "https://www.cartoni.com/wp-content/uploads/ProductDocuments/FluidHeads/Cartoni_FluidHeads_HM3100_Maxima30_UserManual.pdf"
+      },
+      "procedure": {
+        "label": "Related XA77 operating manual · pp. 8–9",
+        "url": "https://asset.fujifilm.com/global/files/2021-09/f152d99c8a566aebb115a42a36f14ba4/XA77x95BESM.pdf#page=20"
+      },
+      "capacity": {
+        "label": "Cartoni Maxima 30 product & capacity",
+        "url": "https://www.cartoni.com/products/fluid-heads/fluid-heads-flat-base/hm3100-maxima-30/"
+      },
+      "fujiLeaflet": {
+        "label": "Fujinon XA66x9.3BESM leaflet (2006.08) p. 2, specifications",
+        "url": "https://optavideo.com/images/pdf/Fileofitems1C/XA66x9.3BESM_Leaflet_2006.08_03.pdf"
+      },
+      "cartoniManual": {
+        "label": "Cartoni Maxima 30 (HM3100) user manual, June 2019, pp. 3-5",
+        "url": "https://www.cartoni.com/wp-content/uploads/ProductDocuments/FluidHeads/Cartoni_FluidHeads_HM3100_Maxima30_UserManual.pdf"
+      },
+      "cartoniPanBar": {
+        "label": "Cartoni telescopic pan bar (Master MK2 / Master 30 / Maxima 30), technical data",
+        "url": "https://www.cartoni.com/products/accessories/fluid-heads-accessories/telescopic-pan-bar-mastermk2-master-30-maxima-30/"
+      },
+      "cartoniHead": {
+        "label": "Cartoni Maxima 30 (HM3100) product page",
+        "url": "https://www.cartoni.com/products/fluid-heads/fluid-heads-flat-base/hm3100-maxima-30/"
+      }
+    },
+    "views": {
+      "overview": {
+        "label": "Overview",
+        "direction": [
+          0.85,
+          0.65,
+          1
+        ]
+      },
+      "front": {
+        "label": "Front",
+        "direction": [
+          0,
+          0.3,
+          1
+        ]
+      },
+      "side": {
+        "label": "Side",
+        "direction": [
+          1,
+          0.3,
+          0
+        ]
+      },
+      "rear": {
+        "label": "Rear",
+        "direction": [
+          0,
+          0.35,
+          -1
+        ]
+      }
+    }
+  },
+  "componentMap": {
+    "support.cradle": "support.cradle"
+  },
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "base centre of the entry bounds (bounds centre in X and Z, lowest point at Y = 0)",
+    "nativeToPortable": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      2.7755575615628914e-17,
+      -0.13800000005960467,
+      -0.17999999999999997,
+      1
+    ],
+    "nativeOrigin": "Ion factory head tilt axis, -Z forward",
+    "assemblyInC02Frame": {
+      "translation": [
+        -2.7755575615628914e-17,
+        0.3430000000596046,
+        0.17999999999999997
+      ],
+      "rotation": "none",
+      "note": "Add this translation to place the entry in the C02 cartoni.maxima30 portable frame (head base contact plane on pan axis, +Z front)."
+    }
+  },
+  "dimensions": {
+    "published": null,
+    "status": "Unknown",
+    "note": "Generic lens support cradle; no device identity asserted.",
+    "modeled": {
+      "min": [
+        -0.1129999996125698,
+        0,
+        -0.3700000047683716
+      ],
+      "max": [
+        0.11299999961256983,
+        0.196999998152256,
+        0.3700000047683716
+      ],
+      "size": [
+        0.22599999922513964,
+        0.196999998152256,
+        0.7400000095367432
+      ]
+    },
+    "order": "x width, y height, z length (m)"
+  },
+  "rig": {
+    "kind": "rigid hierarchy",
+    "bones": 0,
+    "skins": 0,
+    "clips": 0,
+    "joints": {},
+    "context": "Standalone entry; the assembled rig is reproduced with assemblyInC02Frame."
+  },
+  "materials": [
+    {
+      "name": "cradle.material.cradle.extrude.001",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.04373502925049377,
+        0.054480276435339814,
+        0.057805430183792694
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "cradle.material.cradle.extrude.002",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.6938717612856897,
+        0.6653872982754769,
+        0.5209955731953768
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "cradle.material.cradle.extrude.003",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.6938717612856897,
+        0.6653872982754769,
+        0.5209955731953768
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "cradle.material.cradle.extrude.004",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.6938717612856897,
+        0.6653872982754769,
+        0.5209955731953768
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "cradle.material.cradle.extrude.005",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.6938717612856897,
+        0.6653872982754769,
+        0.5209955731953768
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    },
+    {
+      "name": "cradle.material.cradle.extrude.006",
+      "type": "MeshStandardMaterial",
+      "role": "physical surface",
+      "color": [
+        0.6938717612856897,
+        0.6653872982754769,
+        0.5209955731953768
+      ],
+      "metalness": 0.15,
+      "roughness": 0.55,
+      "transparent": false,
+      "doubleSided": false,
+      "depthWrite": true
+    }
+  ],
+  "textures": [],
+  "surfaces": [
+    {
+      "name": "cradle.extrude.001",
+      "geometry": "cradle.extrude.001.geometry",
+      "owner": "C05",
+      "component": "support.cradle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "cradle.extrude.002",
+      "geometry": "cradle.extrude.002.geometry",
+      "owner": "C05",
+      "component": "support.cradle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "cradle.extrude.003",
+      "geometry": "cradle.extrude.003.geometry",
+      "owner": "C05",
+      "component": "support.cradle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "cradle.extrude.004",
+      "geometry": "cradle.extrude.004.geometry",
+      "owner": "C05",
+      "component": "support.cradle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "cradle.extrude.005",
+      "geometry": "cradle.extrude.005.geometry",
+      "owner": "C05",
+      "component": "support.cradle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    },
+    {
+      "name": "cradle.extrude.006",
+      "geometry": "cradle.extrude.006.geometry",
+      "owner": "C05",
+      "component": "support.cradle",
+      "role": "extrude",
+      "policy": "closed rigid solid",
+      "uvPolicy": "primitive UV; overlaps intentional; no bake",
+      "labelText": null
+    }
+  ],
+  "evidence": {
+    "identity": {
+      "status": "Unknown",
+      "sources": []
+    },
+    "geometry": {
+      "status": "approximate",
+      "basis": "Unchanged pinned Ion factory geometry; extracted, not re-authored",
+      "sourceRevision": "26108848220775fe258d1aa6b66c716877ed855c"
+    },
+    "physical": {
+      "status": "Not run",
+      "note": "No physical comparison. Dave owns physical acceptance."
+    }
+  }
+}
