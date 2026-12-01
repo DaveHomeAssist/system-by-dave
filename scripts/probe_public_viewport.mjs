@@ -14,6 +14,7 @@ const MIME = {
   '.json': 'application/json',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2',
 };
@@ -35,8 +36,10 @@ import assert from 'node:assert/strict';
 const browser = await chromium.launch({ headless: true });
 const base = `http://127.0.0.1:${server.address().port}`;
 let views = 0;
+// The reader settles pager visibility two frames after layout changes.
+const settled = page => page.waitForFunction(() => !document.querySelector('.public-shell[data-settling]'));
 try {
-  for (const route of ['/', '/profile/']) {
+  for (const route of ['/', '/profile/', '/notion.html']) {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 }, colorScheme: 'dark', reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -44,34 +47,42 @@ try {
     assert.equal(response.status(), 200, `${route} HTTP ${response.status()} from ${ROOT}`);
     await page.evaluate(() => document.fonts.ready);
     const theme = () => page.evaluate(() => document.documentElement.dataset.avTheme || document.documentElement.dataset.theme);
-    assert.equal(await theme(), route.includes('av-suite') ? 'dark' : 'light', `${route} fresh theme`);
+    assert.equal(await theme(), 'light', `${route} fresh theme`);
     await page.locator('.public-theme-toggle, #themeToggle').click();
     const choice = await theme();
     await page.reload();
     assert.equal(await theme(), choice, `${route} saved theme`);
     for (const [width, height] of [[1440,900], [375,812], [680,900], [844,390], [320,256], [3840,1080]]) {
       await page.setViewportSize({ width, height });
+      await settled(page);
       for (const mode of ['light', 'dark']) {
         if (await theme() !== mode) await page.locator('.public-theme-toggle, #themeToggle').click();
         if (route === '/') {
-          const contrast = await page.locator('#hero-title .muted').evaluate(node => {
+          await page.getByRole('tab').first().click();
+          await page.waitForFunction(() => {
+            const node = document.querySelector('#hero-title .muted');
+            const shell = document.querySelector('.public-shell');
             const luminance = color => {
               const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => value / 255);
               return channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4)
                 .reduce((sum, value, i) => sum + value * [.2126, .7152, .0722][i], 0);
             };
             const ink = luminance(getComputedStyle(node).color);
-            const paper = luminance(getComputedStyle(document.querySelector('.public-shell')).backgroundColor);
-            return (Math.max(ink, paper) + .05) / (Math.min(ink, paper) + .05);
+            const paper = luminance(getComputedStyle(shell).backgroundColor);
+            return (Math.max(ink, paper) + .05) / (Math.min(ink, paper) + .05) >= 3;
+          }, null, { timeout: 1500 }).catch(error => {
+            throw new Error(`Hero heading contrast in ${mode} at ${width}×${height}`, { cause: error });
           });
-          assert(contrast >= 3, `Hero heading contrast ${contrast} in ${mode}`);
         }
         const tabs = page.getByRole('tab');
         for (let i = 0; i < await tabs.count(); i++) {
           await tabs.nth(i).click();
+          await settled(page);
           const previous = page.getByRole('button', { name: '← Previous', exact: true });
           const next = page.getByRole('button', { name: 'Next →', exact: true });
-          while (await previous.isEnabled()) await previous.click();
+          // A subject that fits on one page has no pager.
+          const paged = await page.locator('.public-pager').isVisible();
+          if (paged) while (await previous.isEnabled()) await previous.click();
           let pages = 0;
           do {
             const result = await page.evaluate(() => {
@@ -92,7 +103,7 @@ try {
             });
             assert.deepEqual(result, { overflowX: 0, overflowY: 0, clipped: [] }, `${route} ${width}×${height} ${mode} tab ${i} page ${pages + 1}`);
             views++; pages++;
-            if (await next.isDisabled()) break;
+            if (!paged || await next.isDisabled()) break;
             assert(pages < 150, 'Pagination must terminate');
             await next.click();
           } while (true);
@@ -105,11 +116,86 @@ try {
     assert.equal(await page.getByRole('tab').last().getAttribute('aria-selected'), 'true');
     await page.keyboard.press('Home');
     assert.equal(await page.getByRole('tab').first().getAttribute('aria-selected'), 'true');
+    if (route === '/') {
+      // Stepping: one-page subjects hide the pager; one wheel gesture, swipe
+      // or key steps one page, crossing into the next or previous subject;
+      // history records each step. The sequence is read from the page so the
+      // check follows whatever subjects and page counts the homepage has.
+      const where = () => page.evaluate(() => {
+        const tab = document.querySelector('[role="tab"][aria-selected="true"]').textContent;
+        const pager = document.querySelector('.public-pager');
+        return pager.hidden ? tab + ' · 1 / 1' : pager.querySelector('span').textContent;
+      });
+      for (const [width, height] of [[1440, 900], [390, 844]]) {
+        await page.setViewportSize({ width, height });
+        await settled(page);
+        const tabs = page.getByRole('tab');
+        const sequence = [];
+        for (let i = 0; i < await tabs.count(); i++) {
+          await tabs.nth(i).click();
+          await settled(page);
+          const pager = page.locator('.public-pager');
+          const name = await tabs.nth(i).textContent();
+          if (!await pager.isVisible()) { sequence.push(name + ' · 1 / 1'); continue; }
+          const count = Number((await pager.locator('span').textContent()).split('/ ')[1]);
+          for (let n = 1; n <= count; n++) sequence.push(`${name} · ${n} / ${count}`);
+        }
+        await tabs.first().click();
+        await settled(page);
+        while (await page.locator('.public-pager').isVisible() && await page.getByRole('button', { name: '← Previous', exact: true }).isEnabled()) {
+          await page.getByRole('button', { name: '← Previous', exact: true }).click();
+        }
+        assert.equal(await where(), sequence[0], `Start of sequence at ${width}×${height}`);
+        const stageBox = await page.locator('.public-stage').boundingBox();
+        await page.mouse.move(stageBox.x + stageBox.width / 2, stageBox.y + stageBox.height / 2);
+        const gesture = async dy => { for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, dy); await page.waitForTimeout(25); } await page.waitForTimeout(260); await settled(page); };
+        await gesture(-60);
+        assert.equal(await where(), sequence[0], `First page stays put at ${width}×${height}`);
+        for (let i = 1; i < sequence.length; i++) {
+          await gesture(60);
+          assert.equal(await where(), sequence[i], `Wheel forward step ${i} at ${width}×${height}`);
+        }
+        await gesture(60);
+        assert.equal(await where(), sequence.at(-1), `Last page stays put at ${width}×${height}`);
+        for (let i = sequence.length - 2; i >= 0; i--) {
+          await gesture(-60);
+          assert.equal(await where(), sequence[i], `Wheel back step ${i} at ${width}×${height}`);
+        }
+        if (sequence.length > 1) {
+          await page.locator('.public-stage').focus();
+          await page.keyboard.press('PageDown');
+          await settled(page);
+          assert.equal(await where(), sequence[1], 'PageDown steps forward');
+          await page.goBack();
+          await settled(page);
+          assert.equal(await where(), sequence[0], 'Back restores the previous step');
+          await page.locator('.public-stage').focus();
+          await page.keyboard.press('ArrowDown');
+          await page.keyboard.press('PageUp');
+          await settled(page);
+          assert.equal(await where(), sequence[0], 'ArrowDown then PageUp returns');
+        }
+        if (await tabs.count() > 1) {
+          await tabs.first().focus();
+          await page.keyboard.press('ArrowRight');
+          assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true', 'Tab list arrows still choose subjects');
+        }
+      }
+      for (const name of await page.getByRole('tab').allTextContents()) {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.getByRole('tab', { name, exact: true }).click();
+        await settled(page);
+        if (await page.locator('.public-pager').isVisible()) {
+          assert.notEqual(await page.locator('.public-pager span').textContent(), name + ' · 1 / 1', 'Pager shows only for multi-page subjects');
+        }
+      }
+      await page.setViewportSize({ width: 375, height: 812 });
+    }
     // Native beforematch reveals hidden-until-found subjects. window.find covers
     // selection/page reveal within the active subject, without browser chrome.
     await page.locator('[data-public-panel]').last().dispatchEvent('beforematch');
     assert.equal(await page.getByRole('tab').last().getAttribute('aria-selected'), 'true');
-    assert(await page.evaluate(() => window.find('Privacy')));
+    assert(await page.evaluate(term => window.find(term), route === '/notion.html' ? 'Workspace Map' : 'Privacy'));
     await page.waitForFunction(() => {
       const selection = getSelection();
       if (!selection.rangeCount || selection.isCollapsed) return false;

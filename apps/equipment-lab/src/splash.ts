@@ -31,7 +31,7 @@ const PREVIEWS: Record<string, string> = {
 // Assembly renders, shared by every entry that opens in the same viewer.
 const SHARED_PREVIEWS: Record<string, { file: string; pos: string }> = {
   'https://housevideo.app/fmp/rig/index.html': { file: 'fmp-rig.jpg', pos: '50% 38%' },
-  'https://ion-workbench.davein4k.chatgpt.site/camera/': { file: 'camera-rig.jpg', pos: '50% 45%' },
+  '/equipment-lab/viewers/ion/camera/': { file: 'camera-rig.jpg', pos: '50% 45%' },
 };
 // Qualified against the reference checklist shipped in its model package.
 const REFERENCE = new Set(['C02']);
