@@ -44,6 +44,13 @@ const bootBlock = `<script>${boot}</script>`;
 const styleBlock = `<style>${css}</style>`;
 const scriptBlock = `<script type="module">${bundle}</script>`;
 
+// The served page links the site icons. This file is opened with no site root
+// and its CSP allows no network loads, so those three links stay on index.html only.
+html = html
+  .replace(/\n?[ \t]*<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/g, '')
+  .replace(/\n?[ \t]*<link rel="icon" href="\/favicon\.ico" sizes="any">/g, '')
+  .replace(/\n?[ \t]*<link rel="apple-touch-icon" href="\/apple-touch-icon\.png">/g, '');
+
 html = html
   .replace(bootTag[0], () => bootBlock)
   .replace(styleTag[0], () => styleBlock)

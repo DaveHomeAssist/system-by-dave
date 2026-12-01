@@ -188,6 +188,9 @@
     './ProjectorThrow/vendor/three/addons/exporters/OBJExporter.js',
     './ProjectorThrow/vendor/three/addons/exporters/GLTFExporter.js',
     './ProjectorThrow/vendor/qrcode-generator/qrcode.js',
+    /* Teleprompter remote link and its relay switch (docs/teleprompter-remote.md). */
+    './js/teleprompter-remote.js',
+    './js/teleprompter-remote-config.js',
     './css/sbd-public-nav.css',
     './css/av-theme.css',
     './css/sbd-rail.css',
@@ -322,7 +325,7 @@
   var EXTERNALS=[
     {id:'cueforge',label:'CueForge',kind:'handoff',destination:'https://systembydave.com/cueforge.html',badge:'Desktop app'},
     {id:'plotforge',label:'PlotForge',kind:'handoff',destination:'plotforge.html',badge:'Own app'},
-    {id:'housevideo',label:'House Video / FMP',kind:'handoff',destination:'https://housevideo.app/',badge:'Link out'},
+    {id:'housevideo',label:'Video operations',kind:'handoff',destination:'https://housevideo.app/',badge:'Link out'},
     {id:'rehearsal-capture',label:'Rehearsal Capture',kind:'handoff',destination:'rehearsal-capture/',badge:'Own app'}
   ];
 

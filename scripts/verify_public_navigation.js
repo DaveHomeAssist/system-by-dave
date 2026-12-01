@@ -289,8 +289,10 @@ function verifyNavigationContract() {
     if (!/class="sbd-site-header"/.test(source)) fail(`${file} is missing the shared global header.`);
     // Pages also published on another domain (scripts/domain-sites.json) name
     // their systembydave.com destinations absolutely.
-    ['/tools.html', '/av/', '/notion.html', '/prompt-lab.html', '/profile/'].forEach((href) => {
-      if (!source.includes(`href="${href}"`) && !source.includes(`href="${SITE_ORIGIN}${href}"`)) fail(`${file} is missing global destination ${href}.`);
+    const avHref = ['index.html', 'tools.html', 'notion.html'].includes(file) ? 'https://avbydave.com/' : '/av/';
+    const header = source.match(/<header class="sbd-site-header">[\s\S]*?<\/header>/)?.[0] || '';
+    ['/tools.html', avHref, '/notion.html', '/prompt-lab.html', '/profile/'].forEach((href) => {
+      if (!header.includes(`href="${href}"`) && !header.includes(`href="${SITE_ORIGIN}${href}"`)) fail(`${file} is missing global destination ${href}.`);
     });
     if (active === 'Home') {
       if (!source.includes('<a class="sbd-site-brand" href="/" aria-current="page">')) fail(`${file} does not mark Home current.`);
@@ -303,7 +305,7 @@ function verifyNavigationContract() {
 
   ['notion.html', 'skills.html', 'agents.html', 'widgets.html', 'prompts/index.html'].forEach((file) => {
     const source = read(file);
-    if (!/class="sbd-section-nav"/.test(source)) fail(`${file} is missing Notion section navigation.`);
+    if (!/class="[^"]*\bsbd-section-nav\b[^"]*"/.test(source)) fail(`${file} is missing Notion section navigation.`);
   });
   STANDALONE_RETURNS.forEach((file) => {
     if (!/class="sbd-site-return"/.test(read(file))) fail(`${file} is missing a static site-return breadcrumb.`);
