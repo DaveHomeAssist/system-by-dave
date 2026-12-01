@@ -175,6 +175,18 @@
     './equipment-lab/data/models/etc.smartfade1248.inspection/etc.smartfade1248.manifest.json',
     './equipment-lab/data/models/etc.smartfade1248.inspection/etc.smartfade1248.definition.json',
     './equipment-lab/data/models/etc.smartfade1248.inspection/etc.smartfade1248.inspection.glb',
+    './equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.manifest.json',
+    './equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.definition.json',
+    './equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.inspection.glb',
+    './equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.manifest.json',
+    './equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.definition.json',
+    './equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.inspection.glb',
+    './equipment-lab/data/models/birddog.p240.inspection/birddog.p240.manifest.json',
+    './equipment-lab/data/models/birddog.p240.inspection/birddog.p240.definition.json',
+    './equipment-lab/data/models/birddog.p240.inspection/birddog.p240.inspection.glb',
+    './equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.manifest.json',
+    './equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.definition.json',
+    './equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.inspection.glb',
     './av-suite-worker.js',
     './js/sbd-registry.js',
     './js/av-suite-context.js',
@@ -433,7 +445,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261201-pr676',
+    version:'v20261201-pr678',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

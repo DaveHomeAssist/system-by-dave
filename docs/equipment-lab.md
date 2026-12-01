@@ -263,9 +263,23 @@ On 30 November 2026 the host registered native GLB packages for the camera-rig e
 - **Registry.** `PACKAGES` in `apps/equipment-lab/src/model.ts` names each entry's items, the item a bare link opens on, the orbit limits and the views from the package. The camera entries use part. The consoles use control. C01 opens on the lens housing. C03–C07 are a single part, so selecting that part tints the whole model. I01 opens on Master playback Go (119 controls), I02 on upper row fader 1 (120) and I03 on fader 1 (81). Six rear SmartFade ports are unmodelled and are not in the list.
 - **Splash.** C01 and C03–C07 use the preview shipped with each package. The shared camera-rig still remains on disk and is no longer the card image for those entries. I01 and I02 are no longer pending. I03's card uses its package preview.
 - **Release pin.** `scripts/equipment_lab_release.mjs --check` still accepts release 1.2.0 and the 43-entry family. The allowlist now includes the nine packages, and `source_provenance.json` records the new manifest hash. The shared-repository commit stays `7c81bb60335e68ff4d767093a34de32919a21601`, because these files were integrated on the host rather than imported from a newer shared release. A later import that drops them will stop and ask for an explicit migration.
-- **Offline.** Manifest, definition and GLB for each new package join the offline set under cache generation `v20261201-pr676`.
+- **Offline.** Manifest, definition and GLB for each new package join the offline set under cache generation `v20261201-pr678`.
 
 C01 and C03–C07 are approximate and not qualified. C03–C06 are generic: no device identity is asserted. C07 is drawn with two symmetric long pan bars. Cartoni's standard configuration is one telescopic bar plus a short front handle. I03 keeps the source viewer's 1,027 meshes and 162,546 triangles. The geometry is unchanged pending those decisions.
+
+Rollback: revert the host commit. That restores the procedural representations and the previous offline generation. Saved arrangements are untouched.
+
+## Native packages for F01–F04
+
+On 30 November 2026 the host registered native GLB packages for the four FMP standalone entries. The catalog still holds 46 entries. Only the representation of F01–F04 changed. Their viewer links are untouched. I01–I03 keep the evidence folders that shipped with the camera packages: validator report, roundtrip, geometry and the stills.
+
+- **Packages.** Each folder under `equipment-lab/data/models/` has a GLB, definition, manifest, preview and evidence. Nothing is compressed, and every resource is embedded. Parts the source hides in its default view stay in `native.unmodeled` and out of the selectable list: F02's two signal-path overlays, F03's two path overlays, and F04's seven rear connectors. F04's invisible click areas stay out of the model. F01 and F03 keep the source's unowned body meshes on the body, not as selectable items.
+- **Registry.** `PACKAGES` names each entry's items, the item a bare link opens on, the orbit limits and the views from the package. F01, F02 and F04 use control. F03 uses part. F01 opens on CUT (227 controls). F02 opens on the panel chassis (138). F03 opens on the base and pan chassis (22 parts). F04 opens on the joystick (60). Orbit limits follow the same diagonal rule as the camera packages.
+- **Splash.** Each card uses the preview shipped with its package, copied unchanged over the previous card image.
+- **Release pin.** `scripts/equipment_lab_release.mjs --check` still accepts release 1.2.0 and the 43-entry family. The allowlist now includes the four packages and the Ion evidence. `source_provenance.json` records the new manifest hash. The shared-repository commit stays `7c81bb60335e68ff4d767093a34de32919a21601`, because these files were integrated on the host rather than imported from a newer shared release.
+- **Offline.** Manifest, definition and GLB for each new package join the offline set under cache generation `v20261201-pr678`.
+
+F01–F04 are approximate and not qualified. F01's source is in photo units, so its height and depth are not the published figures; the chassis width is fitted to 585.2 mm and nothing is stretched. F01 is 51,122 triangles and 2.96 MB and was not simplified. At 390×844 in headless Chromium on SwiftShader, a cold load reached a ready canvas in 791 ms from navigation and 492 ms after Inspect opened the viewer. The GLB transferred in 17 ms on the local server. Two more cold launches were 611 ms and 722 ms from navigation. F03's presentation yaw is removed so the lens faces +Z.
 
 Rollback: revert the host commit. That restores the procedural representations and the previous offline generation. Saved arrangements are untouched.
 

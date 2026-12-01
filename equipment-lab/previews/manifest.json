@@ -8,9 +8,10 @@
       "inventoryIds": [
         "F01"
       ],
-      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized",
-      "bytes": 39713,
-      "sha256": "7373fc85f1592a9b36d82283404a1cfbfd552d2b26f74fcf472feac4c5cec516"
+      "source": "equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/preview.jpg, copied unchanged",
+      "bytes": 22837,
+      "sha256": "1111f288653d628fe193a7fc413b67f97d3d37218f74af3ff8e66c1a345ef7cf",
+      "geometrySourceSha256": "ac8ac081b3e2dcb112e1e4f3697fadebbfb44e9d1d1d6f3b3c06c333eb2a0dec"
     },
     {
       "file": "barco-udm-4k22.jpg",
@@ -53,9 +54,10 @@
       "inventoryIds": [
         "F02"
       ],
-      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized",
-      "bytes": 40767,
-      "sha256": "425dc1e4be86ec42f5be6ea899ff263e01ed6a184fde97fb5e8ad43c00659f5a"
+      "source": "equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/preview.jpg, copied unchanged",
+      "bytes": 24683,
+      "sha256": "849beabe0aa9c03d27bb919126482ff3ea770228a67c51a7e23b4d270f45e55e",
+      "geometrySourceSha256": "b0dfd79fd3ca9b1e1b8dcf07088153c8b83f49090d56cb227b59f514c7687afa"
     },
     {
       "file": "etc-2x20-wing.jpg",
@@ -334,9 +336,10 @@
       "inventoryIds": [
         "F03"
       ],
-      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized",
-      "bytes": 26233,
-      "sha256": "470fd417fe358f5d9cb6fe68de4a91101787be3ee0366d26e40c1a0344019f39"
+      "source": "equipment-lab/data/models/birddog.p240.inspection/preview.jpg, copied unchanged",
+      "bytes": 13759,
+      "sha256": "4317f85d730ad52e27e0c57d5c6a7f984ce6765d6fce95dd9068093ce2cd9696",
+      "geometrySourceSha256": "97b2c56070b5b45b6c9436babf38da9a23bd00324fc101f0730fafeac5f96f25"
     },
     {
       "file": "panasonic-pt-dw830.jpg",
@@ -487,9 +490,10 @@
       "inventoryIds": [
         "F04"
       ],
-      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized",
-      "bytes": 32895,
-      "sha256": "bb37702a1319b06eb8c52199f4d6ef1381e396d4934cc42af628366279d2a8b2"
+      "source": "equipment-lab/data/models/ptzoptics.superjoyg1.inspection/preview.jpg, copied unchanged",
+      "bytes": 14266,
+      "sha256": "583c0604b0d0bc10968d8fb5541fe1b23effdcfcfb9a85c5f83eafca6557851c",
+      "geometrySourceSha256": "cd2310196794ba5b17997ec243261d91759692a73ad0d855a27c582f8a3898d2"
     }
   ]
 }
