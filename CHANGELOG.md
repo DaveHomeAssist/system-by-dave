@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Show Control setup from the calling desk
+
+- On Deck’s “Open Setup to add cues” is a button and opens the Setup panel.
+
 ## November 30, 2026. AV by Dave teleprompter reader
 
 - Add a noindex script reader at avbydave.com/teleprompter/. It loads the demo episode, scrolls white text on black with a reading line, and keeps a pasted script in this browser.
