@@ -20,7 +20,7 @@
   function setTheme(value) {
     root.dataset.theme = value;
     theme.textContent = value === 'dark' ? 'Light theme' : 'Dark theme';
-    document.querySelector('meta[name="theme-color"]').content = value === 'dark' ? '#111916' : '#f4f2ed';
+    document.querySelector('meta[name="theme-color"]').content = value === 'dark' ? '#0a0d14' : '#f4f6f8';
   }
 
   function filter() {

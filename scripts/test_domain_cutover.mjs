@@ -446,7 +446,8 @@ try {
     await page.locator('#backupFile').setInputFiles(backup);
     await page.getByRole('heading', { name: 'Transfer complete', exact: true }).waitFor();
     assert.deepEqual(await readValues(page), expected);
-    assert.equal(avStorageKeys.length, 83);
+    assert.equal(avStorageKeys.length, 84);
+    assert.ok(['throwline:stage-scene:v1', 'throwline:stage-scene:v2'].every(key => avStorageKeys.includes(key)), 'Throwline scene v1 and v2 both travel');
     assert.ok(['sbd.infrastructure.draft.v1', 'sbd.infrastructure.layout.v1'].every(key => avStorageKeys.includes(key)), 'Infrastructure drafts and layout travel with its plan');
     assert.ok(['sbd.shop.draft.v1', 'sbd.shop.layout.v1'].every(key => avStorageKeys.includes(key)), 'Shop drafts and layout travel with its plan');
     assert.ok(avStorageKeys.includes('sbd.showControl.draft.v1'));

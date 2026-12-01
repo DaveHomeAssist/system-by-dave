@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Gear panel preview · Ion Workbench</title><meta name="description" content="Test Ion and Universal 2×20 as independent workspace panels."><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f3f1e9">
+<link rel="canonical" href="https://avbydave.com/equipment-lab/viewers/ion/panel-preview.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="panel-host.css"><link rel="stylesheet" href="panel-preview.css"></head>
+<body><a class="skip-link" href="#panels">Skip to panels</a><header><a class="site-home" href="/">Home</a><a class="site-home site-parent" href="/equipment-lab/">Equipment Lab</a><div><span class="eyebrow">ION WORKBENCH / INTEGRATION PREVIEW</span><h1>Gear in your workspace.</h1></div><a href="./">Full workbench ↗</a></header>
+<div class="toolbar"><button id="addIon">+ Ion</button><button id="addIO">+ Ion I/O</button><button id="addSmartFade">+ SmartFade 1248</button><button id="addWing">+ 40 fader wing</button><label>Layout <select id="layout"><option value="split">Side by side</option><option value="stack">Stacked</option><option value="narrow">Narrow panel</option></select></label><label>Palette <select id="palette"><option value="dark">Dark</option><option value="light">Light</option><option value="black">Black</option><option value="white">White</option></select></label><button id="save">Save view</button><button id="restore">Restore saved view</button></div>
+<p class="preview-note">Panel integration preview. AVByDave production is unchanged. Arrange models, select controls, save a view, then reload to test restoration.</p>
+<main id="panels" tabindex="-1" data-layout="split" aria-label="Gear workspace"></main><p id="status" role="status">Add equipment to begin.</p>
+<template id="panelTemplate"><section class="gear-card"><div class="panel-title"><h2></h2><div><button data-action="maximize" aria-label="Maximize panel">Maximize</button><button data-action="close" aria-label="Close panel">×</button></div></div><div class="gear-panel-mount"></div></section></template>
+<script type="module" src="panel-preview.js"></script></body></html>
