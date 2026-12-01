@@ -141,6 +141,11 @@ function verifyData() {
   const index = readJson('data/gear/index.json');
   if (!index || !Array.isArray(index.entries)) return fail('Gear Reference index has no entries array.');
   if (/\bfmp\b|housevideo\.app|freedom mortgage/i.test(JSON.stringify(index))) fail('Public index exposes workspace content.');
+  const page = read('gear-reference.html');
+  if (/\bfmp\b|housevideo\.app|freedom mortgage|fmp-evidence|FMP rig|kept-with-fmp|fmpEvidence|hv-fmp/i.test(page)) {
+    fail('Gear Reference page ships internal strings. Keep that check in this script.');
+  }
+  if (/frame-src\s+https:\/\/housevideo\.app/.test(page)) fail('Gear Reference CSP still allows a housevideo.app frame.');
   const ids = new Set();
   index.entries.forEach((entry) => {
     if (!entry.id || ids.has(entry.id)) fail('Gear Reference index has a missing or duplicate id.');
@@ -177,7 +182,7 @@ function verifyRenderer(registry) {
   // Gear Prep retired into The Shop panels on 2026-10-13 (docs/av-suite-shell.md); its stub redirects there.
   if (!sitemapFor('gear-reference.html').includes(`${originFor('gear-reference.html')}/gear-reference.html`)) fail('Sitemap does not include Gear Reference.');
   const toolCount = registry.tools.filter((tool) => !tool.retired).length;
-  if (!read('index.html').includes(`>${toolCount}</div>`) || !read('tools.html').includes(`hosts ${toolCount} applications and tools`)) {
+  if (!read('index.html').includes(`console brings ${toolCount} tools into a shared workspace`) || !read('tools.html').includes(`hosts ${toolCount} applications and tools`)) {
     fail(`Public AV tool count does not match the registry's ${toolCount} browser tools.`);
   }
 }

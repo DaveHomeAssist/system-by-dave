@@ -6,12 +6,22 @@ The [shared bounded workspace foundation](../docs/av-workspace.md) provides safe
 
 ## Stage 3D architecture
 
+Projctl reuses `three-d-stage.js` as an embedded inspection viewer. Its private
+plot adapter owns the reference model and maps stable drawing lane IDs to the
+current relay slots. `setActivationTargets` registers inert mesh/sprite targets;
+`stage-object-activate` carries version, context and instance ID after a click,
+never after an orbit drag. It conveys no command or geometry edit. The optional
+`inspection-only` attribute adapts camera help, `paused` suppresses hidden-panel
+draws, and `frameObject(..., {fit:'content'})` fits sparse drawings to visible
+geometry. Existing Throwline jobs, optical gates, manipulation and exports are
+unchanged. The local relay packages the same canonical viewer and pinned engine.
+
 - `throwline-scene-state.js` is the shared scene contract and pure geometry boundary. It normalizes imported data, applies named user intents, calculates projector and multi-projector geometry, detects beam obstructions, owns commissioning evidence, and provides named scenario history with undo and redo.
 - `Stage3D.html` owns the no-scroll workspace, controls, readouts, room model, placement and shift guides, persistence, and the mapping from UI events to scene intents.
 - `three-d-stage.js` owns WebGL rendering, runtime context-loss recovery, camera and export plumbing, pointer and keyboard hit-testing, dimension callouts, and PNG capture. Direct manipulation emits `stage-manipulation` intents; it does not calculate throw geometry.
 - `vendor/three/` contains the exact local Three.js `0.184.0` modules needed by the scene and exporters. Refresh them with `npm run vendor:throwline-three` after an intentional version change.
 
-The scene JSON uses schema version 1 and stores locally under `throwline:stage-scene:v1`. Import always normalizes and caps the scene to eight projector units and 24 obstructions.
+The scene JSON uses schema version 2 and stores locally under `throwline:stage-scene:v2`. A scene saved under `throwline:stage-scene:v1` migrates on load and keeps the same throw numbers. Existing v1 links stay landscape. Each unit has a lane letter (A–H), an orientation (`landscape`, `portrait-left`, or `portrait-right`), an optional surface, evidence on the model, lens, position, throw, shift, and orientation, and a fitted lens plus candidates. Portrait throw uses the chip's long axis, which is vertical, and lens-shift axes swap with the roll. A lens may carry a ratio range per chip class; a single min/max range still works. ET-DLE170 keeps its WUXGA 1.71–2.41 range and adds WXGA 1.80–2.54 from the Panasonic spec. The placement solver does not assume a 20–30 ft zone, and it does not raise "Fix before you hang it" until the operator sets both zone limits. P-number aliases require a named scheme. None are registered in the page. One test preset displays its third scheme as Scaler As-Built 3.1. Stage 3D stores the orientation in the scene data. Drawing a portrait raster upright in the 3D view is still pending and is not part of this change.
 
 ## Calculation model
 
@@ -56,7 +66,7 @@ The first Stage 3D visit opens a three-pass Quick Start route through screen siz
 
 ## Verification
 
-Run `npm run verify:throwline`. This checks the embedded catalog, the complete scene-state suite, locally vendored Three.js assets, offline registry, Stage 3D workspace contract, metadata, and release documentation. The current suite contains 47 scene-state tests.
+Run `npm run verify:throwline`. This checks the embedded catalog, the complete scene-state suite, locally vendored Three.js assets, offline registry, Stage 3D workspace contract, metadata, and release documentation. The current suite contains 54 scene-state tests.
 
 Run `npm run test:throwline-browser` for the hard-fail browser release gate. It serves the repository and drives `Stage3D.html` in headless Chrome twice: the WebGL run checks visible Field Verify errors, real blend and stack reporting, a real pointer drag plus keyboard manipulation, dimensioned views, commissioning and handoff downloads, named demonstration undo/redo, a real `WEBGL_lose_context` loss and restoration, promised OBJ/GLB object names (`screen`, `projector_body`, `lens_barrel`, and `cart`), and a service-worker-controlled offline reload; the second run disables WebGL and proves the 2D fallback is visible, populated, redraws from live scene state, and reports identical facts. `npm run probe:throwline-stage` remains available separately; pass `--chrome=`, `--base=`, or `--no-webgl` as needed.
 
