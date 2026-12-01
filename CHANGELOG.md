@@ -1,5 +1,20 @@
 # Changelog
 
+## November 30, 2026. Phone chips keep Home and AV by Dave in view
+
+- On a phone the tool bar still collapses department links behind Tools, and Home and AV by Dave stay beside that button. The LED wall keeps its own bar.
+- Home status chips, the Tools button and the small header and tag chips are at least 44px, stay on one line, and keep a visible focus ring at 320, 360 and 390px wide.
+
+## November 30, 2026. Phone chrome, Field Kit checkout state, and scorecard import
+
+- Teleprompter "Hide controls" and Show Timer Stage View hide the fixed tool bar, so a tap there no longer leaves the page. On a phone the bar is a Tools button instead of a four-link strip.
+- The avbydave.com home header wraps Blog, Console, Throwline and PixelForge so PixelForge is not cut off on a phone.
+- The Field Kit page shows the live $12 Buy link without JavaScript. The AV by Dave tools list marks Field Kit Live. Turning `checkoutOpen` off still closes the button.
+- systembydave.com home and tools send AV and House Video links straight to avbydave.com and housevideo.app.
+- A scorecard file can no longer run script from an imported note, total or lineup position.
+- Form fields on a phone stay at least 16px, so iOS does not zoom the page on focus. Scorecard toolbar buttons are large enough to tap.
+- The Field Kit page paints the open $12 checkout, and the download page says it is checking the link before it says the link is missing. The resume stays visible in print and without JavaScript. A saved theme is applied before the first paint on Equipment Lab, the demos, the blog and Notion Agents. PixelForge no longer greets every visitor by name.
+
 ## November 30, 2026. Input borders meet the 3:1 boundary
 
 - Text fields, including the Lighting search, use a border of at least 3:1 against the field fill in every AV palette. The console’s dark search no longer reads as a black box.

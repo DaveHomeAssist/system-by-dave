@@ -29,7 +29,7 @@
     <script src="../js/av-theme-mode.js"></script>
     <style>
       html, body { margin: 0; background: var(--av-bg); color: var(--av-text); }
-      body { font-family: var(--av-font-ui); line-height: 1.55; overflow-x: hidden; }
+      body { font-family: var(--av-font-ui); line-height: 1.55; overflow-x: hidden; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); padding-bottom: env(safe-area-inset-bottom); }
       *, *::before, *::after { box-sizing: border-box; }
       [hidden] { display: none !important; }
       a { color: var(--av-brand-strong); }
@@ -77,15 +77,15 @@
       <span class="sbd-site-return__current" aria-current="page">Field Kit</span>
     </nav>
     <main id="kit" tabindex="-1">
-      <p class="kit-draft" id="kit-status">Checkout opens soon</p>
+      <p class="kit-draft" id="kit-status" hidden>Checkout opens soon</p>
       <h1>Sync &amp; Signal Field Kit</h1>
       <p class="kit-lede">Four quick references for the moment a picture tears, drops or won't handshake, from a working AV tech. Printable, and sized to read on a phone at the rack.</p>
 
       <div class="kit-buy" id="kit-buy-box">
         <p class="kit-price" id="kit-price">$12<small>Digital download (PDF + web page).</small></p>
-        <button type="button" class="kit-btn" id="kit-buy-disabled" disabled aria-describedby="kit-buy-note">Checkout not open yet</button>
-        <a class="kit-btn" id="kit-buy" href="#" rel="noopener" hidden>Buy the Field Kit</a>
-        <p class="kit-buy-note" id="kit-buy-note">Want it when it's ready? Email <a href="mailto:avbydave@gmail.com?subject=Field%20Kit">avbydave@gmail.com</a>.</p>
+        <button type="button" class="kit-btn" id="kit-buy-disabled" disabled hidden aria-describedby="kit-buy-note">Checkout not open yet</button>
+        <a class="kit-btn" id="kit-buy" href="https://buy.stripe.com/cNifZg4N98oy776fKgdEs00" target="_blank" rel="noopener noreferrer">Buy the Field Kit</a>
+        <p class="kit-buy-note" id="kit-buy-note">Secure checkout by Stripe. Your download link appears right after payment.</p>
       </div>
 
       <ul class="kit-grid" aria-label="What's in the kit">

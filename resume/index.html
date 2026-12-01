@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -495,6 +496,10 @@
     max-width: 760px;
   }
   .resume-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .js .resume-reveal:not(.visible) {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.7s ease, transform 0.7s ease;
@@ -578,9 +583,11 @@
     .map-node.live {
       animation: none !important;
     }
-    .resume-reveal {
+    .resume-reveal,
+    .js .resume-reveal:not(.visible) {
       opacity: 1;
       transform: none;
+      transition: none;
     }
   }
   @media print {
@@ -615,6 +622,12 @@
     .contact-card {
       box-shadow: none;
       break-inside: avoid;
+    }
+    .resume-reveal,
+    .js .resume-reveal:not(.visible) {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
     }
   }
 </style>

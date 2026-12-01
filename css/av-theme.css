@@ -1059,6 +1059,18 @@ html[data-av-theme="light"][data-av-tool="teleprompter"] .format-bar .fb-label {
   }
 }
 
+button:disabled,
+[aria-disabled="true"] { cursor: not-allowed; }
+select { cursor: pointer; }
+
+/* iOS Safari zooms the page when a focused field is under 16px. Coarse pointers
+   only, so a desktop layout can keep a smaller field. 1em keeps a larger field. */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
 /* Route inspector cards must use the active palette, including desktop-only panels. */
 html[data-av-theme] :where(.circuit-node, .device-node, .flow-node, .unit-node) {
   background: var(--av-surface-2);

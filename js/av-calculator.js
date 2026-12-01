@@ -734,6 +734,25 @@
     }
   }
 
+  function markDraftValidity() {
+    let stale = false;
+    fields.forEach(field => {
+      if (field.disabled || field.tagName === 'SELECT' || field.dataset.kind === 'text' || field.dataset.kind === 'url') return;
+      if (field.dataset.optional === 'true' && field.value === '') {
+        field.removeAttribute('aria-invalid');
+        return;
+      }
+      const bad = !field.validity.valid;
+      if (bad) {
+        field.setAttribute('aria-invalid', 'true');
+        stale = true;
+      } else {
+        field.removeAttribute('aria-invalid');
+      }
+    });
+    document.querySelectorAll('.result').forEach(card => card.classList.toggle('is-stale', stale));
+  }
+
   function readFields(event) {
     if (isLedPage && LED_PROFILE_KEYS.includes(event.target.dataset.key)) {
       if (state.ledCatalogId) {
@@ -746,6 +765,7 @@
       }
     }
     if (event.type === 'input') {
+      markDraftValidity();
       if (isLedPage && event.target === els.ledPowerFactor) {
         state.ledPowerFactorEntered = event.target.value !== '' && event.target.validity.valid;
       }
@@ -764,6 +784,7 @@
       return;
     }
     const normalizationMessages = normalizeFields();
+    document.querySelectorAll('.result.is-stale').forEach(card => card.classList.remove('is-stale'));
     if (isLedPage && event.target === els.ledPowerFactor) {
       state.ledPowerFactorEntered = state.ledPowerFactor !== null;
     } else if (isLedPage && state.ledPowerFactor === null) {

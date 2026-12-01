@@ -595,7 +595,7 @@
       grid-template-columns:1fr;
     }
     .timer-panel{
-      min-height:58vh;
+      min-height:42vh;
     }
     .stats{
       grid-template-columns:repeat(2,minmax(0,1fr));
@@ -605,6 +605,13 @@
     .topbar{
       align-items:flex-start;
       flex-direction:column;
+      position:static;
+    }
+    .top-link{
+      display:inline-flex;
+      align-items:center;
+      min-height:44px;
+      padding:0 4px;
     }
     .top-actions{
       width:100%;
@@ -660,7 +667,7 @@
 </noscript>
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="/" aria-label="AV by Dave home">
+    <a class="brand" href="/">
       <span class="brand-mark">AV</span>
       <span class="brand-text">
         <strong>Show Timer</strong>
@@ -674,7 +681,7 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="timer-panel" aria-label="Timer display">
       <div class="timer-inner">
         <div class="timer-meta">
@@ -1208,8 +1215,15 @@
     window.setTimeout(() => element.classList.remove(className), 220);
   }
 
+  function syncOperatorNav() {
+    const root = document.documentElement;
+    if (document.body.classList.contains('stage-view')) root.setAttribute('data-sbd-nav', 'off');
+    else if (root.getAttribute('data-sbd-nav') === 'off') root.removeAttribute('data-sbd-nav');
+  }
+
   function enterStageView() {
     document.body.classList.add('stage-view');
+    syncOperatorNav();
     els.stageBtn.textContent = 'Exit Stage';
     if (document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen().catch(() => {});
@@ -1219,6 +1233,7 @@
 
   function exitStageView() {
     document.body.classList.remove('stage-view');
+    syncOperatorNav();
     els.stageBtn.textContent = 'Stage View';
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
@@ -1278,6 +1293,7 @@
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement && document.body.classList.contains('stage-view')) {
       document.body.classList.remove('stage-view');
+      syncOperatorNav();
       els.stageBtn.textContent = 'Stage View';
     }
   });
