@@ -25,6 +25,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { FIELD_KIT_PAGE, stagedFieldKitPage } from './field_kit_launch.mjs';
+import { stampFavicons } from './favicon_links.mjs';
 import { applyManagedSiteMirrors } from './managed_site_mirrors.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -483,6 +484,7 @@ function stageEngineeringBlog(dir, origin) {
   const output = html
     .replaceAll(oldRoute, blog)
     .replace('<title>Video Engineering Daily | System by Dave</title>', '<title>AV by Dave Blog</title>')
+    .replace('<meta property="og:site_name" content="System by Dave">', '<meta property="og:site_name" content="AV by Dave">')
     .replaceAll('content="Video Engineering Daily"', 'content="AV by Dave Blog"')
     .replace('aria-label="System by Dave home"', 'aria-label="AV by Dave home"')
     .replace('<a href="/demos/" aria-label="AV demos, parent of Video Engineering Daily">Video Engineering</a>', '<a href="/blog/">AV by Dave Blog</a>')
@@ -878,6 +880,7 @@ function stageSite(site, closed, policy, options) {
   writeFile(dir, 'robots.txt', robots(site, origin, options.cutover, hasSitemap, blockedImages));
   writeFile(dir, 'CNAME', `${site.domain}\n`);
   writeFile(dir, '.nojekyll', '');
+  stampFavicons(dir);
   const hashes = {};
   const listing = [];
   const walk = (base, prefix) => {

@@ -28,6 +28,8 @@ Every public System by Dave route must give a visitor five reliable orientation 
 
 ## Responsive and focus behavior
 
+The System homepage, Tools directory and Notion overview link the AV Suite header item directly to avbydave.com. The homepage Products tab and Tools footer link to the console at `/av/`.
+
 The Tools directory keeps search, category selection, and the result count in view while the project list scrolls. A visitor can combine a name or topic with a category, clear either filter, follow a category link, and return to the same results with Back. All project links remain available when JavaScript is disabled. Check the controls and card artwork at phone, desktop, and ultrawide sizes in both themes. A shared search uses the q query parameter and the existing category fragment. The browser keeps unrelated query parameters and saves the theme under sbd-theme.
 
 - At and below 680 px, primary destinations remain directly available; they must not disappear behind a hamburger-only control.
@@ -44,16 +46,29 @@ The Tools directory keeps search, category selection, and the result count in vi
 
 ## Public subject reader
 
-The System homepage and profile use `public-viewport.css` and
+The System homepage, Notion overview and profile use `public-viewport.css` and
 `public-viewport.js`. Authored sections stay available as a normal document
 without JavaScript. Enhancement supplies semantic subject tabs, CSS-column
 content pages, Previous/Next controls, fragment/history routing and focus reveal.
 Phone subject navigation is a bottom rail. Printing expands every subject.
+
+Previous/Next appear only when a subject runs past one page; a one-page subject
+hides the pager and its row. Visibility is settled from fresh layout, two frames
+after a size or subject change, so a subject that fits only without the pager
+always reads as one page. The shell carries `data-settling` meanwhile. The page does not scroll, so scrolling input steps
+through it instead: one wheel or trackpad gesture anywhere in the reader, a swipe
+on the content, or Page Down/Up and the arrow keys outside the tab list and form
+fields each turn one page. Stepping past a subject's last page opens the next
+subject; stepping back from its first page opens the previous subject at its last
+page. Every step is a history entry. Tab-list arrows, Home and End still choose
+subjects.
 
 System marketing preferences use `sbd-theme` and default light. AV uses its
 existing `av-theme-mode.v1` owner and the approved Stage Slate first-use choice.
 The visible controls remain authoritative; layout must not reset either choice.
 
 `npm run test:public-viewport` checks both themes and all content pages at six
-viewport sizes, plus routing, keyboard, find-event, print and no-script behavior.
+viewport sizes, plus routing, keyboard, find-event, print and no-script behavior,
+and on the homepage the hidden pager and wheel, key and history stepping through
+every page of every subject at desktop and phone sizes.
 Browser-chrome Find and physical-device interaction remain separate acceptance.
