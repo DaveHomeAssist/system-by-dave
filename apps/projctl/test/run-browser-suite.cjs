@@ -28,6 +28,7 @@ const browserTests = [
   'monitor-browser.cjs',
   'rig-macs-browser.cjs',
   'monitor-notes-browser.cjs',
+  'edid-browser.cjs',
   'software-checks-browser.cjs',
   'thermal-browser.cjs',
   'feedback-honesty-browser.cjs',
