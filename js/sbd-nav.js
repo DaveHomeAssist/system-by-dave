@@ -272,13 +272,17 @@
       '.sbd-nav .sbd-nav-dept{color:#93a1b3;font:700 10px "SFMono-Regular",Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;padding:0 4px;white-space:nowrap}',
       '.sbd-nav .sbd-nav-sep{width:1px;align-self:stretch;margin:2px 1px;background:rgba(120,132,148,.32)}',
       '.sbd-nav .sbd-nav-step{max-width:150px;overflow:hidden;text-overflow:ellipsis}',
+      '.sbd-nav-bar{display:contents}',
+      '.sbd-nav-primary{display:contents}',
       '.sbd-nav-toggle{display:none}',
       '.sbd-nav-panel{display:contents}',
       'html[data-sbd-nav="off"] .sbd-nav{display:none!important}',
       'html[data-sbd-nav="off"] body.has-sbd-nav{padding-bottom:0!important}',
+      'html[data-av-workspace="led"] .sbd-nav-bar{display:contents!important}',
+      'html[data-av-workspace="led"] .sbd-nav-primary{display:contents!important}',
       'html[data-av-workspace="led"] .sbd-nav-toggle{display:none!important}',
       'html[data-av-workspace="led"] .sbd-nav-panel{display:contents!important}',
-      '@media (max-width:980px){html:not([data-av-workspace="led"]) body.has-sbd-nav{padding-bottom:max(calc(72px + env(safe-area-inset-bottom)),var(--sbd-nav-stack-clearance,0px))}html:not([data-av-workspace="led"]) .sbd-nav{left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;width:max-content;max-width:min(420px,calc(100vw - 20px));max-height:70vh;overflow:auto}html:not([data-av-workspace="led"]) .sbd-nav-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 14px;border:1px solid rgba(120,132,148,.4);border-radius:8px;color:#e9eef5;background:rgba(30,37,47,.85);font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}html:not([data-av-workspace="led"]) .sbd-nav-toggle:focus-visible{outline:2px solid #e08a4f;outline-offset:2px}html:not([data-av-workspace="led"]) .sbd-nav:not(.is-open) .sbd-nav-panel{display:none}html:not([data-av-workspace="led"]) .sbd-nav.is-open .sbd-nav-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:5px}html:not([data-av-workspace="led"]) .sbd-nav a{min-width:0;min-height:44px;padding:7px 9px;justify-content:center;text-align:center;white-space:normal}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-sep{display:none}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-dept{grid-column:1/-1;text-align:center;padding-top:2px}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-step{max-width:none;min-width:0}}',
+      '@media (max-width:980px){html:not([data-av-workspace="led"]) body.has-sbd-nav{padding-bottom:max(calc(72px + env(safe-area-inset-bottom)),var(--sbd-nav-stack-clearance,0px))}html:not([data-av-workspace="led"]) .sbd-nav{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:4px;width:auto;max-width:calc(100vw - 16px);max-height:70vh;overflow:auto}html:not([data-av-workspace="led"]) .sbd-nav-bar{display:flex;flex-wrap:nowrap;align-items:center;gap:4px}html:not([data-av-workspace="led"]) .sbd-nav-primary{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:4px;min-width:0}html:not([data-av-workspace="led"]) .sbd-nav-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:auto;min-height:44px;min-width:44px;padding:8px 12px;border:1px solid rgba(120,132,148,.4);border-radius:8px;color:#e9eef5;background:rgba(30,37,47,.85);font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap}html:not([data-av-workspace="led"]) .sbd-nav-toggle:focus-visible,html:not([data-av-workspace="led"]) .sbd-nav a:focus-visible{outline:2px solid #e08a4f;outline-offset:2px}html:not([data-av-workspace="led"]) .sbd-nav-primary a{min-width:44px;min-height:44px;padding:8px 10px;white-space:nowrap;overflow:visible;flex:0 0 auto}html:not([data-av-workspace="led"]) .sbd-nav:not(.is-open) .sbd-nav-panel{display:none}html:not([data-av-workspace="led"]) .sbd-nav.is-open .sbd-nav-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}html:not([data-av-workspace="led"]) .sbd-nav.is-open .sbd-nav-panel a{min-height:44px;white-space:normal}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-sep{display:none}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-dept{grid-column:1/-1;text-align:center;padding-top:2px}html:not([data-av-workspace="led"]) .sbd-nav .sbd-nav-step{max-width:none;min-width:0}}',
       '@media (prefers-reduced-motion:reduce){.sbd-nav a,.sbd-nav-toggle{transition:none}}',
       '@media print{.sbd-nav{display:none!important}}'
     ].join('');
@@ -286,6 +290,8 @@
     var nav = el('nav', 'sbd-nav');
     nav.setAttribute('data-sbd-nav', 'true');
     nav.setAttribute('aria-label', 'Tool navigation');
+    var bar = el('div', 'sbd-nav-bar');
+    var primary = el('div', 'sbd-nav-primary');
     var toggle = el('button', 'sbd-nav-toggle', 'Tools');
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', 'false');
@@ -293,10 +299,12 @@
     var panel = el('div', 'sbd-nav-panel');
     panel.id = 'sbd-nav-links';
 
-    // Visible text is the accessible name. A longer aria-label that does not
-    // contain that text fails the label-in-name check.
-    panel.appendChild(link('', '/', 'Home'));
-    panel.appendChild(link('', withContext('av/'), 'AV by Dave'));
+    // Home and AV by Dave stay outside the Tools panel. Visible text is the
+    // accessible name. A longer aria-label that does not contain that text
+    // fails the label-in-name check.
+    primary.appendChild(link('', '/', 'Home'));
+    primary.appendChild(link('', withContext('av/'), 'AV by Dave'));
+    bar.appendChild(primary);
 
     var here = locate(route);
     if(here && here.dept.tools.length > 1){
@@ -307,8 +315,9 @@
       var next = here.dept.tools[(here.index + 1) % n];
       panel.appendChild(link('sbd-nav-step', withContext(prev.href), 'Previous: ' + prev.name));
       panel.appendChild(link('sbd-nav-step', withContext(next.href), 'Next: ' + next.name));
+      bar.appendChild(toggle);
     }
-    nav.appendChild(toggle);
+    nav.appendChild(bar);
     nav.appendChild(panel);
     toggle.addEventListener('click', function(){
       var open = nav.classList.toggle('is-open');

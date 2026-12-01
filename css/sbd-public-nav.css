@@ -247,25 +247,30 @@ html[data-sbd-embed="panel"] .sbd-site-header {
 
   .sbd-site-links {
     width: 100%;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
   }
 
   .sbd-site-links a,
   .sbd-section-nav a {
-    min-width: 0;
-    padding: 0 4px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
     font-size: 12px;
-    white-space: normal;
+    white-space: nowrap;
+    overflow: visible;
     text-align: center;
   }
 
   .sbd-section-nav {
     width: calc(100% - 24px);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 
   .sbd-public-nav {
