@@ -3,6 +3,7 @@ import { storageState } from "./storage";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { RenderRecovery } from "./RenderRecovery";
 import "../../shared/av-console/console.css";
 import "../../av-video/src/styles.css";
 import "../../av-video/src/flow.css";

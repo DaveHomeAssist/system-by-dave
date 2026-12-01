@@ -135,6 +135,7 @@
     './equipment-lab/assets/equipment-lab-Viewer.js',
     './equipment-lab/assets/index.css',
     './av/assets/av-suite-Viewer.js',
+    './av/assets/av-suite-_led-native.js',
     './equipment-lab/data/catalog.json',
     './equipment-lab/data/models/cartoni.maxima30.reference/cartoni.maxima30.manifest.json',
     './equipment-lab/data/models/cartoni.maxima30.reference/cartoni.maxima30.definition.json',
@@ -406,7 +407,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261201-pr666',
+    version:'v20261201-pr376',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

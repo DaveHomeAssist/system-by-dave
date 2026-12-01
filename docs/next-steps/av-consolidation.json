@@ -6,7 +6,7 @@
   ],
   "head": "d769f1ee88e1ffa3daaee04af13c73a52e4ae24e",
   "status": "amber",
-  "statusReason": "PR #386 is merged and live at source d769f1e. Source and AV destination publications succeeded; independent Chromium/WebKit live Add checks and the full 66-choice shell probe pass on Dominic. PR #388 compact menus are preserved. Physical/operator acceptance and other AV roadmap decisions remain open.",
+  "statusReason": "PR #386 is merged and live at source d769f1e. Source and AV destination publications succeeded; independent Chromium/WebKit live Add checks and the full 66-choice shell probe pass on Dominic. PR #388 compact menus are preserved. Physical/operator acceptance and other AV roadmap decisions remain open. October 30 source candidate: seven native LED panels are implemented and verified on Dominic, including offline reopen. Merge, deployment and operator acceptance remain open. Source review repair ce0941d keeps expanded LED controls and cabinet inspection reachable; expanded browser regressions pass on Dominic. Source review and all nine required checks passed on exact runtime head 6de14bb49fc9d081fbfa1c1d50dcec688350ec36. Any later record-only head requires its own applicable metadata checks and does not inherit exact-head status.",
   "audioSpeakerStatusParity": {
     "recordedOn": "2026-10-13",
     "baseRevision": "94b1ce79499de92416a5c30357298d619fb74ecb",
@@ -218,7 +218,7 @@
       "type": "logic",
       "sev": "P1",
       "title": "A render error blanks the whole AV console",
-      "detail": "No AV app on avbydave.com has a React error boundary (av-suite, av-audio, av-calculator, av-lighting, av-video, equipment-lab, front-office, infrastructure, show-control, show-ops, the-shop). Each mounts with React 18 createRoot and no fallback, and no page installs a window error or unhandledrejection handler. A render error in any one panel unmounts the whole console and leaves a blank page; the error appears only in that device's developer console. Only apps/fmp-camera-sim (housevideo.app) has a boundary. Containment does not depend on DIAG-1; what the recovery panel offers does.",
+      "detail": "The AV Suite root now has a local render error boundary with a focused recovery screen and explicit manual reload. It preserves saved data and offers a temporary light or dark switch without diagnostic capture or reporting. Candidate verification and delivery are tracked with the pull request. Standalone roots remain uncovered (av-audio, av-calculator, av-lighting, av-video, equipment-lab, front-office, infrastructure, show-control, show-ops, the-shop), so AVC-15 remains open. Those standalone roots mount with React 18 createRoot and no fallback, and no page installs a window error or unhandledrejection handler. A render error in those standalone apps can still leave a blank page; the error appears only in that device's developer console. apps/fmp-camera-sim (housevideo.app) retains its existing boundary. Containment does not depend on DIAG-1; what the recovery panel offers does. October 29 PR376 refresh: main a04c90d integrated; both changelog histories retained. Dominic Node 24.20.0 with Playwright 1.63.0 passed clean install, AV Suite typecheck/build, verify:av and the original browser probe including recovery focus, saved bytes, manual reload and all 66 menu choices. Rebuilt assets match the committed bytes. Tested combined tree 798b916473c7542293fc531c6670354e6ec6473f; this receipt changes only documentation. PR remains draft; CI, deployment and human acceptance are separate.",
       "files": [
         "apps/av-suite/src/main.tsx",
         "apps/equipment-lab/src/main.tsx",
@@ -1839,5 +1839,31 @@
       "runner": "Dominic, Linux, Playwright 1.63 Chromium and WebKit",
       "result": "Live Add flow passes nine sizes in light/dark with reduced motion: all five Front Office choices, group replacement, forward/reverse Tab, Enter, Space, Back, Escape, restored focus, cross-group and empty search, final-choice placement and no page overflow. Focused checks report no console errors or uncaught page errors. Full Chromium shell passes all 66 choices, mixed views/reloads, legacy view/layout bytes, isolated saves and prepared offline use. Source revision and JavaScript/CSS/registry hashes match before and after testing."
     }
+  },
+  "nativeLED20261030": {
+    "decision": "AV-SPECIALIST-01: Dave selected LED Wall Calculator on October30.",
+    "sourceBase": "320f4d31e833bb6753c7b7be65d094ccff5171e9",
+    "scope": "Seven native LED panels reuse the original calculator engine, viewer and storage. Standalone page remains intact. Legacy slot conversion is display-only.",
+    "verification": "Dominic: AV Suite typecheck/build, AV contracts, original72-choice shell probe, native/standalone numerical parity, saved-input reload, preset save, TXT export, legacy layout bytes and phone/desktop/ultrawide root containment pass. Phone profile and 3D preview screenshots inspected. Native viewer loads lazily only for LED; the new chunk is precached. Offline reload into the native pack passes. The standalone cache generation is synchronized.",
+    "limits": "Source candidate only. Merge, deployment, physical output and human acceptance excluded.",
+    "stackedOn": "PR376 at265b9c1; candidate includes current render recovery. Combined typecheck/build, real recovery probe,72 menu choices and dedicated native/offline/handoff checks passed on Dominic.",
+    "reachabilityRepair": {
+      "observedAt": "2026-10-30T22:01:41.516336+00:00",
+      "sourceRevision": "ce0941dc35a466f02362f48e867e56405f76452f",
+      "pullRequest": "https://github.com/DaveHomeAssist/system-by-dave/pull/393",
+      "finding": "Expanded results and cabinet inspection could be clipped or left on a hidden page; root bounds alone missed these failures. Short tiles had insufficient space for controls.",
+      "change": "Page individual result/action/active-field units, bound long readouts, reveal and focus cabinet inspection after panel mounting, correct scoped palette/pseudo-element styling, and offer full-screen expansion with standalone recovery for short tiles.",
+      "verification": "Dominic Node24.20 / Playwright1.63 Chromium: typecheck/build, AV contracts, 72 panel/size/theme cases, four planning modes, cabinet selection, alternating LED/calculator save/reload and denied fullscreen fallback pass. Original seven-panel numerical parity, preset/export/power handoff, legacy bytes and offline reopen pass. Full 72-choice shell and nine-size Add flow in both themes pass. Eleven source/probe/artifact hashes match; phone/short/inspector screenshots reviewed.",
+      "delivery": "Repair ce0941dc35a466f02362f48e867e56405f76452f and follow-up record head 6de14bb49fc9d081fbfa1c1d50dcec688350ec36 were pushed to existing draft PR393 and remote verified. Source review and all nine required checks passed on exact runtime head 6de14bb49fc9d081fbfa1c1d50dcec688350ec36. A later record-only head is runtime-equivalent but must pass its own applicable metadata checks. No merge or deployment.",
+      "limits": "Physical touch, actual browser zoom, assistive technology, human acceptance and production behavior are not established by candidate browser checks."
+    }
+  },
+  "renderRecoveryRefresh20261030": {
+    "sourceBase": "320f4d31e833bb6753c7b7be65d094ccff5171e9",
+    "priorHead": "33740d7a3aaec5f0dc59372bf5464436aa763e34",
+    "finding": "PR API base metadata retained a04c90d while main had advanced. The old head merges cleanly with that old base; merging actual main reproduces changelog and generated-bundle conflicts.",
+    "resolution": "Preserved both changelog histories, merged current source, regenerated AV Suite assets on Dominic.",
+    "verification": "Dominic: clean npm install, AV Suite typecheck/build, AV contracts, real recovery boundary and full 66-choice browser probe pass; current main short-screen Add checks also pass at nine sizes in both themes.",
+    "limits": "PR376 stays draft. No merge, deployment, diagnostic reporting, hardware or human acceptance."
   }
 }

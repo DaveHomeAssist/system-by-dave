@@ -1,5 +1,24 @@
 # Changelog
 
+## October 30, 2026: LED panel control reachability
+
+- Keep result details and cabinet inspection reachable when expanded. Page individual results, actions and active planning fields, and keep the pager outside the content area.
+- Reveal the selected cabinet readout, retain bounded keyboard-accessible result tables and notes, and offer full-screen expansion or the standalone calculator when a console tile is too short for its controls.
+- Add browser regressions for panel clipping, all planning modes, cabinet-selection handoff and alternating LED/calculator saves. Calculation and persistence contracts remain unchanged.
+
+## October 30, 2026: Native LED planning panels
+
+- Expose Profile, Layout, Data, Power, Results, Tools and Preview as native console panels. Reuse the existing calculator engine, cabinet viewer, saved values and profile store. Preserve the standalone page and translate former LED page slots in memory without rewriting saved layout bytes.
+
+## October 30, 2026: Render recovery integration
+
+- Integrate current main into the draft recovery candidate, retain newer workspace menus and both changelog histories, and regenerate AV Suite assets from the combined source.
+
+## 2026-10-28: AV console render recovery
+
+- Contain React render failures at the main AV console root with an accessible recovery screen and manual reload. Saved plans, workspace data and routes are preserved.
+- Verify the real boundary with a deliberately failing child, keyboard focus, theme controls and phone through ultrawide containment. Standalone application roots remain outside this repair; diagnostic capture and reporting remain pending.
+
 ## November 30, 2026. Multiview and On Deck use the bus tally colours
 
 - Multiview program and preview were #e65b4c and #4fb37c. The switcher bus uses the palette danger red and success green, which in the console’s dark theme are #f08d7d and #78c997. On Deck was the ink accent, #f2f0e9. Program and live tiles now use the program red, preview tiles and On Deck use the preview green, and On Hold uses the warning colour.
