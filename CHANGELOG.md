@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Sample show on a first console visit
+
+- A browser with no saved workspace opens on a view named Sample show, with signal flow, multiview and the switcher bus, and a video plan titled Sample show. The empty Workspace view stays on the Rail.
+- Try a demo stays in the console and opens that sample. The intro hides once a panel is opened or the view changes.
+
 ## November 30, 2026. Multiview and On Deck use the bus tally colours
 
 - Multiview program and preview were #e65b4c and #4fb37c. The switcher bus uses the palette danger red and success green, which in the console’s dark theme are #f08d7d and #78c997. On Deck was the ink accent, #f2f0e9. Program and live tiles now use the program red, preview tiles and On Deck use the preview green, and On Hold uses the warning colour.

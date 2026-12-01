@@ -91,6 +91,14 @@ try {
     if (s.wsTop < s.bottom - 1) fail(`${tag} explainer overlaps the workspace (${s.bottom} > ${s.wsTop})`);
     if (s.addHit === false) fail(`${tag} workspace Add panel is covered`);
     if (s.wsH < viewport.height * 0.3) fail(`${tag} workspace squeezed to ${Math.round(s.wsH)}px`);
+    const sample = await page.evaluate(() => ({
+      label: document.querySelector('.console-strip .topic-menu-trigger')?.textContent?.replace(/\s+/g, ' ').trim() || '',
+      panels: document.querySelectorAll('.console-panel').length,
+      plan: localStorage.getItem('sbd.avVideo.v1') || '',
+    }));
+    if (!/Sample show/.test(sample.label)) fail(`${tag} first visit is not labelled Sample show (${sample.label})`);
+    if (sample.panels < 1) fail(`${tag} first visit has no sample panels`);
+    if (!sample.plan.includes('Sample show')) fail(`${tag} sample plan was not loaded`);
     if (errors.length) fail(`${tag} errors: ${errors.join(' | ')}`);
 
     // Keyboard dismiss: focus goes to the workspace, choice survives a reload.
@@ -104,13 +112,16 @@ try {
     await context.close();
   }
 
-  // Following a link also counts as seen.
+  // Try a demo stays in the console, opens the sample, and counts as seen.
   {
     const { context, page } = await open({ width: 390, height: 844 });
     const opener = page.getByRole('button', { name: 'New to AV by Dave?' });
     if (await opener.count()) await opener.click();
     await page.getByRole('link', { name: 'Try a demo' }).click();
-    await page.waitForURL(/systembydave\.com\/demos\//);
+    await page.waitForTimeout(200);
+    if (!page.url().includes('/av/')) fail(`Try a demo left the console for ${page.url()}`);
+    if (await page.locator(INTRO).count()) fail('explainer still shown after Try a demo');
+    if (await page.locator('.console-panel').count() < 1) fail('Try a demo did not leave the sample show open');
     await page.goto(`${BASE}/av/`, { waitUntil: 'load' }); await page.locator('#workspace').waitFor(); await page.waitForTimeout(300);
     if (await page.locator(INTRO).count()) fail('explainer shown again after following Try a demo');
     await context.close();

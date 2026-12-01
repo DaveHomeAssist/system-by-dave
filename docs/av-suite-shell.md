@@ -15,6 +15,12 @@ page. Nothing else in this brief changes: one console, native department
 packs, redirect stubs into `/av/`, and the same saved workspace keys. See
 `docs/domain-sites.md`.
 
+A browser with no saved workspace opens on a view named Sample show (signal
+flow, multiview and the switcher bus) and a video plan titled Sample show.
+Try a demo stays on `/av/` and opens that view. The intro hides once the
+operator opens a panel or switches views. The empty Workspace view remains on
+the Rail and is what a saved workspace still restores.
+
 ## October 29 menu redesign
 
 Dave requested a canvas-first layout and topic selection that enters a submenu.

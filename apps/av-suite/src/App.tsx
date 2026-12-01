@@ -7,7 +7,8 @@ import type { Panel, View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
-import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
+import { sampleDocument, STORE as VIDEO_STORE } from "../../av-video/src/model";
+import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, SAMPLE_VIEW_ID, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
 
 /* AV Suite shell (docs/av-suite-shell.md): one console. Every application is a
    native panel pack mounted here; specialist tools without a pack yet are
@@ -30,6 +31,22 @@ function firstVisit(): boolean {
     for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i) !== INTRO_KEY) return false;
   } catch { /* storage blocked: show it; dismissal then lasts for this visit */ }
   return true;
+}
+/* Captured once, before the sample plan is written, so Strict Mode's second
+   render still treats this load as a first visit. */
+let firstVisitDecision: boolean | undefined;
+function rememberFirstVisit(): boolean {
+  if (firstVisitDecision === undefined) firstVisitDecision = firstVisit();
+  return firstVisitDecision;
+}
+let sampleSeeded = false;
+function seedSamplePlan() {
+  if (!rememberFirstVisit() || sampleSeeded) return;
+  sampleSeeded = true;
+  try {
+    if (localStorage.getItem(VIDEO_STORE)) return;
+    localStorage.setItem(VIDEO_STORE, JSON.stringify({ ...sampleDocument(), title: "Sample show" }));
+  } catch { /* the Sample show view still opens; its panels stay empty */ }
 }
 const PALETTES = ["light", "dark", "white", "black"] as const;
 type Palette = typeof PALETTES[number];
@@ -62,6 +79,8 @@ function embedHref(href: string) {
 }
 
 export function App() {
+  seedSamplePlan();
+  const [showIntro] = useState(rememberFirstVisit);
   const workspace = useRef<ReturnType<typeof useConsoleWorkspace> | null>(null);
   const [status, setStatus] = useState<Status>({ app: "", text: "Ready. Pick an application on the Rail, or add any panel to this view.", error: false });
   const [hosts] = useState<Record<string, PackHost>>(() => Object.fromEntries(PACKS.map(def => [def.id, {
@@ -226,6 +245,12 @@ export function App() {
     try { localStorage.setItem(INTRO_KEY, "dismissed"); } catch { /* dismissed for this visit */ }
     if (moveFocus) requestAnimationFrame(() => document.getElementById("workspace")?.focus());
   }
+  useEffect(() => {
+    if (!intro) return;
+    const signature = `${ws.viewId}:${ws.panels.length}`;
+    if (introBaseline.current === null) { introBaseline.current = signature; return; }
+    if (ws.panels.length > 0 && signature !== introBaseline.current) closeIntro(false);
+  }, [intro, ws.viewId, ws.panels.length]);
   const context = showContext();
   const offer = activePack?.recovery.offer;
   const dirtyApps = packs.filter(pack => pack.dirty).map(pack => pack.label);
