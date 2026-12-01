@@ -4,6 +4,10 @@
 
 - On Deck’s “Open Setup to add cues” is a button and opens the Setup panel.
 
+## December 1, 2026. Engineering Daily probe after the month rollover
+
+- The Engineering Daily browser probe waits up to 3 seconds for today's calendar cell to become visible after pressing Today. From December 1, Today changes the calendar month, which replays the GSAP cell reveal from `visibility:hidden`, so the immediate check failed on CI and blocked every Pages deploy. The page itself was unaffected.
+
 ## November 30, 2026. Teleprompter phone remote
 
 - The Teleprompter remote can run on a phone or tablet on any network. When a relay is set, Remote opens a pairing dialog with a QR code, a six-character check code, Copy link, New code and the existing same-browser window. The phone gets a 256-bit token in the link fragment; the reader and phone join the relay room named by its SHA-256 digest.
