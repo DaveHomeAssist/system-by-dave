@@ -119,7 +119,7 @@ function verifyCounts() {
     return;
   }
   const contracts = new Map([
-    ['index.html', [`>${count}</div>`, `${count} tools · one console · offline`]],
+    ['index.html', [`console brings ${count} tools into a shared workspace`]],
     ['tools.html', [`hosts ${count} applications and tools`]],
     ['README.md', [`contains **${count} browser tools**`]],
     ['av-home/index.html', [`${count} browser tools`]]

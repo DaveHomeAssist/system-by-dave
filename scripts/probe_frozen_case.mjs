@@ -460,12 +460,14 @@ async function stageTwo() {
 
   const upright = THROWS.find(lane => lane.portrait && lane.recorded) || THROWS.find(lane => lane.portrait);
   if (upright) await step('throw-upright', `Enter lane ${upright.lane} as plotted, upright`, async () => {
-    const hasControl = /portrait|rotat/i.test(await page.locator('body').innerText());
+    const hasControl = await page.locator('#orientation').count() > 0;
     await planner.enter(upright, { turned: false, job: `${upright.job} · as plotted` });
+    if (hasControl) { await planner.tab('setup-tab-screen'); await page.locator('#orientation').selectOption('portrait-right'); await pause(200); }
     await planner.tab('setup-tab-placement'); await planner.set('dist', upright.recorded ? feet((upright.recorded[0] + upright.recorded[1]) * 6) : '');
     const got = planner.read(await planner.card(`${upright.job} · as plotted`));
-    const observed = { entered: { width: feet(upright.size.w), height: feet(upright.size.h) }, throw: { closest: got.closest, farthest: got.farthest }, mark: got.mark, verdict: got.verdict, portraitControl: hasControl, onItsSide: { closest: feet(plannedThrows[upright.lane]?.closest ?? upright.ratio[0] * upright.basis), farthest: feet(plannedThrows[upright.lane]?.farthest ?? upright.ratio[1] * upright.basis) } };
-    if (!hasControl && Math.abs(toInches(got.closest) - upright.ratio[0] * upright.basis) > 6) finding('FC-F5', `Throwline has no portrait mounting. Entered as plotted (${feet(upright.size.w)} wide by ${feet(upright.size.h)} high), lane ${upright.lane} reads ${got.closest} to ${got.farthest}${upright.recorded ? ` and calls the recorded ${upright.recorded[0]}–${upright.recorded[1]} ft "${got.verdict}"` : ''}. It reads ${observed.onItsSide.closest} to ${observed.onItsSide.farthest} only when the picture is entered on its side.`);
+    const observed = { entered: { width: feet(upright.size.w), height: feet(upright.size.h), mounting: hasControl ? 'portrait-right' : 'none' }, throw: { closest: got.closest, farthest: got.farthest }, mark: got.mark, verdict: got.verdict, portraitControl: hasControl, onItsSide: { closest: feet(plannedThrows[upright.lane]?.closest ?? upright.ratio[0] * upright.basis), farthest: feet(plannedThrows[upright.lane]?.farthest ?? upright.ratio[1] * upright.basis) } };
+    if (hasControl) ensure(Math.abs(toInches(got.closest) - upright.ratio[0] * upright.basis) <= 0.3 && Math.abs(toInches(got.farthest) - upright.ratio[1] * upright.basis) <= 0.3, `lane ${upright.lane} entered upright with portrait mounting should throw ${observed.onItsSide.closest} to ${observed.onItsSide.farthest}; the planner says ${got.closest} to ${got.farthest}`, observed);
+    else if (Math.abs(toInches(got.closest) - upright.ratio[0] * upright.basis) > 6) finding('FC-F5', `Throwline has no portrait mounting. Entered as plotted (${feet(upright.size.w)} wide by ${feet(upright.size.h)} high), lane ${upright.lane} reads ${got.closest} to ${got.farthest}${upright.recorded ? ` and calls the recorded ${upright.recorded[0]}–${upright.recorded[1]} ft "${got.verdict}"` : ''}. It reads ${observed.onItsSide.closest} to ${observed.onItsSide.farthest} only when the picture is entered on its side.`);
     return observed;
   }, { scrolls: true, detail: 'Two of the four lanes are portrait. This is what the planner says when one is entered the way it is drawn.' });
 

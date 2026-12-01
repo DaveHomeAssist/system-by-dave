@@ -34,7 +34,7 @@ async function painted() {
  await page.waitForFunction(() => { const el=document.querySelector('.lab-canvas'); return el && el.clientWidth > 0 && el.clientHeight > 0 && el.dataset.renderSize === `${el.clientWidth}x${el.clientHeight}`; });
  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
-async function bounds(label) {const dimensions=await page.evaluate(()=>({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,sh:document.documentElement.scrollHeight,ch:document.documentElement.clientHeight}));assert(dimensions.sw<=dimensions.cw+1&&dimensions.sh<=dimensions.ch+1,`${label}: ${JSON.stringify(dimensions)}`);results.push({label,...dimensions});}
+async function bounds(label, allowVertical=false) {const dimensions=await page.evaluate(()=>({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,sh:document.documentElement.scrollHeight,ch:document.documentElement.clientHeight}));assert(dimensions.sw<=dimensions.cw+1,`${label}: ${JSON.stringify(dimensions)}`);if(!allowVertical)assert(dimensions.sh<=dimensions.ch+1,`${label}: ${JSON.stringify(dimensions)}`);results.push({label,...dimensions});}
 // A page that does not scroll can still hide its panel: before this check the phone switcher filled a phone held sideways
 // (844x390) and the page column ran past a 320px screen, and every viewport check passed. `usable` asserts what an operator
 // needs: the page frame and its controls are on screen, the switcher is a bar, each open panel has a body, and a model
@@ -174,24 +174,42 @@ try {
  await page.getByLabel('Find equipment').fill('PT-RZ970');await page.locator('.lab-card').click();await ready(PACKAGES[3]);assert.equal(await page.locator('.lab-state-buttons').count(),0);assert.equal(new URL(page.url()).searchParams.has('state'),false);
  await page.getByLabel('Find equipment').fill('PT-DW830');await page.locator('.lab-card').click();await ready(PACKAGES[2]);await page.locator('.lab-canvas[data-state=closed]').waitFor();
  await page.getByLabel('Find equipment').fill('Cartoni');await page.locator('.lab-card').click();await ready(PACKAGES[0]);assert.equal(await page.locator('.lab-control option').count(),10);assert.equal(new URL(page.url()).searchParams.get('component'),'head.tiltDrag');
+ // A deep link scrolls that card into the library list. Entries without a native model show their preview and a new-tab button.
+ for(const id of ['I01','R01','C03','N15']) {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(`${base}/equipment-lab/?equipment=${id}`);
+  await page.waitForFunction(expected=>{const node=document.querySelector('.lab-card[aria-pressed=true]');const list=node&&node.closest('.lab-list');if(!node||!list||!node.textContent.includes(expected))return false;const card=node.getBoundingClientRect(),box=list.getBoundingClientRect();return card.height>20&&card.top>=box.top-2&&card.bottom<=box.bottom+2;},id);
+  if(id==='I01'){await page.locator('.lab-preview img').waitFor();assert.match(await page.locator('.lab-preview img').getAttribute('src'),/ion-classic\.jpg$/);await page.getByRole('link',{name:/Opens in a new tab/}).waitFor();}
+  if(id==='C03')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/camera-rig\.jpg$/);
+  if(id==='R01')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/r01-ursa-body\.jpg$/);
+  if(id==='N15')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/nnc-tl60\.jpg$/);
+ }
  // The bare route is the splash library; deep links keep opening the workspace.
  await page.setViewportSize({width:1440,height:900});await page.goto(base+'/equipment-lab/');await page.locator('.lab-splash').waitFor();
  assert.equal(await page.locator('.splash-card').count(),ENTRIES);assert.equal(await page.locator('.lab-canvas').count(),0);
  const tabCounts=await page.locator('.splash-tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.count)));assert.equal(tabCounts[0],ENTRIES);assert.equal(tabCounts.slice(1).reduce((sum,count)=>sum+count,0),ENTRIES);
-  const previews=await page.locator('.splash-window img').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.getAttribute('src')))]);assert.equal(previews.length,34);
+ const previews=await page.locator('.splash-window img').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.getAttribute('src')))]);assert.equal(previews.length,42);
  for(const src of previews) assert.equal((await page.request.get(new URL(src,base).href)).status(),200,src);
  assert.equal(await page.locator('.splash-grid .splash-window.pending').count(),0);
+ assert.equal(await page.locator('.splash-card').filter({hasText:'C03'}).locator('img').getAttribute('src'), '/equipment-lab/previews/camera-rig.jpg');
  await page.getByLabel('Find equipment').fill('Panasonic');assert.equal(await page.locator('.splash-card').count(),3);
  await page.getByLabel('Find equipment').fill('Generic Panasonic');assert.equal(await page.locator('.splash-card').count(),1);await page.locator('.splash-card').click();await page.locator('.splash-sheet').getByText('Generic context model.',{exact:false}).waitFor();await page.getByLabel('Find equipment').fill('');
  for(const theme of ['light','dark']) {
   if(await page.locator('html').getAttribute('data-av-theme')!==theme) await page.getByRole('button',{name:theme==='dark'?'Dark mode':'Light mode',exact:true}).click();
-  for(const [width,height] of [[1440,900],[680,900],[375,812],[844,390],[320,256],[3840,1080]]) {
-   await page.setViewportSize({width,height});await bounds(`splash ${theme} ${width}x${height}`);
+  for(const [width,height] of [[1440,900],[680,900],[390,844],[375,812],[844,390],[320,256],[3840,1080]]) {
+   await page.setViewportSize({width,height});
+   const phoneSplash=width<=696;
+   await bounds(`splash ${theme} ${width}x${height}`, phoneSplash);
    const clipped=await page.locator('.splash-card').evaluateAll(nodes=>nodes.some(node=>node.scrollHeight>node.clientHeight+1||node.scrollWidth>node.clientWidth+1));assert.equal(clipped,false,`Splash cards must fit at ${theme} ${width}x${height}`);
-   if(out&&[1440,375,3840].includes(width))await page.screenshot({path:join(out,`splash-${width}-${theme}.png`)});
+   if(phoneSplash){
+    const scroll=await page.evaluate(()=>{const list=document.querySelector('.splash-results');const style=getComputedStyle(list);return {nested:list.scrollHeight>list.clientHeight+8&&(style.overflowY==='auto'||style.overflowY==='scroll'),pageScrolls:document.documentElement.scrollHeight>document.documentElement.clientHeight+40};});
+    assert.equal(scroll.nested,false,`splash results nest a scroller at ${width}x${height}`);
+    assert.equal(scroll.pageScrolls,true,`splash page should scroll at ${width}x${height}`);
+   }
+   if(out&&[1440,375,390,3840].includes(width))await page.screenshot({path:join(out,`splash-${width}-${theme}.png`)});
   }
  }
- await page.setViewportSize({width:375,height:812});await page.locator('.splash-card').filter({hasText:'SM58'}).click();await page.locator('.splash-sheet[role=dialog]').waitFor();await bounds('splash phone sheet');
+ await page.setViewportSize({width:375,height:812});await page.locator('.splash-card').filter({hasText:'SM58'}).click();await page.locator('.splash-sheet[role=dialog]').waitFor();await bounds('splash phone sheet', true);
  await page.keyboard.press('Escape');assert.equal(await page.locator('.splash-sheet').count(),0);
  for(const pack of PACKAGES) {
   await page.setViewportSize({width:1440,height:900});await page.goto(base+'/equipment-lab/');await page.locator('.lab-splash').waitFor();await page.getByLabel('Find equipment').fill(pack.find);await page.locator('.splash-card').click();

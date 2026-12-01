@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fujinon 66 + Cartoni 30 · Equipment Lab</title>
+  <meta name="description" content="Explore a Fujinon DigiPower 66 box lens and Cartoni Maxima 30 fluid head in 3D, with a generic Panasonic body. Identify controls and practise balance concepts.">
+  <meta name="theme-color" content="#f4f2eb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f4f2eb">
+<link rel="canonical" href="https://avbydave.com/equipment-lab/viewers/ion/camera/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#scene">Skip to camera model</a>
+  <header class="app-header">
+    <a class="site-home" href="/">Home</a><a class="site-home site-parent" href="/equipment-lab/">Equipment Lab</a><a class="brand" href="../"><span class="brand-icon">i</span><span>EQUIPMENT LAB<small>SYSTEM BY DAVE</small></span></a>
+    <label class="equipment-menu"><span class="sr-only">Equipment</span><select id="equipment"><option value="camera" selected>Fujinon + Cartoni</option><option value="ion">Ion + 2×20 wing</option><option value="smartfade">SmartFade 1248</option></select></label>
+    <nav class="tabs" aria-label="Workbench pages"><button data-tab="explore" aria-pressed="true">Explore</button><button data-tab="balance" aria-pressed="false">Balance</button><button data-tab="backfocus" aria-pressed="false">Back focus</button><button data-tab="sources" aria-pressed="false">Sources</button></nav>
+    <button id="theme" class="icon-button" aria-label="Switch to dark theme" title="Switch theme">◐</button>
+  </header>
+  <main class="workspace">
+    <section class="viewer" aria-label="Camera rig model">
+      <div class="viewer-heading"><div><span class="eyebrow">BROADCAST CAMERA / 3D EXPLORER</span><h1>DigiPower <em>66</em><span> + </span>Maxima <em>30</em></h1></div><span class="generic-badge">Panasonic body · generic</span></div>
+      <div class="model-tools">
+        <div class="segmented" aria-label="Visible assembly"><button data-scope="rig" aria-pressed="true">Full rig</button><button data-scope="lens" aria-pressed="false">Lens</button><button data-scope="head" aria-pressed="false">Fluid head</button></div>
+        <label class="view-select"><span class="sr-only">Camera view</span><select id="view"><option value="overview">Overview</option><option value="lens">Lens profile</option><option value="head">Head overview</option><option value="lensRear">Lens rear controls</option><option value="headFront">Head front controls</option><option value="headFrontRight">Pan lock side</option><option value="headRear">Counterbalance / rear</option><option value="headSide">Head side controls</option><option value="front">Lens front</option><option value="side">Side profile</option><option value="top">Top</option><option value="body">Generic body</option></select></label>
+      </div>
+      <div id="scene" tabindex="-1" tabindex="0" role="img" aria-label="Interactive 3D camera rig. Drag to rotate, scroll or pinch to zoom. Use the control selector for keyboard access.">
+        <div id="loading">Preparing camera rig…</div>
+        <div id="fallback" hidden><h2>Control guide available</h2><p>The 3D renderer is unavailable. Choose any control from the inspector to read its purpose, procedure and source.</p><button id="retry">Retry 3D</button></div>
+        <div id="focusMarker" aria-hidden="true"><span></span><strong></strong></div>
+      </div>
+      <div class="selection-strip"><div><span class="selection-dot"></span><strong id="selectionName">DigiPower 66 box lens</strong><small id="selectionAssembly">LENS</small></div><button id="locate">Locate ↗</button></div>
+      <div class="navigation-strip"><span>Drag to orbit · pinch to zoom · click a control</span><div><button id="left" aria-label="Rotate view left">↶</button><button id="right" aria-label="Rotate view right">↷</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetView">Reset view</button><button id="fullscreen" aria-label="Enter fullscreen">⛶</button></div></div>
+      <div class="model-note"><span>Authored reference model · geometry approximate</span><span id="renderStatus">Local practice only</span></div>
+    </section>
+    <aside class="inspector" aria-label="Equipment inspector">
+      <section id="explorePanel" class="inspector-panel">
+        <span class="eyebrow">CONTROL INSPECTOR</span>
+        <label class="field-label" for="controlSearch">Find a component</label><input id="controlSearch" type="search" placeholder="Back focus, counterbalance, locks…" autocomplete="off">
+        <label class="sr-only" for="controlSelect">Select a component</label><select id="controlSelect"></select><p id="controlStatus" class="fine" role="status" hidden></p><p id="referenceNotice" class="fine" role="status" hidden></p><p id="searchStatus" class="muted small" role="status"></p>
+        <div class="component-title"><span id="controlNumber" class="control-number"></span><h2 id="controlTitle">DigiPower 66 box lens</h2></div>
+        <p id="purpose"></p><div class="action-copy"><span class="eyebrow">AT THE CAMERA</span><p id="action"></p></div>
+        <p id="controlNote" class="callout" hidden></p>
+        <div id="controlPractice"></div>
+        <button id="showRelated" class="primary-button">Back-focus walkthrough ↗</button>
+        <details class="evidence"><summary>Evidence & model accuracy</summary><p id="controlEvidence"></p><a id="controlSource" target="_blank" rel="noopener">Manufacturer reference ↗</a></details>
+        <div class="quick-controls"><span class="eyebrow">THE TWO CIRCLED CONTROLS</span><button data-select="head.tiltDrag">4 · Tilt drag <span>Left circle ↗</span></button><button data-select="head.panLock">11 · Pan lock <span>Right circle ↗</span></button></div>
+      </section>
+      <section id="balancePanel" class="inspector-panel" hidden>
+        <span class="eyebrow">BALANCE PRACTICE</span><h2>Position. Spring. Feel.</h2><p class="intro-copy">Build the full payload first. With the camera supported, balance near level, set counterbalance, then add drag.</p>
+        <div class="balance-state" aria-live="polite"><span id="balanceDot"></span><div><strong id="balanceTitle">Balanced example</strong><p id="balanceMessage">Release at a tilt to see it hold.</p></div></div>
+        <div class="range-field"><label for="plate"><span>1 · Fore / aft position</span><output id="plateOut">Centered</output></label><input id="plate" type="range" min="-60" max="60" value="0"><div class="range-ends"><span>Forward / nose heavy</span><span>Rearward / tail heavy</span></div></div>
+        <div class="range-field"><label for="counterbalance"><span>2 · Counterbalance</span><output id="counterbalanceOut">Matched</output></label><input id="counterbalance" type="range" min="0" max="100" value="50"><div class="range-ends"><span>Less spring</span><span>More spring</span></div></div>
+        <div class="range-field"><label for="tiltDrag"><span>3 · Tilt drag</span><output id="tiltDragOut">Low</output></label><input id="tiltDrag" type="range" min="0" max="100" value="0"></div>
+        <div class="range-field"><label for="tilt"><span>Supported tilt angle</span><output id="tiltOut">25°</output></label><input id="tilt" type="range" min="-55" max="55" value="25"></div>
+        <div class="button-row"><button id="release" class="primary-button">Release support</button><button id="resetBalance">Reset</button></div>
+        <div class="example-presets"><button data-example="low">Too little spring</button><button data-example="high">Too much spring</button><button data-example="matched">Matched</button></div>
+        <details class="evidence"><summary>Real-rig setup order</summary><ol><li>Level and secure the support. Fit the complete payload and dress its cables.</li><li>Engage horizontal and pan locks for mounting. Set tilt drag and counterbalance to zero.</li><li>Support the camera, release horizontal lock and adjust the captured plate near level. Secure the slide.</li><li>Adjust counterbalance until upward and downward tilts hold. Fine-tune plate position if needed.</li><li>Release the pan lock and add operating drag.</li></ol><a href="https://www.cartoni.com/wp-content/uploads/ProductDocuments/FluidHeads/Cartoni_FluidHeads_HM3100_Maxima30_UserManual.pdf#page=8" target="_blank" rel="noopener">Cartoni setup procedure ↗</a></details>
+        <p class="fine">Relative practice settings and qualitative motion. They are not real knob numbers or a capacity calculation. Keep a hand on the real camera throughout adjustment.</p>
+      </section>
+      <section id="backfocusPanel" class="inspector-panel" hidden>
+        <span class="eyebrow">FUJINON / FLANGE FOCUS</span><h2>Find the F.f controls.</h2><p class="intro-copy">The inner adjuster and outer lock sit low on the rear-side strip, below the extender.</p>
+        <div id="steps" class="step-dots" aria-label="Back-focus steps"></div>
+        <span id="stepCount" class="eyebrow"></span><h3 id="stepTitle"></h3><p id="stepText"></p>
+        <div class="button-row"><button id="previousStep">Back</button><button id="nextStep" class="primary-button">Next step →</button></div>
+        <div class="practice-box"><span class="eyebrow">CONTROL LOCATION PRACTICE</span><button id="ffLock">Unlock F.f</button><div class="range-field"><label for="ff"><span>F.f inner adjuster</span><output id="ffOut">Locked</output></label><input id="ff" type="range" min="-50" max="50" value="0" disabled></div><p class="fine">Turns the illustrated control only. Image focus is not simulated.</p></div>
+        <details class="evidence"><summary>Exact model vs related procedure</summary><p>The XA66 leaflet confirms the knob names and locations. The operating sequence here is a related-family reference from the XA77 manual; an exact XA66 operating manual was not located.</p><a href="https://optavideo.com/images/pdf/Fileofitems1C/XA66x9.3BESM_Leaflet_2006.08_03.pdf" target="_blank" rel="noopener">XA66 control drawing ↗</a><a href="https://asset.fujifilm.com/global/files/2021-09/f152d99c8a566aebb115a42a36f14ba4/XA77x95BESM.pdf#page=20" target="_blank" rel="noopener">Related XA77 instructions ↗</a></details>
+      </section>
+      <section id="sourcesPanel" class="inspector-panel" hidden>
+        <span class="eyebrow">REFERENCE & SCOPE</span><h2>Know what is modeled.</h2>
+        <dl class="scope-list"><dt>Fujinon DigiPower 66</dt><dd>XA66 family geometry and rear-side control arrangement. Exact photographed suffix unconfirmed.</dd><dt>Cartoni Maxima 30</dt><dd>HM3100 controls mapped to the manufacturer manual. Geometry and placement are approximate.</dd><dt>Panasonic camera</dt><dd>Generic body, viewfinder and support. No model-specific switches or connectors are assigned.</dd><dt>Balance demonstration</dt><dd>Qualitative behavior with relative settings. Payload, center of gravity and real capacity remain unmeasured.</dd></dl>
+        <h3>Cartoni reference package</h3><p id="referenceStatus" class="fine" role="status" aria-live="polite">Preparing the Cartoni reference…</p><button id="reloadReference">Reload reference</button>
+        <div class="source-links"><a href="assets/cartoni.maxima30.reference/cartoni.maxima30.inspection.glb" download>Download Cartoni GLB</a><a href="assets/cartoni.maxima30.reference/cartoni.maxima30.definition.json" download>Semantic definition</a><a href="assets/cartoni.maxima30.reference/checklist.html">Completed reference checklist</a></div>
+        <div id="sourceLinks" class="source-links"></div>
+        <h3>Built from your explorer pattern</h3><p>Rotate, select, locate and inspect. Uses the same local Three.js runtime as Ion Workbench.</p><div class="source-links"><a href="https://nononsensephilly.com/gear/" target="_blank" rel="noopener">No Nonsense gear library ↗</a><a href="../">Ion Workbench ↗</a></div>
+        <p class="fine">Independent authored geometry. Manufacturer names identify equipment; no endorsement is implied. No hardware connection or live control is implemented.</p>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
