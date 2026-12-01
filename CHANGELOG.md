@@ -19,6 +19,10 @@
 - The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.
 - The avbydave.com homepage Privacy link is at least 44px wide.
 
+## November 30, 2026. Throwline Stage 3D link bar on wide screens
+
+- On screens 961px and wider, the Stage 3D link bar keeps System by Dave, Planner and AV Suite together at the left with the offline status at the right, instead of spreading them across the full width. Phones and short screens are unchanged.
+
 ## November 30, 2026. Shared site favicons
 
 - Publish `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png` at the root of systembydave.com and the staged avbydave.com site. The artwork is the existing AV by Dave mark (`av-home/favicon.svg`).
