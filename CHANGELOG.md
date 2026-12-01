@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Honest console offline status
+
+- The console footer reports offline readiness only after a service worker controls the page, and says whether this browser will keep saved shows.
+- Install appears when the browser offers it. Export, the application’s existing show file, sits beside Menu.
+
 ## November 30, 2026. Multiview and On Deck use the bus tally colours
 
 - Multiview program and preview were #e65b4c and #4fb37c. The switcher bus uses the palette danger red and success green, which in the console’s dark theme are #f08d7d and #78c997. On Deck was the ink accent, #f2f0e9. Program and live tiles now use the program red, preview tiles and On Deck use the preview green, and On Hold uses the warning colour.

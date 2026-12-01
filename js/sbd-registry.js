@@ -406,7 +406,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261201-pr666',
+    version:'v20261201-pr665',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
