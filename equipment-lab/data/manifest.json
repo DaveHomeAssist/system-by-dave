@@ -4,8 +4,8 @@
   "catalog": "catalog.json",
   "files": {
     "catalog.json": {
-      "bytes": 44877,
-      "sha256": "a9b1d1cab4d737b9a071f07e2361473cf3947a53404a2dd7222c41135d3ee291"
+      "bytes": 45644,
+      "sha256": "e99239f930b8cb0ba6a89c2a3d78eeafcd1a62677523fa5383c64631c32a7ef0"
     },
     "models/barco.udm4k22.inspection/README.md": {
       "bytes": 4207,
@@ -546,6 +546,106 @@
     "models/etc.smartfade1248.inspection/preview.jpg": {
       "bytes": 24181,
       "sha256": "59cac94bbccc64c8e45545a134be6e1cc0ac612d703b7d1be71191bfc423c484"
+    },
+    "models/fmp.camerarig.inspection/evidence/front.png": {
+      "bytes": 83424,
+      "sha256": "57cbf611f9f9fe393e1b97f31e53b41876c39b05b4e6f20e3250aef161cbe417"
+    },
+    "models/fmp.camerarig.inspection/evidence/geometry.json": {
+      "bytes": 14247,
+      "sha256": "132f1dad478b5673340c25e4b8cfae0a8be06b91cf05d346f8128c977360d782"
+    },
+    "models/fmp.camerarig.inspection/evidence/gltf-validation.json": {
+      "bytes": 95166,
+      "sha256": "9695a35601b891e9414e15c0f5db7a613a9a641b20859a1c32a1b856f84aeb26"
+    },
+    "models/fmp.camerarig.inspection/evidence/overview-dark.png": {
+      "bytes": 154784,
+      "sha256": "226b64ebc29294e1e066d755592dac046ba3145411c763c0c17b013ea68e9458"
+    },
+    "models/fmp.camerarig.inspection/evidence/rear.png": {
+      "bytes": 101897,
+      "sha256": "ad10879d5de690171564d8b7768f3dddf584884128977f46fcb2a160a26befb4"
+    },
+    "models/fmp.camerarig.inspection/evidence/roundtrip.json": {
+      "bytes": 354,
+      "sha256": "a0d8023aa2116c73ceb469eac9c398d77129ab949e857ac764cb9bf9ac738f2a"
+    },
+    "models/fmp.camerarig.inspection/evidence/side.png": {
+      "bytes": 92437,
+      "sha256": "c398bae41dad1d29924ec75a861b27294b9c53d93f71874a287822063ea05253"
+    },
+    "models/fmp.camerarig.inspection/evidence/top.png": {
+      "bytes": 48195,
+      "sha256": "90c13899576a927bbe312d838d9f61afed99431cf95748d4096234296d5f3b8a"
+    },
+    "models/fmp.camerarig.inspection/fmp.camerarig.definition.json": {
+      "bytes": 1244688,
+      "sha256": "106d15190f9b8a340c05778689a9b11c0a470f0d167679d1aedfd07fe6b660bd"
+    },
+    "models/fmp.camerarig.inspection/fmp.camerarig.inspection.glb": {
+      "bytes": 11634836,
+      "sha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    "models/fmp.camerarig.inspection/fmp.camerarig.manifest.json": {
+      "bytes": 3516,
+      "sha256": "fc372fee4047af94986f0d6c704c505635d4a555e271fcefea927eb373241be2"
+    },
+    "models/fmp.camerarig.inspection/preview.jpg": {
+      "bytes": 13193,
+      "sha256": "4a758339b8c4d34776b652d514efff06b493f500bbdc16c537cbc145e030587b"
+    },
+    "models/fmp.camerarig.inspection/previews/R01.jpg": {
+      "bytes": 24830,
+      "sha256": "d60b1256667b8e79385db9b32692483b9abfaae443d0e62668516a7989f407fd"
+    },
+    "models/fmp.camerarig.inspection/previews/R02.jpg": {
+      "bytes": 25296,
+      "sha256": "81e07a566da495c53904db36766dcea987d80a83331caf8375789ae5c5138481"
+    },
+    "models/fmp.camerarig.inspection/previews/R03.jpg": {
+      "bytes": 19895,
+      "sha256": "833019d03278eb1a07558356ec6fbd99632a96bfa5d8735082bb24ef44ba2314"
+    },
+    "models/fmp.camerarig.inspection/previews/R04.jpg": {
+      "bytes": 27795,
+      "sha256": "82453bcd74b7b404a114bb323799960dc332fd3ce56452e194a0ad0c56a97988"
+    },
+    "models/fmp.camerarig.inspection/previews/R05.jpg": {
+      "bytes": 13991,
+      "sha256": "d5d41567167bd445ed7cbb3256d6955ec21d5f7d1c5aefdd01039835a3e88202"
+    },
+    "models/fmp.camerarig.inspection/previews/R06.jpg": {
+      "bytes": 31772,
+      "sha256": "34b6775cdff4e6e0594cb9cd28e86c626bb6bd0fc70ac46bc01fdecd78135e70"
+    },
+    "models/fmp.camerarig.inspection/previews/R07.jpg": {
+      "bytes": 16185,
+      "sha256": "6b85061e88bdb52ec1799933cf6eb9d38fc801a4cd154bba461583beed00547b"
+    },
+    "models/fmp.camerarig.inspection/previews/R08.jpg": {
+      "bytes": 33003,
+      "sha256": "0f32e509aa661293149f692823517aa1ff95fa254c9e358e7d048eca85638484"
+    },
+    "models/fmp.camerarig.inspection/previews/R09.jpg": {
+      "bytes": 34705,
+      "sha256": "b90667eefb2fb3d30373e9d38bbcd71a5ea7ec140086add6d372f8617ced1538"
+    },
+    "models/fmp.camerarig.inspection/previews/R10.jpg": {
+      "bytes": 26883,
+      "sha256": "e130a3e0de49b86abcf3af3d269322e283264a34c7f3a4de54e87664858aba3c"
+    },
+    "models/fmp.camerarig.inspection/previews/R11.jpg": {
+      "bytes": 30295,
+      "sha256": "9ba9d105dbe6af01accc63f968e8066408dbcfdfdfdb339bdd77bd37a364c4da"
+    },
+    "models/fmp.camerarig.inspection/previews/R12.jpg": {
+      "bytes": 32199,
+      "sha256": "1a1823d2f32b23ba830acaee0afc29fd30b5967ab9f9a5e25f7b5ea31aa6289a"
+    },
+    "models/fmp.camerarig.inspection/previews/R13.jpg": {
+      "bytes": 14080,
+      "sha256": "0b821117f77b52b00005303740117f055da1194bce43bd005f4a4e2f9bc74cb3"
     },
     "models/fujinon.xa66.inspection/evidence/front.png": {
       "bytes": 73006,

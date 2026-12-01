@@ -742,8 +742,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -766,8 +767,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -790,8 +792,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -814,8 +817,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -838,8 +842,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -862,8 +867,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -886,8 +892,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -910,8 +917,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -934,8 +942,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -958,8 +967,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -982,8 +992,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -1006,8 +1017,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {
@@ -1030,8 +1042,9 @@
         "state": "pinned source"
       },
       "representation": {
-        "kind": "procedural",
-        "access": "existing-viewer"
+        "kind": "glb",
+        "base": "models/fmp.camerarig.inspection/",
+        "manifest": "fmp.camerarig.manifest.json"
       }
     },
     {

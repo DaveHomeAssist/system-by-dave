@@ -187,6 +187,9 @@
     './equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.manifest.json',
     './equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.definition.json',
     './equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.inspection.glb',
+    './equipment-lab/data/models/fmp.camerarig.inspection/fmp.camerarig.manifest.json',
+    './equipment-lab/data/models/fmp.camerarig.inspection/fmp.camerarig.definition.json',
+    './equipment-lab/data/models/fmp.camerarig.inspection/fmp.camerarig.inspection.glb',
     './av-suite-worker.js',
     './js/sbd-registry.js',
     './js/av-suite-context.js',
@@ -445,7 +448,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261201-pr678',
+    version:'v20261201-pr680',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

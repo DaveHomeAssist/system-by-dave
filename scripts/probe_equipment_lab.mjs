@@ -179,19 +179,18 @@ try {
   await page.setViewportSize({width:1440,height:900});
   await page.goto(`${base}/equipment-lab/?equipment=${id}`);
   await page.waitForFunction(expected=>{const node=document.querySelector('.lab-card[aria-pressed=true]');const list=node&&node.closest('.lab-list');if(!node||!list||!node.textContent.includes(expected))return false;const card=node.getBoundingClientRect(),box=list.getBoundingClientRect();return card.height>20&&card.top>=box.top-2&&card.bottom<=box.bottom+2;},id);
-  // I01 (ETC Ion) and C03 (camera body) open native models since the camera rig and console packages landed.
-  if(id==='I01'||id==='C03'){await page.locator('.lab-canvas[data-ready=true]').waitFor();assert.equal(await page.locator('.lab-preview img').count(),0);}
-  if(id==='R01'){await page.locator('.lab-preview img').waitFor();assert.match(await page.locator('.lab-preview img').getAttribute('src'),/r01-ursa-body\.jpg$/);await page.getByRole('link',{name:/Opens in a new tab/}).waitFor();}
+  // I01 (ETC Ion), R01 (URSA body) and C03 (camera body) open native models since the camera rig and console packages landed.
+  if(id==='I01'||id==='R01'||id==='C03'){await page.locator('.lab-canvas[data-ready=true]').waitFor();assert.equal(await page.locator('.lab-preview img').count(),0);}
   if(id==='N15')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/nnc-tl60\.jpg$/);
  }
  // The bare route is the splash library; deep links keep opening the workspace.
  await page.setViewportSize({width:1440,height:900});await page.goto(base+'/equipment-lab/');await page.locator('.lab-splash').waitFor();
  assert.equal(await page.locator('.splash-card').count(),ENTRIES);assert.equal(await page.locator('.lab-canvas').count(),0);
  const tabCounts=await page.locator('.splash-tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.count)));assert.equal(tabCounts[0],ENTRIES);assert.equal(tabCounts.slice(1).reduce((sum,count)=>sum+count,0),ENTRIES);
- const previews=await page.locator('.splash-window img').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.getAttribute('src')))]);assert.equal(previews.length,42);
+  const previews=await page.locator('.splash-window img').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.getAttribute('src')))]);assert.equal(previews.length,46);
  for(const src of previews) assert.equal((await page.request.get(new URL(src,base).href)).status(),200,src);
  assert.equal(await page.locator('.splash-grid .splash-window.pending').count(),0);
- assert.equal(await page.locator('.splash-card').filter({hasText:'C03'}).locator('img').getAttribute('src'), '/equipment-lab/previews/camera-rig.jpg');
+ assert.equal(await page.locator('.splash-card').filter({hasText:'C03'}).locator('img').getAttribute('src'), '/equipment-lab/previews/generic-camera-body.jpg');
  await page.getByLabel('Find equipment').fill('Panasonic');assert.equal(await page.locator('.splash-card').count(),3);
  await page.getByLabel('Find equipment').fill('Generic Panasonic');assert.equal(await page.locator('.splash-card').count(),1);await page.locator('.splash-card').click();await page.locator('.splash-sheet').getByText('Generic context model.',{exact:false}).waitFor();await page.getByLabel('Find equipment').fill('');
  for(const theme of ['light','dark']) {
@@ -218,5 +217,30 @@ try {
   const noGL=await browser.newContext({viewport:{width:375,height:812}});await noGL.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(/^webgl/.test(type))return null;return get.call(this,type,...args);};});const fallback=await noGL.newPage();await fallback.goto(`${base}/equipment-lab/?equipment=${pack.id}`);await fallback.locator('.console-quick').getByRole('button',{name:'Inspect',exact:true}).click();await fallback.getByText('WebGL is unavailable.',{exact:false}).waitFor();assert.equal(await fallback.locator('.lab-control option').count(),pack.controls);await noGL.close();
   for(const type of ['missing','corrupt','schema','other']) {const ctx=await browser.newContext();await ctx.route(`**/${pack.manifest}`,route=> type==='missing'?route.fulfill({status:404,body:''}):route.fulfill({json:type==='schema'?{schema:'unknown'}:{schema:'equipment.reference.manifest.v1',revision:'1.0.0',assetId:type==='other'?'X00':pack.id,files:{}}}));const p=await ctx.newPage();await p.goto(`${base}/equipment-lab/?equipment=${pack.id}`);await p.locator('.lab-error').waitFor();assert.equal(await p.locator('.lab-control option').count(),pack.controls);await ctx.close();}
  }
+ // R01–R13 share one rig. Opening another row must not fetch the GLB again, and a part lights its whole row.
+ await page.setViewportSize({width:1440,height:900});
+ const rigGlb=[];
+ const countRig=request=>{if(request.url().includes('fmp.camerarig.inspection.glb'))rigGlb.push(request.url());};
+ page.on('request',countRig);
+ await page.goto(`${base}/equipment-lab/?equipment=R01`);
+ await page.locator('.lab-canvas[data-ready=true][data-controls="112"][data-textures="105"][data-selected="body"][data-highlight="45"]').waitFor({timeout:60000});
+ assert.equal(await page.locator('.lab-view-buttons button').count(),5);
+ assert.equal(rigGlb.length,1,'the rig loads once');
+ await page.locator('.lab-control select').selectOption('handle');
+ assert.equal(await page.locator('.lab-canvas').getAttribute('data-selected'),'handle');
+ assert.equal(await page.locator('.lab-canvas').getAttribute('data-highlight'),'45');
+ assert.equal(new URL(page.url()).searchParams.get('equipment'),'R01');
+ await page.locator('.lab-control select').selectOption('tripod');
+ await page.locator('.lab-canvas[data-selected="tripod"][data-highlight="1"]').waitFor();
+ assert.equal(new URL(page.url()).searchParams.get('equipment'),'R07');
+ assert.equal(rigGlb.length,1,'changing row reuses the loaded rig');
+ await page.getByLabel('Find equipment').fill('LA16');assert.equal(await page.locator('.lab-card').count(),1);await page.locator('.lab-card').click();
+ await page.locator('.lab-canvas[data-ready=true][data-selected="lens-barrel"][data-highlight="12"]').waitFor();
+ assert.equal(new URL(page.url()).searchParams.get('equipment'),'R02');
+ assert.equal(rigGlb.length,1);
+ await page.goto(`${base}/equipment-lab/?equipment=R01&component=not.a.part`);
+ await page.locator('.lab-canvas[data-ready=true][data-selected="body"][data-highlight="45"]').waitFor({timeout:60000});
+ await page.getByRole('alert').getByText('Unknown part link.',{exact:false}).waitFor();
+ page.removeListener('request',countRig);
  assert.deepEqual(errors,[]);assert.equal(losses,PACKAGES.length,'each package loses its context once, on purpose');console.log(JSON.stringify({result:'pass',entries:ENTRIES,packages:Object.fromEntries(PACKAGES.map(pack=>[pack.id,{controls:pack.controls,textures:pack.textures,views:pack.views,...(pack.states?{states:pack.states.length,jointNodes:pack.joints,steps:pack.steps}:{})}])),nativePanels:4,splashCards:ENTRIES,splashPreviews:previews.length,viewportChecks:results.length,panelChecks,fallback:true,contextLoss:losses,failureCases:4*PACKAGES.length,errors,base}));if(out)await writeFile(join(out,'results.json'),JSON.stringify({result:'pass',results,errors,base},null,2));
 }finally{await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));}

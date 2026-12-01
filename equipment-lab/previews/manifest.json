@@ -24,6 +24,26 @@
       "geometrySourceSha256": "9583dc58786b7dd54442822b1b34b269aa5b2224dcb23ce1fa5b558b712744ba"
     },
     {
+      "file": "camera-fiber-converter.jpg",
+      "inventoryIds": [
+        "R04"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R04.jpg, copied unchanged",
+      "bytes": 27795,
+      "sha256": "82453bcd74b7b404a114bb323799960dc332fd3ce56452e194a0ad0c56a97988",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    {
+      "file": "camera-plate.jpg",
+      "inventoryIds": [
+        "R12"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R12.jpg, copied unchanged",
+      "bytes": 32199,
+      "sha256": "1a1823d2f32b23ba830acaee0afc29fd30b5967ab9f9a5e25f7b5ea31aa6289a",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    {
       "file": "camera-rig.jpg",
       "inventoryIds": [],
       "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage; no longer used by C03-C07, which have their own package previews",
@@ -92,9 +112,19 @@
     {
       "file": "fmp-rig.jpg",
       "inventoryIds": [],
-      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized Host crops of this plate are the per-entry R01\u2013R13 previews.",
+      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized; no longer used by R01-R13, which have their own package previews",
       "bytes": 38155,
       "sha256": "3676fd83638a984bf003115b7552f0a7c6e325b296d10922ece8a13797e01455"
+    },
+    {
+      "file": "focus-demand.jpg",
+      "inventoryIds": [
+        "R10"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R10.jpg, copied unchanged",
+      "bytes": 26883,
+      "sha256": "e130a3e0de49b86abcf3af3d269322e283264a34c7f3a4de54e87664858aba3c",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
       "file": "fujinon-digipower66.jpg",
@@ -102,6 +132,26 @@
       "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage; no longer used by C01, which has its own package preview",
       "bytes": 22168,
       "sha256": "13aaa2825a47e8dae6ef0119d90880770be097364545fdc34ed10160c652ab08"
+    },
+    {
+      "file": "fujinon-fmm-x1.jpg",
+      "inventoryIds": [
+        "R08"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R08.jpg, copied unchanged",
+      "bytes": 33003,
+      "sha256": "0f32e509aa661293149f692823517aa1ff95fa254c9e358e7d048eca85638484",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    {
+      "file": "fujinon-la16x8brm.jpg",
+      "inventoryIds": [
+        "R02"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R02.jpg, copied unchanged",
+      "bytes": 25296,
+      "sha256": "81e07a566da495c53904db36766dcea987d80a83331caf8375789ae5c5138481",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
       "file": "fujinon-xa66.jpg",
@@ -362,121 +412,14 @@
       "geometrySourceSha256": "0c139dd9d72c73f55f86631b188e2e9c513d73423df7d7d1a053cc030d4a8006"
     },
     {
-      "file": "r01-ursa-body.jpg",
-      "inventoryIds": [
-        "R01"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 18412,
-      "sha256": "00f1ebd273a5a4fc6768aa07072bd7a657fac000399bc13aaf1d7d7baa61ece6"
-    },
-    {
-      "file": "r02-lens.jpg",
-      "inventoryIds": [
-        "R02"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 8299,
-      "sha256": "e142f79473845201eb6d5d977cca8e1d44d6b47d0a5e8f9386d3de6181e38b25"
-    },
-    {
-      "file": "r03-viewfinder.jpg",
-      "inventoryIds": [
-        "R03"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 11488,
-      "sha256": "5f94ec5faf1a64c96803d9870019e0c445f5921f008a8c963a915d7e42a6bec9"
-    },
-    {
-      "file": "r04-camera-fiber.jpg",
-      "inventoryIds": [
-        "R04"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 11700,
-      "sha256": "e13f972c121aa4662e710559d214aa22cfba285cf689efbed7029d90b3c11105"
-    },
-    {
-      "file": "r05-studio-fiber.jpg",
-      "inventoryIds": [
-        "R05"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 12650,
-      "sha256": "2645d620e981c0cf17d14783bd34d8fa35b05f308829a1364b8043f5f3355d81"
-    },
-    {
-      "file": "r06-head.jpg",
-      "inventoryIds": [
-        "R06"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 19657,
-      "sha256": "471570caca9e7643f47e826c9d0bc833da37db1a9a0e254a6ecc417eddb110f9"
-    },
-    {
-      "file": "r07-tripod.jpg",
-      "inventoryIds": [
-        "R07"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 12155,
-      "sha256": "c965815bb1fb14147a6fc453959a9e634174ea494f604946cf83d5179f5ab670"
-    },
-    {
-      "file": "r08-focus-module.jpg",
-      "inventoryIds": [
-        "R08"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 8444,
-      "sha256": "a14235c74936dbf7d0a1cad26fac7cb4ddda8a910e02473a7b3880b6df94f23a"
-    },
-    {
-      "file": "r09-zoom-demand.jpg",
-      "inventoryIds": [
-        "R09"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 6386,
-      "sha256": "b0ad95380696ea4ad2825945885ad4751aab2e95533e711a51d07b49539f8421"
-    },
-    {
-      "file": "r10-focus-grip.jpg",
-      "inventoryIds": [
-        "R10"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 9064,
-      "sha256": "eba6f6cb61332c86675867e2e22cf60b31499de1ea57352ffe3e3255fd36edf4"
-    },
-    {
-      "file": "r11-pan-bars.jpg",
+      "file": "rig-pan-bars.jpg",
       "inventoryIds": [
         "R11"
       ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 14986,
-      "sha256": "7bbbd88b0959da5767b6f3cca38bc90123a4676bf50ddf8eaeb0f17d01acb1b1"
-    },
-    {
-      "file": "r12-camera-plate.jpg",
-      "inventoryIds": [
-        "R12"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 21037,
-      "sha256": "61ccc1ff395a373b975be1d08de275f0dba2e9935d0b021e8754ca6db9a681ce"
-    },
-    {
-      "file": "r13-spreader.jpg",
-      "inventoryIds": [
-        "R13"
-      ],
-      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
-      "bytes": 8999,
-      "sha256": "c85a81a9242bea43aa3f26940a08044ecb1bc0f69f75778d0a66cda03733d528"
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R11.jpg, copied unchanged",
+      "bytes": 30295,
+      "sha256": "9ba9d105dbe6af01accc63f968e8066408dbcfdfdfdb339bdd77bd37a364c4da",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
       "file": "smartfade-1248.jpg",
@@ -484,6 +427,16 @@
       "source": "Ion Workbench SmartFade 1248 viewer capture, cropped to the stage; no longer used by I03, which has its own package preview",
       "bytes": 62733,
       "sha256": "c046d18bafacbbdec2d53cc58031978f0a4f9042a003a3abd046cea935294d1c"
+    },
+    {
+      "file": "studio-fiber-converter.jpg",
+      "inventoryIds": [
+        "R05"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R05.jpg, copied unchanged",
+      "bytes": 13991,
+      "sha256": "d5d41567167bd445ed7cbb3256d6955ec21d5f7d1c5aefdd01039835a3e88202",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
       "file": "superjoy-g1.jpg",
@@ -494,6 +447,66 @@
       "bytes": 14266,
       "sha256": "583c0604b0d0bc10968d8fb5541fe1b23effdcfcfb9a85c5f83eafca6557851c",
       "geometrySourceSha256": "cd2310196794ba5b17997ec243261d91759692a73ad0d855a27c582f8a3898d2"
+    },
+    {
+      "file": "tripod-spreader.jpg",
+      "inventoryIds": [
+        "R13"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R13.jpg, copied unchanged",
+      "bytes": 14080,
+      "sha256": "0b821117f77b52b00005303740117f055da1194bce43bd005f4a4e2f9bc74cb3",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    {
+      "file": "ursa-broadcast-g2.jpg",
+      "inventoryIds": [
+        "R01"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R01.jpg, copied unchanged",
+      "bytes": 24830,
+      "sha256": "d60b1256667b8e79385db9b32692483b9abfaae443d0e62668516a7989f407fd",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    {
+      "file": "ursa-studio-viewfinder-g2.jpg",
+      "inventoryIds": [
+        "R03"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R03.jpg, copied unchanged",
+      "bytes": 19895,
+      "sha256": "833019d03278eb1a07558356ec6fbd99632a96bfa5d8735082bb24ef44ba2314",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    {
+      "file": "vinten-pan-head.jpg",
+      "inventoryIds": [
+        "R06"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R06.jpg, copied unchanged",
+      "bytes": 31772,
+      "sha256": "34b6775cdff4e6e0594cb9cd28e86c626bb6bd0fc70ac46bc01fdecd78135e70",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    {
+      "file": "vinten-tripod.jpg",
+      "inventoryIds": [
+        "R07"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R07.jpg, copied unchanged",
+      "bytes": 16185,
+      "sha256": "6b85061e88bdb52ec1799933cf6eb9d38fc801a4cd154bba461583beed00547b",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    {
+      "file": "zoom-demand.jpg",
+      "inventoryIds": [
+        "R09"
+      ],
+      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R09.jpg, copied unchanged",
+      "bytes": 34705,
+      "sha256": "b90667eefb2fb3d30373e9d38bbcd71a5ea7ec140086add6d372f8617ced1538",
+      "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     }
   ]
 }
