@@ -1,6 +1,9 @@
 <!doctype html>
 <html data-av-workspace="stage" lang="en">
 <head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Throwline Stage 3D is an offline-capable spatial workspace for projector placement, throw geometry, field verification, room planning, and model export.">
@@ -24,7 +27,6 @@
 <meta name="twitter:image" content="https://systembydave.com/img/throwline-og.jpg">
 <meta name="twitter:image:alt" content="Two large-venue projectors casting measured light cones across a 3D stage toward a projection screen">
 <title>Throwline Stage 3D · Spatial workspace</title>
-<link rel="icon" href="../svg/system_by_dave_logo_rust.svg" type="image/svg+xml">
 <script>(()=>{try{if(localStorage.getItem('throwline:theme:v1')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('themeColor').content='#15181d';}}catch{}})();</script>
 <!-- Inside an AV Suite console panel (?sbdEmbed=panel) the page marks itself embedded; its header is the tool's own workspace navigation. -->
 <script>if(window.parent!==window&&new URLSearchParams(window.location.search).get("sbdEmbed")==="panel")document.documentElement.setAttribute("data-sbd-embed","panel");</script>
@@ -435,6 +437,7 @@ html[data-av-workspace=stage] .mobile-dock{grid-area:dock;position:static;displa
 html[data-av-workspace=stage] .mobile-dock button{min-height:44px;font-size:11px;padding:4px}
 html[data-av-workspace=stage] .workspace-links{grid-area:links;display:flex;align-items:center;justify-content:space-around;gap:4px;min-height:44px;border-top:1px solid var(--line);background:var(--case)}
 html[data-av-workspace=stage] .workspace-links a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:11px;padding:4px}
+@media (min-width:961px){html[data-av-workspace=stage]:not([data-workspace-short=true]) .workspace-links{justify-content:flex-start;gap:0 16px;padding-inline:12px}html[data-av-workspace=stage]:not([data-workspace-short=true]) .workspace-links .av-offline-status{margin-left:auto;padding-inline:4px}}
 html[data-av-workspace=stage][data-workspace-shape=stack] .app{grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(var(--av-preview-min),1.2fr) minmax(0,1fr) 44px 44px;grid-template-areas:"header" "stage" "controls" "dock" "links"}
 html[data-av-workspace=stage][data-workspace-shape=stack] .header-actions button{padding-inline:4px}
 html[data-av-workspace=stage][data-workspace-shape=stack] .field-verify-toggle{font-size:9px}
@@ -525,7 +528,7 @@ html[data-av-workspace] body{margin:0;padding:var(--av-safe-top) var(--av-safe-r
 <!-- AV workspace styles:end -->
 <!-- AV workspace runtime:start -->
 <script>
-window.AVWorkspaceVersion="v20261122-chooser-bar";
+window.AVWorkspaceVersion="v20261201-pr666";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -1033,7 +1036,7 @@ const offlineBadge = document.getElementById('offlineBadge');
 const offlineStatusTitle = document.getElementById('offlineStatusTitle');
 const offlineStatusDetail = document.getElementById('offlineStatusDetail');
 const ONBOARDING_STORAGE_KEY = 'throwline:stage-onboarding:v1';
-const OFFLINE_CACHE_VERSION = 'v20261122-chooser-bar';
+const OFFLINE_CACHE_VERSION = 'v20261201-pr666';
 const WORKFLOW_STAGES = ['setup','place','room','deliver'];
 const workflowTabs = [...document.querySelectorAll('[data-workflow-tab]')];
 const workflowPanels = [...document.querySelectorAll('[data-workflow-panel]')];
@@ -1302,7 +1305,7 @@ function resolveStageTransfer(){
   // Position, room, and catalog identity round-trip through job-sheet links (px, tx, rw, rd, rh; projector/lens/profile).
   const catalog = validIds ? {projector:projectorId,lens:lensId,profile:profile?.optical_profile_id||''} : undefined;
   const room = {clearance:boundedLength('clr',1,0,10),width:length('rw',undefined),depth:length('rd',undefined),height:length('rh',undefined)};
-  const base = {w:screenWidth,bottom:boundedLength('bottom',4,0,100),ar:screenAspect,basisW:basisWidth,basisScale:basisWidth/screenWidth,rasterAr:rasterAspect,lh:boundedLength('lh',6,0,100),dist:boundedLength('dist',22,1,300),x:boundedLength('px',0,-100,100),targetX:boundedLength('tx',0,-100,100),linkUnit,shift,shiftSource,tolerance:bounded('tolPct',5,0,15),body:catalogBody||paramBody,room,catalog};
+  const base = {w:screenWidth,bottom:boundedLength('bottom',4,0,100),ar:screenAspect,basisW:basisWidth,basisScale:basisWidth/screenWidth,rasterAr:rasterAspect,lh:boundedLength('lh',6,0,100),dist:boundedLength('dist',22,1,300),x:boundedLength('px',0,-100,100),targetX:boundedLength('tx',0,-100,100),linkUnit,shift,shiftSource,tolerance:bounded('tolPct',5,0,15),body:catalogBody||paramBody,room,catalog,orientation:['landscape','portrait-left','portrait-right'].includes(params.get('ori'))?params.get('ori'):'landscape',lane:params.get('lane')||''};
   const ratio = number('ratio',NaN), stamp = params.get('stamp') || '';
   if (requestedMode === 'field_verified' && hasIds && (!STAGE_CATALOG.ok || !validIds)) return {...base,mode:'blocked',wide:NaN,tele:NaN,allowed:false,label:'Invalid field transfer',reason:'CAN’T CALCULATE YET · this link names a projector and lens that don’t match a known pair.',profile:null};
   if (requestedMode === 'field_verified') {
@@ -1405,6 +1408,7 @@ let sceneState = SceneState.createSceneState({
   basisW:STAGE_TRANSFER.basisW,rasterAr:STAGE_TRANSFER.rasterAr,
   wide:STAGE_TRANSFER.wide,tele:STAGE_TRANSFER.tele,lh:STAGE_TRANSFER.lh,
   dist:STAGE_TRANSFER.dist,x:STAGE_TRANSFER.x,targetX:STAGE_TRANSFER.targetX,catalog:STAGE_TRANSFER.catalog,mode:STAGE_TRANSFER.mode,allowed:STAGE_TRANSFER.allowed,
+  orientation:STAGE_TRANSFER.orientation,lane:STAGE_TRANSFER.lane,
   label:STAGE_TRANSFER.label,reason:STAGE_TRANSFER.reason,shift:STAGE_TRANSFER.shift,verification:STAGE_TRANSFER.verification,tolerance:STAGE_TRANSFER.tolerance,
   body:STAGE_TRANSFER.body,room:STAGE_TRANSFER.room
 });
@@ -1454,7 +1458,7 @@ function syncFlatState(){
   document.documentElement.dataset.calculationMode=state.mode;
   stageCalculationGate.textContent=state.gateReason;
   const provenanceShort={manual:'Manual',verified_image_width:'Maker',field_verified:'Field'}[state.mode]||'Blocked';
-  document.getElementById('flightUnit').textContent=`${projector.label} · ${provenanceShort}`;
+  document.getElementById('flightUnit').textContent=`${SceneState.formatUnitCaption(projector, SceneState.SHOW_RIG_ALIAS_SCHEMES)} · ${provenanceShort}`;
   document.getElementById('flightProvenance').textContent=provenanceShort;
   document.getElementById('flightScreen').textContent=`${fmt(state.w)} screen`;
   document.getElementById('flightSet').textContent=`${fmt(state.dist)} set`;
@@ -1548,7 +1552,7 @@ function readout(geometry,w,h,pstate){
   const spill=geometry.coverage.maxEdgeVariance;
   els('fSpill').textContent=spill<0.02?'none':`${fmt(spill)} off at the widest edge`;
   els('fSpill').style.color=spill>0.02?'var(--safety)':'var(--dim)';
-  els('fRatio').textContent = (state.dist/state.basisW).toFixed(3) + ':1';
+  els('fRatio').textContent = (geometry.image && geometry.image.requiredRatio ? geometry.image.requiredRatio : state.dist/state.basisW).toFixed(3) + ':1';
   const shiftPct = geometry.image.shiftPercent, shiftH = geometry.image.horizontalShiftPercent;
   const signed=value=>(value>=0?'+':'')+value.toFixed(1)+'%';
   const shiftText=`${signed(shiftPct)} V${Math.abs(shiftH)>=0.05?` · ${signed(shiftH)} H`:''}`;
@@ -1565,7 +1569,7 @@ function readout(geometry,w,h,pstate){
   els('fLens').textContent = lensName.split('·')[0].trim();
   els('fHeight').textContent = fmt(state.lh);
   els('adjustSummary').textContent = `${fmt(state.w)} screen · ${fmt(state.dist)} set`;
-  els('sceneSummary').textContent = `${pstate.label}. ${geometry.provenance.label}. Set mark ${fmt(d)}. ${lensName}. Image ${fmt(iw)} by ${fmt(ih)}; screen ${fmt(sw)} by ${fmt(sh)}. ${spill<0.02?'No edge variance.':`${fmt(spill)} maximum spill or missing coverage.`} Optical height ${fmt(state.lh)}. Required ratio ${(state.dist/state.basisW).toFixed(3)} to one. Shift ${shiftPct>=0?'plus ':'minus '}${Math.abs(shiftPct).toFixed(1)} percent.${combinedExceeded?' Up-and-sideways shift together is past what the lens allows.':''}`;
+  els('sceneSummary').textContent = `${pstate.label}. ${geometry.provenance.label}. Set mark ${fmt(d)}. ${lensName}. Image ${fmt(iw)} by ${fmt(ih)}; screen ${fmt(sw)} by ${fmt(sh)}. ${spill<0.02?'No edge variance.':`${fmt(spill)} maximum spill or missing coverage.`} Optical height ${fmt(state.lh)}. Required ratio ${(geometry.image && geometry.image.requiredRatio ? geometry.image.requiredRatio : state.dist/state.basisW).toFixed(3)} to one. Shift ${shiftPct>=0?'plus ':'minus '}${Math.abs(shiftPct).toFixed(1)} percent.${combinedExceeded?' Up-and-sideways shift together is past what the lens allows.':''}`;
 }
 
 /* ---------- controls ---------- */
@@ -1621,7 +1625,7 @@ function updateWorkspaceFacts(geometry){
 const UNIT_PROVENANCE_SHORT={manual:'Manual',verified_image_width:'Maker',field_verified:'Field'};
 function renderUnitStrip(){
   unitStrip.replaceChildren(...sceneState.projectors.map((item,index)=>{
-    const button=document.createElement('button');button.type='button';button.textContent=`${item.label||`Unit ${index+1}`} · ${UNIT_PROVENANCE_SHORT[item.provenance.mode]||'Blocked'}`;
+    const button=document.createElement('button');button.type='button';button.textContent=`${SceneState.formatUnitCaption(item, SceneState.SHOW_RIG_ALIAS_SCHEMES)} · ${UNIT_PROVENANCE_SHORT[item.provenance.mode]||'Blocked'}`;
     button.setAttribute('aria-pressed',String(item.id===sceneState.activeProjectorId));
     button.addEventListener('click',()=>applySceneIntent({type:'select-projector',projectorId:item.id},{announceText:`${button.textContent} selected`}));return button;
   }));
@@ -1668,7 +1672,7 @@ function syncCommissioningSummary(){
   }else{
     const statusLabel={current:'Current',partially_stale:'Partly stale',stale:'Stale',superseded:'Superseded'}[record.status]||record.status;
     const stale=Object.values(record.validity).filter(item=>item.status==='stale').length;
-    title.textContent=`${statusLabel} · ${projector.label}`;
+    title.textContent=`${statusLabel} · ${SceneState.formatUnitCaption(projector, SceneState.SHOW_RIG_ALIAS_SCHEMES)}`;
     detail.textContent=`${record.verifiedBy} · ${new Date(record.verifiedAt).toLocaleString()} · throw ${fmt(record.delta.throwDistance)} delta · image ${fmt(record.delta.imageWidth)} delta${stale?` · ${stale} of ${SceneState.COMMISSIONING_FIELDS.length} checks need review`:''}.`;
   }
   summary.replaceChildren(title,detail);
@@ -1831,7 +1835,7 @@ function buildJobSheet(){
   const link=sceneLinkFor();
   const set=(id,text)=>{els(id).textContent=text;};
   const list=(id,items,empty)=>{els(id).replaceChildren(...(items.length?items:[empty]).map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));};
-  set('jsUnit',`${projector.label||'Unit A'} · ${state.label}`);
+  set('jsUnit',`${SceneState.formatUnitCaption(projector, SceneState.SHOW_RIG_ALIAS_SCHEMES)} · ${state.label}`);
   set('jsDate',new Date().toLocaleString());
   set('jsStatus',`${projector.provenance.label} · ${projector.provenance.reason}`);
   set('jsHeadline',verdict.label);
@@ -1859,7 +1863,7 @@ function buildJobSheet(){
   const commissioning=els('jsCommissioning');
   commissioning.replaceChildren(...(records.length?records.map(({projector:item,record})=>{
     const article=document.createElement('article');article.className='commissioning-summary';
-    const title=document.createElement('strong');title.textContent=`${item.label} · ${record.status.replaceAll('_',' ')}`;
+    const title=document.createElement('strong');title.textContent=`${SceneState.formatUnitCaption(item, SceneState.SHOW_RIG_ALIAS_SCHEMES)} · ${record.status.replaceAll('_',' ')}`;
     const detail=document.createElement('span');detail.textContent=`${record.verifiedBy} · ${new Date(record.verifiedAt).toLocaleString()} · throw ${fmt(record.measured.throwDistance)} (${fmt(record.delta.throwDistance)} delta) · image ${fmt(record.measured.imageWidth)} (${fmt(record.delta.imageWidth)} delta) · lens ${fmt(record.measured.lensHeight)} · projector ${sideFmt(record.measured.horizontalOffset)} · image ${sideFmt(record.measured.targetOffset)}.`;
     article.append(title,detail);return article;
   }):[(()=>{const p=document.createElement('p');p.textContent='No commissioning records saved.';return p;})()]));
@@ -1867,19 +1871,19 @@ function buildJobSheet(){
   set('jsUnits',displayUnit==='m'?'All measurements in metres.':'All measurements in feet and inches.');
   const linkNode=els('jobSheetLink');linkNode.href=link;linkNode.textContent=link;
   try{const qr=qrcode(0,'M');qr.addData(link);qr.make();els('jobSheetQr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true});}catch(error){els('jobSheetQr').textContent='QR code unavailable · use the link below.';}
-  set('jsLinkNote',`Scan to open this scene on a phone. The link carries ${projector.label||'this unit'}${sceneState.projectors.length>1?' only; the other units are not included':''}.`);
+  set('jsLinkNote',`Scan to open this scene on a phone. The link carries ${SceneState.formatUnitCaption(projector, SceneState.SHOW_RIG_ALIAS_SCHEMES)}${sceneState.projectors.length>1?' only; the other units are not included':''}.`);
 }
 function openJobSheet(){buildJobSheet();if(typeof jobSheetDialog.showModal==='function')jobSheetDialog.showModal();else jobSheetDialog.setAttribute('open','');announce('Job sheet ready to print');}
 els('jobSheetOpen').onclick=openJobSheet;els('mobileJobSheet').onclick=openJobSheet;
 els('jobSheetClose').onclick=()=>{if(typeof jobSheetDialog.close==='function')jobSheetDialog.close();else jobSheetDialog.removeAttribute('open');};
 els('jobSheetPrint').onclick=()=>window.print();
-els('saveScene').onclick=()=>{try{localStorage.setItem(SceneState.STORAGE_KEY,JSON.stringify(sceneState));announce('Scene saved on this device');}catch{announce('Scene could not be saved');}};
-els('restoreScene').onclick=()=>{try{const saved=localStorage.getItem(SceneState.STORAGE_KEY);if(!saved)throw new Error('No saved scene');sceneState=SceneState.normalizeSceneState(JSON.parse(saved));scenarioHistory=SceneState.commitScenario(scenarioHistory,sceneState,'Restored local scene');commissioningInputRecordKey='';syncInputsFromState();rebuild();announce('Saved scene restored');}catch(error){announce(error.message);}};
+els('saveScene').onclick=()=>{try{SceneState.saveStoredScene(sceneState,(key,value)=>localStorage.setItem(key,value));announce('Scene saved on this device');}catch{announce('Scene could not be saved');}};
+els('restoreScene').onclick=()=>{try{const saved=SceneState.loadStoredScene(key=>localStorage.getItem(key));if(!saved)throw new Error('No saved scene');sceneState=saved;scenarioHistory=SceneState.commitScenario(scenarioHistory,sceneState,'Restored local scene');commissioningInputRecordKey='';syncInputsFromState();rebuild();announce('Saved scene restored');}catch(error){announce(error.message);}};
 function downloadArtifact(filename,content,type){const blob=content instanceof Blob?content:new Blob([content],{type}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),0);}
 function csvCell(value){const raw=value??'';let text=String(raw);if(typeof raw==='string'&&/^[=+\-@\t\r]/.test(text))text=`'${text}`;return /[",\n]/.test(text)?`"${text.replaceAll('"','""')}"`:text;}
 function exportCommissioningCsv(){
   const header=['projector','record_id','status','verified_by','verified_at','planned_throw_ft','measured_throw_ft','throw_delta_ft','planned_image_width_ft','measured_image_width_ft','image_delta_ft','planned_lens_height_ft','measured_lens_height_ft','lens_height_delta_ft','planned_projector_offset_ft','measured_projector_offset_ft','projector_offset_delta_ft','planned_image_offset_ft','measured_image_offset_ft','image_offset_delta_ft','shift_notes','focus_check','alignment_check'];
-  const rows=sceneState.projectors.flatMap(projector=>projector.commissioningRecords.map(record=>[projector.label,record.id,record.status,record.verifiedBy,record.verifiedAt,record.planned.throwDistance,record.measured.throwDistance,record.delta.throwDistance,record.planned.imageWidth,record.measured.imageWidth,record.delta.imageWidth,record.planned.lensHeight,record.measured.lensHeight,record.delta.lensHeight,record.planned.horizontalOffset,record.measured.horizontalOffset,record.delta.horizontalOffset,record.planned.targetOffset,record.measured.targetOffset,record.delta.targetOffset,record.notes.shift,record.notes.focus,record.notes.alignment]));
+  const rows=sceneState.projectors.flatMap(projector=>projector.commissioningRecords.map(record=>[SceneState.formatUnitCaption(projector, SceneState.SHOW_RIG_ALIAS_SCHEMES),record.id,record.status,record.verifiedBy,record.verifiedAt,record.planned.throwDistance,record.measured.throwDistance,record.delta.throwDistance,record.planned.imageWidth,record.measured.imageWidth,record.delta.imageWidth,record.planned.lensHeight,record.measured.lensHeight,record.delta.lensHeight,record.planned.horizontalOffset,record.measured.horizontalOffset,record.delta.horizontalOffset,record.planned.targetOffset,record.measured.targetOffset,record.delta.targetOffset,record.notes.shift,record.notes.focus,record.notes.alignment]));
   downloadArtifact('throwline-commissioning-records.csv',[header,...rows].map(row=>row.map(csvCell).join(',')).join('\n'),'text/csv;charset=utf-8');
   announce(rows.length?'Commissioning CSV downloaded':'Empty commissioning CSV downloaded');
 }
@@ -1946,7 +1950,7 @@ function updateFallbackDiagram(activeGeometry){
   obstructionGroup.replaceChildren(...sceneState.obstacles.map(item=>stageSvg('rect',{class:'fallback-obstruction','data-obstruction-id':item.id,x:x(item.position.x-item.size.width/2),y:z(item.position.z-item.size.depth/2),width:Math.max(4,item.size.width*xScale),height:Math.max(4,item.size.depth*zScale),rx:3})));
   projectorGroup.replaceChildren(...sceneState.projectors.map(item=>{
     const group=stageSvg('g',{'data-fallback-projector':item.id,'data-active':item.id===sceneState.activeProjectorId,transform:`translate(${x(item.position.x).toFixed(2)} ${z(item.position.distance).toFixed(2)})`});
-    group.append(stageSvg('path',{class:'fallback-projector',d:'M -11 15 L 0 -13 L 11 15 Z'}),stageSvg('text',{class:'fallback-label',x:0,y:32},item.label||'projector'));
+    group.append(stageSvg('path',{class:'fallback-projector',d:'M -11 15 L 0 -13 L 11 15 Z'}),stageSvg('text',{class:'fallback-label',x:0,y:32},item.lane?`Lane ${item.lane}`:(item.label||'projector')));
     return group;
   }));
   const active=SceneState.activeProjector(sceneState);
@@ -2371,7 +2375,9 @@ function rebuildScene(){
   syncFlatState();
   const active=SceneState.activeProjector(sceneState);
   const geometry=SceneState.calculateProjectorGeometry(sceneState,active.id);
-  const w = state.w * FT, h = (state.w/state.ar) * FT, bottom = state.bottom * FT;
+  const rawW = state.w * FT, rawH = (state.w/state.ar) * FT, bottom = state.bottom * FT;
+  const upright = stage.uprightRasterSize(rawW, rawH, active.orientation);
+  const w = upright.width, h = upright.height;
   const dist = state.dist * FT, lensY = state.lh * FT;
 
   screenGrp=replaceGroup(screenGrp,buildScreen(w,h,bottom));
@@ -2381,9 +2387,15 @@ function rebuildScene(){
   roomGrp.getObjectByName('deck_grid').visible = state.grid;
 
   // projector: lens front element sits exactly at the set distance; rebuild the model when the body dimensions change
-  const bodySignature = JSON.stringify(active.body || null);
-  if (bodySignature !== projSignature) { root.remove(proj); disposeObject3D(proj); proj = buildProjector(bodyDims(active)); root.add(proj); projSignature = bodySignature; }
-  proj.rotation.y = Math.PI;                       // face the screen (-Z)
+  const bodySignature = JSON.stringify({ body: active.body || null, orientation: active.orientation || 'landscape' });
+  if (bodySignature !== projSignature) {
+    root.remove(proj); disposeObject3D(proj);
+    proj = buildProjector(bodyDims(active));
+    proj.rotation.y = Math.PI;                       // face the screen (-Z)
+    stage.applyProjectorOrientation(proj, active.orientation);
+    root.add(proj);
+    projSignature = bodySignature;
+  }
   proj.position.set(state.x*FT, lensY - proj.userData.lensY, dist + proj.userData.lensZ);
 
   const bodyBase = proj.position.y;
@@ -2395,6 +2407,7 @@ function rebuildScene(){
   const extras=new THREE.Group(); extras.name='additional_projector_units';
   sceneState.projectors.filter(item=>item.id!==active.id).forEach(item=>{
     const unit=buildProjector(bodyDims(item)); unit.rotation.y=Math.PI;
+    stage.applyProjectorOrientation(unit, item.orientation);
     unit.position.set(item.position.x*FT,item.position.lensHeight*FT-unit.userData.lensY,item.position.distance*FT+unit.userData.lensZ);
     unit.userData.projectorId=item.id; extras.add(unit);
   });

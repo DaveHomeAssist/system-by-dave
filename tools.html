@@ -1,94 +1,102 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html class="studio" lang="en" data-theme="light">
 <head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; script-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'">
 <title>Tools — System by Dave</title>
 <meta name="twitter:title" content="Tools — System by Dave">
-<meta name="twitter:description" content="Every tool, app, tracker and widget built by Dave Robertson — AV show utilities, Notion tools, apps &amp; games, live trackers, and dev labs. Filter by category.">
+<meta name="twitter:description" content="Search the System by Dave catalog by name or category. Browse live production tools, Notion resources, apps, games, and trackers.">
 <meta name="twitter:image" content="https://systembydave.com/img/card-cover-banner-wide.png">
-<meta name="description" content="Every tool, app, tracker and widget built by Dave Robertson — AV show utilities, Notion tools, apps & games, live trackers, and dev labs. Filter by category.">
+<meta name="description" content="Search the System by Dave catalog by name or category. Browse live production tools, Notion resources, apps, games, and trackers.">
 <link rel="canonical" href="https://systembydave.com/tools.html">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0d1217">
+<meta name="theme-color" content="#f4f6f8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="System by Dave">
 <meta property="og:title" content="Tools — System by Dave">
-<meta property="og:description" content="Every tool, app, tracker and widget built by Dave Robertson. Filter by category.">
+<meta property="og:description" content="Search the System by Dave catalog by name or category. Browse live production tools, Notion resources, apps, games, and trackers.">
 <meta property="og:url" content="https://systembydave.com/tools.html">
 <meta property="og:image" content="https://systembydave.com/img/card-cover-banner-wide.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="svg/system_by_dave_logo_rust.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
-<script>(function(d){d.classList.add('tools-js');try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('tools-motion');}catch(e){}})(document.documentElement);</script>
-<style>
-  :root{--bg:#0d1217;--ink:#f3f5f8;--rust:oklch(0.65 0.19 33);
-    --card:#192027;--card-border:#303943;--muted:#a3aeba;
-    /* Same width and left edge as .sbd-site-header__inner (css/sbd-public-nav.css); verify:public-navigation compares them. */
-    --shell-width:min(1200px, calc(100% - 40px));
-    --ff-display:'Space Grotesk','DM Sans',-apple-system,sans-serif;--ff-body:'DM Sans',-apple-system,sans-serif;--ff-mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace;}
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{background:var(--bg);}
-  body{font-family:var(--ff-body);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
-  ::selection{background:oklch(0.65 0.19 33 / 0.32);color:#fff;}
-  a{color:inherit;}
-  .container{width:var(--shell-width);margin:0 auto;}
-  .nav-link{color:rgba(243,244,247,0.6);transition:color .2s ease;text-decoration:none;font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;}
-  .nav-link:hover{color:#F3F4F7;}
-  .nav-link.active{color:oklch(0.72 0.19 33);}
-  .gh-btn{font-family:var(--ff-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#0A0D14;background:#F3F4F7;padding:9px 18px;transition:background .2s ease,color .2s ease;}
-  .gh-btn:hover{background:oklch(0.65 0.19 33);color:#fff;}
-  .tools-hero{padding:46px 0 15px;}
-  .tools-hero .eyebrow{font-family:var(--ff-mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:oklch(0.72 0.19 33);}
-  .tools-hero h1{font-family:var(--ff-display);font-weight:600;font-size:clamp(36px,4.8vw,60px);line-height:1.02;letter-spacing:-0.03em;margin:10px 0 12px;}
-  .tools-hero p{max-width:62ch;color:rgba(243,244,247,0.62);font-size:17px;font-weight:300;line-height:1.7;}
-  .tools-controls{position:sticky;top:70px;z-index:40;background:rgba(13,18,23,0.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-block:1px solid rgba(255,255,255,0.09);padding:12px 0;margin:18px 0;}
-  html:not(.tools-js) .tools-controls{display:none;}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
-  .chip-filter{font-family:var(--ff-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;padding:9px 16px;min-height:44px;border-radius:999px;display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,0.16);background:#171e25;color:#c5cbd3;cursor:pointer;transition:background .18s,border-color .18s,color .18s;}
-  .chip-filter:hover{border-color:rgba(255,255,255,0.3);color:#F3F4F7;}
-  .chip-filter[aria-pressed="true"]{background:#473163;border-color:#9e73d8;color:#fff;}
-  .chip-filter:focus-visible{outline:2px solid #a77de3;outline-offset:3px;}
-  .chips .count{margin-left:auto;min-height:1.6em;font-family:var(--ff-mono);font-size:11px;color:rgba(243,244,247,0.6);white-space:nowrap;}
-  .tools-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-bottom:24px;}
-  .tool-card{--accent:#a47ce7;--badge:#30243f;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;min-height:214px;padding:9px 10px 12px;border:1px solid var(--card-border);border-radius:12px;background:linear-gradient(145deg,#202630 0%,var(--card) 58%,#172027 100%);box-shadow:0 5px 13px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04);text-align:center;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;}
-  .tool-card[hidden]{display:none;}
-  .tools-motion .tool-card:nth-child(-n+12){opacity:0;}
-  .tool-card[data-tone="blue"]{--accent:#87baff;--badge:#203750;}
-  .tool-card[data-tone="teal"]{--accent:#6fe0dc;--badge:#173e42;}
-  .tool-card[data-tone="green"]{--accent:#89dc86;--badge:#233d2c;}
-  .tool-card[data-tone="orange"]{--accent:#ffaa69;--badge:#4a3022;}
-  .tool-card[data-tone="red"]{--accent:#f18a83;--badge:#482b2d;}
-  .tool-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 15px 30px rgba(0,0,0,.34),0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent);}
-  .tool-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
-  .tc-art{display:block;width:min(100%,178px);aspect-ratio:7/5;flex:none;background-image:url('img/tools-card-atlas.webp');background-size:500% 700%;background-position:var(--art-x) var(--art-y);background-repeat:no-repeat;mix-blend-mode:lighten;}
-  .tc-art--unique{background-image:url('img/tools-card-unique-atlas.webp');background-size:auto 300%;}
-  .tc-art--text{display:grid;place-items:center;background:none;mix-blend-mode:normal;container-type:inline-size;}
-  .tc-art--shot{background-image:url('img/theme-organizer-card.webp');background-size:cover;background-position:center;mix-blend-mode:normal;border-radius:10px;}
-  .tc-mark{display:grid;place-items:center;width:68%;height:72%;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:18px;background:radial-gradient(120% 95% at 50% 22%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%),#131a21;box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 18px rgba(0,0,0,.3);color:var(--accent);font:700 clamp(26px,24cqi,44px)/1 var(--ff-display);letter-spacing:-.04em;text-shadow:0 0 22px color-mix(in srgb,var(--accent) 35%,transparent);}
-  .tool-card h2{display:grid;place-items:center;min-height:2.5em;font-family:var(--ff-display);font-weight:700;font-size:clamp(14px,1.3vw,18px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance;}
-  .tc-badge{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;min-height:26px;padding:3px 12px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:999px;background:var(--badge);color:color-mix(in srgb,var(--accent) 75%,white);font:700 11px/1.15 var(--ff-mono);letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;}
-  .tc-badge::before{content:'';width:10px;height:10px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 11px color-mix(in srgb,var(--accent) 45%,transparent);}
-  .tool-card .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  .tools-empty{grid-column:1/-1;text-align:center;color:rgba(243,244,247,0.6);padding:60px 0;font-family:var(--ff-mono);font-size:13px;}
-  .tools-note{color:var(--muted);font-size:13px;margin:0 0 18px;font-family:var(--ff-mono);}
-  .tools-note--after{margin:0 0 44px;text-align:right;font-size:12px;}
-  .tools-note a{color:oklch(0.72 0.19 33);text-underline-offset:3px;}
-  footer{border-top:1px solid rgba(255,255,255,0.07);margin-top:40px;}
-  .foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:48px 0 36px;}
-  @media (max-width:1180px){.tools-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
-  @media (max-width:900px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-  @media (max-width:680px){:root{--shell-width:calc(100% - 24px);}.tools-hero{padding-top:30px;}.tools-controls{top:0;}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.tool-card{min-height:208px;padding-inline:7px;}.tool-card h2{font-size:14px;}.tc-art{width:min(100%,150px);}.tc-badge{font-size:9px;padding-inline:8px;gap:5px;}.tc-badge::before{width:7px;height:7px;}.chips .count{width:100%;margin:4px 0 0;}}
-  @media (max-width:360px){.tools-grid{grid-template-columns:1fr;}.tool-card{min-height:220px;}.tool-card h2{font-size:17px;}}
-  @media (prefers-reduced-motion:reduce){.tool-card,.chip-filter{transition:none;}.tool-card:hover{transform:none;}}
-</style>
 <link rel="stylesheet" href="css/sbd-public-nav.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/public-viewport.css">
+<script src="js/tools-directory.js" defer></script>
+<style>
+  :root {
+    --directory-surface:var(--reader-surface);
+    --directory-soft:var(--reader-bg);
+    --directory-border:var(--reader-line);
+    --directory-ink:var(--reader-ink);
+    --directory-muted:var(--reader-muted);
+    --directory-action:var(--reader-accent);
+    /* Keep the directory and shared header aligned in both width ranges. */
+    --shell-width:min(1200px, calc(100% - 40px));
+  }
+  html,body{margin:0;height:100%;overflow:hidden;}
+  body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--reader-bg);color:var(--directory-ink);font:16px/1.4 var(--studio-body);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  button,input,select{font:inherit;color:inherit;}
+  button,select{cursor:pointer;}
+  :focus-visible{outline:3px solid var(--reader-accent);outline-offset:2px;}
+  [hidden]{display:none!important;}
+  .container{width:var(--shell-width);max-width:none;margin-inline:auto;padding-inline:0;}
+  #main-content{min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);}
+  .tools-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:clamp(14px,3vh,28px) 12px;}
+  h1,h2{font-family:var(--studio-display);margin:0;}
+  h1{font-size:clamp(26px,3.4vw,44px);line-height:1.08;letter-spacing:-.04em;}
+  .theme-switch,.chip-filter,.reset-filters{min-height:44px;min-width:44px;border:1px solid var(--directory-border);border-radius:8px;padding:6px 13px;background:var(--directory-surface);font-size:14px;font-weight:650;}
+  .theme-switch{white-space:nowrap;}
+  .theme-switch:hover,.chip-filter:hover,.reset-filters:hover{background:var(--directory-soft);}
+  .tools-controls{display:flex;align-items:center;gap:12px;padding-bottom:14px;flex-wrap:wrap;}
+  .tools-controls input,.tools-controls select{min-height:44px;border:1px solid var(--directory-border);border-radius:8px;background:var(--directory-surface);padding:8px 12px;font-size:16px;}
+  .tools-controls input{width:clamp(170px,20vw,280px);min-width:0;}
+  .tools-controls input::placeholder{color:var(--directory-muted);}
+  .chips{display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+  .chip-filter{border-color:transparent;background:transparent;}
+  .chip-filter[aria-pressed="true"]{background:var(--directory-action);color:var(--reader-bg);border-color:var(--directory-action);}
+  .category-picker{display:none;}
+  .count{margin-left:auto;color:var(--directory-muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .tools-results{grid-row:3;min-height:0;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--directory-border);scroll-padding-block:12px;}
+  .tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-block:16px;}
+  .tool-card{--accent:#704b88;position:relative;display:grid;grid-template-rows:auto auto auto 1fr;min-width:0;gap:8px;align-content:start;padding:9px 9px 12px;border:1px solid var(--directory-border);border-radius:var(--studio-radius);background:var(--directory-surface);color:inherit;text-decoration:none;transition:border-color .12s;}
+  .tool-card[data-tone="blue"]{--accent:#3d6a97;}
+  .tool-card[data-tone="teal"]{--accent:#287368;}
+  .tool-card[data-tone="green"]{--accent:#447743;}
+  .tool-card[data-tone="orange"]{--accent:#a25c33;}
+  .tool-card[data-tone="red"]{--accent:#a04e50;}
+  .tool-card--text{grid-template-rows:auto auto auto;align-content:center;padding:clamp(12px,2vw,24px);}
+  .tool-card:hover{border-color:var(--directory-action);}
+  .tc-art{display:block;width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;object-position:center top;border-radius:6px;background:var(--directory-soft);}
+  span.tc-art{background-image:url('img/tools-card-atlas.webp');background-size:500% 700%;background-position:var(--art-x) var(--art-y);background-repeat:no-repeat;}
+  span.tc-art--unique{background-image:url('img/tools-card-unique-atlas.webp');background-size:auto 300%;}
+  .tc-art--illustration{object-fit:contain;object-position:center;background:#030615;}
+  .tool-card h2{font-size:clamp(15px,1.4vw,19px);font-weight:650;line-height:1.18;letter-spacing:-.025em;overflow-wrap:anywhere;}
+  .tc-description{color:var(--directory-muted);font-size:.86rem;line-height:1.4;}
+  .tc-badge{display:inline-flex;gap:7px;align-items:center;min-height:18px;color:var(--directory-muted);font-size:12px;font-weight:550;line-height:1.25;}
+  .tc-badge::before{content:'';width:7px;height:7px;border-radius:50%;flex:none;background:var(--accent);}
+  .tools-empty{grid-column:1/-1;padding:clamp(20px,6vh,60px) 0;text-align:center;}
+  .tools-empty p{margin:0 0 12px;}
+  .directory-footer{border-top:1px solid var(--directory-border);padding-block:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--directory-muted);font-size:13px;}
+  .directory-footer p{margin:0;margin-right:auto;}
+  .directory-footer a{color:var(--directory-action);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;min-width:44px;}
+  .sbd-site-header .sbd-site-brand{min-width:44px;}
+  .sbd-skip-link{min-height:44px;}
+  @media (min-width:1920px){.sbd-site-header .sbd-site-header__inner,.container{width:min(1880px,calc(100% - 64px));}.tools-grid{grid-template-columns:repeat(6,minmax(0,1fr));}}
+  @media (max-width:1150px){.tools-controls{gap:8px;}.chip-filter{padding-inline:10px;}}
+  @media (max-width:920px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.chips{display:none;}.category-picker{display:block;}.tools-controls input{width:min(340px,48%);}}
+  @media (max-width:680px){:root{--shell-width:calc(100% - 24px);}.tools-heading{padding-block:10px;}.tools-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;padding-bottom:6px;}.tools-controls input{width:100%;}.count{grid-column:1/-1;margin-left:0;}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-block:10px;}.tool-card{padding:6px 6px 9px;gap:6px;}.tc-badge{font-size:11px;}.theme-switch{padding-inline:9px;}}
+  @media (max-height:480px){.tools-heading{padding-block:2px;}.tools-controls{padding-bottom:4px;}}
+  @media (prefers-reduced-motion:reduce){.tool-card{transition:none;}}
+</style>
 </head>
 <body>
 <a class="sbd-skip-link" href="#main-content">Skip to content</a>
-  <div style="position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(90deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 88px), repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 88px);"></div>
-  <div style="position:relative;z-index:1;">
   <header class="sbd-site-header">
   <nav class="sbd-site-header__inner" aria-label="Primary">
     <a class="sbd-site-brand" href="/">
@@ -97,7 +105,7 @@
     </a>
     <div class="sbd-site-links">
       <a href="/tools.html" aria-current="page">Tools</a>
-      <a href="/av/">AV Suite</a>
+      <a href="https://avbydave.com/" rel="noopener noreferrer">AV Suite</a>
       <a href="/notion.html">Notion</a>
       <a href="/prompt-lab.html">Prompt Lab</a>
       <a href="/profile/">Dave</a>
@@ -105,18 +113,15 @@
   </nav>
 </header>
 
-  <main id="main-content">
-    <section class="tools-hero">
-      <div class="container">
-        <div class="eyebrow">Curated product directory</div>
-        <h1>Tools, apps &amp; trackers</h1>
-        <p>Start with the major products and systems: AV operations, Notion resources, apps, trackers, and field references. AV Suite contains the full operator-tool catalog.</p>
-      </div>
-    </section>
-
-    <div class="tools-controls">
-      <div class="container">
-        <div class="chips" id="filterChips" role="group" aria-label="Filter tools by category">
+  <main id="main-content" tabindex="-1">
+    <div class="tools-heading container">
+      <h1>Explore the tools</h1>
+      <button class="theme-switch" id="themeSwitch" type="button" hidden>Dark theme</button>
+    </div>
+    <div class="tools-controls container" id="toolsControls" hidden>
+      <input id="toolSearch" type="search" aria-label="Search tools and projects" placeholder="Search tools and projects" maxlength="140" autocomplete="off">
+      <select class="category-picker" id="categoryPicker" aria-label="Project category"></select>
+      <div class="chips" id="filterChips" role="group" aria-label="Filter tools by category">
           <button type="button" class="chip-filter" data-chip="All" aria-pressed="true">All</button>
           <button type="button" class="chip-filter" data-chip="AV" aria-pressed="false">AV</button>
           <button type="button" class="chip-filter" data-chip="Notion" aria-pressed="false">Notion</button>
@@ -125,306 +130,238 @@
           <button type="button" class="chip-filter" data-chip="Trackers" aria-pressed="false">Trackers</button>
           <button type="button" class="chip-filter" data-chip="Sports" aria-pressed="false">Sports</button>
           <button type="button" class="chip-filter" data-chip="Labs" aria-pressed="false">Labs</button>
-          <span class="count" id="toolCount" aria-live="polite"></span>
-        </div>
       </div>
+      <span class="count" id="toolCount" role="status"></span>
     </div>
-
-    <div class="container">
-      <!-- Curated overlay: the public-facing set, in display order (daily AV operation,
-           AV references and apps, Notion, labs, then apps, games and trackers).
-           Adding a tool = add one card here (kept in sync with project-registry-public.js).
-           data-chips drives the filters. A card for an AV registry tool carries
-           data-registry-id and shows that tool's navigation department from
-           js/sbd-registry.js as its badge (verify:av checks it); other cards keep their
-           directory category. Artwork comes from the two WebP atlases via --art-x/--art-y:
-           the 5x7 atlas has 7:5 cells, and the 2x3 atlas has 3:2 cells that are scaled to
-           the box height and cropped horizontally, so no icon is stretched. A tool without
-           artwork uses the tc-art--text monogram card. A product screenshot uses
-           tc-art--shot, its own image with no lighten blend.
-           Cards deep-link to the live page; cross-domain links open in a new tab. -->
+    <section class="tools-results" id="toolsResults" aria-label="Project results" tabindex="0">
+      <div class="container">
+        <!-- Each static card owns its link, artwork and searchable description.
+             data-registry-id and the visible department badge follow the AV registry. -->
       <div class="tools-grid" id="toolsGrid">
-        <a class="tool-card" data-chips="AV" data-tone="violet" data-track-cta="tools:av-by-dave" href="av/">
+        <a class="tool-card" data-chips="AV" data-tone="violet" data-track-cta="tools:av-by-dave" href="https://avbydave.com/" rel="noopener noreferrer">
           <span class="tc-art" style="--art-x:0%;--art-y:2.2%" aria-hidden="true"></span>
           <h2>AV by Dave</h2>
-          <span class="tc-badge">Console</span>
-          <span class="sr-only">One console: video, audio, show control, show ops, front office, the shop, infrastructure, lighting and the specialist tools as resizable panels with saved views.</span>
+          <span class="tc-badge">Live production</span>
+          <p class="tc-description">Find the show console, specialist tools, and engineering articles.</p>
+        </a>
+        <a class="tool-card" data-chips="Apps" data-tone="blue" data-track-cta="tools:prompt-lab" href="https://promptlab.tools/" target="_blank" rel="noopener noreferrer">
+          <span class="tc-art" style="--art-x:50%;--art-y:79.1%" aria-hidden="true"></span>
+          <h2>Prompt Lab</h2>
+          <span class="tc-badge">Prompt writing</span>
+          <p class="tc-description">Write, refine, score, and organize prompts in the browser extension or hosted app.</p>
+        </a>
+        <a class="tool-card" data-registry-id="throwline" data-chips="AV Apps" data-tone="green" data-track-cta="tools:throwline" href="ProjectorThrow/">
+          <img class="tc-art" src="img/throwline.webp" alt="" width="1600" height="1061" loading="lazy" decoding="async">
+          <h2>Throwline</h2>
+          <span class="tc-badge">Video</span>
+          <p class="tc-description">Check projector throw, lens fit, and room layouts in 3D.</p>
+        </a>
+        <a class="tool-card tool-card--text" data-chips="AV Apps" data-tone="teal" data-track-cta="tools:rehearsal-capture" href="https://avbydave.com/rehearsal-capture/" rel="noopener noreferrer">
+          <h2>Rehearsal Capture</h2>
+          <span class="tc-badge">Early access</span>
+          <p class="tc-description">Review recorded runs against the cue timeline, photos, and MIDI firings.</p>
         </a>
         <a class="tool-card" data-registry-id="ontrack" data-chips="AV Apps" data-tone="teal" data-track-cta="tools:ontrack" href="ontrack.html">
-          <span class="tc-art" style="--art-x:25%;--art-y:17.7%" aria-hidden="true"></span>
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/ontrack.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>OnTrack</h2>
           <span class="tc-badge">Music</span>
-          <span class="sr-only">DJ set intelligence — import a rekordbox library, plan sets, log played history, and debrief gigs with per-track notes.</span>
+          <p class="tc-description">Import a rekordbox library, plan DJ sets, and review what you played with track notes.</p>
         </a>
         <a class="tool-card" data-chips="AV" data-tone="teal" data-track-cta="tools:back-focus" href="backfocus/">
-          <span class="tc-art" style="--art-x:50%;--art-y:17.7%" aria-hidden="true"></span>
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/back-focus.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Back Focus</h2>
           <span class="tc-badge">AV apps</span>
-          <span class="sr-only">Preshow camera field guide — diagnose flange back focus, step through the electronic or mechanical Fujinon procedure, verify it, and hand the camera back.</span>
+          <p class="tc-description">Diagnose and verify flange back focus on a Fujinon lens before the show.</p>
         </a>
         <a class="tool-card" data-registry-id="teleprompter" data-chips="AV" data-tone="blue" data-track-cta="tools:teleprompter" href="teleprompter.html">
           <span class="tc-art" style="--art-x:100%;--art-y:2.2%" aria-hidden="true"></span>
           <h2>Teleprompter</h2>
           <span class="tc-badge">Run of show</span>
-          <span class="sr-only">On-device teleprompter with instrument-grade controls, mirror/fullscreen, rundown timing and show packages.</span>
+          <p class="tc-description">On-device teleprompter with instrument-grade controls, mirror/fullscreen, rundown timing and show packages.</p>
         </a>
         <a class="tool-card" data-registry-id="gear-reference" data-chips="AV" data-tone="blue" data-track-cta="tools:gear-reference" href="gear-reference.html">
           <span class="tc-art" style="--art-x:50%;--art-y:2.2%" aria-hidden="true"></span>
           <h2>Gear Reference</h2>
           <span class="tc-badge">Logistics</span>
-          <span class="sr-only">Offline per-device field sheets with schematics, procedures, consumables, intake checks, and source confidence.</span>
+          <p class="tc-description">Offline per-device field sheets with schematics, procedures, consumables, intake checks, and source confidence.</p>
         </a>
-        <a class="tool-card tool-card--text" data-registry-id="av-video" data-chips="AV Apps" data-tone="teal" data-track-cta="tools:av-video" href="av-video/">
-          <span class="tc-art tc-art--text" aria-hidden="true"><span class="tc-mark">AV</span></span>
+        <a class="tool-card" data-registry-id="av-video" data-chips="AV Apps" data-tone="teal" data-track-cta="tools:av-video" href="av-video/">
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/av-video.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>AV Video</h2>
           <span class="tc-badge">Video</span>
-          <span class="sr-only">Signal Flow, Video Patch, Displays and Projection in one plan: connected routes, destination plans, checks, and optional modules.</span>
+          <p class="tc-description">Signal Flow, Video Patch, Displays and Projection in one plan: connected routes, destination plans, checks, and optional modules.</p>
         </a>
         <a class="tool-card" data-chips="AV" data-tone="violet" data-track-cta="tools:deckforge" href="https://davehomeassist.github.io/deckforge/" target="_blank" rel="noopener noreferrer">
           <span class="tc-art" style="--art-x:0%;--art-y:17.7%" aria-hidden="true"></span>
           <h2>DeckForge</h2>
           <span class="tc-badge">AV references</span>
-          <span class="sr-only">Design Elgato Stream Deck &amp; Logitech MX Creative Console layouts for your OBS / vMix show workflow. Opens davehomeassist.github.io/deckforge in a new tab.</span>
+          <p class="tc-description">Design Elgato Stream Deck &amp; Logitech MX Creative Console layouts for your OBS / vMix show workflow.</p>
         </a>
         <a class="tool-card" data-registry-id="pixelforge" data-chips="AV Apps" data-tone="blue" data-track-cta="tools:pixelforge" href="pixelforge/">
           <span class="tc-art" style="--art-x:75%;--art-y:17.7%" aria-hidden="true"></span>
           <h2>PixelForge</h2>
           <span class="tc-badge">Graphics</span>
-          <span class="sr-only">Browser raster, vector, text, and image editing for show graphics, signage fixes, simple overlays, and PNG export.</span>
+          <p class="tc-description">Browser raster, vector, text, and image editing for show graphics, signage fixes, simple overlays, and PNG export.</p>
         </a>
         <a class="tool-card" data-chips="Notion" data-tone="violet" data-track-cta="tools:notion-skills" href="skills.html">
           <span class="tc-art" style="--art-x:100%;--art-y:17.7%" aria-hidden="true"></span>
           <h2>Notion Skills</h2>
           <span class="tc-badge">Notion</span>
-          <span class="sr-only">AI skills that run natively inside Notion AI — no external apps or plugins to break.</span>
+          <p class="tc-description">Reusable instructions for common Notion AI tasks.</p>
         </a>
         <a class="tool-card" data-chips="Notion" data-tone="teal" data-track-cta="tools:notion-agents" href="agents.html">
-          <span class="tc-art" style="--art-x:0%;--art-y:33.9%" aria-hidden="true"></span>
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/notion-agents.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Notion Agents</h2>
           <span class="tc-badge">Notion</span>
-          <span class="sr-only">Agents that triage your inbox, assemble briefings and keep your prompts organized — inside Notion.</span>
+          <p class="tc-description">Triage your inbox, assemble briefings, and organize prompts inside Notion.</p>
         </a>
         <a class="tool-card" data-chips="Notion" data-tone="violet" data-track-cta="tools:notion-widgets" href="widgets.html">
           <span class="tc-art" style="--art-x:25%;--art-y:33.9%" aria-hidden="true"></span>
           <h2>Notion Widgets</h2>
           <span class="tc-badge">Notion</span>
-          <span class="sr-only">Self-contained widgets that embed in Notion pages via iframe. Free and open source.</span>
+          <p class="tc-description">Self-contained widgets that embed in Notion pages via iframe. Free and open source.</p>
         </a>
         <a class="tool-card" data-chips="Notion" data-tone="violet" data-track-cta="tools:prompts" href="prompts/">
-          <span class="tc-art" style="--art-x:50%;--art-y:33.9%" aria-hidden="true"></span>
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/prompts.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Prompts</h2>
           <span class="tc-badge">Notion</span>
-          <span class="sr-only">A library of reusable prompts for building systems inside Notion.</span>
+          <p class="tc-description">Search reusable prompts, fill in variables, or export an image prompt to Envision.</p>
         </a>
         <a class="tool-card" data-chips="Notion Labs" data-tone="violet" data-track-cta="tools:notionwidgets-gallery" href="https://davehomeassist.github.io/NotionWidgets/" target="_blank" rel="noopener noreferrer">
           <span class="tc-art" style="--art-x:75%;--art-y:33.9%" aria-hidden="true"></span>
           <h2>NotionWidgets (gallery)</h2>
           <span class="tc-badge">Notion</span>
-          <span class="sr-only">The open-source catalog of embeddable Notion widgets — project status, quest log, and more. Opens davehomeassist.github.io/NotionWidgets in a new tab.</span>
+          <p class="tc-description">Open-source embeds for project status, quest logs, and other Notion workflows.</p>
         </a>
         <a class="tool-card" data-chips="Labs" data-tone="blue" data-track-cta="tools:graph-explorer" href="https://davehomeassist.github.io/graph-explorer/" target="_blank" rel="noopener noreferrer">
           <span class="tc-art" style="--art-x:0%;--art-y:79.1%" aria-hidden="true"></span>
           <h2>Graph Explorer</h2>
           <span class="tc-badge">Labs</span>
-          <span class="sr-only">Dataset-agnostic node-graph topology visualizer — one D3 / Dagre engine, many pluggable map packs. Opens davehomeassist.github.io/graph-explorer in a new tab.</span>
+          <p class="tc-description">Explore connections in interactive graphs using different datasets.</p>
         </a>
         <a class="tool-card" data-chips="Labs" data-tone="blue" data-track-cta="tools:sdlc-tool-stack-map" href="https://davehomeassist.github.io/sdlc-tool-stack-map/" target="_blank" rel="noopener noreferrer">
           <span class="tc-art" style="--art-x:25%;--art-y:79.1%" aria-hidden="true"></span>
           <h2>SDLC Tool Stack Map</h2>
           <span class="tc-badge">Labs</span>
-          <span class="sr-only">An interactive visual map of an SDLC tool stack, grouped by lifecycle stage. Opens davehomeassist.github.io/sdlc-tool-stack-map in a new tab.</span>
-        </a>
-        <a class="tool-card" data-chips="Labs" data-tone="blue" data-track-cta="tools:prompt-lab" href="https://promptlab.tools/" target="_blank" rel="noopener noreferrer">
-          <span class="tc-art" style="--art-x:50%;--art-y:79.1%" aria-hidden="true"></span>
-          <h2>Prompt Lab</h2>
-          <span class="tc-badge">Labs</span>
-          <span class="sr-only">A prompt-engineering workstation with a sign-in web app, extension setup, and documented desktop source build; the free editor has optional Pro tools. Opens promptlab.tools in a new tab.</span>
+          <p class="tc-description">An interactive visual map of an SDLC tool stack, grouped by lifecycle stage.</p>
         </a>
         <a class="tool-card" data-chips="Labs" data-tone="blue" data-track-cta="tools:project-registry" href="project-registry.html">
           <span class="tc-art" style="--art-x:75%;--art-y:79.1%" aria-hidden="true"></span>
           <h2>Project Registry</h2>
           <span class="tc-badge">Labs</span>
-          <span class="sr-only">Public-safe repository inventory with stack, purpose, status, and recent activity.</span>
+          <p class="tc-description">A snapshot of public repositories, their purpose, and their technology.</p>
         </a>
         <a class="tool-card" data-chips="Notion Labs" data-tone="violet" data-track-cta="tools:davai-system-by-dave-memory-architecture" href="systembydave/">
           <span class="tc-art tc-art--unique" style="--art-x:6.25%;--art-y:100%" aria-hidden="true"></span>
           <h2>Davai — System by Dave Memory Architecture</h2>
           <span class="tc-badge">Labs</span>
-          <span class="sr-only">The layered memory, routing, lifecycle, and synchronization architecture behind Dave’s working system.</span>
+          <p class="tc-description">The layered memory, routing, lifecycle, and synchronization architecture behind Dave’s working system.</p>
         </a>
         <a class="tool-card" data-chips="Labs" data-tone="blue" data-track-cta="tools:tailscale-manual" href="tailscale-manual.html">
           <span class="tc-art tc-art--unique" style="--art-x:93.75%;--art-y:100%" aria-hidden="true"></span>
           <h2>Tailscale Manual</h2>
           <span class="tc-badge">Labs</span>
-          <span class="sr-only">A responsive, printable field manual for secure Tailscale access, identity, routing, and recovery.</span>
+          <p class="tc-description">A responsive, printable field manual for secure Tailscale access, identity, routing, and recovery.</p>
         </a>
         <a class="tool-card" data-chips="Labs" data-tone="blue" data-track-cta="tools:dave-robertson-profile" href="profile/">
           <span class="tc-art" style="--art-x:25%;--art-y:95.8%" aria-hidden="true"></span>
           <h2>Dave Robertson Profile</h2>
           <span class="tc-badge">Labs</span>
-          <span class="sr-only">Live event, broadcast, systems, and business operating context for clients and collaborators.</span>
+          <p class="tc-description">Live event, broadcast, systems, and business operating context for clients and collaborators.</p>
         </a>
         <a class="tool-card" data-chips="Labs" data-tone="blue" data-track-cta="tools:remote-desktop" href="remote-desktop.html">
           <span class="tc-art" style="--art-x:50%;--art-y:95.8%" aria-hidden="true"></span>
           <h2>Remote Desktop</h2>
           <span class="tc-badge">Labs</span>
-          <span class="sr-only">Serverless WebRTC screen share, file transfer, and remote view — locator-not-password session codes, verbal peer authentication, and capability-scoped consent.</span>
+          <p class="tc-description">Share a screen or transfer files with peer verification and explicit permission.</p>
         </a>
         <a class="tool-card" data-chips="Labs" data-tone="violet" data-track-cta="tools:theme-organizer" href="https://davehomeassist.github.io/theme-organizer-resource/" target="_blank" rel="noopener noreferrer">
-          <span class="tc-art tc-art--shot" aria-hidden="true"></span>
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/theme-organizer.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Theme Organizer</h2>
           <span class="tc-badge">Labs</span>
-          <span class="sr-only">Browse, filter, compare, and shortlist 58 UI themes. Inspect color tokens, copy CSS custom properties, and preview a theme across the page. Saved in the browser, with JSON export and import. Opens davehomeassist.github.io/theme-organizer-resource in a new tab.</span>
+          <p class="tc-description">Browse, filter, compare, and shortlist 58 UI themes. Inspect color tokens, copy CSS custom properties, and preview a theme across the page. Saved in the browser, with JSON export and import.</p>
         </a>
         <a class="tool-card" data-chips="Apps Games" data-tone="green" data-track-cta="tools:garden-os" href="https://davehomeassist.github.io/garden-os/" target="_blank" rel="noopener noreferrer">
-          <span class="tc-art" style="--art-x:100%;--art-y:33.9%" aria-hidden="true"></span>
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/garden-os.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Garden OS</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">Plan a raised-bed garden with an explainable, deterministic crop-scoring engine. Spec-first showcase. Opens davehomeassist.github.io/garden-os in a new tab.</span>
+          <p class="tc-description">Plan a raised-bed garden with an explainable, deterministic crop-scoring engine. Spec-first showcase.</p>
         </a>
         <a class="tool-card" data-chips="Apps Games Sports" data-tone="violet" data-track-cta="tools:mlb-ballparks-quest" href="https://davehomeassist.github.io/mlb-ballparks-quest/" target="_blank" rel="noopener noreferrer">
           <span class="tc-art" style="--art-x:0%;--art-y:48.8%" aria-hidden="true"></span>
           <h2>MLB Ballparks Quest</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">Track ballpark visits, plan stadium road trips, and scorekeep live games. Phillies-themed PWA. Opens davehomeassist.github.io/mlb-ballparks-quest in a new tab.</span>
+          <p class="tc-description">Track ballpark visits, plan stadium road trips, and scorekeep live games. Phillies-themed PWA.</p>
         </a>
         <a class="tool-card" data-chips="Apps Sports" data-tone="teal" data-track-cta="tools:ballpark-scorecard" href="scorecard/">
           <span class="tc-art tc-art--unique" style="--art-x:94.93%;--art-y:0%" aria-hidden="true"></span>
           <h2>Ballpark Scorecard</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">A focused, installable baseball scorecard for tracking an entire game from the stands.</span>
+          <p class="tc-description">A focused, installable baseball scorecard for tracking an entire game from the stands.</p>
         </a>
         <a class="tool-card" data-chips="Games Sports" data-tone="green" data-track-cta="tools:fifa-pitch-crew" href="/fifa-pitch-crew/">
           <span class="tc-art" style="--art-x:50%;--art-y:48.8%" aria-hidden="true"></span>
           <h2>FIFA Pitch Crew</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">Arcade halftime-cover game — deploy the stage cloth across six lanes, dodge the sprinklers, run the show, then strike it before kickoff.</span>
+          <p class="tc-description">Deploy the stage cloth, dodge sprinklers, and clear the field before kickoff.</p>
         </a>
         <a class="tool-card" data-chips="Apps" data-tone="orange" data-track-cta="tools:noteforge" href="noteforge/">
           <span class="tc-art tc-art--unique" style="--art-x:6.25%;--art-y:0%" aria-hidden="true"></span>
           <h2>NoteForge</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">A local-first writing workspace for structured notes, reusable documents, and focused drafting.</span>
+          <p class="tc-description">A local-first writing workspace for structured notes, reusable documents, and focused drafting.</p>
         </a>
         <a class="tool-card" data-chips="Apps Trackers" data-tone="green" data-track-cta="tools:trailkeeper" href="https://davehomeassist.github.io/trailkeeper/" target="_blank" rel="noopener noreferrer">
-          <span class="tc-art" style="--art-x:100%;--art-y:48.8%" aria-hidden="true"></span>
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/trailkeeper.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Trailkeeper</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">Plan, shortlist and log hiking trails with live weather and nearby-trail discovery. Opens davehomeassist.github.io/trailkeeper in a new tab.</span>
+          <p class="tc-description">Plan, shortlist and log hiking trails with live weather and nearby-trail discovery.</p>
         </a>
         <a class="tool-card" data-chips="Apps Trackers" data-tone="green" data-track-cta="tools:festival-atlas" href="https://davehomeassist.github.io/festival-atlas/" target="_blank" rel="noopener noreferrer">
           <span class="tc-art tc-art--unique" style="--art-x:6.12%;--art-y:50%" aria-hidden="true"></span>
           <h2>Festival Atlas</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">Browse, route and journal music festivals — 43 USA festivals seeded with 2026 dates. (Prototype.) Opens davehomeassist.github.io/festival-atlas in a new tab.</span>
+          <p class="tc-description">Prototype for finding, planning, and journaling trips to US music festivals.</p>
         </a>
         <a class="tool-card" data-chips="Trackers" data-tone="teal" data-track-cta="tools:hat-in-ring-radar" href="https://hatinring.com/" target="_blank" rel="noopener noreferrer">
-          <span class="tc-art" style="--art-x:25%;--art-y:63.3%" aria-hidden="true"></span>
+          <img class="tc-art tc-art--illustration" src="img/tools-illustrations/hat-in-ring-radar.webp" alt="" width="418" height="418" loading="lazy" decoding="async">
           <h2>Hat-in-Ring Radar</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">A 2028 presidential signal tracker — who is stepping into the ring, scored by how serious the move is. Opens hatinring.com in a new tab.</span>
+          <p class="tc-description">Track public signals from potential 2028 presidential candidates.</p>
         </a>
         <a class="tool-card" data-chips="Trackers Sports" data-tone="green" data-track-cta="tools:world-cup-predictor" href="/world-cup/">
           <span class="tc-art" style="--art-x:50%;--art-y:63.3%" aria-hidden="true"></span>
           <h2>World Cup Predictor</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">Predict and track the World Cup as results come in.</span>
+          <p class="tc-description">Predict and track the World Cup as results come in.</p>
         </a>
-        <a class="tool-card" data-chips="Trackers Sports" data-tone="red" data-track-cta="tools:phillies-wire" href="https://davehomeassist.github.io/phillies-wire/" target="_blank" rel="noopener noreferrer">
+        <a class="tool-card" data-chips="Trackers Sports" data-tone="red" data-track-cta="tools:phillies-wire" href="https://phillieswire.com/" target="_blank" rel="noopener noreferrer">
           <span class="tc-art tc-art--unique" style="--art-x:93.75%;--art-y:50%" aria-hidden="true"></span>
           <h2>Phillies Wire</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">A daily auto-generated Philadelphia Phillies newsletter, dashboard and live-innings view. Opens davehomeassist.github.io/phillies-wire in a new tab.</span>
+          <p class="tc-description">A daily auto-generated Philadelphia Phillies newsletter, dashboard and live-innings view.</p>
         </a>
         <a class="tool-card" data-chips="Trackers" data-tone="green" data-track-cta="tools:frontier-signals" href="https://davehomeassist.github.io/frontier-signals-pipeline/" target="_blank" rel="noopener noreferrer">
           <span class="tc-art" style="--art-x:100%;--art-y:63.3%" aria-hidden="true"></span>
           <h2>Frontier Signals</h2>
           <span class="tc-badge">Apps/Games/Trackers</span>
-          <span class="sr-only">A dark editorial &quot;magazine&quot; tracking frontier-compute signals, refreshed from a scraper pipeline. Opens davehomeassist.github.io/frontier-signals-pipeline in a new tab.</span>
+          <p class="tc-description">A dark editorial &quot;magazine&quot; tracking frontier-compute signals, refreshed from a scraper pipeline.</p>
         </a>
-        <p class="tools-empty" id="toolsEmpty" hidden>No tools in this category yet.</p>
-      </div>
-      <p class="tools-note tools-note--after">The AV by Dave console hosts 19 applications and tools as panels. <a href="av/">Open the console</a>.</p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="foot">
-        <div style="display:flex;align-items:center;gap:12px;"><span style="width:34px;height:34px;border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-family:var(--ff-display);font-weight:600;font-size:16px;">S</span><span style="font-family:var(--ff-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(243,244,247,0.6);">System by Dave</span></div>
-        <div style="display:flex;gap:26px;flex-wrap:wrap;">
-          <a href="index.html" class="nav-link" style="font-size:11px;">Home</a>
-          <a href="av/" class="nav-link" style="font-size:11px;">AV Suite</a>
-          <a href="prompt-lab.html" class="nav-link" style="font-size:11px;">Prompt Lab</a>
-          <a href="notion.html" class="nav-link" style="font-size:11px;">Notion</a>
-          <a href="tools.html" class="nav-link" style="font-size:11px;">Tools</a>
-          <a href="profile/" class="nav-link" style="font-size:11px;">About Dave</a>
-          <a href="privacy-policy.html" class="nav-link" style="font-size:11px;">Privacy</a>
-          <a href="https://github.com/DaveHomeAssist" target="_blank" rel="noopener noreferrer" class="nav-link" style="font-size:11px;">GitHub ↗</a>
+        <div class="tools-empty" id="toolsEmpty" hidden>
+          <p>No projects match these filters.</p>
+          <button class="reset-filters" id="resetFilters" type="button">Clear filters</button>
         </div>
-        <span style="font-family:var(--ff-mono);font-size:11px;color:rgba(243,244,247,0.35);">© 2026</span>
       </div>
-    </div>
-  </footer>
-  </div>
-
-  <!-- the full project inventory is available for enrichment / future-proofing -->
-  <script src="project-registry-public.js"></script>
-  <script src="js/vendor/gsap.min.js"></script>
-  <script>
-  (function(){
-    var root = document.documentElement;
-    try {
-      var CHIP_ORDER = ['AV','Notion','Apps','Games','Trackers','Sports','Labs'];
-      var grid = document.getElementById('toolsGrid');
-      var chipsBar = document.getElementById('filterChips');
-      var empty = document.getElementById('toolsEmpty');
-      var count = document.getElementById('toolCount');
-      var cards = Array.prototype.slice.call(grid.querySelectorAll('.tool-card'));
-      var buttons = Array.prototype.slice.call(chipsBar.querySelectorAll('.chip-filter'));
-      var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-      var active = 'All';
-      var cardTween = null;
-
-      function inFilter(card){
-        return active === 'All' || card.getAttribute('data-chips').split(' ').indexOf(active) >= 0;
-      }
-
-      // Fade in only the first 12 visible cards; links stay usable throughout.
-      function animate(shown){
-        if (cardTween){ cardTween.kill(); cardTween = null; window.gsap.set(cards, {clearProps:'opacity'}); }
-        if (!window.gsap || (reduceMotion && reduceMotion.matches)) return;
-        cardTween = window.gsap.fromTo(shown.slice(0, 12), {opacity:0}, {opacity:1,duration:0.38,stagger:{amount:0.3,grid:'auto'},ease:'power2.out',clearProps:'opacity',onComplete:function(){ cardTween = null; }});
-      }
-
-      function setActive(chip){
-        active = chip;
-        if (history.replaceState) history.replaceState(null, '', chip === 'All' ? location.pathname : '#' + chip.toLowerCase());
-        buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-chip') === active)); });
-        var shown = cards.filter(function(card){ var on = inFilter(card); card.hidden = !on; return on; });
-        empty.hidden = shown.length > 0;
-        count.textContent = shown.length + ' / ' + cards.length + ' projects';
-        animate(shown);
-      }
-
-      function chipFromHash(){
-        var h = (location.hash || '').replace('#','').toLowerCase();
-        var match = CHIP_ORDER.filter(function(c){ return c.toLowerCase() === h; })[0];
-        return match || 'All';
-      }
-
-      buttons.forEach(function(b){
-        b.addEventListener('click', function(){ setActive(b.getAttribute('data-chip')); });
-      });
-      setActive(chipFromHash());
-      window.addEventListener('hashchange', function(){ setActive(chipFromHash()); });
-    } finally {
-      // The pre-paint hide only covers the gap until GSAP takes over; never leave cards hidden.
-      root.classList.remove('tools-motion');
-    }
-  })();
-  </script>
+      <footer class="directory-footer">
+        <p>The AV by Dave console hosts 19 applications and tools as panels. <a href="av/">Open the console</a>.</p>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="https://github.com/DaveHomeAssist" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </footer>
+      </div>
+    </section>
+  </main>
   <script src="js/sbd-cta-metrics.js" defer></script>
 <script src="js/sbd-public-nav.js" defer></script>
+<script src="js/sbd-shortcuts.js" defer></script>
 </body>
 </html>

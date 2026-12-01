@@ -1,6 +1,150 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+
+async function checkFrameCadence(browser, url, errors) {
+ for (const [width,height] of [[1440,900],[680,900],[375,812],[320,256]]) {
+  const reducedMotion = width === 1440 ? 'no-preference' : 'reduce';
+  const page = await browser.newPage({viewport:{width,height},reducedMotion});
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(url+'#view=reader&edition=43&section=fact&month=2026-11');
+  const reader = page.locator('#readerCadenceMonitor');
+  const mode = reader.getByRole('combobox',{name:'Frame Rate mode'});
+  const slot = reader.getByRole('slider',{name:'Output frame slot'});
+  const status = reader.getByRole('status');
+  const picture = reader.locator('.cadencePictureId');
+  assert.equal(await slot.inputValue(),'1002');
+  assert.match(await status.textContent(),/REPEATED PICTURE.*F1000/);
+  const markerPosition = await reader.locator('.cadenceMarker').evaluate(node=>node.style.left);
+  await slot.press('ArrowLeft');
+  assert.equal(await slot.inputValue(),'1001');
+  assert.equal(await picture.textContent(),'F1000');
+  assert.equal(await reader.locator('.cadenceMarker').evaluate(node=>node.style.left),markerPosition);
+  await mode.press('ArrowUp');
+  assert.equal(await mode.inputValue(),'off');
+  assert.match(await status.textContent(),/NEXT PICTURE.*F1001/);
+  assert.equal(await reader.locator('.cadenceRate').textContent(),'59.94p output');
+  await reader.getByRole('combobox',{name:'Cadence input rate'}).selectOption('60');
+  await mode.selectOption('fractional');
+  await slot.fill('1000');
+  assert.match(await status.textContent(),/SKIPPED PICTURE.*F1000 is skipped/);
+  await page.reload();
+  assert.equal(await slot.inputValue(),'1000');
+  assert.equal(await mode.inputValue(),'fractional');
+  await reader.getByRole('button',{name:'Open 3D Signal Lab'}).click();
+  await page.waitForFunction(()=>signalLab.snapshot().mode==='cadence' && signalLab.snapshot().drawn>0);
+  assert.match(await page.locator('#labReadout').textContent(),/59.94p.*F1000 is skipped/);
+  await page.locator('#labProgress').press('ArrowRight');
+  assert.match(await page.locator('#labReadout').textContent(),/F1002/);
+  if (reducedMotion === 'reduce') {
+   assert(await page.locator('#labPlay').isDisabled());
+  } else {
+   await page.locator('#labPlay').click();
+   await page.waitForFunction(()=>signalLab.snapshot().progress>.54);
+   await page.locator('#labPlay').click();
+   assert.equal(await page.evaluate(()=>signalLab.snapshot().playing),false);
+  }
+  const lab = page.locator('#labCadenceMonitor');
+  if (!await lab.isVisible()) await page.locator('[data-lab-page="controls"]').click();
+  assert.equal(await lab.getByRole('combobox',{name:'Frame Rate mode'}).inputValue(),'fractional');
+  await lab.getByRole('button',{name:'Reset example'}).click();
+  assert.match(await lab.getByRole('status').textContent(),/REPEATED PICTURE.*F1000/);
+  await lab.getByRole('button',{name:'Read Edition 043'}).click();
+  assert.equal(await slot.inputValue(),'1002');
+  assert.equal(await mode.inputValue(),'integer');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.match(await page.locator('#source a').getAttribute('href'),/aja\.com.*12GM_Manual_v1\.16\.pdf/);
+  const [card] = await Promise.all([
+   page.context().waitForEvent('page'),
+   page.locator('#selectedStory').click()
+  ]);
+  await card.waitForLoadState();
+  assert.match(card.url(),/Edition%20043\.png$/);
+  assert.deepEqual(await card.locator('img').evaluate(async image => {
+   await image.decode();
+   return [image.naturalWidth,image.naturalHeight];
+  }),[1080,1920]);
+  await page.close();
+ }
+}
+
+async function checkQuadSdi(browser,url,errors) {
+ const matrix=[[1440,900],[375,812],[320,256]];
+ for(const [width,height] of matrix){
+  const page=await browser.newPage({viewport:{width,height},reducedMotion:width===1440?'no-preference':'reduce'});
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(url+'#view=reader&edition=42&section=fact&month=2026-11');
+  const reader=page.locator('#readerSdiMonitor');
+  const status=reader.getByRole('status');
+  const rate=index=>reader.getByRole('combobox',{name:'SDI '+index+' frame rate'});
+  const mapping=index=>reader.getByRole('combobox',{name:'SDI '+index+' pixel mapping'});
+  const path=index=>reader.locator('[data-input="'+index+'"] path');
+  assert.equal(await rate(4).inputValue(),'60');
+  assert.match(await status.textContent(),/BLOCKED.*SDI 4: 60p vs 59.94p/);
+  assert.notEqual(await path(1).getAttribute('d'),await path(4).getAttribute('d'),'The offset must be visible on the initial scope');
+  assert.equal(await path(4).evaluate(node=>getComputedStyle(node).stroke),'rgb(255, 203, 136)');
+  const initialPath=await path(4).getAttribute('d');
+  await reader.getByRole('slider').fill('9');
+  assert.notEqual(await path(4).getAttribute('d'),initialPath,'Time scrubbing must expose fractional rate drift');
+  await rate(4).press('ArrowUp');
+  assert.equal(await rate(4).inputValue(),'59.94','Keyboard can match the frame rate');
+  assert.match(await status.textContent(),/ELIGIBLE/);
+  assert.equal(await path(1).getAttribute('d'),await path(4).getAttribute('d'));
+  await mapping(2).selectOption('sqd');
+  assert.match(await status.textContent(),/BLOCKED.*SDI 2: SQD vs 2SI/);
+  assert.equal(await path(1).getAttribute('d'),await path(2).getAttribute('d'),'A mapping change does not change frame timing');
+  await rate(3).selectOption('off');
+  assert.match(await status.textContent(),/SDI 3: no signal/);
+  assert.equal(await path(3).getAttribute('d'),'M0 22H320');
+  await rate(1).selectOption('50');
+  assert.match(await status.textContent(),/Compared with SDI 1/);
+  await rate(1).selectOption('59.94');
+  await page.waitForFunction(()=>location.hash.includes('sdi=')&&location.hash.includes('sditime=9'));
+  await page.reload();
+  await reader.waitFor();
+  assert.equal(await mapping(2).inputValue(),'sqd');
+  assert.equal(await rate(3).inputValue(),'off');
+  assert.equal(await reader.getByRole('slider').inputValue(),'9');
+  await reader.getByRole('button',{name:'Open 3D Signal Lab'}).click();
+  assert.match(page.url(),/view=lab.*model=sdi/);
+  await page.waitForFunction(()=>signalLab.snapshot().mode==='sdi'&&signalLab.snapshot().drawn>0);
+  assert.equal(await page.evaluate(()=>signalLab.snapshot().packets?.output),false);
+  const angle=await page.evaluate(()=>signalLab.snapshot().angle);
+  await page.locator('#labStage').press('ArrowRight');
+  assert(await page.evaluate(angle=>signalLab.snapshot().angle>angle,angle),'3D model keeps the existing keyboard orbit');
+  const lab=page.locator('#labSdiMonitor');
+  if(!await lab.isVisible()) await page.getByRole('button',{name:'Adjust inputs',exact:true}).click();
+  assert.equal(await lab.getByRole('slider').inputValue(),'9','Opening 3D must preserve elapsed time');
+  assert.equal(await lab.getByRole('combobox',{name:'SDI 2 pixel mapping'}).inputValue(),'sqd');
+  assert.equal(await lab.getByRole('combobox',{name:'SDI 3 frame rate'}).inputValue(),'off');
+  await lab.getByRole('combobox',{name:'SDI 2 pixel mapping'}).selectOption('2si');
+  await lab.getByRole('combobox',{name:'SDI 3 frame rate'}).selectOption('59.94');
+  assert.match(await lab.getByRole('status').textContent(),/ELIGIBLE/);
+  await page.getByRole('button',{name:'3D view',exact:true}).click();
+  await page.waitForFunction(()=>signalLab.snapshot().packets?.output===true);
+  if(width===1440){
+   const prior=await page.evaluate(()=>signalLab.snapshot().progress);
+   await page.getByRole('button',{name:'Play',exact:true}).click();
+   await page.waitForFunction(prior=>signalLab.snapshot().progress>prior+.02,prior);
+   await page.getByRole('button',{name:'Pause',exact:true}).click();
+   assert.equal(await page.evaluate(()=>signalLab.snapshot().playing),false);
+   await lab.getByRole('slider').fill('9');
+  }else assert(await page.getByRole('button',{name:'Play',exact:true}).isDisabled());
+
+  const fitted=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight);
+  assert(fitted,'Quad Link Lab must keep the viewport shell contained');
+  if(!await lab.isVisible()) await page.getByRole('button',{name:'Adjust inputs',exact:true}).click();
+  await lab.getByRole('button',{name:'Read Edition 042'}).click();
+  assert.equal(await reader.getByRole('slider').inputValue(),'9','Returning to the reader must preserve elapsed time');
+  assert.equal(await rate(3).inputValue(),'59.94');
+  assert.match(await status.textContent(),/ELIGIBLE/);
+  await reader.getByRole('button',{name:'Reset example'}).click();
+  assert.equal(await rate(4).inputValue(),'60');
+  assert.match(await status.textContent(),/BLOCKED/);
+  await page.close();
+ }
+}
+
 (async()=>{
  const base=(process.env.BASE_URL||'http://127.0.0.1:8000').replace(/\/$/,''),url=base+'/demos/engineering-daily/';
  const launch={headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']};
@@ -24,7 +168,9 @@ const {chromium}=require('playwright');
    const expectedDays=await page.evaluate(()=>{const [year,month]=calendarMonth.split('-').map(Number);return new Date(Date.UTC(year,month,0)).getUTCDate();});assert.equal(dates.size,expectedDays);const last=await page.locator('#calendarDatePage').textContent();await page.reload();await page.waitForFunction(()=>window.signalLab);assert.equal(await page.locator('#calendarDatePage').textContent(),last);
   }
   assert.equal(await page.locator('.dailySkip').getAttribute('href'),'#daily-main');
-  await page.locator('#calendarToday').click();assert(await page.locator('.calendarDay[aria-current="date"]').isVisible(),'Today is hidden behind date pagination');
+  await page.locator('#calendarToday').click();
+  // A month change replays the calendar's cell reveal, which starts at visibility:hidden; wait it out, but no longer than the reveal takes.
+  assert(await page.locator('.calendarDay[aria-current="date"]').waitFor({state:'visible',timeout:3000}).then(()=>true,()=>false),'Today is hidden behind date pagination');
   assert(await page.locator('.appHeader a[href="/"]').isVisible());assert(await page.locator('.appHeader a[href="/demos/"]').isVisible());
   for(const theme of ['light','dark']){
    await page.evaluate(theme=>{setTheme(theme);search='optical';document.getElementById('search').value=search;renderList();display(facts.find(f=>![f.title,f.date,f.trackShort,String(f.id).padStart(3,'0')].join(' ').toLowerCase().includes(search)));showWorkspace('archive');},theme);
@@ -32,10 +178,26 @@ const {chromium}=require('playwright');
    await targets();
    assert.equal(await page.locator('#search').inputValue(),'');assert(await page.locator('#selectionContext').isHidden());
    await page.evaluate(()=>{showWorkspace('reader');setReaderTab('fact');});await page.waitForTimeout(30);
-   const complete=await page.evaluate(()=>{
-    const expected='Fact: '+selected.fact+' Why it matters: '+selected.why+' Practical takeaway: '+selected.takeaway;
-    const parts=[];textIndex=0;paginateText();for(let i=0;i<textPages.length;i++){textIndex=i;paginateText();parts.push(document.getElementById('readerText').textContent);}return parts.join(' ')===expected;
-   });assert(complete);
+   assert.equal(await page.locator('.reader [role="tab"]').count(),0);
+   const complete=await page.evaluate(()=>['#readerFact','#readerWhy p','#readerCheck p'].every((selector,index)=>document.querySelector(selector).textContent===[selected.fact,selected.why,selected.takeaway][index]));
+   assert(complete);
+   assert(await page.locator('#source a').isVisible());
+   await page.evaluate(()=>{const edition=facts.find(f=>f.illustration?.alternateBody);if(edition)display(edition);});
+   const control=page.locator('.diagramModes button').last();
+   if(await control.count()){
+    const colors=await page.locator('#editionIllustration text[fill]').evaluateAll(labels=>labels.map(label=>[label.getAttribute('fill'),getComputedStyle(label).fill]));
+    for(const [hex,css] of colors){
+     const rgb=hex.slice(1).match(/../g).map(channel=>parseInt(channel,16));
+     assert.equal(css,'rgb('+rgb.join(', ')+')','Instrument label must retain its specified color');
+    }
+    await control.press('Enter');
+    assert.equal(await control.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#editionIllustration figcaption').textContent(),await page.evaluate(()=>selected.illustration.alternateCaption));
+    const before=page.getByRole('button',{name:'Before',exact:true});
+    await before.press('Space');
+    assert.equal(await before.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#editionIllustration figcaption').textContent(),await page.evaluate(()=>selected.illustration.caption));
+   }
    await targets();
    await page.evaluate(()=>{showWorkspace('lab');signalLab.setPage('controls');});
    await page.selectOption('#labMode','redundancy');if(await page.locator('#labFailure').getAttribute('aria-pressed')==='true')await page.locator('#labFailure').click();await page.locator('#labFailure').click();
@@ -70,6 +232,8 @@ const {chromium}=require('playwright');
   await page.reload();await page.waitForFunction(()=>window.signalLab);assert.equal(await page.locator('#labMode').inputValue(),'redundancy');assert.match(await page.locator('#labControlCondition').textContent(),/interrupted/);
   await page.close();
  }
+ await checkQuadSdi(browser,process.env.SDI_BLOG_URL||url,errors);
+ await checkFrameCadence(browser,process.env.SDI_BLOG_URL||url,errors);
  assert.deepEqual(errors,[]);const report={url,browser:browser.version(),views,errors};console.log(JSON.stringify(report));
  if(process.env.EVIDENCE_DIR)require('node:fs').writeFileSync(process.env.EVIDENCE_DIR+'/public-results.json',JSON.stringify(report,null,2));
  await browser.close();

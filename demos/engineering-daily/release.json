@@ -1,9 +1,65 @@
 {
   "schema": 1,
-  "sourceSha256": "4d69895d933acc7f9d44642f690b03c089581b360a75322040b17c8bdc66637d",
-  "publicSha256": "e16b9973c9fe9cd20ccc0e730cc0a637e96a32a3fe4b9277513a0e02d5367752",
-  "editions": 39,
+  "sourceSha256": "d50818aab71a20a74f703434736f9a942ce32116a8e19afca1d6e10469b4250d",
+  "publicSha256": "99df6f123ba5d5d548609cf9442a1de57aac61e5483b47ad6faae8d1ee460c9b",
+  "editions": 43,
   "files": [
+    {
+      "name": "Edition 043.svg",
+      "id": 43,
+      "date": "2026-11-29",
+      "title": "59.94p to 60p repeats a frame",
+      "sha256": "07350257d0aa0d58d60a0c1b2e5e93c40889617c9fc0c6f90d2470f1327d3fe0"
+    },
+    {
+      "name": "Edition 043.png",
+      "id": 43,
+      "date": "2026-11-29",
+      "title": "59.94p to 60p repeats a frame",
+      "sha256": "1c54cc22ffe6df8fd7c1c7e35b3b3e7f1464f2849ce3aa153e8a0a3d0c38a0d9"
+    },
+    {
+      "name": "Edition 042.svg",
+      "id": 42,
+      "date": "2026-11-28",
+      "title": "Four SDI inputs must agree",
+      "sha256": "3b856cda8c122d6b340bb4800e53c1061e05d57f5d412505d3902616b3eced70"
+    },
+    {
+      "name": "Edition 042.png",
+      "id": 42,
+      "date": "2026-11-28",
+      "title": "Four SDI inputs must agree",
+      "sha256": "9d87a9f8217e37cbf5ef3ec32d26702ad6d3730f17dad8121d6b1577f8b90cd8"
+    },
+    {
+      "name": "Edition 040.svg",
+      "id": 40,
+      "date": "2026-11-27",
+      "title": "SDI checkfield stress test",
+      "sha256": "12236a40ec6acbc58e4584180c4c9662d5dee61133695bce7ac71135bb39086a"
+    },
+    {
+      "name": "Edition 040.png",
+      "id": 40,
+      "date": "2026-11-27",
+      "title": "SDI checkfield stress test",
+      "sha256": "42af5500731a605243efefa81508996f035ffe35299a1b532ea39cd2bd0f7eec"
+    },
+    {
+      "name": "Edition 041.svg",
+      "id": 41,
+      "date": "2026-11-26",
+      "title": "SDI Auto can choose Level A",
+      "sha256": "b05db312d896b7fbe8d24f87ba4b427068e7fd9af5a80460fff5c8af548f799b"
+    },
+    {
+      "name": "Edition 041.png",
+      "id": 41,
+      "date": "2026-11-26",
+      "title": "SDI Auto can choose Level A",
+      "sha256": "b4ca5a84c3c47ad55e5ada8e09afd99543336556acd6cd77154d265fc16ae29e"
+    },
     {
       "name": "Edition 039.svg",
       "id": 39,
