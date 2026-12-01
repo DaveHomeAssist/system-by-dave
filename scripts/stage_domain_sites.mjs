@@ -774,6 +774,13 @@ function stageSite(site, closed, policy, options) {
   } else {
     writeFile(dir, 'index.html', homePage(site, origin));
   }
+  if (site.consoleEntry) {
+    const { path: route, shell } = site.consoleEntry;
+    const consolePage = domainSites.publishedConsole(site, read(shell));
+    writeFile(dir, `${route}index.html`, consolePage);
+    // Old links still open this exact app at the same origin, query and fragment.
+    writeFile(dir, shell, consolePage);
+  }
   for (const [route, targetId] of Object.entries(site.movedTo || {})) {
     const moved = options.config.sites.find((entry) => entry.id === targetId);
     if (!moved) throw new Error(`${site.id} movedTo names unknown site ${targetId}.`);
@@ -809,6 +816,14 @@ function stageSite(site, closed, policy, options) {
       const sitemap = path.join(dir, 'sitemap.xml');
       const xml = fs.readFileSync(sitemap, 'utf8');
       fs.writeFileSync(sitemap, xml.replace('</urlset>', '  <url><loc>' + origin + '/blog/</loc></url>\n</urlset>'));
+    }
+  }
+  if (site.consoleEntry && options.cutover) {
+    const sitemap = fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8');
+    const { path: route, shell } = site.consoleEntry;
+    if (!sitemap.includes(`<loc>https://${site.domain}/${route}</loc>`) ||
+        sitemap.includes(`<loc>https://${site.domain}/${routeFor(shell)}</loc>`)) {
+      throw new Error(`${site.id} sitemap must list only the canonical console path.`);
     }
   }
   const baseRules = robotsRules(robots(site, origin, options.cutover, hasSitemap));
@@ -986,6 +1001,16 @@ function main() {
     }
     const cutover = Boolean(site.cutover) || Boolean(args.simulate);
     const entries = siteEntries(site, registry);
+    const generatedForSite = new Set(generated);
+    if (site.consoleEntry) {
+      const { path: route, shell } = site.consoleEntry;
+      // Both addresses are one directory deep, so relative shell assets resolve identically.
+      if (!/^[a-z0-9-]+\/$/.test(route) || !/^[a-z0-9-]+\/index\.html$/.test(shell) ||
+          !entries.pages.has(shell) || fs.existsSync(abs(`${route}index.html`))) {
+        throw new Error(`${site.id} consoleEntry needs a new top-level path and an owned top-level shell.`);
+      }
+      generatedForSite.add(`${route}index.html`);
+    }
     for (const file of entries.pages) {
       if (movedIndex.has(file)) throw new Error(`${file} is claimed by both ${movedIndex.get(file).site.id} and ${site.id}.`);
       movedIndex.set(file, { site, cutover });
@@ -996,7 +1021,7 @@ function main() {
       throw new Error(`${site.id} home ${site.home} is not one of its pages.`);
     }
     policies[site.id] = storagePolicy(site, registry);
-    plans.push({ site, entries, cutover });
+    plans.push({ site, entries, cutover, generatedForSite });
   }
 
   for (const { site, entries, cutover } of plans) {

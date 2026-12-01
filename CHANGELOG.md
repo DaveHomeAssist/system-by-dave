@@ -1,5 +1,10 @@
 # Changelog
 
+## November 22, 2026. Get behind the AV by Dave console
+
+- The home page now puts the visitor at the controls. The primary action opens the live-show workspace at `/console/`; the show brief remains available as a secondary action.
+- The AV destination stages both `/console/` and `/av/` from the same shell, with `/console/` as canonical and in the AV sitemap. Old links, deep links, installed shortcuts, saved browser records and cached offline console use continue on the same origin. No storage or manifest migration.
+
 ## November 30, 2026. Multiview and On Deck use the bus tally colours
 
 - Multiview program and preview were #e65b4c and #4fb37c. The switcher bus uses the palette danger red and success green, which in the console’s dark theme are #f08d7d and #78c997. On Deck was the ink accent, #f2f0e9. Program and live tiles now use the program red, preview tiles and On Deck use the preview green, and On Hold uses the warning colour.
