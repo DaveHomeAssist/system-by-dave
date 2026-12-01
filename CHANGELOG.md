@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Input borders meet the 3:1 boundary
+
+- Text fields, including the Lighting search, use a border of at least 3:1 against the field fill in every AV palette. The console’s dark search no longer reads as a black box.
+
 ## December 1, 2026. Projctl relay privacy test
 
 - The Mac status relay test rejects full private IPv4 addresses instead of any `10.` or `192.` text. The loose pattern failed whenever a reply timestamp landed on second 10, such as `19:00:10.946Z`.
