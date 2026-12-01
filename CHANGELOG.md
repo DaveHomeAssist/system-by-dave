@@ -8,6 +8,10 @@
 - On a phone the Equipment Lab results scroll with the page.
 - Offline cache generation is `v20261130-equipment-lab-library`.
 
+## December 1, 2026. Engineering Daily probe after the month rollover
+
+- The Engineering Daily browser probe waits up to 3 seconds for today's calendar cell to become visible after pressing Today. From December 1, Today changes the calendar month, which replays the GSAP cell reveal from `visibility:hidden`, so the immediate check failed on CI and blocked every Pages deploy. The page itself was unaffected.
+
 ## November 30, 2026. Teleprompter phone remote
 
 - The Teleprompter remote can run on a phone or tablet on any network. When a relay is set, Remote opens a pairing dialog with a QR code, a six-character check code, Copy link, New code and the existing same-browser window. The phone gets a 256-bit token in the link fragment; the reader and phone join the relay room named by its SHA-256 digest.
@@ -443,7 +447,6 @@
 - Not installed anywhere. The relay release and the Studio and m1 acceptance are separate, approved work.
   Built to the recommended options for MF-1, MF-2 and MF-3, and Dave confirmed MF-1 to MF-5 on 2026-11-21 (MF-4 is
   the write-only status token, MF-5 the projector power rule).
-
 
 ## November 20, 2026. Frozen workspace navigation
 
@@ -1196,7 +1199,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
   controls and dialog focus handling. Mocked scan regression makes no inference
   calls. Source validation and deployment remain separate.
 
-
 ## October 30, 2026: Preserve heatmap exports during sync
 
 - Validate source revisions and stage and compare heatmap exports before replacement. Restore the previous export when promotion fails, and retain its backup if restoration fails.
@@ -1276,7 +1278,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Add Equipment Lab as a standalone AV module and four native workspace panels.
 - Import the hash-pinned 43-entry shared catalog and unchanged Cartoni reference GLB.
 - Preserve existing model links and control IDs, with generic Panasonic context.
-
 
 ## 2026-10-23 — Boxlens social preview
 
@@ -1386,7 +1387,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Add a native Audio Signal flow panel and view with editable devices, directed connections, upstream/downstream tracing and an accessible connection list. Distinguish labelled line level, speaker level and unknown signals; retain unconfirmed routes and device details.
 - Offer a reviewed powered-top/passive-sub template without inferring models, quantities, settings or wiring from planning tables. Block known signal-domain mismatches.
 - Save the optional graph inside the existing Audio v1 document, preserving old plans, tables, source snapshots and export/import behaviour. Include compatibility and browser regression coverage.
-
 
 ## 2026-10-15 — Specialist panels return to the console
 
@@ -1849,7 +1849,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Preserve a plan's entered title and metadata when its first legacy routes or destinations are imported. Only a pristine default plan with incoming records adopts source metadata; empty imports never rename the plan. Original source metadata remains in Export original.
 - Add unit and browser regression coverage for a configured, saved plan with no existing records.
 
-
 ## 2026-10-03 — AV Video Displays & Projection
 
 - Added an optional Displays workspace with display and projection details, explicit stable route links, trace-to-canvas navigation, missing-link checks and separate operator statuses.
@@ -1866,7 +1865,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 ## 2026-10-03 — Preserve Throwline range readouts
 
 - Move the existing wide/tele throw distances into bounded Facts alongside detailed ratio fit, preserving access after compacting the persistent set-mark banner. Add a visibility regression and roll the shared offline cache.
-
 
 ## 2026-10-03 — WebKit workspace verification
 
@@ -1894,7 +1892,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Add explicit converter/processor output signal details with backward-compatible blank defaults; never copy HDMI or format claims past an unspecified conversion. Keep the sample recorder connected to the shared switcher.
 - Replace repeated device fault badges with one route issue banner linked to Checks; distinguish operator-reported status from physical verification. Compact desktop chrome and reveal unused ports when relevant.
 
-
 ## 2026-10-02 — Anchored video menus
 
 - Render format and connector menus inside AV Video so embedded browsers cannot place their native popup on another monitor. Keep options within the page viewport with keyboard selection, cancellation and typeahead.
@@ -1911,7 +1908,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Import either existing sheet after preview, preserve full original sources and statuses, prevent duplicate imports, and provide complete JSON backup/restore. Explicit saves fail closed for unreadable storage and stale tabs. Existing sheet keys are read-only to the new application.
 - Launch Video prominently from Toolbox and fold its two predecessor cards into that application. New visits enter Toolbox by default; explicit Show Console routes and stored choices remain supported.
 - Add typed source, reproducible builds, unit and browser gates. This is the route-and-patch slice; display, projection, cameras, playback, streaming and recording consolidation remains open.
-
 
 ## 2026-10-02 — Remove Workbook recovery from consolidation scope
 
@@ -2212,7 +2208,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 
 - The live FMP hygiene probe (`npm run hygiene:fmp`) reported Red on every run because check P5 required `fmp/` and `fmpwalk/` to pin the same fmp-suite commit. The walk was retired in fmp-suite `0946989` and is no longer exported, so the two could not match again. P5 now checks that active releases (`fmp/`) share one export and that the frozen `fmpwalk/` release stays at `5d67a92`, so an unplanned re-release still fails.
 - `npm run test:fmp-hygiene` covers the rule offline and runs in the FMP release check and the Pages workflow. `docs/fmp-hygiene-routine.md` describes P4 and P5 as they now work.
-
 
 ## 2026-09-25 — AV by Dave tools protect saved work
 
@@ -3227,7 +3222,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
   four-channel panel assignment; keep vendor manuals linked at source.
 - Extend the managed FMP allowlist, provenance and shell checks. Camera and walk
   storage, authentication, commissioning and explicit submission remain intact.
-
 
 ## 2026-09-17
 
