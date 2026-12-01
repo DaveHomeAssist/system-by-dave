@@ -131,7 +131,7 @@ try {
    await page.goto(`${base}/equipment-lab/?equipment=${pack.id}&state=not-a-state`);await settle(pack.states[0][1]);
   }
   await page.getByLabel('Find equipment').fill('Panasonic');assert.equal(await page.locator('.lab-card').count(),3);
-  await page.getByLabel('Find equipment').fill('Generic Panasonic');assert.equal(await page.locator('.lab-card').count(),1);await page.locator('.lab-card').click();await page.getByText('This is a generic context model.',{exact:false}).waitFor();assert.equal(await page.locator('.lab-canvas').count(),0);
+  await page.getByLabel('Find equipment').fill('Generic Panasonic');assert.equal(await page.locator('.lab-card').count(),1);await page.locator('.lab-card').click();await page.locator('.lab-canvas[data-ready=true][data-controls="1"][data-selected="camera.body"]').waitFor();
   await page.getByLabel('Find equipment').fill(pack.find);await page.locator('.lab-card').click();await ready(pack);
   assert.equal(await page.locator('.lab-control select').inputValue(),pack.first);
   for(const theme of ['light','dark']) {

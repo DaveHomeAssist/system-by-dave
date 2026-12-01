@@ -1,12 +1,20 @@
 # Changelog
 
+## November 30, 2026. Equipment Lab camera rig and console models
+
+- C01 and C03–C07 open in the Equipment Lab inspector with a 3D canvas and a part list. C01 is the Fujinon XA66 box lens (eight parts). C03–C07 are one part each: camera body, studio viewfinder, lens cradle, tripod and pan bars.
+- I01, I02 and I03 open the same way with a control list: ETC Ion (119 controls), the Universal 2x20 wing (120) and SmartFade 1248 (81). Six rear SmartFade ports stay unmodelled.
+- Each card uses that package's preview. C03–C07 no longer share the camera-rig still. I01 and I02 are no longer pending, and I03 uses its package preview.
+- The nine packages join the offline set. Cache generation is `v20261201-pr676`.
+- The packages are approximate and not qualified. C07 is drawn with two symmetric long pan bars. Cartoni's standard is one telescopic bar plus a short front handle. SmartFade keeps the source viewer's mesh count. The geometry is unchanged, pending Dave's decision.
+
 ## November 30, 2026. Equipment Lab library loading
 
 - An entry without a native model shows its preview and an Open model viewer button that says it opens in a new tab.
 - A deep link scrolls the selected card into the Equipment library list.
 - I01 and I02 have previews. R01–R13 each use their own crop of the rig render, and the Godox TL60 preview is framed on the tube. Camera entries keep their existing previews.
 - On a phone the Equipment Lab results scroll with the page.
-- Offline cache generation is `v20261201-pr675`.
+- Offline cache generation is `v20261201-pr676`.
 
 ## November 30, 2026. Honest console offline status
 

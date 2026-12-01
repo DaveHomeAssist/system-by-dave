@@ -1,0 +1,29 @@
+{
+  "ids": [
+    "support.cradle"
+  ],
+  "missing": [],
+  "textures": 0,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.1129999996125698,
+      0,
+      -0.3700000047683716
+    ],
+    "max": [
+      0.11299999961256983,
+      0.196999998152256,
+      0.3700000047683716
+    ],
+    "size": [
+      0.22599999922513964,
+      0.196999998152256,
+      0.7400000095367432
+    ]
+  },
+  "triangles": 552,
+  "sceneChildren": 1,
+  "rootName": "cradleroot",
+  "nonFinite": 0
+}

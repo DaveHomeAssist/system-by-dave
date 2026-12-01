@@ -255,6 +255,20 @@ Panasonic's warnings and advice. It is the byte-for-byte copy of Dave's file
 The headless Chromium the probe uses has no H.264 decoder, so the probe does
 not play the video. Chrome, Safari, Edge and Firefox play it.
 
+## Native packages for C01, C03–C07 and I01–I03
+
+On 30 November 2026 the host registered native GLB packages for the camera-rig entries and the three lighting consoles that still opened in the legacy viewer. C02, P01, P02 and P03 are unchanged. The catalog still holds 46 entries: the confirmed 43 plus P01, P02 and P03. Only the representation of C01, C03–C07 and I01–I03 changed. Their viewer links are untouched.
+
+- **Packages.** Each folder under `equipment-lab/data/models/` has a GLB, definition, manifest and preview. The camera packages also keep their evidence stills. Nothing is compressed, and every resource is embedded, matching the loader used by C02 and the projectors.
+- **Registry.** `PACKAGES` in `apps/equipment-lab/src/model.ts` names each entry's items, the item a bare link opens on, the orbit limits and the views from the package. The camera entries use part. The consoles use control. C01 opens on the lens housing. C03–C07 are a single part, so selecting that part tints the whole model. I01 opens on Master playback Go (119 controls), I02 on upper row fader 1 (120) and I03 on fader 1 (81). Six rear SmartFade ports are unmodelled and are not in the list.
+- **Splash.** C01 and C03–C07 use the preview shipped with each package. The shared camera-rig still remains on disk and is no longer the card image for those entries. I01 and I02 are no longer pending. I03's card uses its package preview.
+- **Release pin.** `scripts/equipment_lab_release.mjs --check` still accepts release 1.2.0 and the 43-entry family. The allowlist now includes the nine packages, and `source_provenance.json` records the new manifest hash. The shared-repository commit stays `7c81bb60335e68ff4d767093a34de32919a21601`, because these files were integrated on the host rather than imported from a newer shared release. A later import that drops them will stop and ask for an explicit migration.
+- **Offline.** Manifest, definition and GLB for each new package join the offline set under cache generation `v20261201-pr676`.
+
+C01 and C03–C07 are approximate and not qualified. C03–C06 are generic: no device identity is asserted. C07 is drawn with two symmetric long pan bars. Cartoni's standard configuration is one telescopic bar plus a short front handle. I03 keeps the source viewer's 1,027 meshes and 162,546 triangles. The geometry is unchanged pending those decisions.
+
+Rollback: revert the host commit. That restores the procedural representations and the previous offline generation. Saved arrangements are untouched.
+
 ## Small screens
 
 Recorded on 13 November 2026. Two layout defects predated release 1.1.0 and
