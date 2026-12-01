@@ -24,6 +24,8 @@
   --av-control: #f4ede4;
   --av-line: #d6cabc;
   --av-line-strong: #a99584;
+  /* Field edges need 3:1 against the control fill. --av-line-strong is 2.47:1 here. */
+  --av-input-border: #8a7564;
   --av-text: #211d1a;
   --av-text-2: #4e463f;
   --av-muted: #62594f;
@@ -76,6 +78,7 @@ html[data-av-theme="white"] {
   --av-control: #ffffff;
   --av-line: #d0d0d0;
   --av-line-strong: #8a8a8a;
+  --av-input-border: #8a8a8a;
   --av-text: #111111;
   --av-text-2: #333333;
   --av-muted: #555555;
@@ -118,6 +121,8 @@ html[data-av-theme="white"] {
     --av-control: #101720;
     --av-line: #2d3948;
     --av-line-strong: #526174;
+    /*  --av-line-strong is 2.85:1 on the Stage Slate field fill. */
+    --av-input-border: #6e8196;
     --av-text: #f4f0e8;
     --av-text-2: #d0c8bc;
     --av-muted: #b4ac9f;
@@ -168,6 +173,7 @@ html[data-av-theme="dark"] {
   --av-control: #101720;
   --av-line: #2d3948;
   --av-line-strong: #526174;
+  --av-input-border: #6e8196;
   --av-text: #f4f0e8;
   --av-text-2: #d0c8bc;
   --av-muted: #b4ac9f;
@@ -212,6 +218,7 @@ html[data-av-theme="black"] {
   --av-control: #050505;
   --av-line: #2f2f2f;
   --av-line-strong: #686868;
+  --av-input-border: #686868;
   --av-text: #ffffff;
   --av-text-2: #dedede;
   --av-muted: #bdbdbd;
@@ -255,6 +262,7 @@ html[data-av-tool="av-suite"]:is([data-av-theme="light"], [data-av-theme="system
   --av-control: #ffffff;
   --av-line: #d8d6cc;
   --av-line-strong: #85837a;
+  --av-input-border: #85837a;
   --av-text: #141412;
   --av-text-2: #34342f;
   --av-muted: #57554d;
@@ -287,6 +295,7 @@ html[data-av-tool="av-suite"][data-av-theme="white"] {
   --av-control: #ffffff;
   --av-line: #d8d6cc;
   --av-line-strong: #85837a;
+  --av-input-border: #85837a;
   --av-text: #141412;
   --av-text-2: #34342f;
   --av-muted: #57554d;
@@ -320,6 +329,7 @@ html[data-av-tool="av-suite"][data-av-theme="white"] {
     --av-control: #0a0a09;
     --av-line: #2f2f2b;
     --av-line-strong: #6e6c64;
+    --av-input-border: #6e6c64;
     --av-text: #f2f0e9;
     --av-text-2: #cfcdc4;
     --av-muted: #aba89e;
@@ -354,6 +364,7 @@ html[data-av-tool="av-suite"][data-av-theme="dark"] {
   --av-control: #0a0a09;
   --av-line: #2f2f2b;
   --av-line-strong: #6e6c64;
+  --av-input-border: #6e6c64;
   --av-text: #f2f0e9;
   --av-text-2: #cfcdc4;
   --av-muted: #aba89e;
@@ -386,6 +397,7 @@ html[data-av-tool="av-suite"][data-av-theme="black"] {
   --av-control: #000000;
   --av-line: #2f2f2b;
   --av-line-strong: #6e6c64;
+  --av-input-border: #6e6c64;
   --av-text: #f2f0e9;
   --av-text-2: #cfcdc4;
   --av-muted: #aba89e;
@@ -500,14 +512,14 @@ html[data-av-theme]:not([data-av-tool="throwline"]):not([data-av-tool="pixelforg
 }
 
 html[data-av-theme] :where(input, select, textarea) {
-  border-color: var(--av-line);
+  border-color: var(--av-input-border, var(--av-line-strong));
   background-color: var(--av-control);
   color: var(--av-text);
 }
 
 html[data-av-theme] :where(input, select, textarea):hover,
 html[data-av-theme] :where(input, select, textarea):focus {
-  border-color: var(--av-line-strong);
+  border-color: var(--av-input-border, var(--av-line-strong));
   background-color: var(--av-surface-2);
 }
 

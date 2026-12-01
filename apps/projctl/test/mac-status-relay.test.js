@@ -50,7 +50,8 @@ test('the status token opens its two routes and nothing else', { timeout: 30000 
   const summary = await projectors.json();
   assert.equal(summary.projectors.length, 4);
   assert.deepEqual(Object.keys(summary.projectors[0]).sort(), ['current', 'lane', 'lastReplyAt', 'online', 'power', 'shutter', 'slot']);
-  assert.doesNotMatch(JSON.stringify(summary), /"ip"|password|192\.|10\./);
+  // Full private IPv4 addresses only: a bare "10." also matched timestamps such as 19:00:10.946Z.
+  assert.doesNotMatch(JSON.stringify(summary), /"ip"|password|\b192\.168\.\d{1,3}\.\d{1,3}\b|\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/);
   assert.equal((await send(relay, '/api/mac-status/projectors')).status, 401);
 });
 

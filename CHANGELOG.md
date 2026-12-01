@@ -15,6 +15,14 @@
 - Form fields on a phone stay at least 16px, so iOS does not zoom the page on focus. Scorecard toolbar buttons are large enough to tap.
 - The Field Kit page paints the open $12 checkout, and the download page says it is checking the link before it says the link is missing. The resume stays visible in print and without JavaScript. A saved theme is applied before the first paint on Equipment Lab, the demos, the blog and Notion Agents. PixelForge no longer greets every visitor by name.
 
+## November 30, 2026. Input borders meet the 3:1 boundary
+
+- Text fields, including the Lighting search, use a border of at least 3:1 against the field fill in every AV palette. The console’s dark search no longer reads as a black box.
+
+## December 1, 2026. Projctl relay privacy test
+
+- The Mac status relay test rejects full private IPv4 addresses instead of any `10.` or `192.` text. The loose pattern failed whenever a reply timestamp landed on second 10, such as `19:00:10.946Z`.
+
 ## November 30, 2026. Equipment Lab camera rig model
 
 - R01–R13 open in the Equipment Lab inspector on one shared 3D rig. Selecting a row lights every part of that row. R01 opens on the camera body (45 parts). The other twelve rows open on their own main part. The model is not reloaded when the row changes.
