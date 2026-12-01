@@ -4,6 +4,7 @@
 
 - The Ion Workbench viewer, including the camera rig and SmartFade (`?gear=smartfade1248`), is published at `/equipment-lab/viewers/ion/` on avbydave.com.
 - Equipment Lab, Box Lens, and the AV console gear panels open that same-origin viewer. The retired external host is no longer requested.
+
 ## November 30, 2026. Teleprompter phone remote
 
 - The Teleprompter remote can run on a phone or tablet on any network. When a relay is set, Remote opens a pairing dialog with a QR code, a six-character check code, Copy link, New code and the existing same-browser window. The phone gets a 256-bit token in the link fragment; the reader and phone join the relay room named by its SHA-256 digest.
@@ -525,6 +526,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 
 - When another controller holds a Panasonic projector's PJLink link, the relay now reads power and shutter on the projector's control port and sends power and shutter there, instead of showing the projector as unreachable. PJLink stays the link whenever it answers, and is retried every five minutes. Input, the alarm summary and light hours read "not reported" while the control port is in use.
 - Built against stand-in servers (`test/panasonic-control-port.test.js`). The driver file was installed on the show computer on November 18 with one relay restart, after which both affected projectors came online in the relay's log; no power or shutter command has been sent to a real projector on this path and the rig acceptance steps are not yet run. Brief, rig acceptance steps and decisions PCP-1 and PCP-2: `apps/projctl/docs/panasonic-control-port.md`.
+
 ## Projctl power operator page, 2026-11-18
 
 - Add `power.html` to the Projctl relay: a guided checklist for the crew member who turns the four projectors on each morning and off each night. Two modes, five steps each, one step open at a time. Lanes B and C use the relay's existing power command, with its two-step power off, Show Lock, stale-reply and cooling guards unchanged. Lanes A and D are done by handheld remote and are recorded with a "confirmed by eye" tick and an operator-started 170 second cooling countdown. The page never commands A or D and never draws a lane the relay has not reached as a reading.
@@ -795,6 +797,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
   records for lanes B and C do not agree with lane D's throw. Decisions FC-D6
   to FC-D9 are in `docs/frozen-case.md`.
 - The case now also runs on pull requests that touch `ProjectorThrow/`.
+
 ## 2026-11-14
 
 - WST Planning adds current R5 signal-flow diagrams, the consolidated R4 document packet and section links while preserving
@@ -951,6 +954,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - `npm run test:equipment-lab-browser` now checks, at every size except 320 x 256, that the page frame and its controls are on screen, the switcher is a bar, each open panel has a body, the picture is at least 120 px tall on a sideways phone, no part of the inspector covers another, and every control can be reached. It adds 320 x 568 and the console route at both phone sizes: 163 layout cases and 104 panel checks for C02 and P01 in both themes. Run against the previous build it fails in 40 of those states, all at 844 x 390 and 320 x 568.
 - Cache generation is now `v20261113-console-phone-panels`.
 - Sizes are emulated in Chromium. No physical phone or WebKit browser was checked. At 320 x 256 the header, view strip and switcher still leave the panel no room. Details: `docs/equipment-lab.md`.
+
 ## November 12, 2026: Equipment Lab tab is now Video and projection
 
 - The Equipment Lab splash tab that holds the switcher, shading panel, PTZ camera, joystick and the Barco UDM-4K22 is named Video and projection. It was Video & PTZ, which did not cover the projector. The same name appears as the group heading in the results and as the discipline of each entry in the selected-equipment sheet. On narrow screens the tab still reads Video.
@@ -1312,6 +1316,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Keep Ion private and online-only. Authenticated cross-origin browser acceptance remains a release gate.
 - Update the AV Suite shell browser probe for the new Gear 3D chooser group (11 groups; Gear 3D panels render as framed viewers).
 - Fix the gear viewer loading/recovery overlay text colour: use host body text (`--text`) instead of the on-accent `--ink`, which was unreadable in both palettes.
+
 ## 2026-10-18 — Theme probe document readiness
 
 - Wait for the navigated document to finish loading before seeding its stored theme or sampling theme contracts. Exclude the previous document while following client redirects; bound the wait to ten seconds and report the URL, document state and stylesheet status on failure.
@@ -1389,6 +1394,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 
 - Retain the approved System/profile subject tabs, pagination and saved light/dark controls; preserve contact/PDF corrections and accessible mobile navigation. AV lands directly in the current console.
 - Reconcile the landing PR with the released single AV console. Preserve retired route redirects and current application builds; retain AV social artwork, development-file exclusions and the branded not-found page. Final Dave approval remains required before merging the website stack.
+
 ## 2026-10-14 — Individual Calculator panels in the shared console
 
 - Remove all whole-app specialist tiles from the shared chooser and new views. Standalone tools keep their normal Rail links. Existing saved specialist slots remain stored unchanged, with separate-page recovery links instead of iframes. Exercise every native menu choice as a replacement in the same workspace.
@@ -1812,6 +1818,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Organize twelve Show Operations routes into bounded task views while retaining every application model, storage key, field, import/export shape and handler. Retain derived operator cards and the independent Show Handoff workflow.
 - Keep Show Board’s timeline, sessions, current/next actions, issues, snapshots and conflict recovery accessible through specialist views; paginate setup and dialogs and restore explicit theme choice.
 - Preserve full printed field values, long record scrolling and original show-context controls. Extend the opt-in pager to avoid resize feedback and preserve keyboard focus in WebKit.
+
 ## 2026-10-03 — Calculator header theme correction
 
 - Use the shared foreground token for the compact calculator title so it stays readable on the light header. The deployment theme gate caught the inherited hero color before publication.
@@ -2197,6 +2204,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Throwline Stage 3D now loads the upstream minified three.js r184 builds (`three.module.min.js` and `three.core.min.js`, 187 KB gzip) instead of the unminified ones (about 420 KB gzip). Both files are preloaded, so the engine starts downloading with the page instead of after `three-d-stage.js` runs. The addons, the exporters and the scene are unchanged.
 - `scripts/vendor_throwline_three.js`, the Stage 3D import map, `verify_throwline_release.js` and the AV offline manifest use the new file names. Offline cache version `v20260925-throwline-min`, so installed copies drop the old engine files.
 - From the three.js apps audit. The `ProjectorThrow/` link is unchanged: the registry route drives the sitemap, navigation and saved tool identity.
+
 ## 2026-09-25 — FMP hygiene probe: P5 follows the retired walk
 
 - The live FMP hygiene probe (`npm run hygiene:fmp`) reported Red on every run because check P5 required `fmp/` and `fmpwalk/` to pin the same fmp-suite commit. The walk was retired in fmp-suite `0946989` and is no longer exported, so the two could not match again. P5 now checks that active releases (`fmp/`) share one export and that the frozen `fmpwalk/` release stays at `5d67a92`, so an unplanned re-release still fails.
@@ -2228,6 +2236,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Docs:
   - `docs/camera-training-links.md` lists the FMP links as implemented, and `test:camera-training-links` checks them in the exported rig catalog, explorer configs, guide and hub.
   - `docs/public-content-contract.md` records the shader panel naming rule.
+
 ## 2026-09-25 — Private pages no longer published
 
 - The Pages staging step now excludes `flooring-contract-review.html` and `house/56-harding/` from `_site` and fails the step if either is present; both stay in the repository but are no longer served on systembydave.com (audit SEC-003).
@@ -2321,6 +2330,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Required an explicitly entered manufacturer power factor before the LED planner shows current or circuit estimates in either phase mode. Previously stored assumed factors are cleared; watts remain visible, and balanced three-phase voltage is identified as line-to-line.
 - Marked the processor port count as a generic minimum and the default cabinet watts and port capacity as sample planning values. Moved results ahead of the long input stack on mobile, added section jumps, and rolled the AV offline cache with Stage 3D's version pin.
 - Expanded the LED browser probe for numeric drafts, PF migration and reload, single- and three-phase estimates, mobile result order, and section navigation.
+
 ## 2026-09-23 — FMP pavilion, FOH and LED walls
 
 - Added evidence-tagged shell, house fixtures and independently replaceable touring equipment; overview cutaway preserves physical monitor obstructions.
