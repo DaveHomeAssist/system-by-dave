@@ -1,10 +1,7 @@
 {
   "schema": "equipment-lab.previews.v1",
   "description": "Renders of approximate 3D models for the Equipment Lab splash. They are not product photographs and prove nothing about physical accuracy.",
-  "pending": [
-    "I01",
-    "I02"
-  ],
+  "pending": [],
   "images": [
     {
       "file": "atem-hd8-iso.jpg",
@@ -27,14 +24,8 @@
     },
     {
       "file": "camera-rig.jpg",
-      "inventoryIds": [
-        "C03",
-        "C04",
-        "C05",
-        "C06",
-        "C07"
-      ],
-      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage",
+      "inventoryIds": [],
+      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage; no longer used by C03-C07, which have their own package previews",
       "bytes": 25700,
       "sha256": "b9cf2583605d6de39583d276abdd92472602e4e7c3e3787a2f0e2178504cc944"
     },
@@ -48,6 +39,16 @@
       "sha256": "b935235dbc91561273d587450b73c6c6a6c4c1ba9c8438ea421a6aefd66b68c8"
     },
     {
+      "file": "cartoni-pan-bars.jpg",
+      "inventoryIds": [
+        "C07"
+      ],
+      "source": "equipment-lab/data/models/cartoni.panbars.inspection/preview.jpg, copied unchanged",
+      "bytes": 9563,
+      "sha256": "c185b8b713d2de825c67689dd8740a4cbb89589db0295957e4b8fb8d2be35106",
+      "geometrySourceSha256": "9fee2784ba6694df8c38dd77cbe31f39d865146920b5b44aed5e04ee4e2760d3"
+    },
+    {
       "file": "ccu4.jpg",
       "inventoryIds": [
         "F02"
@@ -57,34 +58,116 @@
       "sha256": "425dc1e4be86ec42f5be6ea899ff263e01ed6a184fde97fb5e8ad43c00659f5a"
     },
     {
-      "file": "fmp-rig.jpg",
+      "file": "etc-2x20-wing.jpg",
       "inventoryIds": [
-        "R01",
-        "R02",
-        "R03",
-        "R04",
-        "R05",
-        "R06",
-        "R07",
-        "R08",
-        "R09",
-        "R10",
-        "R11",
-        "R12",
-        "R13"
+        "I02"
       ],
-      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized",
+      "source": "equipment-lab/data/models/etc.fadewing2x20.inspection/preview.jpg, copied unchanged",
+      "bytes": 23775,
+      "sha256": "c796e37fbcf135bfc7a52033c6e70b194bd08c83a6a3d8f69bad09c1feaf7562",
+      "geometrySourceSha256": "2ad54c7b667393bc78e64596e4103683f9b914a273c7eb26b7742d0a5efe3ab3"
+    },
+    {
+      "file": "etc-ion.jpg",
+      "inventoryIds": [
+        "I01"
+      ],
+      "source": "equipment-lab/data/models/etc.ion.inspection/preview.jpg, copied unchanged",
+      "bytes": 19043,
+      "sha256": "880410dafbad7cf508e5f3e7f9abf4b177e01ec65b721ec7e16ab42513fe4476",
+      "geometrySourceSha256": "8f94c6e5be23b9d1d1319af856a8e692b5a296faea0b809a3558607a615ec327"
+    },
+    {
+      "file": "etc-smartfade-1248.jpg",
+      "inventoryIds": [
+        "I03"
+      ],
+      "source": "equipment-lab/data/models/etc.smartfade1248.inspection/preview.jpg, copied unchanged",
+      "bytes": 24181,
+      "sha256": "59cac94bbccc64c8e45545a134be6e1cc0ac612d703b7d1be71191bfc423c484",
+      "geometrySourceSha256": "75919b2561f713fc124371ff02777cd706666bd386f52262a2370dd6e8862a2f"
+    },
+    {
+      "file": "fmp-rig.jpg",
+      "inventoryIds": [],
+      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized Host crops of this plate are the per-entry R01\u2013R13 previews.",
       "bytes": 38155,
       "sha256": "3676fd83638a984bf003115b7552f0a7c6e325b296d10922ece8a13797e01455"
     },
     {
       "file": "fujinon-digipower66.jpg",
+      "inventoryIds": [],
+      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage; no longer used by C01, which has its own package preview",
+      "bytes": 22168,
+      "sha256": "13aaa2825a47e8dae6ef0119d90880770be097364545fdc34ed10160c652ab08"
+    },
+    {
+      "file": "fujinon-xa66.jpg",
       "inventoryIds": [
         "C01"
       ],
-      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage",
-      "bytes": 22168,
-      "sha256": "13aaa2825a47e8dae6ef0119d90880770be097364545fdc34ed10160c652ab08"
+      "source": "equipment-lab/data/models/fujinon.xa66.inspection/preview.jpg, copied unchanged",
+      "bytes": 13944,
+      "sha256": "2a9d904c5f6d96256b81a353ac2553e440a445d0ba5e94b0e7238434dbb7714c",
+      "geometrySourceSha256": "7641d24dfaa91843a6fcfabba1b4ce6adb117a7da5d92d030fb9555b6d4839ba"
+    },
+    {
+      "file": "generic-camera-body.jpg",
+      "inventoryIds": [
+        "C03"
+      ],
+      "source": "equipment-lab/data/models/generic.camerabody.inspection/preview.jpg, copied unchanged",
+      "bytes": 11915,
+      "sha256": "9e0b18a1aaac5cf7266f3438baff7d4acc92cc7da691ede8747f1143db9eb0c0",
+      "geometrySourceSha256": "d20c6f233c304b04ce995beed6de41bb165dc176bae595b449e761d5e7d27218"
+    },
+    {
+      "file": "generic-lens-cradle.jpg",
+      "inventoryIds": [
+        "C05"
+      ],
+      "source": "equipment-lab/data/models/generic.lenscradle.inspection/preview.jpg, copied unchanged",
+      "bytes": 7586,
+      "sha256": "9c3d17df67efd9f5add59dd87d8912296f7acde64187a5b5cd67e771110c5386",
+      "geometrySourceSha256": "2051b233003c1acdc2bae820fc6873e6f2e7ca553e9f75ce4d2fe3ca8532cea8"
+    },
+    {
+      "file": "generic-studio-finder.jpg",
+      "inventoryIds": [
+        "C04"
+      ],
+      "source": "equipment-lab/data/models/generic.studiofinder.inspection/preview.jpg, copied unchanged",
+      "bytes": 9556,
+      "sha256": "6ffaa796df7e38dbcfac0621a0bd4b528a22c6f9b2fa164be6ee20d6a4fe24cc",
+      "geometrySourceSha256": "eb7b65e84cc4160998fd05ce83754e7e26963dd9ba3da2bcff2d4d706e0286e4"
+    },
+    {
+      "file": "generic-tripod.jpg",
+      "inventoryIds": [
+        "C06"
+      ],
+      "source": "equipment-lab/data/models/generic.tripod.inspection/preview.jpg, copied unchanged",
+      "bytes": 10599,
+      "sha256": "b43946608702885d9794152308d72c3f767ca1142289aac1b8b0d86b0f854825",
+      "geometrySourceSha256": "ec9360e18a2adc17d558bb64b22ad2a261fcc1e45f355674d614bff1c2f54e86"
+    },
+    {
+      "file": "ion-classic.jpg",
+      "inventoryIds": [
+        "I01"
+      ],
+      "source": "Host stand-in on the Equipment Lab paper stage #e9eae0. This entry has no model render.",
+      "bytes": 11040,
+      "sha256": "9183ff85208eefac48afda3fa305f811c88221b58f7bde256902065f4d014fbe"
+    },
+    {
+      "file": "ion-fader-wing.jpg",
+      "inventoryIds": [
+        "I02"
+      ],
+      "source": "Host stand-in on the Equipment Lab paper stage #e9eae0. This entry has no model render.",
+      "bytes": 10595,
+      "sha256": "d3dfabb15bda77531787a3bf32d69c47e8e375af029b4c9e6cfcf5efb2d525c9"
     },
     {
       "file": "nnc-cdj-3000.jpg",
@@ -211,9 +294,9 @@
       "inventoryIds": [
         "N15"
       ],
-      "source": "DaveHomeAssist/nononsensephilly@3cfdc6e1c76872336cc217237e29834af834e342, approved main; rendered on Dominic on 2026-11-06, light stage #e9eae0, grid hidden",
-      "bytes": 8045,
-      "sha256": "5571bfa66577c42a8ceb408e253be0ef87ea4824eebb5d507eeddc769dd773ab",
+      "source": "Reframed from the 2026-11-06 Godox TL60 render: the tube is turned horizontal and scaled so it fills the card instead of sitting as a thin vertical line. Same geometry source.",
+      "bytes": 5070,
+      "sha256": "904a793c6dac8ae94d1a7113b4fb934163d8099876d90cae0e638aeed66917d8",
       "geometrySourceSha256": "5ebe5349ccfb62acd9a7e39f395381386c221222f5cec9e52c6f0b58cc11aa4e"
     },
     {
@@ -276,11 +359,126 @@
       "geometrySourceSha256": "0c139dd9d72c73f55f86631b188e2e9c513d73423df7d7d1a053cc030d4a8006"
     },
     {
-      "file": "smartfade-1248.jpg",
+      "file": "r01-ursa-body.jpg",
       "inventoryIds": [
-        "I03"
+        "R01"
       ],
-      "source": "Ion Workbench SmartFade 1248 viewer capture, cropped to the stage",
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 18412,
+      "sha256": "00f1ebd273a5a4fc6768aa07072bd7a657fac000399bc13aaf1d7d7baa61ece6"
+    },
+    {
+      "file": "r02-lens.jpg",
+      "inventoryIds": [
+        "R02"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 8299,
+      "sha256": "e142f79473845201eb6d5d977cca8e1d44d6b47d0a5e8f9386d3de6181e38b25"
+    },
+    {
+      "file": "r03-viewfinder.jpg",
+      "inventoryIds": [
+        "R03"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 11488,
+      "sha256": "5f94ec5faf1a64c96803d9870019e0c445f5921f008a8c963a915d7e42a6bec9"
+    },
+    {
+      "file": "r04-camera-fiber.jpg",
+      "inventoryIds": [
+        "R04"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 11700,
+      "sha256": "e13f972c121aa4662e710559d214aa22cfba285cf689efbed7029d90b3c11105"
+    },
+    {
+      "file": "r05-studio-fiber.jpg",
+      "inventoryIds": [
+        "R05"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 12650,
+      "sha256": "2645d620e981c0cf17d14783bd34d8fa35b05f308829a1364b8043f5f3355d81"
+    },
+    {
+      "file": "r06-head.jpg",
+      "inventoryIds": [
+        "R06"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 19657,
+      "sha256": "471570caca9e7643f47e826c9d0bc833da37db1a9a0e254a6ecc417eddb110f9"
+    },
+    {
+      "file": "r07-tripod.jpg",
+      "inventoryIds": [
+        "R07"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 12155,
+      "sha256": "c965815bb1fb14147a6fc453959a9e634174ea494f604946cf83d5179f5ab670"
+    },
+    {
+      "file": "r08-focus-module.jpg",
+      "inventoryIds": [
+        "R08"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 8444,
+      "sha256": "a14235c74936dbf7d0a1cad26fac7cb4ddda8a910e02473a7b3880b6df94f23a"
+    },
+    {
+      "file": "r09-zoom-demand.jpg",
+      "inventoryIds": [
+        "R09"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 6386,
+      "sha256": "b0ad95380696ea4ad2825945885ad4751aab2e95533e711a51d07b49539f8421"
+    },
+    {
+      "file": "r10-focus-grip.jpg",
+      "inventoryIds": [
+        "R10"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 9064,
+      "sha256": "eba6f6cb61332c86675867e2e22cf60b31499de1ea57352ffe3e3255fd36edf4"
+    },
+    {
+      "file": "r11-pan-bars.jpg",
+      "inventoryIds": [
+        "R11"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 14986,
+      "sha256": "7bbbd88b0959da5767b6f3cca38bc90123a4676bf50ddf8eaeb0f17d01acb1b1"
+    },
+    {
+      "file": "r12-camera-plate.jpg",
+      "inventoryIds": [
+        "R12"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 21037,
+      "sha256": "61ccc1ff395a373b975be1d08de275f0dba2e9935d0b021e8754ca6db9a681ce"
+    },
+    {
+      "file": "r13-spreader.jpg",
+      "inventoryIds": [
+        "R13"
+      ],
+      "source": "Crop of fmp-rig.jpg highlighting this entry so the card is distinguishable from the other parts of the same rig render.",
+      "bytes": 8999,
+      "sha256": "c85a81a9242bea43aa3f26940a08044ecb1bc0f69f75778d0a66cda03733d528"
+    },
+    {
+      "file": "smartfade-1248.jpg",
+      "inventoryIds": [],
+      "source": "Ion Workbench SmartFade 1248 viewer capture, cropped to the stage; no longer used by I03, which has its own package preview",
       "bytes": 62733,
       "sha256": "c046d18bafacbbdec2d53cc58031978f0a4f9042a003a3abd046cea935294d1c"
     },

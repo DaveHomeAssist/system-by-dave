@@ -7,6 +7,15 @@ import { native as lampProjector, componentMap as lampProjectorMap, evidence as 
 import { files as lampProjectorFiles } from '../../../equipment-lab/data/models/panasonic.ptdw830.inspection/panasonic.ptdw830.manifest.json';
 import { native as laserProjector, componentMap as laserProjectorMap, evidence as laserProjectorEvidence } from '../../../equipment-lab/data/models/panasonic.ptrz970.inspection/panasonic.ptrz970.definition.json';
 import { files as laserProjectorFiles } from '../../../equipment-lab/data/models/panasonic.ptrz970.inspection/panasonic.ptrz970.manifest.json';
+import { native as xa66, componentMap as xa66Map } from '../../../equipment-lab/data/models/fujinon.xa66.inspection/fujinon.xa66.definition.json';
+import { native as cameraBody, componentMap as cameraBodyMap } from '../../../equipment-lab/data/models/generic.camerabody.inspection/generic.camerabody.definition.json';
+import { native as studioFinder, componentMap as studioFinderMap } from '../../../equipment-lab/data/models/generic.studiofinder.inspection/generic.studiofinder.definition.json';
+import { native as lensCradle, componentMap as lensCradleMap } from '../../../equipment-lab/data/models/generic.lenscradle.inspection/generic.lenscradle.definition.json';
+import { native as tripod, componentMap as tripodMap } from '../../../equipment-lab/data/models/generic.tripod.inspection/generic.tripod.definition.json';
+import { native as panBars, componentMap as panBarsMap } from '../../../equipment-lab/data/models/cartoni.panbars.inspection/cartoni.panbars.definition.json';
+import { native as ion, componentMap as ionMap } from '../../../equipment-lab/data/models/etc.ion.inspection/etc.ion.definition.json';
+import { native as wing, componentMap as wingMap } from '../../../equipment-lab/data/models/etc.fadewing2x20.inspection/etc.fadewing2x20.definition.json';
+import { native as smartFade, componentMap as smartFadeMap } from '../../../equipment-lab/data/models/etc.smartfade1248.inspection/etc.smartfade1248.definition.json';
 import type { PanelDef, View } from '../../shared/av-console/layout';
 export const CATALOG = catalog;
 export const ENTRIES = catalog.entries;
@@ -103,6 +112,43 @@ const PACKAGES: Record<string, ModelPackage> = {
       sources: Object.values(laserProjector.sources),
       unknowns: laserProjectorEvidence.unknowns,
     },
+  },
+  /* The box lens has its own parts. The other five rig entries are one part each, so selecting that part tints the whole model. */
+  C01: {
+    id: 'C01', label: 'XA66', noun: 'part', ids: Object.keys(xa66Map), controls: xa66.components, first: 'lens.housing', firstName: 'the DigiPower 66 box lens', distance: [.29, 5],
+    views: presets(xa66.views as PackageViews, {}),
+  },
+  C03: {
+    id: 'C03', label: 'Camera body', noun: 'part', ids: Object.keys(cameraBodyMap), controls: cameraBody.components, first: 'camera.body', firstName: 'the generic camera body', distance: [.2, 3.4],
+    views: presets(cameraBody.views as PackageViews, {}),
+  },
+  C04: {
+    id: 'C04', label: 'Viewfinder', noun: 'part', ids: Object.keys(studioFinderMap), controls: studioFinder.components, first: 'camera.finder', firstName: 'the studio viewfinder', distance: [.16, 2.7],
+    views: presets(studioFinder.views as PackageViews, {}),
+  },
+  C05: {
+    id: 'C05', label: 'Lens cradle', noun: 'part', ids: Object.keys(lensCradleMap), controls: lensCradle.components, first: 'support.cradle', firstName: 'the lens support cradle', distance: [.28, 4.8],
+    views: presets(lensCradle.views as PackageViews, {}),
+  },
+  C06: {
+    id: 'C06', label: 'Tripod', noun: 'part', ids: Object.keys(tripodMap), controls: tripod.components, first: 'support.tripod', firstName: 'the tripod', distance: [.6, 10.3],
+    views: presets(tripod.views as PackageViews, {}),
+  },
+  C07: {
+    id: 'C07', label: 'Pan bars', noun: 'part', ids: Object.keys(panBarsMap), controls: panBars.components, first: 'head.panBars', firstName: 'the pan bars', distance: [.25, 4.2],
+    views: presets(panBars.views as PackageViews, {}),
+  },
+  I01: {
+    id: 'I01', label: 'Ion', noun: 'control', ids: Object.keys(ionMap), controls: ion.components, first: 'ion-master-go', firstName: 'Master playback Go', distance: [.2, 4.1],
+    views: presets(ion.views as PackageViews, {}),
+  },
+  I02: {
+    id: 'I02', label: '2x20 wing', noun: 'control', ids: Object.keys(wingMap), controls: wing.components, first: 'wing-upper-01-fader', firstName: 'upper row fader 1', distance: [.19, 3.7],
+    views: presets(wing.views as PackageViews, {}),
+  },
+  I03: {
+    id: 'I03', label: 'SmartFade', noun: 'control', ids: Object.keys(smartFadeMap), controls: smartFade.components, first: 'sf1248.fader.01', firstName: 'fader 1', distance: [.16, 3.1],
+    views: presets(smartFade.views as PackageViews, {}),
   },
 };
 /* The state a package rests in, and the one a link may ask for. */

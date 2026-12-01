@@ -26,6 +26,10 @@ const PREVIEWS: Record<string, string> = {
   N07: 'nnc-xdj-xz.jpg', N08: 'nnc-prime-4.jpg', N09: 'nnc-cva-118.jpg', N10: 'nnc-ekx-15sp.jpg', N11: 'nnc-j-six.jpg', N12: 'nnc-vertigo-tri-led.jpg',
   N13: 'nnc-haze-1dx.jpg', N14: 'nnc-lasercube-2w.jpg', N15: 'nnc-tl60.jpg', N16: 'nnc-sm58.jpg',
   F01: 'atem-hd8-iso.jpg', F02: 'ccu4.jpg', F03: 'p240.jpg', F04: 'superjoy-g1.jpg',
+  I01: 'ion-classic.jpg', I02: 'ion-fader-wing.jpg',
+  R01: 'r01-ursa-body.jpg', R02: 'r02-lens.jpg', R03: 'r03-viewfinder.jpg', R04: 'r04-camera-fiber.jpg', R05: 'r05-studio-fiber.jpg',
+  R06: 'r06-head.jpg', R07: 'r07-tripod.jpg', R08: 'r08-focus-module.jpg', R09: 'r09-zoom-demand.jpg', R10: 'r10-focus-grip.jpg',
+  R11: 'r11-pan-bars.jpg', R12: 'r12-camera-plate.jpg', R13: 'r13-spreader.jpg',
   I03: 'smartfade-1248.jpg', C01: 'fujinon-digipower66.jpg', C02: 'cartoni-maxima30.jpg', P01: 'barco-udm-4k22.jpg', P02: 'panasonic-pt-dw830.jpg', P03: 'panasonic-pt-rz970.jpg',
 };
 // Assembly renders, shared by every entry that opens in the same viewer.

@@ -378,6 +378,66 @@ function sourceCommit() {
 
 const REDIRECT_STYLE = ':root{color-scheme:light dark}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#fff;color:#1b1b1b;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}main{max-width:34rem}a{color:#9a4525;display:inline-block;padding:12px 4px}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px}@media (prefers-color-scheme:dark){body{background:#0f1115;color:#eee}a{color:#f0a37f}}';
 
+function redirectPage(site, redirect) {
+  const target = String(redirect.target || '');
+  const title = escapeHtml(redirect.title || site.name);
+  const description = escapeHtml(redirect.description || `${redirect.title || site.name} continues at ${target}.`);
+  const safeTarget = escapeHtml(target);
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${safeTarget}">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0C1016">
+<meta http-equiv="refresh" content="0; url=${safeTarget}">
+<style>${REDIRECT_STYLE}</style>
+<script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>
+</head>
+<body>
+<main>
+<p><a href="${safeTarget}">${title}</a>. Redirecting.</p>
+<p><a href="/">${escapeHtml(site.name)} home</a></p>
+</main>
+</body>
+</html>
+`;
+}
+
+function stageRedirects(dir, site) {
+  for (const redirect of site.redirects || []) {
+    const route = String(redirect.path || '');
+    if (!route.endsWith('/') || route.startsWith('/') || route.includes('..')) {
+      throw new Error(`${site.id} redirect path ${route || '(empty)'} must be a relative directory such as demos/.`);
+    }
+    let target;
+    try { target = new URL(redirect.target); } catch { target = null; }
+    if (!target || target.protocol !== 'https:') throw new Error(`${site.id} redirect ${route} needs an https target.`);
+    const rel = `${route}index.html`;
+    if (fs.existsSync(path.join(dir, rel))) throw new Error(`${site.id} redirect ${route} would replace a page the site already serves.`);
+    writeFile(dir, rel, redirectPage(site, redirect));
+  }
+}
+
+function assertRedirects(dir, site, origin) {
+  const sitemapPath = path.join(dir, 'sitemap.xml');
+  const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+  for (const redirect of site.redirects || []) {
+    const route = `/${redirect.path}`;
+    const page = fs.readFileSync(path.join(dir, `${redirect.path}index.html`), 'utf8');
+    if (!declaresNoindex(page)) throw new Error(`${site.id} ${route} redirect is missing noindex.`);
+    if (!page.includes(`rel="canonical" href="${redirect.target}"`)) throw new Error(`${site.id} ${route} redirect canonical is not ${redirect.target}.`);
+    if (!page.includes('http-equiv="refresh"') || !page.includes(`url=${redirect.target}`)) throw new Error(`${site.id} ${route} redirect is missing its meta refresh.`);
+    if (sitemap.includes(`<loc>${origin}${route}</loc>`) || sitemap.includes(`<loc>${origin}${route.replace(/\/$/, '')}</loc>`)) {
+      throw new Error(`${site.id} sitemap lists noindex redirect ${route}.`);
+    }
+  }
+}
+
 function homePage(site, origin) {
   const home = site.home;
   const title = escapeHtml(site.name);
@@ -792,6 +852,7 @@ function stageSite(site, closed, policy, options) {
   if (site.id === 'avbydave') {
     stageEngineeringBlog(dir, origin);
   }
+  stageRedirects(dir, site);
   writeFile(dir, '404.html', notFoundPage(site));
   writeFile(dir, 'transfer.html', transferPage(site, origin));
   writeFile(dir, 'js/domain-transfer-config.js', `window.SBD_DOMAIN_TRANSFER=${JSON.stringify({
@@ -811,6 +872,7 @@ function stageSite(site, closed, policy, options) {
       fs.writeFileSync(sitemap, xml.replace('</urlset>', '  <url><loc>' + origin + '/blog/</loc></url>\n</urlset>'));
     }
   }
+  assertRedirects(dir, site, origin);
   const baseRules = robotsRules(robots(site, origin, options.cutover, hasSitemap));
   const blockedImages = options.cutover
     ? previewImagePaths(site, dir, listStaged(dir)).filter((image) => !robotsAllows(baseRules, image))
@@ -1054,7 +1116,8 @@ function main() {
 
 export {
   CONFIG_FILE, read, loadRegistry, siteEntries, routeFor, deployMarker,
-  robots, robotsRules, robotsAllows, declaresNoindex, previewImagePaths, crawlPolicyProblems, stageManagedSnapshotRoutes
+  robots, robotsRules, robotsAllows, declaresNoindex, previewImagePaths, crawlPolicyProblems, stageManagedSnapshotRoutes,
+  redirectPage
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
