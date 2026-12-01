@@ -113,6 +113,14 @@
         "teleprompter/",
         "console-guide/"
       ],
+      "redirects": [
+        {
+          "path": "demos/",
+          "target": "https://systembydave.com/demos/",
+          "title": "AV demos",
+          "description": "The AV demos live at systembydave.com/demos/."
+        }
+      ],
       "assets": [
         "favicon.svg",
         "favicon.ico",

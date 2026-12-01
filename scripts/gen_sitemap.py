@@ -104,6 +104,16 @@ def load_domain_sites():
 REDIRECT_ONLY = {"ProjectorThrow/"}
 
 
+def site_redirects(site):
+    """Directory redirects staged for another domain. They are noindex and stay out of that sitemap."""
+    paths = set()
+    for item in site.get("redirects") or []:
+        path = item.get("path") or ""
+        if path:
+            paths.add(path if path.endswith("/") else path + "/")
+    return paths
+
+
 def registry_hrefs():
     src = io.open(os.path.join(ROOT, "js", "sbd-registry.js"), encoding="utf-8").read()
     return re.findall(r"href:'([^']+)'", src)
@@ -208,6 +218,8 @@ def main():
 
     def belongs(path):
         owner = site_for(path, sites, hrefs)
+        if site and path in site_redirects(site):
+            return False
         if site:
             return owner is not None and owner["id"] == site["id"]
         return owner is None or not owner.get("cutover")

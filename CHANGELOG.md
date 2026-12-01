@@ -15,6 +15,29 @@
 - Form fields on a phone stay at least 16px, so iOS does not zoom the page on focus. Scorecard toolbar buttons are large enough to tap.
 - The Field Kit page paints the open $12 checkout, and the download page says it is checking the link before it says the link is missing. The resume stays visible in print and without JavaScript. A saved theme is applied before the first paint on Equipment Lab, the demos, the blog and Notion Agents. PixelForge no longer greets every visitor by name.
 
+## 2026-10-30: OnTrack keyboard and responsive workspace
+
+- Added first-focus workspace access, keyboard track opening, sortable column
+  buttons, debrief selection buttons and focus restoration after note edits.
+- Kept navigation within the viewport, moved mobile views to a bottom rail,
+  grouped filters and data actions into disclosures, and expanded set/debrief
+  panels on ultrawide screens.
+- Added a visible light/dark control with light as OnTrack's fresh default,
+  respecting the shared AV preference. Existing saved data and import/export
+  shapes remain unchanged.
+- Added a disposable browser regression for keyboard workflows, imports,
+  notes, backup/reload, theme persistence and responsive containment.
+
+## December 1, 2026. Equipment Lab after the library and model merges
+
+- Rebuild the Equipment Lab bundle from merged source. The library-loading fix and the camera rig and console models both changed the built file, and the text merge declared one identifier twice, so the page threw on load.
+- Repin `catalog.json` in the Equipment Lab manifest and provenance hash after both changes to the catalog landed.
+- The Equipment Lab browser probe now expects native models for I01 (ETC Ion) and C03, which no longer show a still preview.
+
+## November 30, 2026. avbydave.com demos redirect
+
+- avbydave.com/demos/ is a noindex page that refreshes to the demos hub at systembydave.com/demos/. It is staged with the AV by Dave site and left out of that site's sitemap. Nothing is published from this change.
+
 ## November 30, 2026. Frame-sync delay caption
 
 - The demos hub frame-sync card now cites the AJA FS4 spec sheet: about 2 frames at low frame rates and 4 frames at high frame rates.

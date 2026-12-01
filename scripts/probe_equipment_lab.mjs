@@ -179,8 +179,8 @@ try {
   await page.setViewportSize({width:1440,height:900});
   await page.goto(`${base}/equipment-lab/?equipment=${id}`);
   await page.waitForFunction(expected=>{const node=document.querySelector('.lab-card[aria-pressed=true]');const list=node&&node.closest('.lab-list');if(!node||!list||!node.textContent.includes(expected))return false;const card=node.getBoundingClientRect(),box=list.getBoundingClientRect();return card.height>20&&card.top>=box.top-2&&card.bottom<=box.bottom+2;},id);
-  if(id==='I01'){await page.locator('.lab-preview img').waitFor();assert.match(await page.locator('.lab-preview img').getAttribute('src'),/ion-classic\.jpg$/);await page.getByRole('link',{name:/Opens in a new tab/}).waitFor();}
-  if(id==='C03')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/camera-rig\.jpg$/);
+  // I01 (ETC Ion) and C03 (camera body) open native models since the camera rig and console packages landed.
+  if(id==='I01'||id==='C03'){await page.locator('.lab-canvas[data-ready=true]').waitFor();assert.equal(await page.locator('.lab-preview img').count(),0);}
   if(id==='R01')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/r01-ursa-body\.jpg$/);
   if(id==='N15')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/nnc-tl60\.jpg$/);
  }
