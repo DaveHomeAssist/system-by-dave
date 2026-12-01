@@ -182,7 +182,7 @@ function verifyRenderer(registry) {
   // Gear Prep retired into The Shop panels on 2026-10-13 (docs/av-suite-shell.md); its stub redirects there.
   if (!sitemapFor('gear-reference.html').includes(`${originFor('gear-reference.html')}/gear-reference.html`)) fail('Sitemap does not include Gear Reference.');
   const toolCount = registry.tools.filter((tool) => !tool.retired).length;
-  if (!read('index.html').includes(`>${toolCount}</div>`) || !read('tools.html').includes(`hosts ${toolCount} applications and tools`)) {
+  if (!read('index.html').includes(`console brings ${toolCount} tools into a shared workspace`) || !read('tools.html').includes(`hosts ${toolCount} applications and tools`)) {
     fail(`Public AV tool count does not match the registry's ${toolCount} browser tools.`);
   }
 }

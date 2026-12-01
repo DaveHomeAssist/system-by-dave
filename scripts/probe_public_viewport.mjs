@@ -14,6 +14,7 @@ const MIME = {
   '.json': 'application/json',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2',
 };
@@ -36,7 +37,7 @@ const browser = await chromium.launch({ headless: true });
 const base = `http://127.0.0.1:${server.address().port}`;
 let views = 0;
 try {
-  for (const route of ['/', '/profile/']) {
+  for (const route of ['/', '/profile/', '/notion.html']) {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 }, colorScheme: 'dark', reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -44,7 +45,7 @@ try {
     assert.equal(response.status(), 200, `${route} HTTP ${response.status()} from ${ROOT}`);
     await page.evaluate(() => document.fonts.ready);
     const theme = () => page.evaluate(() => document.documentElement.dataset.avTheme || document.documentElement.dataset.theme);
-    assert.equal(await theme(), route.includes('av-suite') ? 'dark' : 'light', `${route} fresh theme`);
+    assert.equal(await theme(), 'light', `${route} fresh theme`);
     await page.locator('.public-theme-toggle, #themeToggle').click();
     const choice = await theme();
     await page.reload();
@@ -54,17 +55,21 @@ try {
       for (const mode of ['light', 'dark']) {
         if (await theme() !== mode) await page.locator('.public-theme-toggle, #themeToggle').click();
         if (route === '/') {
-          const contrast = await page.locator('#hero-title .muted').evaluate(node => {
+          await page.getByRole('tab').first().click();
+          await page.waitForFunction(() => {
+            const node = document.querySelector('#hero-title .muted');
+            const shell = document.querySelector('.public-shell');
             const luminance = color => {
               const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => value / 255);
               return channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4)
                 .reduce((sum, value, i) => sum + value * [.2126, .7152, .0722][i], 0);
             };
             const ink = luminance(getComputedStyle(node).color);
-            const paper = luminance(getComputedStyle(document.querySelector('.public-shell')).backgroundColor);
-            return (Math.max(ink, paper) + .05) / (Math.min(ink, paper) + .05);
+            const paper = luminance(getComputedStyle(shell).backgroundColor);
+            return (Math.max(ink, paper) + .05) / (Math.min(ink, paper) + .05) >= 3;
+          }, null, { timeout: 1500 }).catch(error => {
+            throw new Error(`Hero heading contrast in ${mode} at ${width}×${height}`, { cause: error });
           });
-          assert(contrast >= 3, `Hero heading contrast ${contrast} in ${mode}`);
         }
         const tabs = page.getByRole('tab');
         for (let i = 0; i < await tabs.count(); i++) {
@@ -109,7 +114,7 @@ try {
     // selection/page reveal within the active subject, without browser chrome.
     await page.locator('[data-public-panel]').last().dispatchEvent('beforematch');
     assert.equal(await page.getByRole('tab').last().getAttribute('aria-selected'), 'true');
-    assert(await page.evaluate(() => window.find('Privacy')));
+    assert(await page.evaluate(term => window.find(term), route === '/notion.html' ? 'Workspace Map' : 'Privacy'));
     await page.waitForFunction(() => {
       const selection = getSelection();
       if (!selection.rangeCount || selection.isCollapsed) return false;

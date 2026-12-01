@@ -188,6 +188,9 @@
     './ProjectorThrow/vendor/three/addons/exporters/OBJExporter.js',
     './ProjectorThrow/vendor/three/addons/exporters/GLTFExporter.js',
     './ProjectorThrow/vendor/qrcode-generator/qrcode.js',
+    /* Teleprompter remote link and its relay switch (docs/teleprompter-remote.md). */
+    './js/teleprompter-remote.js',
+    './js/teleprompter-remote-config.js',
     './css/sbd-public-nav.css',
     './css/av-theme.css',
     './css/sbd-rail.css',
