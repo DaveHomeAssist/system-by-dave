@@ -1,5 +1,13 @@
 # Changelog
 
+## November 30, 2026. Equipment Lab library loading
+
+- An entry without a native model shows its preview and an Open model viewer button that says it opens in a new tab.
+- A deep link scrolls the selected card into the Equipment library list.
+- I01 and I02 have previews. R01–R13 each use their own crop of the rig render, and the Godox TL60 preview is framed on the tube. Camera entries keep their existing previews.
+- On a phone the Equipment Lab results scroll with the page.
+- Offline cache generation is `v20261201-pr675`.
+
 ## November 30, 2026. Honest console offline status
 
 - The console footer reports offline readiness only after a service worker controls the page, and says whether this browser will keep saved shows.
