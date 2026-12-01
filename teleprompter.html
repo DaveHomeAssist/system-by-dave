@@ -2840,7 +2840,7 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
       toolbarCompactBtn.textContent = label;
       toolbarCompactBtn.setAttribute('aria-expanded', String(!compact));
       toolbarCompactBtn.setAttribute('aria-pressed', String(compact));
-      toolbarCompactBtn.setAttribute('aria-label', label);
+      toolbarCompactBtn.setAttribute('aria-label', fullLabel);
       toolbarCompactBtn.setAttribute('title', fullLabel + ' (A)');
     }
     window.requestAnimationFrame(function(){
@@ -2869,13 +2869,6 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
       return;
     }
     toggleToolbarCompact(toolbarCompactBtn);
-  }
-
-  function syncOperatorNav(){
-    var root = document.documentElement;
-    var off = !!(preferences && preferences.controlsCollapsed) || !!playing || body.classList.contains('controls-collapsed') || body.classList.contains('playing');
-    if(off) root.setAttribute('data-sbd-nav', 'off');
-    else if(root.getAttribute('data-sbd-nav') === 'off') root.removeAttribute('data-sbd-nav');
   }
 
   function refreshControlsToggle(){
@@ -2915,7 +2908,6 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
       controlsWakeBtn.setAttribute('aria-label', collapsed ? 'Show controls' : 'Controls shown');
       controlsWakeBtn.setAttribute('title', collapsed ? 'Show controls (H)' : 'Controls shown');
     }
-    syncOperatorNav();
     window.requestAnimationFrame(function(){
       measure();
       applyTransform();
@@ -5789,7 +5781,6 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
     playing = true;
     lastTs = 0;
     body.classList.add('playing');
-    syncOperatorNav();
     $('playBtn').textContent = '⏸ Pause';
     $('playBtn').setAttribute('aria-pressed','true');
     showToast(false);
@@ -5801,7 +5792,6 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   function pause(){
     playing = false;
     body.classList.remove('playing','immersive');
-    syncOperatorNav();
     $('playBtn').textContent = '▶ Play';
     $('playBtn').setAttribute('aria-pressed','false');
     cancelAnimationFrame(rafId);
