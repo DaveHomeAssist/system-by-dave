@@ -1,5 +1,451 @@
 # Changelog
 
+## November 30, 2026. Multiview and On Deck use the bus tally colours
+
+- Multiview program and preview were #e65b4c and #4fb37c. The switcher bus uses the palette danger red and success green, which in the console’s dark theme are #f08d7d and #78c997. On Deck was the ink accent, #f2f0e9. Program and live tiles now use the program red, preview tiles and On Deck use the preview green, and On Hold uses the warning colour.
+
+## November 30, 2026. Show Control setup from the calling desk
+
+- On Deck’s “Open Setup to add cues” is a button and opens the Setup panel.
+
+## November 30, 2026. AV by Dave teleprompter reader
+
+- Add a noindex script reader at avbydave.com/teleprompter/. It loads the demo episode, scrolls white text on black with a reading line, and keeps a pasted script in this browser.
+- The registry tool at teleprompter.html is unchanged, including its saved scripts.
+
+## November 7, 2026: Source-facing EDID diagnostics
+
+- Add validated raw EDID capture where macOS exposes it, base-block detailed timing readouts, browser-scoped comparison baselines and report export. Keep active output separate from advertised capabilities and withhold ambiguous output associations. Studio hardware acceptance remains pending.
+
+## November 30, 2026. Self-hosted Ion viewer
+
+- The Ion Workbench viewer, including the camera rig and SmartFade (`?gear=smartfade1248`), is published at `/equipment-lab/viewers/ion/` on avbydave.com.
+- Equipment Lab, Box Lens, and the AV console gear panels open that same-origin viewer. The retired external host is no longer requested.
+
+## November 30, 2026. Contact stays tappable on a phone
+
+- The homepage Contact link stays visible at 390px, with a 44px target. Footer text and contact details are unchanged.
+
+## November 30, 2026. Phone Apps sheet scrolls every tile
+
+- The phone Apps sheet lists every tile in a scrolling sheet, with search on its own row. App names wrap on spaces, so AV Calculator no longer breaks mid-word.
+
+## Projctl Power Live and Blind, November 19, 2026
+
+The Power page leads with two all-four buttons, plain status and four lane readings. Show Lock switches the whole page to amber and makes both actions local previews. Power-page run plans and starts require an unlocked relay. Run progress stays on the Power tab.
+
+## December 1, 2026. Public reader: scroll to turn pages
+
+- The homepage, Notion overview, profile and demos reader now turns pages with the mouse wheel or trackpad, a swipe, or Page Down/Up and the arrow keys. Stepping past the end of a subject opens the next one; each step is a history entry.
+- Subjects that fit on one page hide the Previous/Next bar.
+
+## December 1, 2026. Engineering Daily probe after the month rollover
+
+- The Engineering Daily browser probe waits up to 3 seconds for today's calendar cell to become visible after pressing Today. From December 1, Today changes the calendar month, which replays the GSAP cell reveal from `visibility:hidden`, so the immediate check failed on CI and blocked every Pages deploy. The page itself was unaffected.
+
+## November 30, 2026. Teleprompter phone remote
+
+- The Teleprompter remote can run on a phone or tablet on any network. When a relay is set, Remote opens a pairing dialog with a QR code, a six-character check code, Copy link, New code and the existing same-browser window. The phone gets a 256-bit token in the link fragment; the reader and phone join the relay room named by its SHA-256 digest.
+- One message contract and two carriers (`js/teleprompter-remote.js`): the same-browser BroadcastChannel and storage bus, and a WebSocket relay carrier with backoff reconnect, a heartbeat, Connected/Reconnecting/Offline status, and a state resync after reconnect. Commands are never queued while offline.
+- The relay is a Cloudflare Worker with one Durable Object per room (`apps/teleprompter-relay/`), sharing its rules with a local Node relay used by the tests. It is not deployed yet: `js/teleprompter-remote-config.js` leaves the relay URL empty, so the published page behaves as before.
+- The phone remote fits a phone screen with no page scroll, hides the site navigation, follows the shared AV light or dark theme with its own toggle, and asks the reader again before showing Waiting.
+- `npm run test:teleprompter-remote` and `npm run probe:teleprompter-remote` (a desktop reader and an iPhone remote through a local relay) run on pull requests and before each deploy.
+
+## November 30, 2026. System by Dave studio refresh
+
+- Give the homepage a studio introduction, direct AV by Dave navigation, product cards, and recent releases.
+- Keep Tools search and category links while surfacing card descriptions, Throwline, and the early Rehearsal Capture viewer.
+- Give the Notion overview dedicated agent and widget tabs, shared visual styles, and the saved light or dark preference.
+
+## November 30, 2026. Offline guide icons and homepage tap target
+
+- The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.
+- The avbydave.com homepage Privacy link is at least 44px wide.
+
+## November 30, 2026. Throwline Stage 3D link bar on wide screens
+
+- On screens 961px and wider, the Stage 3D link bar keeps System by Dave, Planner and AV Suite together at the left with the offline status at the right, instead of spreading them across the full width. Phones and short screens are unchanged.
+
+## November 30, 2026. Shared site favicons
+
+- Publish `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png` at the root of systembydave.com and the staged avbydave.com site. The artwork is the existing AV by Dave mark (`av-home/favicon.svg`).
+- Public HTML pages link those three icons with root-absolute paths, including the blog source, so browsers stop requesting a missing `/favicon.ico`.
+
+## November 30, 2026. Cross-Pollinate challenge clues
+
+- Rewrote all 34 clues in the 11×11 challenge with double meanings and wordplay. Existing solves and replays carry forward.
+
+## November 30, 2026. AV by Dave page polish
+
+- avbydave.com tool pages that still said System by Dave in og:site_name now say AV by Dave, including the staged blog. systembydave.com-only pages are unchanged.
+- The PlotForge handoff title is PlotForge | AV by Dave.
+- Homepage footer links and the PlotForge header and action links are at least 44px tall.
+
+## November 30, 2026. AV console first-visit card on phones
+
+- On a short landscape screen the first-visit card sits below the overlaid header, so it no longer covers the title, menu or workspace switcher.
+- On phone widths the card starts collapsed. "New to AV by Dave?" opens it, Hide closes it again, and Dismiss still remembers the visit.
+
+## November 30, 2026. Rehearsal Capture phone header
+
+- The published page no longer requests `catalog.json` or `source/config.json`.
+- The phone header wraps the breadcrumb so it stays inside a 360px and 390px screen.
+- Appearance events use `rehearsal-capture:themechange`. Earlier `wst.frozen.*` and `projctl.*` theme values are copied into rehearsal-capture keys on read.
+
+## November 30, 2026. Public equipment labels
+
+- The AV rail handoff that opens housevideo.app is labeled Video operations. Its id, destination and hidden All-apps treatment stay.
+- Equipment catalog rows no longer name private repositories or Ion Workbench Site. Gear Reference no longer ships that internal copy check, the unused evidence chip, or a frame of housevideo.app. The check remains in `scripts/verify_gear_reference.js`.
+
+## November 30, 2026. Ultra-wide reader centering
+
+- On screens 2400px and wider, the homepage, profile and demos reader keeps one column, capped at 1320px and centered under the navigation. Short subjects no longer sit in the left half of the screen.
+
+## November 30, 2026. Homepage visual refresh
+
+- Give the homepage one colour per product line (AV green, Prompt Lab blue, Notion red) across card tops, tags, chips, stats and links, with a soft colour wash behind the hero. Copy is unchanged.
+- Rule each section heading with a divider, set the approach as a tinted callout below its own divider, and give the footer a top rule in the reader.
+- Fix three reader display faults: the Featured tab's first desktop page showed only its heading (now three cards on one page), "The approach" label rendered at heading size, and the dark chip fill showed in light mode.
+
+## November 30, 2026. Matching Tools illustrations
+
+- Use nine illustrations from Dave’s supplied sheet on the remaining Tools cards.
+
+## November 30, 2026. Tools directory illustrations
+
+- Restore original illustrated card artwork in the Tools directory. Cards with dedicated illustrations keep their own images.
+
+## November 30, 2026. AV by Dave console walkthrough
+
+- Add a short recording of Signal Flow and Lighting Fixtures in the same console workspace.
+
+## November 30, 2026. AV by Dave tools and contact
+
+- Group homepage tools by job and keep their descriptions readable on phones. Add direct links to published tools and Signal Lab, plus the AV directory.
+- Keep one primary email action in Brief and fit all four site links in the phone header.
+
+## November 28, 2026. Cross-Pollinate solve timer
+
+- Cross-Pollinate now times each solve and shows it at the finish, as in "Garden complete in 6:42!". It counts active solving: a pause longer than a minute counts as one minute.
+- A browser opened through a private player link also reports its solve times to a private endpoint. Everyone else sends nothing. Saved solves and replays are unchanged.
+
+## November 28, 2026. AV résumé interaction feedback
+
+- Keeps mobile résumé shortcuts stable, adds opt-in PDF suggestions and a contextual credits link, and gives controls and the mobile proof-card rail immediate feedback.
+
+## November 28, 2026. AV résumé one page PDF
+
+- Keeps David Robertson’s name within the sidebar on screen and in print. The US Letter PDF includes all résumé sections and omits the website prompts.
+
+## November 28, 2026. Cross-Pollinate harder challenge grid
+
+- Replaces the November 28 Cross-Pollinate challenge grid with a much harder one after the first was solved in under five minutes. It is 11 by 11 with 71 open squares and 34 clues, up from 41 and 18, with harder clues and fewer free letters.
+- Same place: tap the date and choose **Open challenge grid**, or open `https://systembydave.com/puzzle/#challenge`. The scheduled puzzle and earlier solves are untouched.
+
+## November 28, 2026. Cross-Pollinate installs as an app
+
+- Cross-Pollinate can now be installed from the browser. In Chrome on Android, open the menu and choose **Install app** or **Add to Home screen** to get a home screen icon that opens the game full screen.
+- The installed game reopens without a connection after its first visit. Page loads still check the network first, so new puzzles and fixes arrive as before. Saved solves and replays are unchanged.
+
+## November 28, 2026. Cross-Pollinate challenge grid
+
+- Adds a harder second Cross-Pollinate puzzle for November 28. Tap the date and choose **Open challenge grid**, or open `https://systembydave.com/puzzle/#challenge`. It has 41 open squares instead of 27, 18 clues, no three-letter answers and less direct clues.
+- The scheduled November 28 puzzle stays the default. The challenge grid saves separately, so solves already started are untouched.
+
+## November 28, 2026. Cross-Pollinate header at large phone text sizes
+
+- Keeps the Cross-Pollinate title, date card and top bar fully on screen when a phone's system text size is enlarged. The title no longer cuts off at "Words in bloc", and the date card moves to its own row instead of running past the right edge.
+- Normal-size text keeps the compact one-row header. Saved solves and replays are unchanged.
+
+## November 27, 2026. Cross-Pollinate phone keyboard containment
+
+- Keeps every in-game QWERTY key, including `P`, inside narrow portrait screens so a Galaxy Note 20 player can finish with the familiar controls and current saved solve.
+- Contains the date card and Garden bed progress label. Browser checks cover 320, 375 and 412 CSS pixels with all 27 keys visible and clickable.
+
+## November 27, 2026. AV console keyboard help
+
+- Press `?` in the AV console to open keyboard shortcut help and `Escape` to close it. The offline cache refreshes to include the updated console shell.
+
+## November 27, 2026. OnTrack keyboard navigation
+
+- Added a first-focus skip link and keyboard navigation between Library, Sets, Debrief and Data, with a visible focus indicator and an announced selected tab.
+
+## November 27, 2026. OnTrack and House Video out of All apps
+
+- The console's All apps dialog no longer lists OnTrack or House Video / FMP. Both stay in the registry, can still be pinned from Customize, and keep their own links.
+- Registry version is now `v20261127-all-apps-trim`, so the offline cache refreshes.
+
+## November 27, 2026. Console polish
+- All apps lists Rehearsal Capture once (under Show tools), shows each app's icon on its card, puts search in the top bar beside the title, and closes with an icon button like Add panel.
+- A new panel from Add panel opens at half the workspace when there is room (then a quarter, then 4x4), so it is big enough to use and to split side by side.
+- The console header says how many panels are open instead of "Empty workspace" once a panel is added.
+- Signal Flow's empty card sits above the canvas controls instead of covering them, and the Signal Flow rail shortcut is left aligned like the other rail entries.
+- The avbydave.com homepage keeps Blog, Console, Throwline and PixelForge in the header on tablets and phones (on their own row), and each Console department tile opens that department.
+- Registry version `v20261127-console-polish` rolls the offline cache.
+
+## November 27, 2026. Envision cross device workspace
+
+- The private Studio shows the route from the current computer through Dominic to Walter, with project-source and image-runner states in one keyboard-accessible panel.
+- Envision Studio 1.1.0 for Mac can keep chosen projects and their selected artwork in a private, read-only offline cache. Cached projects remain visible when Dominic is unavailable and refresh after reconnection.
+
+## November 27, 2026. Console white gaffer palette and light toggle
+- The AV by Dave console uses the white gaffer look in all four palettes: black, paint pen white and aluminum gray from the AV by Dave tokens (Gaffer dark, Call Sheet light). The AV badge, primary buttons, selected rail entries and panel outlines use the ink color instead of rust or orange. Status colors are unchanged.
+- A sun and moon button beside Menu switches light and dark in one tap. White and Black swap with each other, and Follow system stays in Menu > Appearance. The choice is the shared `av-theme-mode.v1`, so the homepage follows it.
+- The console's browser chrome colors match the new palette. Other AV tools keep Warm Paper and Stage Slate.
+
+## November 27, 2026. Add device top bar
+- Signal Flow's Add device and Rename device dialogs have one top bar with the title and a close button. The bottom Cancel button is gone, so the dialog has one close.
+
+## November 27, 2026. Console guide links
+- The console rail, its search and All apps open Console Spec Guide and the Sync & Signal Field Kit at `/console-guide/` and `/field-kit/`. They had resolved under `/av/` and returned a missing page.
+- Panel cards in All apps, such as Signal Flow on phone, fall back to the console at `/av/` instead of `/av/av/`.
+- The console registry generation is `v20261126-console-links`, so offline copies pick up the change.
+
+## November 27, 2026. Cross-Pollinate four-week rotation
+
+- Adds 15 original 9×9 crosswords. The daily calendar now runs for 28 days before a filled grid repeats, with 26 small puzzles and two 11×11 editions.
+
+## November 27, 2026. Cross-Pollinate second grid
+
+- A fresh grid is the default for November 27 UTC. Open the date picker to return to the first grid and its saved solve or replay. Each grid saves progress separately.
+
+## November 27, 2026. Cross-Pollinate layout rotation
+
+- Rotates distinct 9×9 crossword patterns and adds an occasional 11×11 garden. The date arrows and date chooser preview grid size. Earlier puzzle dates and saves remain compatible.
+
+## November 27, 2026. Cross-Pollinate replays
+
+- Replay a completed garden with the current clues. Replay progress saves separately so players can return to their original solve.
+
+## November 26, 2026. Cross-Pollinate clues and vine bonuses
+
+- Revised the starter clues for more challenge without revealing their answers. When a solved long answer grows a vine that reveals a letter, the game identifies the clue that earned it and the clue it helped.
+
+## November 26, 2026. Cross-Pollinate playtest
+
+- Play the daily garden crossword at `/puzzle/`. Solve crossing words to grow the garden and earn wildcard seeds. The preview is available by direct link.
+
+## November 26, 2026. New Bethlehem retreat preview
+
+- Connected the welcome, visit details, registration and public contact to the retreat editor’s published release. Drafts stay in the private editor.
+- Added a temporary, unlisted retreat website at `/retreat/` for sharing by direct link. The preview now names New Bethlehem and explains whom the one-day Catholic retreat is for. The home page features the supplied devotional artwork at its original proportions. The About page introduces Sharon Delaney, links to her EWTN News author profile, and lists five of her National Catholic Register articles, including her 2023 report on the Carlo Acutis shrine in Brick, New Jersey.
+
+## November 26, 2026. Envision web artwork and Notion Agents
+
+- Export a selected Library image as a square thumbnail, wide card or link preview. Choose its framing and file name, then download the image shown in the preview.
+- The Notion Agents catalog opens with four workflow choices. Each portrait links directly to its setup details and contact action. The Tools card shows the catalog, and shared links use a desk illustration rendered on Walter.
+
+## November 26, 2026. Envision image directions
+
+- Choose a folded paper, fiber light or botanical print study in the public builder and private studio. Walter rendered each sample from the prompt it supplies. The folded paper study also appears in Envision link previews.
+- Recall a saved project or artwork direction, keep unsaved wording through reload in the same tab, and resolve a competing save before replacing it. Back and Forward revisit studio workspaces.
+- A render request keeps its project identity across navigation and can retry an unacknowledged submission after reload using the same job key.
+
+## November 26, 2026. Project directory artwork and Envision names
+
+- Search the Tools directory by name or subject, combine a search with a category, and return to those results with Back. The results scroll beneath the controls in both themes.
+- OnTrack, AV Video, Garden OS and Hat-in-Ring Radar use individual images generated on Walter. Theme Organizer keeps its selected screenshot crop. OnTrack uses its turntable study when a link is shared.
+- Rename a candidate in the private Envision Library and reopen its editable package with the saved artwork name. A concurrent rename prompts the operator to review the current name.
+
+## November 26, 2026. Envision artwork review
+
+- Browse search results and favorites in the private studio with Previous, Next or the arrow keys. Full view shows each image’s dimensions, seed and recorded render time when available.
+- Phone full view keeps the whole image and its controls within the dialog when the generation prompt becomes a long artwork title.
+- Compare opens a revision beside its source. Switching the visible side keeps the candidate selected for editing. A completed background render leaves a review in place.
+- The Back Focus directory card and House Video link preview use two camera studies generated on Walter.
+
+## November 26, 2026. Envision Mac render comparisons
+
+- Compare a generated revision with its original directly from the canvas, choose a different candidate, or replace one side. The Mac saves the selected pixels and their render details for offline use.
+- Compare includes two Walter renders of the same optical cube under daylight and tungsten lighting. Local image files and phone width remain available.
+
+## November 26, 2026. Prompt Library image exports
+
+- Open an image prompt to copy it or export a named brief for Envision. The Urban Architecture entry includes a render made from its exact prompt.
+- The library has light and dark themes, a single results pane, collapsible filters and a manual copy dialog when clipboard access fails.
+- The tools directory uses individual artwork for Prompt Library and Trailkeeper. The library’s share preview uses its architecture study.
+
+## November 26, 2026. Envision image briefs
+
+- Envision opens on image prompts with optical, paper and custom subjects. Image revisions can keep the source framing. The prompt can be exported directly to the owner's personal studio.
+- Image briefs import as image projects. Existing saved flyers keep their art direction, format and separate show copy.
+- Imported briefs open directly in Generate on the Mac or Create in the private browser studio. Editable layouts still open in their editor.
+- Mac Generate can recall a selected artwork prompt, the project's saved brief or the built-in sample prompt. Images with a worker receipt show their engine time beside their dimensions.
+
+## November 26, 2026. Envision project artwork
+
+- The public Envision layout editor opens an editable optical study generated on Walter. Its title, caption and credit can be changed, exported as PNG and reopened from an editable copy.
+- Private studio project cards use the latest generated or finished artwork when a layout background has yet to be chosen. Thumbnail requests use project ownership, same-origin browser embedding and an indexed lookup.
+- The System by Dave Prompt Lab page has a dedicated share image made from Walter’s index-card study.
+
+## November 26, 2026. Run Review is now Rehearsal Capture
+
+- The avbydave.com page is now Rehearsal Capture at `/rehearsal-capture/`, with that name on the homepage tools table, the console Show tools menu, the breadcrumb and the page title.
+- `/run-review/` forwards to the new address and keeps any query or hash, so saved links still open it.
+- The Frozen copy at wst.housevideo.app/run-review/ is unchanged. The console registry generation is `v20261126-rehearsal-capture`.
+
+## November 26, 2026. AV Suite rail icons
+
+- AV Suite rail: every tool has its own icon in the collapsed rail, badges collapse to a dot, groups separated.
+
+## November 26, 2026. Envision Studio for Mac
+
+- The Apple Silicon app opens on image generation. Select a project, give Walter a prompt or reference, compare candidates and save the chosen PNG. The app icon and sample artwork came from studio renders.
+- Open the private studio for layered compositions, masks, finishes and the render queue. Compare two saved images locally at fit or phone width, including while disconnected.
+
+## November 26, 2026. Run Review on avbydave.com
+
+- Run Review now opens at `/run-review/` on avbydave.com, from the homepage tools table (Early build) and the console's Show tools menu. It is the Frozen Rehearsal Review viewer, unchanged, pinned to its `frozen-rehearsal-capture` build and given the AV by Dave name, breadcrumb, palette and shared theme choice.
+- With no show published on the site it runs in local mode: open a capture archive (and an optional Notion cue snapshot) from this computer. Review marks and notes stay in this browser and export as CSV, Markdown or JSON. The page is noindex for now.
+- The Frozen copy at wst.housevideo.app/run-review/ is unchanged. The console registry generation is `v20261126-run-review`.
+
+## November 26, 2026. Envision editable exports
+
+- The private studio now asks you to save pending layer and event field edits before downloading an editable project ZIP or legacy flyer.
+
+## November 26, 2026. Recipe Journal mirror
+
+- Browse the live public Recipe Journal at `/recipes/`. The full Journal opens separately for family sign-in and Kitchen.
+
+## November 25, 2026. AV console menus: Featured, Show tools and Learn
+
+- The Rail on `/av/` is Search, Workspace, Featured, Departments, Show tools, Reference, Learn, then All apps and Customize. Featured is Throwline, LED Wall Calculator, Signal Flow, the Console Spec Guide and AV Calculator. Saved `sbd.rail.v1` pins are unchanged.
+- All apps uses those sections and a one-line description. The phone Apps sheet adds search, featured chips, the last three items used on this device (`sbd.avSuite.recent.v1`) and collapsed sections.
+- Add panel leads with the same featured panels plus Multiview, Audio Delay and On Deck, and shows a panel count on each tile. Show tools replaces the Tools group. Gear 3D models are inside Equipment Lab. Ion 3D and the second SmartFade stay registered and stay off the chooser.
+- Infrastructure's console label is Power, Network & Cable. The last panel in each pack is named Project. On a short Show Control screen the backup launcher reads Project controls. The header link reads Learn. The Shop is unchanged. Routes, the sitemap and existing storage keys are unchanged. Arena Ops and DeckForge are no longer menu cards. Retired sheet ids are out of the navigation groups.
+- The calculator page's no-JavaScript list names Throw distance (quick) and points that estimate at Throwline.
+
+## November 25, 2026. Envision Personal Studio
+
+- Added private image generation on local hardware with a durable queue, reference and masked revisions, artwork comparison and reusable event layouts.
+- Added feed, story, lobby and campaign packages with event-based filenames, editable project import and export, and verified catalog backups. Saved events in the public prompt kit now offer a downloadable brief and a browser-local shortcut to the owner's private studio.
+- Fixed fragmented image output from the personal studio by using the SDXL Turbo noise schedule for new renders. Stored jobs retain their original workflow on retry.
+
+## November 24, 2026. Envision download names
+
+- The layout editor names editable projects and PNGs after the event and remembers the event name in saved projects.
+
+## November 24, 2026. Envision flyer studio
+
+- Added a direct-access flyer prompt studio and portable layout editor at `/envision/`. The editor accepts existing AfterJinx project files and exports PNGs locally.
+
+## November 23, 2026. Field Kit checkout open
+
+- Open the $12 Sync & Signal Field Kit. `checkoutOpen: true` in `js/sbd-launch-config.js` is the switch: the Buy button goes to the Stripe Payment Link, and avbydave.com publishes the page as indexable. Set that one line to `false` to keep "Checkout opens soon" and leave the page noindex.
+- Register the kit folder's download hash so the thanks page shows the download button for that link. The share link stays out of this repository.
+- Replace the three card previews with the final page-1 renders. The tear-test preview is unchanged.
+
+## November 23, 2026. Screenshots on the tool cards
+
+- Tools directory cards that only had the sprite now show a live screenshot in the same art box (`img.tc-art.tc-art--shot`, lazy, with the capture's alt text). Theme Organizer keeps `img/theme-organizer-card.webp`; the new full-page capture is lighter and harder to read at that size. Garden OS, Back Focus, OnTrack and AV Video are unchanged. Prompts, Trailkeeper and Hat-in-Ring had no file in the capture set.
+- The home page shows the console on the AV by Dave card, the Notion page on the Notion card, Cue Sheet on the Cue Sheet spotlight, and `img/sort-inbox.webp` on the Sort Inbox spotlight. The agents pages keep `img/agent-sort-inbox.webp`.
+- The avbydave.com tools list shows the console, Throwline, PixelForge and PlotForge. Throwline uses the dark stage shot. The light Throwline capture stays in `img/` unused, because the page does not swap images with the theme. Field Kit and Run Review stay without an image. The mislabeled calculator capture is `img/av-by-dave-calculator.webp` and is not shown: there is no AV Calculator card.
+- Phone captures and the Lighting Console Spec Guide capture are in `img/` and unused. No card uses a `<picture>` set, and the console guide has no card.
+- Davai's headline now sizes from its column, so "architecture" stays beside the route panel from 1280 px through 1680 px.
+- Cue Sheet's column header sticks to the top of the table. The old 68 px offset was inside the table scroller, so the header covered cue 001.
+- On a short screen the home-page shots shrink to the same 50px cap as the other reader images, so they stay inside the page. Tool-card shots use the existing 7:5 art box instead of the file's height attribute.
+
+## November 23, 2026. Domain publish staging path
+
+- Resolve the staged site directory before entering the destination checkout, so the publish planner can read its provenance file.
+
+## November 23, 2026. Publish script: end-to-end test and content-based mirroring
+
+- #571 fixed the failure behind runs 708 and 710 (`ENOENT: no such file or directory, open '_sites/housevideo-walk/source.json'`, 2 seconds into "Publish walk.housevideo.app"): the workflow passes a relative staged path and the script changes into the destination checkout before calling `scripts/domain_publish_plan.mjs`. #561's tests called the helper with absolute paths and never ran the script the way the workflow does, so nothing caught it.
+- `scripts/publish_domain_site.test.mjs` (in `npm run verify:domain-sites`) now runs the real script from a working directory with a relative staged path against a local bare repository, with git, curl, fetch and the Pages wait stubbed. It covers publish, skip, republish for a stale live site, and republish for an unreadable live site. Without the #571 line, all four fail with the production error.
+- The mirror step compares file content (`rsync --checksum`) instead of size and modification time. With the default shortcut a changed file of the same size whose mtime falls in the same second as the clone is skipped, and `source.json` is always the same size.
+
+## November 23, 2026. The Philly 215 preview
+
+- Added a proposed citywide awards preview to The Philly and linked the pothole guide to official Philly311 reporting and tracking.
+
+## November 23, 2026. Throwline sitemap check follows the Stage 3D page
+
+- `ProjectorThrow/` only redirects to `ProjectorThrow/Stage3D.html`, so the sitemap lists the final page. Throwline release verification checks that address and still requires the registry entry at `ProjectorThrow/`.
+
+## November 23, 2026. Publish the public site, not the repository
+
+- GitHub Pages was copying the repository root. `scripts/stage_public_site.mjs` now publishes site content. Docs, scripts, reports, plans, tests, application source, and `career-market.html` stay in the repository and are not served. The Equipment Lab reference markdown and the Davai storyboard script stay, because pages link to them. `apps/projctl/public/` stays, because those noindex pages are part of the site. `scripts/stage_public_site.test.mjs` diffs the new publish against the previous one.
+- `robots.txt` no longer lists paths this publish does not ship. `/command53/` is a noindex page that says the address is not available.
+- The Field Kit page no longer shows draft labels or a statement-descriptor placeholder. The card line says AVBYDAVE FIELD KIT. The price stays $12, and checkout stays closed.
+- The home page, Tools directory, and avbydave.com home page all say 19 browser tools, the live registry count. The avbydave.com tools tab no longer shows 6.
+- The privacy policy names David Robertson, an individual, New Jersey law, and avbydave@gmail.com.
+- The project registry labels its June 11, 2026 snapshot and shows Phillies Wire as paused until Feb 2027.
+- The demos tab bar scrolls at narrow widths instead of overlapping. The page heading stays outside the tab panels, where the hub probe does not treat it as clipped panel text.
+
+## November 23, 2026. Frozen handoff brought current through November 21
+
+- The house handoff, on the Frozen workspace and the public WST pages, now says the house team has run video since November 19, names show file 3.1, and records lamps, deck pixels and opening night as they stood on November 21.
+
+## November 23, 2026. Frozen workspace and hosting plan
+
+- Record the proposed Frozen operator views inside the AV console and the separate assessment for moving the public workspace off GPT Sites. The plan does not change the running show pages and does not authorize a migration.
+
+## November 23, 2026. Theme Organizer on the tools directory
+
+- The Tools directory lists Theme Organizer under Labs. The card links to the live page at `https://davehomeassist.github.io/theme-organizer-resource/` and opens in a new tab. It browses, filters, compares, and shortlists 58 UI themes, and can inspect color tokens, copy CSS custom properties, preview a theme across the page, and export or import JSON. Choices stay in the browser.
+- The public project registry already named `DaveHomeAssist/theme-organizer-resource`. That row now uses the current description, repository size (822 KB), default-branch file count (45), commits in the last 90 days (20), and last update (2026-11-23). It stays out of the sitemap, the same way other tools that live on their own sites do.
+
+## November 23, 2026. Projctl: the page can no longer fall behind the relay's status stream
+
+- **The flake.** The Public site contracts job intermittently failed at `apps/projctl/test/browser.cjs` line 104 (`locator.waitFor: Timeout 30000ms exceeded` waiting for `#adj-picture input`). It failed on unchanged `main` and on older commits, and a rerun passed. On Dominic it failed 7 of 7 runs on `main`.
+- **The cause was the page, not the test or the relay.** The relay sends a status reply for every projector on every poll, and the browser tests poll every 50 ms (about 55 replies a second; production polls every 5 s). The page drew the whole screen (grid, thermal, stage, overview and the open projector sheet) for each reply, which a slow host cannot keep up with. The unprocessed replies queued behind each other, so every reply the page handled was older than the last: 0.4 s behind at 20 s, 9 s at 51 s, 15.6 s at 69 s, while the relay's own copy of the projector was 3 to 50 ms old. At 15 s the connection monitor calls a projector stale. Opening Picture then wrote "Current picture values unavailable. Waiting for projector connection." and returned without asking the relay, and nothing asked again when the lag cleared; a lens click was refused the same way ("No fresh projector reply") before it sent a request. Passing runs were only passing by a margin: the lag peaked at 15.8 s and 15.3 s in two of them.
+- **The fix.** `renderLive()` in `public/app.js`: each status reply is still applied to the page's state immediately, but the screen is drawn at most once per 100 ms of idle time after the previous draw. The page cannot build a backlog, so a healthy projector keeps looking healthy. Replies that arrive slower than that (the normal 5 s poll) are drawn on arrival, exactly as before.
+- **Test.** `test/status-burst-browser.cjs` feeds the page's own message handler 1 500 status replies in a row with the projector sheet open and fails if handling them takes a second or more. On Dominic it took 12 ms with the fix and 22.5 s (15 ms a reply) on the page as it was before. It is in `npm run test:browser`.
+- The 30 s wait in `browser.cjs` is unchanged; it was waiting for something the page had already decided not to do.
+- Checked on Dominic (Linux, Docker `mcr.microsoft.com/playwright:v1.61.1-noble`, serial): the unmodified `node test/browser.cjs` passed 20 of 20 runs, 68 to 71 s each. Before the fix the same run took 250 to 370 s and failed at line 104 on 7 of 7 runs on `main`. With the fix the page's lag behind the relay stayed under 50 ms.
+
+## November 22, 2026. Add panel: one top bar, nothing covering the options
+
+- Dave: "All of those things could share a single top bar with icons" and "stop covering all the menu options." Opening a group in the Add panel chooser put four rows of furniture around the choices: the title, a full-width search field, a Back row that repeated the group name, and under the list an orange placement map and a full-width Close. On a 580 px high screen about two options were left in view.
+- The chooser is now one bar and the options. The bar holds a back arrow (inside a group), the title or group name, the search field and a close button in one row, 44 px tall. Nothing sits under the options.
+- The placement map is removed. It was a picture of where the panel would land, drawn in the accent colour at the size of a button, and it did nothing when pressed. The dashed outline on the workspace shows the same thing.
+- Choices are in two columns (one on a phone), and the chooser rises from where it opened until its options fit. Measured at twelve sizes from 320 by 568 to 1920 by 1080: every group shows all its options without scrolling, including all ten AV Video panels at 1024 by 580, with one group on two screens as the exception: AV Video's list runs about 10 px past the chooser on a 320 by 568 phone and on a phone held sideways (844 by 390), so its last row is trimmed until scrolled.
+- Tab order follows the bar: search, close, then the options. `scripts/probe_av_canvas_menus.mjs` checks the bar is one row, that nothing but the bar and the options is in the chooser, and that every option is in view.
+- Offline cache generation is `v20261122-chooser-bar`.
+
+## November 22, 2026. Console menus: one Close, department tiles and gear choices; the publish step retries
+
+- **One Close in the options menus.** The panel menu ended with **Close panel** directly above a full-width **Close** that only dismissed the menu. That second row is gone from the panel and view menus. The title row has a ✕, and a press outside the menu, Escape or the trigger again closes it. The menu's edge clamp now uses its real width (280 px), so it no longer sits 8 px off the right edge at 1024 px.
+- **The Add panel chooser opens on department tiles.** Its first step was a plain list of twelve names, one of them cut off at 900 px high. It is now two columns of tiles with an icon and the name in caps, after the department grid on the avbydave.com home page. Each department uses the icon the Rail already shows for it, read from `js/sbd-registry.js`. All twelve fit without scrolling from 320 by 568 up; on a short screen the tiles scroll inside the chooser.
+- **Signal Flow's Add device offers gear.** A **Gear** list sits above the name: 22 everyday device types in four groups, then the Gear Reference library entries that carry video (six today). Picking one fills in the name and the role. Both stay editable, a typed name is never replaced, and names stay unique (Camera 1, Camera 2; a second BirdDog P240 becomes BirdDog P240 2). The plan still stores only the name and role, so saved plans and exports are unchanged. The library is read from `data/gear/index.json` at runtime, so new Gear Reference sheets appear here without a rebuild.
+- **The publish step retries GitHub's artifact fault.** Five of six deploy runs on November 21 failed at "Deploy to GitHub Pages" with "No artifacts named github-pages were found", after every check had passed. The Pages action reads GitHub's own artifact service, which did not list the artifact it had accepted a second earlier; the REST list showed it each time (the `avbydave` workflow already waits on REST and failed the same way). The `deploy` job now tries the Pages step up to three times, the third with a fresh upload under a new name, and `scripts/publish_domain_site.sh` starts a new destination Pages run with an empty commit when one fails, up to three runs. Details: `docs/domain-sites.md`.
+- **Two probe checks no longer depend on timing.** The AV Video graph probe compared the diagram's viewport before and after **Zoom in**, reading it straight after each click; it passed only when Fit View happened to land between the two reads, and on unchanged `main` the first read came back from either side of Fit View. The console probe read focus in the same instant as the Escape that returns it; on unchanged `main` focus had not arrived yet in four of eight trials here. Each now waits for the state it asserts (`scripts/probe_av_video_graph.mjs`, `scripts/probe_av_console.mjs`). `scripts/probe_av_canvas_menus.mjs` now covers the tiles, the single Close and the gear list.
+- Offline cache generation is `v20261122-console-menus`.
+- Checked locally: the tile grid at eleven sizes from 320 by 568 to 1920 by 1080 in two palettes (names on one line, chooser inside the screen, Close reachable, no page scroll, 44 px targets); the menu closing by ✕, outside press, Escape and trigger with focus returning on the keyboard paths; the gear list filling name and role and adding the device; type checks and unit tests for AV Video and the shell; the browser probes for the shell and every department; `verify:av`, `verify:domain-sites`, `verify:throwline` and the cutover order test. The retry steps cannot be exercised before a real run; the push that carries this change is their first.
+
+## November 21, 2026. The Philly opens on the Hijinx Handbook cover
+
+- `/thephilly/` now matches the private prototype at `DaveHomeAssist/the-philly` commit `c7376c3`. Issue 01 is the founders' Special Edition, "Hijinx Handbook": the Issue tab shows their cover art (an embedded WebP image, so nothing new is fetched) and the masthead reads Special Edition. The drawn Liberty Bell collage, its styles and the rowhomes and masthead builder are gone.
+- Refreshed the way the README describes: the prototype's `index.html` replaced this page and the site's changes were reapplied (public `noindex` head and Content Security Policy, self-hosted fonts and QR generator, breadcrumb and skip link, Cheesesteak Radar). The page differs from the prototype only by those changes.
+- Checked: `npm run probe:thephilly` (all 7 checks, Playwright 1.63 on Dominic), the Issue tab at 1440 and 375 px with the cover loaded and no page errors, `verify:public-navigation` and `verify:indexing`.
+
+## November 21, 2026. Release gates run side by side
+
+- The Pages workflow's checks were one list of steps in one job, about 26 minutes before anything published, and a publishing error at the end meant repeating all of it. They now run as six parallel jobs (site contracts; site pages in a browser; AV Video, Equipment Lab and the console shell; department panels; Infrastructure, Shop and the retained fixtures; Workbook and Camera Simulator) beside the existing domain move job. The `deploy` job needs all of them and only stages and publishes.
+- No check was dropped or weakened: every command, secret, condition and pinned action from the old job is in the new file, in the same order within its job. The one combined "generated files" check became a per-job check of the folders that job builds, covering the same thirteen paths.
+- Only the retained suite reads another family's build, so its job builds the six family fixtures it serves before running. Nothing else depends on another job's workspace.
+- After a publishing failure, "Re-run failed jobs" now repeats the `deploy` job alone instead of every check.
+- Checked before merge: the file parses, a command by command comparison against the old workflow shows nothing missing, and the three scripts that read this file pass (`check_domain_cutover_ready.test.mjs`, `verify:throwline`, `verify:domain-sites`). The first real run is the proof; it is the push that carries this change.
+
+## November 21, 2026. avbydave.com gets a home page; the console is one part of the site
+
+- avbydave.com now opens on a home page (`av-home/`, staged at `/` through `landingPage` in `scripts/domain-sites.json`) instead of on the console. Dave decided this on November 21; it replaces the October 13 arrangement in which the console shell was also the home page. The console itself is unchanged at `/av/`, and so are the installed app (`start_url` `./av/`), every redirect stub (they already target `/av/`) and all saved work. A bookmark to the bare domain now lands one link from the console.
+- The home page is static HTML in the AV by Dave design system (Gaffer dark, Call Sheet light): four sections with real addresses (`#overview`, `#tools`, `#console`, `#brief`), locked to the screen with JavaScript and an ordinary top to bottom document without it. Its one action is Send the show brief, a prefilled email to the AV by Dave show address. It sets no cookies, loads nothing from another host and runs under `script-src 'self'; style-src 'self'`.
+- The design system's tokens, component styles and fonts (Archivo, Archivo Expanded, IBM Plex Mono, all SIL OFL, licences beside them) are now in `css/avd/`, byte for byte the copies already under `apps/projctl/public/avd/`.
+- One theme owner per origin: the home page reads and writes the AV tools' own `av-theme-mode.v1`, so the choice carries between the home page and the console. The console's White and Black read as light and dark here.
+- The console page is now indexable at its own canonical address, `https://avbydave.com/av/` (it was noindex with the root as canonical), and is listed in the AV sitemap. Its breadcrumb reads AV by Dave, linking the site home, then Console; the System by Dave link moved to the home page footer.
+- The home page's files joined the registry's offline list and the cache generation is `v20261121-site-home`, so a saved copy of `/` opens styled offline. `verify:av` now requires `av-home/` as the staged home, the console's own canonical and return link, and the shared theme key; its pinned counts are 164 base and 183 offline assets.
+- Checked locally: all four sections at ten sizes from 320 by 568 to 3840 by 1080 in both themes with no page scroll, clipping or sub 44 px control; keyboard skip link, section history, theme persistence into the console and back, print and no JavaScript on the staged avbydave.com site; `verify:av`, `verify:indexing`, `verify:public-navigation`, `verify:public-consistency`, `verify:domain-sites`, `verify:private-exposure`, `verify:throwline`, the console shell, nav funnel and first visit probes, the 57 domain move scenarios and the 33 step Frozen reference.
+
+## November 21, 2026. Destination sites deploy only when their content changes
+
+- A push to `main` used to redeploy housevideo.app, walk.housevideo.app and avbydave.com even when it touched none of their pages (for example a new page under systembydave.com). Each destination's `source.json` carries the source commit, so it differs on every push and the "nothing changed" check in `scripts/publish_domain_site.sh` never held. Content digests were unchanged across the previous push; only that marker moved.
+- `scripts/domain_publish_plan.mjs` now decides per destination. It publishes when any file other than `source.json` differs, skips when only `source.json` differs and the live site already serves the staged content digest, and republishes (an empty commit if needed) when the live site does not serve the staged content or cannot be read, so a destination Pages deploy that failed earlier is retried instead of being reported as done. Covered by `scripts/domain_publish_plan.test.mjs` in `npm run verify:domain-sites`.
+- The walk cutover gate (`scripts/check_domain_cutover_ready.mjs --live`) compares the live walk site with the staged one by `artifactSha256` instead of `sourceCommit`, so a push that does not change the walk site no longer makes the systembydave.com deploy wait for a walk deploy that has nothing to deploy.
+- systembydave.com publishes `deploy.json` on every deploy: the source commit and the content digest staged for each destination (`scripts/stage_domain_sites.mjs`, `scripts/domain_deploy_marker.test.mjs`). The live-behind-main check (`scripts/launch/smoke_live_domain.mjs --behind-main`) compares `deploy.json` with main, then checks that each destination serves the digest staged for it, because a destination's own `source.json` commit is no longer expected to equal main HEAD. `--expect-release <sha>` replaces `--expect-commit` for post-deploy waits. Until the first deploy publishes `deploy.json` the check falls back to the old comparison.
+- `docs/domain-sites.md`, `docs/launch/uptime-monitoring.md`, the self-hosted smoke workflow example and the README describe the new behaviour. The publish step itself runs only on `main`, so it is covered by unit tests and a staged dry run rather than a pull request run.
+
 ## November 21, 2026. The Philly prototype at /thephilly/
 
 - Added `/thephilly/`, the clickable prototype of The Philly, a free quarterly print magazine about Philadelphia (private source: `DaveHomeAssist/the-philly`). The page is `noindex`, outside the sitemap and carries real artist and listing content from the prototype, so it is for sharing by link only.
@@ -8,6 +454,36 @@
 - The Food Finders story (`#story-food-finders`) has a Cheesesteak Radar: a button opens the Philly Cheesesteak Heatmap from `/cheesesteaks/` in a frame, with links to the full map and rankings. The frame is created on click and removed on close, so no map tiles load until a reader opens it. The note beside it repeats the heatmap's own description (real shops from OpenStreetMap and Google Maps, weekly snapshot, not a complete list).
 - The Public site contracts job timeout goes from 10 to 20 minutes. The job now runs 8 to 10 minutes, mostly in the Projctl relay step, and was cancelled at the old limit on the previous pull request (run 671) and again on this one, once in the middle of the first probe.
 - `npm run probe:thephilly` (`scripts/probe_thephilly.mjs`, run on every pull request) checks that the page never scrolls at 1440, 680 and 375 px on eight routes, that nothing leaves the origin before the radar opens, the skip link and breadcrumb, the Sounds QR codes, the radar open and close, and the theme toggle.
+
+## November 21, 2026. Saved optical evidence
+
+- Added a pure saved-frame shutter evaluator for isolated target/control regions
+  and open/close response candidates. No relay or equipment output integration.
+
+## November 21, 2026. Offline diagnostic planning
+
+- Added a source-only projector check planner with synthetic fixtures, explicit
+  timing constraints and no relay integration or diagnostic lamp retry.
+
+## November 20, 2026. Frozen mid-show watch and Show Mac status (Phase 1, offline)
+
+- Added a read-only **watch mode** to Frozen Startup (`apps/frozen-startup`). After the computer checks pass it
+  re-reads the Mac about every 60 seconds (displays with identity, resolution and refresh; the Millumin process;
+  the show file's fingerprint, where a save is `CHANGED` and not a fault; sleep and keep-awake; disk, thermal and
+  memory pressure; the media folder; the Projctl relay; projector power and shutter on the M5; a pixel-output stub
+  for the m1) and shows a red banner in the checks window on a fault. It cannot reach the Millumin readback,
+  BetterDisplay, OSC, any projector or pixel command, or a relaunch or repair; the bridge guard, the command
+  allowlist and the tests enforce that.
+- Every watch check is profile driven. Added `example-m1-profile.json` with clearly marked `REPLACE-` placeholders:
+  the m1 has not been inspected, so watch mode refuses to start on it until they are filled in.
+- Added **Mac status reports** to the Projctl relay: `POST /api/mac-status`, `GET /api/mac-status` and a read-only
+  projector summary, behind a new write-only `PROJCTL_STATUS_TOKEN`. A report is validated, size capped, kept in
+  memory (latest per Mac) and never triggers a command. Frozen Monitor's Rig page gains a **Show Macs** row: one
+  tile per Mac, green, red or stale (no report in about three minutes), with the last report time and the
+  failing check. Red only: no sound, nothing on the projectors.
+- Not installed anywhere. The relay release and the Studio and m1 acceptance are separate, approved work.
+  Built to the recommended options for MF-1, MF-2 and MF-3, and Dave confirmed MF-1 to MF-5 on 2026-11-21 (MF-4 is
+  the write-only status token, MF-5 the projector power rule).
 
 ## November 20, 2026. Frozen workspace navigation
 
@@ -49,6 +525,10 @@
 ## Frozen workspace: Run review card no longer goes stale, 2026-11-19
 
 The Home card for Run review said "November 15 and 17 · Five sessions with original photos" while the review had grown to eight sessions (November 15 to 19). It now reads "Every captured run since November 15, with original photos", which stays true as runs are added. `wst/index.html`, with the local workspace copy and the hosted Worker bundle regenerated by `node wst/embed-hosted-assets.mjs`. The live site picks it up at the next Sites publication that applies the canonical Home navigation (the Run Review `active` integration does).
+
+## Projctl: Camera tab in source, 2026-11-19
+
+- The Camera tab that was installed by hand on the show Mac on November 17 is now in source: `public/camera-view.js`, `public/camera-view.css`, the tab and panel in `public/index.html`, and `http://127.0.0.1:8766` in the page CSP's `connect-src` and `frame-src`. The files match what the show Mac runs, except for two header comments. Carried in at Dave's choice (option A) so that the next install does not remove it.
 
 ## Projctl role pages: the rig's daily order of operations, 2026-11-19
 
@@ -93,6 +573,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 
 - When another controller holds a Panasonic projector's PJLink link, the relay now reads power and shutter on the projector's control port and sends power and shutter there, instead of showing the projector as unreachable. PJLink stays the link whenever it answers, and is retried every five minutes. Input, the alarm summary and light hours read "not reported" while the control port is in use.
 - Built against stand-in servers (`test/panasonic-control-port.test.js`). The driver file was installed on the show computer on November 18 with one relay restart, after which both affected projectors came online in the relay's log; no power or shutter command has been sent to a real projector on this path and the rig acceptance steps are not yet run. Brief, rig acceptance steps and decisions PCP-1 and PCP-2: `apps/projctl/docs/panasonic-control-port.md`.
+
 ## Projctl power operator page, 2026-11-18
 
 - Add `power.html` to the Projctl relay: a guided checklist for the crew member who turns the four projectors on each morning and off each night. Two modes, five steps each, one step open at a time. Lanes B and C use the relay's existing power command, with its two-step power off, Show Lock, stale-reply and cooling guards unchanged. Lanes A and D are done by handheld remote and are recorded with a "confirmed by eye" tick and an operator-started 170 second cooling countdown. The page never commands A or D and never draws a lane the relay has not reached as a reading.
@@ -110,6 +591,10 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - The `video` job was not hanging. It ran 12 to 15 minutes against its 15-minute limit; three of eight recent green runs finished above 14m40s. The retained standalone-build suite (`npm run test:av-retained-browser`, about six minutes) ran inside the last long step, "Infrastructure and Shop panels and saved-plan compatibility", so on a slower runner the job was cancelled while that suite was still passing checks (run 44161812645 and the first attempt of run 44167101248).
 - The suite now runs in a parallel `retained` job, which builds the eight family fixtures it serves. Every step in both jobs has its own `timeout-minutes`, so a real stall fails at the step that stalled.
 - The retained runner stops any probe that runs past four minutes (`AV_RETAINED_PROBE_LIMIT_MS`) and names it in the error.
+
+## Frozen Monitor: compact app bar, 2026-11-17
+
+- The six Monitor pages move the Light, Dark and System buttons into one theme menu, following the refined header design. The bar stays on one row down to about 1000 px, so it no longer takes three rows when the Monitor shares a screen with Rehearsal Review, MIDI Live and PTZ. In Dark, the current section and an active Show Lock get the glow from the design. The saved theme and all relay behaviour are unchanged.
 
 ## Projctl Barco standby power state, 2026-11-17
 
@@ -181,6 +666,22 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 
 - Add a five-display startup coordinator with stable-identity matching, bounded restoration/readback stages, explicit Millumin routing verification and warm read-only checks.
 - Add same-run crew readiness evidence, deterministic portable packaging and missing-display/changed-ID regression fixtures. Native Studio integration and installation remain pending.
+
+## November 29, 2026 | Frame Cadence
+
+- Edition 043 uses the existing Signal Lab frame-store scene to show a repeated picture during 59.94p to 60p conversion. Rate settings and the selected output slot carry between the reader and Lab.
+
+## November 28, 2026: Quad Link Signal Lab
+
+- Edition 042 adds independent input settings, a shared frame-start scope, and an orbitable four-link model in Signal Lab.
+
+## November 28, 2026: Single-column daily edition reader
+
+- Replaced edition tabs with a continuous reader and visible before and after controls.
+
+## November 28, 2026: Interactive Edition 042
+
+- Edition 042 adds a reversible SDI input monitor and a before-and-after story card.
 
 ## November 15, 2026: Video Engineering Daily
 
@@ -343,6 +844,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
   records for lanes B and C do not agree with lane D's throw. Decisions FC-D6
   to FC-D9 are in `docs/frozen-case.md`.
 - The case now also runs on pull requests that touch `ProjectorThrow/`.
+
 ## 2026-11-14
 
 - WST Planning adds current R5 signal-flow diagrams, the consolidated R4 document packet and section links while preserving
@@ -499,6 +1001,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - `npm run test:equipment-lab-browser` now checks, at every size except 320 x 256, that the page frame and its controls are on screen, the switcher is a bar, each open panel has a body, the picture is at least 120 px tall on a sideways phone, no part of the inspector covers another, and every control can be reached. It adds 320 x 568 and the console route at both phone sizes: 163 layout cases and 104 panel checks for C02 and P01 in both themes. Run against the previous build it fails in 40 of those states, all at 844 x 390 and 320 x 568.
 - Cache generation is now `v20261113-console-phone-panels`.
 - Sizes are emulated in Chromium. No physical phone or WebKit browser was checked. At 320 x 256 the header, view strip and switcher still leave the panel no room. Details: `docs/equipment-lab.md`.
+
 ## November 12, 2026: Equipment Lab tab is now Video and projection
 
 - The Equipment Lab splash tab that holds the switcher, shading panel, PTZ camera, joystick and the Barco UDM-4K22 is named Video and projection. It was Video & PTZ, which did not cover the projector. The same name appears as the group heading in the results and as the discipline of each entry in the selected-equipment sheet. On narrow screens the tab still reads Video.
@@ -693,6 +1196,12 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Add Edition 026, Active HDMI cable direction, with an Extron sourced lesson,
   matching diagram and SVG/PNG story card. Preserve previous editions and behavior.
 
+## November 1, 2026: Field Kit checkout
+
+- Wire the AV by Dave Stripe Payment Link ($12) into `js/sbd-launch-config.js`, finalise the Field Kit delivery, statement descriptor (AVBYDAVE FIELD KIT), refund and licence text, and remove the DRAFT markers, so the Buy button opens. `fieldKit.download.sha256` stays empty until Dave registers the kit share link, so the thanks page keeps the email-me card.
+- Index `/field-kit/` on avbydave.com only while checkout is live: the source stays noindex and the publish step swaps it, with a matching avbydave.com sitemap entry (`scripts/field_kit_launch.mjs`, `scripts/gen_sitemap.py`, tested in `verify:domain-sites`).
+- Add the avbydave.com/frame-sync/ Reel short link, a noindex redirect to systembydave.com/demos/frame-sync.html that keeps the query string.
+
 ## November 1, 2026: Video Engineering Daily
 
 - Add Edition 025, LED refresh and shutter exposure, with a Brompton sourced
@@ -703,6 +1212,44 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 ## October 30, 2026: Vite development server patch
 
 - Upgrade Vite from 6.4.4 to 6.4.5 for GHSA-8g5g-mxqh-grgj and raise the minimum compatible version. Add a loopback regression proving raw/import queries cannot retrieve a denied synthetic file, enforced by the existing pull request contract job.
+
+## October 30, 2026: Brand reference policy and reading controls
+
+- Add a restrictive content policy to the noindex brand reference, allowing its existing Google font sources and local navigation script while blocking connections, inline scripts, objects and forms.
+- Preserve all seven reference sections and artwork with light/default and dark reading themes, keyboard section tabs, bounded reading, URL history, print expansion and no-JavaScript access.
+
+## October 30, 2026: Platform setup documentation
+
+- Declare Node.js 24 for local package tooling, matching CI, with `.nvmrc`.
+- Include the venue walk publishing domain in repository orientation and the domain source map. Replace stale pre-cutover wording while preserving the separate authenticated acceptance gate.
+
+## 2026-10-30
+
+- AOM Copy text now reports confirmed clipboard results and offers selected
+  manual-copy text when permission or the fallback fails. Preserve an editor
+  opened during a pending permission request.
+
+- AOM now preserves existing saved bytes after failed reads or invalid saved
+  JSON. Block autosave of fallback sample data, retain visible failure feedback,
+  and offer an exact original-text download plus explicit reload retry.
+  Disposable local and artifact storage fixtures cover the failure boundary.
+
+- AOM show board now has an explicit resource policy and bounded Timeline, Live,
+  Turns and Tools views. Preserve the route, saved board key and data, import
+  confirmation and photo transcription request. Add keyboard room/session
+  controls and dialog focus handling. Mocked scan regression makes no inference
+  calls. Source validation and deployment remain separate.
+
+## October 30, 2026: Preserve heatmap exports during sync
+
+- Validate source revisions and stage and compare heatmap exports before replacement. Restore the previous export when promotion fails, and retain its backup if restoration fails.
+- Add read-only build parity verification and regression coverage for invalid inputs, copy failures, promotion failures and recovery. Public heatmap files are unchanged.
+
+## October 30, 2026: Davai reference navigation
+
+- Put the skip link first on all fourteen generated reference pages and make its target focusable.
+- Add a light default with a saved theme toggle, bounded reading panel, persistent page navigation and a memory layer disclosure. Preserve content, routes, fragments and printable reference.
+- Verify generated parity and keyboard, theme, viewport and no-JavaScript journeys in the public contracts workflow.
 
 ## October 30, 2026: Video Engineering Daily
 
@@ -773,7 +1320,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Import the hash-pinned 43-entry shared catalog and unchanged Cartoni reference GLB.
 - Preserve existing model links and control IDs, with generic Panasonic context.
 
-
 ## 2026-10-23 — Boxlens social preview
 
 - Give the Boxlens page a dedicated camera-model social card and metadata for its interactive guide and PDF download.
@@ -815,6 +1361,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Keep Ion private and online-only. Authenticated cross-origin browser acceptance remains a release gate.
 - Update the AV Suite shell browser probe for the new Gear 3D chooser group (11 groups; Gear 3D panels render as framed viewers).
 - Fix the gear viewer loading/recovery overlay text colour: use host body text (`--text`) instead of the on-accent `--ink`, which was unreadable in both palettes.
+
 ## 2026-10-18 — Theme probe document readiness
 
 - Wait for the navigated document to finish loading before seeding its stored theme or sampling theme contracts. Exclude the previous document while following client redirects; bound the wait to ten seconds and report the URL, document state and stylesheet status on failure.
@@ -882,7 +1429,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Offer a reviewed powered-top/passive-sub template without inferring models, quantities, settings or wiring from planning tables. Block known signal-domain mismatches.
 - Save the optional graph inside the existing Audio v1 document, preserving old plans, tables, source snapshots and export/import behaviour. Include compatibility and browser regression coverage.
 
-
 ## 2026-10-15 — Specialist panels return to the console
 
 - Restore the seven specialist tools without a native pack (Throwline, LED Wall Calculator, Teleprompter, Show Timer, Cue Sheet, PixelForge, StagePlotter) as chrome-less panels of their own pages in the AV Suite shell: a **Tools** group in the chooser, a default view each, the Rail and All apps opening them inside `/av/`, and "Open full" to the standalone route. The October 14 removal of whole-application tiles was a Codex session's own decision; Dave confirmed on 2026-10-15 that the 2026-10-13 direction stands. AV Calculator remains the native nine-panel pack, and a saved specialist slot renders again instead of a recovery notice; stored view and layout bytes are untouched on opening.
@@ -892,6 +1438,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 
 - Retain the approved System/profile subject tabs, pagination and saved light/dark controls; preserve contact/PDF corrections and accessible mobile navigation. AV lands directly in the current console.
 - Reconcile the landing PR with the released single AV console. Preserve retired route redirects and current application builds; retain AV social artwork, development-file exclusions and the branded not-found page. Final Dave approval remains required before merging the website stack.
+
 ## 2026-10-14 — Individual Calculator panels in the shared console
 
 - Remove all whole-app specialist tiles from the shared chooser and new views. Standalone tools keep their normal Rail links. Existing saved specialist slots remain stored unchanged, with separate-page recovery links instead of iframes. Exercise every native menu choice as a replacement in the same workspace.
@@ -1315,6 +1862,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Organize twelve Show Operations routes into bounded task views while retaining every application model, storage key, field, import/export shape and handler. Retain derived operator cards and the independent Show Handoff workflow.
 - Keep Show Board’s timeline, sessions, current/next actions, issues, snapshots and conflict recovery accessible through specialist views; paginate setup and dialogs and restore explicit theme choice.
 - Preserve full printed field values, long record scrolling and original show-context controls. Extend the opt-in pager to avoid resize feedback and preserve keyboard focus in WebKit.
+
 ## 2026-10-03 — Calculator header theme correction
 
 - Use the shared foreground token for the compact calculator title so it stays readable on the light header. The deployment theme gate caught the inherited hero color before publication.
@@ -1342,7 +1890,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Preserve a plan's entered title and metadata when its first legacy routes or destinations are imported. Only a pristine default plan with incoming records adopts source metadata; empty imports never rename the plan. Original source metadata remains in Export original.
 - Add unit and browser regression coverage for a configured, saved plan with no existing records.
 
-
 ## 2026-10-03 — AV Video Displays & Projection
 
 - Added an optional Displays workspace with display and projection details, explicit stable route links, trace-to-canvas navigation, missing-link checks and separate operator statuses.
@@ -1359,7 +1906,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 ## 2026-10-03 — Preserve Throwline range readouts
 
 - Move the existing wide/tele throw distances into bounded Facts alongside detailed ratio fit, preserving access after compacting the persistent set-mark banner. Add a visibility regression and roll the shared offline cache.
-
 
 ## 2026-10-03 — WebKit workspace verification
 
@@ -1387,7 +1933,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Add explicit converter/processor output signal details with backward-compatible blank defaults; never copy HDMI or format claims past an unspecified conversion. Keep the sample recorder connected to the shared switcher.
 - Replace repeated device fault badges with one route issue banner linked to Checks; distinguish operator-reported status from physical verification. Compact desktop chrome and reveal unused ports when relevant.
 
-
 ## 2026-10-02 — Anchored video menus
 
 - Render format and connector menus inside AV Video so embedded browsers cannot place their native popup on another monitor. Keep options within the page viewport with keyboard selection, cancellation and typeahead.
@@ -1404,7 +1949,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Import either existing sheet after preview, preserve full original sources and statuses, prevent duplicate imports, and provide complete JSON backup/restore. Explicit saves fail closed for unreadable storage and stale tabs. Existing sheet keys are read-only to the new application.
 - Launch Video prominently from Toolbox and fold its two predecessor cards into that application. New visits enter Toolbox by default; explicit Show Console routes and stored choices remain supported.
 - Add typed source, reproducible builds, unit and browser gates. This is the route-and-patch slice; display, projection, cameras, playback, streaming and recording consolidation remains open.
-
 
 ## 2026-10-02 — Remove Workbook recovery from consolidation scope
 
@@ -1700,11 +2244,11 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Throwline Stage 3D now loads the upstream minified three.js r184 builds (`three.module.min.js` and `three.core.min.js`, 187 KB gzip) instead of the unminified ones (about 420 KB gzip). Both files are preloaded, so the engine starts downloading with the page instead of after `three-d-stage.js` runs. The addons, the exporters and the scene are unchanged.
 - `scripts/vendor_throwline_three.js`, the Stage 3D import map, `verify_throwline_release.js` and the AV offline manifest use the new file names. Offline cache version `v20260925-throwline-min`, so installed copies drop the old engine files.
 - From the three.js apps audit. The `ProjectorThrow/` link is unchanged: the registry route drives the sitemap, navigation and saved tool identity.
+
 ## 2026-09-25 — FMP hygiene probe: P5 follows the retired walk
 
 - The live FMP hygiene probe (`npm run hygiene:fmp`) reported Red on every run because check P5 required `fmp/` and `fmpwalk/` to pin the same fmp-suite commit. The walk was retired in fmp-suite `0946989` and is no longer exported, so the two could not match again. P5 now checks that active releases (`fmp/`) share one export and that the frozen `fmpwalk/` release stays at `5d67a92`, so an unplanned re-release still fails.
 - `npm run test:fmp-hygiene` covers the rule offline and runs in the FMP release check and the Pages workflow. `docs/fmp-hygiene-routine.md` describes P4 and P5 as they now work.
-
 
 ## 2026-09-25 — AV by Dave tools protect saved work
 
@@ -1731,6 +2275,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Docs:
   - `docs/camera-training-links.md` lists the FMP links as implemented, and `test:camera-training-links` checks them in the exported rig catalog, explorer configs, guide and hub.
   - `docs/public-content-contract.md` records the shader panel naming rule.
+
 ## 2026-09-25 — Private pages no longer published
 
 - The Pages staging step now excludes `flooring-contract-review.html` and `house/56-harding/` from `_site` and fails the step if either is present; both stay in the repository but are no longer served on systembydave.com (audit SEC-003).
@@ -1824,6 +2369,7 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
 - Required an explicitly entered manufacturer power factor before the LED planner shows current or circuit estimates in either phase mode. Previously stored assumed factors are cleared; watts remain visible, and balanced three-phase voltage is identified as line-to-line.
 - Marked the processor port count as a generic minimum and the default cabinet watts and port capacity as sample planning values. Moved results ahead of the long input stack on mobile, added section jumps, and rolled the AV offline cache with Stage 3D's version pin.
 - Expanded the LED browser probe for numeric drafts, PF migration and reload, single- and three-phase estimates, mobile result order, and section navigation.
+
 ## 2026-09-23 — FMP pavilion, FOH and LED walls
 
 - Added evidence-tagged shell, house fixtures and independently replaceable touring equipment; overview cutaway preserves physical monitor obstructions.
@@ -2717,7 +3263,6 @@ Workspace search opens show pages and R5 references. Notes retains the last shar
   four-channel panel assignment; keep vendor manuals linked at source.
 - Extend the managed FMP allowlist, provenance and shell checks. Camera and walk
   storage, authentication, commissioning and explicit submission remain intact.
-
 
 ## 2026-09-17
 

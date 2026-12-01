@@ -90,7 +90,7 @@ function assertRailRegistryContracts(registry) {
     ['show-ops', 'showops', 'Show Ops', 'available'],
     ['front-office', 'office', 'Front Office', 'available'],
     ['shop', 'shop', 'The Shop', 'available'],
-    ['infrastructure', 'infra', 'Infrastructure', 'available'],
+    ['infrastructure', 'infra', 'Power, Network & Cable', 'available'],
     ['lighting', 'lighting', 'Lighting', 'available'],
     ['equipment-lab', 'equipmentlab', 'Equipment Lab', 'available'],
     ['av-calculator', 'calc', 'AV Calculator', 'available']
@@ -163,9 +163,8 @@ function assertRailRegistryContracts(registry) {
   const expectedExternals = [
     ['cueforge', 'CueForge', 'handoff', 'https://systembydave.com/cueforge.html', 'Desktop app'],
     ['plotforge', 'PlotForge', 'handoff', 'plotforge.html', 'Own app'],
-    ['housevideo', 'House Video / FMP', 'handoff', 'https://housevideo.app/', 'Link out'],
-    ['arenaops', 'Arena Ops', 'status', undefined, 'API pending'],
-    ['deckforge', 'DeckForge + Stream Deck', 'status', undefined, 'Control surface']
+    ['housevideo', 'Video operations', 'handoff', 'https://housevideo.app/', 'Link out'],
+    ['rehearsal-capture', 'Rehearsal Capture', 'handoff', 'rehearsal-capture/', 'Own app']
   ];
   const actualExternals = (registry.externals || []).map((external) => [
     external.id,
@@ -208,7 +207,7 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261114-offline-cache-receipts') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261201-pr666') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
@@ -223,7 +222,7 @@ function assertRailRegistryContracts(registry) {
     const stub = read(tool.href);
     if (!/<meta name="robots" content="noindex,follow">/.test(stub) || !stub.includes(`location.replace('/av/?app=${tool.retired}')`) || !/rel="canonical" href="https:\/\/avbydave\.com\/"/.test(stub)) fail(`Retired route ${tool.href} is not a noindex redirect stub into /av/?app=${tool.retired}.`);
   });
-  if (registry.tools.length !== 53 || registry.baseAssets.length !== 153 || registry.offlineAssets().length !== 172 || storageKeyCount !== 83) {
+  if (registry.tools.length !== 53 || registry.baseAssets.length !== 167 || registry.offlineAssets().length !== 186 || storageKeyCount !== 84) {
     fail(`AV application integration changed an inventory count unexpectedly (tools=${registry.tools.length}, baseAssets=${registry.baseAssets.length}, offlineAssets=${registry.offlineAssets().length}, storageKeys=${storageKeyCount}).`);
   }
   (registry.externals || []).forEach((external) => {
@@ -258,12 +257,15 @@ function assertPageContracts(registry) {
     fail('Public AV Suite copy still contains stale 40+ or ~40 count.');
   }
 
-  // AV by Dave is one console (docs/av-suite-shell.md): the shell source at av/ is
-  // staged as the avbydave.com home, and the retired Toolbox, landing and index pages
-  // are noindex redirect stubs into it.
+  // AV by Dave is one console (docs/av-suite-shell.md), published at /av/ as one part of
+  // avbydave.com. The site home page is av-home/ (2026-11-21); the retired Toolbox, landing
+  // and index pages are noindex redirect stubs into the console.
   const shell = read('av/index.html');
-  if (!/<meta name="robots" content="noindex,follow"/.test(shell) || !shell.includes('<link rel="canonical" href="https://avbydave.com/"')) {
-    fail('AV Suite shell source must be noindex with the avbydave.com root as canonical (it is staged as that home page).');
+  if (/<meta name="robots" content="noindex/.test(shell) || !shell.includes('<link rel="canonical" href="https://avbydave.com/av/"')) {
+    fail('AV Suite shell must be indexable at its own canonical address, https://avbydave.com/av/.');
+  }
+  if (!shell.includes('<a class="brand-link sbd-site-return" href="/">AV by Dave</a>')) {
+    fail('AV Suite shell breadcrumb must return to the avbydave.com home page.');
   }
   if (!/data-sbd-rail-host[^>]*data-current-ref="toolbox"/.test(shell) || !/data-sbd-rail-dialogs/.test(shell) || !/js\/av-offline\.js/.test(shell) || !/id="workspaceOffline"/.test(shell)) {
     fail('AV Suite shell does not mount the Rail on the Workspace entry with offline registration.');
@@ -281,7 +283,18 @@ function assertPageContracts(registry) {
   });
   const domainSites = JSON.parse(read('scripts/domain-sites.json'));
   const avSite = domainSites.sites.find((site) => site.id === 'avbydave');
-  if (!avSite || avSite.landingPage !== 'av/index.html' || !avSite.pages.includes('av/')) fail('avbydave.com must stage the AV Suite shell as its home page.');
+  if (!avSite || avSite.landingPage !== 'av-home/index.html' || !avSite.pages.includes('av-home/') || !avSite.pages.includes('av/')) {
+    fail('avbydave.com must stage av-home/ as its home page and publish the console at /av/.');
+  }
+  const siteHome = read('av-home/index.html');
+  if (!siteHome.includes('<meta name="robots" content="noindex,follow">') || !siteHome.includes('<link rel="canonical" href="https://avbydave.com/">')) {
+    fail('av-home/ must be noindex at its source path with the avbydave.com root as canonical (it is staged as that home page).');
+  }
+  if (!siteHome.includes('href="../av/"') || !/<a class="hp-skip" href="#main">/.test(siteHome) || !/id="main" tabindex="-1"/.test(siteHome)) {
+    fail('The avbydave.com home page must link the console at /av/ and open with a skip link to its content.');
+  }
+  // One theme owner per origin: the home page reads and writes the AV tools' own saved choice.
+  if (!read('av-home/home.js').includes("'av-theme-mode.v1'")) fail('The avbydave.com home page must use the shared av-theme-mode.v1 theme choice.');
 
   const manifest = JSON.parse(read('manifest.json'));
   const shortcutUrls = (manifest.shortcuts || []).map((shortcut) => shortcut.url);
@@ -289,12 +302,15 @@ function assertPageContracts(registry) {
   ['./av/?app=show-control', './av/'].forEach((url) => {
     if (!shortcutUrls.includes(url)) fail(`PWA manifest is missing shortcut ${url}.`);
   });
-  if (!index.includes('href="av/"') || !/Open AV by Dave/.test(index)) {
+  if (!/<a\b[^>]*\shref="\/?av\/"[^>]*>Open the console<\/a>/.test(index)) {
     fail('Homepage is missing the AV by Dave console doorway.');
   }
   if (/av-suite\.html\?entry=/.test(index + tools)) fail('Public copy still links the retired Toolbox or Show Console doorways.');
-  if (!/<a class="tool-card"[^>]*\shref="av\/"[^>]*>[\s\S]*?<h2>AV by Dave<\/h2>/.test(tools)) {
-    fail('Tools directory is missing the AV by Dave console entry.');
+  if (!/<a class="tool-card"[^>]*\sdata-track-cta="tools:av-by-dave"[^>]*\shref="https:\/\/avbydave\.com\/"/.test(tools)) {
+    fail('Tools directory is missing the direct AV by Dave site card.');
+  }
+  if (!/<a\b[^>]*\shref="\/?av\/"[^>]*>Open the console<\/a>/.test(tools)) {
+    fail('Tools directory is missing the AV by Dave console link.');
   }
   // Tools directory cards for registry tools carry the registry id and its navigation department.
   const toolCards = Array.from(tools.matchAll(/<a class="tool-card[^"]*"([^>]*)>[\s\S]*?<span class="tc-badge">([^<]*)<\/span>/g), (match) => ({

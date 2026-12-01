@@ -1,3 +1,4 @@
+import { renderHostDisplays } from './display-readout.js';
 import { diagnosticsHTML, preserveDiagnostics } from './panasonic-diagnostics.js';
 import { RELEASE } from './release.js';
 import { fieldFeedback } from './status-feedback.js';
@@ -462,7 +463,7 @@ $('#tab-projector').addEventListener('cancel', () => closeProjector());
 document.querySelectorAll('[data-detail-lane]').forEach(button=>button.onclick=()=>openProjector(button.dataset.detailLane));
 $('#host-displays-load').onclick=async()=>{
   const output=$('#host-display-results');output.textContent='Reading relay computer display records…';
-  try{const response=await fetch('/api/host-displays',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(response.status===401){location.href='/login.html';return;}const data=await response.json();if(!response.ok||data.scope!=='relay-computer')throw Error(data.reason||'Computer display information unavailable.');output.innerHTML=`<p class="pj-mono">${esc(data.state)} · ${esc(data.reason||'OS records only; no projector assignment implied.')}</p>${(data.displays||[]).map(display=>`<article><strong>${esc(display.name||display.id)}</strong><p>${esc(reportedValue(display.resolution))} · ${esc(display.connection||'Connection unknown')}</p><p class="pj-mono">EDID ${esc(display.edid?.state||'unavailable')} · unassigned to A–D</p></article>`).join('')}`;}catch(error){output.textContent=error.message;}
+  try{const response=await fetch('/api/host-displays',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(response.status===401){location.href='/login.html';return;}const data=await response.json();if(!response.ok||data.scope!=='relay-computer')throw Error(data.reason||'Computer display information unavailable.');renderHostDisplays(output,data);}catch(error){output.textContent=error.message;}
 };
 window.addEventListener('projctl:navigate',event=>{const {panel,projector}=event.detail||{};if(!['home','notes','info','rig','all','stage','presets','log','setup','throw'].includes(panel))return;document.querySelector(`#tab-btn-${panel}`)?.click();if(projector&&Object.hasOwn(LANES,projector))openProjector(projector);});
 
@@ -685,6 +686,23 @@ async function loadPicture() {
 
 // websocket
 function setConn(on) { connected = on; powerSchedulesView?.connectionChanged(); const d = $('#conn .avd-dot'); d.className = 'avd-dot ' + (on ? 'avd-dot--done' : 'avd-dot--blocked'); $('#conn-word').textContent = on ? 'Relay connected' : 'Relay offline'; $('#show-lock').disabled = !on; document.querySelectorAll('[data-all]').forEach((b) => b.disabled = !on || (state.lock && b.dataset.all !== 'shutter' && !(b.dataset.all === 'power' && b.dataset.arg === '1'))); renderOverview(); renderGrid(); renderThermal(); stageView.update(state, connected); if (adjSlot) renderAdjust(); }
+// The relay sends a status for every projector on every poll. A fast relay (the browser tests poll every
+// 50 ms) can out-run a slow page: if each message were drawn as it arrived, the page would work through a
+// growing backlog of old replies, and the freshness check would read that delay as a stale projector and
+// refuse commands and Picture reads while the relay itself is healthy. Messages are applied to `state` at
+// once; drawing is limited to one pass per LIVE_RENDER_MS of idle time after the previous pass.
+const LIVE_RENDER_MS = 100;
+let liveRenderTimer = null, liveRenderEndedAt = -Infinity;
+function renderLive() {
+  if (liveRenderTimer !== null) return;
+  const draw = () => {
+    liveRenderTimer = null;
+    try { renderGrid(); renderThermal(); stageView.update(state, connected); if (adjSlot) renderAdjust(); renderOverview(); }
+    finally { liveRenderEndedAt = performance.now(); }
+  };
+  const wait = liveRenderEndedAt + LIVE_RENDER_MS - performance.now();
+  if (wait > 0) liveRenderTimer = setTimeout(draw, Math.min(wait, LIVE_RENDER_MS)); else draw();
+}
 let reconnectTimer = null, socketGeneration = 0;
 function scheduleReconnect() {
   if (reconnectTimer !== null) return;
@@ -726,7 +744,7 @@ function connect() {
     }
     else if (!connected) return;
     else if (msg.type === 'heartbeat') { if (typeof msg.at === 'number' || typeof msg.at === 'string') { markAlive(); renderGrid(); renderThermal(); renderOverview(); stageView.update(state, connected); if (adjSlot) renderAdjust(); } }
-    else if (msg.type === 'status' && typeof msg.slot === 'string' && msg.status && typeof msg.status === 'object') { markAlive(); const p = state.projectors.find((x) => x.slot === msg.slot); if (p) { p.status = msg.status; if (msg.commandFeedback !== undefined) { if (msg.commandFeedback && msg.commandFeedback.startedAt !== p.commandFeedback?.startedAt && operatorFeedback.get(p.slot)?.phase !== 'sending') operatorFeedback.delete(p.slot); p.commandFeedback = msg.commandFeedback; } if (msg.webDiagnostics !== undefined) p.webDiagnostics = msg.webDiagnostics; if (msg.displayInfo !== undefined) p.displayInfo = msg.displayInfo; if (msg.inputPreference !== undefined) p.inputPreference = msg.inputPreference; if (msg.inputs) p.inputs = msg.inputs; if (msg.pictureSchema) p.pictureSchema = msg.pictureSchema; if (msg.thermal) { p.thermal = msg.thermal; thermalWatch.append(msg.slot, msg.thermal); } renderGrid(); renderThermal(); stageView.update(state, connected); if (adjSlot) renderAdjust(); renderOverview(); } }
+    else if (msg.type === 'status' && typeof msg.slot === 'string' && msg.status && typeof msg.status === 'object') { markAlive(); const p = state.projectors.find((x) => x.slot === msg.slot); if (p) { p.status = msg.status; if (msg.commandFeedback !== undefined) { if (msg.commandFeedback && msg.commandFeedback.startedAt !== p.commandFeedback?.startedAt && operatorFeedback.get(p.slot)?.phase !== 'sending') operatorFeedback.delete(p.slot); p.commandFeedback = msg.commandFeedback; } if (msg.webDiagnostics !== undefined) p.webDiagnostics = msg.webDiagnostics; if (msg.displayInfo !== undefined) p.displayInfo = msg.displayInfo; if (msg.inputPreference !== undefined) p.inputPreference = msg.inputPreference; if (msg.inputs) p.inputs = msg.inputs; if (msg.pictureSchema) p.pictureSchema = msg.pictureSchema; if (msg.thermal) { p.thermal = msg.thermal; thermalWatch.append(msg.slot, msg.thermal); } renderLive(); } }
     else if (msg.type === 'busy' && typeof msg.slot === 'string') { markAlive(); const p = state.projectors.find((x) => x.slot === msg.slot); if (p) p.busy = msg.busy; renderGrid(); stageView.update(state, connected); if (adjSlot) renderAdjust(); renderOverview(); }
     else if (msg.type === 'powerSchedules' && msg.schedules && typeof msg.schedules === 'object' && Array.isArray(msg.schedules.schedules) && Array.isArray(msg.schedules.audit)) { markAlive(); powerSchedulesView?.update(msg.schedules); }
     else if (msg.type === 'event' && msg.event && typeof msg.event === 'object') { markAlive(); state.events.push(msg.event); if (state.events.length > 200) state.events.shift(); renderLog(); }
