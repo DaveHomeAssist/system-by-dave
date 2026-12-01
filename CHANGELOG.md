@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Field Kit tear-test note
+
+- The download page says what the tear-test page shows: moving bars, a frame counter and a refresh-rate readout on any screen. The $12 price, Payment Link and download check are unchanged.
+
 ## November 30, 2026. Phone chips keep Home and AV by Dave in view
 
 - On a phone the tool bar still collapses department links behind Tools, and Home and AV by Dave stay beside that button. The LED wall keeps its own bar.
