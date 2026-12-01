@@ -165,6 +165,19 @@ export function ConsoleWorkspace({ ws, label, quick, render, onViewsChange, noti
     };
     window.addEventListener("keydown", key); return () => window.removeEventListener("keydown", key);
   }, [chooser, menu, drag, draw, close, drilled, backToGroups]);
+  /* The ? overlay only lists shortcuts this page registers. These are the layout
+     keys the menus, chooser and full-screen path already handle. */
+  useEffect(() => {
+    const api = (window as unknown as { SBDShortcuts?: { register: (rows: { keys: string[]; label: string }[]) => void } }).SBDShortcuts;
+    api?.register([
+      { keys: ["↑", "↓"], label: "Move through an open menu" },
+      { keys: ["Home"], label: "First item in an open menu" },
+      { keys: ["End"], label: "Last item in an open menu" },
+      { keys: ["→"], label: "Open a menu topic" },
+      { keys: ["←"], label: "Back to menu topics" },
+      { keys: ["Esc"], label: "Close a menu or chooser, or leave full screen" },
+    ]);
+  }, []);
   useLayoutEffect(() => {
     if (compact && chooser && !chooserDialog.current?.open) chooserDialog.current?.showModal();
   }, [compact, chooser]);

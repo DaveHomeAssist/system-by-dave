@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. Console search on phones and layout shortcuts
+
+- Press `?` in the console to see the layout keys the menus already use: arrows, Home, End, and Escape.
+- `/` opens search on a phone as well as a desktop. A Search button sits beside Apps, and in the rail when the search field is hidden.
+
 ## November 30, 2026. Equipment Lab camera rig model
 
 - R01–R13 open in the Equipment Lab inspector on one shared 3D rig. Selecting a row lights every part of that row. R01 opens on the camera body (45 parts). The other twelve rows open on their own main part. The model is not reloaded when the row changes.
