@@ -1,0 +1,306 @@
+{
+  "definition": {
+    "schema": "equipment.inspection.v1",
+    "revision": "1.1.0",
+    "equipment_id": "fujinon66-cartoni30-rig",
+    "compatibility": "ECP-1.0 revision 1.0",
+    "units": "m",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "Head tilt axis",
+    "lens": {
+      "manufacturer": "Fujinon",
+      "family": "DigiPower 66 / XA66x9.3BESM",
+      "exact_unit_variant": "unknown",
+      "nominal_hood_inclusive_length_m": 0.644
+    },
+    "head": {
+      "manufacturer": "Cartoni",
+      "model": "Maxima 30",
+      "reference": "HM3100"
+    },
+    "camera": {
+      "manufacturer": "Panasonic",
+      "model": "unknown",
+      "geometry": "generic"
+    },
+    "geometry": "Photo-informed shroud and head casting; manufacturer-referenced control layout. Dimensions remain approximate. Not CAD.",
+    "geometry_revision": "2026-10-23 photo refinement",
+    "behavior": "Local illustrative practice only. No optical, payload or hardware calibration."
+  },
+  "components": [
+    {
+      "id": "lens.housing",
+      "label": "DigiPower 66 box lens",
+      "assembly": "lens",
+      "purpose": "Fujinon 66× field zoom, shown with the shroud, hood and two carry handles.",
+      "action": "Select the rear controls to find the F.f adjustment. The pictured unit’s exact suffix is unconfirmed.",
+      "source": "fuji",
+      "geometry": "approximate",
+      "view": "lens"
+    },
+    {
+      "id": "lens.front",
+      "label": "Front hood & optical aperture",
+      "assembly": "lens",
+      "purpose": "The hood shields the front optical aperture. The model’s internal glass is illustrative.",
+      "action": "Inspect from the front. Keep hands and objects clear of the optical surface.",
+      "source": "fuji",
+      "geometry": "approximate",
+      "view": "front"
+    },
+    {
+      "id": "lens.handle",
+      "label": "Carry handles",
+      "assembly": "lens",
+      "purpose": "Two handles are incorporated near the upper sides of the lens housing.",
+      "action": "Use the crew’s handling procedure for the complete supported camera assembly.",
+      "source": "fuji",
+      "geometry": "approximate",
+      "view": "lens"
+    },
+    {
+      "id": "lens.ff.adjust",
+      "label": "F.f adjustment knob",
+      "assembly": "lens",
+      "purpose": "Sets flange focal distance so focus tracks through the zoom range.",
+      "action": "Loosen the concentric F.f lock. Set sharpness at wide angle with this knob; use normal focus at telephoto. Repeat, then secure the lock.",
+      "source": "fuji",
+      "geometry": "approximate",
+      "view": "lensRear",
+      "practice": "ff",
+      "note": "Small rear-side control below the extender; not a large barrel ring."
+    },
+    {
+      "id": "lens.ff.lock",
+      "label": "F.f locking knob",
+      "assembly": "lens",
+      "purpose": "The outer concentric knob secures the flange-focus adjustment.",
+      "action": "Release before adjusting F.f, then secure it after repeating the zoom check. The teaching sequence uses the related XA77 operating manual.",
+      "source": "fuji",
+      "geometry": "approximate",
+      "view": "lensRear",
+      "practice": "ffLock"
+    },
+    {
+      "id": "lens.extender",
+      "label": "Extender selector",
+      "assembly": "lens",
+      "purpose": "Selects the lens’s built-in extender.",
+      "action": "Identify the selector before the show. Confirm the required 1× / 2× state with engineering.",
+      "source": "fuji",
+      "geometry": "approximate",
+      "view": "lensRear",
+      "practice": "extender"
+    },
+    {
+      "id": "lens.indicator",
+      "label": "Zoom / iris / extender indicator",
+      "assembly": "lens",
+      "purpose": "Status markings sit on the rear-side control strip.",
+      "action": "These model markings identify the panel; they do not report real zoom, iris or camera status.",
+      "source": "fuji",
+      "geometry": "approximate",
+      "view": "lensRear"
+    },
+    {
+      "id": "lens.mount",
+      "label": "Camera bayonet interface",
+      "assembly": "lens",
+      "purpose": "The rear mount interfaces with the camera and supported lens assembly.",
+      "action": "Mounting and support should be checked by the camera crew. The camera model and mount implementation remain generic here.",
+      "source": "fuji",
+      "geometry": "approximate",
+      "view": "lensRear"
+    },
+    {
+      "id": "head.plate",
+      "label": "Sliding camera plate",
+      "assembly": "head",
+      "purpose": "Moves the complete payload fore and aft over the head’s tilt axis.",
+      "action": "Support the rig, release the captured slide and adjust near level. Nose heavy: move rearward. Tail heavy: move forward. Secure the plate before tilting.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "8",
+      "view": "head",
+      "practice": "plate"
+    },
+    {
+      "id": "head.slideLock",
+      "label": "Slide lock lever",
+      "assembly": "head",
+      "purpose": "Secures the camera plate. The removal position also requires the safety button.",
+      "action": "Cartoni positions: 0 locked, 1 captured sliding, 2 removal. Use captured sliding for balance and return to 0 afterwards.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "14",
+      "view": "headSide"
+    },
+    {
+      "id": "head.tiltDrag",
+      "label": "Tilt drag selector",
+      "assembly": "head",
+      "purpose": "Sets resistance during up/down camera movement.",
+      "action": "This is the left control you circled. Reduce drag for balancing; add the operating feel after the rig holds its angle.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "4",
+      "view": "headFront",
+      "practice": "tiltDrag",
+      "note": "Drag controls motion resistance; counterbalance supports the load."
+    },
+    {
+      "id": "head.panLock",
+      "label": "Pan lock lever",
+      "assembly": "head",
+      "purpose": "Locks left/right rotation of the head.",
+      "action": "This is the right control you circled. Keep pan locked while mounting and balancing, then release it for operation.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "11",
+      "view": "headFrontRight",
+      "practice": "panLock"
+    },
+    {
+      "id": "head.panDrag",
+      "label": "Pan drag selector",
+      "assembly": "head",
+      "purpose": "Sets resistance during horizontal camera movement.",
+      "action": "Release the pan lock, then set a comfortable drag for the focal length and shot.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "12",
+      "view": "headSide",
+      "practice": "panDrag"
+    },
+    {
+      "id": "head.tiltLock",
+      "label": "Tilt lock lever",
+      "assembly": "head",
+      "purpose": "Secures tilt movement.",
+      "action": "Support the camera before releasing it. A locked head cannot reveal whether the rig is balanced.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "13",
+      "view": "headSide",
+      "practice": "tiltLock"
+    },
+    {
+      "id": "head.horizontalLock",
+      "label": "Horizontal lock",
+      "assembly": "head",
+      "purpose": "The on/off buttons hold the head at its horizontal mounting position.",
+      "action": "Engage at level for setup. Hold the pan bar firmly before disengaging the horizontal lock.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "15 / 19",
+      "view": "headSide",
+      "practice": "horizontalLock"
+    },
+    {
+      "id": "head.counterbalance",
+      "label": "Counterbalance selector",
+      "assembly": "head",
+      "purpose": "Adjusts the spring torque opposing the weight of the tilted payload.",
+      "action": "After fore/aft balance, increase counterbalance until the rig holds both upward and downward angles. Too little falls farther; too much returns toward level.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "20",
+      "view": "headRear",
+      "practice": "counterbalance",
+      "note": "Rear of the head, above the PAN / BALANCE / TILT readouts."
+    },
+    {
+      "id": "head.display",
+      "label": "Pan / balance / tilt readouts",
+      "assembly": "head",
+      "purpose": "Displays head settings with an illumination button.",
+      "action": "Use as a repeatable reference after balance is established. No real setting number is prescribed for this unknown payload.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "17 / 18",
+      "view": "headRear"
+    },
+    {
+      "id": "head.bubble",
+      "label": "Bubble level",
+      "assembly": "head",
+      "purpose": "Shows whether the head base is level.",
+      "action": "Level the support before balancing and check it again after repositioning.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "16",
+      "view": "headSide"
+    },
+    {
+      "id": "head.panBars",
+      "label": "Pan bars & rosettes",
+      "assembly": "head",
+      "purpose": "Provide operating leverage and positions for lens demands.",
+      "action": "Set their angle and length before balance. The demand units shown are generic visual context.",
+      "source": "cartoni",
+      "geometry": "approximate",
+      "number": "1–3 / 9",
+      "view": "rig"
+    },
+    {
+      "id": "camera.body",
+      "label": "Generic Panasonic body",
+      "assembly": "camera",
+      "purpose": "A generic Panasonic broadcast camera body gives the lens and head context.",
+      "action": "The exact camera is intentionally unspecified. No switch map, menu procedure or connector assignment is inferred.",
+      "source": null,
+      "geometry": "approximate",
+      "view": "body",
+      "note": "Generic placeholder requested by Dave."
+    },
+    {
+      "id": "camera.finder",
+      "label": "Generic studio viewfinder",
+      "assembly": "camera",
+      "purpose": "A studio-style monitor is included in the payload silhouette.",
+      "action": "Install the actual finder and accessories before balancing. Dimensions and mass are unmeasured.",
+      "source": null,
+      "geometry": "approximate",
+      "view": "body"
+    },
+    {
+      "id": "support.cradle",
+      "label": "Generic lens support cradle",
+      "assembly": "support",
+      "purpose": "Represents the mechanical support beneath the camera and heavy box lens.",
+      "action": "Have engineering confirm the actual support, fasteners, payload and center-of-gravity height.",
+      "source": null,
+      "geometry": "approximate",
+      "view": "rig"
+    },
+    {
+      "id": "support.tripod",
+      "label": "Generic heavy tripod",
+      "assembly": "support",
+      "purpose": "Provides context for the head and its flat base.",
+      "action": "Confirm the real support and platform are stable. This illustration does not certify load capacity.",
+      "source": null,
+      "geometry": "approximate",
+      "view": "rig"
+    }
+  ],
+  "sources": {
+    "fuji": {
+      "label": "Fujinon XA66 original leaflet · p. 2",
+      "url": "https://optavideo.com/images/pdf/Fileofitems1C/XA66x9.3BESM_Leaflet_2006.08_03.pdf"
+    },
+    "cartoni": {
+      "label": "Cartoni Maxima 30 manual · pp. 5–9",
+      "url": "https://www.cartoni.com/wp-content/uploads/ProductDocuments/FluidHeads/Cartoni_FluidHeads_HM3100_Maxima30_UserManual.pdf"
+    },
+    "procedure": {
+      "label": "Related XA77 operating manual · pp. 8–9",
+      "url": "https://asset.fujifilm.com/global/files/2021-09/f152d99c8a566aebb115a42a36f14ba4/XA77x95BESM.pdf#page=20"
+    },
+    "capacity": {
+      "label": "Cartoni Maxima 30 product & capacity",
+      "url": "https://www.cartoni.com/products/fluid-heads/fluid-heads-flat-base/hm3100-maxima-30/"
+    }
+  }
+}

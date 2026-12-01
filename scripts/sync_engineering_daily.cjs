@@ -34,6 +34,24 @@ html=html.replace('</style>',`.dailySkip {position:fixed;top:-100px;left:8px;z-i
 @media(max-height:330px) {.appHeader .appIdentity {display:block}.appHeader {grid-column:1/-1;justify-content:space-between}.appIdentity h1 {font-size:12px}.appHeader .appIcon {width:44px;height:44px}.toolbar {display:none}}
 noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}
 </style>`);
+const calendarTitleCss=`/* calendar-title-clamp */
+.calendarDay {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:4px 6px;overflow:hidden;container-type:size}
+.calendarNumber {grid-column:1;grid-row:1}
+.calendarCount {grid-column:2;grid-row:1;align-self:start}
+.calendarPreview {grid-column:1/-1;grid-row:2;min-width:0;min-height:0;max-width:100%;overflow:hidden;overflow-wrap:break-word;font-size:12px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;max-height:calc(1.3em * 2)}
+@container (min-height:80px) {.calendarPreview {-webkit-line-clamp:3;line-clamp:3;max-height:calc(1.3em * 3)}}
+@container (max-height:52px) {.calendarPreview {display:block;-webkit-line-clamp:unset;line-clamp:unset;max-height:1.3em;white-space:nowrap;text-overflow:ellipsis}}
+@media (max-width:600px) {.calendarPreview {display:-webkit-box;font-size:11px}}
+@media (max-height:500px) {.calendarShell:not([data-paged="true"]) .calendarPreview {display:block;-webkit-line-clamp:unset;line-clamp:unset;max-height:1.3em;white-space:nowrap;text-overflow:ellipsis}}
+.calendarShell[data-paged="true"] .calendarDay {display:grid;grid-template-columns:28px 44px minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:6px;padding:4px 8px;min-height:44px;container-type:normal}
+.calendarShell[data-paged="true"] .calendarNumber {grid-column:1;grid-row:1}
+.calendarShell[data-paged="true"] .calendarCount {grid-column:2;grid-row:1}
+.calendarShell[data-paged="true"] .calendarPreview {grid-column:3;grid-row:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;max-height:calc(1.25em * 2);font-size:11px;line-height:1.25;white-space:normal;text-overflow:unset;overflow-wrap:break-word}
+/* end-calendar-title-clamp */`;
+if(html.includes('/* calendar-title-clamp */'))html=html.replace(/\/\* calendar-title-clamp \*\/[\s\S]*?\/\* end-calendar-title-clamp \*\//,calendarTitleCss);
+else html=html.replace('noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}\n</style>','noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}\n'+calendarTitleCss+'\n</style>');
+html=html.replace('const paged=grid.clientWidth<314||available<weeks*44;','const paged=grid.clientWidth<480||available<weeks*44;');
+html=require('./engineering_daily_polish.cjs').applyPolish(html);
 html=html.split('\n').map(line=>line.replace(/[ \t]+$/,'').replace(/^ +(?=\t)/,'')).join('\n');
 if(html.includes('/'+'Users/'))throw Error('Private local path in export');
 fs.mkdirSync(path.join(root,'Story Cards'),{recursive:true});

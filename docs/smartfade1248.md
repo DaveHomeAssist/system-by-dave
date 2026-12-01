@@ -18,7 +18,7 @@ Acceptance: preserve baseline Ion suites and like-for-like renders; verify physi
 
 ## Authorized prototype publication
 
-Dave authorized publication on 19 October 2026 for inspection and trial, with approximate rear geometry and fader travel and open device checks. Sites version 13 is published at https://ion-workbench.davein4k.chatgpt.site/?gear=smartfade1248 (deployment appgdep_6ad6d4fcfa988191b6314424b5a7549d). AVByDave registration includes the required Ion host foundation. This prototype publication does not close the reference-accuracy, device, historical-state or performance gates above.
+Dave authorized publication on 19 October 2026 for inspection and trial, with approximate rear geometry and fader travel and open device checks. The viewer is hosted at https://avbydave.com/equipment-lab/viewers/ion/?gear=smartfade1248. AVByDave registration includes the required Ion host foundation. This prototype publication does not close the reference-accuracy, device, historical-state or performance gates above.
 
 ## Publication readback
 
