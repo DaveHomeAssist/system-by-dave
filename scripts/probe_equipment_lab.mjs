@@ -174,14 +174,13 @@ try {
  await page.getByLabel('Find equipment').fill('PT-RZ970');await page.locator('.lab-card').click();await ready(PACKAGES[3]);assert.equal(await page.locator('.lab-state-buttons').count(),0);assert.equal(new URL(page.url()).searchParams.has('state'),false);
  await page.getByLabel('Find equipment').fill('PT-DW830');await page.locator('.lab-card').click();await ready(PACKAGES[2]);await page.locator('.lab-canvas[data-state=closed]').waitFor();
  await page.getByLabel('Find equipment').fill('Cartoni');await page.locator('.lab-card').click();await ready(PACKAGES[0]);assert.equal(await page.locator('.lab-control option').count(),10);assert.equal(new URL(page.url()).searchParams.get('component'),'head.tiltDrag');
- // A deep link scrolls that card into the library list. Entries without a native model show their preview and a new-tab button.
+ // A deep link scrolls that card into the library list. Native entries open the canvas. Entries without a native model show their preview and a new-tab button.
  for(const id of ['I01','R01','C03','N15']) {
   await page.setViewportSize({width:1440,height:900});
   await page.goto(`${base}/equipment-lab/?equipment=${id}`);
   await page.waitForFunction(expected=>{const node=document.querySelector('.lab-card[aria-pressed=true]');const list=node&&node.closest('.lab-list');if(!node||!list||!node.textContent.includes(expected))return false;const card=node.getBoundingClientRect(),box=list.getBoundingClientRect();return card.height>20&&card.top>=box.top-2&&card.bottom<=box.bottom+2;},id);
-  if(id==='I01'){await page.locator('.lab-preview img').waitFor();assert.match(await page.locator('.lab-preview img').getAttribute('src'),/ion-classic\.jpg$/);await page.getByRole('link',{name:/Opens in a new tab/}).waitFor();}
-  if(id==='C03')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/camera-rig\.jpg$/);
-  if(id==='R01')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/r01-ursa-body\.jpg$/);
+  if(id==='I01'||id==='C03') await page.locator('.lab-canvas[data-ready=true]').waitFor();
+  if(id==='R01'){await page.locator('.lab-preview img').waitFor();assert.match(await page.locator('.lab-preview img').getAttribute('src'),/r01-ursa-body\.jpg$/);await page.getByRole('link',{name:/Opens in a new tab/}).waitFor();}
   if(id==='N15')assert.match(await page.locator('.lab-preview img').getAttribute('src'),/nnc-tl60\.jpg$/);
  }
  // The bare route is the splash library; deep links keep opening the workspace.
