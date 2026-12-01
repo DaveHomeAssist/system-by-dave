@@ -1,5 +1,9 @@
 # Changelog
 
+## December 1, 2026. Projctl relay privacy test
+
+- The Mac status relay test rejects full private IPv4 addresses instead of any `10.` or `192.` text. The loose pattern failed whenever a reply timestamp landed on second 10, such as `19:00:10.946Z`.
+
 ## November 30, 2026. Equipment Lab camera rig model
 
 - R01–R13 open in the Equipment Lab inspector on one shared 3D rig. Selecting a row lights every part of that row. R01 opens on the camera body (45 parts). The other twelve rows open on their own main part. The model is not reloaded when the row changes.
