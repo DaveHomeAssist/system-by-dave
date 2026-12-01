@@ -1,5 +1,10 @@
 # Changelog
 
+## November 30, 2026. AV by Dave teleprompter reader
+
+- Add a noindex script reader at avbydave.com/teleprompter/. It loads the demo episode, scrolls white text on black with a reading line, and keeps a pasted script in this browser.
+- The registry tool at teleprompter.html is unchanged, including its saved scripts.
+
 ## November 7, 2026: Source-facing EDID diagnostics
 
 - Add validated raw EDID capture where macOS exposes it, base-block detailed timing readouts, browser-scoped comparison baselines and report export. Keep active output separate from advertised capabilities and withhold ambiguous output associations. Studio hardware acceptance remains pending.

@@ -110,6 +110,7 @@
         "boxlens/",
         "rehearsal-capture/",
         "run-review/",
+        "teleprompter/",
         "console-guide/"
       ],
       "assets": [

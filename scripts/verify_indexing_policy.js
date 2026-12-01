@@ -104,7 +104,9 @@ const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // Cross-Pollinate adds one direct-link playtest route at /puzzle/.
 // The self-hosted Ion viewer adds four noindex pages under equipment-lab/viewers/ion/
 // (workbench, camera rig, panel preview, and the Cartoni checklist).
-const expectedUnlisted = fieldKitListed ? 239 : 240;
+// The noindex reader at teleprompter/ (avbydave.com/teleprompter/) adds one.
+// It stays out of both sitemaps. The registry tool remains teleprompter.html.
+const expectedUnlisted = fieldKitListed ? 240 : 241;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;
