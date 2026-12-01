@@ -1,5 +1,11 @@
 # Changelog
 
+## December 1, 2026. Equipment Lab after the library and model merges
+
+- Rebuild the Equipment Lab bundle from merged source. The library-loading fix and the camera rig and console models both changed the built file, and the text merge declared one identifier twice, so the page threw on load.
+- Repin `catalog.json` in the Equipment Lab manifest and provenance hash after both changes to the catalog landed.
+- The Equipment Lab browser probe now expects native models for I01 (ETC Ion) and C03, which no longer show a still preview.
+
 ## November 30, 2026. avbydave.com demos redirect
 
 - avbydave.com/demos/ is a noindex page that refreshes to the demos hub at systembydave.com/demos/. It is staged with the AV by Dave site and left out of that site's sitemap. Nothing is published from this change.
