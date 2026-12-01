@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' wss://*.workers.dev wss://relay.avbydave.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Teleprompter | AV by Dave</title>
 <meta name="robots" content="index,follow">
 <meta name="description" content="A browser teleprompter page for typing, formatting, saving, and reading scripts with smooth auto scrolling text.">
@@ -1045,6 +1045,71 @@
     color:var(--muted);
     font-size:12px;
   }
+  .remote-head-side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  button.remote-theme{min-width:44px;min-height:44px;padding:0;font-size:18px}
+  .remote-code{margin:-4px 0 12px;color:var(--muted);font-size:12px}
+  .remote-code strong{color:var(--text);font-family:var(--ui-mono);font-size:14px;letter-spacing:.08em}
+
+  /* Phone remote: the screen is the control surface. Nothing scrolls the page;
+     on a very short screen only the control grid scrolls, inside its card. */
+  body.remote-mode .app{height:100%}
+  body.remote-mode header.bar{padding:8px 12px}
+  body.remote-mode .remote-panel{overflow:hidden;padding:12px}
+  body.remote-mode .remote-card{display:flex;flex-direction:column;min-height:0;max-height:100%}
+  body.remote-mode .remote-now{flex:0 0 auto}
+  body.remote-mode .remote-controls{min-height:0;overflow:auto;overscroll-behavior:contain}
+  body.remote-mode .remote-controls button{min-height:52px}
+  body.remote-mode .remote-note{flex:0 0 auto}
+
+  @media (max-width:520px){
+    body.remote-mode #remoteLead{display:none}
+    body.remote-mode .remote-head{margin-bottom:10px}
+    body.remote-mode .remote-now{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+    body.remote-mode .remote-now .remote-metric:nth-child(2){grid-column:1 / -1;order:3}
+    body.remote-mode .remote-metric{padding:8px 10px}
+    body.remote-mode .remote-metric strong{font-size:16px}
+    body.remote-mode .remote-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    body.remote-mode .remote-controls button{min-height:56px;padding:6px;font-size:15px;line-height:1.15}
+    body.remote-mode .remote-note{margin-top:10px}
+  }
+
+  /* The phone remote follows the shared AV light/dark theme (css/av-theme.css). */
+  html[data-av-theme] .remote-panel{background:var(--bg)}
+  html[data-av-theme] .remote-card{background:var(--surface)}
+  html[data-av-theme] .remote-status,
+  html[data-av-theme] .pair-status{border-color:var(--av-warning-line);background:var(--av-warning-soft);color:var(--av-warning)}
+  html[data-av-theme] .remote-status.online,
+  html[data-av-theme] .pair-status.online{border-color:var(--av-success-line);background:var(--av-success-soft);color:var(--av-success)}
+  button.remote-theme svg{width:20px;height:20px;display:block;margin:auto}
+
+  /* Pairing dialog */
+  .pair{width:min(660px,100%)}
+  .pair-body{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;padding:18px;overflow:auto}
+  .pair-qr{
+    display:grid;place-items:center;align-self:start;
+    width:100%;aspect-ratio:1;padding:10px;border-radius:12px;
+    background:#fff;color:#14171c;font-size:12px;text-align:center;
+  }
+  .pair-qr svg{display:block;width:100%;height:auto}
+  .pair-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .pair-code{margin:0;color:var(--muted);font-size:13px}
+  .pair-code strong{color:var(--text);font-family:var(--ui-mono);font-size:22px;letter-spacing:.1em;margin-left:6px}
+  .pair-status{
+    margin:0;padding:8px 10px;border:1px solid rgba(255,217,168,.32);border-radius:10px;
+    background:#241b10;color:#ffd9a8;font-size:13px;
+  }
+  .pair-status.online{border-color:rgba(102,217,154,.5);background:#102419;color:#bff6d2}
+  .pair-actions{display:flex;flex-direction:column;gap:8px}
+  .pair-actions button{min-height:44px;text-align:left}
+  .pair-note{margin:0;color:var(--muted);font-size:12px}
+  #remoteBtn.is-linked::after{
+    content:"";display:inline-block;width:7px;height:7px;margin-left:6px;
+    border-radius:50%;background:var(--success);vertical-align:middle;
+  }
+  @media (max-width:560px){
+    .pair-body{grid-template-columns:1fr;padding:14px}
+    .pair-qr{width:min(240px,100%);margin:0 auto}
+  }
 
   footer{
     flex:0 0 auto;padding:8px 16px;font-size:12px;color:var(--muted);
@@ -1577,10 +1642,14 @@
       <div class="remote-head">
         <div>
           <h1>Teleprompter Remote</h1>
-          <p>Control the reader window from this screen.</p>
+          <p id="remoteLead">Control the reader window from this screen.</p>
         </div>
-        <span class="remote-status" id="remoteStatus">Waiting</span>
+        <div class="remote-head-side">
+          <span class="remote-status" id="remoteStatus">Waiting</span>
+          <button id="remoteThemeBtn" class="icon remote-theme" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+        </div>
       </div>
+      <p class="remote-code" id="remoteCodeRow" hidden>Code <strong id="remoteCodeOut">···-···</strong></p>
       <div class="remote-now">
         <div class="remote-metric">
           <span>Status</span>
@@ -1748,6 +1817,35 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   </div>
 </div>
 
+<!-- Pairing dialog: a phone or tablet scans the code to become the remote -->
+<div class="rundown-backdrop pair-backdrop" id="pairBackdrop" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+  <div class="rundown pair">
+    <div class="rundown-head">
+      <div>
+        <h2 id="pairTitle">Remote control</h2>
+        <p class="rundown-summary" id="pairSummary">Scan with a phone or tablet to control this reader.</p>
+      </div>
+      <button id="pairClose" class="icon" type="button" aria-label="Close remote control">×</button>
+    </div>
+    <div class="pair-body">
+      <div class="pair-qr" id="pairQr" role="img" aria-label="QR code for the phone remote link"></div>
+      <div class="pair-side">
+        <p class="pair-code">Code <strong id="pairCode">···-···</strong></p>
+        <p class="pair-status" id="pairStatus" role="status" aria-live="polite">Connecting to the relay…</p>
+        <div class="pair-actions">
+          <button id="pairCopyBtn" type="button">Copy link</button>
+          <button id="pairNewBtn" type="button">New code</button>
+          <button id="pairLocalBtn" type="button">Remote window on this computer</button>
+        </div>
+        <p class="pair-note">Anyone with this link can control the reader while this page is open. New code ends the old link.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/teleprompter-remote-config.js"></script>
+<script src="js/teleprompter-remote.js"></script>
+<script src="ProjectorThrow/vendor/qrcode-generator/qrcode.js" defer></script>
 <script>
 (function(){
   "use strict";
@@ -1757,7 +1855,13 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   var body = document.body;
   var urlParams = new URLSearchParams(window.location.search);
   var isRemoteMode = urlParams.get('remote') === '1';
-  if(isRemoteMode) body.classList.add('remote-mode');
+  if(isRemoteMode){
+    body.classList.add('remote-mode');
+    // The remote is a single control surface; the site navigation would push
+    // its buttons off a phone screen.
+    document.documentElement.setAttribute('data-sbd-nav', 'off');
+    document.documentElement.setAttribute('data-sbd-public-nav', 'off');
+  }
 
   var toolbar = $('toolbar');
   var controlsToggleBtn = $('controlsToggleBtn');
@@ -1857,6 +1961,18 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   var remoteTimerOut = $('remoteTimerOut');
   var remoteMarkerOut = $('remoteMarkerOut');
   var remoteNote = $('remoteNote');
+  var remoteLead = $('remoteLead');
+  var remoteCodeRow = $('remoteCodeRow');
+  var remoteCodeOut = $('remoteCodeOut');
+  var remoteThemeBtn = $('remoteThemeBtn');
+  var pairBackdrop = $('pairBackdrop');
+  var pairClose = $('pairClose');
+  var pairStatus = $('pairStatus');
+  var pairCode = $('pairCode');
+  var pairQr = $('pairQr');
+  var pairCopyBtn = $('pairCopyBtn');
+  var pairNewBtn = $('pairNewBtn');
+  var pairLocalBtn = $('pairLocalBtn');
 
   // ---- Settings (persisted) ----
   var SPEED = {min:10, max:400, step:10, val:60};   // px / second
@@ -2500,11 +2616,24 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   var remoteSourceId = 'source-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   var remoteSessionId = urlParams.get('session') || storage.get(REMOTE_SESSION_STORE) || ('session-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8));
   if(!isRemoteMode && storage.isAvailable()) storage.set(REMOTE_SESSION_STORE, remoteSessionId);
-  var remoteChannel = null;
+  // Remote link (js/teleprompter-remote.js): same-browser carrier always, relay
+  // carrier only when js/teleprompter-remote-config.js names a relay and a
+  // device is paired. The pairing token lives in this tab only (sessionStorage).
+  var REMOTE_PAIR_STORE = 'teleprompter.remotePair.v1';
+  var AV_THEME_STORE = 'av-theme-mode.v1';
+  var remoteApi = window.TeleprompterRemote || null;
+  var remoteRelayBase = remoteApi ? remoteApi.relayUrl(window.TELEPROMPTER_RELAY_URL) : '';
+  var remoteLink = null;
+  var remoteRelay = null;
+  var remoteRelayStatus = 'off';
+  var remoteRelayPeers = 0;
+  var remotePairToken = '';
+  var remotePairRoom = '';
+  var remotePairLink = '';
   var remoteStateTimer = null;
   var remoteLastStateAt = 0;
   var remoteWaitingTimer = null;
-  var remoteSeenMessages = {};
+  var remoteStaleTimer = null;
   var preferences = {
     lastMode:'edit',
     lastFileStem:'',
@@ -3553,17 +3682,13 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
     };
   }
 
+  // Returns the carriers that took the message ('local', 'relay').
   function remotePost(message){
     message.id = 'msg-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
     message.session = remoteSessionId;
     message.source = remoteSourceId;
     message.sentAt = Date.now();
-    if(remoteChannel){
-      try{ remoteChannel.postMessage(message); }catch(e){}
-    }
-    if(storage.isAvailable()){
-      storage.set(REMOTE_BUS_STORE, JSON.stringify(message));
-    }
+    return remoteLink ? remoteLink.send(message) : [];
   }
 
   function publishRemoteState(force){
@@ -3609,21 +3734,46 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
     if(remoteMarkerOut){
       remoteMarkerOut.textContent = state.marker || 'No markers';
     }
-    setRemoteNote('Linked to reader. Speed ' + state.speed + '.', 'success');
+    setRemoteNote((remoteRelay ? 'Linked to reader over the relay. Speed ' : 'Linked to reader. Speed ') + state.speed + '.', 'success');
+    armRemoteWatch();
+  }
+
+  // A reader at rest sends nothing, so the remote asks again (a quiet hello)
+  // before it calls the reader lost.
+  function armRemoteWatch(){
+    if(remoteStaleTimer) clearTimeout(remoteStaleTimer);
     if(remoteWaitingTimer) clearTimeout(remoteWaitingTimer);
+    remoteStaleTimer = setTimeout(function(){
+      remoteStaleTimer = null;
+      remotePost({type:'command', role:'remote', command:'hello', data:{}});
+    }, 3000);
     remoteWaitingTimer = setTimeout(function(){
+      remoteWaitingTimer = null;
       if(remoteStatus){
-        remoteStatus.textContent = 'Waiting';
+        remoteStatus.textContent = remoteRelay && remoteRelayStatus !== 'connected' ? relayStatusLabel(remoteRelayStatus) : 'Waiting';
         remoteStatus.classList.remove('online');
       }
       if(remoteStateOut) remoteStateOut.textContent = 'Offline';
-      setRemoteNote('Waiting for reader updates.', 'error');
-    }, 3500);
+      setRemoteNote(remoteRelay ? 'Waiting for the reader. Keep the reader page open on the other device.' : 'Waiting for reader updates.', 'error');
+    }, 7000);
   }
 
   function sendRemoteCommand(command, data){
-    remotePost({type:'command', role:'remote', command:command, data:data || {}});
+    var took = remotePost({type:'command', role:'remote', command:command, data:data || {}});
+    if(remoteRelay && took.indexOf('relay') === -1){
+      // Never queued: a command that cannot go now is reported, not replayed later.
+      setRemoteNote('Not sent: ' + relayStatusLabel(remoteRelayStatus).toLowerCase() + '. Try again when connected.', 'error');
+      return false;
+    }
     setRemoteNote('Sent ' + command + '.', 'success');
+    return true;
+  }
+
+  function relayStatusLabel(status){
+    if(status === 'connected') return 'Connected';
+    if(status === 'reconnecting') return 'Reconnecting';
+    if(status === 'connecting') return 'Connecting';
+    return 'Offline';
   }
 
   function handleRemoteCommand(command, data){
@@ -3643,12 +3793,9 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
     scheduleRemoteState(true);
   }
 
+  // The link has already checked the message shape and dropped duplicates.
   function handleRemoteMessage(message){
     if(!message || message.session !== remoteSessionId || message.source === remoteSourceId) return;
-    if(message.id){
-      if(remoteSeenMessages[message.id]) return;
-      remoteSeenMessages[message.id] = true;
-    }
     if(message.type === 'command' && message.role === 'remote'){
       handleRemoteCommand(message.command, message.data);
     }
@@ -3657,27 +3804,236 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
     }
   }
 
+  function sessionGet(key){
+    try{ return window.sessionStorage.getItem(key) || ''; }catch(e){ return ''; }
+  }
+
+  function sessionSet(key, value){
+    try{ window.sessionStorage.setItem(key, value); }catch(e){}
+  }
+
   function setupRemoteSync(){
-    if(window.BroadcastChannel){
-      try{
-        remoteChannel = new BroadcastChannel(REMOTE_CHANNEL_PREFIX + remoteSessionId);
-        remoteChannel.onmessage = function(event){ handleRemoteMessage(event.data); };
-      }catch(e){
-        remoteChannel = null;
-      }
+    if(!remoteApi){
+      setRemoteNote('Remote control could not load. Reload the page.', 'error');
+      return;
     }
-    window.addEventListener('storage', function(event){
-      if(event.key !== REMOTE_BUS_STORE || !event.newValue) return;
-      try{
-        handleRemoteMessage(JSON.parse(event.newValue));
-      }catch(e){}
-    });
+    remoteLink = remoteApi.createLink(handleRemoteMessage);
+    remoteLink.add(remoteApi.createLocalCarrier({
+      session:remoteSessionId,
+      channelPrefix:REMOTE_CHANNEL_PREFIX,
+      busKey:REMOTE_BUS_STORE,
+      storage:storage,
+      window:window,
+      onMessage:remoteLink.receive
+    }));
     if(isRemoteMode){
-      setRemoteNote('Waiting for reader updates.', 'error');
-      sendRemoteCommand('hello');
+      setupRemoteDevice();
+      setRemoteNote(remoteRelay ? 'Connecting to the reader…' : 'Waiting for reader updates.', 'error');
+      remotePost({type:'command', role:'remote', command:'hello', data:{}});
+      armRemoteWatch();
     }else{
+      // A reload in the same tab keeps an existing phone pairing alive.
+      var savedToken = sessionGet(REMOTE_PAIR_STORE);
+      if(remoteRelayBase && remoteApi.isToken(savedToken)) startReaderPairing(savedToken);
       scheduleRemoteState(true);
     }
+  }
+
+  // ---- Relay pairing (phone or tablet on any network) ----
+
+  function connectRelay(room, onOpen){
+    if(!remoteLink || !remoteRelayBase) return null;
+    remoteLink.remove('relay');
+    remoteRelay = null;
+    var carrier;
+    try{
+      carrier = remoteApi.createRelayCarrier({
+        url:remoteRelayBase,
+        room:room,
+        onMessage:remoteLink.receive,
+        onStatus:function(status, detail){
+          remoteRelayStatus = status;
+          remoteRelayPeers = detail ? detail.peers : 0;
+          renderRelayStatus();
+        },
+        onOpen:onOpen
+      });
+    }catch(e){
+      remoteRelayStatus = 'offline';
+      renderRelayStatus();
+      return null;
+    }
+    remoteRelay = remoteLink.add(carrier);
+    remoteRelayStatus = carrier.status();
+    renderRelayStatus();
+    return carrier;
+  }
+
+  function startReaderPairing(token){
+    remotePairToken = token;
+    sessionSet(REMOTE_PAIR_STORE, token);
+    remotePairLink = remoteApi.pairUrl(window.location.href, remoteSessionId, token);
+    remotePairRoom = '';
+    renderPairDialog();
+    return remoteApi.roomFor(token).then(function(room){
+      if(remotePairToken !== token) return;
+      remotePairRoom = room;
+      connectRelay(room, function(){ scheduleRemoteState(true); });
+      renderPairDialog();
+    }).catch(function(){
+      remoteRelayStatus = 'offline';
+      renderRelayStatus();
+    });
+  }
+
+  function setupRemoteDevice(){
+    var token = remoteApi.readPairToken(window.location.hash);
+    if(!token) return;
+    if(!remoteRelayBase){
+      setRemoteNote('This link needs the teleprompter relay, which is switched off on this site.', 'error');
+      return;
+    }
+    if(remoteLead) remoteLead.textContent = 'Control the reader from this phone or tablet.';
+    remoteApi.roomFor(token).then(function(room){
+      remotePairRoom = room;
+      if(remoteCodeOut) remoteCodeOut.textContent = remoteApi.matchCode(room);
+      if(remoteCodeRow) remoteCodeRow.hidden = false;
+      connectRelay(room, function(){
+        remotePost({type:'command', role:'remote', command:'hello', data:{}});
+      });
+    }).catch(function(){
+      setRemoteNote('This browser cannot open a secure remote link.', 'error');
+    });
+  }
+
+  function renderRelayStatus(){
+    if(isRemoteMode){
+      if(!remoteRelay || !remoteStatus) return;
+      if(remoteRelayStatus !== 'connected'){
+        remoteStatus.textContent = relayStatusLabel(remoteRelayStatus);
+        remoteStatus.classList.remove('online');
+        if(remoteStateOut) remoteStateOut.textContent = 'Offline';
+        setRemoteNote(remoteRelayStatus === 'reconnecting' ? 'Connection lost. Reconnecting…' : 'Connecting to the reader…', 'error');
+      }else if(!remoteStatus.classList.contains('online')){
+        remoteStatus.textContent = 'Connected';
+      }
+      return;
+    }
+    renderPairDialog();
+  }
+
+  function renderPairDialog(){
+    if(!pairStatus) return;
+    var phones = Math.max(0, remoteRelayPeers - 1);
+    var text;
+    if(remoteRelayStatus === 'connected'){
+      text = 'Connected · ' + (phones ? phones + (phones === 1 ? ' device linked' : ' devices linked') : 'waiting for a device to scan');
+    }else if(remoteRelayStatus === 'reconnecting'){
+      text = 'Reconnecting to the relay… The remote window on this computer still works.';
+    }else if(remoteRelayStatus === 'connecting'){
+      text = 'Connecting to the relay…';
+    }else{
+      text = 'Offline: the relay is unreachable. The remote window on this computer still works.';
+    }
+    pairStatus.textContent = text;
+    pairStatus.classList.toggle('online', remoteRelayStatus === 'connected');
+    if(pairCode) pairCode.textContent = remotePairRoom ? remoteApi.matchCode(remotePairRoom) : '···-···';
+    if(remoteBtn) remoteBtn.classList.toggle('is-linked', remoteRelayStatus === 'connected' && phones > 0);
+  }
+
+  function renderPairQr(){
+    if(!pairQr) return;
+    pairQr.textContent = '';
+    if(!remotePairLink) return;
+    if(typeof window.qrcode !== 'function'){
+      pairQr.textContent = 'QR code unavailable. Use Copy link.';
+      return;
+    }
+    try{
+      var qr = window.qrcode(0, 'M');
+      qr.addData(remotePairLink);
+      qr.make();
+      pairQr.innerHTML = qr.createSvgTag({cellSize:4, margin:3, scalable:true});
+    }catch(e){
+      pairQr.textContent = 'QR code unavailable. Use Copy link.';
+    }
+  }
+
+  var pairLastFocus = null;
+  function openPairDialog(){
+    pairLastFocus = document.activeElement;
+    var ready = remotePairToken ? Promise.resolve() : startReaderPairing(remoteApi.newToken());
+    ready.then(function(){
+      renderPairQr();
+      renderPairDialog();
+    });
+    renderPairQr();
+    renderPairDialog();
+    pairBackdrop.classList.add('open');
+    pairClose.focus();
+  }
+
+  function closePairDialog(){
+    pairBackdrop.classList.remove('open');
+    if(pairLastFocus) pairLastFocus.focus();
+  }
+
+  function newPairCode(){
+    // A new token means a new room: the old link stops reaching this reader.
+    remoteLink.remove('relay');
+    remoteRelay = null;
+    remoteRelayStatus = 'connecting';
+    remoteRelayPeers = 0;
+    startReaderPairing(remoteApi.newToken()).then(function(){
+      renderPairQr();
+      renderPairDialog();
+    });
+    renderPairQr();
+    signalSuccess(pairNewBtn);
+  }
+
+  function copyPairLink(){
+    if(!remotePairLink) return;
+    var done = function(){ signalSuccess(pairCopyBtn); showHintNotice('Remote link copied.', 'success'); };
+    var fail = function(){ signalError(pairCopyBtn); showHintNotice('Copy failed. Scan the code instead.', 'error'); };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(remotePairLink).then(done, fail);
+        return;
+      }
+    }catch(e){}
+    fail();
+  }
+
+  function onRemoteButton(){
+    if(remoteRelayBase && remoteApi) openPairDialog();
+    else openRemoteWindow();
+  }
+
+  // The remote's theme button flips the shared AV theme (av-theme-mode.v1,
+  // css/av-theme.css), the same choice every AV by Dave tool on this device reads.
+  function currentAvTheme(){
+    var mode = document.documentElement.getAttribute('data-av-theme') || 'dark';
+    if(mode === 'system'){
+      try{ return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }catch(e){ return 'dark'; }
+    }
+    return mode === 'light' || mode === 'white' ? 'light' : 'dark';
+  }
+
+  function labelRemoteTheme(){
+    if(!remoteThemeBtn) return;
+    var light = currentAvTheme() === 'light';
+    var label = light ? 'Switch to dark theme' : 'Switch to light theme';
+    remoteThemeBtn.setAttribute('aria-label', label);
+    remoteThemeBtn.title = label;
+  }
+
+  function toggleRemoteTheme(){
+    var next = currentAvTheme() === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-av-theme', next);
+    storage.set(AV_THEME_STORE, next);
+    labelRemoteTheme();
+    signalSuccess(remoteThemeBtn);
   }
 
   function openRemoteWindow(){
@@ -3704,8 +4060,8 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
     var button = $(id);
     if(!button) return;
     button.addEventListener('click', function(){
-      sendRemoteCommand(command, data);
-      signalSuccess(button);
+      if(sendRemoteCommand(command, data) === false) signalError(button);
+      else signalSuccess(button);
     });
   }
 
@@ -6105,7 +6461,16 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
   toolbarCompactBtn.addEventListener('click', function(){ toggleToolbarCompact(toolbarCompactBtn); });
   editorControlsToggleBtn.addEventListener('click', function(){ toggleControls(editorControlsToggleBtn); });
   controlsWakeBtn.addEventListener('click', function(){ toggleControls(controlsWakeBtn); });
-  remoteBtn.addEventListener('click', openRemoteWindow);
+  remoteBtn.addEventListener('click', onRemoteButton);
+  pairClose.addEventListener('click', closePairDialog);
+  pairBackdrop.addEventListener('click', function(e){ if(e.target === pairBackdrop) closePairDialog(); });
+  pairCopyBtn.addEventListener('click', copyPairLink);
+  pairNewBtn.addEventListener('click', newPairCode);
+  pairLocalBtn.addEventListener('click', function(){ closePairDialog(); openRemoteWindow(); });
+  if(remoteThemeBtn){
+    remoteThemeBtn.addEventListener('click', toggleRemoteTheme);
+    labelRemoteTheme();
+  }
   wireRemoteButton('remoteCueBtn', 'cue');
   wireRemoteButton('remotePlayBtn', 'togglePlay');
   wireRemoteButton('remoteBackBtn', 'rewind');
@@ -6468,6 +6833,11 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
       return;
     }
 
+    if(pairBackdrop.classList.contains('open')){
+      // Reader shortcuts stay off while the pairing dialog has focus.
+      if(k==='Escape'){ e.preventDefault(); closePairDialog(); }
+      return;
+    }
     if(help.classList.contains('open')){
       if(k==='Escape'){ e.preventDefault(); closeHelp(); }
       if(k==='0'){ e.preventDefault(); resetViewState(); }
