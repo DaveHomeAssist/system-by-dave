@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. Phone Apps sheet scrolls every tile
+
+- The phone Apps sheet lists every tile in a scrolling sheet, with search on its own row. App names wrap on spaces, so AV Calculator no longer breaks mid-word.
+
 ## Projctl Power Live and Blind, November 19, 2026
 
 The Power page leads with two all-four buttons, plain status and four lane readings. Show Lock switches the whole page to amber and makes both actions local previews. Power-page run plans and starts require an unlocked relay. Run progress stays on the Power tab.

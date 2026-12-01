@@ -460,16 +460,6 @@
       allApps.header.replaceChildren(allApps.heading,search,allApps.closeButton);
       fragment.push(searchList);
       if(phone){
-        var chips=documentRef.createElement('div');
-        chips.className='sbd-rail-dialog__chips';
-        sections.filter(function(sectionData){return sectionData.id==='featured';}).forEach(function(sectionData){
-          sectionData.entries.slice(0,4).forEach(function(entry){
-            var chip=allAppsCard(entry);
-            chip.className+=' sbd-rail-dialog__chip';
-            chips.appendChild(chip);
-          });
-        });
-        fragment.push(chips);
         var recentItems=railRuntime().readRecent?railRuntime().readRecent(options.draftStorage,registry.recentKey):[];
         if(recentItems.length){
           var recent=documentRef.createElement('section');
@@ -483,10 +473,9 @@
         }
       }
       sections.forEach(function(sectionData){
-        if(phone&&sectionData.id==='featured') return;
-        var section=documentRef.createElement(phone?'details':'section');
+        var section=documentRef.createElement('section');
         section.className='sbd-rail-dialog__section';
-        var title=textElement(documentRef,phone?'summary':'h3','sbd-rail-dialog__section-title',sectionData.label+(phone?' · '+sectionData.entries.length:''));
+        var title=textElement(documentRef,'h3','sbd-rail-dialog__section-title',sectionData.label);
         title.setAttribute('id',prefix+sectionData.id+'Title');
         if(section.tagName!=='DETAILS') section.setAttribute('aria-labelledby',title.getAttribute('id'));
         var grid=documentRef.createElement('div');
