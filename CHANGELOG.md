@@ -1,5 +1,9 @@
 # Changelog
 
+## November 30, 2026. avbydave.com demos redirect
+
+- avbydave.com/demos/ is a noindex page that refreshes to the demos hub at systembydave.com/demos/. It is staged with the AV by Dave site and left out of that site's sitemap. Nothing is published from this change.
+
 ## November 30, 2026. Frame-sync delay caption
 
 - The demos hub frame-sync card now cites the AJA FS4 spec sheet: about 2 frames at low frame rates and 4 frames at high frame rates.
