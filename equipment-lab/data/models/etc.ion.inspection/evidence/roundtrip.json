@@ -1,0 +1,26 @@
+{
+  "idsFound": 119,
+  "missing": [],
+  "textures": 100,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.2275,
+      0,
+      -0.2361
+    ],
+    "max": [
+      0.2275,
+      0.16406,
+      0.2361
+    ],
+    "size": [
+      0.455,
+      0.16406,
+      0.47221
+    ]
+  },
+  "triangles": 16276,
+  "rootName": "ionroot",
+  "nonFinite": 0
+}

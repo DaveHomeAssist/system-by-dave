@@ -1,0 +1,26 @@
+{
+  "idsFound": 120,
+  "missing": [],
+  "textures": 22,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.227,
+      0,
+      -0.20429
+    ],
+    "max": [
+      0.227,
+      0.11882,
+      0.20429
+    ],
+    "size": [
+      0.454,
+      0.11882,
+      0.40859
+    ]
+  },
+  "triangles": 13646,
+  "rootName": "wingroot",
+  "nonFinite": 0
+}

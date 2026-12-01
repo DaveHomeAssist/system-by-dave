@@ -16,10 +16,24 @@ function verify(base, revisions = [CURRENT]) {
   if (ids.length !== FAMILY + additions.length || !additions.every(id => ids.includes(id))) throw Error('Equipment Lab catalog additions do not match its release');
   const camera = catalog.entries.find(row => row.inventoryId === 'C03'); if (camera.identity.model !== 'unknown' || camera.identity.geometry !== 'generic') throw Error('Panasonic must remain generic');
   // Every native package the catalog names must be allowlisted and agree with its own manifest.
+  const shared = new Map();
   for (const row of catalog.entries.filter(row => row.representation.kind === 'glb')) {
     const name = row.representation.base + row.representation.manifest, record = manifest.files[name]; if (!record) throw Error(`Equipment Lab package is not allowlisted: ${row.inventoryId}`);
-    const pack = read(safe(base,name)); if (pack.schema !== 'equipment.reference.manifest.v1' || pack.assetId !== row.inventoryId) throw Error(`Equipment Lab package identity mismatch: ${row.inventoryId}`);
+    const pack = read(safe(base,name));
+    if (pack.schema !== 'equipment.reference.manifest.v1') throw Error(`Equipment Lab package identity mismatch: ${row.inventoryId}`);
+    const included = Array.isArray(pack.included) ? pack.included : [];
+    // One row owns a package whose asset id is that row. Several rows share a package when its manifest lists them and the asset id names the package.
+    if (included.length > 1) {
+      if (!included.includes(row.inventoryId) || pack.assetId === row.inventoryId) throw Error(`Equipment Lab package identity mismatch: ${row.inventoryId}`);
+      if (shared.has(name) && shared.get(name) !== pack.assetId) throw Error(`Equipment Lab package identity mismatch: ${row.inventoryId}`);
+      shared.set(name, pack.assetId);
+    } else if (pack.assetId !== row.inventoryId) throw Error(`Equipment Lab package identity mismatch: ${row.inventoryId}`);
     for (const file of Object.values(pack.files)) { const listed = manifest.files[row.representation.base + file.name]; if (!listed || listed.bytes !== file.bytes || listed.sha256 !== file.sha256) throw Error(`Equipment Lab package file mismatch: ${row.inventoryId} ${file.name}`); }
+  }
+  for (const [name, assetId] of shared) {
+    const pack = read(safe(base, name));
+    const listed = catalog.entries.filter(row => row.representation.kind === 'glb' && row.representation.base + row.representation.manifest === name).map(row => row.inventoryId);
+    if (listed.length !== pack.included.length || !pack.included.every(id => listed.includes(id))) throw Error(`Equipment Lab shared package membership mismatch: ${assetId}`);
   }
   return { ...manifest, entries: ids.length, additions };
 }
