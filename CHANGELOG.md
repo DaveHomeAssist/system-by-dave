@@ -15,6 +15,39 @@
 - Form fields on a phone stay at least 16px, so iOS does not zoom the page on focus. Scorecard toolbar buttons are large enough to tap.
 - The Field Kit page paints the open $12 checkout, and the download page says it is checking the link before it says the link is missing. The resume stays visible in print and without JavaScript. A saved theme is applied before the first paint on Equipment Lab, the demos, the blog and Notion Agents. PixelForge no longer greets every visitor by name.
 
+## November 30, 2026. Frame-sync delay caption
+
+- The demos hub frame-sync card now cites the AJA FS4 spec sheet: about 2 frames at low frame rates and 4 frames at high frame rates.
+
+## November 30, 2026. Equipment Lab camera rig and console models
+
+- C01 and C03–C07 open in the Equipment Lab inspector with a 3D canvas and a part list. C01 is the Fujinon XA66 box lens (eight parts). C03–C07 are one part each: camera body, studio viewfinder, lens cradle, tripod and pan bars.
+- I01, I02 and I03 open the same way with a control list: ETC Ion (119 controls), the Universal 2x20 wing (120) and SmartFade 1248 (81). Six rear SmartFade ports stay unmodelled.
+- Each card uses that package's preview. C03–C07 no longer share the camera-rig still. I01 and I02 are no longer pending, and I03 uses its package preview.
+- The nine packages join the offline set. Cache generation is `v20261201-pr676`.
+- The packages are approximate and not qualified. C07 is drawn with two symmetric long pan bars. Cartoni's standard is one telescopic bar plus a short front handle. SmartFade keeps the source viewer's mesh count. The geometry is unchanged, pending Dave's decision.
+
+## November 30, 2026. Equipment Lab library loading
+
+- An entry without a native model shows its preview and an Open model viewer button that says it opens in a new tab.
+- A deep link scrolls the selected card into the Equipment library list.
+- I01 and I02 have previews. R01–R13 each use their own crop of the rig render, and the Godox TL60 preview is framed on the tube. Camera entries keep their existing previews.
+- On a phone the Equipment Lab results scroll with the page.
+- Offline cache generation is `v20261201-pr676`.
+
+## November 30, 2026. Honest console offline status
+
+- The console footer reports offline readiness only after a service worker controls the page, and says whether this browser will keep saved shows.
+- Install appears when the browser offers it. Export, the application’s existing show file, sits beside Menu.
+
+## November 30, 2026. Multiview and On Deck use the bus tally colours
+
+- Multiview program and preview were #e65b4c and #4fb37c. The switcher bus uses the palette danger red and success green, which in the console’s dark theme are #f08d7d and #78c997. On Deck was the ink accent, #f2f0e9. Program and live tiles now use the program red, preview tiles and On Deck use the preview green, and On Hold uses the warning colour.
+
+## November 30, 2026. Show Control setup from the calling desk
+
+- On Deck’s “Open Setup to add cues” is a button and opens the Setup panel.
+
 ## November 30, 2026. AV by Dave teleprompter reader
 
 - Add a noindex script reader at avbydave.com/teleprompter/. It loads the demo episode, scrolls white text on black with a reading line, and keeps a pasted script in this browser.

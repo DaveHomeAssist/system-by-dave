@@ -102,7 +102,7 @@ export function Splash() {
     ? DISCIPLINES.slice(1).map(group => ({ id: group.id, label: group.label, cards: visible.filter(item => item.discipline === group.id) })).filter(group => group.cards.length)
     : [{ id: discipline, label: '', cards: visible }];
 
-  return <section ref={root} className="lab-splash" aria-labelledby="splash-title" data-overlay={overlay ? '' : undefined}>
+  return <section ref={root} className="lab-splash" aria-labelledby="splash-title" data-overlay={overlay ? '' : undefined} data-sheet={open ? '' : undefined}>
     <div className="splash-layout">
       <div className="splash-rail">
         <p className="splash-eyebrow" id="splash-disciplines">Discipline</p>
