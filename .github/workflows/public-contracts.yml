@@ -36,6 +36,8 @@ jobs:
           node scripts/probe_aom_clipboard.mjs
       - run: npm run test:public-viewport
       - run: npm run probe:cue-sheet-editing
+      - run: npm run test:teleprompter-remote
+      - run: npm run probe:teleprompter-remote -- --no-sandbox
       - run: npm run probe:thephilly
       - run: npm run test:davai-browser
       - name: Verify engineering daily journeys

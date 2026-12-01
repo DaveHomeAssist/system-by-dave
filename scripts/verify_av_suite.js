@@ -163,7 +163,7 @@ function assertRailRegistryContracts(registry) {
   const expectedExternals = [
     ['cueforge', 'CueForge', 'handoff', 'https://systembydave.com/cueforge.html', 'Desktop app'],
     ['plotforge', 'PlotForge', 'handoff', 'plotforge.html', 'Own app'],
-    ['housevideo', 'House Video / FMP', 'handoff', 'https://housevideo.app/', 'Link out'],
+    ['housevideo', 'Video operations', 'handoff', 'https://housevideo.app/', 'Link out'],
     ['rehearsal-capture', 'Rehearsal Capture', 'handoff', 'rehearsal-capture/', 'Own app']
   ];
   const actualExternals = (registry.externals || []).map((external) => [
@@ -222,7 +222,7 @@ function assertRailRegistryContracts(registry) {
     const stub = read(tool.href);
     if (!/<meta name="robots" content="noindex,follow">/.test(stub) || !stub.includes(`location.replace('/av/?app=${tool.retired}')`) || !/rel="canonical" href="https:\/\/avbydave\.com\/"/.test(stub)) fail(`Retired route ${tool.href} is not a noindex redirect stub into /av/?app=${tool.retired}.`);
   });
-  if (registry.tools.length !== 53 || registry.baseAssets.length !== 165 || registry.offlineAssets().length !== 184 || storageKeyCount !== 83) {
+  if (registry.tools.length !== 53 || registry.baseAssets.length !== 167 || registry.offlineAssets().length !== 186 || storageKeyCount !== 83) {
     fail(`AV application integration changed an inventory count unexpectedly (tools=${registry.tools.length}, baseAssets=${registry.baseAssets.length}, offlineAssets=${registry.offlineAssets().length}, storageKeys=${storageKeyCount}).`);
   }
   (registry.externals || []).forEach((external) => {
@@ -302,12 +302,15 @@ function assertPageContracts(registry) {
   ['./av/?app=show-control', './av/'].forEach((url) => {
     if (!shortcutUrls.includes(url)) fail(`PWA manifest is missing shortcut ${url}.`);
   });
-  if (!index.includes('href="av/"') || !/Open AV by Dave/.test(index)) {
+  if (!/<a\b[^>]*\shref="\/?av\/"[^>]*>Open the console<\/a>/.test(index)) {
     fail('Homepage is missing the AV by Dave console doorway.');
   }
   if (/av-suite\.html\?entry=/.test(index + tools)) fail('Public copy still links the retired Toolbox or Show Console doorways.');
-  if (!/<a class="tool-card"[^>]*\shref="av\/"[^>]*>[\s\S]*?<h2>AV by Dave<\/h2>/.test(tools)) {
-    fail('Tools directory is missing the AV by Dave console entry.');
+  if (!/<a class="tool-card"[^>]*\sdata-track-cta="tools:av-by-dave"[^>]*\shref="https:\/\/avbydave\.com\/"/.test(tools)) {
+    fail('Tools directory is missing the direct AV by Dave site card.');
+  }
+  if (!/<a\b[^>]*\shref="\/?av\/"[^>]*>Open the console<\/a>/.test(tools)) {
+    fail('Tools directory is missing the AV by Dave console link.');
   }
   // Tools directory cards for registry tools carry the registry id and its navigation department.
   const toolCards = Array.from(tools.matchAll(/<a class="tool-card[^"]*"([^>]*)>[\s\S]*?<span class="tc-badge">([^<]*)<\/span>/g), (match) => ({

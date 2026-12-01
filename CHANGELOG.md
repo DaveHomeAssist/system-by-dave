@@ -3,6 +3,59 @@
 ## November 30, 2026. Contact stays tappable on a phone
 
 - The homepage Contact link stays visible at 390px, with a 44px target. Footer text and contact details are unchanged.
+## November 30, 2026. Teleprompter phone remote
+
+- The Teleprompter remote can run on a phone or tablet on any network. When a relay is set, Remote opens a pairing dialog with a QR code, a six-character check code, Copy link, New code and the existing same-browser window. The phone gets a 256-bit token in the link fragment; the reader and phone join the relay room named by its SHA-256 digest.
+- One message contract and two carriers (`js/teleprompter-remote.js`): the same-browser BroadcastChannel and storage bus, and a WebSocket relay carrier with backoff reconnect, a heartbeat, Connected/Reconnecting/Offline status, and a state resync after reconnect. Commands are never queued while offline.
+- The relay is a Cloudflare Worker with one Durable Object per room (`apps/teleprompter-relay/`), sharing its rules with a local Node relay used by the tests. It is not deployed yet: `js/teleprompter-remote-config.js` leaves the relay URL empty, so the published page behaves as before.
+- The phone remote fits a phone screen with no page scroll, hides the site navigation, follows the shared AV light or dark theme with its own toggle, and asks the reader again before showing Waiting.
+- `npm run test:teleprompter-remote` and `npm run probe:teleprompter-remote` (a desktop reader and an iPhone remote through a local relay) run on pull requests and before each deploy.
+
+## November 30, 2026. System by Dave studio refresh
+
+- Give the homepage a studio introduction, direct AV by Dave navigation, product cards, and recent releases.
+- Keep Tools search and category links while surfacing card descriptions, Throwline, and the early Rehearsal Capture viewer.
+- Give the Notion overview dedicated agent and widget tabs, shared visual styles, and the saved light or dark preference.
+
+## November 30, 2026. Offline guide icons and homepage tap target
+
+- The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.
+- The avbydave.com homepage Privacy link is at least 44px wide.
+
+## November 30, 2026. Throwline Stage 3D link bar on wide screens
+
+- On screens 961px and wider, the Stage 3D link bar keeps System by Dave, Planner and AV Suite together at the left with the offline status at the right, instead of spreading them across the full width. Phones and short screens are unchanged.
+
+## November 30, 2026. Shared site favicons
+
+- Publish `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png` at the root of systembydave.com and the staged avbydave.com site. The artwork is the existing AV by Dave mark (`av-home/favicon.svg`).
+- Public HTML pages link those three icons with root-absolute paths, including the blog source, so browsers stop requesting a missing `/favicon.ico`.
+
+## November 30, 2026. Cross-Pollinate challenge clues
+
+- Rewrote all 34 clues in the 11×11 challenge with double meanings and wordplay. Existing solves and replays carry forward.
+
+## November 30, 2026. AV by Dave page polish
+
+- avbydave.com tool pages that still said System by Dave in og:site_name now say AV by Dave, including the staged blog. systembydave.com-only pages are unchanged.
+- The PlotForge handoff title is PlotForge | AV by Dave.
+- Homepage footer links and the PlotForge header and action links are at least 44px tall.
+
+## November 30, 2026. AV console first-visit card on phones
+
+- On a short landscape screen the first-visit card sits below the overlaid header, so it no longer covers the title, menu or workspace switcher.
+- On phone widths the card starts collapsed. "New to AV by Dave?" opens it, Hide closes it again, and Dismiss still remembers the visit.
+
+## November 30, 2026. Rehearsal Capture phone header
+
+- The published page no longer requests `catalog.json` or `source/config.json`.
+- The phone header wraps the breadcrumb so it stays inside a 360px and 390px screen.
+- Appearance events use `rehearsal-capture:themechange`. Earlier `wst.frozen.*` and `projctl.*` theme values are copied into rehearsal-capture keys on read.
+
+## November 30, 2026. Public equipment labels
+
+- The AV rail handoff that opens housevideo.app is labeled Video operations. Its id, destination and hidden All-apps treatment stay.
+- Equipment catalog rows no longer name private repositories or Ion Workbench Site. Gear Reference no longer ships that internal copy check, the unused evidence chip, or a frame of housevideo.app. The check remains in `scripts/verify_gear_reference.js`.
 
 ## November 30, 2026. Ultra-wide reader centering
 
@@ -365,6 +418,27 @@
 
 - Added a source-only projector check planner with synthetic fixtures, explicit
   timing constraints and no relay integration or diagnostic lamp retry.
+
+## November 20, 2026. Frozen mid-show watch and Show Mac status (Phase 1, offline)
+
+- Added a read-only **watch mode** to Frozen Startup (`apps/frozen-startup`). After the computer checks pass it
+  re-reads the Mac about every 60 seconds (displays with identity, resolution and refresh; the Millumin process;
+  the show file's fingerprint, where a save is `CHANGED` and not a fault; sleep and keep-awake; disk, thermal and
+  memory pressure; the media folder; the Projctl relay; projector power and shutter on the M5; a pixel-output stub
+  for the m1) and shows a red banner in the checks window on a fault. It cannot reach the Millumin readback,
+  BetterDisplay, OSC, any projector or pixel command, or a relaunch or repair; the bridge guard, the command
+  allowlist and the tests enforce that.
+- Every watch check is profile driven. Added `example-m1-profile.json` with clearly marked `REPLACE-` placeholders:
+  the m1 has not been inspected, so watch mode refuses to start on it until they are filled in.
+- Added **Mac status reports** to the Projctl relay: `POST /api/mac-status`, `GET /api/mac-status` and a read-only
+  projector summary, behind a new write-only `PROJCTL_STATUS_TOKEN`. A report is validated, size capped, kept in
+  memory (latest per Mac) and never triggers a command. Frozen Monitor's Rig page gains a **Show Macs** row: one
+  tile per Mac, green, red or stale (no report in about three minutes), with the last report time and the
+  failing check. Red only: no sound, nothing on the projectors.
+- Not installed anywhere. The relay release and the Studio and m1 acceptance are separate, approved work.
+  Built to the recommended options for MF-1, MF-2 and MF-3, and Dave confirmed MF-1 to MF-5 on 2026-11-21 (MF-4 is
+  the write-only status token, MF-5 the projector power rule).
+
 
 ## November 20, 2026. Frozen workspace navigation
 
