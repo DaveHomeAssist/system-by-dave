@@ -16,6 +16,11 @@ import { native as panBars, componentMap as panBarsMap } from '../../../equipmen
 import { native as ion, componentMap as ionMap } from '../../../equipment-lab/data/models/etc.ion.inspection/etc.ion.definition.json';
 import { native as wing, componentMap as wingMap } from '../../../equipment-lab/data/models/etc.fadewing2x20.inspection/etc.fadewing2x20.definition.json';
 import { native as smartFade, componentMap as smartFadeMap } from '../../../equipment-lab/data/models/etc.smartfade1248.inspection/etc.smartfade1248.definition.json';
+import { native as atem, componentMap as atemMap } from '../../../equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.definition.json';
+import { native as ccu, componentMap as ccuMap } from '../../../equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.definition.json';
+import { native as p240, componentMap as p240Map } from '../../../equipment-lab/data/models/birddog.p240.inspection/birddog.p240.definition.json';
+import { native as superJoy, componentMap as superJoyMap } from '../../../equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.definition.json';
+import { native as rig, componentMap as rigMap } from '../../../equipment-lab/data/models/fmp.camerarig.inspection/fmp.camerarig.definition.json';
 import type { PanelDef, View } from '../../shared/av-console/layout';
 export const CATALOG = catalog;
 export const ENTRIES = catalog.entries;
@@ -24,7 +29,7 @@ export const CONTROLS = definition.native.components;
 export const HEAD_IDS = Object.keys(definition.componentMap);
 
 /* `state` names the model state that shows an item which is hidden while the equipment is closed. */
-export interface Control { id: string; label: string; purpose: string; action: string; assembly?: string; position?: string; basis?: string; state?: string }
+export interface Control { id: string; label: string; purpose: string; action?: string | null; assembly?: string; position?: string; basis?: string; state?: string; entry?: string }
 export interface ViewPreset { id: string; label: string; direction: number[]; up?: number[] }
 /* A service joint: a hinge turns its nodes about `axis` through `pivot` by degrees; a slide moves them along `axis` by millimetres. */
 export interface Joint { kind: string; label: string; axis: number[]; pivot?: number[]; units: string; range: number[]; rest: number }
@@ -67,6 +72,14 @@ type PackageViews = Record<string, { label: string; direction: number[]; up?: nu
 const PROJECTOR_VIEWS: Record<string, string> = { overview: 'Overview', front: 'Front', io: 'Connectors', rear: 'Rear', left: 'Left', top: 'Top' };
 const PANASONIC_VIEWS: Record<string, string> = { ...PROJECTOR_VIEWS, io: 'Right side', bottom: 'Bottom', lampBay: 'Lamp bay' };
 const presets = (views: PackageViews, labels: Record<string, string>): ViewPreset[] => Object.entries(views).map(([id, view]) => ({ id, label: labels[id] || view.label, direction: view.direction, up: view.up }));
+/* R01–R13 share one rig. Diagonal of the package bounds is 2.144 m; orbit limits are 0.35× and 6× that diagonal, matching the other packages. */
+const RIG_PARTS: Control[] = rig.components.map(part => ({ id: part.id, label: part.title, purpose: part.purpose, action: part.use, assembly: part.entry, entry: part.entry }));
+const RIG: Omit<ModelPackage, 'first' | 'firstName'> = {
+  id: 'R01-R13', label: 'Camera rig', noun: 'part', ids: Object.keys(rigMap), controls: RIG_PARTS, distance: [.75, 12.9],
+  views: presets(rig.views as PackageViews, {}),
+  groups: Object.fromEntries(Object.entries(rig.entries).map(([id, item]) => [id, item.name])),
+};
+const rigPackage = (first: string, firstName: string): ModelPackage => ({ ...RIG, first, firstName });
 const downloads = (name: string, files: { model: { name: string }; definition: { name: string } }) => [{ label: `Download ${name} GLB`, name: files.model.name }, { label: 'Download part definition', name: files.definition.name }];
 const PACKAGES: Record<string, ModelPackage> = {
   C02: {
@@ -150,6 +163,37 @@ const PACKAGES: Record<string, ModelPackage> = {
     id: 'I03', label: 'SmartFade', noun: 'control', ids: Object.keys(smartFadeMap), controls: smartFade.components, first: 'sf1248.fader.01', firstName: 'fader 1', distance: [.16, 3.1],
     views: presets(smartFade.views as PackageViews, {}),
   },
+  /* Panels open on a control. The P240 is a camera, so its list says part and selecting the chassis tints that part. */
+  F01: {
+    id: 'F01', label: 'ATEM', noun: 'control', ids: Object.keys(atemMap), controls: atem.components, first: 'atem.transition.cut', firstName: 'CUT', distance: [.24, 4.1],
+    views: presets(atem.views as PackageViews, {}),
+  },
+  F02: {
+    id: 'F02', label: 'CCU', noun: 'control', ids: Object.keys(ccuMap), controls: ccu.components, first: 'ccu4.chassis', firstName: 'the panel chassis', distance: [.21, 3.6],
+    views: presets(ccu.views as PackageViews, {}),
+  },
+  F03: {
+    id: 'F03', label: 'P240', noun: 'part', ids: Object.keys(p240Map), controls: p240.components, first: 'p240.chassis', firstName: 'the base and pan chassis', distance: [.12, 2],
+    views: presets(p240.views as PackageViews, {}),
+  },
+  F04: {
+    id: 'F04', label: 'SuperJoy', noun: 'control', ids: Object.keys(superJoyMap), controls: superJoy.components, first: 'superjoy.joystick', firstName: 'the joystick', distance: [.14, 2.5],
+    views: presets(superJoy.views as PackageViews, {}),
+  },
+  /* One package. A bare link opens on that row's main part; the viewer lights every part of the row. */
+  R01: rigPackage('body', 'the URSA Broadcast G2 body'),
+  R02: rigPackage('lens-barrel', 'the Fujinon lens'),
+  R03: rigPackage('viewfinder', 'the studio viewfinder'),
+  R04: rigPackage('camera-fiber', 'the camera fiber converter'),
+  R05: rigPackage('studio-body', 'the studio fiber converter'),
+  R06: rigPackage('fluid-head', 'the pan-and-tilt head'),
+  R07: rigPackage('tripod', 'the tripod'),
+  R08: rigPackage('focus-module', 'the focus module'),
+  R09: rigPackage('zoom-demand', 'the zoom demand'),
+  R10: rigPackage('focus-demand', 'the twist-focus grip'),
+  R11: rigPackage('pan-bars', 'the pan bars'),
+  R12: rigPackage('mount', 'the camera plate'),
+  R13: rigPackage('spreader', 'the spreader'),
 };
 /* The state a package rests in, and the one a link may ask for. */
 export const restState = (pack?: ModelPackage) => pack?.states?.[0]?.id || '';

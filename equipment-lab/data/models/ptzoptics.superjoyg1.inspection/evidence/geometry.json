@@ -1,0 +1,282 @@
+{
+  "losslessSizePass": {
+    "geometriesBefore": 284,
+    "geometriesAfter": 46,
+    "texturesBefore": 73,
+    "texturesAfter": 71,
+    "verticesBefore": 41237,
+    "verticesAfter": 10219
+  },
+  "excludedFromExport": {
+    "hiddenInDefaultView": 35,
+    "invisibleHitAreas": 59
+  },
+  "triangles": 23394,
+  "meshes": 284,
+  "bodyMeshes": 0,
+  "components": {
+    "superjoy.chassis": {
+      "meshes": 4,
+      "triangles": 278
+    },
+    "superjoy.lcd": {
+      "meshes": 2,
+      "triangles": 94
+    },
+    "superjoy.joystick": {
+      "meshes": 32,
+      "triangles": 10364
+    },
+    "superjoy.focus.fine": {
+      "meshes": 38,
+      "triangles": 870
+    },
+    "superjoy.zoom.fine": {
+      "meshes": 38,
+      "triangles": 870
+    },
+    "superjoy.wb.reset": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.wb.onepush": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.wb.cycle": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.wb.gain": {
+      "meshes": 8,
+      "triangles": 590
+    },
+    "superjoy.exposure.backlight": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.exposure.cycle": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.exposure.encoder": {
+      "meshes": 8,
+      "triangles": 590
+    },
+    "superjoy.focus.lock": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.focus.unlock": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.focus.auto": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.tilt.down": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.tilt.up": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.pan.down": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.pan.up": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.zoom.down": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.zoom.up": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.focus.down": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.focus.up": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.preset.down": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.speed.preset.up": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.osd.toggle": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.osd.enter": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.osd.back": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.camera.group": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.custom.1": {
+      "meshes": 2,
+      "triangles": 162
+    },
+    "superjoy.custom.2": {
+      "meshes": 2,
+      "triangles": 162
+    },
+    "superjoy.custom.3": {
+      "meshes": 2,
+      "triangles": 162
+    },
+    "superjoy.custom.4": {
+      "meshes": 2,
+      "triangles": 162
+    },
+    "superjoy.hdmi.output": {
+      "meshes": 2,
+      "triangles": 162
+    },
+    "superjoy.system.inquire": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.system.setup": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.camera.id": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.preset.home": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.preset.set": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.preset.call": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.mode.basic": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.mode.matrix": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.camera.1": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.camera.2": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.camera.3": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.camera.4": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.camera.5": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.camera.6": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.1": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.2": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.3": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.escape": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.4": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.5": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.6": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.0": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.7": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.8": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.9": {
+      "meshes": 3,
+      "triangles": 186
+    },
+    "superjoy.key.enter": {
+      "meshes": 3,
+      "triangles": 186
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.17705,
+      0,
+      -0.09005
+    ],
+    "max": [
+      0.17705,
+      0.1019,
+      0.09005
+    ],
+    "size": [
+      0.3541,
+      0.1019,
+      0.1801
+    ]
+  },
+  "offset": [
+    0,
+    0,
+    0
+  ],
+  "extraIdsNotInCatalog": []
+}

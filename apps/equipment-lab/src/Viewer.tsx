@@ -97,7 +97,13 @@ export default function Viewer({ pack, base, manifest: manifestName, name, selec
         // Framing follows the parts as they stand now, so an open cover or a withdrawn unit stays in the picture.
         const measure = () => { root!.updateMatrixWorld(true); bounds = new THREE.Box3().setFromObject(root!); center = bounds.getCenter(new THREE.Vector3()); container.dataset.extent = bounds.getSize(new THREE.Vector3()).toArray().map(value => Math.round(value * 1000)).join('x'); };
         const original = new Map<THREE.MeshStandardMaterial, THREE.Color>();
-        highlight.current = id => { root?.traverse(node => { if (node instanceof THREE.Mesh) for (const material of [node.material].flat()) if (material instanceof THREE.MeshStandardMaterial) { if (!original.has(material)) original.set(material, material.emissive.clone()); material.emissive.copy(owner(node) === id ? new THREE.Color('#6a3512') : original.get(material)!); } }); container.dataset.selected = id; request(); };
+        // A shared rig names the catalog row on each part. Selecting any part of that row lights the whole row.
+        highlight.current = id => {
+          const row = pack.controls.find(control => control.id === id)?.entry;
+          const lit = new Set(row ? pack.controls.filter(control => control.entry === row).map(control => control.id) : [id]);
+          root?.traverse(node => { if (node instanceof THREE.Mesh) for (const material of [node.material].flat()) if (material instanceof THREE.MeshStandardMaterial) { if (!original.has(material)) original.set(material, material.emissive.clone()); material.emissive.copy(lit.has(owner(node) || '') ? new THREE.Color('#6a3512') : original.get(material)!); } });
+          container.dataset.selected = id; container.dataset.highlight = String(lit.size); request();
+        };
         // The distance from which the box of the parts, as they stand, just fills the picture when seen from `direction`.
         const fit = (direction: THREE.Vector3) => {
           const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), direction).normalize(), up = new THREE.Vector3().crossVectors(direction, right);
@@ -139,6 +145,7 @@ export default function Viewer({ pack, base, manifest: manifestName, name, selec
     window.addEventListener('pagehide', release);
     return release;
   }, [generation]);
+  useEffect(() => { mount.current?.querySelector('canvas')?.setAttribute('aria-label', `${name} interactive model`); }, [name]);
   useScrollMark(views); useScrollMark(states);
   // A browser may leave a partly hidden button where it is on focus, so each one asks to be shown.
   return <div className="lab-viewer"><div className="lab-canvas" ref={mount} /><div className="lab-view-buttons" ref={views} aria-label="Model views">{pack.views.map(view => <button key={view.id} onFocus={event => event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })} onClick={() => preset.current(view.id)}>{view.label}</button>)}</div>{pack.states && <div className="lab-state-buttons" ref={states} role="group" aria-label="Model states">{pack.states.map(item => <button key={item.id} aria-pressed={item.id === state} onFocus={event => event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })} onClick={() => onState(item.id)}>{item.label}</button>)}</div>}<p className={problem ? 'lab-error' : 'lab-help'} role="status">{status}</p></div>;
