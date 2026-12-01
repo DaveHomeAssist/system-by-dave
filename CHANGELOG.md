@@ -1,15 +1,32 @@
 # Changelog
 
-## November 30, 2026. Public reader: scroll to turn pages
+## December 1, 2026. Public reader: scroll to turn pages
 
-- The homepage, profile and demos reader now turns pages with the mouse wheel or trackpad, a swipe, or Page Down/Up and the arrow keys. Stepping past the end of a subject opens the next one; each step is a history entry.
+- The homepage, Notion overview, profile and demos reader now turns pages with the mouse wheel or trackpad, a swipe, or Page Down/Up and the arrow keys. Stepping past the end of a subject opens the next one; each step is a history entry.
 - Subjects that fit on one page hide the Previous/Next bar.
-- On phones, homepage card images are shorter so each subject's first card shares a page with its heading (Products and Featured drop a page).
+
+## November 30, 2026. Teleprompter phone remote
+
+- The Teleprompter remote can run on a phone or tablet on any network. When a relay is set, Remote opens a pairing dialog with a QR code, a six-character check code, Copy link, New code and the existing same-browser window. The phone gets a 256-bit token in the link fragment; the reader and phone join the relay room named by its SHA-256 digest.
+- One message contract and two carriers (`js/teleprompter-remote.js`): the same-browser BroadcastChannel and storage bus, and a WebSocket relay carrier with backoff reconnect, a heartbeat, Connected/Reconnecting/Offline status, and a state resync after reconnect. Commands are never queued while offline.
+- The relay is a Cloudflare Worker with one Durable Object per room (`apps/teleprompter-relay/`), sharing its rules with a local Node relay used by the tests. It is not deployed yet: `js/teleprompter-remote-config.js` leaves the relay URL empty, so the published page behaves as before.
+- The phone remote fits a phone screen with no page scroll, hides the site navigation, follows the shared AV light or dark theme with its own toggle, and asks the reader again before showing Waiting.
+- `npm run test:teleprompter-remote` and `npm run probe:teleprompter-remote` (a desktop reader and an iPhone remote through a local relay) run on pull requests and before each deploy.
+
+## November 30, 2026. System by Dave studio refresh
+
+- Give the homepage a studio introduction, direct AV by Dave navigation, product cards, and recent releases.
+- Keep Tools search and category links while surfacing card descriptions, Throwline, and the early Rehearsal Capture viewer.
+- Give the Notion overview dedicated agent and widget tabs, shared visual styles, and the saved light or dark preference.
 
 ## November 30, 2026. Offline guide icons and homepage tap target
 
 - The ATEM HD8 ISO offline guide keeps its inline data icon. Root icon links resolved to `file:///favicon.svg` and were blocked by `img-src data: blob:`.
 - The avbydave.com homepage Privacy link is at least 44px wide.
+
+## November 30, 2026. Throwline Stage 3D link bar on wide screens
+
+- On screens 961px and wider, the Stage 3D link bar keeps System by Dave, Planner and AV Suite together at the left with the offline status at the right, instead of spreading them across the full width. Phones and short screens are unchanged.
 
 ## November 30, 2026. Shared site favicons
 
@@ -403,6 +420,27 @@
 
 - Added a source-only projector check planner with synthetic fixtures, explicit
   timing constraints and no relay integration or diagnostic lamp retry.
+
+## November 20, 2026. Frozen mid-show watch and Show Mac status (Phase 1, offline)
+
+- Added a read-only **watch mode** to Frozen Startup (`apps/frozen-startup`). After the computer checks pass it
+  re-reads the Mac about every 60 seconds (displays with identity, resolution and refresh; the Millumin process;
+  the show file's fingerprint, where a save is `CHANGED` and not a fault; sleep and keep-awake; disk, thermal and
+  memory pressure; the media folder; the Projctl relay; projector power and shutter on the M5; a pixel-output stub
+  for the m1) and shows a red banner in the checks window on a fault. It cannot reach the Millumin readback,
+  BetterDisplay, OSC, any projector or pixel command, or a relaunch or repair; the bridge guard, the command
+  allowlist and the tests enforce that.
+- Every watch check is profile driven. Added `example-m1-profile.json` with clearly marked `REPLACE-` placeholders:
+  the m1 has not been inspected, so watch mode refuses to start on it until they are filled in.
+- Added **Mac status reports** to the Projctl relay: `POST /api/mac-status`, `GET /api/mac-status` and a read-only
+  projector summary, behind a new write-only `PROJCTL_STATUS_TOKEN`. A report is validated, size capped, kept in
+  memory (latest per Mac) and never triggers a command. Frozen Monitor's Rig page gains a **Show Macs** row: one
+  tile per Mac, green, red or stale (no report in about three minutes), with the last report time and the
+  failing check. Red only: no sound, nothing on the projectors.
+- Not installed anywhere. The relay release and the Studio and m1 acceptance are separate, approved work.
+  Built to the recommended options for MF-1, MF-2 and MF-3, and Dave confirmed MF-1 to MF-5 on 2026-11-21 (MF-4 is
+  the write-only status token, MF-5 the projector power rule).
+
 
 ## November 20, 2026. Frozen workspace navigation
 

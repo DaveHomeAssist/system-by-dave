@@ -73,6 +73,24 @@
     url.hash = records[active].panel.id;
     history.pushState({ publicPanel: active, publicPage: records[active].page }, '', url);
   }
+  // Whether a subject needs the pager is settled from fresh layout: Chromium
+  // reports a multi-column container's old scroll width for a frame or two
+  // after its height changes, so pager changes are measured two frames later.
+  // Each subject is tried without the pager once per shell size, so a subject
+  // that fits only without it always reads as one page.
+  var settling = false, tried = {};
+  function settle() {
+    if (settling) return;
+    settling = true;
+    shell.dataset.settling = 'true';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        settling = false;
+        delete shell.dataset.settling;
+        render();
+      });
+    });
+  }
   function render() {
     var record = records[active];
     var width = record.frame.clientWidth;
@@ -82,9 +100,19 @@
     record.pages.style.transform = 'translateX(' + (-record.page * width) + 'px)';
     previous.disabled = record.page === 0;
     next.disabled = record.page === record.count - 1;
-    // A subject that fits on one page needs no pager; its row collapses.
-    pager.hidden = record.count === 1;
     status.textContent = record.panel.dataset.publicPanel + ' · ' + (record.page + 1) + ' / ' + record.count;
+    if (settling) return;
+    var key = active + ':' + shell.clientWidth + 'x' + shell.clientHeight;
+    if (record.count === 1) {
+      pager.hidden = true;
+    } else if (pager.hidden) {
+      pager.hidden = false;
+      settle();
+    } else if (!tried[key]) {
+      tried[key] = true;
+      pager.hidden = true;
+      settle();
+    }
   }
   function activate(index, push) {
     active = index;
