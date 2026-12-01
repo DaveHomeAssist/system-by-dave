@@ -8,8 +8,8 @@ const vm = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..');
 
-function loadRuntime() {
-  const context = { self: {} };
+function loadRuntime(windowExtras = {}) {
+  const context = { self: { ...windowExtras } };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/sbd-registry.js'), 'utf8'), context, { filename: 'js/sbd-registry.js' });
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/sbd-rail.js'), 'utf8'), context, { filename: 'js/sbd-rail.js' });
@@ -385,6 +385,21 @@ test('unavailable and unsaved states stay visibly reported without offering rese
   assert.equal(resetCount, 0);
 });
 
+test('a short window keeps Show tools, Reference and Learn expanded', () => {
+  const { rail, registry } = loadRuntime({
+    matchMedia: (query) => ({ matches: query === '(max-height: 800px)' })
+  });
+  const document = new FakeDocument();
+  const rendered = rail.render(new FakeElement('div', document), { registry });
+  const sections = elementsByClass(rendered.shell, 'sbd-rail__section');
+  assert.ok(sections.every((section) => section.tagName === 'SECTION'), 'short height does not collapse groups into details');
+  for (const title of ['Show tools', 'Reference', 'Learn']) {
+    const section = sections.find((item) => item.children[0] && item.children[0].textContent === title);
+    assert.ok(section, title);
+    assert.ok(section.children.length > 1, `${title} keeps its entries`);
+  }
+});
+
 test('responsive stylesheet encodes the settled breakpoints and accessibility foundations', () => {
   const css = fs.readFileSync(path.join(ROOT, 'css/sbd-rail.css'), 'utf8');
 
@@ -393,6 +408,7 @@ test('responsive stylesheet encodes the settled breakpoints and accessibility fo
   assert.match(css, /min-width: 44px;[\s\S]*min-height: 44px;/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /overflow-y: auto;/);
+  assert.match(css, /\.sbd-rail__section\{display:flex;flex:0 0 auto;flex-direction:column;gap:2px;min-height:44px\}/);
   assert.match(css, /overscroll-behavior: contain;/);
   assert.match(css, /\.av-video-shell[\s\S]*height: calc\(100dvh - 44px\);/);
   assert.match(css, /grid-template-columns: auto minmax\(0, 1fr\);/);

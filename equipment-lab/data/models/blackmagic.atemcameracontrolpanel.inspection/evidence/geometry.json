@@ -1,0 +1,594 @@
+{
+  "losslessSizePass": {
+    "geometriesBefore": 574,
+    "geometriesAfter": 70,
+    "texturesBefore": 51,
+    "texturesAfter": 33,
+    "verticesBefore": 43132,
+    "verticesAfter": 5256
+  },
+  "excludedFromExport": {
+    "hiddenInDefaultView": 12,
+    "invisibleHitAreas": 0
+  },
+  "triangles": 25644,
+  "meshes": 574,
+  "bodyMeshes": 0,
+  "components": {
+    "ccu4.chassis": {
+      "meshes": 35,
+      "triangles": 1632
+    },
+    "ccu4.io.ac": {
+      "meshes": 6,
+      "triangles": 72
+    },
+    "ccu4.io.dc": {
+      "meshes": 7,
+      "triangles": 460
+    },
+    "ccu4.io.eth1": {
+      "meshes": 4,
+      "triangles": 48
+    },
+    "ccu4.io.eth2": {
+      "meshes": 4,
+      "triangles": 48
+    },
+    "ccu4.io.usb": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "ccu4.ch1.lcd": {
+      "meshes": 22,
+      "triangles": 1182
+    },
+    "ccu4.ch1.scene1": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.scene2": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.scene3": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.scene4": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.scene5": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.store": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.nd": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch1.cc": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch1.gain": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch1.rel": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ccu4.ch1.abs": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ccu4.ch1.wb": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.bars": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ccu4.ch1.shutter": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch1.white-r": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch1.black-r": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch1.white-g": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch1.black-g": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch1.white-b": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch1.black-b": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch1.custom": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch1.flare": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ccu4.ch1.camera": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.joystick": {
+      "meshes": 17,
+      "triangles": 872
+    },
+    "ccu4.ch1.sensitivity": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch1.coarse": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch1.iris-mb-active": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.auto-iris": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.call": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.panel-active": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.preview": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch1.status": {
+      "meshes": 3,
+      "triangles": 36
+    },
+    "ccu4.ch2.lcd": {
+      "meshes": 22,
+      "triangles": 1182
+    },
+    "ccu4.ch2.scene1": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.scene2": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.scene3": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.scene4": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.scene5": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.store": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.nd": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch2.cc": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch2.gain": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch2.rel": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ccu4.ch2.abs": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ccu4.ch2.wb": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.bars": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ccu4.ch2.shutter": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch2.white-r": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch2.black-r": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch2.white-g": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch2.black-g": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch2.white-b": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch2.black-b": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch2.custom": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch2.flare": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ccu4.ch2.camera": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.joystick": {
+      "meshes": 17,
+      "triangles": 872
+    },
+    "ccu4.ch2.sensitivity": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch2.coarse": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch2.iris-mb-active": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.auto-iris": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.call": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.panel-active": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.preview": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch2.status": {
+      "meshes": 3,
+      "triangles": 36
+    },
+    "ccu4.ch3.lcd": {
+      "meshes": 22,
+      "triangles": 1182
+    },
+    "ccu4.ch3.scene1": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.scene2": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.scene3": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.scene4": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.scene5": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.store": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.nd": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch3.cc": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch3.gain": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch3.rel": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ccu4.ch3.abs": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ccu4.ch3.wb": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.bars": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ccu4.ch3.shutter": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch3.white-r": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch3.black-r": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch3.white-g": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch3.black-g": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch3.white-b": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch3.black-b": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch3.custom": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch3.flare": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ccu4.ch3.camera": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.joystick": {
+      "meshes": 17,
+      "triangles": 872
+    },
+    "ccu4.ch3.sensitivity": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch3.coarse": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch3.iris-mb-active": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.auto-iris": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.call": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.panel-active": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.preview": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch3.status": {
+      "meshes": 3,
+      "triangles": 36
+    },
+    "ccu4.ch4.lcd": {
+      "meshes": 22,
+      "triangles": 1182
+    },
+    "ccu4.ch4.scene1": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.scene2": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.scene3": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.scene4": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.scene5": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.store": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.nd": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch4.cc": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch4.gain": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch4.rel": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ccu4.ch4.abs": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ccu4.ch4.wb": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.bars": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ccu4.ch4.shutter": {
+      "meshes": 5,
+      "triangles": 30
+    },
+    "ccu4.ch4.white-r": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch4.black-r": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch4.white-g": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch4.black-g": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch4.white-b": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch4.black-b": {
+      "meshes": 4,
+      "triangles": 428
+    },
+    "ccu4.ch4.custom": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch4.flare": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ccu4.ch4.camera": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.joystick": {
+      "meshes": 17,
+      "triangles": 872
+    },
+    "ccu4.ch4.sensitivity": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch4.coarse": {
+      "meshes": 3,
+      "triangles": 268
+    },
+    "ccu4.ch4.iris-mb-active": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.auto-iris": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.call": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.panel-active": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.preview": {
+      "meshes": 2,
+      "triangles": 14
+    },
+    "ccu4.ch4.status": {
+      "meshes": 3,
+      "triangles": 36
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.215,
+      0,
+      -0.19665
+    ],
+    "max": [
+      0.215,
+      0.1447,
+      0.19665
+    ],
+    "size": [
+      0.43,
+      0.1447,
+      0.3933
+    ]
+  },
+  "offset": [
+    0,
+    -0.003,
+    -0.00765
+  ],
+  "extraIdsNotInCatalog": []
+}

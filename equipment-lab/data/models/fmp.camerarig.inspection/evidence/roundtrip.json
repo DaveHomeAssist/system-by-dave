@@ -1,0 +1,26 @@
+{
+  "idsFound": 112,
+  "missing": [],
+  "textures": 105,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.58902,
+      0,
+      -0.42771
+    ],
+    "max": [
+      0.58902,
+      1.574,
+      0.42771
+    ],
+    "size": [
+      1.17803,
+      1.574,
+      0.85543
+    ]
+  },
+  "triangles": 208834,
+  "rootName": "rigroot",
+  "nonFinite": 0
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "equipment.reference.manifest.v1",
+  "revision": "1.0.0",
+  "assetId": "R01-R13",
+  "representation": "inspection",
+  "owner": "Equipment Lab",
+  "generator": "sources/fmp/rig/rig-model.js makeRig() + makeStudio() (unchanged; page sources/fmp/rig/index.html) via gen-R/harness.mjs",
+  "adapter": "none; exported in the portable frame",
+  "consumer": "none qualified",
+  "runtime": "Three.js r184 (source vendor copy)",
+  "validator": "Khronos glTF-Validator 2.0.0-dev.3.10",
+  "browser": "Chromium 149.0.7827.55 with SwiftShader",
+  "files": {
+    "model": {
+      "name": "fmp.camerarig.inspection.glb",
+      "bytes": 11634836,
+      "sha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    "definition": {
+      "name": "fmp.camerarig.definition.json",
+      "bytes": 1244688,
+      "sha256": "106d15190f9b8a340c05778689a9b11c0a470f0d167679d1aedfd07fe6b660bd"
+    }
+  },
+  "sourceHashes": {
+    "injected line appended to rig/rig-model.js when served": "1fffc6d8c0a0f0c92eec3317908c474b53347cf01c02daec2ed309c8061dfaa3",
+    "gen-R stub for absent sources/fmp/theme.js": "0c32098fec8c1e19d1379d639ed1654f33d6c131721500b67bea077e8235bb5c",
+    "sources/fmp/rig/index.html": "b1cebe069fe9d5ec1b5a68b01f94e3ff481e47957c42d354d4a1eaa732fa6a1a",
+    "sources/fmp/rig/rig-model.js": "003a92d0d1372f0eb78e7ab070df9cea5b4561014915e9ca406e9e5d908d05eb",
+    "sources/fmp/rig/fmp-guide-data.js": "7e81179c304197c0d86b7da8e6627d73ed0d4a55c91b70788e786c2bff48aada",
+    "sources/fmp/rig/embed-mode.js": "b274366b5a28c3b7f4e24e4fbf33898e2c0b5e911844691d24d503864f38666e",
+    "sources/fmp/rig/vendor/three/three.module.js": "a476b88d0df406dca0e30c65b4cdf0180c7337110accec828c103655b56a361c",
+    "sources/fmp/rig/vendor/three/three.core.js": "66e03b5d8f633bb9501c9668609b99a9eaca105f764d5c780a45bf96b6888357",
+    "node_modules/three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "380af42ac1b503c43e0430dd56ade34e3e76317b1b1cc702f452b87d6fece404",
+    "node_modules/three@0.184.0/examples/jsm/loaders/GLTFLoader.js": "97642d720f16cc9a0c9844934198e4d0c023bea8e89576d0f7545d03b2d103d2",
+    "node_modules/three@0.184.0/examples/jsm/utils/BufferGeometryUtils.js": "d700b4c4584b9ff53a04692624d2363019f6d1df2978a207389168c6ae647a65",
+    "gen-R/entries.mjs": "25a6b75dacb8f0e8b7a36588b5820b533bac99cd0758ec5220e614241cc6bca6",
+    "gen-R/facts.mjs": "0c347a3eb4baa7f76609534470e42bfec7d702213bfd5747128abe21f51cf319",
+    "gen-R/harness.mjs": "bc8a724f69a852d3605327005ac70343b005e13978938adccc1a9540a5eccc8a",
+    "gen-R/serve.mjs": "9a89f7eb9313cd1ea884c307fdf1beb126dbe975a1a3c05c42916872d02a77e1",
+    "gen-R/canonical.mjs": "fb52c7caf92f6870adc8041ff9b41c837ac4d0cff648b63e828bdcab5220ee3f",
+    "gen-R/build.mjs": "11920d90a85fe5f98510942a3c3cfa97a98c79dde376c2f12c6e808b6ed707f8"
+  },
+  "included": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13"
+  ],
+  "excluded": [
+    "lights",
+    "environment map",
+    "shadow-catcher floors",
+    "contact-shadow decals",
+    "selection highlight",
+    "camera poses"
+  ],
+  "export": {
+    "binary": true,
+    "trs": true,
+    "onlyVisible": false,
+    "maxTextureSize": "unbounded; retain generated texture dimensions",
+    "animations": [],
+    "includeCustomExtensions": false,
+    "compression": "none"
+  },
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned FMP rig source; no physical comparison."
+}

@@ -1,0 +1,950 @@
+{
+  "losslessSizePass": {
+    "geometriesBefore": 1106,
+    "geometriesAfter": 85,
+    "texturesBefore": 183,
+    "texturesAfter": 149,
+    "verticesBefore": 102152,
+    "verticesAfter": 6652
+  },
+  "excludedFromExport": {
+    "hiddenInDefaultView": 0,
+    "invisibleHitAreas": 0
+  },
+  "triangles": 51122,
+  "meshes": 1106,
+  "bodyMeshes": 2,
+  "components": {
+    "atem.chassis": {
+      "meshes": 35,
+      "triangles": 660
+    },
+    "atem.source.1": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.1": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.1": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.1": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.1": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.1": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.1": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.2": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.2": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.2": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.2": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.2": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.2": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.2": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.3": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.3": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.3": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.3": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.3": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.3": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.3": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.4": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.4": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.4": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.4": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.4": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.4": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.4": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.5": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.5": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.5": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.5": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.5": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.5": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.5": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.6": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.6": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.6": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.6": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.6": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.6": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.6": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.7": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.7": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.7": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.7": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.7": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.7": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.7": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.8": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.8": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.8": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.8": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.8": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.8": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.8": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.9": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.9": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.9": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.9": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.9": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.9": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.9": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.source.10": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.program.10": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.preview.10": {
+      "meshes": 2,
+      "triangles": 120
+    },
+    "atem.audio.encoder.10": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.audio.on.10": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.solo.10": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.select.10": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.meters": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "atem.source.labels": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "atem.source.shift": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.program.shift": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.preview.transition": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.mode.level": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.mode.pan": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.mode.eq": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.mode.exp": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.mode.comp": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.mode.lim": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.mode.gate": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.mode.cam": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.master": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.alt": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.bank-prev": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.audio.bank-next": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.1": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.2": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.3": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.4": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.5": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.6": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.7": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.8": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.9": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.source.10": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.target.1": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.aux.target.2": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.macro": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.background": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.key.1.on": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.key.1.next": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.key.2.on": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.key.2.next": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.key.3.on": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.key.3.next": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.key.4.on": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.key.4.next": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.dip": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.dve": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.sting": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.mix": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.wipe": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.arm": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.cut": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.auto": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.tbar": {
+      "meshes": 17,
+      "triangles": 408
+    },
+    "atem.dsk.1.tie": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.dsk.1.cut": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.dsk.1.auto": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.dsk.2.tie": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.dsk.2.cut": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.dsk.2.auto": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.transition.ftb": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.record.grab-still": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.record.record": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.record.switch-disk": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.record.record-stop": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.stream.on": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.stream.off": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.talk.call": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.talk.pgm-mix": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.talk.dim": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.talk.mute": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.talk.cans": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.talk.spkr": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.talk.talk": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.talk.studio": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.home": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.settings": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.keyers": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.previous": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.next": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.mix": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.wipe": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.dve": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.stinger": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.dip": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.ftb": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.media-players": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.border": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.color": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.talk": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.macro": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.supersource": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.camera-control": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.audio": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.menu.aux": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.system.lcd": {
+      "meshes": 2,
+      "triangles": 62
+    },
+    "atem.system.soft.1": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.system.encoder.1": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.system.soft.2": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.system.encoder.2": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.system.soft.3": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.system.encoder.3": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.system.soft.4": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.system.encoder.4": {
+      "meshes": 16,
+      "triangles": 348
+    },
+    "atem.keypad.1": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.2": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.3": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.4": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.5": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.6": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.7": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.8": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.9": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.enter": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.0": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.keypad.reset": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.rear.ac": {
+      "meshes": 6,
+      "triangles": 158
+    },
+    "atem.rear.dc": {
+      "meshes": 9,
+      "triangles": 770
+    },
+    "atem.rear.reference.out": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.reference.in": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.timecode.out": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.timecode.in": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.madi.out": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.madi.in": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.usb.1": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.rear.usb.2": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.rear.remote": {
+      "meshes": 8,
+      "triangles": 182
+    },
+    "atem.rear.talkback": {
+      "meshes": 8,
+      "triangles": 182
+    },
+    "atem.rear.ethernet.1": {
+      "meshes": 8,
+      "triangles": 182
+    },
+    "atem.rear.ethernet.2": {
+      "meshes": 8,
+      "triangles": 182
+    },
+    "atem.rear.ethernet.3": {
+      "meshes": 8,
+      "triangles": 182
+    },
+    "atem.rear.ethernet.4": {
+      "meshes": 8,
+      "triangles": 182
+    },
+    "atem.rear.sdi-out.1": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-in.1": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-out.2": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-in.2": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-out.3": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-in.3": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-out.4": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-in.4": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-out.5": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-in.5": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-out.6": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-in.6": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-out.7": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-in.7": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-out.8": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.sdi-in.8": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.aux.2": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.aux.1": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.program": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.multiview.sdi": {
+      "meshes": 9,
+      "triangles": 666
+    },
+    "atem.rear.multiview.hdmi": {
+      "meshes": 3,
+      "triangles": 122
+    },
+    "atem.rear.control.l": {
+      "meshes": 6,
+      "triangles": 578
+    },
+    "atem.rear.control.r": {
+      "meshes": 6,
+      "triangles": 578
+    },
+    "atem.rear.studio.l": {
+      "meshes": 6,
+      "triangles": 578
+    },
+    "atem.rear.studio.r": {
+      "meshes": 6,
+      "triangles": 578
+    },
+    "atem.rear.rca.l": {
+      "meshes": 5,
+      "triangles": 514
+    },
+    "atem.rear.rca.r": {
+      "meshes": 5,
+      "triangles": 514
+    },
+    "atem.rear.analog.1": {
+      "meshes": 8,
+      "triangles": 706
+    },
+    "atem.rear.analog.2": {
+      "meshes": 8,
+      "triangles": 706
+    },
+    "atem.rear.headset": {
+      "meshes": 10,
+      "triangles": 834
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.2926,
+      0,
+      -0.1681
+    ],
+    "max": [
+      0.2926,
+      0.14261,
+      0.1681
+    ],
+    "size": [
+      0.5852,
+      0.14261,
+      0.33621
+    ]
+  },
+  "offset": [
+    0,
+    -0.00369,
+    -0.00591
+  ],
+  "extraIdsNotInCatalog": []
+}
