@@ -2,7 +2,7 @@
   const root = document.documentElement;
   const main = document.querySelector('main');
   const nav = [...document.querySelectorAll('.nav a[href^="#"]')];
-  const sections = [...main.querySelectorAll('.panel')];
+  const sections = [...main.querySelectorAll('.home-view')];
   const theme = document.querySelector('.theme');
   const film = document.querySelector('#heroFilm');
   const filmToggle = document.querySelector('.film-toggle');
