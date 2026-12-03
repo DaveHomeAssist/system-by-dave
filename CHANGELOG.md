@@ -3,7 +3,7 @@
 ## December 3, 2026. AV tool showcase and Throwline Stage 3D
 
 - The AV by Dave homepage features Throwline, PixelForge and Rehearsal Capture with screenshots and production uses. The home navigation directs visitors to the showcase, while the existing M/E demo link remains available.
-- Throwline Stage 3D uses a cooler light and dark workspace palette, with clearer active controls and a distinct measurement HUD.
+- Throwline Stage 3D uses a cooler light and dark workspace palette, with more room for the scene on wide screens, clearer active controls and a distinct measurement HUD.
 
 ## December 3, 2026. AV by Dave homepage rebuild
 
