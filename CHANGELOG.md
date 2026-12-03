@@ -1,5 +1,9 @@
 # Changelog
 
+## December 3, 2026. Homepage buttons respond to clicks and taps
+
+- Inactive reader panels stay searchable while clicks and taps reach the visible panel, including both homepage hero buttons.
+
 ## November 30, 2026. Field Kit tear-test note
 
 - The download page says what the tear-test page shows: moving bars, a frame counter and a refresh-rate readout on any screen. The $12 price, Payment Link and download check are unchanged.
