@@ -28,8 +28,8 @@ body { background: var(--ground); color: var(--ink); font: 16px/1.45 "DM Sans", 
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 3px solid #8d79f4; outline-offset: 3px; }
 button { font: inherit; cursor: pointer; }
-.skip { position: fixed; inset: 8px auto auto 12px; z-index: 5; padding: 12px; background: var(--header); transform: translateY(-160%); }
-.skip:focus { transform: none; }
+.hp-skip { position: fixed; inset: 8px auto auto 12px; z-index: 5; padding: 12px; background: var(--header); transform: translateY(-160%); }
+.hp-skip:focus { transform: none; }
 .site { height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr); }
 .masthead {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
