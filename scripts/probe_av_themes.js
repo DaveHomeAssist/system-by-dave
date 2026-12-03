@@ -492,7 +492,7 @@ async function main() {
         // Gaffer and Call Sheet; every other tool keeps Stage Slate and Warm Paper.
         const avByDaveConsole = (target.themeId || target.id) === 'av-suite';
         const expectedBg = throwlineStandalone
-          ? '#f4f1ea'
+          ? '#e9eef4'
           : avByDaveConsole
             ? (preference === 'dark' ? '#0f0f0e' : '#f3f2ec')
             : (preference === 'dark' ? '#0c1016' : '#eee8df');
