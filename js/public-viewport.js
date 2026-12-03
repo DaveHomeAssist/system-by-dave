@@ -8,10 +8,15 @@
   var header = document.querySelector('.sbd-site-header, .site-header');
   var shell = document.createElement('div');
   shell.className = 'public-shell';
+  var sectionLabel = site === 'profile' ? 'Profile sections' : 'Page sections';
+  var sectionNav = document.createElement('nav');
+  sectionNav.className = 'public-section-nav';
+  sectionNav.setAttribute('aria-label', sectionLabel);
   var tabs = document.createElement('div');
   tabs.className = 'public-tabs';
   tabs.setAttribute('role', 'tablist');
-  tabs.setAttribute('aria-label', site === 'profile' ? 'Profile sections' : 'Page sections');
+  tabs.setAttribute('aria-label', sectionLabel);
+  sectionNav.appendChild(tabs);
   var stage = document.createElement('main');
   stage.className = 'public-stage';
   stage.id = 'public-content';
@@ -60,7 +65,7 @@
     });
     return { panel: panel, button: button, frame: frame, pages: pages, page: 0, count: 1 };
   });
-  shell.append(header, tabs, stage, pager);
+  shell.append(header, sectionNav, stage, pager);
   document.body.appendChild(shell);
   // Empty legacy wrappers must not participate in layout after enhancement.
   Array.from(document.body.children).forEach(function (node) {

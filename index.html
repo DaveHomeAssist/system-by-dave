@@ -7,25 +7,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>System by Dave | Independent Software Studio</title>
+<title>System by Dave | Dave Robertson, Live Production and Software</title>
 <meta name="robots" content="index,follow">
-<meta name="twitter:title" content="System by Dave | Independent Software Studio">
-<meta name="twitter:description" content="An independent software studio by Dave Robertson. Explore tools for live production, prompt writing, Notion workspaces, and everyday projects.">
+<meta name="twitter:title" content="System by Dave | Dave Robertson, Live Production and Software">
+<meta name="twitter:description" content="Dave Robertson is a Philadelphia-area video engineer and software builder. Explore tools for projection, cues, and live production.">
 <meta name="twitter:image" content="https://systembydave.com/img/card-cover-banner-wide.png">
-<meta name="description" content="An independent software studio by Dave Robertson. Explore tools for live production, prompt writing, Notion workspaces, and everyday projects.">
+<meta name="description" content="Dave Robertson is a Philadelphia-area video engineer and software builder. Explore tools for projection, cues, and live production.">
 <link rel="canonical" href="https://systembydave.com/">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#f6f2e9">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="System by Dave">
-<meta property="og:title" content="System by Dave | Independent Software Studio">
-<meta property="og:description" content="An independent software studio by Dave Robertson. Explore tools for live production, prompt writing, Notion workspaces, and everyday projects.">
+<meta property="og:title" content="System by Dave | Dave Robertson, Live Production and Software">
+<meta property="og:description" content="Dave Robertson is a Philadelphia-area video engineer and software builder. Explore tools for projection, cues, and live production.">
 <meta property="og:url" content="https://systembydave.com/">
 <meta property="og:image" content="https://systembydave.com/img/card-cover-banner-wide.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/fonts.css">
 <script src="js/sbd-clean-index-url.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"System by Dave","url":"https://systembydave.com/","description":"An independent software studio by Dave Robertson. Explore tools for live production, prompt writing, Notion workspaces, and everyday projects.","publisher":{"@type":"Person","name":"Dave Robertson"},"sameAs":["https://github.com/DaveHomeAssist/system-by-dave","https://promptlab.tools"]}
+{"@context":"https://schema.org","@type":"WebSite","name":"System by Dave","url":"https://systembydave.com/","description":"Dave Robertson is a Philadelphia-area video engineer and software builder. Explore tools for projection, cues, and live production.","publisher":{"@type":"Person","name":"Dave Robertson","url":"https://systembydave.com/profile/"},"sameAs":["https://github.com/DaveHomeAssist/system-by-dave","https://promptlab.tools"]}
 </script>
 <link rel="stylesheet" href="css/sbd-public-nav.css">
 <link rel="stylesheet" href="css/style.css">
@@ -33,30 +33,94 @@
 <script src="js/public-theme.js"></script>
 <script src="js/public-viewport.js" defer></script>
 <style>
-  .studio-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 5vw, 72px); padding-block: clamp(16px, 7dvh, 72px); }
-  .studio-hero #hero-title { margin: 8px 0 16px; font-size: clamp(38px, 5.6vw, 82px); line-height: .99; letter-spacing: -.04em; }
-  #hero-title .muted { display: block; color: var(--reader-muted); }
-  .studio-hero img { display: block; width: 100%; height: auto; border: 1px solid var(--reader-line); border-radius: var(--studio-radius); }
-  .studio-hero figcaption { margin-top: 6px; color: var(--reader-muted); font-size: .83rem; }
-  .studio-card--av { border-top: 3px solid var(--green); }
-  .studio-card--prompt { border-top: 3px solid var(--blue); }
-  .studio-card--notion { border-top: 3px solid var(--red); }
+  html.studio {
+    --reader-bg: #f6f2e9;
+    --reader-surface: #fdfaf3;
+    --reader-ink: #232821;
+    --reader-muted: #505950;
+    --reader-line: #cbc8bd;
+    --reader-accent: #315b4a;
+    --portfolio-photo-bg: #c8c3b5;
+  }
+  html.studio[data-theme="dark"] {
+    --reader-bg: #181d1a;
+    --reader-surface: #222922;
+    --reader-ink: #f6f2e9;
+    --reader-muted: #bac1b7;
+    --reader-line: #454d44;
+    --reader-accent: #abd3be;
+    --portfolio-photo-bg: #303b33;
+  }
+  .studio .public-shell .sbd-site-header__inner { max-width: 1280px; }
+  .studio .sbd-site-links a { font: 650 14px/1.2 var(--studio-body); letter-spacing: normal; text-transform: none; }
+  .studio-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 5.5vw, 92px);
+    padding-block: clamp(12px, 5.6dvh, 65px);
+  }
+  .studio-hero .studio-kicker { margin: 0; }
+  .studio-hero #hero-title {
+    margin: .14em 0 .23em;
+    font-size: clamp(40px, 5.25vw, 78px);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.036em;
+    word-spacing: .095em;
+  }
+  .studio-hero #hero-title span { display: block; color: var(--reader-accent); }
+  .studio-hero .studio-lead { max-width: 35ch; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.48; }
+  .studio-portrait { margin: 0; }
+  .studio-portrait img {
+    display: block;
+    width: 100%;
+    height: min(51dvh, 490px);
+    object-fit: cover;
+    object-position: 50% 38%;
+    border: 1px solid var(--reader-line);
+    border-radius: 10px;
+    background: var(--portfolio-photo-bg);
+  }
+  .studio-portrait figcaption { margin-top: 8px; color: var(--reader-muted); font-size: .81rem; }
+  .studio .studio-button { border-radius: 8px; font-weight: 700; }
+  .studio-work-intro { margin: 0; max-width: 58ch; }
+  .studio-card h3 { margin: 0; }
+  .studio-card h3 a { color: var(--reader-ink); }
   .studio-card .studio-button { margin-top: 8px; }
-  .studio-card h3 a { color: inherit; }
-  .studio-notes { display: grid; gap: 12px; margin-top: 16px; }
-  @media (max-width: 680px), (max-height: 500px) {
+  .studio-card .studio-kicker { margin: 0 0 6px; }
+  .studio-card .studio-work-image { max-height: 185px; border: 1px solid var(--reader-line); border-radius: 6px; }
+  .studio-work-grid .studio-card { border-radius: 10px; }
+  .studio-about-copy { max-width: 66ch; }
+  @media (max-width: 850px) {
+    .studio-hero #hero-title { font-size: clamp(36px, 6.1vw, 58px); }
+  }
+  @media (max-width: 680px) {
+    .studio .sbd-site-links a { font-size: 13px; }
     .studio-hero { display: block; padding-block: 0; }
-    .studio-hero #hero-title { font-size: clamp(32px, 8vw, 48px); }
+    .studio-hero #hero-title { font-size: clamp(36px, 10vw, 55px); }
+    .studio-portrait img { height: min(34dvh, 248px); object-position: 50% 36%; }
+    .studio-work-grid .studio-card { break-inside: avoid-column; }
   }
-  @media (max-width: 680px) and (min-height: 501px) {
-    .studio-hero img { max-height: min(29dvh, 220px); object-fit: contain; background: #101820; }
+  @media (max-height: 580px) {
+    .studio-hero { padding-block: 0; }
+    .studio-hero #hero-title { font-size: clamp(28px, 4.5vw, 46px); }
+    .studio-portrait img { height: min(33dvh, 180px); }
   }
-  @media (max-height: 500px) {
-    .studio-hero #hero-title { font-size: 23px; margin-block: 4px; }
-    .studio-hero .studio-actions { margin-block: 5px; }
-    .studio-hero img { width: auto; }
+  @media (max-height: 470px) {
+    .studio-hero { display: block; }
+    .studio-hero #hero-title { font-size: 27px; }
+    .studio-hero .studio-actions { margin-block: 6px; }
+    .studio-hero .studio-portrait { display: none; }
+    .studio-work-grid .studio-card { break-inside: auto; }
+    .studio-work-grid .studio-work-image { display: none; }
   }
-  @media (max-height: 340px) { .studio-hero figure { display: none; } }
+  @media (max-height: 340px) {
+    .studio-hero .studio-kicker { display: none; }
+    .studio-hero #hero-title { margin: 0; font-size: 19px; line-height: 1.04; word-spacing: normal; }
+    .studio-hero #hero-title span { display: inline; }
+    .studio-hero .studio-lead { font-size: .9rem; line-height: 1.35; }
+  }
 </style>
 </head>
 <body data-public-site="system">
@@ -80,17 +144,17 @@
   <section class="studio-panel" data-public-panel="Studio" id="main-content" tabindex="-1" aria-labelledby="hero-title">
     <div class="studio-content studio-hero">
       <div>
-        <p class="studio-kicker">Independent software studio</p>
-        <h1 id="hero-title">Tools for work <span class="muted">and play.</span></h1>
-        <p class="studio-lead">Dave Robertson builds software for live production, better prompts, and organized workspaces. The studio also makes apps, games, and trackers for life outside the booth.</p>
+        <p class="studio-kicker">Dave Robertson</p>
+        <h1 id="hero-title">I work live shows. <span class="muted">I build software.</span></h1>
+        <p class="studio-lead">I’m a video engineer in the Philadelphia region. I build browser tools to plan projection, run cues, and solve problems on a show.</p>
         <div class="studio-actions">
           <a class="studio-button studio-button--primary" href="/tools.html" data-track-cta="home:browse-tools">Explore the tools</a>
           <a class="studio-button" href="https://avbydave.com/" rel="noopener noreferrer" data-track-cta="home:browse-av-tools">Visit AV by Dave</a>
         </div>
       </div>
-      <figure>
-        <img src="img/av-by-dave-console.webp" alt="The AV by Dave console shows an equipment library and a 3D preview of a camera head." width="1600" height="1000" fetchpriority="high">
-        <figcaption>Equipment Lab in the AV by Dave console</figcaption>
+      <figure class="studio-portrait">
+        <img src="profile/assets/dave-portrait.jpg" alt="Dave Robertson wearing a production headset at the VMAs red carpet" width="760" height="1013" fetchpriority="high">
+        <figcaption>On comms at the VMAs red carpet</figcaption>
       </figure>
     </div>
   </section>
@@ -119,37 +183,45 @@
       </div>
     </div>
   </section>
-  <section class="studio-panel" data-public-panel="What’s new" id="featured" aria-labelledby="featured-title">
+  <section class="studio-panel" data-public-panel="Try the tools" id="featured" aria-labelledby="featured-title">
     <div class="studio-content">
-      <h2 id="featured-title">What’s new</h2>
-      <div class="studio-grid">
-        <a class="studio-card studio-card--av" href="https://avbydave.com/rehearsal-capture/" rel="noopener noreferrer">
-          <time datetime="2026-11">November 2026</time>
-          <h3>Rehearsal Capture review</h3>
-          <p>Review recorded runs alongside the cue timeline in the browser.</p>
-        </a>
-        <a class="studio-card studio-card--notion" href="/agents.html">
-          <time datetime="2026-11">November 2026</time>
-          <h3>Illustrated Notion Agents catalog</h3>
-          <p>Browse the agents for inbox triage, briefings, formatting, and prompt management.</p>
-        </a>
-        <a class="studio-card studio-card--prompt" href="https://avbydave.com/" rel="noopener noreferrer">
-          <time datetime="2026-11">November 2026</time>
-          <h3>AV by Dave has its own home</h3>
-          <p>Find the console, specialist tools, and the engineering blog in one place.</p>
-        </a>
+      <h2 id="featured-title">Try the tools</h2>
+      <p class="studio-lead studio-work-intro">Start with a job you can do in the browser.</p>
+      <div class="studio-grid studio-work-grid">
+        <article class="studio-card">
+          <img class="studio-work-image" src="img/rehearsal-review-example.webp" alt="" width="1440" height="900" loading="lazy">
+          <p class="studio-kicker">Rehearsal Capture</p>
+          <h3>Find the cue that needs a note</h3>
+          <p>Open a two-cue sample, compare frames, and mark what needs to change.</p>
+          <a class="studio-button" href="https://avbydave.com/#console" rel="noopener noreferrer">Try the rehearsal sample</a>
+        </article>
+        <article class="studio-card">
+          <img class="studio-work-image" src="img/throwline.webp" alt="" width="1600" height="1061" loading="lazy">
+          <p class="studio-kicker">Throwline</p>
+          <h3>Check the lens before load-in</h3>
+          <p>Set the screen size and throw distance, then check which lenses fit.</p>
+          <a class="studio-button" href="https://avbydave.com/ProjectorThrow/" rel="noopener noreferrer">Open Throwline</a>
+        </article>
+        <article class="studio-card">
+          <img class="studio-work-image" src="img/prompt-lab.webp" alt="" width="1600" height="1000" loading="lazy">
+          <p class="studio-kicker">Prompt Lab</p>
+          <h3>Compare two prompt rewrites</h3>
+          <p>Run the same sample in Expanded and Rebuilt to see what each changes.</p>
+          <a class="studio-button" href="https://promptlab.tools/#demo" rel="noopener noreferrer">Try the prompt demo</a>
+        </article>
       </div>
     </div>
   </section>
   <section class="studio-panel" data-public-panel="About" id="about" aria-labelledby="proof-title">
     <div class="studio-content">
-      <h2 id="proof-title">About the studio</h2>
-      <div class="studio-notes">
-        <p class="studio-lead" id="approach-title">System by Dave is the independent software studio of Dave Robertson, a live-event and broadcast technologist. The studio’s production tools come from jobs operators need to do on real shows.</p>
-        <p class="studio-lead">The AV by Dave console brings 19 tools into a shared workspace. Tools that support offline use save work in the browser.</p>
+      <h2 id="proof-title">About Dave</h2>
+      <div class="studio-about-copy">
+        <p class="studio-lead" id="approach-title">I work across video engineering, cameras, projection, and show control. I’m based in Oaklyn, New Jersey, and work throughout the Philadelphia region.</p>
+        <p class="studio-lead">The AV by Dave console brings 19 tools into a shared workspace. I also make Prompt Lab, Notion tools, and smaller projects you can find in the directory.</p>
       </div>
       <div class="studio-actions">
         <a class="studio-button" href="/profile/">About Dave</a>
+        <a class="studio-button" href="/resume/av/">AV résumé</a>
         <a class="studio-button" href="/project-registry.html">Project registry</a>
         <a class="studio-button" href="/privacy-policy.html">Privacy</a>
         <a class="studio-button" href="https://github.com/DaveHomeAssist" rel="noopener noreferrer">GitHub</a>

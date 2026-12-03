@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,7 +12,7 @@
 <!-- Published as the avbydave.com home page; this source path is its noindex alias (scripts/domain-sites.json). -->
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://avbydave.com/">
-<meta name="theme-color" content="#0f0f0e" id="themeColor">
+<meta name="theme-color" content="#f3f2ec" id="themeColor">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AV by Dave">
@@ -71,7 +71,7 @@
 <nav class="avd-tabs hp-tabs" aria-label="Homepage sections">
 <a class="avd-tab" href="#overview">Overview</a>
 <a class="avd-tab" href="#tools">Tools</a>
-<a class="avd-tab" href="#console">Console</a>
+<a class="avd-tab" href="#console">Try a sample</a>
 <a class="avd-tab" href="#brief">Brief</a>
 </nav>
 </div>
@@ -79,13 +79,12 @@
 
 <section class="hp-panel hp-split" id="overview" aria-labelledby="overview-title">
 <div class="hp-col">
-<span class="avd-tape avd-tape--xl hp-tape">Live event video</span>
-<h1 class="hp-h1" id="overview-title" tabindex="-1">Bring in an operator who can step into the room and move the show forward.</h1>
-<p class="hp-lead">Live event AV support, projection planning, show systems, and practical handoff for production teams.</p>
+<h1 class="hp-h1" id="overview-title" tabindex="-1">Live video and show systems.</h1>
+<p class="hp-lead">I’m Dave Robertson, a Philadelphia-area video engineer. I work with production crews on cameras, signal, projection, and show control.</p>
 <div class="hp-actions">
-<a class="avd-btn" href="../av/">Open the console<svg class="avd-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+<a class="avd-btn avd-btn--primary" href="#brief">Send a show brief<svg class="avd-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+<a class="avd-btn" href="../av/">Open the console</a>
 <a class="avd-btn avd-btn--quiet" href="#tools">See the tools</a>
-<a class="avd-btn avd-btn--quiet" href="https://avbydave.com/blog/">Read the blog</a>
 </div>
 </div>
 <section class="avd-panel hp-fit" aria-labelledby="fit-title">
@@ -142,18 +141,37 @@
 </div>
 </section>
 
-<section class="hp-panel hp-split hp-split--even hp-console-demo" id="console" aria-labelledby="console-title">
-<div class="hp-col hp-col--tight">
-<h2 class="hp-h2" id="console-title" tabindex="-1">AV by Dave console</h2>
-<p class="hp-body">Arrange panels from 19 browser tools in one workspace.</p>
+<section class="hp-panel hp-console-demo" id="console" aria-labelledby="console-title" tabindex="0">
+<div class="hp-tools__head">
+<div>
+<h2 class="hp-h2" id="console-title" tabindex="-1">Try the tools</h2>
+<p class="hp-body">The AV by Dave console brings 19 browser tools into one workspace.</p>
+</div>
 <a class="avd-btn" href="../av/">Open the console<svg class="avd-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
 </div>
+<article class="avd-panel hp-example" aria-labelledby="rehearsal-example-title">
+<div class="hp-example__copy">
+<h3 id="rehearsal-example-title">Mark a cue for revision</h3>
+<p>Load a simulated lighting run in Rehearsal Capture, compare the before and after frames, and mark Cue 22 for revision.</p>
+<ol>
+<li>Download the sample rehearsal and open Rehearsal Capture.</li>
+<li>Choose <strong>Open archive</strong> and select the ZIP.</li>
+<li>Select Cue 22, flag it for revision, and add a note.</li>
+</ol>
+<div class="hp-example__actions">
+<a class="avd-btn avd-btn--primary" href="../av-home/rehearsal-example.zip" download>Download sample ZIP</a>
+<a class="avd-btn" href="../rehearsal-capture/">Open Rehearsal Capture</a>
+</div>
+</div>
 <figure class="hp-demo">
-<video id="consoleDemo" controls playsinline preload="none" poster="../img/av-by-dave-console.webp" src="../av-home/console-demo.mp4" aria-label="Console walkthrough" aria-describedby="console-demo-caption">
-<a href="../av-home/console-demo.mp4">Download the console walkthrough</a>
-</video>
-<figcaption id="console-demo-caption">Open AV Video, then use Inspector options to put Lighting Fixtures beside Signal Flow.</figcaption>
+<img src="../img/rehearsal-review-example.webp" width="1440" height="900" alt="Rehearsal Capture displays two frames from sample Cue 22 beside the cue list and a revision note." loading="lazy">
+<figcaption>Cue 22, marked for revision in the sample run.</figcaption>
 </figure>
+</article>
+<div class="hp-example-links" aria-label="More AV examples">
+<a href="../ProjectorThrow/"><strong>Check a projection setup</strong><span>Enter a screen size and throw distance in Throwline.</span></a>
+<a href="https://systembydave.com/demos/frame-sync.html" rel="noopener noreferrer"><strong>Trace a frame of delay</strong><span>Use the frame sync model to see how a camera signal lines up with the show clock.</span></a>
+</div>
 <details class="hp-console-departments">
 <summary>Browse departments</summary>
 <ul class="hp-depts" aria-label="Console departments">

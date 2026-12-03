@@ -34,7 +34,10 @@ redirect there, with a canonical link and a meta refresh, to
 
 The home page's Tools section groups direct links by the job they help with
 and links to the existing AV directory for more tools. Descriptions remain
-visible at phone widths. The Brief section has one primary email action,
+visible at phone widths. The `#console` section offers a simulated two-cue
+rehearsal ZIP with instructions for comparing frames and marking a cue for
+revision, plus direct links to projection and frame-sync tools. The Brief
+section has one primary email action,
 which appears in the bottom bar on phones. The inline link opens the prefilled
 draft when JavaScript is unavailable.
 

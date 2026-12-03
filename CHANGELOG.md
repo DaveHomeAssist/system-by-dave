@@ -1,5 +1,11 @@
 # Changelog
 
+## December 3, 2026. Production portfolio and guided tool sample
+
+- The studio introduces Dave and his production work, with a field photo and direct links to try the products. The profile opens with production experience, résumé, and contact actions.
+- The AV by Dave homepage leads with production inquiries. In the existing console section, a two-cue Rehearsal Capture sample lets visitors compare frames and mark a cue for revision. The section also links to projection and frame-sync tools.
+- The public reader announces one main landmark and identifies the section navigation for screen readers.
+
 ## December 3, 2026. Homepage buttons respond to clicks and taps
 
 - Inactive reader panels stay searchable while clicks and taps reach the visible panel, including both homepage hero buttons.

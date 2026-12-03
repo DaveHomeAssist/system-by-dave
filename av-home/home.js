@@ -17,8 +17,9 @@
     try { value = window.localStorage.getItem(THEME_KEY); } catch (_) { /* storage blocked: the choice lasts this visit */ }
     /* The console also offers White and Black; here they read as light and dark. */
     if (value === 'light' || value === 'white') return 'light';
+    if (value === 'dark' || value === 'black') return 'dark';
     if (value === 'system') return 'system';
-    return 'dark';
+    return 'light';
   }
 
   var mode = savedMode();
@@ -49,7 +50,6 @@
     var toggle = document.getElementById('themeToggle');
     var briefBar = document.getElementById('briefActionBar');
     var briefSend = document.getElementById('briefSend');
-    var consoleDemo = document.getElementById('consoleDemo');
 
     if (briefBar && briefSend) {
       var dockedBrief = briefSend.cloneNode(true);
@@ -61,7 +61,6 @@
     }
 
     function showTab(id, moveFocus) {
-      if (id !== 'console' && consoleDemo) consoleDemo.pause();
       root.setAttribute('data-hp-tab', id);
       links.forEach(function (link) {
         if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');

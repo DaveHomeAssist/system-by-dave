@@ -12,7 +12,7 @@
 .hp-skip { position: absolute; left: var(--space-4); top: var(--space-2); z-index: 5; transform: translateY(-300%); display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); border-radius: var(--radius-md); background: var(--tape); color: var(--on-tape); font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 .hp-skip:focus { transform: none; outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-.hp-shell a:focus-visible, .hp-shell button:focus-visible, .hp-tool-groups:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.hp-shell a:focus-visible, .hp-shell button:focus-visible, .hp-tool-groups:focus-visible, .hp-console-demo:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 /* Headings and the main region take focus only as a landing point after a jump; they are not controls. */
 .hp-main:focus, .hp-h1:focus, .hp-h2:focus { outline: none; }
 .hp-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -38,10 +38,9 @@ html.avd-locked[data-hp-tab="console"] #console,
 html.avd-locked[data-hp-tab="brief"] #brief { display: grid; }
 
 .hp-split { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; }
-.hp-split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 .hp-col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); min-width: 0; }
 .hp-col--tight { gap: var(--space-4); }
-.hp-h1 { margin: 0; max-width: 19em; font-family: var(--font-sans); font-size: clamp(28px, min(3.1vw, 5.6vh), 48px); line-height: 1.09; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+.hp-h1 { margin: 0; max-width: 12ch; font-family: var(--font-sans); font-size: clamp(38px, min(5.7vw, 8vh), 80px); line-height: .99; font-weight: 700; letter-spacing: -0.055em; text-wrap: balance; }
 .hp-h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; }
 .hp-lead { margin: 0; max-width: 34em; font-size: 18px; line-height: 28px; color: var(--ink-muted); }
 .hp-body { margin: 0; max-width: 34em; font-size: 16px; line-height: 24px; color: var(--ink-muted); }
@@ -86,11 +85,29 @@ html.avd-locked[data-hp-tab="brief"] #brief { display: grid; }
 .hp-tool-list strong { font-size: 16px; line-height: 22px; font-weight: 650; }
 .hp-tool-list span { font-size: 14px; line-height: 20px; color: var(--ink-muted); max-width: 38ch; }
 
-/* Console */
-.hp-console-demo { align-content: start; overflow-y: auto; overscroll-behavior: contain; }
+/* Guided example and links to live tools. */
+.hp-console-demo { align-content: start; grid-auto-rows: max-content; gap: var(--space-4); overflow: auto; overscroll-behavior: contain; }
+.hp-example {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr);
+  gap: var(--space-5);
+  align-items: center;
+  height: auto;
+  padding: var(--space-5);
+}
+.hp-example__copy { display: grid; gap: var(--space-3); min-width: 0; }
+.hp-example__copy h3 { margin: 0; color: var(--ink); font-size: 24px; line-height: 1.15; letter-spacing: -.02em; }
+.hp-example__copy p, .hp-example__copy ol { margin: 0; max-width: 46ch; color: var(--ink-muted); line-height: 1.5; }
+.hp-example__copy ol { padding-inline-start: 1.25em; }
+.hp-example__copy li + li { margin-top: var(--space-1); }
+.hp-example__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .hp-demo { margin: 0; min-width: 0; }
-.hp-demo video { display: block; width: 100%; max-height: 54dvh; aspect-ratio: 8 / 5; background: var(--surface); border-radius: var(--radius-md); }
+.hp-demo img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: var(--radius-md); }
 .hp-demo figcaption { margin-top: var(--space-2); color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+.hp-example-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.hp-example-links a { display: grid; align-content: center; gap: var(--space-1); min-height: var(--control-md); padding: var(--space-3); border: 1px solid var(--hairline); border-radius: var(--radius-md); color: var(--ink); text-decoration: none; }
+.hp-example-links a:hover { background: var(--surface-raised); }
+.hp-example-links span { color: var(--ink-muted); font-size: 14px; line-height: 20px; }
 .hp-console-departments { grid-column: 1 / -1; }
 .hp-console-departments summary { min-height: var(--control-md); padding-block: var(--space-3); cursor: pointer; }
 .hp-depts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(224px, 1fr)); gap: var(--space-2); min-width: 0; }
@@ -113,9 +130,8 @@ html.avd-locked[data-hp-tab="brief"] .hp-shell .avd-site-header__action { displa
 .hp-footer__links { display: flex; gap: var(--space-4); }
 .hp-footer .hp-link { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 0; }
 
-/* The long tape strip steps down before it can crowd the headline. */
+/* Compact desktop and landscape layouts. */
 @media (max-width: 1180px), (max-height: 760px) {
-  .hp-tape { --tear: 6px; padding: 8px calc(var(--tear) + 18px); font-size: 20px; line-height: 24px; letter-spacing: 0.06em; }
   .hp-col { gap: var(--space-4); }
   .hp-fit__list li { padding: var(--space-2) 0; }
 }
@@ -146,8 +162,9 @@ html.avd-locked[data-hp-tab="brief"] .hp-shell .avd-site-header__action { displa
   .hp-wide-only, .hp-fit .avd-panel__head, .hp-panel-foot { display: none; }
   .hp-brief-action-ready :is(.hp-brief__send, #briefEmailNote) { display: none; }
   .hp-brief-action-ready[data-hp-tab="brief"] .hp-shell .hp-brief-bar { display: block; padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
-  .hp-split, .hp-split--even { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: var(--space-4); }
+  .hp-split { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: var(--space-4); }
   .hp-fit, .hp-lines { align-self: start; }
+  .hp-h1 { font-size: clamp(38px, 10vw, 57px); }
   .hp-h2 { font-size: 24px; line-height: 30px; }
   .hp-lead { font-size: 16px; line-height: 24px; }
   .hp-fit__list li { border-bottom: 0; padding: var(--space-1) 0; }
@@ -162,7 +179,8 @@ html.avd-locked[data-hp-tab="brief"] .hp-shell .avd-site-header__action { displa
   html.avd-locked:not([data-hp-tab="brief"]) .hp-footer { display: none; }
 }
 @media (max-width: 860px) {
-  .hp-tool-groups { grid-template-columns: minmax(0, 1fr); }
+  .hp-tool-groups, .hp-example, .hp-example-links { grid-template-columns: minmax(0, 1fr); }
+  .hp-example { padding: var(--space-4); }
 }
 @media (max-width: 420px) {
   .hp-tabs { gap: 0; justify-content: space-between; }
@@ -171,8 +189,7 @@ html.avd-locked[data-hp-tab="brief"] .hp-shell .avd-site-header__action { displa
 }
 @media (max-width: 350px) {
   .hp-shell .avd-wordmark { width: 126px; height: 20px; }
-  .hp-tape { --tear: 4px; padding: 6px calc(var(--tear) + 12px); font-size: 16px; line-height: 20px; }
-  .hp-h1 { font-size: 24px; }
+  .hp-h1 { font-size: 32px; }
   .hp-lead, .hp-body { font-size: 14px; line-height: 20px; }
   .hp-actions .avd-btn--quiet { display: none; }
   .hp-tabs .avd-tab { padding: 0 var(--space-1); font-size: 11px; letter-spacing: 0.02em; }
@@ -200,7 +217,7 @@ html.avd-locked[data-hp-tab="brief"] .hp-shell .avd-site-header__action { displa
   html.avd-locked .hp-brief > div { padding: var(--space-2) 0; }
 }
 @media (min-width: 721px) and (max-height: 460px) {
-  html.avd-locked .hp-tape, html.avd-locked .hp-brief, html.avd-locked #console .hp-body, html.avd-locked .hp-wide-only { display: none; }
+  html.avd-locked .hp-brief, html.avd-locked #console .hp-body, html.avd-locked .hp-wide-only { display: none; }
   html.avd-locked .hp-h1 { font-size: 24px; max-width: none; }
   html.avd-locked .hp-h2 { font-size: 20px; line-height: 26px; }
   html.avd-locked .hp-depts a { min-height: 44px; }
