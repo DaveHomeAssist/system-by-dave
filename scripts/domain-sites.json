@@ -132,7 +132,8 @@
         "js/sbd-events.js",
         "js/sbd-checkout.js",
         "js/sbd-launch-config.js",
-        "fonts/dm-sans.woff2"
+        "fonts/dm-sans.woff2",
+        "js/vendor/gsap.min.js"
       ],
       "robotsDisallow": [
         "/404.html",

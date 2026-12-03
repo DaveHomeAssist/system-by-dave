@@ -1,5 +1,9 @@
 # Changelog
 
+## December 3, 2026. AV by Dave homepage rebuild
+
+- The AV by Dave homepage opens with a rendered BirdDog P240 equipment film and motion that respects the viewer’s reduced motion setting. The new layout gives production inquiries, AV tools, and the console walkthrough their own views. A separate M/E demo lets visitors preset two simulated sources and cut them to Program.
+
 ## December 3, 2026. Production portfolio and guided tool sample
 
 - The studio introduces Dave and his production work, with a field photo and direct links to try the products. The profile opens with production experience, résumé, and contact actions.
