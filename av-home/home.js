@@ -10,25 +10,26 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const themeKey = 'av-theme-mode.v1';
-  let mode = 'light';
+  let mode = 'white';
   let active;
   let timeline;
   let filmPaused = false;
 
   try {
     const saved = localStorage.getItem(themeKey);
-    if (['light', 'dark', 'system'].includes(saved)) mode = saved;
+    if (['light', 'dark', 'white', 'black', 'system'].includes(saved)) mode = saved;
   } catch {
     // The toggle still works for this visit when storage is unavailable.
   }
 
   function applyTheme() {
-    const dark = mode === 'dark' || (mode === 'system' && systemDark.matches);
+    const dark = ['dark', 'black'].includes(mode) || (mode === 'system' && systemDark.matches);
+    root.dataset.avTheme = mode;
     root.dataset.theme = dark ? 'dark' : 'light';
     theme.textContent = dark ? 'Light' : 'Dark';
     theme.setAttribute('aria-pressed', String(dark));
     theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    document.querySelector('#themeColor').content = dark ? '#16172a' : '#edf0fb';
+    document.querySelector('#themeColor').content = getComputedStyle(root).getPropertyValue('--av-surface').trim();
   }
 
   function updateFilm() {
@@ -128,7 +129,7 @@
   });
 
   theme.addEventListener('click', () => {
-    mode = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    mode = root.dataset.theme === 'dark' ? 'white' : 'black';
     try { localStorage.setItem(themeKey, mode); } catch {}
     applyTheme();
   });

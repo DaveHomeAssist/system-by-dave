@@ -1,32 +1,20 @@
-@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
 @font-face { font-family: Archivo; src: url("../css/avd/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 :root {
-  color-scheme: light;
-  --ground: #edf0fb;
-  --ink: #15172b;
-  --quiet: #464a67;
-  --line: #babfd6;
-  --action: #30236b;
-  --on-action: #fff;
-  --header: #f5f6ff;
+  --ground: var(--av-bg);
+  --ink: var(--av-text);
+  --quiet: var(--av-text-2);
+  --line: var(--av-line);
+  --action: var(--av-brand);
+  --on-action: var(--av-brand-ink);
+  --header: var(--av-surface);
   --edge: clamp(18px, 5vw, 100px);
-  --headline: Archivo, "DM Sans", system-ui, sans-serif;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ground: #16172a;
-  --ink: #f5f4ff;
-  --quiet: #bbbdda;
-  --line: #4d5072;
-  --action: #d3c5ff;
-  --on-action: #1e1738;
-  --header: #1b1c31;
+  --headline: Archivo, var(--av-font-ui);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
-body { background: var(--ground); color: var(--ink); font: 16px/1.45 "DM Sans", system-ui, sans-serif; }
+body { background: var(--ground); color: var(--ink); font: 16px/1.45 var(--av-font-ui); }
 a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 3px solid #8d79f4; outline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--av-focus); outline-offset: 3px; }
 button { font: inherit; cursor: pointer; }
 .hp-skip { position: fixed; inset: 8px auto auto 12px; z-index: 5; padding: 12px; background: var(--header); transform: translateY(-160%); }
 .hp-skip:focus { transform: none; }
@@ -56,6 +44,7 @@ main[data-section="brief"] #brief { display: grid; }
 .hero-copy .eyebrow, .hero-copy .lede { color: #c6cce6; }
 .hero-copy .primary { background: #c5b6ff; color: #1c1634; }
 .hero-copy .secondary { border-color: #7b82a6; }
+:is(.hero, .switcher-section) :focus-visible { outline-color: #c5b6ff; }
 .eyebrow { margin: 0 0 18px; color: var(--quiet); font-size: 13px; font-weight: 750; }
 .eyebrow span { display: block; font-weight: 480; margin-top: 3px; }
 h1, h2 { margin: 0; font: 800 clamp(46px, 5.75vw, 116px)/.93 var(--headline); letter-spacing: -.058em; }
