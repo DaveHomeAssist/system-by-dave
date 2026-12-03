@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Throwline Stage 3D is an offline-capable spatial workspace for projector placement, throw geometry, field verification, room planning, and model export.">
-<meta name="theme-color" id="themeColor" content="#f4f1ea">
+<meta name="theme-color" id="themeColor" content="#e9eef4">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="canonical" href="https://avbydave.com/ProjectorThrow/Stage3D.html">
@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://systembydave.com/img/throwline-og.jpg">
 <meta name="twitter:image:alt" content="Two large-venue projectors casting measured light cones across a 3D stage toward a projection screen">
 <title>Throwline Stage 3D · Spatial workspace</title>
-<script>(()=>{try{if(localStorage.getItem('throwline:theme:v1')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('themeColor').content='#15181d';}}catch{}})();</script>
+<script>(()=>{try{if(localStorage.getItem('throwline:theme:v1')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('themeColor').content='#101822';}}catch{}})();</script>
 <!-- Inside an AV Suite console panel (?sbdEmbed=panel) the page marks itself embedded; its header is the tool's own workspace navigation. -->
 <script>if(window.parent!==window&&new URLSearchParams(window.location.search).get("sbdEmbed")==="panel")document.documentElement.setAttribute("data-sbd-embed","panel");</script>
 <!-- THROWLINE_CATALOG_START -->
@@ -48,24 +48,24 @@
 <style>
 :root{
   color-scheme:light;
-  --deck:#f4f1ea;--case:#fbfaf7;--case-hi:#ece7dd;--line:#b9b1a5;--line-lo:#d9d2c7;
-  --chalk:#1c2026;--dim:#4c535d;--dimmer:#666e79;
-  --hazard:#8a6400;--hazard-lo:rgba(138,100,0,.11);--hazard-mid:rgba(138,100,0,.32);
+  --deck:#e9eef4;--case:#f8fafd;--case-hi:#e6edf5;--line:#aab9c9;--line-lo:#d1dce7;
+  --chalk:#1c2026;--dim:#4c535d;--dimmer:#596674;
+  --hazard:#725000;--hazard-lo:rgba(114,80,0,.11);--hazard-mid:rgba(114,80,0,.32);
   --safety:#b53f35;--safety-lo:rgba(181,63,53,.10);
   --go:#25724b;--go-lo:rgba(37,114,75,.10);--go-mid:rgba(37,114,75,.55);
-  --info:#276b9e;--info-lo:rgba(39,107,158,.08);--primary-ink:#fffaf0;--overlay:rgba(251,250,247,.93);
+  --info:#276b9e;--info-lo:rgba(39,107,158,.08);--primary-ink:#fffaf0;--overlay:rgba(248,250,253,.95);
   --mono:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --sans:"Arial Narrow","Roboto Condensed","Segoe UI",Arial,sans-serif;
   --r:4px;
 }
 html[data-theme=dark]{
   color-scheme:dark;
-  --deck:#131519;--case:#1b1e24;--case-hi:#22262e;--line:#2e343e;--line-lo:#242931;
+  --deck:#101822;--case:#172331;--case-hi:#202f40;--line:#415369;--line-lo:#2d3d50;
   --chalk:#e9e7e2;--dim:#a9afb8;--dimmer:#9299a3;
   --hazard:#f2c012;--hazard-lo:rgba(242,192,18,.13);--hazard-mid:rgba(242,192,18,.30);
   --safety:#e65b4c;--safety-lo:rgba(230,91,76,.12);
   --go:#65c596;--go-lo:rgba(101,197,150,.12);--go-mid:rgba(101,197,150,.55);
-  --info:#68a9df;--info-lo:rgba(104,169,223,.08);--primary-ink:#17140a;--overlay:rgba(27,30,36,.93);
+  --info:#68a9df;--info-lo:rgba(104,169,223,.08);--primary-ink:#17140a;--overlay:rgba(23,35,49,.95);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--deck);color:var(--chalk);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -478,6 +478,51 @@ html[data-av-workspace=stage] .facts dt{font-size:11px;min-width:90px;letter-spa
 html[data-av-workspace=stage] .facts dd{font-size:12px;overflow-wrap:anywhere}
 html[data-av-workspace=stage] .facts .sub{display:block;padding:0;border:0}
 
+/* Stage chrome uses the local light and dark palettes; optical status colors keep their meaning. */
+html[data-av-workspace=stage] .app > header {
+  background: var(--case);
+  border-bottom-color: var(--line);
+  box-shadow: inset 0 2px 0 var(--info);
+}
+html[data-av-workspace=stage] .brand {
+  display: flex; align-items: baseline; gap: 7px; white-space: nowrap;
+  font: 800 clamp(12px, 1.65vw, 23px)/1.1 var(--sans);
+  letter-spacing: -.025em; text-transform: none;
+}
+html[data-av-workspace=stage] .brand small {
+  color: var(--dim); font: 650 9px/1 var(--mono);
+  letter-spacing: .07em; text-transform: uppercase;
+}
+html[data-av-workspace=stage] .workflow-tabs { background: var(--case-hi); }
+html[data-av-workspace=stage] .workflow-tab[aria-selected=true] {
+  background: var(--info-lo); box-shadow: inset 0 -3px 0 var(--info);
+}
+html[data-av-workspace=stage] .hud {
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--info);
+  border-radius: 8px;
+  background: var(--overlay);
+  box-shadow: 0 5px 18px rgb(8 18 32 / 12%);
+}
+html[data-av-workspace=stage] .hud .big {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+}
+html[data-av-workspace=stage] .grp h3 {
+  color: var(--chalk); text-transform: none; letter-spacing: 0;
+}
+html[data-av-workspace=stage] :is(button, a, summary, input, select):focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: -2px;
+}
+@media (min-width: 1100px) {
+  html[data-av-workspace=stage]:not([data-workspace-short=true]):not([data-workspace-shape=stack]) .app {
+    grid-template-columns: clamp(340px, 28vw, 420px) minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  html[data-av-workspace=stage] .brand small { display: none; }
+}
 
 </style>
 <link rel="stylesheet" href="../css/sbd-public-nav.css">
@@ -685,7 +730,7 @@ window.AVWorkspaceVersion="v20261201-pr663";
 <a class="sbd-skip-link" href="#stage-workspace">Skip to Throwline Stage 3D workspace</a>
 <div class="app">
   <header>
-    <h1 class="brand">THROW<span style="color:var(--hazard)">LINE</span></h1>
+    <h1 class="brand">Throwline <small>Stage 3D</small></h1>
     <span class="tag">Stage 3D · Live workspace</span>
     <p class="companion" id="offlineBadge" role="status" aria-live="polite">Preparing offline use · local engine</p>
     <nav class="header-actions" aria-label="Throwline destinations">
@@ -1349,7 +1394,7 @@ function applyTheme(theme,{persist=false,announceChange=false}={}){
   themeToggle.setAttribute('aria-pressed', String(dark));
   themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
   themeLabel.textContent = dark ? 'light' : 'dark';
-  themeColor.content = dark ? '#15181d' : '#f4f1ea';
+  themeColor.content = dark ? '#101822' : '#e9eef4';
   stage.style.setProperty('--stage-bg', 'var(--deck)');
   stage.dispatchEvent(new CustomEvent('throwline-theme-change',{detail:{theme:dark?'dark':'light'}}));
   if (persist) try { localStorage.setItem('throwline:theme:v1', dark ? 'dark' : 'light'); } catch {}

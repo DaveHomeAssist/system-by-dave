@@ -1,5 +1,10 @@
 # Changelog
 
+## December 3, 2026. AV tool showcase and Throwline Stage 3D
+
+- The AV by Dave homepage features Throwline, PixelForge and Rehearsal Capture with screenshots and production uses. The home navigation directs visitors to the showcase, while the existing M/E demo link remains available.
+- Throwline Stage 3D uses a cooler light and dark workspace palette, with more room for the scene on wide screens, clearer active controls and a distinct measurement HUD.
+
 ## December 3, 2026. AV by Dave homepage rebuild
 
 - The AV by Dave homepage opens with a rendered BirdDog P240 equipment film and motion that respects the viewer’s reduced motion setting. The new layout gives production inquiries, AV tools, and the console walkthrough their own views. A separate M/E demo lets visitors preset two simulated sources and cut them to Program.

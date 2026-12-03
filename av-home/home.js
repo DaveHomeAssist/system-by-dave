@@ -69,7 +69,7 @@
     updateFilm();
     if (!window.gsap || reduceMotion.matches) return;
     const copy = section.querySelector('.hero-copy, .section-copy');
-    const visual = section.querySelector('.film, .tool-list, .demo-film, .switcher, .contact');
+    const visual = section.querySelector('.film, .showcase-grid, .demo-film, .switcher, .contact');
     timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
     timeline.from(copy.children, { y: 24, opacity: 0, duration: .7, stagger: .075, clearProps: 'transform,opacity' })
       .from(visual, { clipPath: 'inset(10% 5% 10% 5% round 18px)', opacity: .3, duration: 1.05, clearProps: 'clipPath,opacity' }, 0);
