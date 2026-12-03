@@ -126,13 +126,15 @@
         "favicon.ico",
         "apple-touch-icon.png",
         "img/av-by-dave-og.png",
+        "img/av-by-dave-console.webp",
         "img/rehearsal-review-example.webp",
         "img/ontrack-share.jpg",
         "js/av-landing-theme.js",
         "js/sbd-events.js",
         "js/sbd-checkout.js",
         "js/sbd-launch-config.js",
-        "fonts/dm-sans.woff2"
+        "fonts/dm-sans.woff2",
+        "js/vendor/gsap.min.js"
       ],
       "robotsDisallow": [
         "/404.html",

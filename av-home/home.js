@@ -1,120 +1,158 @@
-/* AV by Dave homepage (av-home/, published as the avbydave.com home page).
-   Runs in the head so the saved theme and the opening section are set before
-   the first paint. The theme choice is the AV tools' own av-theme-mode.v1, so
-   the homepage and the console always agree; this page shows it as Gaffer
-   (dark) or Call Sheet (light). Sections are real #addresses: the rail, Back
-   and a pasted link all land on the same screen. */
-(function () {
-  'use strict';
+(() => {
+  const root = document.documentElement;
+  const main = document.querySelector('main');
+  const nav = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const sections = [...main.querySelectorAll('.home-view')];
+  const theme = document.querySelector('.theme');
+  const film = document.querySelector('#heroFilm');
+  const filmToggle = document.querySelector('.film-toggle');
+  const consoleDemo = document.querySelector('#consoleDemo');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const themeKey = 'av-theme-mode.v1';
+  let mode = 'white';
+  let active;
+  let timeline;
+  let filmPaused = false;
 
-  var THEME_KEY = 'av-theme-mode.v1';
-  var TABS = ['overview', 'tools', 'console', 'brief'];
-  var root = document.documentElement;
-  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-
-  function savedMode() {
-    var value = null;
-    try { value = window.localStorage.getItem(THEME_KEY); } catch (_) { /* storage blocked: the choice lasts this visit */ }
-    /* The console also offers White and Black; here they read as light and dark. */
-    if (value === 'light' || value === 'white') return 'light';
-    if (value === 'dark' || value === 'black') return 'dark';
-    if (value === 'system') return 'system';
-    return 'light';
-  }
-
-  var mode = savedMode();
-
-  function resolved(value) {
-    return value === 'system' ? (media && media.matches ? 'light' : 'dark') : value;
+  try {
+    const saved = localStorage.getItem(themeKey);
+    if (['light', 'dark', 'white', 'black', 'system'].includes(saved)) mode = saved;
+  } catch {
+    // The toggle still works for this visit when storage is unavailable.
   }
 
   function applyTheme() {
-    var theme = resolved(mode);
-    root.setAttribute('data-theme', theme);
-    var color = document.getElementById('themeColor');
-    if (color) color.setAttribute('content', theme === 'light' ? '#f3f2ec' : '#0f0f0e');
+    const dark = ['dark', 'black'].includes(mode) || (mode === 'system' && systemDark.matches);
+    root.dataset.avTheme = mode;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    theme.textContent = dark ? 'Light' : 'Dark';
+    theme.setAttribute('aria-pressed', String(dark));
+    theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    document.querySelector('#themeColor').content = getComputedStyle(root).getPropertyValue('--av-surface').trim();
   }
 
-  function tabFromHash() {
-    var id = window.location.hash.replace(/^#/, '');
-    return TABS.indexOf(id) >= 0 ? id : null;
-  }
-
-  applyTheme();
-  root.setAttribute('data-hp-tab', tabFromHash() || 'overview');
-  root.classList.add('avd-locked');
-
-  document.addEventListener('DOMContentLoaded', function () {
-    var main = document.getElementById('main');
-    var links = Array.prototype.slice.call(document.querySelectorAll('.hp-tabs .avd-tab'));
-    var toggle = document.getElementById('themeToggle');
-    var briefBar = document.getElementById('briefActionBar');
-    var briefSend = document.getElementById('briefSend');
-
-    if (briefBar && briefSend) {
-      var dockedBrief = briefSend.cloneNode(true);
-      dockedBrief.removeAttribute('id');
-      dockedBrief.classList.remove('hp-brief__send');
-      dockedBrief.classList.add('avd-btn--block');
-      briefBar.appendChild(dockedBrief);
-      root.classList.add('hp-brief-action-ready');
+  function updateFilm() {
+    if (reduceMotion.matches || active?.id !== 'overview' || filmPaused || document.hidden) {
+      film.pause();
+      return;
     }
+    if (!film.getAttribute('src')) film.src = film.dataset.src;
+    film.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      filmPaused = true;
+      updateFilmButton();
+    });
+  }
 
-    function showTab(id, moveFocus) {
-      root.setAttribute('data-hp-tab', id);
-      links.forEach(function (link) {
-        if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-      if (main) main.scrollTop = 0;
-      window.scrollTo(0, 0);
-      if (moveFocus) {
-        var heading = document.getElementById(id + '-title');
-        if (heading) heading.focus({ preventScroll: true });
+  function updateFilmButton() {
+    filmToggle.hidden = reduceMotion.matches;
+    filmToggle.textContent = filmPaused ? 'Play film' : 'Pause film';
+    filmToggle.setAttribute('aria-label', filmPaused ? 'Play equipment film' : 'Pause equipment film');
+  }
+
+  function showSection(moveFocus) {
+    const target = sections.find(section => '#' + section.id === location.hash);
+    if (!target && location.hash && active) return;
+    const section = target || sections[0];
+    if (active === section) return;
+    timeline?.revert();
+    active = section;
+    main.dataset.section = section.id;
+    nav.forEach(link => {
+      if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (section.id !== 'console') consoleDemo.pause();
+    main.scrollTop = 0;
+    if (moveFocus) section.querySelector('h1, h2').focus({ preventScroll: true });
+    updateFilm();
+    if (!window.gsap || reduceMotion.matches) return;
+    const copy = section.querySelector('.hero-copy, .section-copy');
+    const visual = section.querySelector('.film, .tool-list, .demo-film, .switcher, .contact');
+    timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    timeline.from(copy.children, { y: 24, opacity: 0, duration: .7, stagger: .075, clearProps: 'transform,opacity' })
+      .from(visual, { clipPath: 'inset(10% 5% 10% 5% round 18px)', opacity: .3, duration: 1.05, clearProps: 'clipPath,opacity' }, 0);
+    if (section.id === 'overview') {
+      timeline.from(film, { scale: 1.15, xPercent: 4, duration: 1.65, clearProps: 'transform' }, 0)
+        .from('.film figcaption, .film-toggle:not([hidden])', { opacity: 0, y: 10, duration: .45, clearProps: 'opacity,transform' }, .72);
+    }
+  }
+
+  const hero = document.querySelector('.hero');
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  hero.addEventListener('pointermove', event => {
+    if (!window.gsap || !hover.matches || reduceMotion.matches || timeline?.isActive()) return;
+    const bounds = hero.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width - .5) * 10;
+    const y = ((event.clientY - bounds.top) / bounds.height - .5) * 7;
+    gsap.to(film, { x, y, scale: 1.035, duration: .7, overwrite: 'auto', ease: 'power3.out' });
+  });
+  hero.addEventListener('pointerleave', () => {
+    if (!window.gsap || reduceMotion.matches || timeline?.isActive()) return;
+    gsap.to(film, { x: 0, y: 0, scale: 1, duration: .7, overwrite: 'auto', clearProps: 'transform' });
+  });
+
+  main.addEventListener('scroll', () => {
+    if (!window.gsap || reduceMotion.matches || active?.id !== 'overview' || timeline?.isActive()) return;
+    gsap.to(film, { yPercent: Math.min(main.scrollTop * .035, 9), duration: .32, overwrite: 'auto', ease: 'power2.out' });
+  }, { passive: true });
+
+  const sourceNames = { ptz: 'PTZ 1', bars: 'BARS' };
+  const presets = [...document.querySelectorAll('[data-preset]')];
+  const take = document.querySelector('#take');
+  let preview = 'bars';
+  let program = 'ptz';
+
+  function updateSwitcher() {
+    document.querySelector('#previewPicture').dataset.source = preview;
+    document.querySelector('#programPicture').dataset.source = program;
+    document.querySelector('#previewName').textContent = sourceNames[preview];
+    document.querySelector('#programName').textContent = sourceNames[program];
+    document.querySelector('#switchStatus').textContent =
+      sourceNames[program] + ' on Program. ' + sourceNames[preview] + ' on Preview.';
+    presets.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.preset === preview)));
+  }
+
+  presets.forEach(button => button.addEventListener('click', () => {
+    preview = button.dataset.preset;
+    updateSwitcher();
+  }));
+  take.addEventListener('click', () => {
+    if (preview === program) return;
+    [program, preview] = [preview, program];
+    updateSwitcher();
+    if (window.gsap && !reduceMotion.matches) {
+      gsap.fromTo('.bus.program figcaption', { backgroundColor: '#763347' },
+        { backgroundColor: '#171b2b', duration: .36, overwrite: true, clearProps: 'backgroundColor' });
+    }
+  });
+
+  theme.addEventListener('click', () => {
+    mode = root.dataset.theme === 'dark' ? 'white' : 'black';
+    try { localStorage.setItem(themeKey, mode); } catch {}
+    applyTheme();
+  });
+  filmToggle.addEventListener('click', () => {
+    filmPaused = !filmPaused;
+    updateFilmButton();
+    updateFilm();
+  });
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches) {
+      timeline?.revert();
+      if (window.gsap) {
+        gsap.killTweensOf(film);
+        gsap.set(film, { clearProps: 'transform' });
       }
     }
-
-    showTab(root.getAttribute('data-hp-tab') || 'overview', false);
-
-    window.addEventListener('hashchange', function () {
-      var id = tabFromHash();
-      if (!id) return; /* the skip link and other fragments leave the section alone */
-      var active = document.activeElement;
-      var fromRail = active && active.classList && active.classList.contains('avd-tab');
-      showTab(id, !fromRail);
-    });
-
-    if (toggle) {
-      var buttons = Array.prototype.slice.call(toggle.querySelectorAll('[data-theme-mode]'));
-      var syncToggle = function () {
-        buttons.forEach(function (button) {
-          button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-mode') === mode));
-        });
-      };
-      buttons.forEach(function (button) {
-        button.addEventListener('click', function () {
-          mode = button.getAttribute('data-theme-mode');
-          try { window.localStorage.setItem(THEME_KEY, mode); } catch (_) { /* storage blocked */ }
-          applyTheme();
-          syncToggle();
-        });
-      });
-      syncToggle();
-      toggle.hidden = false;
-    }
-
-    if (media && media.addEventListener) {
-      media.addEventListener('change', function () { if (mode === 'system') applyTheme(); });
-    }
-
-    /* Printing always uses Call Sheet. */
-    var before = null;
-    window.addEventListener('beforeprint', function () {
-      before = root.getAttribute('data-theme');
-      root.setAttribute('data-theme', 'light');
-    });
-    window.addEventListener('afterprint', function () {
-      if (before) root.setAttribute('data-theme', before);
-    });
+    updateFilmButton();
+    updateFilm();
   });
-}());
+  document.addEventListener('visibilitychange', updateFilm);
+  systemDark.addEventListener('change', applyTheme);
+  window.addEventListener('hashchange', () => showSection(true));
+  applyTheme();
+  updateFilmButton();
+  showSection(false);
+})();
