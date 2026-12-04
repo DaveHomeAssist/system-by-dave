@@ -1,5 +1,11 @@
 # Changelog
 
+## December 4, 2026. AV Resume full redesign (viewport-locked production dossier)
+
+- Rebuilt `resume/av/index.html` from scratch as a `100dvh` viewport-locked editorial production dossier (WEB-1, WEB-2, WEB-3 compliant) using DM Serif Display, DM Sans, and JetBrains Mono in matching Studio Paper (light) and Broadcast Control Room (dark) themes.
+- Replaced the long scrolling layout and pill-heavy hero with a persistent left dossier rail + 4-tab workspace (`Overview`, `Experience`, `Systems & Rigging`, `Credits & Certs`), a 3-column ultrawide command view at `≥ 1920px`, and a mobile bottom tab/action dock at `≤ 680px`.
+- Preserved `#proof-rail` mobile touch-drag/snap behavior, keyboard roving-tabindex navigation, `ProfilePage` / `Person` JSON-LD, 100% WCAG AA contrast in both themes, and regenerated `resume/av/david-robertson-av-resume.pdf` as a crisp 1-page Letter PDF.
+
 ## December 4, 2026. Follow the Picture render quality
 
 - Rerendered the 18-second homepage film at native resolution with antialiasing and a sharper Camera 4 feed. Both crops and the poster use the revised media.
