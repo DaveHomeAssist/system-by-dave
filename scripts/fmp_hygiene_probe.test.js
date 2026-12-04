@@ -4,14 +4,30 @@
 //
 // Usage: node --test scripts/fmp_hygiene_probe.test.js
 const { test } = require('node:test');
+const { createHash } = require('node:crypto');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { releasePins, releaseCurrency, pageScroll, classifyExternal, externalStatus, ACTIVE_RELEASES, FROZEN_RELEASES, WEB2_DEBT } = require('./fmp_hygiene_probe');
+const { expectedPublishedHash, releasePins, releaseCurrency, pageScroll, classifyExternal, externalStatus, ACTIVE_RELEASES, FROZEN_RELEASES, WEB2_DEBT } = require('./fmp_hygiene_probe');
 
 const root = path.resolve(__dirname, '..');
 const provenanceOf = dir => JSON.parse(fs.readFileSync(path.join(root, dir, 'source_provenance.json'), 'utf8'));
 const committed = { fmp: provenanceOf('fmp'), fmpwalk: provenanceOf('fmpwalk') };
+
+test('P2 requires managed provenance and the exact staged HTML bytes', async () => {
+  const { ensureFaviconLinks } = await import('./favicon_links.mjs');
+  const hash = data => createHash('sha256').update(data).digest('hex');
+  const managed = Buffer.from('<!doctype html><html><head><title>Fixture</title></head><body>Test</body></html>');
+  const originalHash = hash(managed);
+  const published = ensureFaviconLinks(managed.toString());
+  const publishedHash = await expectedPublishedHash('index.html', managed, originalHash);
+  assert.notEqual(publishedHash, originalHash);
+  assert.equal(publishedHash, hash(published));
+  assert.notEqual(publishedHash, hash(published.replace('Test', 'Altered')));
+  assert.equal(await expectedPublishedHash('index.html', Buffer.from('drift'), originalHash), null);
+  assert.equal(await expectedPublishedHash('index.html', Buffer.from(published), publishedHash), publishedHash);
+  assert.equal(await expectedPublishedHash('asset.js', managed, originalHash), originalHash);
+});
 
 test('the committed releases pass: fmp and fmpwalk from one export', () => {
   assert.deepEqual(ACTIVE_RELEASES, ['fmp', 'fmpwalk']);

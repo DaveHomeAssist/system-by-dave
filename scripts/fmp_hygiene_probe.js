@@ -144,6 +144,14 @@ async function checkRoutes() {
   record('R4', 'routes', legacyLive.length ? 'warn' : 'pass', 'Legacy app origins are retired or show a moved notice', legacyLive.join('; ') || 'retired');
 }
 
+async function expectedPublishedHash(name, managedBytes, provenanceHash) {
+  if (sha256(managedBytes) !== provenanceHash) return null;
+  if (!name.endsWith('.html')) return provenanceHash;
+  const { ensureFaviconLinks } = await import('./favicon_links.mjs');
+  // The FMP domain staging step stamps the managed HTML after export.
+  return sha256(ensureFaviconLinks(managedBytes.toString('utf8')));
+}
+
 async function checkRelease() {
   const provenance = {};
   for (const dir of RELEASES) {
@@ -157,10 +165,16 @@ async function checkRelease() {
 
     const drift = [];
     for (const [name, expected] of Object.entries(local.files)) {
+      const managed = fs.readFileSync(path.join(site, dir, name));
+      const publishedHash = await expectedPublishedHash(name, managed, expected);
+      if (!publishedHash) {
+        drift.push(`${name} (local provenance mismatch)`);
+        continue;
+      }
       const file = await get(`${releaseBase(dir)}/${dir}/${name}`);
-      if (file.status !== 200 || sha256(file.body) !== expected) drift.push(`${name} (${file.status})`);
+      if (file.status !== 200 || sha256(file.body) !== publishedHash) drift.push(`${name} (${file.status})`);
     }
-    record(`P2-${dir}`, 'release', drift.length ? 'fail' : 'pass', `Live /${dir}/ files match provenance hashes`, drift.join('; ') || `${Object.keys(local.files).length} files`);
+    record(`P2-${dir}`, 'release', drift.length ? 'fail' : 'pass', `Live /${dir}/ files match the staged release`, drift.join('; ') || `${Object.keys(local.files).length} files`);
 
     const tokens = [];
     for (const name of Object.keys(local.files).filter(file => /\.(?:html|js)$/.test(file))) {
@@ -610,4 +624,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { releasePins, releaseCurrency, pageScroll, classifyExternal, externalStatus, ACTIVE_RELEASES, FROZEN_RELEASES, WEB2_DEBT };
+module.exports = { expectedPublishedHash, releasePins, releaseCurrency, pageScroll, classifyExternal, externalStatus, ACTIVE_RELEASES, FROZEN_RELEASES, WEB2_DEBT };

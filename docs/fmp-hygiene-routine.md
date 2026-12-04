@@ -86,7 +86,7 @@ check. Add `--strict` to exit non-zero on any failure.
 | R3 | `404.html` recovery links work from a nested FMP path | A person who hits a dead FMP link needs a working way out |
 | R4 | Legacy app origins are retired or show a moved notice | Old bookmarks otherwise open a second, unguarded copy of the suite |
 | P1 | Live `source_provenance.json` matches `main` | Pages deploy completed and nothing stale is served |
-| P2 | Every live managed file matches its provenance SHA-256 | No partial deploy or cache poisoning |
+| P2 | Validate the managed SHA-256, then compare the live file with the exact staged bytes, including favicon links added to HTML during publishing | No partial deploy or cache poisoning |
 | P3 | `?v=` cache-bust tokens match the files they load | A stale token lets a phone keep an old module after a release |
 | P4 | The released `fmp/` commit is current with canonical `fmp-suite` `main`; a merge commit with identical files counts as current | Shows unreleased fixes waiting on export |
 | P5 | Active releases share one export, and frozen releases stay at their pin | `fmp/` and `fmpwalk/` move together with every export and must pin the same source commit. The walk was dropped from the export in fmp-suite `0946989` and restored on 2026-09-25, so nothing is frozen now (`ACTIVE_RELEASES` and `FROZEN_RELEASES` in the probe; `npm run test:fmp-hygiene`) |
