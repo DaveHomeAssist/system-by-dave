@@ -1,5 +1,11 @@
 # Changelog
 
+## December 4, 2026. Tools directory card artwork upgrades
+
+- Replaced 17 `tools.html` card artworks with unified `840×600` (7:5) WebP illustrations on `#0c141b` under `img/tools-illustrations/`, matching the main sprite atlas background.
+- Added new 3D icons for Throwline (`img/tools-illustrations/throwline.webp`, keeping `img/throwline.webp` intact for homepage screenshots), Rehearsal Capture (removing its text-only card fallback), and Notion Skills.
+- Harmonized the 9 existing standalone illustrations from `418×418` to native `840×600` and recentered 5 unique-atlas cards (`davai`, `tailscale-manual`, `ballpark-scorecard`, `noteforge`, `festival-atlas`) as standalone WebPs.
+
 ## December 3, 2026. AV tool showcase and Throwline Stage 3D
 
 - The AV by Dave homepage features Throwline, PixelForge and Rehearsal Capture with screenshots and production uses. The home navigation directs visitors to the showcase, while the existing M/E demo link remains available.
