@@ -1,5 +1,9 @@
 # Changelog
 
+## December 4, 2026. Follow the Picture homepage film
+
+- Follow the Picture follows a performer in front of the FMP LED wall through a Camera 4 move, an ATEM take and a WST projection study. The AV by Dave homepage selects desktop or phone framing and links to the camera simulator.
+
 ## December 4, 2026. AV Resume layout, accessibility, and PDF sync
 
 - Fixed `resume/av/index.html` desktop breadcrumb stacking so the top bar spans full width above the resume card instead of squeezing mid-width viewports, and docked the theme toggle cleanly without overlapping breadcrumb text.

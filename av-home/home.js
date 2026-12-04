@@ -8,6 +8,7 @@
   const filmToggle = document.querySelector('.film-toggle');
   const consoleDemo = document.querySelector('#consoleDemo');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compactFilm = matchMedia('(max-width: 720px)');
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const themeKey = 'av-theme-mode.v1';
   let mode = 'white';
@@ -37,7 +38,14 @@
       film.pause();
       return;
     }
-    if (!film.getAttribute('src')) film.src = film.dataset.src;
+    const source = compactFilm.matches ? film.dataset.compactSrc : film.dataset.src;
+    if (film.getAttribute('src') !== source) {
+      const time = film.currentTime;
+      film.src = source;
+      if (time > 0) film.addEventListener('loadedmetadata', () => {
+        film.currentTime = time % film.duration;
+      }, { once: true });
+    }
     film.play().catch(error => {
       if (error.name === 'AbortError') return;
       filmPaused = true;
@@ -149,6 +157,7 @@
     updateFilmButton();
     updateFilm();
   });
+  compactFilm.addEventListener('change', updateFilm);
   document.addEventListener('visibilitychange', updateFilm);
   systemDark.addEventListener('change', applyTheme);
   window.addEventListener('hashchange', () => showSection(true));
