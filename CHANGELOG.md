@@ -1,5 +1,9 @@
 # Changelog
 
+## December 4, 2026. Follow the Picture render quality
+
+- Rerendered the 18-second homepage film at native resolution with antialiasing and a sharper Camera 4 feed. Both crops and the poster use the revised media.
+
 ## December 4, 2026. Follow the Picture homepage film
 
 - Follow the Picture follows a performer in front of the FMP LED wall through a Camera 4 move, an ATEM take and a WST projection study. The AV by Dave homepage selects desktop or phone framing and links to the camera simulator.
