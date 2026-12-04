@@ -1,5 +1,10 @@
 # Changelog
 
+## December 4, 2026. AV by Dave homepage video polish
+
+- Re-encoded `av-home/follow-the-picture.mp4` (`5.93 MB` → `3.8 MB`, VMAF `98.71`) and `av-home/follow-the-picture-phone.mp4` (`3.37 MB` → `2.1 MB`, VMAF `98.48`) with explicit BT.709 color metadata, `aq-mode=3`, and `+faststart` while keeping native resolution and the 432-frame seamless loop intact.
+- Trimmed the `0.72s` blank lead-in from `av-home/console-demo.mp4` (`1.14 MB` → `444 KB`) so playback opens directly on the AV Video console UI, and bumped the `av-home/index.html` video revision queries to `?v=polished`.
+
 ## December 4, 2026. Follow the Picture render quality
 
 - Rerendered the 18-second homepage film at native resolution with antialiasing and a sharper Camera 4 feed. Both crops and the poster use the revised media.
