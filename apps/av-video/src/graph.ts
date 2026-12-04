@@ -1,4 +1,4 @@
-import { orthogonalPath } from "./routing";
+import { routeCables } from "./routing";
 import { DeviceKind, newRoute, Route, uid, VideoDocument } from "./model";
 
 export type Device = { id: string; label: string; kind: DeviceKind; position: { x: number; y: number }; routes: string[]; inputs: number; outputs: number; issue: boolean };
@@ -99,17 +99,30 @@ export function connectDevices(doc: VideoDocument, source: Device, target: Devic
   return { doc: { ...doc, routes: [...doc.routes, route] }, route };
 }
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
+export function routeDiagram(devices: Device[], wires: Wire[]) {
+  const positioned = new Map(devices.map(device => [device.id, device.position]));
+  const inputs = new Map<string, number>(), outputs = new Map<string, number>();
+  const cables = wires.map(wire => {
+    const from = positioned.get(wire.source)!, to = positioned.get(wire.target)!;
+    const output = outputs.get(wire.source) || 0, input = inputs.get(wire.target) || 0;
+    outputs.set(wire.source, output + 1);
+    inputs.set(wire.target, input + 1);
+    return { id: wire.id, target: wire.target, start: { x: from.x + 240, y: from.y + 63 + output * 26 },
+      end: { x: to.x - 8, y: to.y + 63 + input * 26 } };
+  });
+  return routeCables(cables, devices.map(device => ({ ...device.position, width: 240, height: deviceHeight(device) })));
+}
+
 export function diagramSvg(doc: VideoDocument): string {
   const { devices, wires } = buildGraph(doc);
   const xMin = Math.min(0, ...devices.map(n => n.position.x)) - 40;
   const yMin = Math.min(0, ...devices.map(n => n.position.y)) - 90;
   const width = Math.max(700, ...devices.map(n => n.position.x + 270)) - xMin;
   const height = Math.max(300, ...devices.map(n => n.position.y + deviceHeight(n) + 40)) - yMin;
+  const paths = routeDiagram(devices, wires);
   const lines = wires.map(w => {
-    const a = devices.find(d => d.id === w.source)!, b = devices.find(d => d.id === w.target)!;
-    const x1 = a.position.x + 240, y1 = a.position.y + 63 + wires.filter(edge => edge.source === a.id).indexOf(w) * 26;
-    const x2 = b.position.x - 8, y2 = b.position.y + 63 + wires.filter(edge => edge.target === b.id).indexOf(w) * 26;
-    const routed = orthogonalPath({ x: x1, y: y1 }, { x: x2, y: y2 }, devices.map(d => ({ x: d.position.x, y: d.position.y, width: 240, height: deviceHeight(d) })));
+    const routed = paths.get(w.id)!;
+    const { x: x1, y: y1 } = routed.points[0];
     return `<g><title>${escape(w.label)}</title><path d="${routed.path}" fill="none" stroke="${w.issue ? "#9a392d" : "#526574"}" stroke-width="2" ${routed.blocked ? "" : 'marker-end="url(#arrow)"'}/>${routed.blocked ? `<text x="${x1 + 24}" y="${y1 - 9}" font-size="10">Arrange overlapping devices</text>` : ""}${routed.label && routed.label.width > w.connector.length * 7 + 16 ? `<text x="${routed.label.x}" y="${routed.label.y - 9}" text-anchor="middle" font-size="10">${escape(w.connector || "?")}</text>` : ""}</g>`;
   }).join("");
   const boxes = devices.map(n => {

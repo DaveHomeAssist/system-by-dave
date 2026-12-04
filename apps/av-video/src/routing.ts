@@ -6,12 +6,72 @@ export function crosses(a: Point, b: Point, r: Obstacle): boolean {
     ? a.y > r.y && a.y < r.y + r.height && Math.max(a.x, b.x) > r.x && Math.min(a.x, b.x) < r.x + r.width
     : a.x > r.x && a.x < r.x + r.width && Math.max(a.y, b.y) > r.y && Math.min(a.y, b.y) < r.y + r.height;
 }
-type RoutedPath = { path: string; points: Point[]; label: (Point & { width: number }) | undefined; blocked: boolean };
-export function orthogonalPath(start: Point, end: Point, boxes: Obstacle[], padding = 20): RoutedPath {
+export type RoutedPath = { path: string; points: Point[]; label: (Point & { width: number }) | undefined; blocked: boolean };
+type Segment = [Point, Point];
+type Cable = { id: string; target: string; start: Point; end: Point };
+
+const LEAD = 22;
+const LANE = 12;
+const between = (v: number, a: number, b: number) => v >= Math.min(a, b) && v <= Math.max(a, b);
+
+function conflicts([a, b]: Segment, [c, d]: Segment): boolean {
+  const horizontal = a.y === b.y, otherHorizontal = c.y === d.y;
+  if (horizontal !== otherHorizontal) {
+    return horizontal
+      ? between(c.x, a.x, b.x) && between(a.y, c.y, d.y)
+      : between(a.x, c.x, d.x) && between(c.y, a.y, b.y);
+  }
+  const axis = horizontal ? "x" : "y", offset = horizontal ? "y" : "x";
+  return a[offset] === c[offset] && Math.max(Math.min(a[axis], b[axis]), Math.min(c[axis], d[axis]))
+    < Math.min(Math.max(a[axis], b[axis]), Math.max(c[axis], d[axis]));
+}
+
+const segments = (points: Point[]): Segment[] => points.slice(1)
+  .map((p, i): Segment => [points[i], p])
+  .filter(([a, b]) => a.x !== b.x || a.y !== b.y);
+
+export function routeCables(cables: Cable[], boxes: Obstacle[]): Map<string, RoutedPath> {
+  const targets = new Map<string, Cable[]>();
+  for (const cable of cables) {
+    const group = targets.get(cable.target) || [];
+    group.push(cable);
+    targets.set(cable.target, group);
+  }
+  const leads = new Map(cables.map(cable => [cable.id, segments([
+    cable.start, { ...cable.start, x: cable.start.x + LEAD },
+  ]).concat(segments([{ ...cable.end, x: cable.end.x - LEAD }, cable.end]))]));
+  const occupied: Segment[] = [];
+  const routed = new Map<string, RoutedPath>();
+  for (const group of targets.values()) {
+    const ordered = [...group].sort((a, b) => a.end.y - b.end.y);
+    const left = Math.max(...group.map(c => c.start.x)) + LEAD;
+    const right = ordered[0].end.x - LEAD;
+    // An outside jog for the first downward feed, and the reverse for upward
+    // feeds, keeps the approach in port order without changing the patch.
+    for (const [index, cable] of ordered.entries()) {
+      const { id, start, end } = cable;
+      const reserved = occupied.concat(cables.filter(other => other.id !== id).flatMap(other => leads.get(other.id)!));
+      const spacing = Math.min(LANE * 2, (right - left) / Math.max(group.length, 1));
+      const lane = start.y < end.y ? right - spacing * index : left + spacing * index;
+      const points = [start, { x: lane, y: start.y }, { x: lane, y: end.y }, end];
+      const direct = spacing >= LANE && segments(points).every(segment =>
+        !boxes.some(box => crosses(...segment, box)) && !reserved.some(other => conflicts(segment, other)));
+      const result = direct ? describePath(points, boxes, false) : orthogonalPath(start, end, boxes, 20, reserved);
+      routed.set(id, result);
+      if (!result.blocked) occupied.push(...segments(result.points));
+    }
+  }
+  return routed;
+}
+
+export function orthogonalPath(start: Point, end: Point, boxes: Obstacle[], padding = 20, reserved: Segment[] = []): RoutedPath {
   const obstacles = boxes.map(r => ({ x: r.x - padding, y: r.y - padding, width: r.width + padding * 2, height: r.height + padding * 2 }));
   const from = { x: start.x + padding + 2, y: start.y }, to = { x: end.x - padding - 2, y: end.y };
-  const xs = [...new Set([from.x, to.x, ...obstacles.flatMap(r => [r.x, r.x + r.width])])].sort((a, b) => a - b);
-  const ys = [...new Set([from.y, to.y, ...obstacles.flatMap(r => [r.y, r.y + r.height])])].sort((a, b) => a - b);
+  const clearance = (v: number) => [v - LANE, v, v + LANE];
+  const xs = [...new Set([from.x, to.x, ...obstacles.flatMap(r => [r.x, r.x + r.width]),
+    ...reserved.filter(([a, b]) => a.x === b.x).flatMap(([a]) => clearance(a.x))])].sort((a, b) => a - b);
+  const ys = [...new Set([from.y, to.y, ...obstacles.flatMap(r => [r.y, r.y + r.height]),
+    ...reserved.filter(([a, b]) => a.y === b.y).flatMap(([a]) => clearance(a.y))])].sort((a, b) => a - b);
   const points = ys.flatMap(y => xs.map(x => ({ x, y })));
   const width = xs.length;
   const index = (p: Point) => ys.indexOf(p.y) * width + xs.indexOf(p.x);
@@ -55,7 +115,9 @@ export function orthogonalPath(start: Point, end: Point, boxes: Obstacle[], padd
       if (next < 0 || next >= points.length || visited[next]) continue;
       const a = points[current], b = points[next];
       if (obstacles.some(r => crosses(a, b, r))) continue;
-      const cost = distance[current] + Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+      const length = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+      const intersections = reserved.filter(other => conflicts([a, b], other)).length;
+      const cost = distance[current] + length + intersections * (1_000 + length * 10);
       if (cost < distance[next]) { distance[next] = cost; previous[next] = current; push(next); }
     }
   }
@@ -64,9 +126,13 @@ export function orthogonalPath(start: Point, end: Point, boxes: Obstacle[], padd
     for (let at = target; at !== -1; at = previous[at]) route.unshift(points[at]);
   }
   // Overlapping devices can enclose a port. Do not invent a connected path through them.
-  if (!route.length && padding > 2) return orthogonalPath(start, end, boxes, 2);
+  if (!route.length && padding > 2) return orthogonalPath(start, end, boxes, 2, reserved);
   const blocked = !route.length;
-  const full = blocked ? [start, from] : [start, ...route, end];
+  return describePath(blocked ? [start, from] : [start, ...route, end], boxes, blocked);
+}
+
+function describePath(points: Point[], boxes: Obstacle[], blocked: boolean): RoutedPath {
+  const full = points.filter((p, i) => !i || p.x !== points[i - 1].x || p.y !== points[i - 1].y);
   const compact = full.filter((p, i) => !i || i === full.length - 1 || !((full[i - 1].x === p.x && p.x === full[i + 1].x) || (full[i - 1].y === p.y && p.y === full[i + 1].y)));
   let label: (Point & { width: number }) | undefined;
   for (let i = 1; i < compact.length; i++) {

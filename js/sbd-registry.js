@@ -451,7 +451,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261204-pixelforge',
+    version:'v20261204-signal-flow-lanes',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
