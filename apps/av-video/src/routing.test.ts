@@ -76,3 +76,26 @@ it.each([
     }
   }
 });
+
+it("keeps all routed points inside the SVG when crowded feeds take outside detours", () => {
+  const doc = emptyDocument();
+  doc.routes = Array.from({ length: 10 }, (_, i) => ({
+    ...newRoute(), source: `Source ${i + 1}`, destination: switcher, input: `Switcher input ${i + 1}`,
+  }));
+  doc.graphPositions = Object.fromEntries(doc.routes.map((route, i) =>
+    [deviceId(route.source), { x: 40, y: 40 + (9 - i) * 136 }]));
+  doc.graphPositions[deviceId(switcher)] = { x: 700, y: 40 };
+  const { devices, wires } = buildGraph(doc);
+  const paths = routeDiagram(devices, wires);
+  const svg = diagramSvg(doc);
+  const [left, top, width, height] = svg.match(/viewBox="([^"]+)"/)![1].split(" ").map(Number);
+  for (const path of paths.values()) {
+    expect(path.blocked).toBe(false);
+    for (const point of path.points) {
+      expect(point.x).toBeGreaterThanOrEqual(left + 10);
+      expect(point.x).toBeLessThanOrEqual(left + width - 10);
+      expect(point.y).toBeGreaterThanOrEqual(top + 10);
+      expect(point.y).toBeLessThanOrEqual(top + height - 10);
+    }
+  }
+});

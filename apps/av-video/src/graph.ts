@@ -115,11 +115,12 @@ export function routeDiagram(devices: Device[], wires: Wire[]) {
 
 export function diagramSvg(doc: VideoDocument): string {
   const { devices, wires } = buildGraph(doc);
-  const xMin = Math.min(0, ...devices.map(n => n.position.x)) - 40;
-  const yMin = Math.min(0, ...devices.map(n => n.position.y)) - 90;
-  const width = Math.max(700, ...devices.map(n => n.position.x + 270)) - xMin;
-  const height = Math.max(300, ...devices.map(n => n.position.y + deviceHeight(n) + 40)) - yMin;
   const paths = routeDiagram(devices, wires);
+  const points = [...paths.values()].flatMap(path => path.points);
+  const xMin = Math.min(0, ...devices.map(n => n.position.x), ...points.map(p => p.x)) - 40;
+  const yMin = Math.min(0, ...devices.map(n => n.position.y), ...points.map(p => p.y)) - 90;
+  const width = Math.max(700, ...devices.map(n => n.position.x + 270), ...points.map(p => p.x + 16)) - xMin;
+  const height = Math.max(300, ...devices.map(n => n.position.y + deviceHeight(n) + 40), ...points.map(p => p.y + 16)) - yMin;
   const lines = wires.map(w => {
     const routed = paths.get(w.id)!;
     const { x: x1, y: y1 } = routed.points[0];

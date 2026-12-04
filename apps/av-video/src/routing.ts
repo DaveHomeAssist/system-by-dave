@@ -12,6 +12,10 @@ type Cable = { id: string; target: string; start: Point; end: Point };
 
 const LEAD = 22;
 const LANE = 12;
+// The canvas recomputes on pointer moves. Keep the extra visibility searches
+// and their cable-derived coordinates bounded even for dense patches.
+const MAX_DETOURS = 8;
+const MAX_RESERVED_SEGMENTS = 8;
 const between = (v: number, a: number, b: number) => v >= Math.min(a, b) && v <= Math.max(a, b);
 
 function conflicts([a, b]: Segment, [c, d]: Segment): boolean {
@@ -42,6 +46,7 @@ export function routeCables(cables: Cable[], boxes: Obstacle[]): Map<string, Rou
   ]).concat(segments([{ ...cable.end, x: cable.end.x - LEAD }, cable.end]))]));
   const occupied: Segment[] = [];
   const routed = new Map<string, RoutedPath>();
+  let detours = MAX_DETOURS;
   for (const group of targets.values()) {
     const ordered = [...group].sort((a, b) => a.end.y - b.end.y);
     const left = Math.max(...group.map(c => c.start.x)) + LEAD;
@@ -56,7 +61,20 @@ export function routeCables(cables: Cable[], boxes: Obstacle[]): Map<string, Rou
       const points = [start, { x: lane, y: start.y }, { x: lane, y: end.y }, end];
       const direct = spacing >= LANE && segments(points).every(segment =>
         !boxes.some(box => crosses(...segment, box)) && !reserved.some(other => conflicts(segment, other)));
-      const result = direct ? describePath(points, boxes, false) : orthogonalPath(start, end, boxes, 20, reserved);
+      let result = direct ? describePath(points, boxes, false) : orthogonalPath(start, end, boxes);
+      if (!direct && !result.blocked && detours > 0) {
+        const path = segments(result.points);
+        const hits = reserved.filter(other => path.some(segment => conflicts(segment, other)));
+        if (hits.length) {
+          detours--;
+          const alternate = orthogonalPath(start, end, boxes, 20, hits.slice(0, MAX_RESERVED_SEGMENTS));
+          if (!alternate.blocked) {
+            const candidate = segments(alternate.points);
+            const remaining = reserved.filter(other => candidate.some(segment => conflicts(segment, other)));
+            if (remaining.length < hits.length) result = alternate;
+          }
+        }
+      }
       routed.set(id, result);
       if (!result.blocked) occupied.push(...segments(result.points));
     }
