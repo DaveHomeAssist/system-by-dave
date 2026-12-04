@@ -370,3 +370,16 @@ recorded as expected CSP enforcement.
 ## Managed service snapshots
 
 The WST Stage files under `wst/stage/` are inputs to the managed WST Worker. Its root-relative renderer imports belong to that service. When producing the System by Dave Pages artifact, `stage_domain_sites.mjs` replaces only `wst/stage/index.html` with a noindex redirect to `https://wst.housevideo.app/stage/index.html`. The canonical snapshot and Worker remain unchanged; the normal removed-asset check still applies to every staged page.
+
+## PixelForge mirror
+
+[PixelForge](https://avbydave.com/pixelforge/) is built in
+[DaveHomeAssist/PixelForge](https://github.com/DaveHomeAssist/PixelForge).
+The December 4 mirror uses [source commit `9fd5288df31f`](https://github.com/DaveHomeAssist/PixelForge/commit/9fd5288df31fad2f577ab46d5fa4442d08388ae7).
+
+Build the reviewed source with `VITE_BASE=/pixelforge/ npm run build`. Copy the
+generated assets into `pixelforge/assets/` and update the asset references and
+`pixelforge-build` stamp in the existing `pixelforge/index.html` shell. The
+offline asset list in `js/sbd-registry.js` must match the active bundle. Keep the
+prior hashed files available for browsers that opened the previous page.
+Preserve the public shell, route aliases and origin-scoped project storage.

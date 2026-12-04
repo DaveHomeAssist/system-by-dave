@@ -1,5 +1,9 @@
 # Changelog
 
+## December 4, 2026. PixelForge public launcher
+
+- The PixelForge launcher puts canvas presets and editor actions first and keeps its navigation in view on phones. Existing project files and return links work with the refreshed bundle.
+
 ## December 4, 2026. AV Resume full redesign (viewport-locked production dossier)
 
 - Rebuilt `resume/av/index.html` from scratch as a `100dvh` viewport-locked editorial production dossier (WEB-1, WEB-2, WEB-3 compliant) using DM Serif Display, DM Sans, and JetBrains Mono in matching Studio Paper (light) and Broadcast Control Room (dark) themes.
