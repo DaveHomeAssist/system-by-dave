@@ -626,6 +626,10 @@ html, body { font-family: var(--font-sans); }
 code, kbd { font-family: var(--font-mono); }
 .btn.primary { background: var(--tape); color: var(--on-tape); border-color: var(--tape); }
 .btn.primary:hover { background: var(--action-hover); border-color: var(--action-hover); color: var(--on-tape); }
+.rr-welcome-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rr-welcome-actions .btn { min-height: 44px; text-decoration: none; }
+.rr-welcome-actions .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.welcome-card .rr-sample-hint { margin: 8px 0 0; }
 /* Persistent icon controls (Help, Theme) meet the 44 by 44 target in AGENTS.md. */
 .btn.icon { width: 44px; min-width: 44px; }
 /* Without JavaScript the viewer cannot run: hide it and say so (see the noscript in body). */
@@ -677,7 +681,11 @@ code, kbd { font-family: var(--font-mono); }
             <li><b>Review</b> with <kbd>J</kbd> <kbd>K</kbd>, mark with <kbd>A</kbd> <kbd>X</kbd> <kbd>Q</kbd>, and jump to the next unmarked cue with <kbd>U</kbd>.</li>
           </ol>
           <p class="muted">Files stay on this computer. Nothing is uploaded and the archive is never changed.</p>
-          <button type="button" class="btn primary" id="welcome-open">Open archive</button>
+          <div class="rr-welcome-actions">
+            <button type="button" class="btn primary" id="welcome-open">Open archive</button>
+            <a class="btn" href="../av-home/rehearsal-example.zip" download>Download sample archive</a>
+          </div>
+          <p class="muted rr-sample-hint">Choose Open archive to review the downloaded ZIP.</p>
         </div>
       </div>
       <div class="run" id="run" hidden>

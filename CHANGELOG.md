@@ -4,6 +4,11 @@
 
 - Signal Flow gives feeds separate approaches to shared devices while preserving the patched inputs. The canvas and SVG export use the same routing.
 
+
+## December 4, 2026. Rehearsal Capture sample archive
+
+- Download the synthetic two-cue sample from the Rehearsal Capture welcome screen and open it with the existing archive picker.
+
 ## December 4, 2026. PixelForge public launcher
 
 - The PixelForge launcher puts canvas presets and editor actions first and keeps its navigation in view on phones. Existing project files and return links work with the refreshed bundle.

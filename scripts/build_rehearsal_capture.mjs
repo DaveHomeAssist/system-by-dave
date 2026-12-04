@@ -99,6 +99,13 @@ export function buildRehearsalCapture(upstream, skin) {
   html = once(html, '<h1><a id="workspace-link" class="frozen-brand frozen-home-link" href="/" aria-label="Frozen workspace home">Frozen <span aria-hidden="true">✳</span></a><span class="brand-divider" aria-hidden="true"> / </span>Run review</h1>', BRAND, 'Frozen breadcrumb');
   html = once(html, '<main class="panels">', `<main class="panels" id="${SKIP_TARGET}" tabindex="-1">`, 'workspace');
   html = once(html, "if (location.protocol === 'file:') $('#workspace-link').href = 'https://wst.housevideo.app/';", "if (location.protocol === 'file:') $('#workspace-link').href = 'https://avbydave.com/';", 'saved-copy home link');
+  // Offer the public synthetic sample without changing the viewer's import flow.
+  const openArchive = '<button type="button" class="btn primary" id="welcome-open">Open archive</button>';
+  html = once(html, openArchive, `<div class="rr-welcome-actions">
+            ${openArchive}
+            <a class="btn" href="../av-home/rehearsal-example.zip" download>Download sample archive</a>
+          </div>
+          <p class="muted rr-sample-hint">Choose Open archive to review the downloaded ZIP.</p>`, 'welcome archive action');
   // Hosted mode reads a production's catalog, manifests and photos from beside
   // the page. Upstream pins that to /run-review/; here the page lives at ROUTE.
   html = once(html, "!url.pathname.startsWith('/run-review/')", `!url.pathname.startsWith('${ROUTE}')`, 'hosted asset path');
