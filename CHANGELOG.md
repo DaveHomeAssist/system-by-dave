@@ -1,5 +1,9 @@
 # Changelog
 
+## December 4, 2026. Follow the Picture homepage film
+
+- Follow the Picture follows a performer in front of the FMP LED wall through a Camera 4 move, an ATEM take and a WST projection study. The AV by Dave homepage selects desktop or phone framing and links to the camera simulator.
+
 ## December 4, 2026. Cross-Pollinate daily crossword clues
 
 - Sharpened 18 clues across the December 4 to 6 UTC daily puzzles while preserving the grids, saved solves, and Replay.
