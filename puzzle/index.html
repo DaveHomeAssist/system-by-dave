@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hM6MEJxt4zatsre7cu7K4VO9/TB0fB3r7qi3HNZSjRs='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WZitFJueSjSXgLaXe7eHNPasCb87y965lICUprbMsFI='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -1183,11 +1183,42 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     if (planSeeds(puzzle2).length < 4) throw new Error(`No reachable seeds for the ${day2} challenge grid`);
     return puzzle2;
   }
+  var regularClueOverrides = {
+    "2026-12-04": {
+      SAG: "Take a bow under pressure?",
+      SUN: "Our local source of light",
+      ARE: "Present tense counterpart to \u201Cwere,\u201D with \u201Cthey\u201D",
+      URN: "Vessel addressed in an ode by Keats",
+      NEURAL: "Like networks modeled on the brain",
+      KEN: "Sphere of understanding, in a phrase with \u201Cbeyond\u201D"
+    },
+    "2026-12-05": {
+      LAB: "Place to raise a culture",
+      BLOSSOM: "Spring attraction at a cherry festival",
+      LOO: "Stop on the way out of a British pub, perhaps",
+      OPERA: "Work whose curtain may fall after an aria",
+      METAL: "Stock for a forge",
+      GAME: "It may be called before it is over",
+      AHA: "Sound of a penny dropping, figuratively"
+    },
+    "2026-12-06": {
+      GEM: "What a jeweler might secure with prongs",
+      GET: "Follow, as someone\u2019s reasoning",
+      EMAILS: "They can pile up without adding weight to a desk",
+      TURNIP: "Root whose greens can be served on the side",
+      ASSURE: "Give one\u2019s word to"
+    }
+  };
   function puzzleForDay(day2, firstGrid2 = false) {
     const choice = firstGrid2 && day2 === secondGridDate ? void 0 : scheduledGarden(day2);
     const puzzle2 = choice?.[0] === "edition" ? authoredPuzzle(choice[1], choice[2], day2, clueBookForEdition(choice[1])) : legacyPuzzle(day2, choice?.[1], choice?.[2]);
     if (planSeeds(puzzle2).length < 4) throw new Error(`No reachable seeds for ${day2}`);
-    return puzzle2;
+    const overrides = regularClueOverrides[day2];
+    if (!overrides) return puzzle2;
+    return {
+      ...puzzle2,
+      entries: puzzle2.entries.map((entry) => Object.hasOwn(overrides, entry.answer) ? { ...entry, clue: overrides[entry.answer] } : entry)
+    };
   }
 
   // src/renderer.ts

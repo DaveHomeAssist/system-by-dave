@@ -1,5 +1,9 @@
 # Changelog
 
+## December 4, 2026. Cross-Pollinate daily crossword clues
+
+- Sharpened 18 clues across the December 4 to 6 UTC daily puzzles while preserving the grids, saved solves, and Replay.
+
 ## December 4, 2026. Tools directory card artwork upgrades
 
 - Replaced 17 `tools.html` card artworks with unified `840×600` (7:5) WebP illustrations on `#0c141b` under `img/tools-illustrations/`, matching the main sprite atlas background.
