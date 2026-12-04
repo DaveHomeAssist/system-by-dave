@@ -19,7 +19,7 @@ the only place its behavior changes. This repository publishes it at
 
 The build swaps only the shell: title, description, canonical and social metadata,
 favicon, token stylesheet, skip link, the AV by Dave / Console / Rehearsal Capture breadcrumb,
-the theme key and the saved-copy home link, then recomputes the CSP hashes with
+the theme key, the saved-copy home link and the public sample download, then recomputes the CSP hashes with
 `wst/hosting/scripts/review-csp.mjs`. Every swap names the exact upstream text it
 replaces, so an upstream change to any of them fails the build instead of shipping a
 half-branded page.
@@ -46,6 +46,7 @@ changes. Commit the refreshed `apps/rehearsal-capture/` and `rehearsal-capture/i
 - **Local mode works.** With no `catalog.json` beside the page, the viewer opens a capture
   `.zip` and an optional Notion cue snapshot `.json` from the operator's computer. Nothing
   is uploaded.
+- **Public sample.** Choose Download sample archive on the welcome screen, then Open archive to review the downloaded ZIP. It is the same synthetic session offered by the AV by Dave homepage.
 - **Review marks and notes are per browser.** They live in this browser's storage and
   leave as CSV, Markdown or JSON exports. There is no shared sync and no save API.
 - **Hosted mode is a seam, not wired.** The published page does not request

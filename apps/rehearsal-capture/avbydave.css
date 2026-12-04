@@ -22,6 +22,10 @@ html, body { font-family: var(--font-sans); }
 code, kbd { font-family: var(--font-mono); }
 .btn.primary { background: var(--tape); color: var(--on-tape); border-color: var(--tape); }
 .btn.primary:hover { background: var(--action-hover); border-color: var(--action-hover); color: var(--on-tape); }
+.rr-welcome-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rr-welcome-actions .btn { min-height: 44px; text-decoration: none; }
+.rr-welcome-actions .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.welcome-card .rr-sample-hint { margin: 8px 0 0; }
 /* Persistent icon controls (Help, Theme) meet the 44 by 44 target in AGENTS.md. */
 .btn.icon { width: 44px; min-width: 44px; }
 /* Without JavaScript the viewer cannot run: hide it and say so (see the noscript in body). */
