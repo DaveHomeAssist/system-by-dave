@@ -1,5 +1,12 @@
 # Changelog
 
+## December 4, 2026. AV Resume layout, accessibility, and PDF sync
+
+- Fixed `resume/av/index.html` desktop breadcrumb stacking so the top bar spans full width above the resume card instead of squeezing mid-width viewports, and docked the theme toggle cleanly without overlapping breadcrumb text.
+- Moved the candidate name header (`<h1>`) to the top of DOM and visual flow on mobile (`≤ 680px`), hid `.mobile-action-bar` while hero CTAs are in view, centered `Download Resume PDF` by switching `.suggestion-badge` to `display: none`, and raised touch targets to `≥ 44px`.
+- Raised light-mode WCAG AA contrast on primary CTAs (`6.49:1`), sidebar gold headings (`5.12:1`), and muted sidebar labels (`5.88:1`), tightened Profile/copy consistency, and added `ProfilePage` / `Person` JSON-LD.
+- Updated Lansdowne Theater dates to `2025 — 2026` (IATSE Local 8 remains `2018 — PRESENT`) and regenerated `resume/av/david-robertson-av-resume.pdf` as a single clean letter page matching the HTML.
+
 ## December 4, 2026. Cross-Pollinate daily crossword clues
 
 - Sharpened 18 clues across the December 4 to 6 UTC daily puzzles while preserving the grids, saved solves, and Replay.

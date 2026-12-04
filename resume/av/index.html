@@ -33,6 +33,30 @@
   } catch {}
 </script>
 <title>David Robertson — Video &amp; Lighting Technician</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://systembydave.com/resume/av/",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "David Robertson",
+    "jobTitle": "Video & Lighting Technician",
+    "email": "mailto:avbydave@gmail.com",
+    "url": "https://systembydave.com/resume/av/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Philadelphia",
+      "addressRegion": "PA",
+      "addressCountry": "US"
+    },
+    "memberOf": {
+      "@type": "Organization",
+      "name": "IATSE Local 8"
+    }
+  }
+}
+</script>
 <link rel="stylesheet" href="../../css/sbd-public-nav.css">
 <script src="../../js/sbd-public-nav.js" defer></script>
 <script src="../../js/sbd-shortcuts.js" defer></script>
@@ -64,10 +88,10 @@
     --black: #ffffff;
     --white: #1a1a1a;
     --cream: #444;
-    --gold: #8a6818;
-    --gold-dim: #6d5212;
-    --gray: #777;
-    --sidebar-bg: linear-gradient(180deg, #eae7e0 0%, #e4e0d8 100%);
+    --gold: #785912;
+    --gold-dim: #5f460d;
+    --gray: #555;
+    --sidebar-bg: #e8e4dc;
     --sidebar-border: rgba(138, 104, 24, 0.2);
     --tag-border: rgba(138, 104, 24, 0.3);
     --tag-bg: rgba(138, 104, 24, 0.06);
@@ -83,8 +107,8 @@
     --panel-bg: linear-gradient(180deg, rgba(138, 104, 24, 0.08) 0%, rgba(138, 104, 24, 0.03) 100%);
     --panel-border: rgba(138, 104, 24, 0.18);
     --panel-shadow: 0 18px 40px rgba(138, 104, 24, 0.08);
-    --action-bg: var(--gold);
-    --action-text: #13110d;
+    --action-bg: #785912;
+    --action-text: #ffffff;
     --surface-muted: rgba(138, 104, 24, 0.04);
     --motion-hover: 100ms;
     --motion-press: 70ms;
@@ -104,7 +128,7 @@
     --gold: #d4a843;
     --gold-dim: #c49a38;
     --gray: #aaa;
-    --sidebar-bg: linear-gradient(180deg, #111 0%, #0d0d0d 100%);
+    --sidebar-bg: #101010;
     --sidebar-border: rgba(212, 168, 67, 0.15);
     --tag-border: rgba(212, 168, 67, 0.25);
     --tag-bg: rgba(212, 168, 67, 0.06);
@@ -147,11 +171,23 @@
     background: var(--bg);
     color: var(--white);
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
     min-height: 100vh;
-    padding: 40px 20px;
+    padding: 0 20px 40px;
     line-height: 1.6;
+  }
+
+  .sbd-site-return {
+    width: calc(100% + 40px);
+    margin: 0 -20px 28px;
+    padding-right: 120px;
+  }
+
+  .sbd-site-return a {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
   }
 
   .page {
@@ -190,10 +226,22 @@
   }
 
   /* LEFT COLUMN */
-  .sidebar {
-    grid-row: 1 / -1;
+  .name-block {
+    grid-column: 1;
+    grid-row: 1;
     background: var(--sidebar-bg);
-    padding: 40px 28px 32px;
+    padding: 40px 28px 0;
+    border-right: 1px solid var(--sidebar-border);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0;
+  }
+
+  .sidebar {
+    grid-column: 1;
+    grid-row: 2;
+    background: var(--sidebar-bg);
+    padding: 0 28px 32px;
     border-right: 1px solid var(--sidebar-border);
     position: relative;
     z-index: 1;
@@ -210,10 +258,6 @@
     height: 100%;
     background: linear-gradient(180deg, var(--gold) 0%, transparent 40%, transparent 60%, var(--gold) 100%);
     opacity: 0.3;
-  }
-
-  .name-block {
-    margin-bottom: 8px;
   }
 
   .name-block h1 {
@@ -282,6 +326,9 @@
   }
 
   .contact-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--white);
     text-decoration: none;
     border-bottom: 1px solid transparent;
@@ -413,6 +460,8 @@
 
   /* RIGHT COLUMN */
   .main {
+    grid-column: 2;
+    grid-row: 1 / -1;
     padding: 40px 36px 32px 32px;
     position: relative;
     z-index: 1;
@@ -754,8 +803,8 @@
   /* ── Theme toggle ───────────────────────────────────── */
   .theme-toggle {
     position: fixed;
-    top: 16px;
-    right: 16px;
+    top: 6px;
+    right: 12px;
     z-index: 100;
     background: var(--black);
     border: 1px solid var(--tag-border);
@@ -822,13 +871,13 @@
   }
 
   .suggestion-badge {
-    visibility: hidden;
+    display: none;
     margin-inline-start: 8px;
     font-size: 11px;
     color: var(--gold-dim);
   }
 
-  [data-suggested] .suggestion-badge { visibility: visible; }
+  [data-suggested] .suggestion-badge { display: inline; }
 
   :is(.cta-link, .mobile-action-link, .theme-toggle, .resume-control, .skills-disclosure summary, .sbd-public-nav a, .sbd-public-nav button) {
     transition:
@@ -950,6 +999,12 @@
       padding: 0 0 calc(96px + env(safe-area-inset-bottom));
     }
 
+    .sbd-site-return {
+      width: 100%;
+      margin: 0;
+      padding-right: 112px;
+    }
+
     .page {
       width: 100%;
       max-width: 100%;
@@ -967,16 +1022,27 @@
 
     .corner { display: none; }
 
+    .name-block {
+      padding: 24px 20px 16px;
+      border-right: none;
+      border-bottom: 1px solid var(--sidebar-border);
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .name-block .title-line {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
     .main {
-      order: 1;
-      padding: 28px 20px 40px;
+      padding: 24px 20px 40px;
       width: 100%;
       max-width: 100%;
       overflow: hidden;
     }
 
     .sidebar {
-      order: 2;
       grid-row: auto;
       border-right: none;
       border-bottom: none;
@@ -1150,6 +1216,14 @@
       backdrop-filter: blur(14px);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
       max-width: calc(100vw - 24px);
+      transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 140ms ease-out;
+    }
+
+    .mobile-action-bar[data-hero-visible="true"] {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(16px);
     }
 
     .sbd-public-nav {
@@ -1249,12 +1323,22 @@
       display: none !important;
     }
 
+    .name-block {
+      grid-column: 1;
+      grid-row: 1;
+      padding: 0.18in 0.14in 0;
+    }
+
     .sidebar {
-      padding: 0.18in 0.14in 0.1in;
+      grid-column: 1;
+      grid-row: 2;
+      padding: 0 0.14in 0.1in;
       gap: 0;
     }
 
     .main {
+      grid-column: 2;
+      grid-row: 1 / -1;
       padding: 0.18in 0.16in 0.12in 0.14in;
       gap: 0;
       display: grid;
@@ -1300,6 +1384,10 @@
     .contact-list li {
       gap: 6px;
       line-height: 1.42;
+    }
+
+    .contact-list a {
+      min-height: 0;
     }
 
     .contact-list .label {
@@ -1523,13 +1611,150 @@
   <div class="corner corner-bl" aria-hidden="true"></div>
   <div class="corner corner-br" aria-hidden="true"></div>
 
+  <header class="name-block">
+    <h1>DAVID <br><span>ROBERTSON</span></h1>
+    <div class="title-line" role="doc-subtitle">Video &amp; Lighting Technician</div>
+  </header>
+
+  <!-- RIGHT MAIN -->
+  <main class="main" id="main-content" tabindex="-1">
+    <section class="hero-panel" aria-labelledby="selection-title">
+      <p class="hero-eyebrow">Philadelphia, PA · IATSE Local 8 · Arena / Theatrical / Corporate / Broadcast</p>
+      <h2 class="hero-title" id="selection-title">Selected for signal-heavy live shows that need calm crew leadership.</h2>
+      <p class="hero-lede">
+        Union stage technician and crew lead with 9+ years of experience operating IMAG, LED walls, projection, switching, and signal systems under show conditions. Trusted by touring leads, house teams, and national event crews to keep video and lighting infrastructure moving cleanly.
+      </p>
+      <div class="cta-row" aria-label="Primary actions">
+        <a class="cta-link" href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email title="Opens an email draft" aria-description="Opens an email draft">Email David</a>
+        <button class="cta-link secondary" type="button" data-generate-pdf title="Opens your browser print dialog to save a PDF">Download Resume PDF<span class="suggestion-badge" aria-hidden="true">Suggested</span></button>
+        <a class="cta-link secondary" href="#experience" data-target-section="experience">View Experience</a>
+        <a class="cta-link secondary" href="../">Systems Resume · infrastructure &amp; software</a>
+      </div>
+      <p class="interaction-feedback" data-feedback role="status"></p>
+      <ul class="signal-list" aria-label="At a glance">
+        <li class="signal-pill is-likely"><strong>IATSE Local 8</strong></li>
+        <li class="signal-pill is-likely"><strong>Philadelphia Based</strong></li>
+        <li class="signal-pill is-likely"><strong>IMAG + LED Walls</strong></li>
+        <li class="signal-pill"><strong>Touring Integration</strong></li>
+        <li class="signal-pill"><strong>Broadcast + Corporate</strong></li>
+      </ul>
+      <div class="proof-grid" id="proof-rail" aria-label="Résumé highlights" data-drag-rail>
+        <article class="proof-card">
+          <p class="proof-kicker">Experience</p>
+          <p class="proof-value">9+ Years</p>
+          <p class="proof-copy">Arena, theatrical, corporate, and broadcast production across union and freelance calls.</p>
+        </article>
+        <article class="proof-card">
+          <p class="proof-kicker">Best Used For</p>
+          <p class="proof-value">Touring + House Systems</p>
+          <p class="proof-copy">Bridges visiting leads and venue infrastructure without losing pace during load-in, show call, or load-out.</p>
+        </article>
+        <article class="proof-card">
+          <p class="proof-kicker">Proof</p>
+          <p class="proof-value">Major Venue + National Event Credits</p>
+          <p class="proof-copy">The Mann Center, Wells Fargo Center, NASA / Kennedy Space Center, and nationally televised political events.</p>
+        </article>
+      </div>
+      <div class="rail-controls" hidden>
+        <button class="resume-control" type="button" data-rail-step="-1" aria-controls="proof-rail">Previous</button>
+        <span data-rail-position role="status">1 of 3</span>
+        <button class="resume-control" type="button" data-rail-step="1" aria-controls="proof-rail">Next</button>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <h2 class="section-title">Profile</h2>
+      <p class="summary-text">
+        Deep hands-on background in IMAG systems, LED wall deployment, production switching, projection, and video signal routing alongside full lighting operations. Proven track record of coordinating local crews and integrating touring production teams at major Philadelphia venues including The Mann Center. Freelance portfolio spans NASA/Kennedy Space Center, AT&amp;T national events, and nationally televised political productions. Known across IATSE Local 8 calls for reliable execution, calm troubleshooting, and cross-department flexibility.
+      </p>
+    </section>
+
+    <section class="section" id="experience">
+      <h2 class="section-title" tabindex="-1">Experience</h2>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-title">Stage Electrician / Video &amp; Lighting Technician</span>
+          <span class="job-date">2018 — PRESENT</span>
+        </div>
+        <div class="job-company">IATSE Local 8</div>
+        <ul class="job-bullets">
+          <li>Operate IMAG, LED wall, and projection systems alongside lighting rigs for concerts, theater, and broadcast</li>
+          <li>Serve as liaison between touring video/lighting leads and house infrastructure at major venues</li>
+          <li>Lead and coordinate local stagehand crews across video, lighting, audio, and carpentry departments</li>
+          <li>Manage signal distribution and routing for SDI, fiber, and multi-universe lighting networks</li>
+          <li>Support load-in/load-out operations and troubleshoot signal flow under show conditions</li>
+          <li>Cross-department flexibility: assist audio, carpentry, barricade, and general venue ops as needed</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-title">Owner / Video, Lighting &amp; Teleprompter Technician</span>
+          <span class="job-date">2022 — PRESENT</span>
+        </div>
+        <div class="job-company">Digital Footprints LLC</div>
+        <ul class="job-bullets">
+          <li>Provide video playback, LED integration, lighting, and teleprompter services for corporate, aerospace, and political clients</li>
+          <li>Build show files and integrated video/lighting workflows for hybrid and broadcast events</li>
+          <li>Operate production switchers and coordinate video feeds for multi-camera productions</li>
+          <li>Maintain and track professional video and teleprompter equipment inventory</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-title">Head Electrician</span>
+          <span class="job-date">2025 — 2026</span>
+        </div>
+        <div class="job-company">Lansdowne Theater</div>
+        <ul class="job-bullets">
+          <li>Led all venue production operations including video, lighting, and electrical for concerts and touring acts</li>
+          <li>Managed equipment inventory, fixture maintenance, and venue technical documentation</li>
+        </ul>
+      </article>
+      <a class="credits-shortcut resume-control" href="#credits" data-target-section="credits">See notable credits</a>
+    </section>
+
+    <section class="section" id="credits">
+      <h2 class="section-title" tabindex="-1">Notable Credits</h2>
+      <div class="credits-grid">
+        <div class="credit-item venue-highlight">
+          <span class="credit-name">The Mann Center</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">NASA / Kennedy Space Center</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">AT&amp;T National Roadshow</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">National Political Events</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">Metallica</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">Lauryn Hill / Nas / Wu-Tang</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">Lincoln Financial Field</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">Wells Fargo Center</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">Usher</span>
+        </div>
+        <div class="credit-item">
+          <span class="credit-name">Kimmel Center</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <!-- LEFT SIDEBAR -->
   <aside class="sidebar" aria-label="Contact and skills">
-    <div class="name-block">
-      <h1>DAVID<br><span>ROBERTSON</span></h1>
-      <div class="title-line" role="doc-subtitle">Video &amp; Lighting Technician</div>
-    </div>
-
     <div class="sidebar-section" id="contact">
       <h2 class="sidebar-section-title">Contact</h2>
       <ul class="contact-list">
@@ -1558,7 +1783,7 @@
         <div class="skill-tags">
           <span class="skill-tag highlight">SDI / ST Fiber / SMPTE</span>
           <span class="skill-tag">sACN</span>
-          <span class="skill-tag">Art Net</span>
+          <span class="skill-tag">Art-Net</span>
           <span class="skill-tag">DMX512-A</span>
           <span class="skill-tag">Managed Switches</span>
         </div>
@@ -1589,7 +1814,7 @@
           <div class="skill-group">
             <div class="skill-group-label">Electrical / Rigging</div>
             <div class="skill-tags">
-              <span class="skill-tag">Three Phase Distro</span>
+              <span class="skill-tag">Three-Phase Distro</span>
               <span class="skill-tag">Camlock</span>
               <span class="skill-tag">Truss &amp; Motors</span>
               <span class="skill-tag">Fall Protection</span>
@@ -1628,143 +1853,6 @@
       <p class="interaction-feedback" data-preference-feedback role="status"></p>
     </div>
   </aside>
-
-  <!-- RIGHT MAIN -->
-  <main class="main" id="main-content" tabindex="-1">
-    <section class="hero-panel" aria-labelledby="selection-title">
-      <p class="hero-eyebrow">Philadelphia, PA · IATSE Local 8 · Arena / Theatrical / Corporate / Broadcast</p>
-      <h2 class="hero-title" id="selection-title">Selected for signal-heavy live shows that need calm crew leadership.</h2>
-      <p class="hero-lede">
-        Union stage technician and crew lead with 9+ years of experience operating IMAG, LED walls, projection, switching, and signal systems under show conditions. Trusted by touring leads, house teams, and national event crews to keep video and lighting infrastructure moving cleanly.
-      </p>
-      <div class="cta-row" aria-label="Primary actions">
-        <a class="cta-link" href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email title="Opens an email draft" aria-description="Opens an email draft">Email David</a>
-        <button class="cta-link secondary" type="button" data-generate-pdf title="Opens your browser print dialog to save a PDF">Download Resume PDF<span class="suggestion-badge" aria-hidden="true">Suggested</span></button>
-        <a class="cta-link secondary" href="#experience" data-target-section="experience">View Experience</a>
-        <a class="cta-link secondary" href="../">Systems Resume · infrastructure &amp; software</a>
-      </div>
-      <p class="interaction-feedback" data-feedback role="status"></p>
-      <ul class="signal-list" aria-label="At a glance">
-        <li class="signal-pill is-likely"><strong>IATSE Local 8</strong></li>
-        <li class="signal-pill is-likely"><strong>Philadelphia Based</strong></li>
-        <li class="signal-pill is-likely"><strong>IMAG + LED Walls</strong></li>
-        <li class="signal-pill"><strong>Touring Integration</strong></li>
-        <li class="signal-pill"><strong>Broadcast + Corporate</strong></li>
-      </ul>
-      <div class="proof-grid" id="proof-rail" aria-label="Résumé highlights" data-drag-rail>
-        <article class="proof-card">
-          <p class="proof-kicker">Experience</p>
-          <p class="proof-value">9+ Years</p>
-          <p class="proof-copy">Arena, theatrical, corporate, and broadcast production across union and freelance calls.</p>
-        </article>
-        <article class="proof-card">
-          <p class="proof-kicker">Best Used For</p>
-          <p class="proof-value">Touring + House Systems</p>
-          <p class="proof-copy">Bridges visiting leads and venue infrastructure without losing pace during load in, show call, or load out.</p>
-        </article>
-        <article class="proof-card">
-          <p class="proof-kicker">Proof</p>
-          <p class="proof-value">Major Venue + National Event Credits</p>
-          <p class="proof-copy">The Mann Center, Wells Fargo Center, NASA / Kennedy Space Center, and nationally televised political events.</p>
-        </article>
-      </div>
-      <div class="rail-controls" hidden>
-        <button class="resume-control" type="button" data-rail-step="-1" aria-controls="proof-rail">Previous</button>
-        <span data-rail-position role="status">1 of 3</span>
-        <button class="resume-control" type="button" data-rail-step="1" aria-controls="proof-rail">Next</button>
-      </div>
-    </section>
-
-    <section class="section" id="profile">
-      <h2 class="section-title">Profile</h2>
-      <p class="summary-text">
-        Union stage technician and crew lead with 9+ years of experience across arena, theatrical, corporate, and broadcast environments. Deep experience with IMAG systems, LED wall deployment, production switching, projection, and video signal routing alongside full lighting operations. Proven track record of coordinating local crews and integrating touring production teams at major Philadelphia venues including The Mann Center. Freelance portfolio spans NASA/Kennedy Space Center, AT&amp;T national events, and nationally televised political productions. IATSE Local 8 member known for reliable execution, calm troubleshooting, and cross-department flexibility.
-      </p>
-    </section>
-
-    <section class="section" id="experience">
-      <h2 class="section-title" tabindex="-1">Experience</h2>
-
-      <article class="job">
-        <div class="job-header">
-          <span class="job-title">Stage Electrician / Video &amp; Lighting Technician</span>
-          <span class="job-date">2018 — PRESENT</span>
-        </div>
-        <div class="job-company">IATSE Local 8</div>
-        <ul class="job-bullets">
-          <li>Operate IMAG, LED wall, and projection systems alongside lighting rigs for concerts, theater, and broadcast</li>
-          <li>Serve as liaison between touring video/lighting leads and house infrastructure at major venues</li>
-          <li>Lead and coordinate local stagehand crews across video, lighting, audio, and carpentry departments</li>
-          <li>Manage signal distribution and routing for SDI, fiber, and multi universe lighting networks</li>
-          <li>Support load in/load out operations and troubleshoot signal flow under show conditions</li>
-          <li>Cross department flexibility: assist audio, carpentry, barricade, and general venue ops as needed</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-header">
-          <span class="job-title">Owner / Video, Lighting &amp; Teleprompter Technician</span>
-          <span class="job-date">2022 — PRESENT</span>
-        </div>
-        <div class="job-company">Digital Footprints LLC</div>
-        <ul class="job-bullets">
-          <li>Provide video playback, LED integration, lighting, and teleprompter services for corporate, aerospace, and political clients</li>
-          <li>Build show files and integrated video/lighting workflows for hybrid and broadcast events</li>
-          <li>Operate production switchers and coordinate video feeds for multi camera productions</li>
-          <li>Maintain and track professional video and teleprompter equipment inventory</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-header">
-          <span class="job-title">Head Electrician</span>
-          <span class="job-date">2025 — PRESENT</span>
-        </div>
-        <div class="job-company">Lansdowne Theater</div>
-        <ul class="job-bullets">
-          <li>Led all venue production operations including video, lighting, and electrical for concerts and touring acts</li>
-          <li>Managed equipment inventory, fixture maintenance, and venue technical documentation</li>
-        </ul>
-      </article>
-      <a class="credits-shortcut resume-control" href="#credits" data-target-section="credits">See notable credits</a>
-    </section>
-
-    <section class="section" id="credits">
-      <h2 class="section-title" tabindex="-1">Notable Credits</h2>
-      <div class="credits-grid">
-        <div class="credit-item venue-highlight">
-          <span class="credit-name">The Mann Center</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">NASA / Kennedy Space Center</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">AT&amp;T National Roadshow</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">National Political Events</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Metallica</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Lauryn Hill / Nas / Wu Tang</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Lincoln Financial Field</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Wells Fargo Center</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Usher</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Kimmel Center</span>
-        </div>
-      </div>
-    </section>
-  </main>
 </div>
 <div class="mobile-action-bar" aria-label="Quick actions">
   <p class="interaction-feedback" data-mobile-feedback role="status"></p>
@@ -1952,6 +2040,15 @@
         highlightCredits();
       }, { rootMargin: '-15% 0px -15% 0px' });
       observer.observe(experience);
+
+      const mobileBar = document.querySelector('.mobile-action-bar');
+      const heroCtas = document.querySelector('.hero-panel .cta-row');
+      if (mobileBar && heroCtas) {
+        const ctaObserver = new IntersectionObserver(([entry]) => {
+          mobileBar.dataset.heroVisible = String(entry.isIntersecting);
+        }, { threshold: 0.1 });
+        ctaObserver.observe(heroCtas);
+      }
     }
 
     window.addEventListener('hashchange', () => {
