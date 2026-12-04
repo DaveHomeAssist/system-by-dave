@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "d50818aab71a20a74f703434736f9a942ce32116a8e19afca1d6e10469b4250d",
-  "publicSha256": "99df6f123ba5d5d548609cf9442a1de57aac61e5483b47ad6faae8d1ee460c9b",
-  "editions": 43,
+  "sourceSha256": "b07b52b43dc879df2991bb1fa48c9c1681bbdf908b9bfd2e470a9dc2a81cac4d",
+  "publicSha256": "03b6932538ecfd117e7e3aeffbd1f4f3e47223d16278db201fcee430b7659041",
+  "editions": 44,
   "files": [
+    {
+      "name": "Edition 044.svg",
+      "id": 44,
+      "date": "2026-12-04",
+      "title": "60p to 59.94p skips a frame",
+      "sha256": "ace2c0368c72b6dc911eb7b6fa25f99364ecf6e7c26e8c4f8ceb618b2aa5ee95"
+    },
+    {
+      "name": "Edition 044.png",
+      "id": 44,
+      "date": "2026-12-04",
+      "title": "60p to 59.94p skips a frame",
+      "sha256": "4af533c448426bf182dcd9e8c2debaf3e0386dfa0f81fe8ab9a9def987374f37"
+    },
     {
       "name": "Edition 043.svg",
       "id": 43,
