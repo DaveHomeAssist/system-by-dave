@@ -246,6 +246,12 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .app .reader #selectedStory{display:flex;align-items:center;min-height:44px}
 @media print{.app .reader .readerBody{overflow:visible}.diagramModes{display:none}}
 
+/* Compact date pages keep their full targets during the public calendar reveal. */
+.calendarShell[data-paged="true"] .calendarDay:not([hidden]) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
 
 
 .app button,.app select,.app input {min-height:44px;min-width:44px}
@@ -658,6 +664,30 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <script id="archive-data" type="application/json">
 [
   {
+    "id": 44,
+    "date": "2026-12-04",
+    "track": "Resolution, frame rates, bandwidth, and compression",
+    "trackShort": "Bandwidth",
+    "title": "60p to 59.94p skips a frame",
+    "fact": "In Fractional mode, the AJA 12GM converts supported 60p input to 59.94p by dropping one complete picture every 1,001 input frames.",
+    "why": "A moving object can jump forward for one frame even while the SDI receiver stays locked.",
+    "takeaway": "Compare the detected input and output rates in Mini-Config. If the downstream chain accepts 60p, set Frame Rate to Off and confirm the output stays at 60p.",
+    "sourceLabel": "AJA 12GM Mini-Converter Manual v1.16, p. 20, Frame Rate",
+    "sourceUrl": "https://www.rentex.com/wp-content/uploads/2026/02/AJA_12GM_Manual_v1.16.pdf#page=20",
+    "basis": "Manufacturer documentation",
+    "current": true,
+    "illustration": {
+      "body": "<rect width=\"240\" height=\"400\" rx=\"8\" fill=\"#101d25\"/><text x=\"14\" y=\"32\" fill=\"#8be9f6\" font-size=\"15\">FRAME CADENCE<\/text><text x=\"14\" y=\"76\" fill=\"#9bf6cb\" font-size=\"15\">OFF / 60p<\/text><rect x=\"14\" y=\"90\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M21 110h8\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"18\" y=\"132\" fill=\"#9bf6cb\" font-size=\"13\">F998<\/text><rect x=\"67\" y=\"90\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M74 110h15\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"71\" y=\"132\" fill=\"#9bf6cb\" font-size=\"13\">F999<\/text><rect x=\"120\" y=\"90\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M127 110h22\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"124\" y=\"132\" fill=\"#9bf6cb\" font-size=\"13\">F1000<\/text><rect x=\"173\" y=\"90\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M180 110h29\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"177\" y=\"132\" fill=\"#9bf6cb\" font-size=\"13\">F1001<\/text><text x=\"14\" y=\"181\" fill=\"#ffcb88\" font-size=\"15\">FRACTIONAL / 59.94p<\/text><rect x=\"14\" y=\"195\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffcb88\"/><path d=\"M21 215h8\" stroke=\"#ffcb88\" stroke-width=\"3\"/><text x=\"18\" y=\"237\" fill=\"#ffcb88\" font-size=\"13\">F998<\/text><rect x=\"67\" y=\"195\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffcb88\"/><path d=\"M74 215h15\" stroke=\"#ffcb88\" stroke-width=\"3\"/><text x=\"71\" y=\"237\" fill=\"#ffcb88\" font-size=\"13\">F999<\/text><rect x=\"120\" y=\"195\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffcb88\"/><path d=\"M127 215h22\" stroke=\"#ffcb88\" stroke-width=\"3\"/><text x=\"124\" y=\"237\" fill=\"#ffcb88\" font-size=\"13\">F1001<\/text><rect x=\"173\" y=\"195\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffcb88\"/><path d=\"M180 215h29\" stroke=\"#ffcb88\" stroke-width=\"3\"/><text x=\"177\" y=\"237\" fill=\"#ffcb88\" font-size=\"13\">F1002<\/text><text x=\"14\" y=\"294\" fill=\"#ffcb88\" font-size=\"16\">F1000 is skipped<\/text><text x=\"14\" y=\"332\" fill=\"#a9bdc9\" font-size=\"13\">Illustrated frame IDs<\/text>",
+      "caption": "At the illustrated drop, output jumps from F999 to F1001. Frame Rate Off passes F1000 in order.",
+      "interactive": "frame-cadence",
+      "cadenceExample": {
+        "input": "60",
+        "mode": "fractional",
+        "slot": 1000
+      }
+    }
+  },
+  {
     "id": 43,
     "date": "2026-11-29",
     "track": "Resolution, frame rates, bandwidth, and compression",
@@ -669,7 +699,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "AJA 12GM Mini-Converter Manual v1.16, p. 20, Frame Rate",
     "sourceUrl": "https://www.aja.com/support/item-download/9586/AJA_12GM_Manual_v1.16.pdf",
     "basis": "Manufacturer documentation",
-    "current": true,
+    "current": false,
     "illustration": {
       "caption": "The 60p output has one extra slot for every 1,000 input pictures. One input picture fills two consecutive output slots.",
       "body": "<rect width=\"240\" height=\"400\" rx=\"8\" fill=\"#101d25\"/><text x=\"14\" y=\"32\" fill=\"#8be9f6\" font-size=\"15\">CADENCE MONITOR</text><text x=\"14\" y=\"68\" fill=\"#e9f6fa\" font-size=\"15\">OFF / 59.94p</text><rect x=\"14\" y=\"82\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M21 102h23\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"18\" y=\"122\" fill=\"#9bf6cb\" font-size=\"15\">F999</text><rect x=\"67\" y=\"82\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M74 102h8\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"71\" y=\"122\" fill=\"#9bf6cb\" font-size=\"15\">F1000</text><rect x=\"120\" y=\"82\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M127 102h13\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"124\" y=\"122\" fill=\"#9bf6cb\" font-size=\"15\">F1001</text><rect x=\"173\" y=\"82\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M180 102h18\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"177\" y=\"122\" fill=\"#9bf6cb\" font-size=\"15\">F1002</text><text x=\"14\" y=\"159\" fill=\"#b8cbd4\" font-size=\"15\">New picture each slot</text><text x=\"14\" y=\"213\" fill=\"#e9f6fa\" font-size=\"15\">INTEGER / 60p</text><rect x=\"14\" y=\"230\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M21 250h18\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"18\" y=\"270\" fill=\"#9bf6cb\" font-size=\"15\">F998</text><rect x=\"67\" y=\"230\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M74 250h23\" fill=\"none\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"71\" y=\"270\" fill=\"#9bf6cb\" font-size=\"15\">F999</text><rect x=\"120\" y=\"230\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffbf78\"/><path d=\"M127 250h8\" fill=\"none\" stroke=\"#ffbf78\" stroke-width=\"3\"/><text x=\"124\" y=\"270\" fill=\"#ffbf78\" font-size=\"15\">F1000</text><rect x=\"173\" y=\"230\" width=\"49\" height=\"50\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffbf78\"/><path d=\"M180 250h8\" fill=\"none\" stroke=\"#ffbf78\" stroke-width=\"3\"/><text x=\"177\" y=\"270\" fill=\"#ffbf78\" font-size=\"15\">F1000</text><text x=\"14\" y=\"307\" fill=\"#ffbf78\" font-size=\"15\">F1000 shown twice</text><text x=\"14\" y=\"372\" fill=\"#b8cbd4\" font-size=\"15\">Illustrative picture IDs</text>",
@@ -1729,7 +1759,8 @@ function openLabModel(name) {
   document.getElementById("labStage").focus({preventScroll:true});
 }
 function openModelEdition(scenario) {
-  const edition = facts.find(fact => fact.illustration?.interactive === scenario);
+  const edition = selected?.illustration?.interactive === scenario ? selected
+    : facts.find(fact => scenario === "frame-cadence" ? fact.id === 43 : fact.illustration?.interactive === scenario);
   if (!edition) return;
   display(edition);
   setReaderTab("fact");
@@ -1739,7 +1770,8 @@ function openModelEdition(scenario) {
 const frameCadence = (() => {
   const firstSlot = 997;
   const lastSlot = 1005;
-  const example = {input:"59.94", mode:"integer", slot:1002};
+  const defaultExample = {input:"59.94", mode:"integer", slot:1002};
+  let example = defaultExample;
   const inputs = ["59.94","60"];
   const modes = ["off","integer","fractional"];
   const views = new Map();
@@ -1853,7 +1885,12 @@ const frameCadence = (() => {
     }
   }
 
-  return {mount,unmount:host=>views.delete(host),seek,restore,save,snapshot:sequence};
+  function useEdition(fact) {
+    example = fact?.illustration?.cadenceExample || defaultExample;
+    const back = document.querySelector("#labCadenceMonitor .sdiOpen");
+    if (back) back.textContent = "Read Edition " + String(fact?.illustration?.interactive === "frame-cadence" ? fact.id : 43).padStart(3,"0");
+  }
+  return {mount,unmount:host=>views.delete(host),seek,restore,save,useEdition,snapshot:sequence};
 })();
 
     const renderIllustration = (fact) => {
@@ -1983,13 +2020,14 @@ function restoreNavigation() {
   restoringNavigation=true;
   const route=new URLSearchParams(location.hash.slice(1));
   quadSdi.restore(route);
-  frameCadence.restore(route);
   controlPage=Math.max(0,Math.min(5,Number.parseInt(route.get('controlpage'),10)||0));
   const month=route.get("month")||"";
   calendarMonth=/^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&Number(month.slice(0,4))>=100?month:(facts.find(f=>String(f.id)===route.get("edition"))||facts[0])?.date.slice(0,7)||newYorkDate().slice(0,7);
   const requestedEdition=route.get("edition");
   const requestedFact=facts.find(f=>String(f.id)===requestedEdition);
   const fact=requestedFact||facts[0];
+  frameCadence.useEdition(fact);
+  frameCadence.restore(route);
   calendarPage=Math.max(0,Math.min(30,Number.parseInt(route.get("daypage"),10)||0));calendarPageMonth=calendarMonth;calendarPageSelection=route.has('daypage')?(fact?.date||''):'';
   filter=tracks.includes(route.get("category"))?route.get("category"):"all";
   search=(route.get("search")||"").slice(0,300).toLowerCase().trim();
@@ -2027,6 +2065,13 @@ window.addEventListener("popstate",restoreNavigation);
 window.addEventListener("hashchange",restoreNavigation);
 function display(fact) {
   if(!restoringNavigation){const notice=document.getElementById("archiveMessage");notice.textContent=archiveProblem;notice.hidden=!archiveProblem;}
+  if (!restoringNavigation && selected?.id !== fact.id) {
+    frameCadence.useEdition(fact);
+    if (fact.illustration?.interactive === "frame-cadence") {
+      frameCadence.restore(new URLSearchParams());
+      window.signalLab?.updateCadence();
+    }
+  }
   selected=fact;renderIllustration(fact);
   const readerFact = document.getElementById("readerFact");
   readerFact.textContent = fact.fact;
