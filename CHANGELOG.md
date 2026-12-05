@@ -1,5 +1,10 @@
 # Changelog
 
+## December 4, 2026. Signal Flow cable lanes
+
+- Signal Flow gives feeds separate approaches to shared devices while preserving the patched inputs. The canvas and SVG export use the same routing.
+
+
 ## December 4, 2026. Rehearsal Capture sample archive
 
 - Download the synthetic two-cue sample from the Rehearsal Capture welcome screen and open it with the existing archive picker.

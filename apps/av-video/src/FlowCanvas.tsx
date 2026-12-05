@@ -3,10 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BaseEdge, Edge, EdgeProps, Background, BackgroundVariant, Controls, ControlButton, Handle, MarkerType, MiniMap, Node, NodeProps, Position, ReactFlow, ReactFlowInstance, useNodesState, useUpdateNodeInternals } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { DeviceKind, VideoDocument } from "./model";
-import { addDevice, buildGraph, connectDevices, Device, deviceHeight, diagramSvg, renameDevice, Wire } from "./graph";
+import { addDevice, buildGraph, connectDevices, Device, diagramSvg, renameDevice, routeDiagram, Wire } from "./graph";
 import { DEVICE_TYPES, GearChoice, groupChoices, loadGearLibrary, suggestName } from "./gear";
 
-import { orthogonalPath } from "./routing";
+import type { RoutedPath } from "./routing";
 
 type DeviceData = { device: Device; incoming: Wire[]; outgoing: Wire[]; active: boolean; dim: boolean };
 type DeviceNodeType = Node<DeviceData, "device">;
@@ -26,7 +26,7 @@ function DeviceNode({ id, data }: NodeProps<DeviceNodeType>) {
     <div className="device-new-ports">{device.kind !== "source" ? <span><Handle type="target" id="new-in" position={Position.Left} style={{ top: "auto", bottom: 11 }} />+ in</span> : <span />}{device.kind !== "destination" && <span>out +<Handle type="source" id="new-out" position={Position.Right} style={{ top: "auto", bottom: 11 }} /></span>}</div>
   </div>;
 }
-type CableEdgeType = Edge<{ routed: ReturnType<typeof orthogonalPath>; text: string; detail: string }, "cable">;
+type CableEdgeType = Edge<{ routed: RoutedPath; text: string; detail: string }, "cable">;
 function CableEdge({ id, data, markerEnd, style }: EdgeProps<CableEdgeType>) {
   if (!data) return null;
   const { routed, text, detail } = data;
@@ -76,10 +76,13 @@ export function FlowCanvas({ doc, selected, onChange, onSelect, onChecks, onEdit
       previousCount.current = nodes.length; arrangePending.current = false; fit();
     }
   }, [nodes, graph.devices.length]);
-  const positioned = graph.devices.map(d => ({ ...d, position: nodes.find(n => n.id === d.id)?.position || d.position }));
+  const paths = useMemo(() => routeDiagram(
+    graph.devices.map(d => ({ ...d, position: nodes.find(n => n.id === d.id)?.position || d.position })),
+    graph.wires,
+  ), [graph, nodes]);
   const edges: CableEdgeType[] = graph.wires.map(w => {
-    const a = positioned.find(d => d.id === w.source)!, b = positioned.find(d => d.id === w.target)!;
-    const routed = orthogonalPath({ x: a.position.x + 240, y: a.position.y + 63 + graph.wires.filter(e => e.source === a.id).indexOf(w) * 26 }, { x: b.position.x - 8, y: b.position.y + 63 + graph.wires.filter(e => e.target === b.id).indexOf(w) * 26 }, positioned.map(d => ({ ...d.position, width: 240, height: deviceHeight(d) })));
+    const a = graph.devices.find(d => d.id === w.source)!, b = graph.devices.find(d => d.id === w.target)!;
+    const routed = paths.get(w.id)!;
     const active = tracing && w.routes.includes(selected);
     const color = w.issue ? "var(--av-danger)" : active ? "var(--av-info)" : "var(--av-text-2)";
     const transport = /hdmi/i.test(w.connector) ? "hdmi" : /sdi/i.test(w.connector) ? "sdi" : "other";
