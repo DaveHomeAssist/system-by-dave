@@ -672,8 +672,12 @@ html[data-av-workspace=stage] .mobile-dock button[aria-expanded=true] {
 @media (max-width: 360px) {
   html[data-av-workspace=stage] .brand { font-size: 14px; }
 }
-html[data-av-workspace=stage][data-workspace-short=true][data-workspace-shape=stack] .app {
-  grid-template-rows: 52px calc(var(--stage-hud-bottom,100px) + var(--desk-camera-height)) minmax(0,1fr) var(--av-touch);
+/* When the short stacked layout hides the canvas, give that space back to the inputs. */
+html[data-av-workspace=stage][data-workspace-short=true][data-workspace-shape=stack] {
+  --desk-camera-height: 0px;
+}
+html[data-av-workspace=stage][data-workspace-short=true][data-workspace-shape=stack] .camera-rail {
+  display: none;
 }
 html[data-av-workspace=stage][data-fit-blocked=true] .throw-scale { visibility: hidden; }
 html[data-av-workspace=stage][data-fit-blocked=true] .hud .provenance-line { align-self: end; }
