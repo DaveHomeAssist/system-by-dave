@@ -16,6 +16,8 @@ The Rail assets are part of the AV Suite offline manifest. A returning installat
 
 ## Canvas clarity
 
+Use **Add device** to place up to 24 of the same device type, or select a device and choose **Duplicate device**. Set the quantity and review or edit the proposed names before adding the batch. New devices start unpatched. Existing routes, switcher input assignments and device positions are preserved. One **Undo** removes the entire batch.
+
 Cables use orthogonal obstacle routing in both the canvas and exported SVG. They route around devices, including after dragging; enclosed ports show an Arrange warning instead of a false connection through overlapping equipment. Arrowheads stop before the target port so the device cannot cover them. HDMI is dashed and SDI is solid; compact connector labels and accessible full signal descriptions replace repeated long cable labels. The selected route shows its source format once above the canvas; different explicit formats can label individual cables when there is room.
 
 Source format and connector describe the first cable only. Patch details provide explicit converter and processor output port, connector and format, plus destination input. Missing output details stay unknown: the device name does not prove conversion behavior. Older backups load with blank output fields, preserving existing route values and original imports. The sample names switcher outputs AUX 1 and AUX 2, and connects recorder/encoder routes to the shared switcher.
