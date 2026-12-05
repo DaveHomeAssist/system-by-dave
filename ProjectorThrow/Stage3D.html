@@ -478,51 +478,209 @@ html[data-av-workspace=stage] .facts dt{font-size:11px;min-width:90px;letter-spa
 html[data-av-workspace=stage] .facts dd{font-size:12px;overflow-wrap:anywhere}
 html[data-av-workspace=stage] .facts .sub{display:block;padding:0;border:0}
 
-/* Stage chrome uses the local light and dark palettes; optical status colors keep their meaning. */
+/* The viewport, lens scale, and camera rail form the projection desk. */
+html[data-av-workspace=stage] {
+  --desk-accent: #12588e;
+  --desk-selection: #e0edfa;
+  --desk-view: #dae5f2;
+  --desk-view-light: #f6faff;
+  --desk-camera-height: 44px;
+  --stage-bg: transparent;
+}
+html[data-av-workspace=stage][data-theme=dark] {
+  --desk-accent: #a5d7ff;
+  --desk-selection: #223e55;
+  --desk-view: #0c1523;
+  --desk-view-light: #253c53;
+}
 html[data-av-workspace=stage] .app > header {
+  padding-inline: clamp(9px, 1.25vw, 20px);
   background: var(--case);
-  border-bottom-color: var(--line);
-  box-shadow: inset 0 2px 0 var(--info);
+  box-shadow: inset 0 2px 0 var(--desk-accent);
 }
 html[data-av-workspace=stage] .brand {
-  display: flex; align-items: baseline; gap: 7px; white-space: nowrap;
-  font: 800 clamp(12px, 1.65vw, 23px)/1.1 var(--sans);
-  letter-spacing: -.025em; text-transform: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  font: 800 clamp(16px, 1.8vw, 26px)/1 var(--sans);
+  letter-spacing: -.055em;
+  text-transform: none;
 }
 html[data-av-workspace=stage] .brand small {
-  color: var(--dim); font: 650 9px/1 var(--mono);
-  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--desk-accent);
+  font: 700 10px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
-html[data-av-workspace=stage] .workflow-tabs { background: var(--case-hi); }
+html[data-av-workspace=stage] aside { background: var(--case); }
+html[data-av-workspace=stage] .workflow-tabs { background: var(--deck); }
 html[data-av-workspace=stage] .workflow-tab[aria-selected=true] {
-  background: var(--info-lo); box-shadow: inset 0 -3px 0 var(--info);
-}
-html[data-av-workspace=stage] .hud {
-  border: 1px solid var(--line);
-  border-inline-start: 3px solid var(--info);
-  border-radius: 8px;
-  background: var(--overlay);
-  box-shadow: 0 5px 18px rgb(8 18 32 / 12%);
-}
-html[data-av-workspace=stage] .hud .big {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.055em;
+  background: var(--desk-selection);
+  box-shadow: inset 0 -3px 0 var(--desk-accent);
+  color: var(--chalk);
+  font-weight: 700;
 }
 html[data-av-workspace=stage] .grp h3 {
-  color: var(--chalk); text-transform: none; letter-spacing: 0;
+  color: var(--chalk);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-av-workspace=stage] .scene-actions button:enabled {
+  border-color: var(--line);
+  background: var(--case);
 }
 html[data-av-workspace=stage] :is(button, a, summary, input, select):focus-visible {
-  outline: 2px solid var(--info);
+  outline: 2px solid var(--desk-accent);
   outline-offset: -2px;
+}
+html[data-av-workspace=stage] .hud {
+  display: grid;
+  width: calc(100% - 16px);
+  grid-template-columns: minmax(0,.64fr) minmax(0,1fr);
+  align-items: start;
+  gap: 8px 16px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px 7px 0 0;
+  background: var(--case);
+  box-shadow: none;
+}
+html[data-av-workspace=stage] .hud .k {
+  color: var(--dim);
+  font: 700 10px/1.2 var(--mono);
+}
+html[data-av-workspace=stage] .hud .big {
+  margin: 3px 0 0;
+  font-size: clamp(25px, 3vw, 45px);
+  letter-spacing: -.065em;
+}
+html[data-av-workspace=stage] .hud .sub {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 10px;
+  font-size: 11px;
+}
+html[data-av-workspace=stage] .hud .sub span { white-space: nowrap; }
+html[data-av-workspace=stage] .hud .band { display: block; height: 9px; margin-top: 5px; }
+html[data-av-workspace=stage] .hud .provenance-line {
+  grid-column: 1/-1;
+  margin: 0;
+  gap: 5px 12px;
+  min-width: 0;
+  align-items: center;
+}
+html[data-av-workspace=stage] .hud .state-label {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[data-av-workspace=stage] .hud .provenance-badge {
+  padding: 3px 7px;
+  background: var(--case-hi);
+}
+html[data-av-workspace=stage] .hud .collision-alert { grid-column: 1/-1; margin: 0; }
+html[data-av-workspace=stage] .hud .collision-alert[data-active=false] { display: none; }
+html[data-av-workspace=stage] .camera-rail {
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--stage-hud-bottom, 116px) - 8px) 8px auto;
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  height: var(--desk-camera-height);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+  background: var(--case);
+}
+html[data-av-workspace=stage] .camera-rail button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: clamp(9px, 1vw, 12px);
+  letter-spacing: .04em;
+}
+html[data-av-workspace=stage] .camera-rail button + button { border-inline-start: 1px solid var(--line-lo); }
+html[data-av-workspace=stage] .camera-rail button:enabled:hover { background: var(--case-hi); }
+html[data-av-workspace=stage] .camera-rail button[aria-pressed=true] {
+  color: var(--desk-accent);
+  background: var(--desk-selection);
+  box-shadow: inset 0 -3px 0 var(--desk-accent);
+  font-weight: 800;
+}
+html[data-av-workspace=stage] .camera-rail kbd {
+  margin-right: 5px;
+  color: var(--dimmer);
+  font: inherit;
+}
+html[data-av-workspace=stage] .app .stage-canvas {
+  inset: calc(var(--stage-hud-bottom, 116px) + var(--desk-camera-height)) 8px 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 50% 42%, var(--desk-view-light), transparent 72%),
+    var(--desk-view);
+}
+html[data-av-workspace=stage] :is(.scene-toolbar,.facts,.mobile-exports) {
+  inset-block-start: calc(var(--stage-hud-bottom, 116px) + var(--desk-camera-height));
+}
+html[data-av-workspace=stage] .mobile-dock {
+  gap: 0;
+  border-top-color: var(--line);
+  background: var(--case);
+}
+html[data-av-workspace=stage] .mobile-dock button {
+  border: 0;
+  border-inline-end: 1px solid var(--line-lo);
+  border-radius: 0;
+  background: transparent;
+}
+html[data-av-workspace=stage] .mobile-dock button:last-child { border-inline-end: 0; }
+html[data-av-workspace=stage] .mobile-dock button:hover { background: var(--case-hi); }
+html[data-av-workspace=stage] .mobile-dock button[aria-expanded=true] {
+  color: var(--desk-accent);
+  background: var(--desk-selection);
+  box-shadow: inset 0 -3px 0 var(--desk-accent);
 }
 @media (min-width: 1100px) {
   html[data-av-workspace=stage]:not([data-workspace-short=true]):not([data-workspace-shape=stack]) .app {
-    grid-template-columns: clamp(340px, 28vw, 420px) minmax(0, 1fr);
+    grid-template-columns: clamp(316px, 24vw, 430px) minmax(0, 1fr);
   }
+  html[data-av-workspace=stage] header + aside .workflow-panel { padding-inline: 14px; }
 }
-@media (max-width: 540px) {
-  html[data-av-workspace=stage] .brand small { display: none; }
+@media (max-width: 620px) {
+  html[data-av-workspace=stage] .stage-canvas::after,
+  html[data-av-workspace=stage] three-d-stage[data-camera=three]::part(dimension-badge),
+  html[data-av-workspace=stage] .brand small,
+  html[data-av-workspace=stage] .camera-rail kbd { display: none; }
+  html[data-av-workspace=stage] .hud { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5px 9px; padding: 8px; }
+  html[data-av-workspace=stage] .hud .sub { flex-wrap: wrap; gap: 2px 8px; }
+  html[data-av-workspace=stage] .hud .sub,
+  html[data-av-workspace=stage] .hud .state-label { font-size: 10px; }
 }
+@media (max-width: 360px) {
+  html[data-av-workspace=stage] .brand { font-size: 14px; }
+}
+/* When the short stacked layout hides the canvas, give that space back to the inputs. */
+html[data-av-workspace=stage][data-workspace-short=true][data-workspace-shape=stack] {
+  --desk-camera-height: 0px;
+}
+html[data-av-workspace=stage][data-workspace-short=true][data-workspace-shape=stack] .camera-rail {
+  display: none;
+}
+html[data-av-workspace=stage][data-fit-blocked=true] .throw-scale { visibility: hidden; }
+html[data-av-workspace=stage][data-fit-blocked=true] .hud .provenance-line { align-self: end; }
 
 </style>
 <link rel="stylesheet" href="../css/sbd-public-nav.css">
@@ -573,7 +731,7 @@ html[data-av-workspace] body{margin:0;padding:var(--av-safe-top) var(--av-safe-r
 <!-- AV workspace styles:end -->
 <!-- AV workspace runtime:start -->
 <script>
-window.AVWorkspaceVersion="v20261204-signal-flow-bulk";
+window.AVWorkspaceVersion="v20261205-throwline-stage";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -933,14 +1091,7 @@ window.AVWorkspaceVersion="v20261204-signal-flow-bulk";
     <h2 class="sr-only" id="stageHeading">Interactive projector stage</h2>
     <section class="scene-toolbar" id="stageViewSheet" aria-label="Scene controls">
       <div class="grp">
-        <h3>View</h3>
-        <div class="row" role="group" aria-label="Camera presets">
-          <button type="button" data-cam="three" aria-pressed="true" aria-keyshortcuts="1">1 · 3/4</button>
-          <button type="button" data-cam="side" aria-pressed="false" aria-keyshortcuts="2" aria-label="Dimensioned elevation view">2 · elevation</button>
-          <button type="button" data-cam="front" aria-pressed="false" aria-keyshortcuts="3">3 · front</button>
-          <button type="button" data-cam="top" aria-pressed="false" aria-keyshortcuts="4" aria-label="Dimensioned plan view">4 · plan</button>
-          <button type="button" data-cam="op" aria-pressed="false" aria-keyshortcuts="5">5 · operator</button>
-        </div>
+        <h3>Scene layers</h3>
         <div class="row" role="group" aria-label="Stage visibility">
           <button id="tcone" type="button" aria-pressed="true">beam</button>
           <button id="troom" type="button" aria-pressed="true">room</button>
@@ -958,6 +1109,29 @@ window.AVWorkspaceVersion="v20261204-signal-flow-bulk";
       <button id="mobileJobSheet" type="button">Job sheet</button>
     </section>
     <button class="facts-trigger" id="factsTrigger" type="button" aria-controls="stageFactsSheet" aria-expanded="false">Facts</button>
+    <section class="hud" aria-labelledby="setMarkHeading">
+      <div>
+        <h3 class="sr-only" id="setMarkHeading">Set mark, screen to lens</h3>
+        <div class="k" aria-hidden="true">Set mark</div>
+        <div class="big" id="hDist">22' 0"</div>
+      </div>
+      <div class="throw-scale" role="group" aria-label="Lens throw limits">
+        <div class="sub">
+          <span>Wide <strong id="stageWide"></strong></span>
+          <span>Tele <strong id="stageTele"></strong></span>
+        </div>
+        <div class="band" aria-hidden="true"><div class="nom" id="bNom"></div><div class="safe" id="bSafe"></div><div class="pin" id="bPin"></div></div>
+      </div>
+      <div class="provenance-line"><div class="state-label" id="hState">—</div><div class="provenance-badge" id="provenanceBadge">MANUAL ESTIMATE</div></div>
+      <div class="collision-alert" id="collisionAlert" data-active="false">Beam obstruction detected</div>
+    </section>
+    <div class="camera-rail" role="group" aria-label="Camera presets">
+      <button type="button" data-cam="three" aria-pressed="true" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>3/4</button>
+      <button type="button" data-cam="side" aria-pressed="false" aria-keyshortcuts="2" aria-label="Dimensioned elevation view"><kbd aria-hidden="true">2</kbd>Elevation</button>
+      <button type="button" data-cam="front" aria-pressed="false" aria-keyshortcuts="3"><kbd aria-hidden="true">3</kbd>Front</button>
+      <button type="button" data-cam="top" aria-pressed="false" aria-keyshortcuts="4" aria-label="Dimensioned plan view"><kbd aria-hidden="true">4</kbd>Plan</button>
+      <button type="button" data-cam="op" aria-pressed="false" aria-keyshortcuts="5"><kbd aria-hidden="true">5</kbd>Operator</button>
+    </div>
     <div class="stage-canvas">
       <three-d-stage external-controls name="throwline-stage" fallback="index.html?workspace=planner" role="region" aria-label="Interactive Throwline Stage 3D"></three-d-stage>
       <section class="stage-fallback" id="stageFallback" aria-labelledby="stageFallbackTitle" hidden>
@@ -978,17 +1152,9 @@ window.AVWorkspaceVersion="v20261204-signal-flow-bulk";
         </div>
       </section>
     </div>
-    <section class="hud" aria-labelledby="setMarkHeading">
-      <h3 class="sr-only" id="setMarkHeading">Set mark</h3>
-      <div class="k">Set mark · screen to optical origin</div>
-      <div class="big" id="hDist">22' 0"</div>
-      <div class="sub"><span style="color:var(--dimmer)">wide </span><span id="hWide">19' 6¾"</span> <span style="color:var(--dimmer)">· tele </span><span id="hTele">26' 4¾"</span></div>
-      <div class="band"><div class="nom" id="bNom"></div><div class="safe" id="bSafe"></div><div class="pin" id="bPin"></div></div>
-      <div class="note" id="hNote">Inside the ±5% conservative planning zone.</div>
-      <div class="provenance-line"><div class="state-label" id="hState">—</div><div class="provenance-badge" id="provenanceBadge">MANUAL ESTIMATE</div></div>
-      <div class="collision-alert" id="collisionAlert" data-active="false">Beam obstruction detected</div>
-    </section>
     <dl class="facts" id="stageFactsSheet" aria-label="Stage facts">
+      <div><dt>Throw range</dt><dd>Wide <span id="hWide"></span> · Tele <span id="hTele"></span></dd></div>
+      <div><dt>Ratio fit</dt><dd id="hNote">Calculating</dd></div>
       <div><dt>Image</dt><dd id="fImg">—</dd></div>
       <div><dt>Screen</dt><dd id="fScr">20' 0" × 11' 3"</dd></div>
       <div><dt>Spill</dt><dd id="fSpill">—</dd></div>
@@ -1007,7 +1173,7 @@ window.AVWorkspaceVersion="v20261204-signal-flow-bulk";
   </main>
   <nav class="mobile-dock" aria-label="Stage workspace panels">
     <button type="button" data-mobile-panel-button="adjust" aria-controls="stageAdjustSheet" aria-expanded="false">Adjust</button>
-    <button type="button" data-mobile-panel-button="view" aria-controls="stageViewSheet" aria-label="Open view and layer controls" aria-expanded="false">View</button>
+    <button type="button" data-mobile-panel-button="view" aria-controls="stageViewSheet" aria-label="Open scene layers" aria-expanded="false">Layers</button>
     <button type="button" data-mobile-panel-button="facts" aria-controls="stageFactsSheet" aria-label="Open scene facts" aria-expanded="false">Facts</button>
     <button type="button" data-mobile-panel-button="export" aria-controls="stageExportSheet" aria-label="Open export controls" aria-expanded="false">Export</button>
   </nav>
@@ -1081,7 +1247,7 @@ const offlineBadge = document.getElementById('offlineBadge');
 const offlineStatusTitle = document.getElementById('offlineStatusTitle');
 const offlineStatusDetail = document.getElementById('offlineStatusDetail');
 const ONBOARDING_STORAGE_KEY = 'throwline:stage-onboarding:v1';
-const OFFLINE_CACHE_VERSION = 'v20261204-signal-flow-bulk';
+const OFFLINE_CACHE_VERSION = 'v20261205-throwline-stage';
 const WORKFLOW_STAGES = ['setup','place','room','deliver'];
 const workflowTabs = [...document.querySelectorAll('[data-workflow-tab]')];
 const workflowPanels = [...document.querySelectorAll('[data-workflow-panel]')];
@@ -1395,7 +1561,6 @@ function applyTheme(theme,{persist=false,announceChange=false}={}){
   themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
   themeLabel.textContent = dark ? 'light' : 'dark';
   themeColor.content = dark ? '#101822' : '#e9eef4';
-  stage.style.setProperty('--stage-bg', 'var(--deck)');
   stage.dispatchEvent(new CustomEvent('throwline-theme-change',{detail:{theme:dark?'dark':'light'}}));
   if (persist) try { localStorage.setItem('throwline:theme:v1', dark ? 'dark' : 'light'); } catch {}
   if (announceChange) announce(`${dark ? 'Dark' : 'Light'} mode`);
@@ -1536,10 +1701,16 @@ function projectionState(){
   return {...geometry.placement,color,geometry};
 }
 
+function updateThrowStops(wide,tele){
+  els('hWide').textContent = els('stageWide').textContent = wide;
+  els('hTele').textContent = els('stageTele').textContent = tele;
+}
+
 function readoutBlocked(w,h,geometry){
+  document.documentElement.dataset.fitBlocked='true';
   els('hDist').textContent = '—'; els('hDist').style.color = 'var(--safety)';
   const raw = Number.isFinite(state.wide) ? `${state.wide.toFixed(3)}${state.tele!==state.wide?'–'+state.tele.toFixed(3):''}:1 raw` : 'unavailable';
-  els('hWide').textContent = raw; els('hTele').textContent = 'not used';
+  updateThrowStops(raw,'not used');
   els('hNote').textContent = state.gateReason; els('hNote').style.color = 'var(--safety)';
   els('hState').textContent = 'Can’t calculate yet'; els('hState').style.color = 'var(--safety)';
   ['bNom','bSafe'].forEach(id=>{ els(id).style.width='0%'; }); els('bPin').style.left='0%';
@@ -1559,6 +1730,7 @@ function currentRatio(){
 }
 
 function readout(geometry,w,h,pstate){
+  delete document.documentElement.dataset.fitBlocked;
   const {wideDistance:wideD,teleDistance:teleD,safeLow:safeLo,safeHigh:safeHi,tolerance,fixed,nominal}=geometry.envelope;
   const d = state.dist;
   const inRange = pstate.kind !== 'undershoot' && pstate.kind !== 'overshoot';
@@ -1568,8 +1740,7 @@ function readout(geometry,w,h,pstate){
 
   els('hDist').textContent = fmt(d);
   els('hDist').style.color = inRange ? 'var(--hazard)' : 'var(--safety)';
-  els('hWide').textContent = fmt(wideD);
-  els('hTele').textContent = fmt(teleD);
+  updateThrowStops(fmt(wideD),fmt(teleD));
   const note = els('hNote');
   note.style.color = col;
   const tolText=`±${Number(tolerance.toFixed(1))}%`;
@@ -2048,6 +2219,7 @@ const M = {
   beamEdge: new THREE.LineBasicMaterial({ name:'beam_edge_material', color:0x8a6400, transparent:true, opacity:0.92, depthTest:false }),
   centerline: new THREE.LineDashedMaterial({ name:'optical_centerline_material', color:0x6f5000, transparent:true, opacity:0.82, dashSize:0.20, gapSize:0.12, depthTest:false }),
   image: new THREE.MeshBasicMaterial({ name:'projected_image_material', color:0xf2c012, transparent:true, opacity:0.13, side:THREE.DoubleSide, depthWrite:false, depthTest:false }),
+  alignmentGrid: new THREE.LineBasicMaterial({ name:'raster_alignment', color:0x24547d, transparent:true, opacity:0.75, depthTest:false }),
   imageEdge: new THREE.LineBasicMaterial({ name:'projected_image_edge_material', color:0x8a6400, transparent:true, opacity:0.96, depthTest:false }),
   spill: new THREE.MeshBasicMaterial({ name:'projection_spill_material', color:0xd94d42, transparent:true, opacity:0.34, side:THREE.DoubleSide, depthWrite:false, depthTest:false }),
   missing: new THREE.MeshBasicMaterial({ name:'missing_coverage_material', color:0xd94d42, transparent:true, opacity:0.22, side:THREE.DoubleSide, depthWrite:false, depthTest:false }),
@@ -2082,17 +2254,18 @@ function updateSceneTheme(theme){
   M.bezel.color.setHex(dark ? 0x303640 : 0x14171a);
   M.frame.color.setHex(dark ? 0x505864 : 0x22242a);
   M.drape.color.setHex(dark ? 0x333944 : 0x2b2c30);
-  M.deck.color.setHex(dark ? 0x252b34 : 0xcfc8bb);
-  M.beamVolume.color.setHex(dark ? 0xffc928 : 0xd9a520);
-  M.beamVolume.opacity = dark ? 0.19 : 0.11;
+  M.deck.color.setHex(dark ? 0x202f43 : 0xb7c9d9);
+  M.beamVolume.color.setHex(dark ? 0xffca46 : 0xefaa23);
+  M.beamVolume.opacity = dark ? 0.24 : 0.15;
   M.beamEdge.color.setHex(dark ? 0xffd75b : 0x8a6400);
   M.centerline.color.setHex(dark ? 0xffe28a : 0x6f5000);
   M.image.color.setHex(dark ? 0xffcf3d : 0xf2c012);
   M.image.opacity = dark ? 0.22 : 0.13;
+  M.alignmentGrid.color.setHex(dark ? 0xbce7ff : 0x24547d);
   M.imageEdge.color.setHex(dark ? 0xffe07a : 0x8a6400);
   M.envelope.color.setHex(dark ? 0x6eb8e8 : 0x4f8db7);
   M.envelopeEdge.color.setHex(dark ? 0x9ed7fa : 0x4f8db7);
-  M.wall.color.setHex(dark ? 0x758191 : 0xd7d0c3);
+  M.wall.color.setHex(dark ? 0x617c9b : 0xabc1d8);
   stage.setLightingTheme(theme);
 }
 stage.addEventListener('throwline-theme-change',event=>updateSceneTheme(event.detail.theme));
@@ -2250,7 +2423,34 @@ function rectangleOutline(w,h,x,y,z,material,name){
   line.renderOrder = 6;
   return line;
 }
-function buildProjection(apex,rect,screen,pstate){
+// These guides belong to the raster. Clip each guide where the raster leaves the physical screen.
+function alignmentPattern(raster, visible) {
+  const vertices = [];
+  const xAt = fraction => THREE.MathUtils.lerp(raster.left, raster.right, fraction);
+  const yAt = fraction => THREE.MathUtils.lerp(raster.bottom, raster.top, fraction);
+  const z = 0.019;
+  const addHorizontal = (y, left, right) => {
+    if (y >= visible.bottom && y <= visible.top && right > left) {
+      vertices.push(left,y,z,right,y,z);
+    }
+  };
+  const addVertical = (x, bottom, top) => {
+    if (x >= visible.left && x <= visible.right && top > bottom) {
+      vertices.push(x,bottom,z,x,top,z);
+    }
+  };
+  for (const fraction of [0.05,0.5,0.95]) {
+    addHorizontal(yAt(fraction), Math.max(xAt(0.05),visible.left), Math.min(xAt(0.95),visible.right));
+    addVertical(xAt(fraction), Math.max(yAt(0.05),visible.bottom), Math.min(yAt(0.95),visible.top));
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  const guides = new THREE.LineSegments(geometry,M.alignmentGrid);
+  guides.name = 'projected_alignment_pattern';
+  guides.renderOrder = 5;
+  return guides;
+}
+function buildProjection(apex,rect,screen,pstate,showAlignmentGrid=false){
   const group = new THREE.Group();
   group.name = 'projection_system';
   const p = rect; // [bl, br, tr, tl] as Vector3
@@ -2286,7 +2486,13 @@ function buildProjection(apex,rect,screen,pstate){
   const shownBottom = Math.max(imageBottom,screenBottom), shownTop = Math.min(imageTop,screenTop);
   const shownW = Math.max(0,shownRight-shownLeft), shownH = Math.max(0,shownTop-shownBottom);
   const projected = planePart(shownW,shownH,(shownLeft+shownRight)/2,(shownBottom+shownTop)/2,0.010,M.image,'projected_image');
-  if (projected) group.add(projected);
+  if (projected) {
+    group.add(projected);
+    if (showAlignmentGrid) group.add(alignmentPattern(
+      {left:imageLeft,right:imageRight,bottom:imageBottom,top:imageTop},
+      {left:shownLeft,right:shownRight,bottom:shownBottom,top:shownTop}
+    ));
+  }
   group.add(rectangleOutline(screen.imgW,screen.imgH,screen.cx,screen.cy,0.020,M.imageEdge,'projected_image_boundary'));
 
   const spillParts = [
@@ -2470,7 +2676,7 @@ function rebuildScene(){
       new THREE.Vector3(cx-imgW/2,cy-imgH/2,0.004),new THREE.Vector3(cx+imgW/2,cy-imgH/2,0.004),
       new THREE.Vector3(cx+imgW/2,cy+imgH/2,0.004),new THREE.Vector3(cx-imgW/2,cy+imgH/2,0.004)
     ];
-    projectionGrp = buildProjection(apex,rect,{w,h,imgW,imgH,cx,cy},pstate); root.add(projectionGrp);
+    projectionGrp = buildProjection(apex,rect,{w,h,imgW,imgH,cx,cy},pstate,true); root.add(projectionGrp);
     sceneState.projectors.filter(item=>item.id!==active.id).forEach(item=>{
       const itemGeometry=SceneState.calculateProjectorGeometry(sceneState,item.id);
       if(!itemGeometry.allowed||!itemGeometry.image)return;
@@ -2511,6 +2717,7 @@ function setCamera(camera,{saveDefault=false,announceChange=true}={}){
   const button = document.querySelector(`[data-cam="${camera}"]`);
   if (!button) return;
   activeCamera = camera;
+  stage.dataset.camera = camera;
   if(sceneState.view.camera!==camera)sceneState=SceneState.applyIntent(sceneState,{type:'set-camera',camera});
   document.querySelectorAll('[data-cam]').forEach(o=>o.setAttribute('aria-pressed', String(o===button)));
   const views = {
@@ -2520,7 +2727,7 @@ function setCamera(camera,{saveDefault=false,announceChange=true}={}){
     top:   [0.01,1,0.16],
     op:    [0,0,1]
   };
-  stage.frameObject(views[camera],cameraLabels[camera],{saveDefault,announce:false,padding:camera==='top'?1.18:1.25});
+  stage.frameObject(views[camera],cameraLabels[camera],{saveDefault,announce:false,fit:camera==='three'?'content':undefined,padding:camera==='three'?1.16:camera==='top'?1.18:1.25});
   if (announceChange) announce(`${cameraLabels[camera]} camera selected`);
 }
 document.querySelectorAll('[data-cam]').forEach(button=>{
@@ -2553,8 +2760,6 @@ window.addEventListener('pagehide',event=>{fieldVerificationMotion?.revert();if(
 </script>
 <script>
 (function(){
-  const range=document.createElement('div');const rangeLabel=document.createElement('dt');rangeLabel.textContent='Throw range';const rangeValue=document.createElement('dd');rangeValue.append(document.querySelector('.hud .sub'));range.append(rangeLabel,rangeValue);document.querySelector('.facts').prepend(range);
-  const fit=document.createElement('div');const label=document.createElement('dt');label.textContent='Ratio fit';const detail=document.createElement('dd');detail.append(document.getElementById('hNote'));fit.append(label,detail);document.querySelector('.facts').append(fit);
   const hud=document.querySelector('.hud');new ResizeObserver(()=>{document.documentElement.style.setProperty('--stage-hud-bottom',`${hud.offsetTop+hud.offsetHeight+8}px`);AVWorkspace.refresh();}).observe(hud);
   const links=document.createElement('nav');links.className='workspace-links';links.setAttribute('aria-label','Product navigation');
   document.querySelectorAll('.header-actions > a').forEach(a=>links.append(a));document.querySelector('.app').append(links);

@@ -1470,6 +1470,7 @@
         const y = Math.max(20, Math.min(rect.height - 12, (-projected.y + 1) * rect.height / 2));
         const badge = document.createElement('div');
         badge.className = 'dimension-badge';
+        badge.part.add('dimension-badge');
         badge.dataset.dimensionId = item.id;
         badge.dataset.kind = item.kind || 'measurement';
         const value = item.value === undefined ? '' : ` · ${this._formatDimensionValue(item.value, item.unit)}`;

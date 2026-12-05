@@ -2,7 +2,7 @@
 
 Throwline is the offline-capable projector planning surface at `/ProjectorThrow/`. Normal launches open `Stage3D.html` as the primary spatial workspace for placement, room, obstruction, multi-projector, and field-verification decisions. A successful first load installs and claims the shared AV service worker before the page labels itself `Offline ready`; until then, the visible status says that offline use is being prepared. The detailed calculation and show-handoff planner remains available at `index.html?workspace=planner`; existing hash-based planner share links bypass the default launch switch and continue opening the planner directly. With JavaScript unavailable, `index.html` remains the self-contained fallback.
 
-The [shared bounded workspace foundation](../docs/av-workspace.md) provides safe insets, minimum touch and input sizes, and focus-aware control pages. Stage 3D uses the same scene state in stacked phone and side-by-side tablet layouts. The standalone planner receives the shared interaction and offline preparation primitives; it retains its existing layout.
+The [shared bounded workspace foundation](../docs/av-workspace.md) provides safe insets, minimum touch and input sizes, and focus-aware control pages. Stage 3D uses the same scene state in stacked phone and side-by-side tablet layouts. The Stage 3D readout keeps the set mark and lens stops above the viewport. Use the camera rail for spatial, elevation, front, plan, and operator views. Layers manages scene overlays, and Facts gives the fit explanation. The standalone planner receives the shared interaction and offline preparation primitives; it retains its existing layout.
 
 ## Stage 3D architecture
 
