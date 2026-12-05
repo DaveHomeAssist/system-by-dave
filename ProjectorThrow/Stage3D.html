@@ -1113,8 +1113,8 @@ window.AVWorkspaceVersion="v20261205-throwline-stage";
       </div>
       <div class="throw-scale" role="group" aria-label="Lens throw limits">
         <div class="sub">
-          <span>Wide <strong id="hWide"></strong></span>
-          <span>Tele <strong id="hTele"></strong></span>
+          <span>Wide <strong id="stageWide"></strong></span>
+          <span>Tele <strong id="stageTele"></strong></span>
         </div>
         <div class="band" aria-hidden="true"><div class="nom" id="bNom"></div><div class="safe" id="bSafe"></div><div class="pin" id="bPin"></div></div>
       </div>
@@ -1149,6 +1149,7 @@ window.AVWorkspaceVersion="v20261205-throwline-stage";
       </section>
     </div>
     <dl class="facts" id="stageFactsSheet" aria-label="Stage facts">
+      <div><dt>Throw range</dt><dd>Wide <span id="hWide"></span> · Tele <span id="hTele"></span></dd></div>
       <div><dt>Ratio fit</dt><dd id="hNote">Calculating</dd></div>
       <div><dt>Image</dt><dd id="fImg">—</dd></div>
       <div><dt>Screen</dt><dd id="fScr">20' 0" × 11' 3"</dd></div>
@@ -1696,11 +1697,16 @@ function projectionState(){
   return {...geometry.placement,color,geometry};
 }
 
+function updateThrowStops(wide,tele){
+  els('hWide').textContent = els('stageWide').textContent = wide;
+  els('hTele').textContent = els('stageTele').textContent = tele;
+}
+
 function readoutBlocked(w,h,geometry){
   document.documentElement.dataset.fitBlocked='true';
   els('hDist').textContent = '—'; els('hDist').style.color = 'var(--safety)';
   const raw = Number.isFinite(state.wide) ? `${state.wide.toFixed(3)}${state.tele!==state.wide?'–'+state.tele.toFixed(3):''}:1 raw` : 'unavailable';
-  els('hWide').textContent = raw; els('hTele').textContent = 'not used';
+  updateThrowStops(raw,'not used');
   els('hNote').textContent = state.gateReason; els('hNote').style.color = 'var(--safety)';
   els('hState').textContent = 'Can’t calculate yet'; els('hState').style.color = 'var(--safety)';
   ['bNom','bSafe'].forEach(id=>{ els(id).style.width='0%'; }); els('bPin').style.left='0%';
@@ -1730,8 +1736,7 @@ function readout(geometry,w,h,pstate){
 
   els('hDist').textContent = fmt(d);
   els('hDist').style.color = inRange ? 'var(--hazard)' : 'var(--safety)';
-  els('hWide').textContent = fmt(wideD);
-  els('hTele').textContent = fmt(teleD);
+  updateThrowStops(fmt(wideD),fmt(teleD));
   const note = els('hNote');
   note.style.color = col;
   const tolText=`±${Number(tolerance.toFixed(1))}%`;

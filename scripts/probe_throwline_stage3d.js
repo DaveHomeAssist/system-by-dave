@@ -496,7 +496,7 @@ async function main() {
           return {top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right,height:rect.height};
         };
         return {hud:bounds('.hud'),camera:bounds('.camera-rail'),canvas:bounds('.stage-canvas'),
-          wide:bounds('#hWide'),tele:bounds('#hTele'),badge:bounds('#provenanceBadge')};
+          wide:bounds('#stageWide'),tele:bounds('#stageTele'),badge:bounds('#provenanceBadge')};
       })()`);
       check(`${viewport.width}px keeps the lens limits and evidence inside the HUD`,
         [rail.wide,rail.tele,rail.badge].every(part=>part.height>0&&part.left>=rail.hud.left&&part.right<=rail.hud.right),rail);
