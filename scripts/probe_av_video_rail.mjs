@@ -66,32 +66,43 @@ const expectedMode = width => width < 720 ? 'phone' : width < 1100 ? 'tablet' : 
 async function assertFixture(width, height) {
   await page.setViewportSize({ width, height });
   await page.waitForFunction(mode => document.querySelector('.console-shell')?.classList.contains(`mode-${mode}`), expectedMode(width));
-  const metrics = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    clientWidth: document.documentElement.clientWidth,
-    scrollHeight: document.documentElement.scrollHeight,
-    clientHeight: document.documentElement.clientHeight
-  }));
+  // A short-height media query replaces the Rail during resize. Read the
+  // current Rail and all its styles and boxes in one browser evaluation.
+  const metrics = await page.evaluate(() => {
+    const rail = document.querySelector('.sbd-rail');
+    const launcher = document.querySelector('.sbd-rail-launcher');
+    const label = rail?.querySelector('.sbd-rail__entry[data-rail-ref="console:audio"] .sbd-rail__label');
+    const visible = element => Boolean(element?.getClientRects().length && getComputedStyle(element).visibility === 'visible');
+    const controls = document.querySelectorAll('.sbd-rail-launcher, .sbd-rail a, .sbd-rail button, .sbd-rail .sbd-rail__entry');
+    const targets = [...controls].filter(visible).map(control => {
+      const { width, height } = control.getBoundingClientRect();
+      return { width, height };
+    });
+
+    return {
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      scrollHeight: document.documentElement.scrollHeight,
+      clientHeight: document.documentElement.clientHeight,
+      railVisible: visible(rail),
+      launcherVisible: visible(launcher),
+      railWidth: rail?.getBoundingClientRect().width,
+      labelPosition: label ? getComputedStyle(label).position : null,
+      targets,
+    };
+  });
   assert.ok(metrics.scrollWidth <= metrics.clientWidth + 1, `horizontal document overflow at ${width}x${height}`);
   assert.ok(metrics.scrollHeight <= metrics.clientHeight + 1, `vertical document overflow at ${width}x${height}`);
-
-  const rail = page.locator('.sbd-rail');
-  const launcher = page.locator('.sbd-rail-launcher');
-  assert.equal(await rail.isVisible(), width >= 720, `Rail visibility at ${width}px`);
-  assert.equal(await launcher.isVisible(), width < 720, `Apps visibility at ${width}px`);
+  assert.equal(metrics.railVisible, width >= 720, `Rail visibility at ${width}px`);
+  assert.equal(metrics.launcherVisible, width < 720, `Apps visibility at ${width}px`);
   if (width >= 720) {
-    const box = await rail.boundingBox();
-    assert.ok(box, `Rail box at ${width}px`);
-    assert.equal(Math.round(box.width), width >= 1440 ? 224 : 56);
-    const labelPosition = await page.locator('.sbd-rail__entry[data-rail-ref="console:audio"] .sbd-rail__label').evaluate(element => getComputedStyle(element).position);
-    assert.equal(labelPosition, width >= 1440 ? 'static' : 'absolute');
+    assert.equal(Math.round(metrics.railWidth), width >= 1440 ? 224 : 56, `Rail width at ${width}x${height}`);
+    assert.equal(metrics.labelPosition, width >= 1440 ? 'static' : 'absolute', `Rail label position at ${width}x${height}`);
   }
-
-  const controls = page.locator('.sbd-rail-launcher:visible, .sbd-rail a:visible, .sbd-rail button:visible, .sbd-rail .sbd-rail__entry:visible');
-  for (let index = 0; index < await controls.count(); index += 1) {
-    const box = await controls.nth(index).boundingBox();
-    assert.ok(box && box.width >= 44 && box.height >= 44, `Rail target ${index} is smaller than 44px at ${width}x${height}`);
-  }
+  assert.ok(metrics.targets.length, `No visible Rail targets at ${width}x${height}`);
+  metrics.targets.forEach((box, index) => {
+    assert.ok(box.width >= 44 && box.height >= 44, `Rail target ${index} is smaller than 44px at ${width}x${height}`);
+  });
 }
 
 try {

@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { emptyDocument, parseDocument, sampleDocument } from "./model";
-import { addDevice, buildGraph, connectDevices, deviceId, diagramSvg, renameDevice } from "./graph";
+import { crosses } from "./routing";
+import { addDevice, addDevices, buildGraph, connectDevices, deviceId, diagramSvg, deviceNames, numberedDeviceNames, renameDevice, routeDiagram } from "./graph";
 
 it("shows a shared switcher with incoming feeds and branching outputs", () => {
   const graph = buildGraph(sampleDocument());
@@ -94,4 +95,57 @@ it("restores old backups without guessing the output signal and round trips expl
   expect(restored.routes[1].converterConnector).toBe("");
   const sample = sampleDocument();
   expect(parseDocument(JSON.stringify(sample))).toEqual(sample);
+});
+
+it("adds a batch beside a selected device without changing existing nodes or patch data", () => {
+  const doc = sampleDocument();
+  const before = buildGraph(doc);
+  const anchor = before.devices.find(device => device.label === "Camera 1")!;
+  const labels = numberedDeviceNames("Camera", 2, deviceNames(doc), 2);
+  const next = addDevices(doc, labels, "source", anchor.id);
+  const after = buildGraph(next);
+  expect(after.wires).toEqual(before.wires);
+  expect(next.routes).toBe(doc.routes);
+  for (const device of before.devices) {
+    expect(after.devices.find(item => item.id === device.id)).toEqual(device);
+  }
+  const copies = after.devices.filter(device => labels.includes(device.label));
+  expect(copies.map(device => device.id)).toEqual(labels.map(deviceId));
+  expect(copies.every(device => device.inputs === 0 && device.outputs === 0 && device.routes.length === 0)).toBe(true);
+  expect(copies.every(device => device.position.x === anchor.position.x && device.position.y > anchor.position.y)).toBe(true);
+  expect(copies[1].position.y - copies[0].position.y).toBeGreaterThan(102);
+});
+
+it("validates the entire batch against patched names and sibling names", () => {
+  const doc = sampleDocument();
+  doc.modules.patch = false;
+  expect(() => addDevices(doc, ["Free name", " hdmi TO sdi "], "converter")).toThrow("already in use");
+  expect(() => addDevices(doc, ["Converter A", " converter a "], "converter")).toThrow("already in use");
+  expect(() => addDevices(doc, ["Converter A", " "], "converter")).toThrow("Give each device a name");
+  expect(() => addDevices(doc, [], "converter")).toThrow("between 1 and");
+  expect(doc.graphDevices).toEqual([]);
+  expect(doc.graphPositions).toEqual({});
+});
+
+it("skips occupied numbered names and keeps the complete model prefix", () => {
+  expect(numberedDeviceNames("HDMI to SDI converter", 4, ["HDMI to SDI converter 2"])).toEqual([
+    "HDMI to SDI converter 1", "HDMI to SDI converter 3", "HDMI to SDI converter 4", "HDMI to SDI converter 5",
+  ]);
+  expect(numberedDeviceNames("UDX 4K32", 2, [])).toEqual(["UDX 4K32 1", "UDX 4K32 2"]);
+});
+
+it("keeps new converters clear of existing cable runs", () => {
+  const doc = sampleDocument();
+  const before = buildGraph(doc);
+  const paths = routeDiagram(before.devices, before.wires);
+  const labels = ["New converter 1", "New converter 2", "New converter 3", "New converter 4"];
+  const next = addDevices(doc, labels, "converter");
+  for (const label of labels) {
+    const position = next.graphPositions[deviceId(label)];
+    expect(position.x).toBe(370);
+    const box = { ...position, width: 240, height: 102 };
+    for (const { points } of paths.values()) {
+      for (let i = 1; i < points.length; i++) expect(crosses(points[i - 1], points[i], box)).toBe(false);
+    }
+  }
 });
