@@ -490,6 +490,18 @@ async function main() {
       const layout = await evaluate(`(() => { const stage=document.querySelector('.stage-canvas').getBoundingClientRect(); const dock=document.querySelector('.mobile-dock').getBoundingClientRect(); return { clientWidth:document.documentElement.clientWidth, scrollWidth:document.documentElement.scrollWidth, innerHeight, bodyHeight:document.body.getBoundingClientRect().height, stage:{ width:stage.width, height:stage.height, top:stage.top, bottom:stage.bottom }, dock:{ width:dock.width, height:dock.height, top:dock.top, bottom:dock.bottom }, buttons:[...document.querySelectorAll('.mobile-dock button')].map(button=>({ width:button.getBoundingClientRect().width, height:button.getBoundingClientRect().height })) }; })()`);
       check(`${viewport.width}px workspace has no horizontal overflow and keeps a visible stage`, layout.scrollWidth <= layout.clientWidth + 1 && layout.stage.width > 200 && layout.stage.height > 100 && layout.stage.top >= 0 && layout.stage.bottom <= layout.innerHeight, layout);
       check(`${viewport.width}px mobile dock stays visible with four touch targets`, layout.dock.width > 200 && layout.dock.height >= 44 && layout.dock.bottom <= layout.innerHeight + 1 && layout.buttons.length === 4 && layout.buttons.every(button => button.height >= 44), layout);
+      const rail = await evaluate(`(() => {
+        const bounds = selector => {
+          const rect = document.querySelector(selector).getBoundingClientRect();
+          return {top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right,height:rect.height};
+        };
+        return {hud:bounds('.hud'),camera:bounds('.camera-rail'),canvas:bounds('.stage-canvas'),
+          wide:bounds('#hWide'),tele:bounds('#hTele'),badge:bounds('#provenanceBadge')};
+      })()`);
+      check(`${viewport.width}px keeps the lens limits and evidence inside the HUD`,
+        [rail.wide,rail.tele,rail.badge].every(part=>part.height>0&&part.left>=rail.hud.left&&part.right<=rail.hud.right),rail);
+      check(`${viewport.width}px camera presets fit above the canvas`,
+        rail.camera.height>=44 && rail.camera.top>=rail.hud.bottom-1 && rail.camera.bottom<=rail.canvas.top,rail);
       if (viewport.width === 390) {
         const onboarding = await evaluate(`(() => { const dialog=document.getElementById('onboardingDialog'); dialog.showModal(); const rect=dialog.getBoundingClientRect(); const shell=dialog.querySelector('.onboarding-shell').getBoundingClientRect(); const actions=[...dialog.querySelectorAll('.onboarding-actions button')].map(button=>button.getBoundingClientRect()); return {clientWidth:document.documentElement.clientWidth,clientHeight:document.documentElement.clientHeight,scrollWidth:dialog.scrollWidth,clientDialogWidth:dialog.clientWidth,rect:{left:rect.left,top:rect.top,right:rect.right,bottom:rect.bottom},shell:{left:shell.left,right:shell.right},actions:actions.map(rect=>({left:rect.left,right:rect.right,height:rect.height}))}; })()`);
         check('390px Quick Start stays fully inside the viewport', onboarding.rect.left >= -0.5 && onboarding.rect.right <= onboarding.clientWidth + 0.5 && onboarding.rect.top >= -0.5 && onboarding.rect.bottom <= onboarding.clientHeight + 0.5 && onboarding.scrollWidth <= onboarding.clientDialogWidth + 1 && onboarding.shell.left >= onboarding.rect.left - 0.5 && onboarding.shell.right <= onboarding.rect.right + 0.5 && onboarding.actions.every(rect => rect.left >= onboarding.rect.left && rect.right <= onboarding.rect.right && rect.height >= 44), onboarding);

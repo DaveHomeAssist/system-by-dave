@@ -16,6 +16,7 @@ importScripts('./js/sbd-registry.js');
 // December 4: cache the refreshed PixelForge launcher and its editor chunks.
 // December 4: refresh the console bundle with the Signal Flow lanes.
 // December 4: cache the console bundle with Signal Flow bulk devices.
+// December 5: cache the updated Throwline Stage 3D controls and viewport.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();

@@ -4,6 +4,12 @@
   "repos": [
     "DaveHomeAssist/system-by-dave"
   ],
+  "throwlineStageDesign": {
+    "date": "2026-12-05",
+    "route": "https://avbydave.com/ProjectorThrow/Stage3D.html",
+    "scope": "Stage 3D has a camera rail, live lens limits, visible fit evidence and an alignment pattern in the projected image. The AV by Dave Tools view previews the working app.",
+    "acceptance": "Verify projection presets and optical gating on desktop and phone, preservation of offline use, matching public assets and calculated readouts. Field verification remains a separate on-site activity."
+  },
   "head": "9c370be5dc7125eacdfb4591aa85d670a87ba48d",
   "status": "amber",
   "statusReason": "All nine primary Rail identities now recall inside AV Video's shared console. PR #314 and the 9c370be publication preserve selectable, resizable and reconfigurable snapshot panels, stored arrangements, standalone routes and independent app data; production provenance, isolated live browser acceptance and ten-asset parity pass. Stream/Record and physical/operator acceptance remain open.",

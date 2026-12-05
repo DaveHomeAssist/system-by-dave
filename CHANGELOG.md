@@ -1,5 +1,9 @@
 # Changelog
 
+## December 5, 2026. Throwline Stage 3D makeover
+
+- Give the projection scene a larger viewport, direct camera controls and a raster alignment pattern clipped to visible screen coverage. Keep the active set mark and optical stops in view and withhold the lens range when the calculation is blocked. Show the revised workspace on the homepage.
+
 ## December 4, 2026. Signal Flow bulk devices
 
 - Add several units or duplicate an existing device with a name preview. New units start unpatched and keep existing device positions and connections intact.

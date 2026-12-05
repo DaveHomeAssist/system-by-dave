@@ -451,7 +451,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261204-signal-flow-bulk',
+    version:'v20261205-throwline-stage',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
