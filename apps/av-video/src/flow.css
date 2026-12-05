@@ -68,6 +68,12 @@
 .flow-workspace dialog .flow-dialog-close:hover { color: var(--av-text); border-color: var(--av-line-strong); }
 .flow-workspace dialog .flow-dialog-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
 .flow-workspace dialog label { display: flex; flex-direction: column; font-size: 12px; font-weight: 600; gap: 7px; margin-top: 16px; }
+.flow-workspace .device-name-preview { min-width: 0; margin: 16px 0; padding: 0 12px 12px; border: 1px solid var(--av-line-strong); border-radius: 6px; }
+.flow-workspace .device-name-preview legend { padding: 0 4px; font-size: 12px; font-weight: 600; }
+.flow-workspace .device-name-preview input, .flow-workspace dialog input[type="number"] { min-height: 44px; }
+.flow-workspace .device-batch-actions { position: sticky; z-index: 1; bottom: 0; padding: 8px 0; background: var(--av-surface); }
+
+
 @media(min-width:2000px) { .flow-canvas .react-flow__minimap { width: 240px; height: 150px; } }
 @container panel (max-width:979px) { .flow-heading { display: block; } .flow-heading span { display: block; margin-top: 5px; } .flow-route-format { display: none; } }
 @media(max-width:680px) {
