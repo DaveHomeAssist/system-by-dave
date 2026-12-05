@@ -244,7 +244,6 @@ export function FlowCanvas({ doc, selected, onChange, onSelect, onChecks, onEdit
         </fieldset>}
         {deviceError && <p role="alert">{deviceError}</p>}
         <div className="row-actions device-batch-actions">
-          <button type="button" onClick={() => dialog.current?.close()}>Cancel</button>
           <button type="submit" className="primary">{editing ? "Rename device" : validCount && count > 1 ? `Add ${count} devices` : "Add to diagram"}</button>
         </div>
       </form>

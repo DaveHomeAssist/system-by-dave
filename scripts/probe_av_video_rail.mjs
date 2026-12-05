@@ -87,11 +87,17 @@ async function assertFixture(width, height) {
     assert.equal(labelPosition, width >= 1440 ? 'static' : 'absolute');
   }
 
-  const controls = page.locator('.sbd-rail-launcher:visible, .sbd-rail a:visible, .sbd-rail button:visible, .sbd-rail .sbd-rail__entry:visible');
-  for (let index = 0; index < await controls.count(); index += 1) {
-    const box = await controls.nth(index).boundingBox();
-    assert.ok(box && box.width >= 44 && box.height >= 44, `Rail target ${index} is smaller than 44px at ${width}x${height}`);
-  }
+  // A resize can rebuild the Rail between separate locator calls. Measure
+  // the visible controls and their boxes in the same browser snapshot.
+  const targets = await page.locator('.sbd-rail-launcher:visible, .sbd-rail a:visible, .sbd-rail button:visible, .sbd-rail .sbd-rail__entry:visible')
+    .evaluateAll(controls => controls.map(control => {
+      const { width, height } = control.getBoundingClientRect();
+      return { width, height };
+    }));
+  assert.ok(targets.length, `No visible Rail targets at ${width}x${height}`);
+  targets.forEach((box, index) => {
+    assert.ok(box.width >= 44 && box.height >= 44, `Rail target ${index} is smaller than 44px at ${width}x${height}`);
+  });
 }
 
 try {
