@@ -1,5 +1,9 @@
 # Changelog
 
+## December 4, 2026. Signal Flow bulk devices
+
+- Add several units or duplicate an existing device with a name preview. New units start unpatched and keep existing device positions and connections intact.
+
 ## December 4, 2026. Signal Flow cable lanes
 
 - Signal Flow gives feeds separate approaches to shared devices while preserving the patched inputs. The canvas and SVG export use the same routing.
