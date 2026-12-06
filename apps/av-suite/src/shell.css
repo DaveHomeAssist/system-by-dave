@@ -202,3 +202,14 @@ html[data-av-focus="true"] .suite-intro{display:none}
 .suite-blocked{display:grid;align-content:center;justify-items:start;gap:8px;height:100%;max-width:34rem;margin:0 auto;padding:24px;box-sizing:border-box;color:var(--av-text)}
 .suite-blocked h1{margin:0;font-size:22px;line-height:1.25}
 .suite-blocked p{margin:0;font-size:15px;line-height:1.5;color:var(--av-text-2,var(--av-text))}
+
+/* Phone header (390x844 and down): the identity keeps its full name and the actions stay on one row.
+   Install and Export live in Menu > Project here; the inline pair is for wider screens. */
+.suite-install-menu{display:none}
+.suite-identity{min-width:0;flex:1 1 auto}
+.suite-identity h1{white-space:nowrap}
+@media(max-width:719px){
+  .suite-utilities{display:none}
+  .suite-actions{flex:0 0 auto;gap:6px}
+  .topic-menu .suite-install-menu{display:inline-flex;align-items:center;min-height:44px}
+}

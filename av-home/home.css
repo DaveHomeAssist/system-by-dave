@@ -106,8 +106,14 @@ h1, h2 { margin: 0; font: 800 clamp(43px, 5.2vw, 112px)/.93 var(--home-headline)
 .showcase-card p { margin: 9px 0 0; color: var(--home-quiet); font-size: 14px; }
 .showcase-console { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 0; color: var(--home-quiet); font-size: 14px; }
 .showcase-console a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
+.showcase-more { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(10px, 2vw, 26px); }
+.more-card { display: grid; gap: 4px; min-height: 44px; padding: clamp(12px, 1.5vw, 20px); border: 1px solid var(--home-line); border-radius: 6px; color: inherit; text-decoration: none; }
+.more-card:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.more-card strong { font: 750 clamp(17px, 1.7vw, 24px)/1.15 var(--home-headline); letter-spacing: -.03em; }
+.more-card span:last-child { color: var(--home-quiet); font-size: 14px; }
+.more-label { color: var(--av-brand); font: 700 11px/1.4 ui-monospace,monospace; letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 680px) {
-  .showcase-grid { grid-template-columns: minmax(0,1fr); }
+  .showcase-grid, .showcase-more { grid-template-columns: minmax(0,1fr); }
   .showcase-card { display: grid; grid-template-columns: minmax(104px, .65fr) minmax(0, 1fr); }
   .showcase-card img { height: 100%; aspect-ratio: auto; min-height: 110px; }
   .showcase-card > div { align-self: center; }
