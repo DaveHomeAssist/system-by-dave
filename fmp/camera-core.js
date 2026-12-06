@@ -65,6 +65,18 @@ export function positionKeyFromLocation(pathname, search = '') {
   return LEGACY[params.get('camera')] || '';
 }
 
+// Legacy ?camera= and ?position= addresses become the stable /camera/<key>/ path.
+export function canonicalCameraPath(pathname, search = '') {
+  const key = positionKeyFromLocation(pathname, search);
+  if (!key) return '';
+  const parts = pathname.split('/').filter(Boolean);
+  const cameraAt = parts.lastIndexOf('camera');
+  if (cameraAt === -1) return '';
+  const prefix = parts.slice(0, cameraAt);
+  const root = prefix.length ? `/${prefix.join('/')}` : '';
+  return `${root}/camera/${key}/`;
+}
+
 export function positionFor(registry, key) {
   return registry?.positions?.find(position => position.key === key) ||
     FALLBACK_REGISTRY.positions.find(position => position.key === key) ||

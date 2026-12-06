@@ -1885,7 +1885,12 @@ function grabSetup(){
   S.meta.date  = $("fDate").value;
   S.meta.show  = $("fShow").value.trim();
   S.meta.op    = $("fOp").value === "custom" ? $("fOpCustom").value.trim() : $("fOp").value;
-  S.meta.cfg   = $("fCfg").value;
+  var config = $("fCfg").value;
+  if(S.meta.cfg !== config){
+    S.meta.rigVerified = false;
+    $("rigVerified").checked = false;
+    S.meta.cfg = config;
+  }
 }
 ["fDate","fShow","fOp","fOpCustom","fCfg"].forEach(function(id){
   // A select fires input before change, and input already applies a new route, so both keep the stop.
@@ -2065,7 +2070,7 @@ syncRoute(true);
   }
 })();
 </script>
-<script src="./walk-pages.js?v=d93b538de665f9a3"></script>
+<script src="./walk-pages.js?v=0a69e1729e6e6cbd"></script>
 <script type="module" src="./email.js?v=6743ac2f30366875"></script>
 <script type="module" src="./notion.js?v=760791e5db5cab8b"></script>
 </body>

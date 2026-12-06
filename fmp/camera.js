@@ -1,12 +1,12 @@
 import {
   FALLBACK_REGISTRY, createDraft, inspectCameraStore, prepareSubmission, safeCameraRegistry,
-  positionFor, positionKeyFromLocation, resumeAccountDraft, setCheck, setPosition, visibleDrafts, submissionMayHaveReachedServer
-} from './camera-core.js?v=07debf3663cc8963';
+  canonicalCameraPath, positionFor, positionKeyFromLocation, resumeAccountDraft, setCheck, setPosition, visibleDrafts, submissionMayHaveReachedServer
+} from './camera-core.js?v=189a075fd0c3ad50';
 import { CLIENT_ID } from './mail.js?v=fe07a45a7b6d1153';
 import { loadPhotoBlob, loadPhotoFiles, storePhoto } from './photos.js?v=56a96b43f5b35693';
 import { NOTION_API_URL } from './notion-config.js?v=b675c734abe301f4';
 
-import { CAMERA_STAGES, cameraPages, cameraShell } from './camera-view.js?v=794e85363e56d12a';
+import { CAMERA_STAGES, cameraPages, cameraShell } from './camera-view.js?v=4c8d91abe5d1f621';
 
 const view = { stage: 'setup', page: 0 };
 let activePages;
@@ -108,6 +108,16 @@ function saveStore() {
 
 function routePosition() {
   return document.body.dataset.position || positionKeyFromLocation(location.pathname, location.search) || 'pit-center';
+}
+
+function syncCanonicalPositionUrl() {
+  const next = canonicalCameraPath(location.pathname, location.search);
+  if (!next) return;
+  const current = location.pathname.replace(/\/index\.html$/, '/');
+  const normalized = current.endsWith('/') ? current : `${current}/`;
+  if (normalized === next && !location.search) return;
+  history.replaceState(history.state || {}, '', next + location.hash);
+  document.body.dataset.position = positionKeyFromLocation(next, '');
 }
 
 function currentDraft() {
@@ -686,4 +696,5 @@ window.addEventListener('storage', event => {
 window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload();
 });
+syncCanonicalPositionUrl();
 acquireEditing();

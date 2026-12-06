@@ -136,7 +136,12 @@ function prepareSheet(){
 function prepareDialogs(){
  for(const dialog of document.querySelectorAll('dialog[open]')){
   let pager=pagers.get(dialog);
-  if(!pager){dialog.classList.add('flow-dialog');const nodes=[...dialog.children],heading=nodes.shift(),actions=nodes.pop(),body=element('div','dialog-pages');body.append(topic('Details',nodes));dialog.replaceChildren(heading,body);pager=makePager(dialog,()=>[...body.children],()=> 'Details');if(actions)dialog.append(actions);pagers.set(dialog,pager);}
+  if(!pager){
+   // Regrouping detaches the control showModal() focused; put focus back so keyboard users stay on it.
+   const focused=dialog.contains(document.activeElement)?document.activeElement:null;
+   dialog.classList.add('flow-dialog');const nodes=[...dialog.children],heading=nodes.shift(),actions=nodes.pop(),body=element('div','dialog-pages');body.append(topic('Details',nodes));dialog.replaceChildren(heading,body);pager=makePager(dialog,()=>[...body.children],()=> 'Details');if(actions)dialog.append(actions);pagers.set(dialog,pager);
+   if(focused?.isConnected&&document.activeElement!==focused)focused.focus({preventScroll:true});
+  }
   pager.show(0,pager.page);
  }
 }

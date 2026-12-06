@@ -47,8 +47,8 @@ addEventListener('popstate', followHash);
 const search = document.getElementById('reference-search');
 const category = document.getElementById('reference-category');
 const referenceList = document.getElementById('reference-list');
-// Practice tools live in the Practice panel, and the reference search finds them too. Their
-// result rows are built from the Practice cards, so each tool is written once, and they stay
+// 3D Gear Models tools live in the models panel, and the reference search finds them too. Their
+// result rows are built from the model cards, so each tool is written once, and they stay
 // hidden until the search has words, so browsing Reference lists written references only.
 function practiceRow(card) {
   const row = document.createElement('a');
@@ -64,7 +64,7 @@ function practiceRow(card) {
   const title = document.createElement('strong');
   title.textContent = card.querySelector('h3')?.textContent || '';
   const detail = document.createElement('small');
-  detail.textContent = `Practice · ${card.querySelector('.model-copy > p:not(.eyebrow)')?.textContent || ''}`;
+  detail.textContent = `3D Gear Models · ${card.querySelector('.model-copy > p:not(.eyebrow)')?.textContent || ''}`;
   const body = document.createElement('span');
   body.append(title, detail);
   const arrow = document.createElement('span');
