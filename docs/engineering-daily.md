@@ -12,6 +12,8 @@ Acceptance: desktop and phone journeys, both themes, complete single-column edit
 
 Public release uses the repository's normal Pages workflow. A local export or a successful push alone does not establish deployment.
 
+The exporter checks the candidate against the published editions before writing any archive or card. An older archive or a reassigned edition date stops the export. New editions must keep prior lesson content and story-card hashes, use the next IDs and occupy unused dates. The previously current lesson can become archived. A correction to the same set of dated editions continues through the existing review procedure.
+
 `node scripts/probe_engineering_daily.cjs` exercises the served archive at five sizes in both themes, including filter recovery, complete Summary pagination, lab feedback, reload, PNG dimensions and return links. Set `BASE_URL` to the release origin for the same live check. The PR and Pages workflows run this gate. Full authoring verifiers additionally cover every edition diagram and every story card before export.
 
 Compatibility: ECP-1.0 revision 1.0, educational presentation consumer. The models remain generic procedural geometry in arbitrary illustrative units, with no shared catalog schema, physical equipment claim or control interface added. The embedded Three.js version is r184; existing context loss fallback and page lifecycle cleanup are retained.

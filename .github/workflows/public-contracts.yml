@@ -50,6 +50,7 @@ jobs:
             if curl --silent --fail http://127.0.0.1:8000/demos/engineering-daily/ >/dev/null; then break; fi
             sleep 1
           done
+          node --test scripts/engineering_daily_history.test.cjs
           node scripts/probe_engineering_daily.cjs
           node scripts/probe_engineering_entry.cjs
 

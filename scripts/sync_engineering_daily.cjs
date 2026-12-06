@@ -1,12 +1,17 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {applyPolish,applyEditorialTracks}=require('./engineering_daily_polish.cjs');
+const {verifyEditionHistory}=require('./engineering_daily_history.cjs');
 const prepareTracks=process.argv[2]==='--prepare-tracks';
 const input=process.argv[prepareTracks?3:2];
 if(!input)throw Error('Pass the canonical archive HTML path');
-const source=fs.readFileSync(input,'utf8'),match=source.match(/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/);
-if(!match)throw Error('Archive data missing');
-const records=JSON.parse(match[1]),root=path.resolve(__dirname,'../demos/engineering-daily');
+function readRecords(html){
+ const match=html.match(/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/);
+ if(!match)throw Error('Archive data missing');
+ return JSON.parse(match[1]);
+}
+const source=fs.readFileSync(input,'utf8'),records=readRecords(source);
+const root=path.resolve(__dirname,'../demos/engineering-daily');
 if(!records.length||new Set(records.map(r=>r.id)).size!==records.length)throw Error('Invalid edition IDs');
 if(prepareTracks){
  const output=process.argv[4];
@@ -74,11 +79,18 @@ for(const record of records){
   files.push({name,id:record.id,date:record.date,title:record.title,sha256:sha(bytes)});
  }
 }
+const indexPath=path.join(root,'index.html'),releasePath=path.join(root,'release.json');
+if(fs.existsSync(indexPath)||fs.existsSync(releasePath)){
+ const published=readRecords(fs.readFileSync(indexPath,'utf8'));
+ const receipt=JSON.parse(fs.readFileSync(releasePath,'utf8'));
+ if(receipt.editions!==published.length)throw Error('Published archive and release disagree on edition count');
+ verifyEditionHistory(published,readRecords(html),receipt.files,files);
+}
 // An incomplete candidate must leave the existing archive, cards and receipt together.
 fs.mkdirSync(path.join(root,'Story Cards'),{recursive:true});
 for(const {name,bytes} of preparedCards)fs.writeFileSync(path.join(root,'Story Cards',name),bytes);
-fs.writeFileSync(path.join(root,'index.html'),html);
-fs.writeFileSync(path.join(root,'release.json'),JSON.stringify({schema:1,sourceSha256:sha(source),publicSha256:sha(html),editions:records.length,files},null,2)+'\n');
+fs.writeFileSync(indexPath,html);
+fs.writeFileSync(releasePath,JSON.stringify({schema:1,sourceSha256:sha(source),publicSha256:sha(html),editions:records.length,files},null,2)+'\n');
 console.log(JSON.stringify({editions:records.length,files:files.length,publicSha256:sha(html)}));
 
 require('./sync_av_search.cjs').writeIndex();

@@ -138,6 +138,7 @@ jobs:
           curl --silent --fail http://127.0.0.1:8000/av/ >/dev/null
           node scripts/probe_av_themes.js
           node scripts/probe_led_wall_configurator.js
+          node --test scripts/engineering_daily_history.test.cjs
           node scripts/probe_engineering_daily.cjs
           node scripts/probe_engineering_entry.cjs
 
