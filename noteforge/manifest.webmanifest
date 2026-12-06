@@ -1,7 +1,7 @@
 {
   "name": "NoteForge",
   "short_name": "NoteForge",
-  "description": "A local-first markdown notes app with wikilinks, backlinks, tags, and a graph.",
+  "description": "Private, offline Markdown notes with linked pages. No account, and your notes stay in your browser.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
