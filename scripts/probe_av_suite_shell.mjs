@@ -524,6 +524,153 @@ try {
     }
   }
   console.log('Add from empty space: five Front Office choices, keyboard focus, Back, Escape and final choice passed at nine sizes in both themes.');
+  /* A phone held sideways is tablet width with room for one row of panels (PHONE-LANDSCAPE-1, option C,
+     decided 2026-12-06). Under 500px tall a view of one or two panels stays side by side, and a view of
+     three or more shows one panel with the switcher. A returning visitor is used throughout: with the
+     first-visit card dismissed the header shares the strip's row, which is where Add panel was covered. */
+  const returning = async (width, height) => {
+    const sidewaysContext = await browser.newContext({ viewport: { width, height } });
+    await sidewaysContext.addInitScript(() => { try { localStorage.setItem('sbd.avSuite.intro.v1', 'dismissed'); } catch { /* storage refused */ } });
+    const sidewaysPage = await sidewaysContext.newPage();
+    sidewaysPage.on('pageerror', error => errors.push(error.message));
+    return sidewaysPage;
+  };
+  const shown = target => target.evaluate(() => {
+    const box = element => { const b = element.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, right: b.right, bottom: b.bottom }; };
+    const quick = document.querySelector('.console-shell > .console-quick');
+    return {
+      mode: [...document.querySelector('.console-shell').classList].find(name => name.startsWith('mode-')),
+      inView: Number(document.querySelector('.suite-app').dataset.panels),
+      panels: [...document.querySelectorAll('.console-panel')].map(panel => ({ app: panel.dataset.app, panel: panel.dataset.panel, frame: box(panel), body: box(panel.querySelector('.console-body')) })),
+      grid: box(document.querySelector('.console-grid')),
+      quick: quick && { ...box(quick), buttons: [...quick.querySelectorAll('button')].map(button => ({ label: button.firstChild?.textContent.trim(), pressed: button.getAttribute('aria-pressed') === 'true', h: button.getBoundingClientRect().height })) },
+      // Every control in the shared top row must be the thing a tap at its centre lands on.
+      covered: [...document.querySelectorAll('.console-strip > button, .console-tools > button, .suite-header .suite-actions button')].filter(control => !control.closest('dialog') && control.getBoundingClientRect().width > 0).flatMap(control => {
+        const b = control.getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return control === hit || control.contains(hit) ? [] : [`${control.getAttribute('aria-label') || control.textContent.trim()} is under ${hit?.closest('button, a, select')?.getAttribute('aria-label') || hit?.closest('button, a, select')?.textContent.trim() || hit?.tagName}`];
+      }),
+      fits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 && document.documentElement.scrollHeight <= document.documentElement.clientHeight + 1,
+    };
+  });
+  const onePanelWithSwitcher = (state, at) => {
+    assert.equal(state.mode, 'mode-phone', `${at}: a view of ${state.inView} panels shows one at a time`);
+    assert.equal(state.panels.length, 1, `${at}: one panel on screen`);
+    assert.ok(state.panels[0].body.h >= 120 && state.panels[0].body.w >= state.grid.w - 24, `${at}: the panel body is usable (${Math.round(state.panels[0].body.w)}x${Math.round(state.panels[0].body.h)})`);
+    assert.ok(state.quick && state.quick.h >= 44 && state.quick.h <= 60, `${at}: the switcher is one bar (${state.quick && Math.round(state.quick.h)}px)`);
+    assert.ok(state.quick.y >= state.grid.bottom - 1 && state.quick.y >= state.panels[0].frame.bottom - 1, `${at}: the switcher sits under the workspace`);
+    assert.deepEqual(state.quick.buttons.filter(button => button.h < 43.5), [], `${at}: switcher touch targets`);
+    assert.equal(state.quick.buttons.filter(button => button.pressed).length, 1, `${at}: the switcher marks the panel on screen`);
+    assert.deepEqual(state.covered, [], `${at}: top-row controls are reachable`);
+    assert.ok(state.fits, `${at}: the page does not scroll`);
+  };
+  const sideBySide = (state, at, count = 2) => {
+    assert.equal(state.mode, 'mode-tablet', `${at}: a view of ${state.inView} panels keeps the grid`);
+    assert.equal(state.panels.length, count, `${at}: ${count} panels on screen`);
+    assert.equal(state.quick, null, `${at}: no switcher bar`);
+    assert.deepEqual(state.covered, [], `${at}: top-row controls are reachable`);
+    assert.ok(state.fits, `${at}: the page does not scroll`);
+  };
+  for (const [width, height] of [[844, 390], [740, 360], [1024, 480]]) {
+    const at = `${width}x${height}`;
+    const sidewaysPage = await returning(width, height);
+    try {
+      // Three panels (Video's opening view): one at a time, and the switcher changes which.
+      await sidewaysPage.goto(`${BASE}/av/?app=video`);
+      await sidewaysPage.locator('.console-shell.mode-phone > .console-quick').waitFor();
+      let state = await shown(sidewaysPage);
+      assert.equal(state.inView, 3, `${at}: Video opens on a three-panel view`);
+      onePanelWithSwitcher(state, `${at} Video`);
+      const before = state.panels[0].panel;
+      const other = state.quick.buttons.find(button => !button.pressed).label;
+      await sidewaysPage.locator('.console-shell > .console-quick').getByRole('button', { name: other, exact: true }).click();
+      await sidewaysPage.waitForFunction(previous => document.querySelector('.console-panel')?.dataset.panel !== previous, before);
+      state = await shown(sidewaysPage);
+      onePanelWithSwitcher(state, `${at} Video after ${other}`);
+      assert.equal(state.quick.buttons.find(button => button.pressed).label, other, `${at}: ${other} is marked after it is chosen`);
+      // Two panels (The Shop's opening view) stay side by side with usable bodies.
+      await sidewaysPage.goto(`${BASE}/av/?app=shop`);
+      await sidewaysPage.locator('.console-shell.mode-tablet .console-panel').nth(1).waitFor();
+      state = await shown(sidewaysPage);
+      sideBySide(state, `${at} The Shop`);
+      assert.ok(Math.abs(state.panels[0].frame.y - state.panels[1].frame.y) < 1 && state.panels[1].frame.x > state.panels[0].frame.right - 1, `${at}: The Shop's two panels share one row`);
+      assert.deepEqual(state.panels.filter(panel => panel.body.h < 120), [], `${at}: both bodies are usable`);
+      // A third panel, from another department, moves the view to the switcher, which lists it by department.
+      // The two panels fill the view, so Add panel first asks how to make space.
+      await sidewaysPage.locator('.console-tools').getByRole('button', { name: /Add panel/ }).click();
+      const sidewaysChooser = sidewaysPage.getByRole('dialog', { name: 'Add panel' });
+      await sidewaysChooser.getByRole('button', { name: 'Split the focused panel', exact: true }).click();
+      await sidewaysChooser.getByRole('button', { name: 'Lighting', exact: true }).click();
+      await sidewaysChooser.locator('.console-choices button').filter({ hasText: 'Fixtures' }).click();
+      await sidewaysPage.locator('.console-shell.mode-phone .console-panel[data-app="Lighting"]').waitFor();
+      state = await shown(sidewaysPage);
+      onePanelWithSwitcher(state, `${at} The Shop with Lighting`);
+      assert.equal(state.quick.buttons.find(button => button.pressed).label, 'Lighting: Fixtures', `${at}: the added panel is on screen and named with its department`);
+      // Closing it returns the view to two panels side by side.
+      await sidewaysPage.getByRole('button', { name: 'Fixtures options', exact: true }).click();
+      await sidewaysPage.getByRole('menuitem', { name: 'Close panel' }).click();
+      await sidewaysPage.locator('.console-shell.mode-tablet .console-panel').nth(1).waitFor();
+      sideBySide(await shown(sidewaysPage), `${at} The Shop again`);
+    } finally { await sidewaysPage.context().close(); }
+  }
+  // Height decides it, not width: the same three-panel view keeps its grid on a screen that is not short.
+  for (const [width, height] of [[844, 500], [1024, 768]]) {
+    const tallPage = await returning(width, height);
+    try {
+      await tallPage.goto(`${BASE}/av/?app=video`);
+      await tallPage.locator('.console-shell.mode-tablet .console-panel').nth(2).waitFor();
+      sideBySide(await shown(tallPage), `${width}x${height} Video`, 3);
+    } finally { await tallPage.context().close(); }
+  }
+  // The blank Workspace has no application list of its own, so its switcher is the panels in the view.
+  const mixedPage = await returning(1440, 900);
+  try {
+    await mixedPage.goto(`${BASE}/av/`);
+    const mixedChooser = mixedPage.getByRole('dialog', { name: 'Add panel' });
+    for (const [group, name, splitPanel] of [['AV Calculator', 'Audio Delay'], ['Audio', 'Inputs', 'Audio Delay'], ['AV Video', 'Signal Flow']]) {
+      if (splitPanel) {
+        await mixedPage.getByRole('button', { name: `${splitPanel} options`, exact: true }).click();
+        await mixedPage.getByRole('menuitem', { name: 'Split top and bottom', exact: true }).click();
+      } else await mixedPage.locator('.console-tools').getByRole('button', { name: /Add panel/ }).click();
+      await mixedChooser.getByRole('button', { name: group, exact: true }).click();
+      await mixedChooser.locator('.console-choices button').filter({ hasText: name }).click();
+    }
+    assert.equal(await mixedPage.locator('.console-panel').count(), 3, 'three departments share the blank Workspace');
+    const mixed = [['AV Calculator: Audio Delay', 'AV Calculator'], ['Audio: Inputs', 'Audio'], ['AV Video: Signal Flow', 'AV Video']];
+    for (const [width, height] of [[844, 390], [375, 812]]) {
+      await mixedPage.setViewportSize({ width, height });
+      await mixedPage.locator('.console-shell.mode-phone > .console-quick').waitFor();
+      const state = await shown(mixedPage);
+      assert.deepEqual(state.quick.buttons.map(button => button.label), mixed.map(([label]) => label), `${width}x${height}: the switcher lists each panel in the mixed view`);
+      if (height < 500) onePanelWithSwitcher(state, `${width}x${height} mixed Workspace`);
+      for (const [label, app] of mixed) {
+        await mixedPage.locator('.console-shell > .console-quick').getByRole('button', { name: label, exact: true }).click();
+        await mixedPage.locator(`.console-panel[data-app="${app}"]`).waitFor();
+        assert.equal(await mixedPage.locator('.console-panel').count(), 1, `${width}x${height}: ${label} is shown alone`);
+        assert.equal(await mixedPage.locator('.console-shell > .console-quick button[aria-pressed="true"]').textContent(), label, `${width}x${height}: ${label} is marked`);
+      }
+    }
+    await mixedPage.setViewportSize({ width: 1440, height: 900 });
+    await mixedPage.locator('.console-shell.mode-desktop').waitFor();
+    assert.equal(await mixedPage.locator('.console-panel').count(), 3, 'switching on a phone leaves all three panels in the view');
+  } finally { await mixedPage.context().close(); }
+  // On every short screen the header shares the strip's row; nothing in it may lie over a strip control.
+  for (const [width, height] of [[667, 375], [320, 256]]) {
+    const shortPage = await returning(width, height);
+    try {
+      for (const app of ['', '?app=video']) {
+        await shortPage.goto(`${BASE}/av/${app}`);
+        await shortPage.locator('.console-shell.mode-phone').waitFor();
+        assert.deepEqual((await shown(shortPage)).covered, [], `${width}x${height} /av/${app}: top-row controls are reachable`);
+      }
+      // The palette and Export left that row; both remain in the Menu.
+      await suiteTopic(shortPage, 'Appearance');
+      assert.equal(await shortPage.getByLabel('Palette').isVisible(), true, `${width}x${height}: the palette is in the Menu`);
+      await suiteTopic(shortPage, 'Project');
+      assert.equal(await shortPage.locator('dialog.topic-menu[open]').getByRole('button', { name: 'Export', exact: true }).isVisible(), true, `${width}x${height}: Export is in the Menu`);
+      await closeTopics(shortPage);
+    } finally { await shortPage.context().close(); }
+  }
+  console.log('Phone held sideways: views of three or more panels show one panel with the switcher at 844x390, 740x360 and 1024x480, two-panel views stay side by side, mixed views list every panel, and Add panel is reachable on every short screen.');
   const blockedContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   try {
     await blockedContext.addInitScript(() => { Storage.prototype.setItem = function () { throw new DOMException('Storage blocked', 'QuotaExceededError'); }; });

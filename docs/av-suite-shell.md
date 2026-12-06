@@ -26,7 +26,17 @@ The Add panel chooser starts with application topics; choosing one replaces
 that list with its panels and a Back action. Back or Escape inside a group returns to the group list with focus on the group just left; Escape from the list closes the chooser. Search spans the library.
 Phone panel shortcuts remain directly available below the workspace. Short
 screens combine the header and workspace controls into one row so Diagram
-tools remain reachable at 320 by 256 and 844 by 390.
+tools remain reachable at 320 by 256 and 844 by 390. That row holds the
+header's Menu button only: Install, Export and the palette are in the Menu on
+a screen under 500px tall and under 1100px wide, because anything more in the
+row lies over Add panel.
+
+A phone held sideways (under 500px tall, 720px to 1099px wide) keeps a view of
+one or two panels side by side and shows a view of three or more one panel at
+a time with the same switcher (decision PHONE-LANDSCAPE-1, option C,
+2026-12-06). The switcher lists the application's panels and any other panel
+in the view, so a mixed view and the blank Workspace can reach every panel
+they hold.
 
 Video diagram tools use the same pattern for Devices, Routes, and Arrange and
 export. The canvas fills the reclaimed toolbar space. React Flow attribution
@@ -215,7 +225,9 @@ standalone routes still live; they redirect in C.
    with "Open full" to the standalone route. Saved layout bytes remain
    unchanged on opening.
 5. Phone (under 720px) shows one panel with the shell's panel switcher; tablet
-   shows two across; desktop the 12×8 grid. No page scrolling at 375, 680,
+   shows two across; desktop the 12×8 grid. A tablet-width screen under 500px
+   tall shows two across for a view of up to two panels and one panel with the
+   switcher for a larger view. No page scrolling at 375, 680,
    1024×690, 1100, 1440 and 3440 widths in both palettes.
 6. After slice C, every retired route answers with a redirect stub, is absent
    from Toolbox, sitemap, offline assets and public counts, and

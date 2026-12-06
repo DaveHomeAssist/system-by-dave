@@ -61,6 +61,8 @@ not shared-workspace adoption or legacy tool parity.
   - Tablet (under 1100px): two panels across, in reading order.
   - Phone (under 720px): one panel, with a labelled bottom panel switcher.
   - A console may also choose the phone presentation for a short screen that is wider than that, such as a phone held sideways; Equipment Lab, the standalone Calculator and the retained family builds do so under 500px tall. The switcher stays a bar at any width. Its buttons and background at those widths belong to the console.
+  - The AV Suite shell chooses it by panel count (decision PHONE-LANDSCAPE-1, option C, 2026-12-06). Under 500px tall and 720px to 1099px wide, a view of one or two panels stays side by side, and a view of three or more shows one panel with the switcher. Two panels have a usable body in one row (385 × 212 at 844 × 390); a second row left each about 79px. The count is the view's panels, so adding a third panel moves the view to the switcher and closing one returns it to the grid.
+  - Wherever the shell shows one panel at a time, its switcher lists the application's panels and then any panel in the view that list leaves out, named with its department (`Audio: Inputs`). The blank Workspace has no application list, so its switcher is the panels in the view.
   - The desktop arrangement is never rewritten by a narrower presentation.
 
 ## Persistence

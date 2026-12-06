@@ -402,8 +402,7 @@
     "D7: fixes in other repos (fmp-suite, DeckForge, BPM Delay, Lansdowne, PlotForge) - do upstream now or defer?",
     "D8: record the audit outcome in the repo like docs/fmp-camera-simulator-audit-2026-09.md? (recommended)",
     "AVV-STREAM-KEY-1 [unlocks Stream/Record runtime]: Option 1 block raw stream keys at every AV Video import, original, storage, export and recovery boundary (recommended), or Option 2 retain warning-only behavior and classify all resulting documents as potentially credential-bearing?",
-    "DIAG-1 [unlocks AVC-16 and the AVC-15 recovery panel; held by Dave 2026-10-28]: how production errors reach Dave. Option A local-only recovery panel with Copy diagnostics (version, source commit, browser, recent errors, offline status) kept on the device, with no third party and no CSP change (recommended); Option B hosted error tracker such as Sentry, with a connect-src change and a third-party script; Option C self-hosted report endpoint, with a connect-src change and a service to maintain.",
-    "PHONE-LANDSCAPE-1 [unlocks readable three-panel views on a phone held sideways]: under 500 px tall the console keeps two panels across, so a view of three or more panels gives each about 79 px of body at 844 x 390 (measured 2026-11-13 and again 2026-12-06, when seven of the ten applications opened on a three-panel view; Maximize is one tap away). Keep it (A), show one panel with the switcher as the standalone pages do (B), or keep two across for views of up to two panels and use the switcher for larger views (C, recommended)?"
+    "DIAG-1 [unlocks AVC-16 and the AVC-15 recovery panel; held by Dave 2026-10-28]: how production errors reach Dave. Option A local-only recovery panel with Copy diagnostics (version, source commit, browser, recent errors, offline status) kept on the device, with no third party and no CSP change (recommended); Option B hosted error tracker such as Sentry, with a connect-src change and a third-party script; Option C self-hosted report endpoint, with a connect-src change and a service to maintain."
   ],
   "files": [
     {
@@ -1476,6 +1475,34 @@
         ],
         "nextAction": "Dave checks the layouts on a physical phone, held sideways and upright."
       }
+    },
+    "phoneLandscapeSwitcher": {
+      "checkedOn": "2026-12-06",
+      "decision": "PHONE-LANDSCAPE-1, option C, answered by Dave on 2026-12-06",
+      "scope": "The /av/ console shell only (apps/av-suite). On a screen under 500 px tall and 720 px to 1099 px wide, a view of three or more panels shows one panel with the switcher; a view of one or two stays side by side. The switcher also lists panels in the view that the application list leaves out, wherever one panel shows at a time. On every screen under 500 px tall and under 1100 px wide the header row keeps the Menu button only, so Add panel is not covered",
+      "hostBase": "3781f45e03e4a6be0a13fd2e23e003b2ca6d8b0a",
+      "status": "Implemented and verified locally in emulated Chromium; not yet merged",
+      "cacheGeneration": "v20261206-landscape-switcher",
+      "compatibility": "No storage key, stored layout, view, export schema, route or shared console engine change. The count is read from the view at render time; the desktop arrangement is never rewritten. Standalone pages keep their own rule (phone presentation under 500 px tall at any panel count)",
+      "measured": {
+        "threePanelViewAt844x390": "one panel, body 780 x 167, switcher 45 px; was three panels at 385 x 79 (AV Calculator 385 x 72)",
+        "threePanelViewAt740x360": "one panel, body 676 x 137",
+        "twoPanelViewAt844x390": "two panels side by side at 385 x 212, unchanged (The Shop, Lighting, Equipment Lab)",
+        "mixedWorkspaceAt844x390": "three departments: one panel at 780 x 154 with all three in the switcher; was three panels at 385 x 72",
+        "mixedWorkspaceAt375x812": "the switcher lists all three panels; it was an empty 44 px bar",
+        "applicationsOnThreePanelViews": "AV Video, Audio, Show Control, Show Ops, Front Office, Power Network and Cable, AV Calculator",
+        "addPanel": "reachable at 844 x 390, 740 x 360, 1024 x 480, 667 x 375 and 320 x 256 with the first-visit card dismissed; on the live build of 2026-12-06 it lay under the header palette toggle or Export show at each of those sizes, because the strip keeps 96 px clear and the header controls took 124 px to 243 px"
+      },
+      "verification": {
+        "runner": "Cloud session, Linux Chromium with SwiftShader, Node 22"
+      },
+      "limits": [
+        "Sizes are emulated in Chromium. No physical phone was used.",
+        "The palette toggle, Export show and Install leave the header row on screens under 500 px tall and under 1100 px wide; they stay in the Menu there. Taller screens are unchanged.",
+        "At 500 px tall and above, a three-panel view at tablet width still uses two rows.",
+        "A view that holds two panels of the same type lists that type once; the switcher reaches the first."
+      ],
+      "nextAction": "Dave checks a three-panel view on a physical phone held sideways."
     }
   },
   "historicalFindings": [
@@ -1553,6 +1580,13 @@
       "id": "AVC-D5",
       "question": "D5: theme toggle for ~38 tools in shared nav, no new storage key - placement OK, and must every worksheet support both palettes?",
       "resolution": "Settled by the October 3–4 six-candidate implementation request and workspace WEB rules; do not re-ask."
+    },
+    {
+      "id": "PHONE-LANDSCAPE-1",
+      "question": "PHONE-LANDSCAPE-1 [unlocks readable three-panel views on a phone held sideways]: under 500 px tall the console keeps two panels across, so a view of three or more panels gives each about 79 px of body at 844 x 390 (measured 2026-11-13 and again 2026-12-06, when seven of the ten applications opened on a three-panel view; Maximize is one tap away). Keep it (A), show one panel with the switcher as the standalone pages do (B), or keep two across for views of up to two panels and use the switcher for larger views (C, recommended)?",
+      "resolution": "Option C. Dave answered \"go with C for PHONE-LANDSCAPE-1\" in the cloud session on 2026-12-06. Under 500 px tall and 720 px to 1099 px wide, the console keeps a view of one or two panels side by side and shows a view of three or more one panel at a time with the switcher. Do not re-ask.",
+      "answeredOn": "2026-12-06",
+      "evidence": "evidence.phoneLandscapeSwitcher"
     }
   ],
   "historicalEvidence": [

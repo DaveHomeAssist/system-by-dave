@@ -1,5 +1,12 @@
 # Changelog
 
+## December 6, 2026. Three-panel views on a phone held sideways
+
+- Decision PHONE-LANDSCAPE-1 is settled as option C (Dave, 2026-12-06). In the `/av/` console, on a screen under 500px tall and 720px to 1099px wide, a view of one or two panels stays side by side and a view of three or more shows one panel with the switcher under it. At 844 × 390 that panel's body is 780 × 167. It was 385 × 79 in the three-panel views that seven of the ten applications open on. The Shop, Lighting and Equipment Lab open on two panels and are unchanged at 385 × 212.
+- Wherever the console shows one panel at a time, the switcher now also lists the panels in the view that the application's own list leaves out, named with their department (`Audio: Inputs`). A mixed view on a phone had Add panel as its only way to the other panels, and the blank Workspace showed an empty bar.
+- Add panel is reachable again on short screens. With the first-visit card dismissed the header shares the strip's row, where the strip keeps 96px clear and the header's controls took 124px to 243px, so the palette toggle or Export show lay over Add panel on every screen under 500px tall and under 1100px wide. That row now holds the Menu button only. The palette, Export and Install are in the Menu on those screens.
+- `scripts/probe_av_suite_shell.mjs` checks all three as a returning visitor at 844 × 390, 740 × 360 and 1024 × 480, the unchanged grid at 844 × 500, a three-department Workspace, and the top row at 667 × 375 and 320 × 256. Probes wait for the presentation through `shellMode` in `scripts/av-menu-journey.mjs`. The offline cache generation is `v20261206-landscape-switcher`.
+- Sizes are emulated in Chromium. This is not checked on a physical phone.
 ## December 6, 2026. NoteForge audit follow-ups
 
 - The NoteForge page fills the visible screen on phones: the shell integration style now uses `100dvh` (with a `100vh` fallback), so the bottom tab bar no longer sits under a collapsing browser toolbar. Re-synced from NoteForge 3990526; only `noteforge/index.html` and its provenance changed.
