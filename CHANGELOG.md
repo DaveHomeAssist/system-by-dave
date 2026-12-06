@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Timecode and frame counting
+
+- Add or subtract a frame count or timecode interval, check a signed frame index and convert the interval to milliseconds. The field card explains fractional rates, drop-frame labels and 2:3 pulldown. The Three Clocks demo lets operators change genlock, LTC and audio word clock independently.
+
 ## December 6, 2026. Video bandwidth fit
 
 - Compare active-picture bandwidth with HDMI TMDS, single-link SDI, ST 2110-20 and NDI transport profiles. Each result gives its assumptions and source. SDI results link to the cable reach table. The connector capability sheet covers HDMI, DisplayPort, USB-C and Thunderbolt ports, cables, and optional features. The console and bandwidth checker link directly to the existing frame-rate conversion demo in Daily edition 043.
