@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Signal troubleshooting
+
+The cable-swap game links to six new audio, network and LED cases. Field Kit practice includes three HDMI handshakes, a signal-tracing guide for audio and an LED wall artifact tree.
+
 ## December 6, 2026. Distro and lighting planning
 
 The Field Kit compares single-phase and three-phase wye demand and generator running capacity. Beam diameter uses the shared distance preference. The fixture counter assigns complete footprints and displays DMX, sACN and Art-Net addresses.

@@ -68,6 +68,7 @@ STATIC_PAGES = [
     ("field-kit/network/", "monthly", "0.7"),
     ("field-kit/learn/", "monthly", "0.7"),
     ("field-kit/power-lighting/", "monthly", "0.7"),
+    ("field-kit/troubleshooting/", "monthly", "0.7"),
     # Rehearsal Capture is public-facing (linked from the avbydave.com home page and the console).
     ("rehearsal-capture/", "monthly", "0.7"),
     # hat-in-ring/ is a noindex handoff; production lives at hatinring.com.
