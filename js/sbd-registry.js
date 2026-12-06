@@ -411,7 +411,7 @@
   /* Guide pages are not tools: they stay out of the sitemap, the offline
      suite and the public tool count. Search and the Learn section link them. */
   var GUIDES=[
-    {id:'learn',icon:'book',name:'Learn',href:'learn/',badge:'LIBRARY',blurb:'Sourced AV explainers and field procedures.',keywords:['learn','knowledge base','articles','how to','explainer','guide']},
+    {id:'learn',icon:'learn',name:'Learn',href:'learn/',badge:'LIBRARY',blurb:'Sourced AV explainers and field procedures.',keywords:['learn','knowledge base','articles','how to','explainer','guide']},
     {id:'kb-hdmi-to-sdi',icon:'book',name:'HDMI to SDI: converters, DAs and monitors',href:'learn/video-hdmi-to-sdi-conversion/',badge:'ARTICLE',blurb:'Pick the right box to convert, distribute or see a signal.',keywords:['hdmi','sdi','converter','scaler','distribution amplifier','decimator','flypack']},
     {id:'kb-connect-ptz',icon:'book',name:'Connect a PTZ camera',href:'learn/cameras-connect-a-ptz/',badge:'ARTICLE',blurb:'Picture, IP control and finding a camera address.',keywords:['ptz','camera','ip address','visca','ndi','discovery','joystick']},
     {id:'kb-unicast-multicast',icon:'book',name:'Unicast vs multicast on a lighting network',href:'learn/lighting-unicast-vs-multicast/',badge:'ARTICLE',blurb:'sACN and Art-Net delivery, IGMP snooping and the querier.',keywords:['sacn','art-net','multicast','unicast','igmp','universe']},

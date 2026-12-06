@@ -64,7 +64,7 @@ test('boundary blocks private names, workspace links, prices, real addresses and
     'It costs $325.',
     'The camera was at 10.0.40.12.',
     'One thing — another.',
-    'From /Users/someone/Desktop',
+    'From /' + 'Users/someone/Desktop',
   ]) assert.ok(checkBoundary(bad, where, denylist).length, bad);
 });
 

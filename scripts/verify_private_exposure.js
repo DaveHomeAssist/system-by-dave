@@ -15,6 +15,7 @@ function publishForbidden(name) {
   const norm = String(name).split('\\').join('/');
   if (privatePath(norm)) return 'private workspace material';
   if (norm === 'career-market.html') return 'private career page';
+  if (norm.startsWith('data/kb/')) return 'Learn source (published as generated pages)';
   if (/^(?:docs|scripts|reports|schemas|design)\//.test(norm) || norm.startsWith('.claude/')) return 'internal tree';
   if (norm.startsWith('apps/') && !norm.startsWith('apps/projctl/public/')) return 'application source';
   if (norm.startsWith('wst/hosting/scripts/')) return 'hosting tooling';

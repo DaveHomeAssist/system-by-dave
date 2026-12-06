@@ -207,7 +207,7 @@ try {
     'console:av-video', 'console:audio', 'console:show-control', 'console:show-ops', 'console:front-office', 'console:shop', 'console:infrastructure', 'console:lighting',
     'tool:teleprompter', 'tool:show-timer', 'tool:cue-sheet', 'tool:pixelforge', 'tool:stageplotter', 'external:rehearsal-capture',
     'console:equipment-lab', 'tool:gear-reference',
-    'guide:frame-sync', 'guide:fault-finding', 'guide:field-kit'
+    'guide:learn', 'guide:frame-sync', 'guide:fault-finding', 'guide:field-kit'
   ], 'the rail is Featured, Departments, Show tools, Reference and Learn');
   assert.deepEqual(await page.locator('.sbd-rail__heading').allTextContents(), ['Featured', 'Departments', 'Show tools', 'Reference', 'Learn']);
   assert.equal(await page.locator('.sbd-rail__search-input').count(), 1);
