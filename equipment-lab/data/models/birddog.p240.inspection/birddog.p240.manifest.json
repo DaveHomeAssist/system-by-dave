@@ -18,8 +18,8 @@
     },
     "definition": {
       "name": "birddog.p240.definition.json",
-      "bytes": 77130,
-      "sha256": "afe3c440d55a38168a6d93371f9b0df82b07e6b733870ab36448b67b5bc2b668"
+      "bytes": 77096,
+      "sha256": "86f3c08746f7e0da1c9b308f17023dfd845bd2c3c561e35cbf47d6213af289c8"
     }
   },
   "sourceHashes": {
@@ -63,5 +63,5 @@
     "includeCustomExtensions": false,
     "compression": "none"
   },
-  "qualification": "Not qualified. Approximate inspection geometry from the pinned FMP source; no physical comparison."
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned source; no physical comparison."
 }

@@ -184,7 +184,7 @@ hatFiles.forEach((file) => {
 [
   ['av-workbook.html', 'https://avbydave.com/'],
   ['cueforge.html', 'https://systembydave.com/cueforge.html'],
-  ['plotforge.html', 'https://plotforge-beta.vercel.app/'],
+  ['plotforge.html', 'https://plotforge-landing.vercel.app/'],
   ['marsscape/index.html', 'https://mixmash.games/mars/'],
   ['command53/index.html', 'https://systembydave.com/command53/']
 ].forEach(([file, expectedCanonical]) => {
