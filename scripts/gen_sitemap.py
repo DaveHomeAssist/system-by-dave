@@ -103,6 +103,17 @@ TOOL_CHANGEFREQ = "weekly"
 TOOL_PRIORITY = "0.7"
 
 
+def learn_pages():
+    """Learn (avbydave.com/learn/): the library page plus every published article in data/kb/."""
+    index = json.load(io.open(os.path.join(ROOT, "data", "kb", "index.json"), encoding="utf-8"))
+    pages = [("learn/", "weekly", "0.8")]
+    for entry in index["articles"]:
+        path = "learn/%s/" % entry["id"]
+        if os.path.exists(os.path.join(ROOT, path, "index.html")):
+            pages.append((path, "monthly", "0.7"))
+    return pages
+
+
 def load_domain_sites():
     return json.load(io.open(os.path.join(ROOT, "scripts", "domain-sites.json"), encoding="utf-8"))["sites"]
 
@@ -236,7 +247,7 @@ def main():
     entries = []
     if site and site.get('home') == '/' and site.get('landingPage'):
         entries.append(('', when(site['landingPage']), 'weekly', '1.0'))
-    for path, freq, prio in STATIC_PAGES:
+    for path, freq, prio in STATIC_PAGES + learn_pages():
         if not belongs(path):
             continue
         if not path or is_indexable(path):

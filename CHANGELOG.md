@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Learn
+
+avbydave.com/learn/ is a free library of sourced AV articles: HDMI to SDI conversion, connecting a PTZ camera, unicast and multicast on a lighting network, and guest laptops on a show network. Each article shows its sources and an accuracy log, links the console tools and Field Kit references it explains, and is searchable from the console. The console's Learn group opens it first. Pages are generated from `data/kb/` and gated by `npm run verify:kb` (`docs/kb-contract.md`).
+
 ## December 6, 2026. Equipment release provenance
 
 The Equipment Lab receipt identifies the original owner manifest and the revision that actually supplied the expanded catalog. Four generated gear sheets now name their neutral producer.

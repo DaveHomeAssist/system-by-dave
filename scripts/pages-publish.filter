@@ -36,6 +36,8 @@
 - /systembydave-site.zip
 - /youtube-pipeline-regression-2026-06-11.js
 - /build_site.py
+# Learn sources and its private-term boundary list; learn/ holds the generated pages
+- /data/kb
 
 # Application source, except the Projctl pages published as site content
 + /apps/

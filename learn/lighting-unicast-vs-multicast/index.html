@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-av-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unicast vs multicast on a lighting network | AV by Dave</title>
+<meta name="description" content="How to choose unicast or multicast for sACN and Art-Net, what IGMP snooping and the querier do, and why neither choice guarantees delivery.">
+<meta name="theme-color" content="#eee8df" data-av-theme-color="light"><meta name="theme-color" content="#0c1016" data-av-theme-color="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://avbydave.com/learn/lighting-unicast-vs-multicast/">
+<meta property="og:title" content="Unicast vs multicast on a lighting network | AV by Dave"><meta property="og:description" content="How to choose unicast or multicast for sACN and Art-Net, what IGMP snooping and the querier do, and why neither choice guarantees delivery."><meta property="og:type" content="article"><meta property="og:url" content="https://avbydave.com/learn/lighting-unicast-vs-multicast/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Unicast vs multicast on a lighting network | AV by Dave"><meta name="twitter:description" content="How to choose unicast or multicast for sACN and Art-Net, what IGMP snooping and the querier do, and why neither choice guarantees delivery."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../../css/av-glossary.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/av-theme-mode.js"></script>
+<script src="../../learn/learn.js" defer></script>
+<script type="module" src="../../js/av-glossary.mjs"></script>
+</head>
+<body>
+<a href="#main" class="kb-skip">Skip to the article</a>
+<header class="kb-top">
+<a class="kb-brand" href="/">AV by Dave</a>
+<nav aria-label="AV by Dave">
+<a href="../../learn/">Learn</a><a href="../../av/">Console</a><a href="../../field-kit/">Field Kit</a><a href="../../blog/">Blog</a>
+</nav>
+<button type="button" class="kb-theme" data-kb-theme aria-pressed="false">Light mode</button>
+</header>
+<div class="kb-shell">
+<nav class="kb-rail" aria-label="Learn articles"><a class="kb-rail-home" href="../../learn/">All articles</a><h2>Video and signal</h2><ul><li><a href="../../learn/video-hdmi-to-sdi-conversion/">HDMI to SDI: converters, DAs and monitors for a flypack</a></li></ul><h2>Cameras</h2><ul><li><a href="../../learn/cameras-connect-a-ptz/">Connect a PTZ camera</a></li></ul><h2>Lighting control</h2><ul><li><a href="../../learn/lighting-unicast-vs-multicast/" aria-current="page">Unicast vs multicast on a lighting network</a></li></ul><h2>Show networks</h2><ul><li><a href="../../learn/networks-guest-laptops-and-feedback-loops/">Guest laptops on the show network, and how to stop show-control loops</a></li></ul></nav>
+<main id="main" class="kb-main" tabindex="-1">
+<article class="kb-article">
+<p class="kb-crumb"><a href="../">Learn</a> › Lighting control</p>
+<h1>Unicast vs multicast on a lighting network</h1>
+<p class="kb-lead">How to choose unicast or multicast for sACN and Art-Net, what IGMP snooping and the querier do, and why neither choice guarantees delivery.</p>
+<p class="kb-meta">Explainer · Last verified 2026-11-17 · <a href="#accuracy">Accuracy log</a></p>
+<div data-av-terms="multicast universe" hidden></div>
+<nav class="kb-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#one-universe-three-receivers">One universe, three receivers</a></li><li><a href="#when-unicast-fits">When unicast fits</a></li><li><a href="#when-multicast-fits">When multicast fits</a></li><li><a href="#what-igmp-does">What IGMP does</a></li><li><a href="#practical-starting-points">Practical starting points</a></li><li><a href="#what-neither-choice-fixes">What neither choice fixes</a></li><li><a href="#art-net-sacn-and-broadcast">Art-Net, sACN and broadcast</a></li></ul></nav>
+<p><strong>Unicast sends lighting data to one specific device. Multicast sends it once to a group, and any device that wants that universe subscribes.</strong> The deciding question is simple: how many devices need the same universe?</p>
+<h2 id="one-universe-three-receivers">One universe, three receivers</h2>
+<p>A console sends Universe 1 to a dimmer gateway, a stage node and a visualizer.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col"></th><th scope="col">Unicast</th><th scope="col">Multicast</th></tr></thead><tbody><tr><td>Destination</td><td>Each receiver's own IP address</td><td>One group address for Universe 1</td></tr><tr><td>Console sends</td><td>Three copies of every update</td><td>One copy of every update</td></tr><tr><td>Switches deliver</td><td>Each copy along its own path</td><td>Copies only where paths to interested receivers split</td></tr><tr><td>Adding a receiver</td><td>Add its IP at the sender</td><td>Set the receiver to listen to Universe 1</td></tr></tbody></table></div>
+<p>In sACN every universe has a fixed multicast address. Universe 1 is <code>239.255.0.1</code>. That group address is separate from each node's own IP.</p>
+<h2 id="when-unicast-fits">When unicast fits</h2>
+<p>Pick unicast when the destinations are few, known and stable, and both ends support it.</p>
+<ul><li>A media server sending 40 pixel universes to one pixel controller</li><li>A console sending two universes to one portable DMX node</li><li>A laptop patched straight to a single receiver</li><li>A device whose manual says it needs or prefers unicast</li></ul>
+<p>You type the receiver's IP at the sender. If that IP changes, update the sender.</p>
+<p>Unicast earns its keep when <strong>many universes go to one or a few receivers</strong>. Universe count alone does not decide it. Multicast only pays off when several receivers want the same universe.</p>
+<h2 id="when-multicast-fits">When multicast fits</h2>
+<p>Pick multicast when several devices need the same data, or receivers come and go.</p>
+<ul><li>A theatre console feeding gateways throughout a building</li><li>One universe feeding both the rig and a visualizer</li><li>A touring console plugging into a venue's existing sACN network</li><li>A rig where nodes get added and repatched often</li></ul>
+<p>The console publishes each universe. Receivers subscribe to what they need. Nobody maintains a destination list at the desk.</p>
+<h2 id="what-igmp-does">What IGMP does</h2>
+<p>Multicast behaves best when the switches know which ports want which streams.</p>
+<ul><li><strong>IGMP snooping</strong> lets a switch learn which ports have listeners for each group. A node that only wants Universe 1 gets Universe 1, not every pixel universe on the network.</li><li><strong>An IGMP querier</strong> asks, on a timer, which groups are still wanted. The answers keep the switches' membership tables current. Several switches can be querier candidates; an election picks the active one.</li></ul>
+<p>Set snooping and the querier the way the console, node and switch makers recommend.</p>
+<aside class="kb-note"><p><strong>Watch out:</strong> a basic unmanaged switch usually floods multicast to every port. A small rig survives that. A big pixel rig can bury devices in streams they never asked for. A wrong IGMP setting can also block streams you do want. Multicast does not stay on interested ports by itself.</p></aside>
+<h2 id="practical-starting-points">Practical starting points</h2>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Situation</th><th scope="col">Start with</th></tr></thead><tbody><tr><td>Theatre console feeding distributed sACN gateways</td><td>Multicast on a properly configured lighting network</td></tr><tr><td>Laptop or media server feeding one node or pixel controller</td><td>Unicast, if both ends support it</td></tr><tr><td>Several receivers need the same universe</td><td>Multicast</td></tr><tr><td>Large pixel rig, distinct universes per controller</td><td>Often unicast; check controller limits and network capacity</td></tr><tr><td>An existing venue network</td><td>Follow the venue's design and settings</td></tr></tbody></table></div>
+<p>These are starting points, not rules. Check what the sender and receiver actually support first.</p>
+<h2 id="what-neither-choice-fixes">What neither choice fixes</h2>
+<p><strong>Unicast is not guaranteed delivery.</strong> Art-Net and sACN both ride on UDP. No lighting update gets acknowledged, and lost packets are not resent.</p>
+<p>Unicast versus multicast also does not decide which desk wins when two sources send the same universe. Source priority, merging and receiver settings handle that. Test takeover and loss of source when you commission the system.</p>
+<h2 id="art-net-sacn-and-broadcast">Art-Net, sACN and broadcast</h2>
+<ul><li>Modern Art-Net favors unicast. Older gear often broadcasts.</li><li>sACN supports multicast and unicast. Check what each device really implements.</li><li>Broadcast goes to every device in the broadcast domain. Multicast goes to a group, and how well it stays contained depends on switch settings.</li><li>One network can carry both protocols and both delivery methods. Avoid accidental duplicate feeds or merges onto the same output universe.</li></ul>
+<section class="kb-related" aria-labelledby="try"><h2 id="try">Try it</h2><ul><li><a href="../../infrastructure/">Infrastructure</a></li><li><a href="../../av-lighting/">Lighting</a></li><li><a href="../../field-kit/power-lighting/#beam">Lighting Beam and Address Planner</a></li><li><a href="../../field-kit/network/#discovery">AV-over-IP Discovery</a></li></ul></section>
+
+<section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol class="kb-sources"><li id="src-etc-protocols"><a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/03_Eos_System_Requirements_and_Setup/Eos_Networking_Overview/Network_Protocols/NETWORK_PROTOCOLS.htm" rel="noopener noreferrer">ETC Eos Family Help, Network protocols</a></li><li id="src-etc-control"><a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/03_Eos_System_Requirements_and_Setup/Eos_Networking_Overview/Network_Protocols/Control_Protocols.htm" rel="noopener noreferrer">ETC Eos Family Help, Control protocols</a></li><li id="src-etc-igmp"><a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/03_Eos_System_Requirements_and_Setup/Eos_Networking_Overview/Network_Protocols/Internet_Group_Management_Protocol.htm" rel="noopener noreferrer">ETC Eos Family Help, Internet Group Management Protocol</a></li><li id="src-elation-sacn"><a href="https://support.elationlighting.com/kb/a/streaming-acn-troubleshooting" rel="noopener noreferrer">Elation support, Streaming ACN troubleshooting</a></li><li id="src-artnet-spec"><a href="https://art-net.org.uk/downloads/art-net.pdf" rel="noopener noreferrer">Art-Net 4 specification</a></li><li id="src-esta-e131"><a href="https://tsp.esta.org/tsp/documents/docs/E1-31-2018.pdf" rel="noopener noreferrer">ESTA ANSI E1.31-2018 (sACN)</a></li></ol></section>
+<section aria-labelledby="accuracy"><h2 id="accuracy">Accuracy log</h2>
+<p>Each claim is labeled confirmed, corrected, unverified or estimate, the same scale the Gear Reference uses.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Accuracy log"><table><thead><tr><th scope="col">Claim</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>sACN Universe 1 uses multicast group 239.255.0.1</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-etc-protocols">Source</a></td></tr><tr><td>IGMP snooping lets a switch forward a multicast group only to ports with interested receivers</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-etc-igmp">Source</a></td></tr><tr><td>Unmanaged switches commonly forward multicast to every port</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-elation-sacn">Source</a></td></tr><tr><td>Art-Net and sACN run over UDP with no per-packet acknowledgement</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-esta-e131">Source</a></td></tr><tr><td>Modern Art-Net favors unicast; broadcast is common in older implementations</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-artnet-spec">Source</a></td></tr><tr><td>Practical defaults table</td><td><span class="kb-status kb-estimate" title="Estimate: field judgement or illustration, not a maker claim.">estimate</span></td><td>Field starting points, not a manufacturer rule. Confirm each device's supported modes.</td></tr></tbody></table></div>
+</section>
+<nav class="kb-pager" aria-label="More articles"><a href="../cameras-connect-a-ptz/" rel="prev">Previous: Connect a PTZ camera</a><a href="../networks-guest-laptops-and-feedback-loops/" rel="next">Next: Guest laptops on the show network, and how to stop show-control loops</a></nav>
+<p class="kb-foot">Spot an error or have a field tip? <a href="mailto:avbydave@gmail.com">avbydave@gmail.com</a>.</p>
+</article>
+</main>
+</div>
+</body>
+</html>

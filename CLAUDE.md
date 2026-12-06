@@ -199,6 +199,7 @@ Throwline's catalog is synchronized and verified through its dedicated scripts.
 - FMP release and hygiene: `docs/fmp-public-release.md` and
   `docs/fmp-hygiene-routine.md`
 - Deployment gates: `.github/workflows/deploy-pages.yml`
+- Learn articles, their boundary rules and generator: `docs/kb-contract.md`
 - Recent changes: `CHANGELOG.md`
 
 Startup sequence:

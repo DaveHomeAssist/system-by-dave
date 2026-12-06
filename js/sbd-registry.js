@@ -261,6 +261,13 @@
     './field-kit/learn/content.mjs',
     './field-kit/learn/learn.mjs',
     './field-kit/learn/learn.css',
+    './learn/',
+    './learn/learn.css',
+    './learn/learn.js',
+    './learn/video-hdmi-to-sdi-conversion/',
+    './learn/cameras-connect-a-ptz/',
+    './learn/lighting-unicast-vs-multicast/',
+    './learn/networks-guest-laptops-and-feedback-loops/',
     './field-kit/network/',
     './field-kit/network/network.mjs',
     './field-kit/network/budgets.mjs',
@@ -404,6 +411,11 @@
   /* Guide pages are not tools: they stay out of the sitemap, the offline
      suite and the public tool count. Search and the Learn section link them. */
   var GUIDES=[
+    {id:'learn',icon:'book',name:'Learn',href:'learn/',badge:'LIBRARY',blurb:'Sourced AV explainers and field procedures.',keywords:['learn','knowledge base','articles','how to','explainer','guide']},
+    {id:'kb-hdmi-to-sdi',icon:'book',name:'HDMI to SDI: converters, DAs and monitors',href:'learn/video-hdmi-to-sdi-conversion/',badge:'ARTICLE',blurb:'Pick the right box to convert, distribute or see a signal.',keywords:['hdmi','sdi','converter','scaler','distribution amplifier','decimator','flypack']},
+    {id:'kb-connect-ptz',icon:'book',name:'Connect a PTZ camera',href:'learn/cameras-connect-a-ptz/',badge:'ARTICLE',blurb:'Picture, IP control and finding a camera address.',keywords:['ptz','camera','ip address','visca','ndi','discovery','joystick']},
+    {id:'kb-unicast-multicast',icon:'book',name:'Unicast vs multicast on a lighting network',href:'learn/lighting-unicast-vs-multicast/',badge:'ARTICLE',blurb:'sACN and Art-Net delivery, IGMP snooping and the querier.',keywords:['sacn','art-net','multicast','unicast','igmp','universe']},
+    {id:'kb-guest-laptops',icon:'book',name:'Guest laptops and show-control loops',href:'learn/networks-guest-laptops-and-feedback-loops/',badge:'ARTICLE',blurb:'Plug in an outside laptop without firing cues.',keywords:['osc','guest laptop','feedback loop','show network','qlab','eos','vlan']},
     {id:'desk-specs',icon:'book',name:'Switcher and Audio Desk Specs',href:'console-guide/desks/',badge:'GUIDE',blurb:'Compare physical I/O and processing capacity for audio consoles and video switchers.',keywords:['switcher','audio','roland','atem','allen heath','yamaha','dm7','sq5','desk']},
     {id:'console-spec',icon:'book',name:'Console Spec Guide',href:'console-guide/',badge:'GUIDE',blurb:'~50 lighting desks, free',keywords:['console','spec','desk','lighting','guide']},
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
@@ -461,7 +473,7 @@
       {kind:'console',id:'equipment-lab',blurb:'Library, practice and 3D models'},
       {kind:'tool',id:'gear-reference',blurb:'Offline field sheets'}
     ],
-    learn:['frame-sync','fault-finding','field-kit'],
+    learn:['learn','frame-sync','fault-finding','field-kit'],
     otherTools:[],
     /* Dave asked (Nov 27) to keep these out of All apps; they stay pinnable
        from Customize and reachable by their own links. */

@@ -1,0 +1,13 @@
+{
+  "$schema": "system-by-dave.kb-boundary.v1",
+  "note": "Learn articles are venue-neutral. These names identify venues, shows, clients and private surfaces from Dave's own work. A real fault may only appear as an anonymized field note (docs/kb-contract.md).",
+  "terms": [
+    "Freedom Mortgage", "FMP", "Walnut Street", "WST", "housevideo", "Follow-Me", "Track-iT",
+    "ECOG", "ACRIN", "Ritz", "Lansdowne", "No Nonsense", "Olaf", "Frozen at", "projctl", "tailnet", "Tailscale"
+  ],
+  "patterns": [
+    { "regex": "/Users/[a-z]", "reason": "contains a local file path" },
+    { "regex": "[a-z0-9._%+-]+@(gmail|icloud|yahoo|outlook)\\.com", "reason": "contains a personal email address" }
+  ],
+  "allowedAddresses": ["192.168.10.50", "192.168.10.20", "255.255.255.0", "239.255.0.1"]
+}

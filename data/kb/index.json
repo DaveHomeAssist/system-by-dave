@@ -1,0 +1,21 @@
+{
+  "$schema": "system-by-dave.kb-index.v1",
+  "title": "Learn",
+  "summary": "Free, sourced AV explainers and field procedures from a working Philadelphia video engineer. Venue-neutral, with an accuracy log on every article.",
+  "categories": [
+    { "id": "video-signal", "name": "Video and signal" },
+    { "id": "cameras", "name": "Cameras" },
+    { "id": "led-projection", "name": "LED and projection" },
+    { "id": "lighting-control", "name": "Lighting control" },
+    { "id": "show-networks", "name": "Show networks" },
+    { "id": "show-control", "name": "Show control and playback" },
+    { "id": "audio-rf-comms", "name": "Audio, RF and comms" },
+    { "id": "working-the-gig", "name": "Working the gig" }
+  ],
+  "articles": [
+    { "id": "video-hdmi-to-sdi-conversion" },
+    { "id": "cameras-connect-a-ptz" },
+    { "id": "lighting-unicast-vs-multicast" },
+    { "id": "networks-guest-laptops-and-feedback-loops" }
+  ]
+}

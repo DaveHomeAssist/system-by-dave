@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-av-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect a PTZ camera | AV by Dave</title>
+<meta name="description" content="Get picture and IP control from a PTZ camera, find a camera whose address nobody wrote down, and set a laptop to talk to it.">
+<meta name="theme-color" content="#eee8df" data-av-theme-color="light"><meta name="theme-color" content="#0c1016" data-av-theme-color="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://avbydave.com/learn/cameras-connect-a-ptz/">
+<meta property="og:title" content="Connect a PTZ camera | AV by Dave"><meta property="og:description" content="Get picture and IP control from a PTZ camera, find a camera whose address nobody wrote down, and set a laptop to talk to it."><meta property="og:type" content="article"><meta property="og:url" content="https://avbydave.com/learn/cameras-connect-a-ptz/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Connect a PTZ camera | AV by Dave"><meta name="twitter:description" content="Get picture and IP control from a PTZ camera, find a camera whose address nobody wrote down, and set a laptop to talk to it."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../../css/av-glossary.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/av-theme-mode.js"></script>
+<script src="../../learn/learn.js" defer></script>
+<script type="module" src="../../js/av-glossary.mjs"></script>
+</head>
+<body>
+<a href="#main" class="kb-skip">Skip to the article</a>
+<header class="kb-top">
+<a class="kb-brand" href="/">AV by Dave</a>
+<nav aria-label="AV by Dave">
+<a href="../../learn/">Learn</a><a href="../../av/">Console</a><a href="../../field-kit/">Field Kit</a><a href="../../blog/">Blog</a>
+</nav>
+<button type="button" class="kb-theme" data-kb-theme aria-pressed="false">Light mode</button>
+</header>
+<div class="kb-shell">
+<nav class="kb-rail" aria-label="Learn articles"><a class="kb-rail-home" href="../../learn/">All articles</a><h2>Video and signal</h2><ul><li><a href="../../learn/video-hdmi-to-sdi-conversion/">HDMI to SDI: converters, DAs and monitors for a flypack</a></li></ul><h2>Cameras</h2><ul><li><a href="../../learn/cameras-connect-a-ptz/" aria-current="page">Connect a PTZ camera</a></li></ul><h2>Lighting control</h2><ul><li><a href="../../learn/lighting-unicast-vs-multicast/">Unicast vs multicast on a lighting network</a></li></ul><h2>Show networks</h2><ul><li><a href="../../learn/networks-guest-laptops-and-feedback-loops/">Guest laptops on the show network, and how to stop show-control loops</a></li></ul></nav>
+<main id="main" class="kb-main" tabindex="-1">
+<article class="kb-article">
+<p class="kb-crumb"><a href="../">Learn</a> › Cameras</p>
+<h1>Connect a PTZ camera</h1>
+<p class="kb-lead">Get picture and IP control from a PTZ camera, find a camera whose address nobody wrote down, and set a laptop to talk to it.</p>
+<p class="kb-meta">How-to · Last verified 2026-12-06 · <a href="#accuracy">Accuracy log</a></p>
+<div data-av-terms="sdi frame-rate" hidden></div>
+<nav class="kb-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-typical-hookup">The typical hookup</a></li><li><a href="#1-power-up">1. Power up</a></li><li><a href="#2-get-a-picture">2. Get a picture</a></li><li><a href="#3-connect-the-controller">3. Connect the controller</a></li><li><a href="#nobody-knows-the-camera-s-ip">Nobody knows the camera's IP</a></li><li><a href="#put-your-laptop-on-the-camera-s-network">Put your laptop on the camera's network</a></li></ul></nav>
+<p><strong>A PTZ camera needs two connections: one for the picture and one for control.</strong> Picture usually goes SDI or HDMI to the switcher. Control goes Ethernet through the show switch to a joystick or laptop. Most &quot;it doesn't work&quot; calls are one of those two paths, not both.</p>
+<aside class="kb-note"><p><strong>Before you touch anything:</strong> confirm the camera and controller slot with the technical director (TD). Wait for clearance before you open a camera menu or move a camera. A PTZ that swings on air is a bad first impression.</p></aside>
+<h2 id="the-typical-hookup">The typical hookup</h2>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Connection</th><th scope="col">From</th><th scope="col">To</th></tr></thead><tbody><tr><td>Video</td><td>Camera video out</td><td>Switcher input, over SDI or HDMI</td></tr><tr><td>Control</td><td>Camera LAN port</td><td>Show switch, over Ethernet</td></tr><tr><td>Control</td><td>Show switch</td><td>Joystick or laptop, over Ethernet</td></tr></tbody></table></div>
+<h2 id="1-power-up">1. Power up</h2>
+<p>Use the camera's own power supply, or plug its LAN port into a switch or injector rated for the camera's Power over Ethernet (PoE) draw. Let it finish its startup move.</p>
+<h2 id="2-get-a-picture">2. Get a picture</h2>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Video path</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>SDI or HDMI</td><td>Patch the camera to its assigned switcher input. Match the camera's resolution and frame rate to the show format.</td></tr><tr><td>NDI</td><td>Put the camera and receiver on the show network. Turn NDI on in the camera if needed, then pick the camera by name on the receiver.</td></tr></tbody></table></div>
+<h2 id="3-connect-the-controller">3. Connect the controller</h2>
+<ol><li><strong>Plug in Ethernet.</strong> Camera and joystick (or laptop) go into switch ports on the camera network.</li><li><strong>Find the camera's IP.</strong> It should be on the show's patch sheet. If it is not, see &quot;Nobody knows the camera's IP&quot; below.</li><li><strong>Add the camera.</strong> Enter its IP in the controller. Match the control protocol and port the camera expects, then pick the assigned camera slot.</li><li><strong>Test off-air.</strong> With TD clearance, watch that input in preview and try pan, tilt and zoom. Make sure the camera that moves is the one you selected.</li></ol>
+<p>Write down what you set:</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Camera IP</td><td></td></tr><tr><td>Controller IP</td><td></td></tr><tr><td>Camera slot</td><td></td></tr><tr><td>Switcher input</td><td></td></tr></tbody></table></div>
+<h3 id="quick-check">Quick check</h3>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">You see</th><th scope="col">Check</th></tr></thead><tbody><tr><td>Camera moves, no picture</td><td>The video path and switcher input</td></tr><tr><td>Picture is fine, camera won't move</td><td>The control slot and the IP</td></tr></tbody></table></div>
+<h2 id="nobody-knows-the-camera-s-ip">Nobody knows the camera's IP</h2>
+<ol><li><strong>Ask the camera.</strong> With TD clearance, use the IR remote to open the camera's Network or Status menu. Read the IPv4 address and subnet mask on the monitor.</li><li><strong>Run the maker's discovery tool.</strong> Match the MAC address or serial number in the results to the label on the camera. If the camera uses DHCP, the network tech can also look up that MAC.</li></ol>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Brand</th><th scope="col">Discovery tool</th><th scope="col">Runs on</th></tr></thead><tbody><tr><td>AVer</td><td>IPCam Finder / IPCam Utility</td><td>Windows</td></tr><tr><td>BirdDog</td><td>Fleet Manager</td><td>Windows</td></tr><tr><td>Canon</td><td>Camera Search Tool</td><td>Windows, Mac</td></tr><tr><td>Panasonic</td><td>Media Production Suite, Device Manager</td><td>Windows</td></tr><tr><td>PTZOptics</td><td>Horizon Hub, Device Manager</td><td>Windows, Mac, Linux</td></tr><tr><td>Sony</td><td>RM-IP Setup Tool</td><td>Windows</td></tr></tbody></table></div>
+<p>Check that the download page lists your camera model before you rely on a tool.</p>
+<h3 id="discovery-finds-nothing">Discovery finds nothing</h3>
+<ol><li>Check camera power and the link lights on both switch ports (camera and laptop).</li><li>If the tool lets you pick an interface, pick Ethernet, not Wi-Fi.</li><li>Ask whoever owns the network to confirm both ports are on the camera network (VLAN).</li><li>Search again.</li></ol>
+<h2 id="put-your-laptop-on-the-camera-s-network">Put your laptop on the camera's network</h2>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Network uses</th><th scope="col">Set the laptop to</th></tr></thead><tbody><tr><td>DHCP</td><td>Automatic</td></tr><tr><td>Static addresses</td><td>Your assigned IP, plus the camera's subnet mask</td></tr></tbody></table></div>
+<p>Example only:</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Camera IP</th><th scope="col">Laptop IP</th><th scope="col">Mask on both</th></tr></thead><tbody><tr><td><code>192.168.10.50</code></td><td><code>192.168.10.20</code></td><td><code>255.255.255.0</code></td></tr></tbody></table></div>
+<p>With mask <code>255.255.255.0</code>, only the last number differs between camera and laptop. Never borrow an address someone else is using.</p>
+<p>Where the setting lives:</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">OS</th><th scope="col">Path</th></tr></thead><tbody><tr><td>Windows 11</td><td>Settings &gt; Network &amp; internet &gt; Ethernet &gt; IP assignment &gt; Edit &gt; Manual &gt; IPv4 on</td></tr><tr><td>macOS</td><td>System Settings &gt; Network &gt; Ethernet &gt; Details &gt; TCP/IP &gt; Configure IPv4 &gt; Manually</td></tr></tbody></table></div>
+<p>Save, then confirm in the camera's web page if it has one, or with a test move in the control app after TD clearance.</p>
+<section class="kb-related" aria-labelledby="try"><h2 id="try">Try it</h2><ul><li><a href="../../av-video/">AV Video</a></li><li><a href="../../infrastructure/">Infrastructure</a></li><li><a href="../../field-kit/viewing/#camera-width">Camera Shot Width</a></li><li><a href="../../gear-reference.html">Gear Reference</a></li></ul></section>
+<section class="kb-related" aria-labelledby="gear"><h2 id="gear">Gear sheets</h2><ul><li><a href="../../gear-reference.html#ptzoptics-superjoy-g1">PTZOptics SuperJoy G1</a></li><li><a href="../../gear-reference.html#birddog-p240">BirdDog P240</a></li></ul></section>
+<section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol class="kb-sources"><li id="src-aver-tools"><a href="https://averusa.com/support/software" rel="noopener noreferrer">AVer support software (IPCam Finder / IPCam Utility)</a></li><li id="src-birddog-fleet"><a href="https://birddog.tv/fleetmanager-overview/" rel="noopener noreferrer">BirdDog Fleet Manager</a></li><li id="src-canon-search"><a href="https://www.canon.com.au/cameras/cr-n500/support?option=drivers" rel="noopener noreferrer">Canon CR-N500 support (Camera Search Tool)</a></li><li id="src-panasonic-mps"><a href="https://pro-av.panasonic.net/en/software/mps/" rel="noopener noreferrer">Panasonic Media Production Suite</a></li><li id="src-ptzoptics-downloads"><a href="https://docs.ptzoptics.com/resources/downloads/" rel="noopener noreferrer">PTZOptics downloads (Horizon Hub)</a></li><li id="src-sony-rmip"><a href="https://www.sony.com/electronics/support/software/00367518" rel="noopener noreferrer">Sony RM-IP Setup Tool</a></li><li id="src-harman-win11"><a href="https://help.harmanpro.com/en_US/general-harman-inquiries/how-to-set-static-ip-address-in-windows-11" rel="noopener noreferrer">HARMAN help, set a static IP in Windows 11</a></li></ol></section>
+<section aria-labelledby="accuracy"><h2 id="accuracy">Accuracy log</h2>
+<p>Each claim is labeled confirmed, corrected, unverified or estimate, the same scale the Gear Reference uses.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Accuracy log"><table><thead><tr><th scope="col">Claim</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Discovery tool names and platforms per brand</td><td><span class="kb-status kb-unverified" title="Unverified: stated here but not yet rechecked against a primary source.">unverified</span></td><td>Taken from maker download pages when the crew guide was written. Re-open each page before publishing.</td></tr><tr><td>Windows 11 and macOS menu paths for a manual IPv4 address</td><td><span class="kb-status kb-unverified" title="Unverified: stated here but not yet rechecked against a primary source.">unverified</span></td><td>Paths change between OS releases. Check on current Windows 11 and macOS before publishing.</td></tr><tr><td>Example addresses 192.168.10.50 and 192.168.10.20 with mask 255.255.255.0</td><td><span class="kb-status kb-estimate" title="Estimate: field judgement or illustration, not a maker claim.">estimate</span></td><td>Illustrative values, not from any real show network.</td></tr></tbody></table></div>
+</section>
+<nav class="kb-pager" aria-label="More articles"><a href="../video-hdmi-to-sdi-conversion/" rel="prev">Previous: HDMI to SDI: converters, DAs and monitors for a flypack</a><a href="../lighting-unicast-vs-multicast/" rel="next">Next: Unicast vs multicast on a lighting network</a></nav>
+<p class="kb-foot">Spot an error or have a field tip? <a href="mailto:avbydave@gmail.com">avbydave@gmail.com</a>.</p>
+</article>
+</main>
+</div>
+</body>
+</html>

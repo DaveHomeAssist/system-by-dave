@@ -76,6 +76,7 @@ jobs:
           npm run verify:av
           npm run verify:davai
           npm run verify:gear-reference
+          npm run verify:kb
           npm run verify:indexing
           npm run verify:portfolio-schemas
           npm run verify:public-navigation
@@ -205,6 +206,11 @@ jobs:
         env:
           CHROME_CHANNEL: chrome
         run: npm run test:noteforge-shell-browser
+
+      - name: Verify Learn pages
+        env:
+          CHROME_CHANNEL: chrome
+        run: npm run test:learn-browser
 
   av-video:
     name: AV Video and the console shell
