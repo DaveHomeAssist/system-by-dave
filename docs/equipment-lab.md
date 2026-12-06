@@ -471,3 +471,18 @@ checked; the WebKit run of the workspace probe is left to CI.
 [Pull request 465](https://github.com/DaveHomeAssist/system-by-dave/pull/465)
 records delivery. Publication and live read-back are separate gates, and the
 shared repository's record owns that evidence.
+
+## Inspector stage and polish (December 6, 2026)
+
+Every native package opens on the stage in `apps/equipment-lab/src/stage.ts`: neutral
+tone mapping at exposure 1, a RoomEnvironment reflection map at 0.5, a hemisphere fill,
+a warm key and a cool fill, and a canvas-texture contact shadow (one extra draw call, no
+shadow map, so the R rig keeps its phone budget). The equipment-lab repository's
+`tools/gear-add/render-preset.json` mirrors these values; change both together.
+A selection that is the whole model takes no tint; one covering over 40% of the model's
+triangles or box takes the soft tint; any other part takes the strong tint. The overlay
+in the picture's grid cell carries progress, Reset view, a one-time hint and Retry, and
+passes pointer events through. The heading's size line reads each definition's
+`dimensions` block into a published figure and a model figure with Confirmed, Likely or
+Unknown labels; a published figure without a label is Confirmed, or Likely when the
+definition records a conflict between the maker's sheets.

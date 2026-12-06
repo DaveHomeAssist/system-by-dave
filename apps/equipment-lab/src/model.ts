@@ -1,26 +1,26 @@
 import catalog from '../../../equipment-lab/data/catalog.json';
 import definition from '../../../equipment-lab/data/models/cartoni.maxima30.reference/cartoni.maxima30.definition.json';
 // Named imports keep the projector's long surface and material lists out of the bundle.
-import { native as projector, componentMap as projectorMap, evidence as projectorEvidence } from '../../../equipment-lab/data/models/barco.udm4k22.inspection/barco.udm4k22.definition.json';
+import { native as projector, componentMap as projectorMap, dimensions as projectorDims, evidence as projectorEvidence } from '../../../equipment-lab/data/models/barco.udm4k22.inspection/barco.udm4k22.definition.json';
 import { files as projectorFiles } from '../../../equipment-lab/data/models/barco.udm4k22.inspection/barco.udm4k22.manifest.json';
-import { native as lampProjector, componentMap as lampProjectorMap, evidence as lampProjectorEvidence, rig as lampProjectorRig } from '../../../equipment-lab/data/models/panasonic.ptdw830.inspection/panasonic.ptdw830.definition.json';
+import { native as lampProjector, componentMap as lampProjectorMap, dimensions as lampProjectorDims, evidence as lampProjectorEvidence, rig as lampProjectorRig } from '../../../equipment-lab/data/models/panasonic.ptdw830.inspection/panasonic.ptdw830.definition.json';
 import { files as lampProjectorFiles } from '../../../equipment-lab/data/models/panasonic.ptdw830.inspection/panasonic.ptdw830.manifest.json';
-import { native as laserProjector, componentMap as laserProjectorMap, evidence as laserProjectorEvidence } from '../../../equipment-lab/data/models/panasonic.ptrz970.inspection/panasonic.ptrz970.definition.json';
+import { native as laserProjector, componentMap as laserProjectorMap, dimensions as laserProjectorDims, evidence as laserProjectorEvidence } from '../../../equipment-lab/data/models/panasonic.ptrz970.inspection/panasonic.ptrz970.definition.json';
 import { files as laserProjectorFiles } from '../../../equipment-lab/data/models/panasonic.ptrz970.inspection/panasonic.ptrz970.manifest.json';
-import { native as xa66, componentMap as xa66Map } from '../../../equipment-lab/data/models/fujinon.xa66.inspection/fujinon.xa66.definition.json';
-import { native as cameraBody, componentMap as cameraBodyMap } from '../../../equipment-lab/data/models/generic.camerabody.inspection/generic.camerabody.definition.json';
-import { native as studioFinder, componentMap as studioFinderMap } from '../../../equipment-lab/data/models/generic.studiofinder.inspection/generic.studiofinder.definition.json';
-import { native as lensCradle, componentMap as lensCradleMap } from '../../../equipment-lab/data/models/generic.lenscradle.inspection/generic.lenscradle.definition.json';
-import { native as tripod, componentMap as tripodMap } from '../../../equipment-lab/data/models/generic.tripod.inspection/generic.tripod.definition.json';
-import { native as panBars, componentMap as panBarsMap } from '../../../equipment-lab/data/models/cartoni.panbars.inspection/cartoni.panbars.definition.json';
-import { native as ion, componentMap as ionMap } from '../../../equipment-lab/data/models/etc.ion.inspection/etc.ion.definition.json';
-import { native as wing, componentMap as wingMap } from '../../../equipment-lab/data/models/etc.fadewing2x20.inspection/etc.fadewing2x20.definition.json';
-import { native as smartFade, componentMap as smartFadeMap } from '../../../equipment-lab/data/models/etc.smartfade1248.inspection/etc.smartfade1248.definition.json';
-import { native as atem, componentMap as atemMap } from '../../../equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.definition.json';
-import { native as ccu, componentMap as ccuMap } from '../../../equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.definition.json';
-import { native as p240, componentMap as p240Map } from '../../../equipment-lab/data/models/birddog.p240.inspection/birddog.p240.definition.json';
-import { native as superJoy, componentMap as superJoyMap } from '../../../equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.definition.json';
-import { native as rig, componentMap as rigMap } from '../../../equipment-lab/data/models/fmp.camerarig.inspection/fmp.camerarig.definition.json';
+import { native as xa66, componentMap as xa66Map, dimensions as xa66Dims } from '../../../equipment-lab/data/models/fujinon.xa66.inspection/fujinon.xa66.definition.json';
+import { native as cameraBody, componentMap as cameraBodyMap, dimensions as cameraBodyDims } from '../../../equipment-lab/data/models/generic.camerabody.inspection/generic.camerabody.definition.json';
+import { native as studioFinder, componentMap as studioFinderMap, dimensions as studioFinderDims } from '../../../equipment-lab/data/models/generic.studiofinder.inspection/generic.studiofinder.definition.json';
+import { native as lensCradle, componentMap as lensCradleMap, dimensions as lensCradleDims } from '../../../equipment-lab/data/models/generic.lenscradle.inspection/generic.lenscradle.definition.json';
+import { native as tripod, componentMap as tripodMap, dimensions as tripodDims } from '../../../equipment-lab/data/models/generic.tripod.inspection/generic.tripod.definition.json';
+import { native as panBars, componentMap as panBarsMap, dimensions as panBarsDims } from '../../../equipment-lab/data/models/cartoni.panbars.inspection/cartoni.panbars.definition.json';
+import { native as ion, componentMap as ionMap, dimensions as ionDims } from '../../../equipment-lab/data/models/etc.ion.inspection/etc.ion.definition.json';
+import { native as wing, componentMap as wingMap, dimensions as wingDims } from '../../../equipment-lab/data/models/etc.fadewing2x20.inspection/etc.fadewing2x20.definition.json';
+import { native as smartFade, componentMap as smartFadeMap, dimensions as smartFadeDims } from '../../../equipment-lab/data/models/etc.smartfade1248.inspection/etc.smartfade1248.definition.json';
+import { native as atem, componentMap as atemMap, dimensions as atemDims } from '../../../equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.definition.json';
+import { native as ccu, componentMap as ccuMap, dimensions as ccuDims } from '../../../equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.definition.json';
+import { native as p240, componentMap as p240Map, dimensions as p240Dims } from '../../../equipment-lab/data/models/birddog.p240.inspection/birddog.p240.definition.json';
+import { native as superJoy, componentMap as superJoyMap, dimensions as superJoyDims } from '../../../equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.definition.json';
+import { native as rig, componentMap as rigMap, dimensions as rigDims } from '../../../equipment-lab/data/models/fmp.camerarig.inspection/fmp.camerarig.definition.json';
 import type { PanelDef, View } from '../../shared/av-console/layout';
 export const CATALOG = catalog;
 export const ENTRIES = catalog.entries;
@@ -215,6 +215,38 @@ export const DEFAULT_VIEWS: View[] = [
   { id: 'practice', name: 'Practice', panels: [{ id: 'practice', type: 'practice', x: 0, y: 0, w: 12, h: 8 }] },
   { id: 'reference', name: 'Reference', panels: [{ id: 'reference', type: 'reference', x: 0, y: 0, w: 12, h: 8 }] },
 ];
+/* The size line under each inspector heading. Definitions record sizes in several shapes; this reads each one into the maker's
+   published size and the size the model was built to, each with its evidence label. A published figure with no label is the
+   maker's own specification: Confirmed, or Likely when the definition records a conflict between the maker's sheets. */
+export type Evidence = 'Confirmed' | 'Likely' | 'Unknown';
+export interface Facts { published: string | null; publishedStatus: Evidence; mass: string | null; model: string | null; modelStatus: Evidence | null }
+const label = (value: unknown): Evidence => { const word = String(value ?? '').split(/[\s(]/)[0]; return word === 'Confirmed' || word === 'Likely' ? word : 'Unknown'; };
+const mm = (values: number[]) => values.map(value => String(Math.round(value))).join(' × ') + ' mm';
+type Published = Record<string, unknown> & { status?: string; massKg?: number };
+function publishedSize(item: Published | null | undefined): string | null {
+  if (!item) return null; const n = (key: string) => item[key] as number[] | undefined;
+  if (n('widthHeightDepth_mm')) return mm(n('widthHeightDepth_mm')!) + ' W×H×D';
+  if (n('heightWidthDepth_mm')) { const [h, w, d] = n('heightWidthDepth_mm')!; return mm([w, h, d]) + ' W×H×D'; }
+  if (n('sizeHxWxL_mm')) { const [h, w, l] = n('sizeHxWxL_mm')!; return mm([w, h, l]) + ' W×H×L'; }
+  if (n('widthHeightLength_mm')) return mm(n('widthHeightLength_mm')!) + ' W×H×L';
+  if (n('widthHeight_mm')) return mm(n('widthHeight_mm')!) + ' W×H';
+  if (n('diameterLength_mm')) { const [d, l] = n('diameterLength_mm')!; return `Ø ${Math.round(d)} × ${Math.round(l)} mm long`; }
+  if (n('panBarDimensions_cm')) return 'Pan bar ' + mm(n('panBarDimensions_cm')!.map(value => value * 10));
+  return null;
+}
+type Dims = { published?: Published | null; nominal?: { size: number[]; massKg?: number; conflict?: string | null } | null; status?: string; modelStatus?: string; modeled?: { size?: number[]; all?: { size: number[] } } };
+function factsOf(dims: Dims): Facts {
+  const nominal = dims.nominal, published = dims.published;
+  const size = published ? publishedSize(published) : nominal ? mm(nominal.size.map(value => value * 1000)) + ' W×H×L' : null;
+  const publishedStatus: Evidence = !size ? 'Unknown' : published ? label(published.status ?? dims.status) : nominal?.conflict ? 'Likely' : 'Confirmed';
+  const kg = published?.massKg ?? (published?.panBarMassKg as number | undefined) ?? nominal?.massKg;
+  const modelSize = dims.modeled?.size ?? dims.modeled?.all?.size;
+  return { published: size, publishedStatus, mass: kg ? `${kg} kg` : null, model: modelSize ? mm(modelSize.map(value => value * 1000)) : null, modelStatus: dims.modelStatus ? label(dims.modelStatus) : !published && !nominal && dims.status ? label(dims.status) : null };
+}
+type RigDims = { perEntry: Record<string, { modeledSize_m: number[]; published: Published | null; status: string }> };
+const rigFacts = (id: string): Facts | undefined => { const item = (rigDims as unknown as RigDims).perEntry[id]; if (!item) return; const size = publishedSize(item.published); return { published: size, publishedStatus: size ? label(item.published?.status) : 'Unknown', mass: item.published?.massKg ? `${item.published.massKg} kg` : null, model: mm(item.modeledSize_m.map(value => value * 1000)), modelStatus: label(item.status) }; };
+const DIMS: Record<string, unknown> = { C01: xa66Dims, C02: definition.dimensions, C03: cameraBodyDims, C04: studioFinderDims, C05: lensCradleDims, C06: tripodDims, C07: panBarsDims, I01: ionDims, I02: wingDims, I03: smartFadeDims, F01: atemDims, F02: ccuDims, F03: p240Dims, F04: superJoyDims, P01: projectorDims, P02: lampProjectorDims, P03: laserProjectorDims };
+export const factsFor = (entry: Entry): Facts | undefined => /^R\d\d$/.test(entry.inventoryId) ? rigFacts(entry.inventoryId) : DIMS[entry.inventoryId] ? factsOf(DIMS[entry.inventoryId] as Dims) : undefined;
 export function initialSelection(search = location.search) {
   const query = new URLSearchParams(search);
   const id = query.get('equipment') || 'C02', found = ENTRIES.find(entry => entry.inventoryId === id);

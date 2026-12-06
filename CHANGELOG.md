@@ -1,5 +1,12 @@
 # Changelog
 
+## December 6, 2026. Gear Library inspector polish
+
+- Every Equipment Lab model now opens on one shared stage (`apps/equipment-lab/src/stage.ts`): neutral tone mapping, a small room environment for metal and plastic, a warm key and cool fill, and a soft contact shadow under the footprint. It adds one draw call per model.
+- Selecting a part no longer recolours a whole model. A selection that is the whole model is left in its own colours (C03 to C07), and one that covers most of it (a chassis) takes a soft tint.
+- The picture shows a download progress bar, a Reset view button, a one-time hint for mouse or touch, and a Retry button when the 3D view fails. Arrow keys turn the focused model, + and - zoom, 0 or Home resets.
+- The heading carries one size line per entry: the maker's published size and mass and the model's size, each labelled Confirmed, Likely or Unknown from its package definition.
+
 ## December 6, 2026. Follow the Picture projection reveal
 
 - The 18-second AV by Dave homepage film pulls back sooner at WST to show the Barco, its beam, and the matte screen. The same Camera 4 picture carries through from the ATEM.
