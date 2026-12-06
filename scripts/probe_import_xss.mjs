@@ -113,6 +113,59 @@ await check('SEC-002 OnTrack: hostile backup fields cannot execute and are norma
   await page.close();
 });
 
+await check('SEC-003 scorecard: imported notes, totals and positions cannot execute', async () => {
+  const page = await (await browser.newContext()).newPage();
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  await page.goto(`${BASE}/scorecard/index.html`);
+  await page.waitForSelector('#btn-import');
+  const marker = '"><img src=x onerror="window.__xss=1">';
+  const side = () => Array.from({ length: 9 }, () => Array(9).fill(null));
+  const innings = () => Array(9).fill(null);
+  const game = {
+    version: 1,
+    meta: { awayName: 'Away', homeName: 'Home', title: 'Probe' },
+    plays: { away: side(), home: side() },
+    ls: {
+      away: { r: 0, h: 0, e: 0, inn: innings() },
+      home: { r: 0, h: 0, e: 0, inn: innings() }
+    },
+    notes: [{ label: 'TOP 1', text: 'hello', tone: marker }],
+    totals: { away: [{ ab: '<img src=x onerror="window.__xss=2">', h: 1 }], home: [] },
+    lineupPositions: [marker, 'SS', '1B', 'LF', 'DH', '3B', 'RF', 'C', '2B']
+  };
+  const [chooser] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    page.click('#btn-import')
+  ]);
+  await chooser.setFiles({ name: 'game.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(game)) });
+  await page.waitForTimeout(800);
+  const read = () => page.evaluate(() => ({
+    fired: window.__xss === undefined ? null : window.__xss,
+    imgs: document.querySelectorAll('img:not(.ls-team-logo)').length,
+    note: (document.querySelector('#notes-feed') || {}).textContent || '',
+    klass: (document.querySelector('.sk-note-text') || {}).className || '',
+    pos: (document.querySelector('.sk-bat-pos') || {}).textContent || '',
+    totals: (document.querySelector('#tot-0') || {}).textContent || ''
+  }));
+  let state = await read();
+  assert(state.fired === null, `hostile handler ran (${state.fired})`);
+  assert(state.imgs === 0, `an img was injected (${state.imgs})`);
+  assert(state.note.includes('hello'), `note text missing: ${state.note}`);
+  assert(!/onerror|[<>"]/.test(state.klass), `tone reached the class: ${state.klass}`);
+  assert(!/[<>"]/.test(state.pos), `position was not plain text: ${state.pos}`);
+  assert(/^0\s*1$/.test(state.totals.replace(/\s+/g, '')), `totals were not numbers: ${JSON.stringify(state.totals)}`);
+  await page.reload();
+  await page.waitForSelector('#btn-import');
+  await page.waitForTimeout(600);
+  state = await read();
+  assert(state.fired === null, `hostile handler ran after reload (${state.fired})`);
+  assert(state.imgs === 0, 'an img was injected after reload');
+  assert(state.note.includes('hello'), 'sanitised note did not survive reload');
+  assert(!errors.length, errors.join(' | '));
+  await page.close();
+});
+
 await browser.close();
 server.close();
 console.log(failures.length ? `\n${failures.length} failed, ${passed} passed` : `\nall ${passed} passed`);

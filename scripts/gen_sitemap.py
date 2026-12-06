@@ -64,6 +64,8 @@ STATIC_PAGES = [
     ("demos/fault-finding.html", "monthly", "0.8"),
     # avbydave.com's Field Kit: listed only once checkout is live (field_kit_checkout_live).
     ("field-kit/", "monthly", "0.8"),
+    # Rehearsal Capture is public-facing (linked from the avbydave.com home page and the console).
+    ("rehearsal-capture/", "monthly", "0.7"),
     # hat-in-ring/ is a noindex handoff; production lives at hatinring.com.
     # marsscape/ moved to mixmash.games/mars/ (2026-07-03); the page there is a
     # save-migration redirect and should not be indexed.
@@ -102,6 +104,16 @@ def load_domain_sites():
 # list final, canonical URLs, so these stay out even when the registry links
 # them (ProjectorThrow/ forwards to ProjectorThrow/Stage3D.html).
 REDIRECT_ONLY = {"ProjectorThrow/"}
+
+
+def site_redirects(site):
+    """Directory redirects staged for another domain. They are noindex and stay out of that sitemap."""
+    paths = set()
+    for item in site.get("redirects") or []:
+        path = item.get("path") or ""
+        if path:
+            paths.add(path if path.endswith("/") else path + "/")
+    return paths
 
 
 def registry_hrefs():
@@ -208,6 +220,8 @@ def main():
 
     def belongs(path):
         owner = site_for(path, sites, hrefs)
+        if site and path in site_redirects(site):
+            return False
         if site:
             return owner is not None and owner["id"] == site["id"]
         return owner is None or not owner.get("cutover")

@@ -1,11 +1,23 @@
-import { orthogonalPath } from "./routing";
+import { routeCables } from "./routing";
 import { DeviceKind, newRoute, Route, uid, VideoDocument } from "./model";
 
 export type Device = { id: string; label: string; kind: DeviceKind; position: { x: number; y: number }; routes: string[]; inputs: number; outputs: number; issue: boolean };
 export type Wire = { id: string; source: string; target: string; routes: string[]; label: string; connector: string; format: string; sourcePort: string; targetPort: string; issue: boolean };
 export const deviceId = (label: string) => `device:${encodeURIComponent(label)}`;
-export const deviceHeight = (d: Device) => 76 + Math.max(d.inputs, d.outputs, 1) * 26;
+export const deviceHeight = (d: Pick<Device, "inputs" | "outputs">) => 76 + Math.max(d.inputs, d.outputs, 1) * 26;
 const fields = ["source", "converter", "processor", "destination"] as const;
+const columns: Record<DeviceKind, number> = { source: 0, converter: 1, processor: 2, destination: 3 };
+type Placement = { position: Device["position"]; height: number; width?: number };
+
+function openPosition(x: number, y: number, height: number, occupied: Placement[]): Device["position"] {
+  let collision: Placement | undefined;
+  do {
+    collision = occupied.find(o => x < o.position.x + (o.width ?? 240) + 24 && x + 264 > o.position.x
+      && y < o.position.y + o.height + 24 && y + height + 24 > o.position.y);
+    if (collision) y = collision.position.y + collision.height + 34;
+  } while (collision);
+  return { x, y };
+}
 export function buildGraph(doc: VideoDocument): { devices: Device[]; wires: Wire[] } {
   const nodes = new Map<string, Device>();
   const roles = new Map<string, Set<DeviceKind>>();
@@ -42,7 +54,6 @@ export function buildGraph(doc: VideoDocument): { devices: Device[]; wires: Wire
       const wire = wires.get(id)!; wire.routes.push(route.id); wire.issue ||= route.status === "issue";
     }
   }
-  const columns: Record<DeviceKind, number> = { source: 0, converter: 1, processor: 2, destination: 3 };
   const groups: Device[][] = [[], [], [], []];
   for (const device of nodes.values()) {
     const set = roles.get(device.id)!;
@@ -61,11 +72,7 @@ export function buildGraph(doc: VideoDocument): { devices: Device[]; wires: Wire
     group.forEach(device => {
       device.position = doc.graphPositions[device.id] || { x: column * 330 + 40, y };
       if (!doc.graphPositions[device.id]) {
-        let collision;
-        do {
-          collision = occupied.find(o => device.position.x < o.position.x + 264 && device.position.x + 264 > o.position.x && device.position.y < o.position.y + o.height + 24 && device.position.y + deviceHeight(device) + 24 > o.position.y);
-          if (collision) device.position.y = collision.position.y + collision.height + 34;
-        } while (collision);
+        device.position = openPosition(device.position.x, device.position.y, deviceHeight(device), occupied);
         occupied.push({ position: device.position, height: deviceHeight(device) });
       }
       y += deviceHeight(device) + 34;
@@ -73,11 +80,62 @@ export function buildGraph(doc: VideoDocument): { devices: Device[]; wires: Wire
   });
   return { devices: [...nodes.values()], wires: [...wires.values()] };
 }
+const nameKey = (name: string) => name.trim().toLowerCase();
+export const DEVICE_BATCH_LIMIT = 24;
+
+export function deviceNames(doc: VideoDocument): string[] {
+  return [...doc.graphDevices.map(device => device.label), ...doc.routes.flatMap(route => fields.map(field => route[field]))]
+    .filter(name => name.trim());
+}
+
+export function numberedDeviceNames(prefix: string, quantity: number, taken: string[], first = 1): string[] {
+  const used = new Set(taken.map(nameKey));
+  const names: string[] = [];
+  for (let number = first; names.length < quantity; number++) {
+    const name = `${prefix.trim()} ${number}`;
+    if (!used.has(nameKey(name))) names.push(name);
+  }
+  return names;
+}
+
+export function addDevices(doc: VideoDocument, labels: string[], kind: DeviceKind, near?: string): VideoDocument {
+  if (labels.length < 1 || labels.length > DEVICE_BATCH_LIMIT) throw new Error(`Add between 1 and ${DEVICE_BATCH_LIMIT} devices at a time.`);
+  const used = new Set(deviceNames(doc).map(nameKey));
+  const trimmed = labels.map(label => label.trim());
+  for (const label of trimmed) {
+    if (!label) throw new Error("Give each device a name.");
+    if (used.has(nameKey(label))) throw new Error(`“${label}” is already in use. Give each device a unique name.`);
+    used.add(nameKey(label));
+  }
+
+  const { devices, wires } = buildGraph(doc);
+  const graphPositions = { ...doc.graphPositions, ...Object.fromEntries(devices.map(device => [device.id, device.position])) };
+  const occupied: Placement[] = devices.map(device => ({ position: device.position, height: deviceHeight(device) }));
+  // Keep new, unpatched boxes clear of existing runs as well as devices.
+  for (const { points } of routeDiagram(devices, wires).values()) {
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = [points[i - 1], points[i]];
+      occupied.push({ position: { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y) },
+        width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y) });
+    }
+  }
+  const anchor = devices.find(device => device.id === near);
+  const x = anchor?.position.x ?? columns[kind] * 330 + 40;
+  let y = anchor ? anchor.position.y + deviceHeight(anchor) + 34 : Math.min(...devices.filter(device => device.kind === kind).map(device => device.position.y), 40);
+  const added = trimmed.map(label => {
+    const id = deviceId(label);
+    const height = deviceHeight({ inputs: 0, outputs: 0 });
+    const position = openPosition(x, y, height, occupied);
+    occupied.push({ position, height });
+    graphPositions[id] = position;
+    y = position.y + height + 34;
+    return { id: uid(), label, kind };
+  });
+  return { ...doc, graphDevices: [...doc.graphDevices, ...added], graphPositions };
+}
+
 export function addDevice(doc: VideoDocument, label: string, kind: DeviceKind): VideoDocument {
-  label = label.trim();
-  if (!label) throw new Error("Give the device a name.");
-  if (buildGraph(doc).devices.some(d => d.label === label)) throw new Error("That device is already on the diagram. Use a unique name for a second unit.");
-  return { ...doc, graphDevices: [...doc.graphDevices, { id: uid(), label, kind }] };
+  return addDevices(doc, [label], kind);
 }
 export function renameDevice(doc: VideoDocument, old: string, label: string): VideoDocument {
   label = label.trim(); if (!label) throw new Error("Give the device a name.");
@@ -99,17 +157,31 @@ export function connectDevices(doc: VideoDocument, source: Device, target: Devic
   return { doc: { ...doc, routes: [...doc.routes, route] }, route };
 }
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
+export function routeDiagram(devices: Device[], wires: Wire[]) {
+  const positioned = new Map(devices.map(device => [device.id, device.position]));
+  const inputs = new Map<string, number>(), outputs = new Map<string, number>();
+  const cables = wires.map(wire => {
+    const from = positioned.get(wire.source)!, to = positioned.get(wire.target)!;
+    const output = outputs.get(wire.source) || 0, input = inputs.get(wire.target) || 0;
+    outputs.set(wire.source, output + 1);
+    inputs.set(wire.target, input + 1);
+    return { id: wire.id, target: wire.target, start: { x: from.x + 240, y: from.y + 63 + output * 26 },
+      end: { x: to.x - 8, y: to.y + 63 + input * 26 } };
+  });
+  return routeCables(cables, devices.map(device => ({ ...device.position, width: 240, height: deviceHeight(device) })));
+}
+
 export function diagramSvg(doc: VideoDocument): string {
   const { devices, wires } = buildGraph(doc);
-  const xMin = Math.min(0, ...devices.map(n => n.position.x)) - 40;
-  const yMin = Math.min(0, ...devices.map(n => n.position.y)) - 90;
-  const width = Math.max(700, ...devices.map(n => n.position.x + 270)) - xMin;
-  const height = Math.max(300, ...devices.map(n => n.position.y + deviceHeight(n) + 40)) - yMin;
+  const paths = routeDiagram(devices, wires);
+  const points = [...paths.values()].flatMap(path => path.points);
+  const xMin = Math.min(0, ...devices.map(n => n.position.x), ...points.map(p => p.x)) - 40;
+  const yMin = Math.min(0, ...devices.map(n => n.position.y), ...points.map(p => p.y)) - 90;
+  const width = Math.max(700, ...devices.map(n => n.position.x + 270), ...points.map(p => p.x + 16)) - xMin;
+  const height = Math.max(300, ...devices.map(n => n.position.y + deviceHeight(n) + 40), ...points.map(p => p.y + 16)) - yMin;
   const lines = wires.map(w => {
-    const a = devices.find(d => d.id === w.source)!, b = devices.find(d => d.id === w.target)!;
-    const x1 = a.position.x + 240, y1 = a.position.y + 63 + wires.filter(edge => edge.source === a.id).indexOf(w) * 26;
-    const x2 = b.position.x - 8, y2 = b.position.y + 63 + wires.filter(edge => edge.target === b.id).indexOf(w) * 26;
-    const routed = orthogonalPath({ x: x1, y: y1 }, { x: x2, y: y2 }, devices.map(d => ({ x: d.position.x, y: d.position.y, width: 240, height: deviceHeight(d) })));
+    const routed = paths.get(w.id)!;
+    const { x: x1, y: y1 } = routed.points[0];
     return `<g><title>${escape(w.label)}</title><path d="${routed.path}" fill="none" stroke="${w.issue ? "#9a392d" : "#526574"}" stroke-width="2" ${routed.blocked ? "" : 'marker-end="url(#arrow)"'}/>${routed.blocked ? `<text x="${x1 + 24}" y="${y1 - 9}" font-size="10">Arrange overlapping devices</text>` : ""}${routed.label && routed.label.width > w.connector.length * 7 + 16 ? `<text x="${routed.label.x}" y="${routed.label.y - 9}" text-anchor="middle" font-size="10">${escape(w.connector || "?")}</text>` : ""}</g>`;
   }).join("");
   const boxes = devices.map(n => {

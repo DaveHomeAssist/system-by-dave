@@ -1,0 +1,26 @@
+{
+  "idsFound": 60,
+  "missing": [],
+  "textures": 71,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.17705,
+      0,
+      -0.09005
+    ],
+    "max": [
+      0.17705,
+      0.1019,
+      0.09005
+    ],
+    "size": [
+      0.3541,
+      0.1019,
+      0.1801
+    ]
+  },
+  "triangles": 23394,
+  "rootName": "superjoyroot",
+  "nonFinite": 0
+}

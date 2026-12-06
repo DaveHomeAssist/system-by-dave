@@ -6,11 +6,14 @@ playtest preview. The page includes up-front site navigation, a skip link,
 social metadata, and a CSP pinning the inline game script.
 
 The build owner is the Cross-Pollinate repository. The export was built
-from revision `52bfad534f106462dc84e6e575a2966bc121f61e` with
+from revision `c8b6410039a19f04f67b6cce6e99be295ea7f400` with
 `npm run build -- --system-by-dave`. Copy the whole `dist/system-by-dave/`
 folder into `puzzle/` for updates: `index.html`, `manifest.webmanifest`,
 `sw.js` and `icons/`. Changes to the game or its hosted markup belong in the
 source repository.
+
+The December 4 to 6 regular issues have harder clues selected by UTC date.
+The original grids and saved attempts are unchanged.
 
 The November 27 phone repair keeps all 27 in-game keyboard controls inside
 320, 375 and 412 CSS-pixel portrait viewports. The 412-pixel case represents

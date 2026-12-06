@@ -32,9 +32,7 @@
     laneDFixture: Object.freeze({ lane: 'D', fitted: 'ET-DLE170', candidate: 'ET-DLE150', chipClass: 'WXGA' })
   });
   const SHOW_RIG_ALIAS_SCHEMES = Object.freeze({
-    dave: Object.freeze({ name: 'Dave', lanes: Object.freeze({ A: 'P2', B: 'P4', C: 'P1', D: 'P3' }) }),
-    kylee: Object.freeze({ name: 'Kylee', lanes: Object.freeze({ A: 'P3', B: 'P2', C: 'P1', D: 'P4' }) }),
-    'scaler-asbuilt-3.1': Object.freeze({ name: 'Scaler As-Built 3.1', lanes: Object.freeze({ A: 'P1', B: 'P2', C: 'P3', D: 'P4' }) })
+    projector: Object.freeze({ name: 'Projector', lanes: Object.freeze({ A: 'P1', B: 'P2', C: 'P3', D: 'P4' }) })
   });
   // Chip-class ranges. A lens with only min/max keeps that single range.
   // ET-DLE170, Panasonic spec p.1: WUXGA 1.71–2.41:1 (the figure already in Throwline's older list) and WXGA 1.80–2.54:1.

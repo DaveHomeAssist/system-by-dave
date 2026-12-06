@@ -55,8 +55,8 @@ type Status = { app: string; text: string; error: boolean };
 /* One line per state js/av-offline.js can report, so a cache that failed or
    cannot exist never reads as "preparing" in the Status menu. */
 const OFFLINE_STATUS: Record<string, string> = {
-  ready: "Offline ready",
-  preparing: "Offline cache preparing",
+  ready: "Offline ready.",
+  preparing: "Offline cache preparing.",
   partial: "Offline not ready. Stay online.",
   error: "Offline unavailable. Keep your connection.",
   unavailable: "Offline use is not available in this browser.",
@@ -82,7 +82,7 @@ export function App() {
   seedSamplePlan();
   const [showIntro] = useState(rememberFirstVisit);
   const workspace = useRef<ReturnType<typeof useConsoleWorkspace> | null>(null);
-  const [status, setStatus] = useState<Status>({ app: "", text: "Ready. Pick an application on the Rail, or add any panel to this view.", error: false });
+  const [status, setStatus] = useState<Status>({ app: "", text: "Pick an application on the Rail, or add any panel to this view.", error: false });
   const [hosts] = useState<Record<string, PackHost>>(() => Object.fromEntries(PACKS.map(def => [def.id, {
     show: (type: string) => workspace.current?.show(`${def.id}:${type}`) ?? false,
     notify: (text: string, error = false) => setStatus({ app: def.label, text, error }),
@@ -229,14 +229,34 @@ export function App() {
   const viewTabs = views.filter(view => viewApp(view) === activeApp && (activeApp !== TOOL_PREFIX || viewTool(view) === activeTool));
   const quick = activePack ? activePack.quick.map(item => ({ ...item, type: `${activePack.id}:${item.type}` })) : [];
   const activeTitle = activePack ? activePack.label : SPECIALISTS.find(entry => entry.id === activeTool)?.label || "AV by Dave";
-  // Readiness as js/av-offline.js reports it on <html data-workspace-offline>.
+  // Readiness as js/av-offline.js reports it. Offline ready is withheld until a
+  // service worker actually controls this page.
   const [offline, setOffline] = useState(document.documentElement.dataset.workspaceOffline || "");
+  const [persisted, setPersisted] = useState(document.documentElement.dataset.storagePersisted || "");
+  const [controlled, setControlled] = useState(() => Boolean(navigator.serviceWorker?.controller));
+  const [installEvent, setInstallEvent] = useState<{ prompt: () => Promise<void> } | null>(null);
   useEffect(() => {
-    const observer = new MutationObserver(() => setOffline(document.documentElement.dataset.workspaceOffline || ""));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-workspace-offline"] });
-    return () => observer.disconnect();
+    const root = document.documentElement;
+    const read = () => { setOffline(root.dataset.workspaceOffline || ""); setPersisted(root.dataset.storagePersisted || ""); };
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-workspace-offline", "data-storage-persisted"] });
+    const worker = navigator.serviceWorker;
+    const onController = () => setControlled(Boolean(worker?.controller));
+    worker?.addEventListener("controllerchange", onController);
+    const onInstall = (event: Event) => { event.preventDefault(); setInstallEvent(event as unknown as { prompt: () => Promise<void> }); };
+    window.addEventListener("beforeinstallprompt", onInstall);
+    return () => { observer.disconnect(); worker?.removeEventListener("controllerchange", onController); window.removeEventListener("beforeinstallprompt", onInstall); };
   }, []);
-  const [intro, setIntro] = useState(firstVisit);
+  const offlineLabel = offline === "ready" && controlled ? OFFLINE_STATUS.ready : offline === "ready" ? OFFLINE_STATUS.preparing : (OFFLINE_STATUS[offline] || OFFLINE_STATUS.preparing);
+  const storageLabel = persisted === "true" ? "Storage kept on this device." : persisted === "false" ? "Storage can be cleared by this browser." : "Checking whether this browser will keep saved shows.";
+  async function promptInstall() { if (!installEvent) return; await installEvent.prompt(); setInstallEvent(null); }
+  const [intro, setIntro] = useState(showIntro);
+  const introBaseline = useRef<string | null>(null);
+  function showSample() {
+    if (!viewsRef.current.some(view => view.id === SAMPLE_VIEW_ID)) return;
+    ws.setViewId(SAMPLE_VIEW_ID);
+    setStatus({ app: "", text: "Sample show. An example plan in this browser.", error: false });
+  }
   // Phone widths start collapsed so the workspace switcher is not pushed down.
   // The heading button opens it again. Dismiss is what remembers a first visit.
   const [introOpen, setIntroOpen] = useState(() => typeof matchMedia !== "function" || !matchMedia(PHONE_INTRO).matches);
@@ -267,23 +287,25 @@ export function App() {
       <div className="suite-identity"><span className="suite-mark" aria-hidden="true">AV</span><div><h1>{activeTitle}</h1><p className="suite-plan" title={activePack?.title}>{activePack ? `${activePack.title} · ${activePack.dirty ? "Unsaved" : "Saved"}` : activeTool ? "Specialist tool · own saved data" : ws.panels.length ? `${ws.panels.length} ${ws.panels.length === 1 ? "panel" : "panels"} open` : "Empty workspace · add any panel"}</p></div></div>
       {context && <span className="suite-context" aria-label="Read-only show context">{context}</span>}
       <div className="suite-actions">
+        <span className="suite-utilities">{installEvent && <button type="button" onClick={() => void promptInstall()}>Install</button>}<button type="button" disabled={!activePack} title={activePack ? `Export the ${activePack.label} show file` : "Open an application to export its show file"} onClick={() => activePack?.exportDoc()}>Export show</button></span>
         <span className="suite-theme-toggle"><button type="button" aria-label={lightShown ? "Switch to dark mode" : "Switch to light mode"} title={lightShown ? "Dark mode" : "Light mode"} onClick={toggleLight}><svg aria-hidden="true" viewBox="0 0 24 24">{lightShown ? <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /> : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}</svg></button></span>
         <TopicMenu label="Menu" topics={[
           { name: "Project", description: "Save, export and edit history", content: <>{activePack?.actions}
             <button type="button" className="primary" disabled={!activePack || activePack.blocked} onClick={() => void activePack?.save()}>Save{activePack?.dirty ? " •" : ""}</button>
+        {installEvent && <button type="button" className="suite-install-menu" onClick={() => void promptInstall()}>Install app</button>}
         <button type="button" disabled={!activePack} onClick={() => activePack?.exportDoc()}>Export</button></> },
           { name: "Appearance", description: "Palette, system theme and focus", content: <>
             <label className="theme-label"><span>Palette</span><select aria-label="Palette" value={theme === "system" ? systemPalette : theme} onChange={e => changeTheme(e.target.value as Palette)}><option value="light">Light</option><option value="dark">Dark</option><option value="white">White</option><option value="black">Black</option></select></label>
         <label className="follow-system"><input type="checkbox" checked={theme === "system"} onChange={e => changeTheme(e.target.checked ? "system" : systemPalette)} /><span>Follow system</span></label>
         <button type="button" className="focus-toggle" aria-label={focusMode ? "Exit focus" : "Focus"} aria-pressed={focusMode} title={focusMode ? "Restore workspace chrome" : "Collapse workspace chrome"} onClick={toggleFocus}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={focusMode ? "M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5" : "M9 4H4v5m16 0V4h-5m0 16h5v-5M4 15v5h5"} /></svg><span>{focusMode ? "Exit focus" : "Focus"}</span></button>
           </> },
-          { name: "Status", description: "Plan summary, saved state and offline readiness", content: <><p>{activePack?.title || "Workspace"}</p><p>{activePack?.summary || "Add any panel to this workspace."}</p><p>{OFFLINE_STATUS[offline] || OFFLINE_STATUS.preparing}</p>{context && <p>{context}</p>}{dirtyApps.length > 0 && <p>Unsaved: {dirtyApps.join(", ")}</p>}</> },
+          { name: "Status", description: "Plan summary, saved state and offline readiness", content: <><p>{activePack?.title || "Workspace"}</p><p>{activePack?.summary || "Add any panel to this workspace."}</p><p>{offlineLabel}</p><p>{storageLabel}</p>{context && <p>{context}</p>}{dirtyApps.length > 0 && <p>Unsaved: {dirtyApps.join(", ")}</p>}</> },
         ]} />
       </div>
     </header>
     {intro && <section className={introOpen ? "suite-intro" : "suite-intro suite-intro--collapsed"} aria-labelledby="suite-intro-title">
       <div className="suite-intro__text"><h2 id="suite-intro-title">{introOpen ? "New to AV by Dave?" : <button type="button" aria-expanded="false" onClick={() => setIntroOpen(true)}>New to AV by Dave?</button>}</h2>{introOpen && <p>This is a working console of AV production tools (video, audio, lighting, show control and more) that runs in your browser. Add any panel to the workspace below; what you save stays in this browser.</p>}</div>
-      {introOpen && <div className="suite-intro__actions"><a className="suite-intro__primary" href="https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console" onClick={() => closeIntro(false)}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
+      {introOpen && <div className="suite-intro__actions"><a className="suite-intro__primary" href="/av/" onClick={event => { event.preventDefault(); showSample(); closeIntro(false); }}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
     </section>}
     {offer && activePack && <div className="draft-offer" role="alert"><p><strong>{activePack.label} unsaved edits</strong> from {new Date(offer.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}<span className="draft-more"> were kept on this device. Restore them to keep working, then Save.</span></p><div className="row-actions"><button type="button" className="primary" onClick={() => void activePack.recovery.restore()}>Restore draft</button><button type="button" onClick={() => void activePack.recovery.discard()}>Discard draft</button></div></div>}
     <main id="workspace" tabIndex={-1} className="workspace-host">
@@ -291,7 +313,7 @@ export function App() {
       {ws.hidden > 0 && <div className="console-notice" role="note">{ws.hidden} unavailable saved slot{ws.hidden === 1 ? " is" : "s are"} retained in this layout. Add panels here; the saved view changes only when you store or update it.</div>}
       <ConsoleWorkspace compact ws={panelWorkspace} label="AV Suite" quick={quick} render={render} onViewsChange={storeViews} notify={text => setStatus({ app: "", text, error: false })} viewTabs={viewTabs} defaultGroup={activePack?.label || (activeApp === TOOL_PREFIX ? "Show tools" : undefined)} groupIcons={chooserIcons} />
     </main>
-    <footer role="status" className={`message ${status.error || activePack?.problem ? "error" : ""}`}>{[...(activePack?.recovery.errors || []), status.app ? `${status.app}: ${status.text}` : status.text].join(" ")}</footer>
+    <footer role="status" className={`message ${status.error || activePack?.problem ? "error" : ""}`}>{[offlineLabel, storageLabel, ...(activePack?.recovery.errors || []), status.app ? `${status.app}: ${status.text}` : status.text].join(" ")}</footer>
     {packs.map(pack => <div key={pack.id} data-pack-dialogs={pack.id}>{pack.dialogs}</div>)}
   </div>;
 }

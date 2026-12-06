@@ -32,6 +32,9 @@ const SOURCE_REPOSITORY = 'DaveHomeAssist/frozen-rehearsal-capture';
 const SOURCE_PATH = 'viewer/dist/rehearsal-review.html';
 const ROUTE = '/rehearsal-capture/';
 const CANONICAL = `https://avbydave.com${ROUTE}`;
+// A real 1200x630 capture of the page with the synthetic sample archive open (img/rehearsal-capture-og.png).
+const OG_IMAGE = 'https://avbydave.com/img/rehearsal-capture-og.png';
+const OG_ALT = 'Rehearsal Capture reviewing a sample session: the before and after photos around cue 21 with the cue strip underneath';
 export const SKIP_TARGET = 'rehearsal-capture-workspace';
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
@@ -62,13 +65,13 @@ export function buildRehearsalCapture(upstream, skin) {
   // Metadata: AV by Dave title family, the site's canonical address.
   html = once(html, '<title>Rehearsal Review</title>', '<title>Rehearsal Capture | AV by Dave</title>', 'title');
   html = once(html, '<meta name="description" content="Review Frozen rehearsal photos, individual MIDI firings and recorded observations.">', `<meta name="description" content="${DESCRIPTION}">`, 'description');
-  html = once(html, '<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="noindex,follow">', 'robots policy');
+  html = once(html, '<meta name="robots" content="noindex,nofollow">\n', '', 'robots policy');
   html = once(html, '<meta name="theme-color" content="#edf5fa">', '<meta name="theme-color" content="#f3f2ec">', 'theme color');
   html = once(html, '<link rel="canonical" href="https://wst.housevideo.app/run-review/">', `<link rel="canonical" href="${CANONICAL}">\n${FAVICON_LINKS}\n<link rel="stylesheet" href="../css/avd/tokens.css">`, 'canonical link');
   html = once(html, '<meta property="og:title" content="Frozen Rehearsal Review">', '<meta property="og:title" content="Rehearsal Capture | AV by Dave">', 'Open Graph title');
   html = once(html, '<meta property="og:description" content="Rehearsal photos and observations, organized by session and firing.">', `<meta property="og:description" content="${DESCRIPTION}">`, 'Open Graph description');
-  html = once(html, '<meta property="og:url" content="https://wst.housevideo.app/run-review/">', `<meta property="og:url" content="${CANONICAL}">\n<meta property="og:site_name" content="AV by Dave">`, 'Open Graph address');
-  html = once(html, '<meta name="twitter:card" content="summary">', `<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="Rehearsal Capture | AV by Dave">\n<meta name="twitter:description" content="${DESCRIPTION}">`, 'Twitter card');
+  html = once(html, '<meta property="og:url" content="https://wst.housevideo.app/run-review/">', `<meta property="og:url" content="${CANONICAL}">\n<meta property="og:site_name" content="AV by Dave">\n<meta property="og:image" content="${OG_IMAGE}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${OG_ALT}">`, 'Open Graph address');
+  html = once(html, '<meta name="twitter:card" content="summary">', `<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Rehearsal Capture | AV by Dave">\n<meta name="twitter:description" content="${DESCRIPTION}">\n<meta name="twitter:image" content="${OG_IMAGE}">\n<meta name="twitter:image:alt" content="${OG_ALT}">`, 'Twitter card');
   // One theme owner per origin: avbydave.com tools share av-theme-mode.v1.
   // The console's White and Black read as light and dark here.
   html = once(html, "const KEY = 'frozen.theme.v1';", "const KEY = 'av-theme-mode.v1';", 'theme storage key');
@@ -99,6 +102,13 @@ export function buildRehearsalCapture(upstream, skin) {
   html = once(html, '<h1><a id="workspace-link" class="frozen-brand frozen-home-link" href="/" aria-label="Frozen workspace home">Frozen <span aria-hidden="true">✳</span></a><span class="brand-divider" aria-hidden="true"> / </span>Run review</h1>', BRAND, 'Frozen breadcrumb');
   html = once(html, '<main class="panels">', `<main class="panels" id="${SKIP_TARGET}" tabindex="-1">`, 'workspace');
   html = once(html, "if (location.protocol === 'file:') $('#workspace-link').href = 'https://wst.housevideo.app/';", "if (location.protocol === 'file:') $('#workspace-link').href = 'https://avbydave.com/';", 'saved-copy home link');
+  // Offer the public synthetic sample without changing the viewer's import flow.
+  const openArchive = '<button type="button" class="btn primary" id="welcome-open">Open archive</button>';
+  html = once(html, openArchive, `<div class="rr-welcome-actions">
+            ${openArchive}
+            <a class="btn" href="../av-home/rehearsal-example.zip" download>Download sample archive</a>
+          </div>
+          <p class="muted rr-sample-hint">Choose Open archive to review the downloaded ZIP.</p>`, 'welcome archive action');
   // Hosted mode reads a production's catalog, manifests and photos from beside
   // the page. Upstream pins that to /run-review/; here the page lives at ROUTE.
   html = once(html, "!url.pathname.startsWith('/run-review/')", `!url.pathname.startsWith('${ROUTE}')`, 'hosted asset path');

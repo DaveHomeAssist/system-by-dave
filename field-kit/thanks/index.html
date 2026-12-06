@@ -30,7 +30,7 @@
     <script src="../../js/av-theme-mode.js"></script>
     <style>
       html, body { margin: 0; background: var(--av-bg); color: var(--av-text); }
-      body { font-family: var(--av-font-ui); line-height: 1.55; overflow-x: hidden; }
+      body { font-family: var(--av-font-ui); line-height: 1.55; overflow-x: hidden; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); padding-bottom: env(safe-area-inset-bottom); }
       *, *::before, *::after { box-sizing: border-box; }
       [hidden] { display: none !important; }
       a { color: var(--av-brand-strong); }
@@ -51,7 +51,9 @@
       .ty-small { font-size: 13px; color: var(--av-muted); }
       .ty-ref { font-family: var(--av-font-mono, monospace); }
       footer { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; color: var(--av-muted); font-size: 13px; border-top: 1px solid var(--av-line); }
-      footer a { color: var(--av-text-2); display: inline-flex; min-height: 44px; align-items: center; margin-right: 14px; }
+      footer a { color: var(--av-text-2); display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; margin-right: 14px; }
+      /* Links inside running text keep the line height but have a 44 by 44 target. */
+      main p a:not([class]), main li a:not([class]) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -11px; }
     </style>
   </head>
   <body>
@@ -67,6 +69,8 @@
       <h1 id="ty-title">Your Field Kit download</h1>
       <p class="ty-lede" id="ty-paid" hidden>Your payment went through and Stripe has emailed you a receipt.</p>
 
+      <section class="ty-card" id="ty-checking" role="status">Checking your download link…</section>
+
       <section class="ty-card" id="ty-ready" aria-labelledby="ty-ready-title" hidden>
         <h2 id="ty-ready-title">Download it now</h2>
         <p>Save the files to your phone and laptop so you have them at the rack, even without signal.</p>
@@ -74,10 +78,17 @@
         <p class="ty-small">The files open in a new tab. This link is for you and your crew; please don't post it publicly.</p>
       </section>
 
-      <section class="ty-card" id="ty-missing" aria-labelledby="ty-missing-title">
+      <section class="ty-card" id="ty-missing" aria-labelledby="ty-missing-title" hidden>
         <h2 id="ty-missing-title">Your download link didn't come through</h2>
         <p>Sorry about that. Email <a id="ty-mail" href="mailto:avbydave@gmail.com?subject=Field%20Kit%20download">avbydave@gmail.com</a> from the address you paid with, or reply to your Stripe receipt, and I'll send the link.</p>
       </section>
+      <noscript>
+        <style>#ty-checking{display:none}</style>
+        <section class="ty-card">
+          <h2>Your download link didn't come through</h2>
+          <p>Sorry about that. Email <a href="mailto:avbydave@gmail.com?subject=Field%20Kit%20download">avbydave@gmail.com</a> from the address you paid with, or reply to your Stripe receipt, and I'll send the link.</p>
+        </section>
+      </noscript>
 
       <section class="ty-card" aria-labelledby="ty-inside-title">
         <h2 id="ty-inside-title">What's inside</h2>
@@ -87,6 +98,7 @@
           <li>Genlock and reference checklist</li>
           <li>Browser tear-test page</li>
         </ul>
+        <p>Open the tear-test page on any screen. Moving bars, a frame counter and a refresh-rate readout show whether the path tears or stutters.</p>
       </section>
 
       <section class="ty-card" aria-labelledby="ty-help-title">

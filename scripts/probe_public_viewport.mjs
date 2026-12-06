@@ -43,6 +43,24 @@ try {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 }, colorScheme: 'dark', reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    if (route === '/') {
+      const avHome = 'https://avbydave.com/';
+      await page.route(avHome, request => request.fulfill({ body: 'AV by Dave' }));
+      for (const [width, height] of [[1440, 900], [375, 812]]) {
+        await page.setViewportSize({ width, height });
+        for (const [name, destination] of [
+          ['Explore the tools', base + '/tools.html'],
+          ['Visit AV by Dave', avHome],
+        ]) {
+          await page.goto(base);
+          await settled(page);
+          await page.getByRole('link', { name, exact: true }).click({ timeout: 5000 });
+          await page.waitForURL(destination, { timeout: 5000 });
+        }
+      }
+      await page.unroute(avHome);
+      console.log('Homepage hero links reached both destinations at desktop and phone widths');
+    }
     const response = await page.goto(base + route);
     assert.equal(response.status(), 200, `${route} HTTP ${response.status()} from ${ROOT}`);
     await page.evaluate(() => document.fonts.ready);

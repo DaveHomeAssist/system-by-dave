@@ -4,19 +4,22 @@ html[data-theme="dark"], html[data-av-theme="dark"] { --reader-bg: #0a0d14; --re
 html[data-theme="light"] { --bg: #f4f6f8; --bg-2: #eaf0f5; --surface: #fff; --surface-2: #eaf0f5; --panel: #fff; --ink: #18212c; --ink-2: #425061; --ink-3: #526171; --muted: #4d5b6b; --faint: #526171; --line: #ccd4de; --line-2: #9daab9; --blue: #255bb3; --red: #a33e28; --green: #176440; --amber: #8c550b; --amber-soft: #8c550b; --signal: #14675f; }
 .public-theme-toggle { min-width: 96px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--reader-line); border-radius: 8px; background: var(--reader-surface); color: var(--reader-ink); font: 600 13px/1.2 "DM Sans",sans-serif; cursor: pointer; }
 .public-enhanced, .public-enhanced body { height: 100%; height: 100dvh; min-height: 0; width: 100%; overflow: clip; scroll-behavior: auto; }
+.public-enhanced body > main[hidden] { display: none !important; }
 .public-shell { position: relative; z-index: 1; display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; height: 100%; height: 100dvh; min-height: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--reader-bg); color: var(--reader-ink); }
 .public-shell > header { position: static; margin: 0; padding: 0; background: var(--reader-surface); color: var(--reader-ink); border-color: var(--reader-line); }
 .public-shell .sbd-site-header__inner, .public-shell .site-header > .inner { width: 100%; max-width: none; padding: 4px 20px; min-height: 60px; gap: 16px; }
 .public-shell .sbd-site-links a { color: var(--reader-muted); }
 .public-shell .sbd-site-links a:hover, .public-shell .sbd-site-links a[aria-current] { color: var(--reader-ink); background: var(--reader-bg); }
 .public-shell .sbd-site-brand__mark { background: var(--reader-ink); color: var(--reader-bg); }
+.public-shell .public-section-nav { display: block; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; }
 .public-tabs { display: flex; justify-content: center; gap: 8px; padding: 6px 16px; border-bottom: 1px solid var(--reader-line); font-family: "DM Sans",sans-serif; }
 .public-tabs button, .public-pager button { min-height: 44px; min-width: 44px; padding: 6px 16px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--reader-muted); font: 600 14px/1.2 "DM Sans",sans-serif; cursor: pointer; }
 .public-tabs [aria-selected="true"] { color: var(--reader-accent); background: var(--reader-surface); border-color: var(--reader-line); }
 .public-shell button:focus-visible, .public-shell a:focus-visible, .public-stage:focus-visible, .public-stage [role="tabpanel"]:focus-visible { outline: 2px solid var(--reader-accent); outline-offset: -2px; }
 .public-stage { position: relative; min-height: 0; min-width: 0; margin: 0; padding: 16px 24px; overflow: clip; }
 .public-stage > [data-public-panel] { display: block; position: relative; height: 100%; min-height: 0; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
-.public-stage > [data-public-panel][hidden="until-found"] { display: block !important; content-visibility: hidden; position: absolute; inset: 16px 24px; width: auto; height: auto; padding: 0; overflow: clip; }
+/* Keep inactive subjects findable without letting their layout boxes catch clicks. */
+.public-stage > [data-public-panel][hidden="until-found"] { display: block !important; content-visibility: hidden; position: absolute; inset: 16px 24px; width: auto; height: auto; padding: 0; overflow: clip; pointer-events: none; }
 .public-frame { height: 100%; width: 100%; overflow: hidden; }
 .public-pages { height: 100%; width: 100%; column-count: 1; column-gap: 32px; column-fill: auto; transform: translateX(0); }
 /* Include the gap inside each page stride; the frame clips only the page gutter. */
@@ -60,7 +63,8 @@ html[data-theme="light"] { --bg: #f4f6f8; --bg-2: #eaf0f5; --surface: #fff; --su
 @media(min-width:2400px) { .public-pages { column-count: 1; } .public-stage { padding-inline: 40px; } .public-stage > [data-public-panel] { max-width: 1320px; margin-inline: auto; } .public-stage > [data-public-panel][hidden="until-found"] { inset: 16px max(40px, calc((100% - 1320px) / 2)); max-width: none; margin: 0; } }
 @media(max-width:680px) {
   .public-shell { grid-template-rows: auto minmax(0,1fr) auto auto; }
-  .public-tabs { grid-row: 4; min-width: 0; max-width: 100%; padding: 4px; gap: 2px; border-top: 1px solid var(--reader-line); border-bottom: 0; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; }
+  .public-section-nav { grid-row: 4; min-width: 0; }
+  .public-tabs { min-width: 0; max-width: 100%; padding: 4px; gap: 2px; border-top: 1px solid var(--reader-line); border-bottom: 0; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; }
   .public-tabs button { flex: 0 0 auto; padding: 4px 10px; font-size: 12px; white-space: nowrap; }
   .public-stage { grid-row: 2; padding: 12px; }
   .public-pager { grid-row: 3; gap: 6px; padding: 2px 6px; }
@@ -130,6 +134,6 @@ html[data-theme="light"] { --bg: #f4f6f8; --bg-2: #eaf0f5; --surface: #fff; --su
   html { --reader-bg: #fff !important; --reader-surface: #fff !important; --reader-ink: #111 !important; --reader-muted: #333 !important; --bg: #fff !important; --ink: #111 !important; --ink-2: #333 !important; --ink-3: #444 !important; --muted: #333 !important; --landing-text: #111 !important; --landing-muted: #333 !important; --landing-canvas: #fff !important; }
   html.public-enhanced, .public-enhanced body, .public-shell, .public-stage, .public-stage > [data-public-panel], .public-frame, .public-pages { display: block !important; height: auto !important; min-height: 0 !important; width: auto !important; overflow: visible !important; position: static !important; transform: none !important; column-count: auto !important; padding: 0 !important; }
   .public-stage > [data-public-panel][hidden="until-found"] { content-visibility: visible !important; display: block !important; width: auto !important; height: auto !important; position: static !important; overflow: visible !important; }
-  .public-tabs, .public-pager, .public-shell > header, .public-theme-toggle, .skip, .skip-link, .sbd-skip-link { display: none !important; }
+  .public-section-nav, .public-pager, .public-shell > header, .public-theme-toggle, .skip, .skip-link, .sbd-skip-link { display: none !important; }
   .public-stage > [data-public-panel] { margin-bottom: 32px !important; }
 }

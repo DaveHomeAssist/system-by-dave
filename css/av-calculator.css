@@ -494,6 +494,8 @@
   .result.good strong{color:var(--green)}
   .result.warn strong{color:var(--amber)}
   .result.bad strong{color:var(--red)}
+  .result.is-stale{opacity:.45}
+  input[aria-invalid="true"]{border-color:var(--red)}
 
   .summary-panel{
     margin-top:18px;

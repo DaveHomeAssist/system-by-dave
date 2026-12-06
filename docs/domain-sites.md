@@ -28,10 +28,16 @@ the home page, one link from the console; `/av/`, the installed app and every
 saved workspace are unchanged. The previous
 `av-suite-landing.html` was retired (UX-005): it is now a noindex redirect to
 the current home, kept so old links still land, and is no longer cached offline.
+`avbydave.com/demos/` is not a copy of the demos hub. The stager writes a noindex
+redirect there, with a canonical link and a meta refresh, to
+`https://systembydave.com/demos/`. It stays out of the avbydave.com sitemap.
 
 The home page's Tools section groups direct links by the job they help with
 and links to the existing AV directory for more tools. Descriptions remain
-visible at phone widths. The Brief section has one primary email action,
+visible at phone widths. The `#console` section offers a simulated two-cue
+rehearsal ZIP with instructions for comparing frames and marking a cue for
+revision, plus direct links to projection and frame-sync tools. The Brief
+section has one primary email action,
 which appears in the bottom bar on phones. The inline link opens the prefilled
 draft when JavaScript is unavailable.
 
@@ -364,3 +370,23 @@ recorded as expected CSP enforcement.
 ## Managed service snapshots
 
 The WST Stage files under `wst/stage/` are inputs to the managed WST Worker. Its root-relative renderer imports belong to that service. When producing the System by Dave Pages artifact, `stage_domain_sites.mjs` replaces only `wst/stage/index.html` with a noindex redirect to `https://wst.housevideo.app/stage/index.html`. The canonical snapshot and Worker remain unchanged; the normal removed-asset check still applies to every staged page.
+
+## PixelForge mirror
+
+[PixelForge](https://avbydave.com/pixelforge/) is built in
+[DaveHomeAssist/PixelForge](https://github.com/DaveHomeAssist/PixelForge).
+The December 4 mirror uses [source commit `d4b5ab2e1784`](https://github.com/DaveHomeAssist/PixelForge/commit/d4b5ab2e1784cd7ee1fe82282fd94dcb8f535e1b).
+
+Build the reviewed source with the mirror's URL and proxy policy.
+
+```sh
+VITE_BASE=/pixelforge/ VITE_MIRROR_CANONICAL_URL=https://avbydave.com/pixelforge/ VITE_EXTERNAL_AI_PROXY=disabled npm run build
+```
+
+The mirrored routes consolidate canonical metadata under `/pixelforge/`. The
+standalone build handles Replicate proxy configuration. Copy the
+generated assets into `pixelforge/assets/` and update the asset references and
+`pixelforge-build` stamp in the existing `pixelforge/index.html` shell. The
+offline asset list in `js/sbd-registry.js` must match the active bundle. Keep the
+prior hashed files available for browsers that opened the previous page.
+Preserve the public shell, route aliases and origin-scoped project storage.

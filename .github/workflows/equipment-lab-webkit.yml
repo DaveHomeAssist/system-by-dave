@@ -1,0 +1,37 @@
+name: Equipment Lab WebKit smoke
+
+# Phones in the field are mostly iPhones, while the Equipment Lab acceptance probe runs in
+# Chromium only. This weekly smoke opens the published equipment-lab/ page and the same
+# inspector inside the AV console in Playwright's WebKit with iPhone emulation, upright and
+# held sideways (scripts/probe_equipment_lab_webkit.mjs), and holds them to the layout checks
+# the Chromium probe uses (scripts/equipment_lab_layout.mjs). Like the Camera Simulator's
+# WebKit smoke it is scheduled, not a pull-request gate for Equipment Lab, until it has a
+# record of being stable; it does run on changes to itself and to the shared layout checks.
+on:
+  schedule:
+    - cron: '41 9 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/probe_equipment_lab_webkit.mjs'
+      - 'scripts/equipment_lab_layout.mjs'
+      - '.github/workflows/equipment-lab-webkit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install WebKit
+        run: npx playwright install --with-deps webkit
+      - name: WebKit smoke (iPhone 13 and iPhone SE, upright and sideways)
+        run: npm run test:equipment-lab-webkit

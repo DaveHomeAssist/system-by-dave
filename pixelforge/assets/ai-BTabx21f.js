@@ -1,0 +1,1 @@
+import{i as e}from"./index-aSwSfDc9.js";async function t(t,{aspect:n=`1:1`,signal:r,onProgress:i,sdkOverride:a,providerOverride:o}={}){throw Error(e)}export{t as generateLayer};

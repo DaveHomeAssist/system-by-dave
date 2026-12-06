@@ -41,6 +41,16 @@ function refreshTarget(source) {
   return match ? match[1] : '';
 }
 
+const domainConfig = JSON.parse(read('scripts/domain-sites.json'));
+for (const site of domainConfig.sites) {
+  for (const redirect of site.redirects || []) {
+    const route = `/${String(redirect.path || '').replace(/^\/+/, '')}`;
+    const xml = siteSitemap(site.id);
+    const listed = `<loc>https://${site.domain}${route}</loc>`;
+    if (xml.includes(listed)) fail(`${listed} is a noindex redirect and must stay out of the sitemap.`);
+  }
+}
+
 const sitemap = read('sitemap.xml');
 const sitemapRoutes = new Set(
   Array.from(sitemap.matchAll(/<loc>https:\/\/systembydave\.com([^<]*)<\/loc>/g), (match) => match[1] || '/')
@@ -96,9 +106,10 @@ const robots = read('robots.txt');
 const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // Envision and its portable layout editor are both direct-access routes.
 // The private Envision coordinator adds one tracked noindex source template.
-// Rehearsal Capture adds three noindex pages: the avbydave.com route rehearsal-capture/,
-// the run-review/ forward from its first address, and its pinned upstream viewer under
-// apps/rehearsal-capture/upstream/ (docs/rehearsal-capture.md, 2026-11-26).
+// Rehearsal Capture adds two noindex pages: the run-review/ forward from its first address
+// and its pinned upstream viewer under apps/rehearsal-capture/upstream/ (docs/rehearsal-capture.md,
+// 2026-11-26). Its avbydave.com route rehearsal-capture/ became indexable and is in the AV
+// sitemap from 2026-12-06, so it left this count.
 // The public Recipe Journal mirror is intentionally outside the sitemap.
 // The six temporary Retreat Series preview pages are direct access only.
 // Cross-Pollinate adds one direct-link playtest route at /puzzle/.
@@ -106,7 +117,7 @@ const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // (workbench, camera rig, panel preview, and the Cartoni checklist).
 // The noindex reader at teleprompter/ (avbydave.com/teleprompter/) adds one.
 // It stays out of both sitemaps. The registry tool remains teleprompter.html.
-const expectedUnlisted = fieldKitListed ? 240 : 241;
+const expectedUnlisted = fieldKitListed ? 239 : 240;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;

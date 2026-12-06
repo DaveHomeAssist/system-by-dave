@@ -171,7 +171,7 @@ body {
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(245,237,216,0.45);
+  color: rgba(245,237,216,0.88);
   text-decoration: none;
   transition: color 140ms;
 }
@@ -203,15 +203,16 @@ body {
 
 .sk-btn {
   font-family: var(--f-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 5px 10px;
+  min-height: 36px;
+  padding: 8px 12px;
   border-radius: 4px;
   cursor: pointer;
   border: 1px solid rgba(200,168,100,0.2);
   background: transparent;
-  color: rgba(245,237,216,0.55);
+  color: rgba(245,237,216,0.92);
   transition: all 140ms;
 }
 .sk-btn:hover { color: var(--sc-cream); border-color: rgba(200,168,100,0.4); background: rgba(255,255,255,0.04); }
@@ -1353,7 +1354,7 @@ body {
 .bpq-toast-close {
   background: none;
   border: none;
-  color: rgba(245,237,216,0.45);
+  color: rgba(245,237,216,0.88);
   font-size: 14px;
   cursor: pointer;
   padding: 2px 4px;
@@ -1383,6 +1384,11 @@ body {
   color: #E08080;
 }
 
+@media (pointer: coarse) {
+  .sk-nav { height: auto; min-height: 48px; flex-wrap: wrap; padding: 8px 12px; }
+  .sk-btn { min-height: 44px; font-size: 12px; }
+  .sk-nav-back, .sk-nav-venue { font-size: 12px; }
+}
 </style>
 <link rel="stylesheet" href="../css/sbd-public-nav.css">
 </head>
@@ -2436,19 +2442,51 @@ function pushUndo() {
   if (undoStack.length > 30) undoStack.shift();
 }
 
+const NOTE_TONES = new Set(['', 'gold', 'red']);
+function sanitizeCount(value) {
+  const n = typeof value === 'number' ? value : Number(String(value == null ? '' : value).trim());
+  if (!Number.isFinite(n) || n < 0 || n > 999) return 0;
+  return Math.round(n);
+}
+function sanitizePosition(value, fallback) {
+  const text = String(value == null ? '' : value).replace(/[^A-Za-z0-9]/g, '').slice(0, 4);
+  return text || fallback;
+}
+function sanitizeNotes(value) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, 200).map((entry) => ({
+    label: String(entry && entry.label != null ? entry.label : '').slice(0, 48),
+    text: String(entry && entry.text != null ? entry.text : '').slice(0, 2000),
+    tone: entry && NOTE_TONES.has(entry.tone) ? entry.tone : ''
+  })).filter((entry) => entry.text);
+}
+function sanitizeTotals(value) {
+  const clean = emptyTotals();
+  ['away', 'home'].forEach((side) => {
+    const rows = value && Array.isArray(value[side]) ? value[side] : [];
+    for (let i = 0; i < BATTERS; i += 1) {
+      const row = rows[i] && typeof rows[i] === 'object' ? rows[i] : {};
+      clean[side][i] = { ab: sanitizeCount(row.ab), h: sanitizeCount(row.h) };
+    }
+  });
+  return clean;
+}
+function sanitizePositions(value) {
+  const rows = Array.isArray(value) ? value : [];
+  return DEFAULT_POSITIONS.map((fallback, index) => sanitizePosition(rows[index], fallback));
+}
+
 function restoreSession(snapshot) {
   if (!snapshot) return;
   meta = snapshot.meta || getInitialMeta();
   plays = snapshot.plays || emptyPlays();
-  totals = snapshot.totals || emptyTotals();
+  totals = sanitizeTotals(snapshot.totals);
   ls = snapshot.ls || emptyLinescore();
-  notes = Array.isArray(snapshot.notes) ? snapshot.notes : [];
+  notes = sanitizeNotes(snapshot.notes);
   lineupNames = Array.isArray(snapshot.lineupNames) && snapshot.lineupNames.length === BATTERS
     ? snapshot.lineupNames.slice()
     : DEFAULT_NAMES.slice();
-  lineupPositions = Array.isArray(snapshot.lineupPositions) && snapshot.lineupPositions.length === BATTERS
-    ? snapshot.lineupPositions.slice()
-    : DEFAULT_POSITIONS.slice();
+  lineupPositions = sanitizePositions(snapshot.lineupPositions);
   currentSide = snapshot.currentSide || 'away';
   viewSide = snapshot.viewSide || snapshot.currentSide || 'away';
   curInning = Number.isFinite(snapshot.curInning) ? snapshot.curInning : 0;
@@ -2500,8 +2538,9 @@ function buildGrid() {
     c.id = `lc-${b}`;
     c.innerHTML = `
       <span class="sk-bat-num">${b + 1}</span>
-      <span class="sk-bat-pos">${lineupPositions[b]}</span>
+      <span class="sk-bat-pos"></span>
       <span class="sk-bat-name"></span>`;
+    c.querySelector('.sk-bat-pos').textContent = lineupPositions[b];
     lineupEl.appendChild(c);
   }
 
@@ -2594,7 +2633,10 @@ function renderDiamond(play, isActive) {
 
 function updateTotalsCell(batter) {
   const el = document.getElementById(`tot-${batter}`);
-  if (el) el.innerHTML = `<span class="totals-ab">${totals[viewSide][batter].ab}</span><span class="totals-h">${totals[viewSide][batter].h}</span>`;
+  if (el) {
+    const row = totals[viewSide][batter] || { ab: 0, h: 0 };
+    el.innerHTML = `<span class="totals-ab">${sanitizeCount(row.ab)}</span><span class="totals-h">${sanitizeCount(row.h)}</span>`;
+  }
 }
 
 function renderVisibleScorecard() {
@@ -2692,12 +2734,15 @@ function renderNotes() {
   if (countEl) countEl.textContent = String(notes.length);
   if (toggleBtn) toggleBtn.textContent = notes.length ? `Notes (${notes.length})` : 'Notes';
   feed.innerHTML = notes.length
-    ? notes.map((entry) => `
+    ? notes.map((entry) => {
+        const tone = entry && NOTE_TONES.has(entry.tone) ? entry.tone : '';
+        return `
       <div class="sk-note-entry">
         <span class="sk-note-inning">${escapeHtml(entry.label)}</span>
-        <span class="sk-note-text ${entry.tone || ''}">${escapeHtml(entry.text)}</span>
+        <span class="sk-note-text${tone ? ' ' + tone : ''}">${escapeHtml(entry.text)}</span>
       </div>
-    `).join('')
+    `;
+      }).join('')
     : `
       <div class="sk-note-entry">
         <span class="sk-note-inning">NOTES</span>

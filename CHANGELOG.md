@@ -1,9 +1,203 @@
 # Changelog
 
-## November 30, 2026. Sample show on a first console visit
+## December 6, 2026. Sample show on a first console visit
 
 - A browser with no saved workspace opens on a view named Sample show, with signal flow, multiview and the switcher bus, and a video plan titled Sample show. The empty Workspace view stays on the Rail.
 - Try a demo stays in the console and opens that sample. The intro hides once a panel is opened or the view changes.
+
+## December 6, 2026. Site review fixes
+
+- The homepage film and its poster no longer carry the burned-in captions in the corner. The desk film, phone film and poster keep their size and encoding.
+- Throwline names its default units by lane and a generic Projector label instead of personal and show-specific names.
+- The console header on phones keeps the full AV by Dave name on one row. Install moves into Menu > Project beside Export, and Learn, Field Kit and Subscribe have 44 px targets.
+- The console footer ends the offline status with a period.
+- The homepage Tools view links to the M/E 1 switcher demo and the $12 Sync & Signal Field Kit.
+- Rehearsal Capture is indexable, has a 1200 by 630 preview image, is listed in the avbydave.com sitemap, and its tabs, breadcrumbs and toast dismiss meet the 44 px target. The blog sitemap entry carries a last-modified date.
+- Field Kit and its download page give in-text links a 44 px target.
+- `av-suite.html?entry=toolbox` opens the empty workspace in the console.
+- `avbydave.com/plotforge/`, `/signal-lab/`, `/thanks/` and `/tools.html` forward to the PlotForge handoff, the blog, the Field Kit download page and the AV tools directory.
+
+## December 6, 2026. Equipment Lab on more phones held sideways
+
+- The model inspector puts its picture beside the item list in a narrow, short panel, such as half of a 740 x 360
+  screen in the AV console. The picture there is 184 x 182 px; it was 333 x 96 px.
+- On a short screen from 480 px wide, the Equipment Lab page keeps its view strip on one row and the view tabs scroll.
+  At 568 x 320 the picture is 295 x 124 px; a wrapped strip had left it 74 px.
+- The browser probe checks both layouts. Sizes are emulated; no physical phone was checked.
+- A WebKit smoke (`npm run test:equipment-lab-webkit`) opens the page and the console on emulated iPhones, upright and
+  held sideways, weekly and on demand. Its first run passed 20 of 20.
+
+## December 6, 2026. Follow the Picture projection reveal
+
+- The 18-second AV by Dave homepage film pulls back sooner at WST to show the Barco, its beam, and the matte screen. The same Camera 4 picture carries through from the ATEM.
+
+## December 5, 2026. Throwline Stage 3D makeover
+
+- Give the projection scene a larger viewport, direct camera controls and a raster alignment pattern clipped to visible screen coverage. Keep the active set mark and optical stops in view and withhold the lens range when the calculation is blocked. Show the revised workspace on the homepage.
+
+## December 4, 2026. Signal Flow bulk devices
+
+- Add several units or duplicate an existing device with a name preview. New units start unpatched and keep existing device positions and connections intact.
+
+## December 4, 2026. Signal Flow cable lanes
+
+- Signal Flow gives feeds separate approaches to shared devices while preserving the patched inputs. The canvas and SVG export use the same routing.
+
+
+## December 4, 2026. Rehearsal Capture sample archive
+
+- Download the synthetic two-cue sample from the Rehearsal Capture welcome screen and open it with the existing archive picker.
+
+## December 4, 2026. PixelForge public launcher
+
+- The PixelForge launcher puts canvas presets and editor actions first and keeps its navigation in view on phones. Existing project files and return links work with the refreshed bundle.
+
+## December 4, 2026. AV Resume full redesign (viewport-locked production dossier)
+
+- Rebuilt `resume/av/index.html` from scratch as a `100dvh` viewport-locked editorial production dossier (WEB-1, WEB-2, WEB-3 compliant) using DM Serif Display, DM Sans, and JetBrains Mono in matching Studio Paper (light) and Broadcast Control Room (dark) themes.
+- Replaced the long scrolling layout and pill-heavy hero with a persistent left dossier rail + 4-tab workspace (`Overview`, `Experience`, `Systems & Rigging`, `Credits & Certs`), a 3-column ultrawide command view at `≥ 1920px`, and a mobile bottom tab/action dock at `≤ 680px`.
+- Preserved `#proof-rail` mobile touch-drag/snap behavior, keyboard roving-tabindex navigation, `ProfilePage` / `Person` JSON-LD, 100% WCAG AA contrast in both themes, and regenerated `resume/av/david-robertson-av-resume.pdf` as a crisp 1-page Letter PDF.
+
+## December 4, 2026. Follow the Picture render quality
+
+- Rerendered the 18-second homepage film at native resolution with antialiasing and a sharper Camera 4 feed. Both crops and the poster use the revised media.
+
+## December 4, 2026. Follow the Picture homepage film
+
+- Follow the Picture follows a performer in front of the FMP LED wall through a Camera 4 move, an ATEM take and a WST projection study. The AV by Dave homepage selects desktop or phone framing and links to the camera simulator.
+
+## December 4, 2026. AV Resume layout, accessibility, and PDF sync
+
+- Fixed `resume/av/index.html` desktop breadcrumb stacking so the top bar spans full width above the resume card instead of squeezing mid-width viewports, and docked the theme toggle cleanly without overlapping breadcrumb text.
+- Moved the candidate name header (`<h1>`) to the top of DOM and visual flow on mobile (`≤ 680px`), hid `.mobile-action-bar` while hero CTAs are in view, centered `Download Resume PDF` by switching `.suggestion-badge` to `display: none`, and raised touch targets to `≥ 44px`.
+- Raised light-mode WCAG AA contrast on primary CTAs (`6.49:1`), sidebar gold headings (`5.12:1`), and muted sidebar labels (`5.88:1`), tightened Profile/copy consistency, and added `ProfilePage` / `Person` JSON-LD.
+- Updated Lansdowne Theater dates to `2025 — 2026` (IATSE Local 8 remains `2018 — PRESENT`) and regenerated `resume/av/david-robertson-av-resume.pdf` as a single clean letter page matching the HTML.
+
+## December 4, 2026. Cross-Pollinate daily crossword clues
+
+- Sharpened 18 clues across the December 4 to 6 UTC daily puzzles while preserving the grids, saved solves, and Replay.
+
+## December 4, 2026. Tools directory card artwork upgrades
+
+- Replaced 17 `tools.html` card artworks with unified `840×600` (7:5) WebP illustrations on `#0c141b` under `img/tools-illustrations/`, matching the main sprite atlas background.
+- Added new 3D icons for Throwline (`img/tools-illustrations/throwline.webp`, keeping `img/throwline.webp` intact for homepage screenshots), Rehearsal Capture (removing its text-only card fallback), and Notion Skills.
+- Harmonized the 9 existing standalone illustrations from `418×418` to native `840×600` and recentered 5 unique-atlas cards (`davai`, `tailscale-manual`, `ballpark-scorecard`, `noteforge`, `festival-atlas`) as standalone WebPs.
+
+## December 3, 2026. AV tool showcase and Throwline Stage 3D
+
+- The AV by Dave homepage features Throwline, PixelForge and Rehearsal Capture with screenshots and production uses. The home navigation directs visitors to the showcase, while the existing M/E demo link remains available.
+- Throwline Stage 3D uses a cooler light and dark workspace palette, with more room for the scene on wide screens, clearer active controls and a distinct measurement HUD.
+
+## December 3, 2026. AV by Dave homepage rebuild
+
+- The AV by Dave homepage opens with a rendered BirdDog P240 equipment film and motion that respects the viewer’s reduced motion setting. The new layout gives production inquiries, AV tools, and the console walkthrough their own views. A separate M/E demo lets visitors preset two simulated sources and cut them to Program.
+
+## December 3, 2026. Production portfolio and guided tool sample
+
+- The studio introduces Dave and his production work, with a field photo and direct links to try the products. The profile opens with production experience, résumé, and contact actions.
+- The AV by Dave homepage leads with production inquiries. In the existing console section, a two-cue Rehearsal Capture sample lets visitors compare frames and mark a cue for revision. The section also links to projection and frame-sync tools.
+- The public reader announces one main landmark and identifies the section navigation for screen readers.
+
+## December 3, 2026. Homepage buttons respond to clicks and taps
+
+- Inactive reader panels stay searchable while clicks and taps reach the visible panel, including both homepage hero buttons.
+
+## November 30, 2026. Field Kit tear-test note
+
+- The download page says what the tear-test page shows: moving bars, a frame counter and a refresh-rate readout on any screen. The $12 price, Payment Link and download check are unchanged.
+
+## November 30, 2026. Phone chips keep Home and AV by Dave in view
+
+- On a phone the tool bar still collapses department links behind Tools, and Home and AV by Dave stay beside that button. The LED wall keeps its own bar.
+- Home status chips, the Tools button and the small header and tag chips are at least 44px, stay on one line, and keep a visible focus ring at 320, 360 and 390px wide.
+
+## November 30, 2026. Phone chrome, Field Kit checkout state, and scorecard import
+
+- Teleprompter "Hide controls" and Show Timer Stage View hide the fixed tool bar, so a tap there no longer leaves the page. On a phone the bar is a Tools button instead of a four-link strip.
+- The avbydave.com home header wraps Blog, Console, Throwline and PixelForge so PixelForge is not cut off on a phone.
+- The Field Kit page shows the live $12 Buy link without JavaScript. The AV by Dave tools list marks Field Kit Live. Turning `checkoutOpen` off still closes the button.
+- systembydave.com home and tools send AV and House Video links straight to avbydave.com and housevideo.app.
+- A scorecard file can no longer run script from an imported note, total or lineup position.
+- Form fields on a phone stay at least 16px, so iOS does not zoom the page on focus. Scorecard toolbar buttons are large enough to tap.
+- The Field Kit page paints the open $12 checkout, and the download page says it is checking the link before it says the link is missing. The resume stays visible in print and without JavaScript. A saved theme is applied before the first paint on Equipment Lab, the demos, the blog and Notion Agents. PixelForge no longer greets every visitor by name.
+
+## November 30, 2026. Input borders meet the 3:1 boundary
+
+- Text fields, including the Lighting search, use a border of at least 3:1 against the field fill in every AV palette. The console’s dark search no longer reads as a black box.
+
+## December 1, 2026. Projctl relay privacy test
+
+- The Mac status relay test rejects full private IPv4 addresses instead of any `10.` or `192.` text. The loose pattern failed whenever a reply timestamp landed on second 10, such as `19:00:10.946Z`.
+
+## November 30, 2026. Equipment Lab camera rig model
+
+- R01–R13 open in the Equipment Lab inspector on one shared 3D rig. Selecting a row lights every part of that row. R01 opens on the camera body (45 parts). The other twelve rows open on their own main part. The model is not reloaded when the row changes.
+- The package is 208,834 triangles, 1,609 meshes and 11.63 MB. The Khronos validator reports 0 errors and 0 warnings. Evidence shipped with the package is kept. Each card uses its own preview instead of the shared rig still.
+- The rig joins the offline set. Cache generation is `v20261130-equipment-lab-r-family`.
+- The full model loads at every width. It was not simplified.
+
+- At 1440×900 in headless Chromium on SwiftShader, three cold loads of R01 reached a ready canvas in 1705 ms, 693 ms and 648 ms from navigation. The GLB transferred in 35 ms, 35 ms and 34 ms on the local server. At 390×844, three cold loads reached a ready canvas in 777 ms, 675 ms and 677 ms from navigation, and in 512 ms, 508 ms and 507 ms after Inspect. The GLB transferred in 26 ms, 33 ms and 39 ms. Over about 5 s of requestAnimationFrame samples, half orbiting and half idle, the median was 59.9 FPS and the 5th percentile was 59.5 FPS. The orbit contained one frame of 1833 ms, 2167 ms and 2117 ms; the other sampled frames were 17 ms.
+
+## November 30, 2026. AV console rail at short window heights
+
+- Show tools, Reference and Learn stay open when the window is 800px tall or shorter. The left rail scrolls to them instead of collapsing those groups into strips that cannot be opened. Taller windows keep the same rail.
+- Resizing across that height rebuilds the rail and keeps its scroll position.
+
+## November 30, 2026. Equipment Lab FMP standalone models
+
+- F01–F04 open in the Equipment Lab inspector with a 3D canvas and a control or part list. F01 is the ATEM Television Studio HD8 ISO (227 controls). F02 is the ATEM Camera Control Panel (138). F03 is the BirdDog P240 (22 parts). F04 is the PTZOptics SuperJoy G1 (60 controls).
+- Parts the source hides in its default view stay unmodelled: F02's two signal-path overlays, F03's two path overlays, and F04's seven rear connectors. F04's invisible click areas stay out of the model. F01 was not simplified: 51,122 triangles, 2.96 MB.
+- Each card uses that package's preview. I01–I03 now keep the evidence stills that sit beside the camera packages.
+- The four packages join the offline set. Cache generation is `v20261130-equipment-lab-f-family`.
+- At 390×844 in headless Chromium on SwiftShader, a cold load of F01 reached a ready canvas in 791 ms from navigation, 492 ms after Inspect opened the viewer. The GLB transferred in 17 ms on the local server. Two more cold launches were 611 ms and 722 ms from navigation, with no console errors.
+
+## 2026-10-30: OnTrack keyboard and responsive workspace
+
+- Added first-focus workspace access, keyboard track opening, sortable column
+  buttons, debrief selection buttons and focus restoration after note edits.
+- Kept navigation within the viewport, moved mobile views to a bottom rail,
+  grouped filters and data actions into disclosures, and expanded set/debrief
+  panels on ultrawide screens.
+- Added a visible light/dark control with light as OnTrack's fresh default,
+  respecting the shared AV preference. Existing saved data and import/export
+  shapes remain unchanged.
+- Added a disposable browser regression for keyboard workflows, imports,
+  notes, backup/reload, theme persistence and responsive containment.
+
+## December 1, 2026. Equipment Lab after the library and model merges
+
+- Rebuild the Equipment Lab bundle from merged source. The library-loading fix and the camera rig and console models both changed the built file, and the text merge declared one identifier twice, so the page threw on load.
+- Repin `catalog.json` in the Equipment Lab manifest and provenance hash after both changes to the catalog landed.
+- The Equipment Lab browser probe now expects native models for I01 (ETC Ion) and C03, which no longer show a still preview.
+
+## November 30, 2026. avbydave.com demos redirect
+
+- avbydave.com/demos/ is a noindex page that refreshes to the demos hub at systembydave.com/demos/. It is staged with the AV by Dave site and left out of that site's sitemap. Nothing is published from this change.
+
+## November 30, 2026. Frame-sync delay caption
+
+- The demos hub frame-sync card now cites the AJA FS4 spec sheet: about 2 frames at low frame rates and 4 frames at high frame rates.
+
+## November 30, 2026. Equipment Lab camera rig and console models
+
+- C01 and C03–C07 open in the Equipment Lab inspector with a 3D canvas and a part list. C01 is the Fujinon XA66 box lens (eight parts). C03–C07 are one part each: camera body, studio viewfinder, lens cradle, tripod and pan bars.
+- I01, I02 and I03 open the same way with a control list: ETC Ion (119 controls), the Universal 2x20 wing (120) and SmartFade 1248 (81). Six rear SmartFade ports stay unmodelled.
+- Each card uses that package's preview. C03–C07 no longer share the camera-rig still. I01 and I02 are no longer pending, and I03 uses its package preview.
+- The nine packages join the offline set. Cache generation is `v20261201-pr676`.
+- The packages are approximate and not qualified. C07 is drawn with two symmetric long pan bars. Cartoni's standard is one telescopic bar plus a short front handle. SmartFade keeps the source viewer's mesh count. The geometry is unchanged, pending Dave's decision.
+
+## November 30, 2026. Equipment Lab library loading
+
+- An entry without a native model shows its preview and an Open model viewer button that says it opens in a new tab.
+- A deep link scrolls the selected card into the Equipment library list.
+- I01 and I02 have previews. R01–R13 each use their own crop of the rig render, and the Godox TL60 preview is framed on the tube. Camera entries keep their existing previews.
+- On a phone the Equipment Lab results scroll with the page.
+- Offline cache generation is `v20261201-pr676`.
+
+## November 30, 2026. Honest console offline status
+
+- The console footer reports offline readiness only after a service worker controls the page, and says whether this browser will keep saved shows.
+- Install appears when the browser offers it. Export, the application’s existing show file, sits beside Menu.
 
 ## November 30, 2026. Multiview and On Deck use the bus tally colours
 

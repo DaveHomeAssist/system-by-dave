@@ -3,10 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BaseEdge, Edge, EdgeProps, Background, BackgroundVariant, Controls, ControlButton, Handle, MarkerType, MiniMap, Node, NodeProps, Position, ReactFlow, ReactFlowInstance, useNodesState, useUpdateNodeInternals } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { DeviceKind, VideoDocument } from "./model";
-import { addDevice, buildGraph, connectDevices, Device, deviceHeight, diagramSvg, renameDevice, Wire } from "./graph";
+import { addDevices, buildGraph, connectDevices, Device, DEVICE_BATCH_LIMIT, deviceHeight, deviceId, deviceNames, diagramSvg, numberedDeviceNames, renameDevice, routeDiagram, Wire } from "./graph";
 import { DEVICE_TYPES, GearChoice, groupChoices, loadGearLibrary, suggestName } from "./gear";
 
-import { orthogonalPath } from "./routing";
+import type { RoutedPath } from "./routing";
 
 type DeviceData = { device: Device; incoming: Wire[]; outgoing: Wire[]; active: boolean; dim: boolean };
 type DeviceNodeType = Node<DeviceData, "device">;
@@ -26,7 +26,7 @@ function DeviceNode({ id, data }: NodeProps<DeviceNodeType>) {
     <div className="device-new-ports">{device.kind !== "source" ? <span><Handle type="target" id="new-in" position={Position.Left} style={{ top: "auto", bottom: 11 }} />+ in</span> : <span />}{device.kind !== "destination" && <span>out +<Handle type="source" id="new-out" position={Position.Right} style={{ top: "auto", bottom: 11 }} /></span>}</div>
   </div>;
 }
-type CableEdgeType = Edge<{ routed: ReturnType<typeof orthogonalPath>; text: string; detail: string }, "cable">;
+type CableEdgeType = Edge<{ routed: RoutedPath; text: string; detail: string }, "cable">;
 function CableEdge({ id, data, markerEnd, style }: EdgeProps<CableEdgeType>) {
   if (!data) return null;
   const { routed, text, detail } = data;
@@ -52,6 +52,10 @@ export function FlowCanvas({ doc, selected, onChange, onSelect, onChecks, onEdit
   const arrangePending = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const [editing, setEditing] = useState<Device | null>(null);
+  const [duplicate, setDuplicate] = useState<Device | null>(null);
+  const [quantity, setQuantity] = useState("1");
+  const [startNumber, setStartNumber] = useState(1);
+  const [overrides, setOverrides] = useState<Record<number, string>>({});
   const [label, setLabel] = useState("");
   const [kind, setKind] = useState<DeviceKind>("source");
   const [deviceError, setDeviceError] = useState("");
@@ -76,10 +80,13 @@ export function FlowCanvas({ doc, selected, onChange, onSelect, onChecks, onEdit
       previousCount.current = nodes.length; arrangePending.current = false; fit();
     }
   }, [nodes, graph.devices.length]);
-  const positioned = graph.devices.map(d => ({ ...d, position: nodes.find(n => n.id === d.id)?.position || d.position }));
+  const paths = useMemo(() => routeDiagram(
+    graph.devices.map(d => ({ ...d, position: nodes.find(n => n.id === d.id)?.position || d.position })),
+    graph.wires,
+  ), [graph, nodes]);
   const edges: CableEdgeType[] = graph.wires.map(w => {
-    const a = positioned.find(d => d.id === w.source)!, b = positioned.find(d => d.id === w.target)!;
-    const routed = orthogonalPath({ x: a.position.x + 240, y: a.position.y + 63 + graph.wires.filter(e => e.source === a.id).indexOf(w) * 26 }, { x: b.position.x - 8, y: b.position.y + 63 + graph.wires.filter(e => e.target === b.id).indexOf(w) * 26 }, positioned.map(d => ({ ...d.position, width: 240, height: deviceHeight(d) })));
+    const a = graph.devices.find(d => d.id === w.source)!, b = graph.devices.find(d => d.id === w.target)!;
+    const routed = paths.get(w.id)!;
     const active = tracing && w.routes.includes(selected);
     const color = w.issue ? "var(--av-danger)" : active ? "var(--av-info)" : "var(--av-text-2)";
     const transport = /hdmi/i.test(w.connector) ? "hdmi" : /sdi/i.test(w.connector) ? "sdi" : "other";
@@ -92,23 +99,78 @@ export function FlowCanvas({ doc, selected, onChange, onSelect, onChecks, onEdit
     };
   });
   function fit() { if (window.innerWidth <= 680) { const first = flow.current?.getNodes()[0]; if (first) { void flow.current?.setCenter(first.position.x + 120, first.position.y + 60, { zoom: .85, duration: 0 }); return; } } void flow.current?.fitView({ padding: .15, duration: 0, maxZoom: 1, minZoom: .2 }); }
-  function openDevice(old: Device | null = null) { if (old?.id.startsWith("empty:")) { onSelect(old.routes[0]); onEdit(); setPicked(""); return; } setEditing(old); setLabel(old?.label || ""); setKind(old?.kind || "source"); setDeviceError(""); setGear(""); suggested.current = "";
+  const taken = useMemo(() => deviceNames(doc), [doc]);
+  const count = Number(quantity);
+  const validCount = Number.isInteger(count) && count >= 1 && count <= DEVICE_BATCH_LIMIT;
+  const showPreview = !editing && (duplicate !== null || count > 1);
+  const selectedGear = gearGroups.flatMap(([, choices]) => choices).find(choice => choice.id === gear);
+  const prefix = selectedGear && label === suggested.current ? selectedGear.label : label;
+  const preview = showPreview && validCount && prefix.trim()
+    ? numberedDeviceNames(prefix, count, taken, startNumber).map((name, index) => overrides[index] ?? name)
+    : [];
+
+  function openDevice(old: Device | null = null, copy = false) {
+    if (old?.id.startsWith("empty:")) { onSelect(old.routes[0]); onEdit(); setPicked(""); return; }
+    setEditing(copy ? null : old);
+    setDuplicate(copy ? old : null);
+    setQuantity("1");
+    setOverrides({});
+    setStartNumber(1);
+    setLabel(old?.label || "");
+    setKind(old?.kind || "source");
+    setDeviceError("");
+    setGear("");
+    suggested.current = "";
+    if (copy && old) {
+      const number = /^(.*) (\d{1,6})$/.exec(old.label);
+      if (number && !gearGroups.some(([, choices]) => choices.some(choice => choice.label === old.label))) {
+        const [, base, suffix] = number;
+        const isSeries = DEVICE_TYPES.some(choice => choice.label === base)
+          || taken.some(name => name !== old.label && name.slice(0, name.lastIndexOf(" ")) === base && / \d+$/.test(name));
+        if (isSeries) { setLabel(base); setStartNumber(Number(suffix) + 1); }
+      }
+    }
     if (!old && library === null) { setLibrary([]); loadGearLibrary().then(setLibrary, () => setLibrary(null)); }
-    dialog.current?.showModal(); }
+    dialog.current?.showModal();
+  }
+  function changeLabel(value: string) {
+    setLabel(value);
+    setOverrides({});
+    setStartNumber(1);
+  }
   function pickGear(id: string) {
     setGear(id);
     const choice = gearGroups.flatMap(([, choices]) => choices).find(entry => entry.id === id);
     if (!choice) return;
     setKind(choice.kind);
     if (label.trim() && label !== suggested.current) return;
-    suggested.current = suggestName(choice, graph.devices.map(d => d.label)); setLabel(suggested.current);
+    suggested.current = suggestName(choice, taken);
+    changeLabel(suggested.current);
   }
   function commitDevice() {
     try {
-      const next = editing ? renameDevice(doc, editing.label, label) : addDevice(doc, label, kind);
-      onChange(next); dialog.current?.close(); setPicked("");
-      notify(editing ? "Shared device renamed in every connected route." : "Device added. Drag between its output and another device's input to connect them.");
-      if (!editing) { const added = buildGraph(next).devices.find(d => d.label === label.trim()); if (added) void flow.current?.setCenter(added.position.x + 120, added.position.y + 60, { zoom: Math.min(flow.current?.getZoom() || 1, 1), duration: 0 }); }
+      if (editing) {
+        onChange(renameDevice(doc, editing.label, label));
+        notify("Shared device renamed in every connected route.");
+      } else {
+        if (!validCount) throw new Error(`Enter a whole quantity from 1 to ${DEVICE_BATCH_LIMIT}.`);
+        if (showPreview && !prefix.trim()) throw new Error("Enter a naming prefix.");
+        const labels = showPreview ? preview : [label];
+        const next = addDevices(doc, labels, kind, duplicate?.id);
+        onChange(next);
+        const positions = labels.map(name => next.graphPositions[deviceId(name.trim())]);
+        if (positions.length === 1) {
+          const { x, y } = positions[0];
+          void flow.current?.setCenter(x + 120, y + 60, { zoom: Math.min(flow.current.getZoom(), 1), duration: 0 });
+        } else {
+          const { x, y } = positions[0];
+          const bottom = positions.at(-1)!.y + deviceHeight({ inputs: 0, outputs: 0 });
+          void flow.current?.fitBounds({ x, y, width: 240, height: bottom - y }, { padding: .2, duration: 0 });
+        }
+        notify(labels.length === 1 ? "Device added. Drag between its output and another device's input to connect them." : `${labels.length} devices added. Connect each device when ready.`);
+      }
+      dialog.current?.close();
+      setPicked("");
     } catch (error) { setDeviceError(error instanceof Error ? error.message : "Could not update this device."); }
   }
   function connect(sourceId: string, targetId: string, sourceHandle?: string | null, targetHandle?: string | null) {
@@ -147,9 +209,44 @@ export function FlowCanvas({ doc, selected, onChange, onSelect, onChecks, onEdit
         {overview && <MiniMap<DeviceNodeType> pannable zoomable nodeColor={n => n.data.device.kind === "processor" ? "#396b83" : "#a99584"} maskColor="var(--av-overlay)" />}
       </ReactFlow>
       {!graph.devices.length && <div className="flow-empty"><span aria-hidden="true" className="flow-empty-symbol">↗ → ▣</span><h3>Design the signal path</h3><p>Add sources, processors and destinations. Connect their ports, then trace the path from camera to screen.</p><button type="button" className="primary" onClick={() => openDevice()}>Add your first device</button><button type="button" onClick={onSample}>Try a sample plan</button><button type="button" onClick={onImport}>Import existing sheets</button></div>}
-      {device && <div className="device-selection"><div><small>Selected device</small><strong>{device.label}</strong><span>{device.routes.length} connected routes</span></div><button type="button" onClick={() => openDevice(device)}>Rename device</button>{device.kind !== "destination" && <form onSubmit={e => { e.preventDefault(); if (connectTarget) connect(device.id, connectTarget); }}><label>Connect to<select aria-label="Connect to device" value={connectTarget} onChange={e => setConnectTarget(e.target.value)}><option value="">Choose destination</option>{graph.devices.filter(d => d.id !== device.id && d.kind !== "source").map(d => <option key={d.id} value={d.id}>{d.label}</option>)}</select></label><button type="submit" disabled={!connectTarget}>Connect</button></form>}{device.routes.length === 0 && <button type="button" className="danger" onClick={() => { const positions = { ...doc.graphPositions }; delete positions[device.id]; onChange({ ...doc, graphDevices: doc.graphDevices.filter(d => d.label !== device.label), graphPositions: positions }); setPicked(""); notify("Unused device removed."); }}>Remove unused device</button>}<button type="button" className="device-close" aria-label="Close device details" onClick={() => setPicked("")}>×</button></div>}
+      {device && <div className="device-selection"><div><small>Selected device</small><strong>{device.label}</strong><span>{device.routes.length} connected routes</span></div><button type="button" onClick={() => openDevice(device)}>Rename device</button>{!device.id.startsWith("empty:") && <button type="button" onClick={() => openDevice(device, true)}>Duplicate device</button>}{device.kind !== "destination" && <form onSubmit={e => { e.preventDefault(); if (connectTarget) connect(device.id, connectTarget); }}><label>Connect to<select aria-label="Connect to device" value={connectTarget} onChange={e => setConnectTarget(e.target.value)}><option value="">Choose destination</option>{graph.devices.filter(d => d.id !== device.id && d.kind !== "source").map(d => <option key={d.id} value={d.id}>{d.label}</option>)}</select></label><button type="submit" disabled={!connectTarget}>Connect</button></form>}{device.routes.length === 0 && <button type="button" className="danger" onClick={() => { const positions = { ...doc.graphPositions }; delete positions[device.id]; onChange({ ...doc, graphDevices: doc.graphDevices.filter(d => d.label !== device.label), graphPositions: positions }); setPicked(""); notify("Unused device removed."); }}>Remove unused device</button>}<button type="button" className="device-close" aria-label="Close device details" onClick={() => setPicked("")}>×</button></div>}
       {graph.devices.length > 0 && <div className="diagram-hint">Drag to arrange · connect ports · HDMI dashed / SDI solid · ? unspecified output</div>}
     </div>
-    <dialog ref={dialog} aria-labelledby="device-dialog-title"><form onSubmit={e => { e.preventDefault(); commitDevice(); }}><header className="flow-dialog-bar"><h2 id="device-dialog-title">{editing ? "Rename shared device" : "Add device"}</h2><button type="button" className="flow-dialog-close" aria-label="Close" onClick={() => dialog.current?.close()}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button></header><p>{editing ? `Updates the device name in ${editing.routes.length} connected routes. Original imports stay intact.` : "Pick gear to fill in the name and role, or type your own. Give each physical device a unique name; matching names share one device on the diagram."}</p>{!editing && <label>Gear<select value={gear} onChange={e => pickGear(e.target.value)}><option value="">Choose gear…</option>{gearGroups.map(([group, choices]) => <optgroup key={group} label={group}>{choices.map(choice => <option key={choice.id} value={choice.id}>{choice.label}</option>)}</optgroup>)}</select></label>}<label>Device name<input autoFocus value={label} onChange={e => setLabel(e.target.value)} placeholder="e.g. Camera 2 or Production switcher" /></label>{!editing && <label>Device role<select value={kind} onChange={e => setKind(e.target.value as DeviceKind)}>{Object.entries(names).map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>}{deviceError && <p role="alert">{deviceError}</p>}<div className="row-actions"><button type="submit" className="primary">{editing ? "Rename device" : "Add to diagram"}</button></div></form></dialog>
+    <dialog ref={dialog} aria-labelledby="device-dialog-title">
+      <form noValidate onSubmit={e => { e.preventDefault(); commitDevice(); }}>
+        <header className="flow-dialog-bar">
+          <h2 id="device-dialog-title">{editing ? "Rename shared device" : duplicate ? "Duplicate device" : "Add device"}</h2>
+          <button type="button" className="flow-dialog-close" aria-label="Close" onClick={() => dialog.current?.close()}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        </header>
+        {editing ? <p>Updates the device name in {editing.routes.length} connected routes.</p>
+          : duplicate ? <p>Copy {duplicate.label} as {names[duplicate.kind].toLowerCase()}. New copies start unpatched.</p>
+            : <label>Gear
+                <select value={gear} onChange={e => pickGear(e.target.value)}>
+                  <option value="">Choose gear…</option>
+                  {gearGroups.map(([group, choices]) => <optgroup key={group} label={group}>{choices.map(choice => <option key={choice.id} value={choice.id}>{choice.label}</option>)}</optgroup>)}
+                </select>
+              </label>}
+        {!editing && !duplicate && <label>Device role
+          <select value={kind} onChange={e => setKind(e.target.value as DeviceKind)}>{Object.entries(names).map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select>
+        </label>}
+        {!editing && <label>Quantity
+          <input type="number" min={1} max={DEVICE_BATCH_LIMIT} step={1} inputMode="numeric" value={quantity}
+            onChange={e => { setQuantity(e.target.value); setOverrides({}); setDeviceError(""); }} />
+        </label>}
+        <label>{showPreview ? "Naming prefix" : "Device name"}
+          <input autoFocus value={showPreview ? prefix : label} onChange={e => { changeLabel(e.target.value); setDeviceError(""); }}
+            placeholder="e.g. Camera or Production switcher" />
+        </label>
+        {preview.length > 0 && <fieldset className="device-name-preview"><legend>Device names</legend>
+          {preview.map((name, index) => <label key={index}>Unit {index + 1} name
+            <input value={name} onChange={e => { const value = e.target.value; setOverrides(current => ({ ...current, [index]: value })); setDeviceError(""); }} />
+          </label>)}
+        </fieldset>}
+        {deviceError && <p role="alert">{deviceError}</p>}
+        <div className="row-actions device-batch-actions">
+          <button type="submit" className="primary">{editing ? "Rename device" : validCount && count > 1 ? `Add ${count} devices` : "Add to diagram"}</button>
+        </div>
+      </form>
+    </dialog>
   </section>;
 }

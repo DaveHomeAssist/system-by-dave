@@ -55,6 +55,11 @@
   .roles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0;}
   .role-card{text-align:left;padding:28px;background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:transform .2s,border-color .2s;color:inherit;font:inherit;}
   .role-card:hover{transform:translateY(-3px);border-color:var(--rust);}
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .role-card { transition: none; }
+    .role-card:hover { transform: none; }
+  }
   .role-card[aria-pressed="true"]{border-color:var(--rust);background:rgba(154,80,56,0.1);}
   .role-card h2{font-family:var(--ff-display);font-size:24px;font-weight:600;margin-bottom:6px;}
   .role-card .tag{font-family:var(--ff-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--rust-bright);}
