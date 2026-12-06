@@ -8,7 +8,10 @@ declare global { interface Window { AVUnits: { get(): DisplayUnit; set(unit: Dis
 type ToolEntry = { id: string; href: string; name: string };
 export function GigTemplatePicker({ review, cancelPreview }: { review: (file: File) => void; cancelPreview: () => void }) {
   const pickerId = useId();
-  const [id, setId] = useState("");
+  const [id, setId] = useState(() => {
+    const requested = new URLSearchParams(window.location.search).get("gig");
+    return gigExamples.find(entry => entry.id === requested)?.id || "";
+  });
   const [unit, setUnit] = useState<DisplayUnit>(() => window.AVUnits.get());
   const [temporary, setTemporary] = useState(false);
   const example = gigExamples.find(entry => entry.id === id);
@@ -35,6 +38,7 @@ export function GigTemplatePicker({ review, cancelPreview }: { review: (file: Fi
         </select>
       </label>
       {temporary && <p role="status">Units apply to this visit. Browser storage is unavailable.</p>}
+      {example.id === "keynote" && <a href="/field-kit/learn/#first-gig">Practice your first AV gig with this template</a>}
       <strong>{example.title}</strong><p>{example.brief}</p>
       <p>First task: {example.tasks[0][0]}. {example.tasks[0][1]}</p>
       <ol aria-label="Starter tools">{tools.map(tool => <li key={tool.id}>

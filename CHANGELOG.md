@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Crew practice and CTS cards
+
+- The Ballroom keynote template opens a five-part first-gig exercise. Seven crew roles lead to a working tool and a downloadable practice handoff. Eight original study cards map to the four AVIXA CTS duties.
+
 ## December 6, 2026. Network and optical budgets
 
 - The Field Kit now budgets Dante, AES67 and NDI traffic on one uplink, tests per-port and switch-wide PoE limits, and checks fiber loss, reserve and receiver overload. The AV-over-IP guide separates discovery, forwarding and clock symptoms.

@@ -243,6 +243,10 @@
     './js/av-offline.js',
     './js/av-units.js',
     './js/av-length.mjs',
+    './field-kit/learn/',
+    './field-kit/learn/content.mjs',
+    './field-kit/learn/learn.mjs',
+    './field-kit/learn/learn.css',
     './field-kit/network/',
     './field-kit/network/network.mjs',
     './field-kit/network/budgets.mjs',
@@ -390,6 +394,9 @@
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
     {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'first-av-gig',icon:'book',name:'Your First AV Gig',href:'field-kit/learn/#first-gig',badge:'PRACTICE',blurb:'Work a fictional keynote from signal flow through safety.',keywords:['first gig','training','beginner','keynote','practice']},
+    {id:'crew-roles',icon:'book',name:'Crew Role Paths',href:'field-kit/learn/#role-paths',badge:'PRACTICE',blurb:'Practice seven crew roles and export the handoff.',keywords:['a1','a2','v1','camera','ld','td','stagehand','roles']},
+    {id:'cts-cards',icon:'book',name:'CTS Study Cards',href:'field-kit/learn/#cts-cards',badge:'STUDY',blurb:'Original scenarios mapped to the four CTS duties.',keywords:['cts','avixa','study','review','certification']},
     {id:'network-budget',icon:'signal',name:'Network and PoE Budgets',href:'field-kit/network/#uplink',badge:'CALC',blurb:'Count AV streams on one uplink and device allocations on a PoE switch.',keywords:['dante','aes67','ndi','switch','poe','power','network','bandwidth']},
     {id:'fiber-budget',icon:'signal',name:'Fiber Link Budget',href:'field-kit/network/#fiber',badge:'CALC',blurb:'Compare optical transmit and receive levels with plant loss and reserve.',keywords:['fiber','fibre','optical','sfp','sensitivity','splice','connector']},
     {id:'av-ip-discovery',icon:'book',name:'AV-over-IP Discovery',href:'field-kit/network/#discovery',badge:'GUIDE',blurb:'Separate endpoint, discovery, multicast forwarding and clock faults.',keywords:['vlan','subnet','discovery','multicast','firewall','ptp','igmp']},
@@ -475,7 +482,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-network-budgets',
+    version:'v20261206-crew-practice',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

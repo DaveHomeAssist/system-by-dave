@@ -1,0 +1,8 @@
+main fieldset { border: 1px solid var(--av-input-border); padding: .6rem 1rem; min-width: 0; }
+main legend { padding: 0 .3rem; font-weight: 650; }
+main fieldset label { min-height: 44px; display: flex; align-items: center; gap: .65rem; font-weight: 450; cursor: pointer; }
+main fieldset input[type=radio] { width: 20px; min-height: 20px; height: 20px; flex: none; margin: 0; }
+main button { padding: .55rem .85rem; margin: .4rem .5rem .4rem 0; min-height: 44px; border: 1px solid var(--av-input-border); border-radius: .35rem; background: var(--av-control); color: var(--av-text); font: inherit; cursor: pointer; }
+main button:disabled { opacity: .65; cursor: default; }
+main select { max-width: 24rem; }
+main textarea { display: block; width: 100%; margin: .35rem 0; padding: .6rem; min-height: 5rem; background: var(--av-control); border: 1px solid var(--av-input-border); color: var(--av-text); font: inherit; }
