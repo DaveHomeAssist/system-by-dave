@@ -6,7 +6,9 @@
   screen in the AV console. The picture there is 184 x 182 px; it was 333 x 96 px.
 - On a short screen from 480 px wide, the Equipment Lab page keeps its view strip on one row and the view tabs scroll.
   At 568 x 320 the picture is 295 x 124 px; a wrapped strip had left it 74 px.
-- The browser probe checks both layouts. Sizes are emulated; no physical phone or WebKit browser was checked.
+- The browser probe checks both layouts. Sizes are emulated; no physical phone was checked.
+- A WebKit smoke (`npm run test:equipment-lab-webkit`) opens the page and the console on emulated iPhones, upright and
+  held sideways, weekly and on demand. Its first run passed 20 of 20.
 
 ## December 6, 2026. Follow the Picture projection reveal
 
