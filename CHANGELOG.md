@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. Equipment class field guide
+
+- Browse PTZ cameras, 1U video switchers, audio stageboxes, LED cabinets and laser projectors in the standalone or console Equipment Lab. Each class has field checks. Verified catalog examples open through the existing equipment links.
+- Cue Sheet uses a matched surface and text color for its page counters.
+
 ## December 6, 2026. Gig picker measurement units
 
 - Choose metres, decimal feet or feet and inches from the show template picker or detailed Throwline planner. Stage 3D uses the same choice and retains its earlier saved preference. Linked and saved Throwline jobs keep their own units.

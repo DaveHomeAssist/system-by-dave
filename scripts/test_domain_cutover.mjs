@@ -416,6 +416,7 @@ try {
   await test('AV registry storage keys survive transfer and backup restore', async (page, context) => {
     const site = sites.find(entry => entry.id === 'avbydave');
     const expected = Object.fromEntries(avStorageKeys.map((key, index) => [key, JSON.stringify({ fixture: 'stage0', index })]));
+    expected['av.units.v1'] = 'm';
     expected['sbd.handoff.stage0-fixture'] = JSON.stringify({ fixture: 'prefix', status: 'draft' });
     // Kept copies of unreadable saves travel and restore with their keys.
     expected['signal-flow.v1.unreadable'] = '{"routes":[{"route":"SF 001"';
@@ -446,7 +447,8 @@ try {
     await page.locator('#backupFile').setInputFiles(backup);
     await page.getByRole('heading', { name: 'Transfer complete', exact: true }).waitFor();
     assert.deepEqual(await readValues(page), expected);
-    assert.equal(avStorageKeys.length, 84);
+    assert.equal(avStorageKeys.length, 85);
+    assert.ok(avStorageKeys.includes('av.units.v1'), 'The shared units preference must survive transfer and backup restore');
     assert.ok(['throwline:stage-scene:v1', 'throwline:stage-scene:v2'].every(key => avStorageKeys.includes(key)), 'Throwline scene v1 and v2 both travel');
     assert.ok(['sbd.infrastructure.draft.v1', 'sbd.infrastructure.layout.v1'].every(key => avStorageKeys.includes(key)), 'Infrastructure drafts and layout travel with its plan');
     assert.ok(['sbd.shop.draft.v1', 'sbd.shop.layout.v1'].every(key => avStorageKeys.includes(key)), 'Shop drafts and layout travel with its plan');

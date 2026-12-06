@@ -1,5 +1,7 @@
 # Equipment Lab module brief
 
+The standalone and console libraries open a shared equipment class guide. Its five field references are maintained in the source Equipment Lab release. The consumer pins only `release/equipment-classes.v1.json` in `apps/equipment-lab/classes/source.json` so updating this guide preserves host model packages. Refresh the class file and pin together, then run `npm run verify:equipment-lab`.
+
 Decision: Option A approved by Dave on 26 October 2026.
 Contract: ECP-1.0 revision 1.0.
 
