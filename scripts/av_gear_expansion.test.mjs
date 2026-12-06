@@ -61,6 +61,7 @@ test('the directional matrix filters 32 documented paths and renders without scr
   const page = await browser.newPage({viewport:{width:320,height:720}});
   await page.goto(site.base+'/console-guide/');
   await page.getByRole('link',{name:'Control protocol matrix'}).click();
+  await page.locator('#count').filter({hasText:'32 protocol entries'}).waitFor();
   assert.equal(await page.locator('#count').innerText(),'32 protocol entries');
   for (const desk of ['gio','ma3','hog4','mq250']) {
     await page.locator('#desk').selectOption(desk);
