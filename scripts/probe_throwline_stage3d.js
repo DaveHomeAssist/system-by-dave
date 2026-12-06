@@ -284,12 +284,12 @@ async function main() {
     const metricLink = await open('mode=manual&u=m&w=6.096&bottom=1.2192&ar=1.777778&basisW=6.096&rasterAr=1.6&lh=1.8288&dist=6.7056&min=0.978&max=1.32');
     const measureFact = () => evaluate(`document.getElementById('fMeasure').textContent.trim()`);
     check('a link marked in metres reads as the same 20 ft / 22 ft scene', metricLink.distance === '22\' 0"' && metricLink.ratio === '1.100:1' && /link values read as metres/.test(await measureFact()), metricLink);
-    const metricView = await click('unitToggle');
+    const metricView = await setInput('unitToggle','m','change');
     check('the unit toggle shows the set mark and image in metres', metricView.distance === '6.71 m' && /^6\.10 m × 3\.81 m$/.test(metricView.image) && /^metres/.test(await measureFact()), metricView);
     await setInput('measuredDistance', 3.66); await setInput('measuredWidth', 3.05); await setInput('measuredLensHeight', 1.83); await setInput('measuredProjectorX', 0); await setInput('measuredTargetX', 0); await setInput('verifiedBy', 'Probe'); // 1.2:1 typed in metres, within the 0.01 step
     const metricStamp = await click('stampVerification');
     check('a stamp typed in metres is stored as the 1.2:1 ratio and marks 7.32 m', metricStamp.badge === 'FIELD VERIFIED' && metricStamp.wide === '7.32 m', metricStamp);
-    const backToFeet = await click('unitToggle');
+    const backToFeet = await setInput('unitToggle','ftin','change');
     check('switching back to feet keeps the same verified scene', backToFeet.wide === '24\' 0"' && backToFeet.badge === 'FIELD VERIFIED' && /^feet and inches/.test(await measureFact()), backToFeet);
 
     // 7. Room boundaries.

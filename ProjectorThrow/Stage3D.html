@@ -82,8 +82,8 @@ header{grid-area:header;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
 .suite-link{display:inline-flex;align-items:center;min-height:34px;padding:6px 8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--case-hi);color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .theme-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.unit-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:34px;min-width:44px;padding:6px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--case-hi);color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.unit-toggle[aria-pressed=true]{background:var(--info);border-color:var(--info);color:#fff}
+.unit-toggle{width:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--case-hi);color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.unit-toggle:focus-visible{outline:2px solid var(--info);outline-offset:2px}
 .theme-icon-sun{display:none}
 html[data-theme=dark] .theme-icon-moon{display:none}
 html[data-theme=dark] .theme-icon-sun{display:block}
@@ -791,7 +791,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   });
 })();
 
-window.AVWorkspaceVersion="v20261206-public-catalog";
+window.AVWorkspaceVersion="v20261206-stage-units";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -976,7 +976,7 @@ window.AVWorkspaceVersion="v20261206-public-catalog";
         <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <span id="themeLabel">dark</span>
       </button>
-      <button class="unit-toggle" id="unitToggle" type="button" aria-pressed="false" aria-label="Show measurements in metres"><span id="unitLabel">m</span></button>
+      <select class="unit-toggle" id="unitToggle" aria-label="Measurement units"><option value="ftin">Ft + in</option><option value="ft">Decimal ft</option><option value="m">Metres</option></select>
       <button class="field-verify-toggle" id="fieldVerifyToggle" type="button" aria-pressed="false">Field Verify</button>
       <button class="quick-start-toggle" id="quickStartToggle" type="button" aria-label="Open Quick Start"><span class="quick-label-wide">Quick Start</span><span class="quick-label-short">Start</span></button>
       <a class="suite-link" href="index.html?workspace=planner">Planner</a>
@@ -1297,6 +1297,7 @@ window.AVWorkspaceVersion="v20261206-public-catalog";
   </article>
 </dialog>
 
+<script src="../js/av-length-core.js"></script>
 <script src="./throwline-scene-state.js"></script>
 <script src="../js/vendor/gsap.min.js"></script>
 <script src="./three-d-stage.js"></script>
@@ -1325,7 +1326,7 @@ const offlineBadge = document.getElementById('offlineBadge');
 const offlineStatusTitle = document.getElementById('offlineStatusTitle');
 const offlineStatusDetail = document.getElementById('offlineStatusDetail');
 const ONBOARDING_STORAGE_KEY = 'throwline:stage-onboarding:v1';
-const OFFLINE_CACHE_VERSION = 'v20261206-public-catalog';
+const OFFLINE_CACHE_VERSION = 'v20261206-stage-units';
 const WORKFLOW_STAGES = ['setup','place','room','deliver'];
 const workflowTabs = [...document.querySelectorAll('[data-workflow-tab]')];
 const workflowPanels = [...document.querySelectorAll('[data-workflow-panel]')];
@@ -1372,7 +1373,7 @@ async function markOfflineReady(){
   document.documentElement.dataset.offlineVersion=version;
   if(version!==OFFLINE_CACHE_VERSION)return false;
   const cache=await caches.open('sbd-av-suite-'+version);
-  const assets=['Stage3D.html','three-d-stage.js','throwline-scene-state.js','vendor/three/three.module.min.js','vendor/three/three.core.min.js','vendor/three/addons/controls/OrbitControls.js','vendor/three/addons/exporters/OBJExporter.js','vendor/three/addons/exporters/GLTFExporter.js'];
+  const assets=['Stage3D.html','../js/av-length-core.js','three-d-stage.js','throwline-scene-state.js','vendor/three/three.module.min.js','vendor/three/three.core.min.js','vendor/three/addons/controls/OrbitControls.js','vendor/three/addons/exporters/OBJExporter.js','vendor/three/addons/exporters/GLTFExporter.js'];
   if((await Promise.all(assets.map(path=>cache.match(new URL(path,location.href).href)))).some(item=>!item))return false;
   setOfflineStatus('ready','Offline ready · direct spatial control','Offline ready.','This workspace and its pinned 3D engine are saved on this device.');
   return true;
@@ -1706,33 +1707,67 @@ const state = {};
 let activeCamera = 'three';
 let objectMounted = false;
 let lastVerdict = '';
-// Display units: feet and inches by default, metres on request (remembered on this device). Scene values stay in feet.
+// Scene dimensions and commissioning records are always stored in feet.
 const UNITS_STORAGE_KEY = 'throwline:stage-units:v1';
-let displayUnit = window.AVUnits.get() === 'm' ? 'm' : 'ftin';
+const unitNames = {ftin:'feet and inches',ft:'decimal feet',m:'metres'};
+let displayUnit = window.AVUnits.get();
 const unitToggle = els('unitToggle');
+function prepareLengthField([id,key]){
+  const input=els(id), label=input.labels[0].querySelector('.lab');
+  const name=label.textContent.split(' · ')[0], min=Number(input.min), max=Number(input.max);
+  input.type='text';
+  input.removeAttribute('min'); input.removeAttribute('max'); input.removeAttribute('step');
+  input.addEventListener('input',()=>{delete input.dataset.feet;input.setCustomValidity('');});
+  return {input,key,label,name,min,max};
+}
+const commissioningLengths = [
+  ['measuredDistance','throwDistance'], ['measuredWidth','imageWidth'],
+  ['measuredLensHeight','lensHeight'], ['measuredProjectorX','horizontalOffset'], ['measuredTargetX','targetOffset']
+].map(prepareLengthField);
+const bodyLengths=[['bodyW','width'],['bodyH','height'],['bodyD','depth'],['bodyLp','lensProtrusion']].map(prepareLengthField);
+const obstacleLengths=[['obstacleWidth','width'],['obstacleHeight','height'],['obstacleDepth','depth']].map(prepareLengthField);
+const stageLengths=[...commissioningLengths,...bodyLengths,...obstacleLengths];
+function fieldFeet(input,unit){
+  if(input.value===input.dataset.rendered && input.dataset.feet!==undefined)return Number(input.dataset.feet);
+  const text=input.value.trim();
+  const metres=window.AVLength.readLength(text.replace(/^[+-]/,''),unit);
+  return (text.startsWith('-')?-1:1)*metres/0.3048;
+}
+function writeFieldLength(input,feet,unit){
+  input.setCustomValidity('');
+  if(!Number.isFinite(feet)){
+    input.value='';
+    delete input.dataset.rendered; delete input.dataset.feet;
+    return;
+  }
+  input.value=(feet<0?'-':'')+window.AVLength.showLength(Math.abs(feet)*0.3048,unit);
+  input.dataset.feet=String(feet);
+  input.dataset.rendered=input.value;
+}
 function applyDisplayUnit(unit,{persist=false,announceChange=false,refresh=true}={}){
-  const previous = displayUnit;
-  displayUnit = unit === 'm' ? 'm' : 'ftin';
-  const metric = displayUnit === 'm';
-  unitToggle.setAttribute('aria-pressed', String(metric));
-  unitToggle.setAttribute('aria-label', metric ? 'Show measurements in feet and inches' : 'Show measurements in metres');
-  els('unitLabel').textContent = metric ? 'ft in' : 'm';
-  // Field Verify inputs are typed in the display unit; convert what is already there so nothing silently changes meaning.
-  [['measuredDistance',0.01,300],['measuredWidth',0.01,200],['measuredLensHeight',0,100],['measuredProjectorX',-100,100],['measuredTargetX',-100,100]].forEach(([id,minFeet,maxFeet])=>{
-    const input = els(id); const label = input.labels[0]?.querySelector('.lab');
-    if (label) label.textContent = label.textContent.replace(/·\s*(ft|m)$/, metric ? '· m' : '· ft');
-    input.min = metric ? String(Number((minFeet*0.3048).toFixed(2))) : String(minFeet);
-    input.max = metric ? String(Number((maxFeet*0.3048).toFixed(2))) : String(maxFeet);
-    if (previous !== displayUnit && input.value !== '') { const feet = SceneState.lengthToFeet(input.value, previous === 'm' ? 'm' : 'ft'); if (Number.isFinite(feet)) input.value = String(Number((metric ? feet*0.3048 : feet).toFixed(3))); }
+  const values=stageLengths.map(({input})=>fieldFeet(input,displayUnit));
+  const invalid=stageLengths.find(({input},i)=>input.value.trim() && (!Number.isFinite(values[i]) || !input.validity.valid));
+  if(invalid){
+    unitToggle.value=displayUnit;
+    const message='Finish or clear the measurement before changing units.';
+    invalid.input.setCustomValidity(message);invalid.input.reportValidity();announce(message);
+    return;
+  }
+  displayUnit=unit;
+  unitToggle.value=unit;
+  stageLengths.forEach(({input,label,name,min},i)=>{
+    label.textContent=name+' · '+({ftin:'ft + in',ft:'ft',m:'m'})[unit];
+    input.inputMode=unit==='ftin'||min<0?'text':'decimal';
+    writeFieldLength(input,values[i],unit);
   });
   if (persist) {
-    window.AVUnits.set(displayUnit);
-    try { localStorage.setItem(UNITS_STORAGE_KEY, displayUnit); } catch {}
+    window.AVUnits.set(unit);
+    try { localStorage.setItem(UNITS_STORAGE_KEY,unit); } catch {}
   }
   if (refresh) { syncInputsFromState(); rebuild(); }
-  if (announceChange) announce(metric ? 'Measurements now in metres' : 'Measurements now in feet and inches');
+  if (announceChange) announce('Measurements now in '+unitNames[unit]);
 }
-unitToggle.addEventListener('click',()=>applyDisplayUnit(displayUnit==='m'?'ftin':'m',{persist:true,announceChange:true}));
+unitToggle.addEventListener('change',()=>applyDisplayUnit(unitToggle.value,{persist:true,announceChange:true}));
 applyDisplayUnit(displayUnit,{refresh:false});
 
 function syncFlatState(){
@@ -1761,6 +1796,7 @@ function opticalGeometryAllowed(){
 
 function fmt(ft){
   if (displayUnit === 'm') { const metres = ft*0.3048; return `${(Math.abs(metres) < 0.005 ? 0 : metres).toFixed(2)} m`; }
+  if (displayUnit === 'ft') return `${Number(ft.toFixed(3))} ft`;
   const neg = ft<0; let v = Math.abs(ft);
   let f = Math.floor(v), q = Math.round((v-f)*48);
   if (q>=48){ f++; q-=48; }
@@ -1901,7 +1937,7 @@ function renderLayoutAnalysis(){
 function updateWorkspaceFacts(geometry){
   els('provenanceBadge').textContent=geometry.provenance.label;
   els('fRoom').textContent=`${fmt(sceneState.room.width)} × ${fmt(sceneState.room.depth)} × ${fmt(sceneState.room.height)}`;
-  els('fMeasure').textContent=`${displayUnit==='m'?'metres':'feet and inches'} · link values read as ${({ft:'feet',m:'metres',in:'inches'})[STAGE_TRANSFER.linkUnit]||'feet'}`;
+  els('fMeasure').textContent=`${unitNames[displayUnit]} · link values read as ${({ft:'feet',m:'metres',in:'inches'})[STAGE_TRANSFER.linkUnit]||'feet'}`;
   const layoutLabel=sceneState.layoutMode==='blend'?'blend spread':sceneState.layoutMode;
   els('fUnits').textContent=`${sceneState.projectors.length} · ${layoutLabel}`;
   els('fObstacles').textContent=sceneState.obstacles.length?`${sceneState.obstacles.length} · ${geometry.collisions.length} in the light path`:'none';
@@ -1933,17 +1969,12 @@ function renderObstacleEditor(){
   const obstacle=activeObstacle(),editor=els('obstacleEditor');editor.hidden=!obstacle;
   els('clearObstacles').disabled=sceneState.obstacles.length===0;
   els('obstacleStrip').replaceChildren(...sceneState.obstacles.map(item=>{const button=document.createElement('button');button.type='button';button.textContent=item.label;button.setAttribute('aria-pressed',String(item.id===sceneState.activeObstacleId));button.addEventListener('click',()=>applySceneIntent({type:'select-obstacle',obstacleId:item.id}));return button;}));
-  if(!obstacle)return;
+  if(!obstacle){obstacleLengths.forEach(({input})=>writeFieldLength(input,null,displayUnit));return;}
   [['obstacleX','x'],['obstacleY','y'],['obstacleZ','z']].forEach(([id,key])=>{els(id).value=obstacle.position[key];els(`${id}v`).textContent=valueText(id,obstacle.position[key]);});
-  [['obstacleWidth','width'],['obstacleHeight','height'],['obstacleDepth','depth']].forEach(([id,key])=>els(id).value=obstacle.size[key]);
+  obstacleLengths.forEach(({input,key})=>writeFieldLength(input,obstacle.size[key],displayUnit));
 }
 
-const COMMISSIONING_LENGTH_FIELDS={
-  measuredDistance:'throwDistance',measuredWidth:'imageWidth',measuredLensHeight:'lensHeight',
-  measuredProjectorX:'horizontalOffset',measuredTargetX:'targetOffset'
-};
 let commissioningInputRecordKey='';
-function lengthForInput(feet){return Number((displayUnit==='m'?feet*0.3048:feet).toFixed(3));}
 function recordCheckValue(note){
   const value=String(note||'').toLowerCase();
   return value.startsWith('pass')?'pass':value.startsWith('needs work')?'needs_work':'not_checked';
@@ -1954,7 +1985,7 @@ function syncCommissioningSummary(){
   const summary=els('commissioningSummary');
   const recordKey=`${projector.id}:${record?.id||'none'}`;
   if(recordKey!==commissioningInputRecordKey){
-    Object.keys(COMMISSIONING_LENGTH_FIELDS).forEach(id=>{els(id).value=record?String(lengthForInput(record.measured[COMMISSIONING_LENGTH_FIELDS[id]])):'';});
+    commissioningLengths.forEach(({input,key})=>writeFieldLength(input,record?.measured[key],displayUnit));
     els('verifiedBy').value=record?.verifiedBy||els('verifiedBy').value;
     els('focusCheck').value=recordCheckValue(record?.notes.focus);
     els('alignmentCheck').value=recordCheckValue(record?.notes.alignment);
@@ -1978,7 +2009,7 @@ function syncInputsFromState(){
   syncFlatState();
   const values={sw:state.w,st:state.bottom,lh:state.lh,d:state.dist,px:state.x,targetX:state.targetX,roomW:sceneState.room.width,roomD:sceneState.room.depth,roomH:sceneState.room.height,roomC:sceneState.room.clearance};
   const body=SceneState.activeProjector(sceneState).body;
-  [['bodyW','width'],['bodyH','height'],['bodyD','depth'],['bodyLp','lensProtrusion']].forEach(([id,key])=>{els(id).value=body?String(Number(body[key].toFixed(2))):'';});
+  bodyLengths.forEach(({input,key})=>writeFieldLength(input,body?.[key],displayUnit));
   els('bodySource').textContent=body?`${body.source==='catalog'?'From maker data':'Typed in'}${body.label?` · ${body.label}`:''}. Room and clearance checks use this body.`:'Not set. The room check uses the lens position only.';
   els('clearBody').disabled=!body;
   els('blendOverlapMin').value=sceneState.layoutConfig?.blend?.minimumOverlapPercent??'';
@@ -2011,7 +2042,18 @@ function applySceneIntent(intent,{announceText=''}={}){sceneState=SceneState.app
 function bindSceneRange(id,type){const input=els(id);input.addEventListener('input',()=>applySceneIntent({type,value:Number(input.value)}));input.addEventListener('change',()=>announce(`${input.labels[0].childNodes[0].textContent.trim()} ${valueText(id,Number(input.value))}`));}
 [['sw','set-screen-width'],['st','set-screen-bottom'],['lh','set-lens-height'],['d','set-distance'],['px','set-projector-x'],['targetX','set-projector-target-x']].forEach(([id,type])=>bindSceneRange(id,type));
 [['roomW','width'],['roomD','depth'],['roomH','height'],['roomC','clearance']].forEach(([id,key])=>{els(id).addEventListener('input',event=>applySceneIntent({type:'set-room',key,value:Number(event.target.value)}));});
-[['bodyW','width'],['bodyH','height'],['bodyD','depth'],['bodyLp','lensProtrusion']].forEach(([id,key])=>els(id).addEventListener('input',event=>{const value=Number(event.target.value);if(Number.isFinite(value)&&event.target.value!=='')applySceneIntent({type:'set-body',key,value});}));
+function bindSceneLengths(fields,type){
+  fields.forEach(({input,key,name,min,max})=>input.addEventListener('change',()=>{
+    const feet=fieldFeet(input,displayUnit);
+    if(!Number.isFinite(feet)||feet<min-1e-10||feet>max+1e-10){
+      input.setCustomValidity('Enter a valid '+name.toLowerCase()+' between '+fmt(min)+' and '+fmt(max)+'.');
+      input.reportValidity();return;
+    }
+    applySceneIntent({type,key,value:feet,obstacleId:sceneState.activeObstacleId});
+  }));
+}
+bindSceneLengths(bodyLengths,'set-body');
+bindSceneLengths(obstacleLengths,'set-obstacle');
 els('clearBody').onclick=()=>applySceneIntent({type:'clear-body'},{announceText:'Projector body cleared. The room check uses the lens position only.'});
 els('ar').addEventListener('change',event=>applySceneIntent({type:'set-screen-aspect',value:Number(event.target.value)},{announceText:`Aspect ${event.target.selectedOptions[0].textContent}`}));
 els('lens').addEventListener('change',event=>{const[min,max]=event.target.value.split(',').map(Number);applySceneIntent({type:'set-optical-range',min,max},{announceText:`Lens ${event.target.selectedOptions[0].textContent}`});});
@@ -2023,9 +2065,9 @@ els('addUnit').onclick=()=>applySceneIntent({type:'add-projector'},{announceText
 els('stackUnits').onclick=()=>applySceneIntent({type:'arrange-projectors',mode:'stack'},{announceText:'Projectors arranged as a stack. Alignment mismatch is now calculated.'});els('blendUnits').onclick=()=>applySceneIntent({type:'arrange-projectors',mode:'blend'},{announceText:'Projectors spread out for blending. Geometric overlap is now calculated.'});
 [['blendOverlapMin','minimumOverlapPercent'],['blendOverlapMax','maximumOverlapPercent']].forEach(([id,key])=>els(id).addEventListener('change',event=>{const value=event.target.value===''?undefined:Number(event.target.value);applySceneIntent({type:'set-layout-config',layout:'blend',key,value},{announceText:value===undefined?'Blend overlap target cleared':`Blend overlap ${key==='minimumOverlapPercent'?'minimum':'maximum'} ${value}%`});}));
 els('addObstacle').onclick=()=>applySceneIntent({type:'add-obstacle'},{announceText:'Obstruction added'});els('clearObstacles').onclick=()=>applySceneIntent({type:'clear-obstacles'},{announceText:'Obstructions cleared'});els('removeObstacle').onclick=()=>applySceneIntent({type:'remove-obstacle',obstacleId:sceneState.activeObstacleId},{announceText:'Obstruction removed'});
-[['obstacleX','x'],['obstacleY','y'],['obstacleZ','z'],['obstacleWidth','width'],['obstacleHeight','height'],['obstacleDepth','depth']].forEach(([id,key])=>els(id).addEventListener('input',event=>applySceneIntent({type:'set-obstacle',obstacleId:sceneState.activeObstacleId,key,value:Number(event.target.value)})));
+[['obstacleX','x'],['obstacleY','y'],['obstacleZ','z']].forEach(([id,key])=>els(id).addEventListener('input',event=>applySceneIntent({type:'set-obstacle',obstacleId:sceneState.activeObstacleId,key,value:Number(event.target.value)})));
 const fieldVerificationError=els('fieldVerificationError');
-const fieldVerificationInputs=[els('measuredDistance'),els('measuredWidth'),els('measuredLensHeight'),els('measuredProjectorX'),els('measuredTargetX'),els('verifiedBy')];
+const fieldVerificationInputs=[...commissioningLengths.map(field=>field.input),els('verifiedBy')];
 let animateFieldVerificationError=null;
 const fieldVerificationMotion=window.gsap?.matchMedia();
 fieldVerificationMotion?.add('(prefers-reduced-motion: no-preference)',()=>{
@@ -2044,14 +2086,14 @@ function clearFieldVerificationError(){
 }
 function fieldVerificationIssues(){
   const issues=[];
-  const distance=els('measuredDistance'),width=els('measuredWidth'),lensHeight=els('measuredLensHeight'),projectorX=els('measuredProjectorX'),targetX=els('measuredTargetX');
   const verifier=els('verifiedBy');
-  const metric = displayUnit === 'm';
-  if(!distance.value.trim()||!distance.validity.valid)issues.push({input:distance,message:metric?'Enter a measured throw from 0.01 to 91 m.':'Enter a measured throw from 0.01 to 300 ft.'});
-  if(!width.value.trim()||!width.validity.valid)issues.push({input:width,message:metric?'Enter a measured image width from 0.01 to 61 m.':'Enter a measured image width from 0.01 to 200 ft.'});
-  if(!lensHeight.value.trim()||!lensHeight.validity.valid)issues.push({input:lensHeight,message:metric?'Enter the measured lens height from 0 to 30.48 m.':'Enter the measured lens height from 0 to 100 ft.'});
-  if(!projectorX.value.trim()||!projectorX.validity.valid)issues.push({input:projectorX,message:'Enter the measured projector offset. Use 0 when centred.'});
-  if(!targetX.value.trim()||!targetX.validity.valid)issues.push({input:targetX,message:'Enter the measured image offset. Use 0 when centred.'});
+  commissioningLengths.forEach(({input,name,min,max})=>{
+    const feet=fieldFeet(input,displayUnit);
+    if(Number.isFinite(feet) && feet>=min-1e-10 && feet<=max+1e-10)return;
+    const metric=displayUnit==='m';
+    const bounds=[min,max].map(value=>metric?Number((value*0.3048).toFixed(6)):value);
+    issues.push({input,message:`Enter the ${name.toLowerCase()} from ${bounds[0]} to ${bounds[1]} ${metric?'m':'ft'}.`});
+  });
   if(!verifier.value.trim()||!verifier.validity.valid)issues.push({input:verifier,message:'Enter who verified the measurement.'});
   return issues;
 }
@@ -2077,9 +2119,8 @@ els('stampVerification').onclick=()=>{
   const issues=fieldVerificationIssues();
   if(issues.length){showFieldVerificationError(issues);return;}
   try{
-    const typedUnit = displayUnit === 'm' ? 'm' : 'ft';
     const verifiedAt=new Date().toISOString(),verifiedBy=els('verifiedBy').value.trim(),notes=els('commissioningNotes').value.trim();
-    const measured={throwDistance:SceneState.lengthToFeet(els('measuredDistance').value,typedUnit),imageWidth:SceneState.lengthToFeet(els('measuredWidth').value,typedUnit),lensHeight:SceneState.lengthToFeet(els('measuredLensHeight').value,typedUnit),horizontalOffset:SceneState.lengthToFeet(els('measuredProjectorX').value,typedUnit),targetOffset:SceneState.lengthToFeet(els('measuredTargetX').value,typedUnit)};
+    const measured=Object.fromEntries(commissioningLengths.map(({input,key})=>[key,fieldFeet(input,displayUnit)]));
     const checkNote=(id)=>({pass:'Pass',needs_work:'Needs work',not_checked:'Not checked'})[els(id).value]||'Not checked';
     let nextState=SceneState.stampCommissioningRecord(sceneState,{measured,notes:{shift:notes,focus:`${checkNote('focusCheck')}${notes?` · ${notes}`:''}`,alignment:`${checkNote('alignmentCheck')}${notes?` · ${notes}`:''}`},verifiedBy,verifiedAt});
     nextState=SceneState.stampFieldVerification(nextState,{measuredDistance:measured.throwDistance,measuredWidth:measured.imageWidth,verifiedBy,verifiedAt,note:notes});
@@ -2164,7 +2205,7 @@ function buildJobSheet(){
     article.append(title,detail);return article;
   }):[(()=>{const p=document.createElement('p');p.textContent='No commissioning records saved.';return p;})()]));
   const diagram=els('stageFallbackDrawing').cloneNode(true);diagram.removeAttribute('id');diagram.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));diagram.setAttribute('aria-label','Dimensioned Throwline plan view');diagram.style.width='100%';diagram.style.height='auto';els('jsDiagram').replaceChildren(diagram);
-  set('jsUnits',displayUnit==='m'?'All measurements in metres.':'All measurements in feet and inches.');
+  set('jsUnits','All measurements in '+unitNames[displayUnit]+'.');
   const linkNode=els('jobSheetLink');linkNode.href=link;linkNode.textContent=link;
   try{const qr=qrcode(0,'M');qr.addData(link);qr.make();els('jobSheetQr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true});}catch(error){els('jobSheetQr').textContent='QR code unavailable · use the link below.';}
   set('jsLinkNote',`Scan to open this scene on a phone. The link carries ${SceneState.formatUnitCaption(projector, SceneState.SHOW_RIG_ALIAS_SCHEMES)}${sceneState.projectors.length>1?' only; the other units are not included':''}.`);

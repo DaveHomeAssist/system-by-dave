@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { publicNameProblems } from './av_public_names.mjs';
@@ -55,4 +55,21 @@ test('retired preview names fail staging even when the image is binary', t=>{
   mkdirSync(join(root,'equipment-lab/previews'),{recursive:true});
   writeFileSync(join(root,'equipment-lab/previews/fmp-rig.jpg'),Buffer.from([255,216,255]));
   assert.equal(publicNameProblems(root).length,1);
+});
+
+test('an archive exception follows the pinned path and bytes, including binary model assets', t=>{
+  const root=mkdtempSync(join(tmpdir(),'av-archive-names-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const data=join(root,'equipment-lab/data');
+  mkdirSync(data,{recursive:true});
+  const name='catalog.json';
+  const original=readFileSync(new URL('../equipment-lab/data/'+name,import.meta.url));
+  writeFileSync(join(data,name),original);
+  assert.deepEqual(publicNameProblems(root),[]);
+  writeFileSync(join(data,name),Buffer.concat([original,Buffer.from(' ')]));
+  writeFileSync(join(data,'duplicate.json'),original);
+  writeFileSync(join(data,'new_fmp.glb'),new Uint8Array([0]));
+  assert.deepEqual(publicNameProblems(root).map(message=>message.split(':')[0]).sort(),[
+    'equipment-lab/data/catalog.json','equipment-lab/data/duplicate.json','equipment-lab/data/new_fmp.glb'
+  ]);
 });

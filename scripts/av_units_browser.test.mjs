@@ -43,7 +43,7 @@ test('gig-picker units cross tools while files and saved measurements retain the
     localStorage.setItem('throwline:stage-units:v1', 'm');
   });
   await open('/ProjectorThrow/Stage3D.html');
-  assert.equal(await page.locator('#unitToggle').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#unitToggle').inputValue(), 'm');
   await open('/led-wall-calculator.html');
   assert.equal(await page.locator('#ledClosestViewerUnit').inputValue(), 'm');
   await open('/av-calculator.html');
@@ -170,4 +170,68 @@ test('delay and audience distance preserve fractional feet through metric displa
     await choose('ftin');
     assert.equal(await distance.inputValue(),"4' 8 3/8\"");
   }
+});
+
+test('Stage 3D keeps signed fractional site measurements and geometry across display units and scene restore',async t=>{
+  const site=await serveFamilies();
+  t.after(()=>site.close());
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  await page.goto(site.base+'/av-search/');
+  await page.evaluate(()=>{
+    localStorage.setItem('av.units.v1','ft');
+    localStorage.setItem('throwline:stage-onboarding:v1','complete');
+  });
+  await page.goto(site.base+'/ProjectorThrow/Stage3D.html?mode=manual&w=20&dist=22&min=0.978&max=1.32');
+  // Stage controls are paged. Keyboard focus reveals the page containing a control.
+  const activate=async locator=>{await locator.focus();await locator.press('Enter');};
+  const enter=async (locator,value)=>{await locator.focus();await locator.fill(value);};
+  const units=page.getByRole('combobox',{name:'Measurement units',exact:true});
+  assert.equal(await units.inputValue(),'ft');
+  await units.selectOption('ftin');
+  await activate(page.locator('#workflowTabSetup'));
+  await activate(page.getByText('Projector dimensions · advanced',{exact:true}));
+  await enter(page.locator('#bodyW'),"2' 4 1/2\"");
+  await page.locator('#bodyW').press('Tab');
+  await activate(page.locator('#workflowTabRoom'));
+  await activate(page.locator('#addObstacle'));
+  await enter(page.locator('#obstacleWidth'),"3' 5 1/4\"");
+  await page.locator('#obstacleWidth').press('Tab');
+  await activate(page.locator('#workflowTabDeliver'));
+  const fields={measuredDistance:"12' 3 1/2\"",measuredWidth:"10' 0\"",measuredLensHeight:"6' 0\"",measuredProjectorX:"-1' 3 1/2\"",measuredTargetX:"0' 1/4\""};
+  for(const [id,value] of Object.entries(fields))await enter(page.locator('#'+id),value);
+  await enter(page.locator('#verifiedBy'),'Stage unit test');
+  await enter(page.locator('#measuredTargetX'),'1/0"');
+  await units.selectOption('m');
+  assert.equal(await units.inputValue(),'ftin');
+  assert.equal(await page.locator('#measuredTargetX').inputValue(),'1/0"');
+  await enter(page.locator('#measuredTargetX'),fields.measuredTargetX);
+  await units.selectOption('m');
+  assert.equal(await page.locator('#measuredProjectorX').inputValue(),'-0.3937');
+  await units.selectOption('ft');
+  await enter(page.locator('#measuredLensHeight'),'6.123456789');
+  for(const unit of ['m','ftin','ft','m'])await units.selectOption(unit);
+  await activate(page.locator('#stampVerification'));
+  assert.equal(await page.locator('#fieldVerificationError').isVisible(),false);
+  await activate(page.locator('#saveScene'));
+  const scene=await page.evaluate(()=>JSON.parse(localStorage.getItem('throwline:stage-scene:v2')));
+  const projector=scene.projectors[0];
+  const record=projector.commissioningRecords.at(-1);
+  assert.equal(record.verifiedBy,'Stage unit test');
+  const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-10,`${actual} should equal ${expected}`);
+  close(record.measured.throwDistance,12+3.5/12);
+  close(record.measured.horizontalOffset,-1-3.5/12);
+  close(record.measured.targetOffset,0.25/12);
+  close(record.measured.lensHeight,6.123456789);
+  close(projector.body.width,2+4.5/12);
+  close(scene.obstacles[0].size.width,3+5.25/12);
+  await page.reload();
+  assert.equal(await units.inputValue(),'m');
+  await activate(page.locator('#workflowTabDeliver'));
+  await activate(page.locator('#restoreScene'));
+  await units.selectOption('ftin');
+  assert.equal(await page.locator('#measuredProjectorX').inputValue(),fields.measuredProjectorX);
+  await activate(page.locator('#jobSheetOpen'));
+  assert.match(await page.locator('#jsUnits').textContent(),/feet and inches/);
 });

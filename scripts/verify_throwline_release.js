@@ -623,7 +623,7 @@ requireMatch(stage, /SceneState\.assessInstallation\(/, 'Stage 3D headline must 
 requireMatch(stage, /bounded\(['"]tolPct['"]/, 'Stage 3D must accept the transferred planning tolerance.');
 requireMatch(stage, /SceneState\.resolveProfileRatio\(profile,\s*rasterAspect\)/, 'Stage 3D must resolve verified catalog ratios by picture shape.');
 requireMatch(stage, /id=["']roomC["']/, 'Stage 3D must expose the keep-clear margin control.');
-requireMatch(stage, /type:\s*['"]set-body['"]/, 'Stage 3D must edit projector bodies through the scene contract.');
+requireMatch(stage, /bindSceneLengths\(bodyLengths,\s*['"]set-body['"]\)/, 'Stage 3D must edit projector bodies through the scene contract.');
 requireMatch(stage, /buildProjector\(bodyDims\(/, 'Stage 3D must draw projector bodies at their scene dimensions.');
 requireMatch(main, /put\(["']bw["']/, 'The planner must transfer maker body dimensions to Stage 3D.');
 requireMatch(stage, /function\s+catalogShiftFor\s*\(/, 'Stage 3D must read maker shift limits from the catalog pair.');
@@ -696,10 +696,10 @@ requireMatch(sceneState, /const FIELD_VERIFICATION = Object\.freeze\(\{[\s\S]*?r
   if (!sceneState.includes(token)) fail(`Throwline scene-state contract is missing ${token}.`);
 });
 requireMatch(stage, /const UNITS_STORAGE_KEY = ['"]throwline:stage-units:v1['"]/, 'Stage 3D measurement units must use the registered versioned storage key.');
-requireMatch(stage, /id=["']unitToggle["']/, 'Stage 3D must expose the metres / feet-and-inches toggle.');
+requireMatch(stage, /<select[^>]+id=["']unitToggle["'][^>]*>[\s\S]*?value="ftin"[\s\S]*?value="ft"[\s\S]*?value="m"/, 'Stage 3D must expose the three shared measurement units.');
 requireMatch(stage, /id=["']fMeasure["']/, 'Stage 3D must say which units it shows and which units the link carried.');
 requireMatch(stage, /SceneState\.lengthToFeet\(params\.get\(key\),\s*linkUnit\)/, 'Stage 3D must read link lengths through the shared unit marker.');
-requireMatch(stage, /SceneState\.lengthToFeet\(els\(['"]measuredDistance['"]\)\.value,\s*typedUnit\)/, 'Stage 3D field measurements must convert from the display unit before stamping.');
+requireMatch(stage, /commissioningLengths\.map\(\(\{input,key\}\)=>\[key,fieldFeet\(input,displayUnit\)\]/, 'Stage 3D must convert every field measurement to canonical feet before stamping.');
 requireMatch(main, /put\(["']u["'],\s*["']ft["']\)/, 'The planner must mark its Stage 3D link lengths as feet.');
 requireMatch(main, /function\s+noteDrivingEdit\s*\(/, 'The planner must drop the on-site stamp on driving edits like Stage 3D.');
 requireMatch(main, /ThrowlineSceneState\?\.FIELD_VERIFICATION\?\.reason/, 'The planner must reuse the shared on-site verification reason.');
