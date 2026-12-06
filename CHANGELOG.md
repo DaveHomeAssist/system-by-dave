@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. Gig picker measurement units
+
+- Choose metres, decimal feet or feet and inches from the show template picker or detailed Throwline planner. Stage 3D uses the same choice and retains its earlier saved preference. Linked and saved Throwline jobs keep their own units.
+- Fresh Audio Delay and LED closest-viewer fields use the selected system. Existing calculator values and older field sets retain their original units.
+
 ## December 6, 2026. Accessible AV controls
 
 - Navigation, Console Guide sources and Teleprompter controls expose their visible wording to voice and screen reader users. The calculator separates its controls button from the workspace tabs. The video patch list accepts keyboard focus for scrolling.

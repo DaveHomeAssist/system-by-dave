@@ -3003,7 +3003,38 @@ html[data-av-workspace] body{margin:0;padding:var(--av-safe-top) var(--av-safe-r
 <!-- AV workspace styles:end -->
 <!-- AV workspace runtime:start -->
 <script>
-window.AVWorkspaceVersion="v20261206-accessible-controls";
+/* Shared display preference. Opening a tool never changes a saved show. */
+(() => {
+  if (window.AVUnits) return;
+  const key = 'av.units.v1';
+  const valid = value => ['m', 'ft', 'ftin'].includes(value);
+  let temporary = null;
+  window.AVUnits = Object.freeze({
+    get() {
+      if (temporary) return temporary;
+      try {
+        const saved = window.localStorage.getItem(key);
+        if (valid(saved)) return saved;
+        const previous = window.localStorage.getItem('throwline:stage-units:v1');
+        if (valid(previous)) return previous;
+      } catch { /* The preference can still be used for this visit. */ }
+      return 'ftin';
+    },
+    set(value) {
+      if (!valid(value)) return false;
+      try {
+        window.localStorage.setItem(key, value);
+        temporary = null;
+        return true;
+      } catch {
+        temporary = value;
+        return false;
+      }
+    },
+  });
+})();
+
+window.AVWorkspaceVersion="v20261206-shared-units";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -5156,7 +5187,7 @@ window.AVWorkspaceVersion="v20261206-accessible-controls";
     let toastTimer; function toast(message) { el.toast.textContent = message; el.toast.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("on"), 1900); }
 
     function applyDefaults() {
-      unit = "ftin"; document.querySelectorAll("[data-unit]").forEach(b => b.setAttribute("aria-pressed", b.dataset.unit === unit ? "true" : "false"));
+      unit = window.AVUnits.get(); document.querySelectorAll("[data-unit]").forEach(b => b.setAttribute("aria-pressed", b.dataset.unit === unit ? "true" : "false"));
       suppress = true; el.job.value = ""; el.sasp.value = "1.7777778";
       const screen = SCREENS.find(s => s.w === 240 && s.h === 135 && s.group.includes("Heavy-Duty")) || SCREENS[0]; el.preset.value = screen.id; setLenInput(el.sw, screen.w); setLenInput(el.sh, screen.h); setLenInput(el.sbottom, 48);
       el.catalogProjector.value = ""; buildCatalogLensOptions();
@@ -5214,7 +5245,7 @@ window.AVWorkspaceVersion="v20261206-accessible-controls";
     $("removeProfile").addEventListener("click", () => { const profile = getShiftProfile(); if (!profile || profile.builtin) { toast("Select a custom shift profile first"); return; } customProfiles = customProfiles.filter(item => item.id !== profile.id); saveProfileStorage(); buildShiftProfileOptions(); applyShiftProfile(null, { renderNow: true }); toast("Custom shift profile removed"); });
     $("stampVerify").addEventListener("click", () => { const c = readState(); if (!finite(c.fieldVerification.observedRatio)) { toast("Enter the measured distance and picture width first"); return; } verifiedAt = new Date().toISOString(); verificationReset = ""; render(); toast("On-site check saved"); });
     $("clearVerify").addEventListener("click", () => { ["actualDist", "actualWidth", "actualFl", "verifiedBy"].forEach(id => el[id].value = ""); verifiedAt = ""; verificationReset = ""; render(); toast("On-site check cleared"); });
-    document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => setUnit(b.dataset.unit)));
+    document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { setUnit(b.dataset.unit); window.AVUnits.set(b.dataset.unit); }));
     document.querySelectorAll("[data-snap]").forEach(b => b.addEventListener("click", () => {
       const c = lastCalc; if (!c || !finite(c.near)) return;
       const map = { near: c.near, safe: c.safeMid, mid: c.mid, far: c.far }; setLenInput(el.dist, map[b.dataset.snap]); render();

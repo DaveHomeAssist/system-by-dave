@@ -4,7 +4,7 @@ const { activate, reveal } = require('./calculator_console_adapter.cjs');
 const { chromium, webkit } = require('playwright');
 const base = process.env.VIEWPORT_BASE || 'http://localhost:4173/';
 (async () => {
-  const browser = await (process.env.VIEWPORT_BROWSER === 'webkit' ? webkit.launch() : chromium.launch({ channel: 'chrome' }));
+  const browser = await (process.env.VIEWPORT_BROWSER === 'webkit' ? webkit.launch() : chromium.launch(process.env.CALCULATOR_CHROME ? { executablePath: process.env.CALCULATOR_CHROME } : { channel: 'chrome' }));
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce', acceptDownloads: true });
   const page = await context.newPage();
   const errors = []; page.on('pageerror', error => errors.push(error.message));

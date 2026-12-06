@@ -2,10 +2,15 @@ import { useId, useState } from "react";
 import { download } from "../../shared/av-console/pack";
 import { gigExamples, makeGigDocument } from "./gigTemplates";
 
+type DisplayUnit = "m" | "ft" | "ftin";
+declare global { interface Window { AVUnits: { get(): DisplayUnit; set(unit: DisplayUnit): boolean } } }
+
 type ToolEntry = { id: string; href: string; name: string };
 export function GigTemplatePicker({ review, cancelPreview }: { review: (file: File) => void; cancelPreview: () => void }) {
   const pickerId = useId();
   const [id, setId] = useState("");
+  const [unit, setUnit] = useState<DisplayUnit>(() => window.AVUnits.get());
+  const [temporary, setTemporary] = useState(false);
   const example = gigExamples.find(entry => entry.id === id);
   const registry = (window as { SBD_REGISTRY?: { tools?: ToolEntry[] } }).SBD_REGISTRY;
   const tools = example?.tools.flatMap(id => registry?.tools?.filter(tool => tool.id === id) || []) || [];
@@ -18,6 +23,18 @@ export function GigTemplatePicker({ review, cancelPreview }: { review: (file: Fi
       {gigExamples.map(entry => <option value={entry.id} key={entry.id}>{entry.label}</option>)}
     </select>
     {example && <div className="ops-preview">
+      <label>Measurement units
+        <select value={unit} onChange={event => {
+          const chosen = event.target.value as DisplayUnit;
+          setTemporary(!window.AVUnits.set(chosen));
+          setUnit(chosen);
+        }}>
+          <option value="ftin">Feet and inches</option>
+          <option value="ft">Decimal feet</option>
+          <option value="m">Metres</option>
+        </select>
+      </label>
+      {temporary && <p role="status">Units apply to this visit. Browser storage is unavailable.</p>}
       <strong>{example.title}</strong><p>{example.brief}</p>
       <p>First task: {example.tasks[0][0]}. {example.tasks[0][1]}</p>
       <ol aria-label="Starter tools">{tools.map(tool => <li key={tool.id}>

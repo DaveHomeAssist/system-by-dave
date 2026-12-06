@@ -6,7 +6,8 @@ const tokens=JSON.parse(fs.readFileSync(path.join(root,'design/av-workspace.toke
 const css='/* Generated from design/av-workspace.tokens.json and css/av-workspace.css. */\n:root{'+Object.entries(tokens).map(([key,value])=>`--av-${key}:${value};`).join('')+'}\n'+fs.readFileSync(path.join(root,'css/av-workspace.css'),'utf8');
 const version=require('../js/sbd-registry.js').SBD_REGISTRY.version;
 if(typeof version!=='string'||!version)throw new Error('Missing AV registry version');
-const js=`window.AVWorkspaceVersion=${JSON.stringify(version)};\n`+fs.readFileSync(path.join(root,'js/av-workspace.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'js/av-offline.js'),'utf8');
+const units=fs.readFileSync(path.join(root,'js/av-units.js'),'utf8');
+const js=units+'\n'+`window.AVWorkspaceVersion=${JSON.stringify(version)};\n`+fs.readFileSync(path.join(root,'js/av-workspace.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'js/av-offline.js'),'utf8');
 let stale=false;
 for(const file of ['ProjectorThrow/index.html','ProjectorThrow/Stage3D.html','led-wall-calculator.html']){
  const target=path.join(root,file);let old=fs.readFileSync(target,'utf8');let next=old;

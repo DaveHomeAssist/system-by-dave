@@ -284,9 +284,22 @@
   let ledCatalog = [];
   let ledCatalogUnavailable = false;
 
+  function inputDefaults(saved = {}) {
+    const defaults = { ...DEFAULTS };
+    if (window.AVUnits?.get() !== 'm') return defaults;
+    // Existing field sets sometimes stored only one half of a pair. Retain
+    // the historical interpretation whenever either member already exists.
+    for (const [unit, distance] of [['delayUnit', 'delayDistance'], ['ledClosestViewerUnit', 'ledClosestViewer']]) {
+      if (Object.hasOwn(saved, unit) || Object.hasOwn(saved, distance)) continue;
+      defaults[unit] = 'm';
+      defaults[distance] = Number((DEFAULTS[distance] * 0.3048).toFixed(1));
+    }
+    return defaults;
+  }
+
   function loadState() {
     const saved = storage.get(STORE);
-    if (!saved) return { ...DEFAULTS };
+    if (!saved) return inputDefaults();
     try {
       const parsed = JSON.parse(saved);
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -294,13 +307,13 @@
       }
       if (!Object.prototype.hasOwnProperty.call(parsed, 'powerMethod')) {
         storageLoadState = 'migrated';
-        return restoreLedPowerFactor({ ...DEFAULTS, ...parsed, powerMethod: 'watts', powerFactor: 0 });
+        return restoreLedPowerFactor({ ...inputDefaults(parsed), ...parsed, powerMethod: 'watts', powerFactor: 0 });
       }
       storageLoadState = 'loaded';
-      return restoreLedPowerFactor({ ...DEFAULTS, ...parsed });
+      return restoreLedPowerFactor({ ...inputDefaults(parsed), ...parsed });
     } catch (error) {
       storageLoadState = 'invalid';
-      return { ...DEFAULTS };
+      return inputDefaults();
     }
   }
 
@@ -1568,7 +1581,8 @@
   }
 
   function resetValues() {
-    activeKeys.forEach(key => { state[key] = DEFAULTS[key]; });
+    const defaults = inputDefaults();
+    activeKeys.forEach(key => { state[key] = defaults[key]; });
     setFieldValues();
     if (isLedPage) {
       syncLedModeUI();

@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { chromium } from 'playwright';
+import { serveFamilies } from './av-family-probe.mjs';
+
+test('gig-picker units cross tools while files and saved measurements retain their units', async t => {
+  const site = await serveFamilies();
+  t.after(() => site.close());
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const open = route => page.goto(site.base + route);
+  const savedUnit = () => page.evaluate(() => localStorage.getItem('av.units.v1'));
+  await open('/av/?app=show-ops&start=gig');
+  await page.locator('[data-gig-picker]').selectOption({ index: 1 });
+  const units = page.getByLabel('Measurement units');
+  assert.equal(await units.inputValue(), 'ftin');
+  assert.equal(await savedUnit(), null);
+  await units.selectOption('m');
+  assert.equal(await savedUnit(), 'm');
+  await open('/ProjectorThrow/index.html?workspace=planner');
+  await page.waitForFunction(() => Boolean(window.__throwline));
+  assert.equal(await page.locator('[data-unit="m"]').getAttribute('aria-pressed'), 'true');
+  const metricWidth = await page.evaluate(() => window.__throwline.readState().w);
+  assert.ok(metricWidth > 0);
+  await page.locator('[data-unit="ft"]').click();
+  assert.equal(await savedUnit(), 'ft');
+  assert.ok(Math.abs(await page.evaluate(() => window.__throwline.readState().w) - metricWidth) < 0.1);
+  await page.locator('[data-unit="m"]').click();
+  const linked = await page.evaluate(() => {
+    window.__throwline.writeHash();
+    return location.href;
+  });
+  await page.locator('[data-unit="ftin"]').click();
+  await open('/av-home/');
+  await page.goto(linked);
+  await page.waitForFunction(() => Boolean(window.__throwline));
+  assert.equal(await page.locator('[data-unit="m"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await savedUnit(), 'ftin');
+  await page.evaluate(() => {
+    localStorage.removeItem('av.units.v1');
+    localStorage.setItem('throwline:stage-units:v1', 'm');
+  });
+  await open('/ProjectorThrow/Stage3D.html');
+  assert.equal(await page.locator('#unitToggle').getAttribute('aria-pressed'), 'true');
+  await open('/led-wall-calculator.html');
+  assert.equal(await page.locator('#ledClosestViewerUnit').inputValue(), 'm');
+  await open('/av-calculator.html');
+  assert.equal(await page.locator('#delayUnit').inputValue(), 'm');
+  assert.equal(await page.locator('#delayDistance').inputValue(), '21.9');
+  const original = JSON.stringify({ delayDistance: 100, powerMethod: 'watts' });
+  await page.evaluate(raw => localStorage.setItem('avCalculator.v1', raw), original);
+  await page.reload();
+  assert.equal(await page.locator('#delayUnit').inputValue(), 'ft');
+  assert.equal(await page.locator('#delayDistance').inputValue(), '100');
+  const normalized = await page.evaluate(() => localStorage.getItem('avCalculator.v1'));
+  assert.equal(JSON.parse(normalized).delayDistance, 100);
+  assert.equal(JSON.parse(normalized).delayUnit, 'ft');
+  await page.reload();
+  assert.equal(await page.evaluate(() => localStorage.getItem('avCalculator.v1')), normalized);
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => { throw new Error('refused'); };
+    if (window.AVUnits.set('ft') || window.AVUnits.get() !== 'ft') throw new Error('Temporary preference was lost');
+  });
+});
