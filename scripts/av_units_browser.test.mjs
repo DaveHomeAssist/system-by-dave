@@ -44,6 +44,15 @@ test('gig-picker units cross tools while files and saved measurements retain the
   });
   await open('/ProjectorThrow/Stage3D.html');
   assert.equal(await page.locator('#unitToggle').inputValue(), 'm');
+  for (const width of [320,360,375,390]) {
+    await page.setViewportSize({width,height:844});
+    await page.waitForFunction(width => document.documentElement.clientWidth===width,width);
+    const controls=await page.locator('.header-actions > button, .header-actions > select').evaluateAll(items=>
+      items.map(el=>{const r=el.getBoundingClientRect();return {id:el.id,left:r.left,right:r.right,height:r.height};}));
+    for (const control of controls) assert.ok(control.left>=0 && control.right<=width+1 && control.height>=44,
+      `${control.id} falls outside its touch area at ${width}px`);
+  }
+
   await open('/led-wall-calculator.html');
   assert.equal(await page.locator('#ledClosestViewerUnit').inputValue(), 'm');
   await open('/av-calculator.html');
