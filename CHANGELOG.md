@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. AV field references
+
+Six Field Kit references cover HDR and chroma, gain structure, connector identification, wireless coordination, intercom and rigging terminology. The reference page includes six original connector diagrams and a US/UK scan and coordination exercise.
+
 ## December 6, 2026. Signal troubleshooting
 
 The cable-swap game links to six new audio, network and LED cases. Field Kit practice includes three HDMI handshakes, a signal-tracing guide for audio and an LED wall artifact tree.

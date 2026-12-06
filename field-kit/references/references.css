@@ -1,0 +1,10 @@
+dt { font-weight: 700; }
+dd { margin: .2rem 0 .85rem; }
+.connector-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap: 1rem; }
+.connector-grid article { border: 1px solid var(--av-input-border); border-radius: .4rem; padding: .8rem; }
+.connector-grid h3 { margin: 0; }
+.connector-grid svg { width: 100%; height: 5.8rem; color: var(--av-text); }
+.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.connector-grid text { fill: currentColor; font: 12px system-ui,sans-serif; }
+#rf-lab label { display: inline-flex; gap: .4rem; padding-right: 1.2rem; min-width: 44px; }
+#rf-lab input { width: 20px; height: 20px; min-height: 20px; margin: 0; }

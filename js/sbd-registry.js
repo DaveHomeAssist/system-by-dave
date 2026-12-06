@@ -243,6 +243,9 @@
     './js/av-offline.js',
     './js/av-units.js',
     './js/av-length.mjs',
+    './field-kit/references/',
+    './field-kit/references/references.mjs',
+    './field-kit/references/references.css',
     './field-kit/troubleshooting/',
     './field-kit/troubleshooting/cases.mjs',
     './field-kit/troubleshooting/practice.mjs',
@@ -400,6 +403,12 @@
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
     {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'hdr-chroma',icon:'book',name:'HDR and Chroma',href:'field-kit/references/#color',badge:'GUIDE',blurb:'Compare primaries, transfer, video range and chroma samples.',keywords:['hdr', 'chroma', 'hlg', 'pq', 'color', 'colour']},
+    {id:'audio-levels',icon:'book',name:'Audio Levels and Gain',href:'field-kit/references/#levels',badge:'GUIDE',blurb:'Compare mic, instrument and line levels and convert dBu or dBV.',keywords:['dbu', 'dbv', 'dbfs', 'gain', 'headroom', 'audio']},
+    {id:'connector-id',icon:'book',name:'Connector Identification',href:'field-kit/references/#connectors',badge:'GUIDE',blurb:'Identify six physical connector families in labeled drawings.',keywords:['plug', 'bnc', 'xlr', 'powercon', 'trs', '8p8c']},
+    {id:'wireless-primer',icon:'book',name:'Wireless RF Coordination',href:'field-kit/references/#rf',badge:'GUIDE',blurb:'Practice a three-mic scan and review US and UK regional rules.',keywords:['rf', 'wireless', 'microphone', 'intermodulation', 'antenna']},
+    {id:'intercom-primer',icon:'book',name:'Crew Intercom and IFB',href:'field-kit/references/#comms',badge:'GUIDE',blurb:'Trace party-line, matrix and presenter cues.',keywords:['comms', 'ifb', 'intercom', 'four-wire', 'two-wire', 'partyline']},
+    {id:'rigging-terms',icon:'book',name:'Rigging Terms',href:'field-kit/references/#rigging',badge:'GUIDE',blurb:'Read rating terminology and identify questions for a qualified rigger.',keywords:['rigging', 'sling', 'shackle', 'hoist', 'wll']},
     {id:'handshake-walk',icon:'book',name:'HDMI Handshake Walkthrough',href:'field-kit/troubleshooting/#handshake',badge:'GUIDE',blurb:'Trace EDID, transport and protected playback in three signal paths.',keywords:['hdcp', 'edid', 'handshake', 'video']},
     {id:'fault-packs',icon:'book',name:'Fault-Finding Scenario Packs',href:'field-kit/troubleshooting/#game',badge:'GUIDE',blurb:'Diagnose six audio, network and LED cases using observed evidence.',keywords:['fault', 'practice', 'audio', 'led', 'network']},
     {id:'audio-trace',icon:'book',name:'No Audio or Hum',href:'field-kit/troubleshooting/#audio',badge:'GUIDE',blurb:'Trace a quiet mic, mute, record bus, gain or noisy audio interconnection.',keywords:['audio', 'hum', 'buzz', 'phantom', 'gain', 'mute']},
@@ -494,7 +503,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-troubleshooting',
+    version:'v20261206-field-references',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
