@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chromium } from 'playwright';
-import { serveFamilies } from './av-family-probe.mjs';
+import { openBrowserFixture } from './av-family-probe.mjs';
 import { readLength, showLength, pitchChoice, screenDetail, frameWidth } from '../field-kit/viewing/geometry.mjs';
 
 test('maker geometry, published seating bands and selectable catalog pitch', () => {
@@ -34,9 +33,7 @@ test('fractional lengths retain a sixteenth of an inch and the unit boundary', (
 });
 
 test('a crew member can open the tool, change units, fix an invalid field and read the result', async t => {
-  const site = await serveFamilies();
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
-  t.after(async () => { await browser.close(); await site.close(); });
+  const { site, browser } = await openBrowserFixture(t);
   for (const viewport of [{width:320,height:660},{width:844,height:390},{width:1280,height:800}]) {
     const page = await browser.newPage({ viewport });
     await page.goto(site.base + '/field-kit/');

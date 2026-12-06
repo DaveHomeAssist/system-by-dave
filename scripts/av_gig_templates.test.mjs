@@ -1,15 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { chromium } from 'playwright';
 import { empty, KEY, validate } from '../show-ops/model.mjs';
-import { serveFamilies } from './av-family-probe.mjs';
+import { openBrowserFixture } from './av-family-probe.mjs';
 
 test('homepage and console open the gig picker without overwriting an active show', async t => {
-  const site = await serveFamilies();
-
-  const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || undefined, executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
-  t.after(async () => { await browser.close(); await site.close(); });
+  const { site, browser } = await openBrowserFixture(t);
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.setDefaultTimeout(9000);
   const errors = [];
@@ -54,9 +50,7 @@ test('homepage and console open the gig picker without overwriting an active sho
 });
 
 test('broadcast checklist persists by show across six phases and prints the selected phase', async t => {
-  const site = await serveFamilies();
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
-  t.after(async () => { await browser.close(); await site.close(); });
+  const { site, browser } = await openBrowserFixture(t);
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.setDefaultTimeout(12000);
   await page.goto(site.base + '/av/?app=show-ops&start=gig');

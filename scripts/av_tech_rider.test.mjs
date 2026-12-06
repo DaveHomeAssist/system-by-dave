@@ -1,13 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { chromium } from 'playwright';
-import { serveFamilies } from './av-family-probe.mjs';
+import { openBrowserFixture } from './av-family-probe.mjs';
 
 test('print one page from an actual StagePlotter export, native Audio and legacy Input List', async t => {
-  const site = await serveFamilies();
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
-  t.after(async () => { await browser.close(); await site.close(); });
+  const { site, browser } = await openBrowserFixture(t);
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.setDefaultTimeout(12000);
   await page.goto(site.base + '/stage-plot.html?taskView=sampleBtn');

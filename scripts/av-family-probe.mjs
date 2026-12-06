@@ -19,6 +19,20 @@ export const FAMILIES = {
 const ROOT = resolve(import.meta.dirname, '..');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 
+export async function openBrowserFixture(t) {
+  const site = await serveFamilies();
+  let browser;
+  t.after(async () => {
+    try { await browser?.close(); }
+    finally { await site.close(); }
+  });
+  browser = await chromium.launch({
+    channel: process.env.CHROME_CHANNEL || undefined,
+    executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+  });
+  return { site, browser };
+}
+
 export async function serveFamilies({ retained = false } = {}) {
   const server = createServer(async (req, res) => {
     try {
