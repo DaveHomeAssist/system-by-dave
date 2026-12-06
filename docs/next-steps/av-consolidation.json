@@ -403,7 +403,7 @@
     "D8: record the audit outcome in the repo like docs/fmp-camera-simulator-audit-2026-09.md? (recommended)",
     "AVV-STREAM-KEY-1 [unlocks Stream/Record runtime]: Option 1 block raw stream keys at every AV Video import, original, storage, export and recovery boundary (recommended), or Option 2 retain warning-only behavior and classify all resulting documents as potentially credential-bearing?",
     "DIAG-1 [unlocks AVC-16 and the AVC-15 recovery panel; held by Dave 2026-10-28]: how production errors reach Dave. Option A local-only recovery panel with Copy diagnostics (version, source commit, browser, recent errors, offline status) kept on the device, with no third party and no CSP change (recommended); Option B hosted error tracker such as Sentry, with a connect-src change and a third-party script; Option C self-hosted report endpoint, with a connect-src change and a service to maintain.",
-    "PHONE-LANDSCAPE-1 [unlocks readable three-panel views on a phone held sideways]: under 500 px tall the console keeps two panels across, so a view of three or more panels gives each about 79 px of body at 844 x 390 (measured 2026-11-13; Maximize is one tap away). Keep it (A), show one panel with the switcher as the standalone pages do (B), or keep two across for views of up to two panels and use the switcher for larger views (C, recommended)?"
+    "PHONE-LANDSCAPE-1 [unlocks readable three-panel views on a phone held sideways]: under 500 px tall the console keeps two panels across, so a view of three or more panels gives each about 79 px of body at 844 x 390 (measured 2026-11-13 and again 2026-12-06, when seven of the ten applications opened on a three-panel view; Maximize is one tap away). Keep it (A), show one panel with the switcher as the standalone pages do (B), or keep two across for views of up to two panels and use the switcher for larger views (C, recommended)?"
   ],
   "files": [
     {
@@ -1423,6 +1423,41 @@
           "The other 42 entries retain their existing viewers while native adapters migrate."
         ],
         "nextAction": "Finish the host release and read back the live route; then compare the P02 lamp bay with a real PT-DW830."
+      },
+      "sidewaysPhones": {
+        "checkedOn": "2026-12-06",
+        "scope": "More phones held sideways: the model inspector puts the picture beside the item list in a panel from 320 px wide that is under 280 px tall, and the Equipment Lab page keeps its view strip on one row on a short screen from 480 px wide",
+        "hostBase": "abcb5f1bbdcffd80dfff3084e7c1de229b9842c3",
+        "pullRequest": "https://github.com/DaveHomeAssist/system-by-dave/pull/695",
+        "verifiedImplementation": "d0a2877618bac51d021ba41deb97124bdb935b5f",
+        "status": "Scoped source and browser checks pass in a cloud session; CI, merge, publication and live read-back are separate gates",
+        "cacheGeneration": "v20261206-sideways-phones",
+        "compatibility": "Equipment Lab's stylesheet and its probe only. No shared console rule, catalog, package, ID, deep link, storage or release import change",
+        "reverification": "Before the change, live build 1bb7d2d passed 32 of 32 phone states at 844 x 390 and 320 x 568 for C02, P01, P02 and P03, and the probe's phone assertions were unchanged since pull request 465",
+        "picture": {
+          "console740x360": "184 x 182, was 333 x 96 with the inspector stacked in a 333 px wide panel",
+          "console800x360": "184 x 182, was 173 x 182",
+          "console375x667": "184 x 330, was 173 x 330",
+          "console720x360": "183 x 182",
+          "page568x320": "295 x 124, was 295 x 74 with the view strip on two rows",
+          "page480x320": "230 x 124"
+        },
+        "verification": {
+          "runner": "Cloud session, Linux Chromium with SwiftShader, Node 22",
+          "viewportChecks": 303,
+          "panelChecks": 208,
+          "newPanelChecks": 32,
+          "previousBuild": "The two new sizes fail on the previous build: the page's panel body is 508 x 114 at 568 x 360, and the console's picture is 333 x 96 at 740 x 360.",
+          "otherSizes": "72 states at 18 phone sizes on the rebuilt bundles, for C02 and P02 on the page and in the console: 68 usable. The four that are not are the console at 568 x 320 and 480 x 320.",
+          "result": "Passed locally: the Equipment Lab release check, typecheck and browser probe; the suite shell typecheck and its shell, canvas-menu and audio-flow probes; the Frozen case; the workspace probe; and the AV source checks. Rebuilding changed only two rules in each built stylesheet.",
+          "notChecked": "A physical phone, WebKit and GPU"
+        },
+        "limits": [
+          "Sizes are emulated in Chromium. The page's bars take 196 px, so its picture is under 120 px on a screen less than 316 px tall: 422 x 108 at 800 x 304, where a 360 px tall phone's browser keeps a toolbar showing.",
+          "Inside the console the picture is 325 x 113 at 568 x 320 and 274 x 109 at 480 x 320. The shell's bars and status footer leave the panel that much.",
+          "At 320 x 256 the header, view strip and switcher leave the panel no room, as before."
+        ],
+        "nextAction": "Dave checks the layouts on a physical phone, held sideways and upright."
       }
     }
   },

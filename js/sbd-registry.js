@@ -451,7 +451,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261205-throwline-stage',
+    version:'v20261206-sideways-phones',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
