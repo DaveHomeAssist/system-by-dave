@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. FMP models redirect a11y in the private staging export (branch, not released)
+
+- The managed `fmp/` export is refreshed from fmp-suite `2c791a8` (#79): `/fmp/models/` now has a skip link, loads `theme.js`, and uses `script-src 'self'` with a meta-refresh and noscript fallback instead of an inline redirect.
+- The earlier gate exceptions for a missing skip link and theme script are removed.
+
 ## December 6, 2026. Video bandwidth fit
 
 - Compare active-picture bandwidth with HDMI TMDS, single-link SDI, ST 2110-20 and NDI transport profiles. Each result gives its assumptions and source. SDI results link to the cable reach table. The connector capability sheet covers HDMI, DisplayPort, USB-C and Thunderbolt ports, cables, and optional features. The console and bandwidth checker link directly to the existing frame-rate conversion demo in Daily edition 043.

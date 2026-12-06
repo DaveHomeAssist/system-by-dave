@@ -133,11 +133,9 @@ const FMP_SHELL_PAGES = [
 // that fixes a gap removes its entry in the same commit: an entry that no longer
 // fails is itself a failure, and any gap not listed here fails immediately.
 // Hygiene Batch B (fmpwalk dac4906) fixed the baseline H2 camera skip links and
-// the H5 guide and walk home links. fmp-suite #78 added the /fmp/models/ redirect page, which has
-// no skip link; it should gain one in fmp-suite, and this entry goes in the export that does.
-const FMP_KNOWN_SHELL_GAPS = new Map([
-  ['fmp/models/index.html', ['skip link #models leaves the document for /fmp/']]
-]);
+// the H5 guide and walk home links. fmp-suite #79 gave the /fmp/models/ redirect a skip link
+// and theme.js, so the list is empty again.
+const FMP_KNOWN_SHELL_GAPS = new Map([]);
 
 function fail(message) {
   failures.push(message);

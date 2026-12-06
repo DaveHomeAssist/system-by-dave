@@ -1,7 +1,7 @@
 {
   "schema": "fmp.public.release.v2",
   "sourceRepository": "DaveHomeAssist/fmp-suite",
-  "sourceCommit": "06b628124b1fb4607b54dceee52578a391f859fc",
+  "sourceCommit": "2c791a87b0929a95e1d32012ef469d3266afb7c7",
   "mode": "commissioning",
   "files": {
     "build/index.html": "d16b395eb36802c8039d2908a1eebc0a9e0bf899fb3dfaccd5c58e71e54453c6",
@@ -49,7 +49,7 @@
     "models/assets/p240-catalog.json": "ac9b1dde8a9f9f548daf58d69e39bb0df4a0aabcdc55b396001d4c293466497e",
     "models/atem-hd8-iso.html": "b6fcd21954371338c3881241ebb06a9014a36e17778575e3ea5c682a95adfd5b",
     "models/ccu4.html": "3021bed52d9f9ad003eb4b868bb2dfd91a6ca5bbd9d0cd95bd6884f48c623478",
-    "models/index.html": "681fb3703aeb766d9bcc1b62fa8274c9ebb1612ad145f3bc72aefb8209922b19",
+    "models/index.html": "86808a79f57c632f4f44b836e56b627ad31d6b31af5db6e97213fcd2981d9dac",
     "models/p240.html": "a8bcfb0287db94d0d402fa1bd4e96ca3274da19f38e14a993f562a24b9cef098",
     "models/previews/atem.png": "358d668b8a93c27631a5aa13a4cedd87ee53f10bae5680e10561f3c0fb00885f",
     "models/previews/ccu4.png": "848a3b49440d427a0b1b4ac470c05b647e44d59cf9b9433a7244b0184bb12ed4",
@@ -93,5 +93,5 @@
     "theme.js": "34276e275d44d4380407b996455291bfcca9cc4a9a4ef81b632534b00fc1747a",
     "walk/index.html": "156b0f0945696e9b7e63e266caca959c4f68d363454f2d663d52e6ec2db4a925"
   },
-  "artifactSha256": "eaef6ca60dcf086098dd92f95716fc9e8ccb047fb67c048c4f571402b63d8de5"
+  "artifactSha256": "fed9baa02c0cf888bccdaeeba45f3d3bf3c11e6d5d5fabbf5256aeacee59bda6"
 }

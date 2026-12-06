@@ -1,7 +1,7 @@
 {
   "schema": "fmp.public.release.v2",
   "sourceRepository": "DaveHomeAssist/fmp-suite",
-  "sourceCommit": "06b628124b1fb4607b54dceee52578a391f859fc",
+  "sourceCommit": "2c791a87b0929a95e1d32012ef469d3266afb7c7",
   "mode": "local-first",
   "files": {
     "assets/walk-photos/2026-08-28-bacardi-concession-menu-displays-closeup.jpg": "8d503de7ddd3f8fd678edbf66c3b85882990b807d4cafd3feebcbe8d4059149b",

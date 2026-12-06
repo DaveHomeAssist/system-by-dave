@@ -106,8 +106,7 @@ for (const release of releases) {
     }
     if (!name.endsWith('.html')) continue;
     for (const marker of ['noindex', 'Content-Security-Policy', 'name="description"', 'name="theme-color"', 'rel="canonical"', 'property="og:title"', 'name="twitter:']) assert.ok(source.includes(marker), `${release.directory}/${name}: ${marker}`);
-    // The /fmp/models/ redirect (fmp-suite #78) ships without a skip link; tracked in FMP_KNOWN_SHELL_GAPS (verify_public_navigation.js).
-    if (`${release.directory}/${name}` !== 'fmp/models/index.html') assert.match(source, /class="(?:[^"\n]*\s)?skip(?:-link)?(?:\s[^"\n]*)?"/);
+    assert.match(source, /class="(?:[^"\n]*\s)?skip(?:-link)?(?:\s[^"\n]*)?"/);
     // A <base> element resolves #fragment links against another document, so skip links leave the page.
     assert.doesNotMatch(source, /<base\b/i, `${release.directory}/${name}: <base> breaks in-page skip links`);
     for (const [, target] of source.matchAll(/href="#([^"]+)"/g)) assert.ok(source.includes(`id="${target}"`), `${release.directory}/${name}: missing skip target #${target}`);
@@ -124,8 +123,6 @@ for (const release of releases) {
         // The portable one-file guide embeds the exact shared preference before paint.
         const theme = fs.readFileSync(path.join(root, 'theme.js'), 'utf8').split('// Keep the published chrome')[0];
         assert.ok(head.includes(`<script>${theme}</script>`), `${name}: embed the exact shared theme in <head>`);
-      } else if (name === 'models/index.html') {
-        // The /fmp/models/ redirect (fmp-suite #78) paints nothing but a link and uses the browser's own colour scheme.
       } else {
         assert.match(head, /<script src="(?:\.\.\/)*theme\.js\?v=[a-f0-9]{16}"><\/script>/, `${release.directory}/${name}: load theme.js in <head>`);
       }
@@ -208,7 +205,13 @@ const walkAlias = fs.readFileSync(path.join(site, 'fmp/walk/index.html'), 'utf8'
 assert.ok(walkAlias.includes(`location.replace("${walkRoot}" + location.search + location.hash)`), 'fmp/walk/index.html: redirect to the walk, keeping query and hash');
 assert.match(walkAlias, /<meta name="robots" content="noindex,follow">/, 'fmp/walk/index.html: noindex');
 const modelsAlias = fs.readFileSync(path.join(site, 'fmp/models/index.html'), 'utf8');
-assert.ok(modelsAlias.includes('location.replace("/fmp/#models")'), 'fmp/models/index.html: redirect to the hub 3D Gear Models panel');
+// fmp-suite #79 dropped the inline location.replace so the page can use script-src 'self' (no unsafe-inline).
+assert.match(modelsAlias, /<script src="(?:\.\.\/)*theme\.js\?v=[a-f0-9]{16}"><\/script>/, 'fmp/models/index.html: load theme.js');
+assert.match(modelsAlias, /class="skip"[^>]*href="#main"/, 'fmp/models/index.html: skip link targets #main');
+assert.match(modelsAlias, /<main id="main" tabindex="-1">/, 'fmp/models/index.html: skip target');
+assert.ok(modelsAlias.includes('href="/fmp/#models"'), 'fmp/models/index.html: fallback link to the hub panel');
+assert.match(modelsAlias, /<noscript>/, 'fmp/models/index.html: noscript fallback');
+assert.doesNotMatch(modelsAlias, /location\.replace/, 'fmp/models/index.html: no inline redirect (CSP script-src self)');
 assert.match(modelsAlias, /<meta http-equiv="refresh" content="0; url=\/fmp\/#models">/, 'fmp/models/index.html: meta refresh to /fmp/#models');
 assert.match(modelsAlias, /<meta name="robots" content="noindex,follow">/, 'fmp/models/index.html: noindex');
 const index = fs.readFileSync(path.join(site, 'fmp-index/index.html'), 'utf8');
