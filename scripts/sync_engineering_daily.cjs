@@ -1,11 +1,20 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const input=process.argv[2];
+const {applyPolish,applyEditorialTracks}=require('./engineering_daily_polish.cjs');
+const prepareTracks=process.argv[2]==='--prepare-tracks';
+const input=process.argv[prepareTracks?3:2];
 if(!input)throw Error('Pass the canonical archive HTML path');
 const source=fs.readFileSync(input,'utf8'),match=source.match(/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/);
 if(!match)throw Error('Archive data missing');
 const records=JSON.parse(match[1]),root=path.resolve(__dirname,'../demos/engineering-daily');
 if(!records.length||new Set(records.map(r=>r.id)).size!==records.length)throw Error('Invalid edition IDs');
+if(prepareTracks){
+ const output=process.argv[4];
+ if(!output)throw Error('Pass the authored HTML and a new candidate HTML path.');
+ fs.writeFileSync(output,applyEditorialTracks(source,records),{flag:'wx'});
+ console.log('Prepared Daily candidate: '+output);
+ return;
+}
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const metadata=`<meta name="description" content="A practical video engineering lesson archive with a calendar, sourced diagrams, story cards and interactive signal models.">
 <meta name="theme-color" content="#eeeeee">
@@ -51,7 +60,6 @@ const calendarTitleCss=`/* calendar-title-clamp */
 if(html.includes('/* calendar-title-clamp */'))html=html.replace(/\/\* calendar-title-clamp \*\/[\s\S]*?\/\* end-calendar-title-clamp \*\//,calendarTitleCss);
 else html=html.replace('noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}\n</style>','noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}\n'+calendarTitleCss+'\n</style>');
 html=html.replace('const paged=grid.clientWidth<314||available<weeks*44;','const paged=grid.clientWidth<480||available<weeks*44;');
-const {applyPolish,applyEditorialTracks}=require('./engineering_daily_polish.cjs');
 html=applyPolish(applyEditorialTracks(html,records));
 html=html.split('\n').map(line=>line.replace(/[ \t]+$/,'').replace(/^ +(?=\t)/,'')).join('\n');
 if(html.includes('/'+'Users/'))throw Error('Private local path in export');
