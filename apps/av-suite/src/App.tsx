@@ -22,6 +22,10 @@ const FOCUS_KEY = "sbd.avSuite.focus.v1";
    page flow above the workspace, never over it. */
 const INTRO_KEY = "sbd.avSuite.intro.v1";
 const PHONE_INTRO = "(max-width: 719px)";
+// A phone held sideways is tablet width with room for one row of panels. Under this height a view of
+// three or more panels shows one panel with the switcher; one or two stay side by side (PHONE-LANDSCAPE-1).
+const SHORT_HEIGHT = 500;
+const SIDE_BY_SIDE = 2;
 function firstVisit(): boolean {
   const query = new URLSearchParams(location.search);
   if (query.has("app") || query.has("gear") || query.has("sbdEmbed")) return false;
@@ -82,7 +86,11 @@ export function App() {
     if (initial) initial = { ...initial, live: Object.fromEntries(Object.entries(initial.live).map(([id, panels]) => [id, nativePanels(panels)])) };
     return { initial, save: (state: LayoutState) => { let ok = false; try { ok = writeLayout(localStorage, LAYOUT_KEY, state); } catch { /* report below */ } if (!ok) setStatus({ app: "", text: "Layout could not be saved. This arrangement is available for this visit only.", error: true }); } };
   });
-  const ws = useConsoleWorkspace(views, library, layoutPersist);
+  const [shortScreen, setShortScreen] = useState(() => window.innerHeight < SHORT_HEIGHT);
+  useEffect(() => { const resize = () => setShortScreen(window.innerHeight < SHORT_HEIGHT); window.addEventListener("resize", resize); return () => window.removeEventListener("resize", resize); }, []);
+  const sized = useConsoleWorkspace(views, library, layoutPersist);
+  // Packs read the presentation through their host, so they are told what the operator actually sees.
+  const ws = sized.mode === "tablet" && shortScreen && sized.panels.length > SIDE_BY_SIDE ? { ...sized, mode: "phone" as const } : sized;
   workspace.current = ws;
   const activeApp = viewApp(ws.view);
   const activeTool = viewTool(ws.view);
@@ -208,7 +216,13 @@ export function App() {
     return pack ? pack.render(short, panel) : { body: <p className="muted">This panel is not available.</p> };
   }
   const viewTabs = views.filter(view => viewApp(view) === activeApp && (activeApp !== TOOL_PREFIX || viewTool(view) === activeTool));
-  const quick = activePack ? activePack.quick.map(item => ({ ...item, type: `${activePack.id}:${item.type}` })) : [];
+  const packQuick = activePack ? activePack.quick.map(item => ({ ...item, type: `${activePack.id}:${item.type}` })) : [];
+  // With one panel on screen the switcher is the way to the others, so it also lists the panels in this
+  // view that the application's own list leaves out: another department's, or any in the blank Workspace.
+  const quick = ws.mode !== "phone" ? packQuick : [...packQuick, ...ws.panels.filter((panel, index, all) => !packQuick.some(item => item.type === panel.type) && all.findIndex(other => other.type === panel.type) === index).map(panel => {
+    const def = library.find(entry => entry.type === panel.type);
+    return { type: panel.type, label: def ? (def.app && def.app !== activePack?.label ? `${def.app}: ${def.name}` : def.name) : shortOf(panel.type) };
+  })];
   const activeTitle = activePack ? activePack.label : SPECIALISTS.find(entry => entry.id === activeTool)?.label || "AV by Dave";
   // Readiness as js/av-offline.js reports it. Offline ready is withheld until a
   // service worker actually controls this page.
@@ -251,7 +265,7 @@ export function App() {
     // Menu selection must supersede the phone quick bar's previously selected type.
     setFocus: (id: Parameters<typeof ws.setFocus>[0]) => { ws.setPhoneType(null); ws.setFocus(id); },
   };
-  return <div className="suite-app" data-active-app={activeApp}>
+  return <div className="suite-app" data-active-app={activeApp} data-panels={ws.panels.length}>
     <header className="suite-header">
       <div className="suite-identity"><span className="suite-mark" aria-hidden="true">AV</span><div><h1>{activeTitle}</h1><p className="suite-plan" title={activePack?.title}>{activePack ? `${activePack.title} · ${activePack.dirty ? "Unsaved" : "Saved"}` : activeTool ? "Specialist tool · own saved data" : ws.panels.length ? `${ws.panels.length} ${ws.panels.length === 1 ? "panel" : "panels"} open` : "Empty workspace · add any panel"}</p></div></div>
       {context && <span className="suite-context" aria-label="Read-only show context">{context}</span>}

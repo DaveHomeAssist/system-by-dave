@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { serveFamilies } from './av-family-probe.mjs';
-import { suiteTopic, closeTopics } from './av-menu-journey.mjs';
+import { suiteTopic, closeTopics, shellMode } from './av-menu-journey.mjs';
 const server=await serveFamilies();
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN} : {}),args:['--no-sandbox']});
 try {
@@ -59,7 +59,9 @@ try {
  assert.equal(await page.locator('.react-flow__attribution').count(),0);
  for(const [width,height] of [[1440,900],[1051,881],[680,700],[375,812],[844,390],[320,256],[3840,1080]]){
   await page.setViewportSize({width,height});
-  await page.locator(`.console-shell.mode-${width < 720 ? "phone" : width < 1100 ? "tablet" : "desktop"}`).waitFor();
+  // Video's three-panel view is one panel with the switcher at 844 by 390 (PHONE-LANDSCAPE-1).
+  const mode = await shellMode(page);
+  assert.equal(mode, width < 720 || (width === 844 && height === 390) ? 'phone' : width < 1100 ? 'tablet' : 'desktop', `presentation at ${width} by ${height}`);
   if (width >= 720 && height <= 500) assert.ok(await page.locator('.suite-header h1').evaluate(title => { const box = title.getBoundingClientRect(); return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === title; }), 'Active app title remains visible in the short control row');
   await suiteTopic(page,'Appearance');
   const d=await page.locator('dialog[open]').boundingBox(); assert.ok(d.x>=0&&d.y>=0&&d.x+d.width<=width+1&&d.y+d.height<=height+1,JSON.stringify(d));
