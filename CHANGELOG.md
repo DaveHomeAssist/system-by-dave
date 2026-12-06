@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. AV glossary
+
+Tap or focus a term in a Field Kit tool or the Daily reader to see its definition. The Daily selects terms from the current edition, and closing a definition preserves reading position.
+
 ## December 6, 2026. Show-site mode
 
 The console menu now offers a low-light, large-type display and a count of saved offline files. Crews can recheck missing files before leaving a connection. An interrupted update retains the previous generation when it contains an affected tool.

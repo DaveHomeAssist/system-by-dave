@@ -14,6 +14,8 @@
 <script src="../../js/av-show-site.js"></script>
 <script src="../../js/av-theme-mode.js"></script><script src="../../js/av-units.js"></script>
 <script type="module" src="network.mjs"></script>
+<link rel="stylesheet" href="../../css/av-glossary.css">
+<script type="module" src="../../js/av-glossary.mjs"></script>
 </head>
 <body><a href="#main" class="skip">Skip to field checks</a><header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
 <main id="main"><h1>Network, PoE and fiber checks</h1>
@@ -32,7 +34,8 @@
 <label>Peak per NDI copy (Mb/s)<input id="ndiRate" type="number" min="0" step="any" value="150"></label>
 </div><p class="result" role="status" id="uplink-result"></p>
 <p>Dante starts at Audinate’s approximate rate for a typical unicast audio flow. The NDI starting value is an illustrative 1080p60 High Bandwidth rate. Replace both with measured peaks that include wire overhead for your mode. The AES67 estimate uses 48 kHz, 24-bit PCM, 1 ms packets, IPv4, RTP/UDP and one VLAN tag. The reserve is an operator choice.</p>
-<p><a href="https://www.getdante.com/app/uploads/2024/10/dante-information-for-network-admins.pdf">Dante flow estimates</a> · <a href="https://docs.ndi.video/all/getting-started/white-paper/bandwidth">NDI bandwidth</a> · <a href="https://help.qsys.com/Content/Schematic_Library/aes67_tx.htm">Q-SYS AES67 profile</a></p></section>
+<p><a href="https://www.getdante.com/app/uploads/2024/10/dante-information-for-network-admins.pdf">Dante flow estimates</a> · <a href="https://docs.ndi.video/all/getting-started/white-paper/bandwidth">NDI bandwidth</a> · <a href="https://help.qsys.com/Content/Schematic_Library/aes67_tx.htm">Q-SYS AES67 profile</a></p><div data-av-terms="uplink multicast" hidden></div>
+</section>
 <section id="poe"><h2>Will the switch power the devices?</h2><div class="inputs">
 <label>Switch PoE budget (W)<input id="powerTotal" type="number" min="0" step="any" value="120"></label>
 <label>Already allocated (W)<input id="allocated" type="number" min="0" step="any" value="60"></label>
@@ -70,4 +73,5 @@
 <label>Next check<select id="diagnosis"><option value="">Choose a check</option><option value="network">Addressing and VLAN</option><option value="membership">Group membership and uplink</option><option value="clock">Clock profile and lock</option></select></label></div>
 <p id="symptom"></p><p id="feedback" class="result" role="status"></p></div>
 <p><a href="https://docs.ndi.video/all/getting-started/white-paper/discovery-and-registration/discovery-server">NDI discovery</a> · <a href="https://docs.ndi.video/all/getting-started/white-paper/ndi-related-network-ports">NDI firewall reference</a> · <a href="https://support.getdante.com/hc/en-gb/articles/6164509527327-Recommended-IGMP-snooping-configuration-for-Dante">Audinate IGMP guidance</a> · <a href="https://help.qsys.com/Content/Schematic_Library/aes67_rx.htm">Q-SYS AES67 receiver</a></p>
+<div data-av-terms="ptp multicast" hidden></div>
 </section></main></body></html>

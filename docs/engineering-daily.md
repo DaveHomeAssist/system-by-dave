@@ -28,6 +28,8 @@ Start regular editions by finding a sourced fact an existing Signal Lab model or
 
 The edition reader presents the initial condition, interactive diagram, field check, source and card in one scrollable column. Legacy section links scroll to the relevant content. Calendar remains the default entry.
 
+The reader selects up to four glossary terms from the title, fact, context and field check for the current edition. The Field Kit and both published archives use the same definitions. The exporter attaches the glossary without changing lesson data or story cards.
+
 ### Edition 042 Quad Link Lab
 
 The lesson needs a format diagnosis that responds to the four actual inputs in the model. It opens with one connected input at a different frame rate. Each input can use 50p, 59.94p, or 60p, can use either pixel mapping, and can be disconnected. A shared frame timing display and receiver readout identify the differences. The reader and Signal Lab share the input settings and elapsed time through the existing archive route. Existing lab links and playback remain compatible.

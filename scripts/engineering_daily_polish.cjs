@@ -147,6 +147,17 @@ function block(html,start,end,content,anchorFn){
  if(re.test(html))return html.replace(re,()=>content);
  const out=anchorFn(html);if(out===html)throw Error('Polish anchor missing for '+start);return out;
 }
+function applyGlossary(html){
+ const host='<div data-av-terms data-daily-terms="edition" hidden></div>';
+ const assets='<link rel="stylesheet" href="/css/av-glossary.css">\n<script type="module" src="/js/av-glossary.mjs"></script>';
+ if(!html.includes(host)){
+  const anchor='<section class="sourcePanel" id="sourcePanel">';
+  if(!html.includes(anchor))throw Error('Daily glossary reader anchor missing');
+  html=html.replace(anchor,host+anchor);
+ }
+ if(!html.includes(assets))html=html.replace('</head>',assets+'\n</head>');
+ return html;
+}
 function applyPolish(html,root=path.resolve(__dirname,'..')){
  const gsapSrc=fs.readFileSync(path.join(root,'js/vendor/gsap.min.js'),'utf8').replace(/<\/script/gi,'<\\/script');
  html=block(html,'/* daily-polish */','/* end-daily-polish */',CSS,h=>h.replace(/<\/style>(?![\s\S]*<\/style>[\s\S]*<body)/,CSS+'\n</style>'));
@@ -156,7 +167,7 @@ function applyPolish(html,root=path.resolve(__dirname,'..')){
  html=block(html,'<script id="daily-gsap">','/* end-daily-gsap */</script>',gs,h=>h.replace(/<\/body>(?![\s\S]*<\/body>)/,gs+'\n</body>'));
  const js='<script id="daily-polish">'+JS+'</script>';
  html=block(html,'<script id="daily-polish">','/* end-daily-polish-js */</script>',js,h=>h.replace(/<\/body>(?![\s\S]*<\/body>)/,js+'\n</body>'));
- return html;
+ return applyGlossary(html);
 }
-module.exports={applyPolish};
+module.exports={applyPolish,applyGlossary};
 if(require.main===module){const f=process.argv[2];fs.writeFileSync(f,applyPolish(fs.readFileSync(f,'utf8')));}
