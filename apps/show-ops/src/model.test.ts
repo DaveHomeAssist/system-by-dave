@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { empty, addRecord, copyRoomCheck, previewRoomCheck, KEY } from "../../../show-ops/model.mjs";
 import { DEFAULT_VIEWS, loadDocument, parseDocument, preserveWorkspace, saveDocument } from "./model";
 
+import { gigExamples, makeGigDocument } from "./gigTemplates";
+
 const memory = (initial: string | null = null) => {
   let raw = initial;
   return { getItem: (_key: string) => raw, setItem: (_key: string, value: string) => { raw = value; } };
@@ -47,5 +49,16 @@ describe("Show Ops console document boundary", () => {
     expect(result.roomCheckSources[0].raw).toBe(raw);
     expect(result.rooms[0].status).toBe("Needs check");
     expect(parseDocument(result)).toEqual(result);
+  });
+});
+
+describe("fictional gig templates", () => {
+  it.each(gigExamples)("round trips $label in the current file and storage formats", example => {
+    const sample = makeGigDocument(example);
+    const storage = memory();
+    expect(parseDocument(JSON.parse(JSON.stringify(sample)))).toEqual(sample);
+    saveDocument(storage, sample, null);
+    expect(loadDocument(storage).doc).toEqual(sample);
+    expect(new Set([...sample.rooms, ...sample.crew, ...sample.tasks].map(row => row.id)).size).toBe(6);
   });
 });

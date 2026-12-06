@@ -107,13 +107,22 @@ export function App() {
   useEffect(() => {
     if (initialViews.error) setStatus({ app: "", text: initialViews.error, error: true });
     const requested = new URLSearchParams(location.search).get("app");
-    if (requested) openApp(requested);
+    if (requested === "show-ops" && new URLSearchParams(location.search).get("start") === "gig") openGigPicker();
+    else if (requested) openApp(requested);
     const gear = new URLSearchParams(location.search).get("gear");
     if ((gear === "ion" || gear === "wing" || gear === "smartfade1248" || gear === "smartfade1248-second") && !requestedGearOpened.current) {
       requestedGearOpened.current = true;
       if (!ws.show(`gear:${gear}`)) setStatus({ app: "Gear 3D", text: "No room in this view. Add the gear panel to an empty workspace area.", error: true });
     }
   }, []);
+  function openGigPicker() {
+    if (ws.show("show-ops:document")) {
+      setStatus({ app: "Show Ops", text: "Choose a gig type to preview its sample.", error: false });
+      requestAnimationFrame(() => document.querySelector<HTMLSelectElement>("[data-gig-picker]")?.focus());
+    } else {
+      setStatus({ app: "Show Ops", text: "Open a view with space for the Project panel to browse gig samples.", error: true });
+    }
+  }
   function openApp(id: string): boolean {
     const current = viewsRef.current;
     if (id === "toolbox" || id === "workspace") {
@@ -274,6 +283,7 @@ export function App() {
         <span className="suite-theme-toggle"><button type="button" aria-label={lightShown ? "Switch to dark mode" : "Switch to light mode"} title={lightShown ? "Dark mode" : "Light mode"} onClick={toggleLight}><svg aria-hidden="true" viewBox="0 0 24 24">{lightShown ? <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /> : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}</svg></button></span>
         <TopicMenu label="Menu" topics={[
           { name: "Project", description: "Save, export and edit history", content: <>{activePack?.actions}
+            <button type="button" onClick={e => { e.currentTarget.closest("dialog")?.close(); openGigPicker(); }}>Pick your gig type</button>
             <button type="button" className="primary" disabled={!activePack || activePack.blocked} onClick={() => void activePack?.save()}>Save{activePack?.dirty ? " •" : ""}</button>
         {installEvent && <button type="button" className="suite-install-menu" onClick={() => void promptInstall()}>Install app</button>}
         <button type="button" disabled={!activePack} onClick={() => activePack?.exportDoc()}>Export</button></> },
