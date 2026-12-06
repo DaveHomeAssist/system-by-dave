@@ -207,7 +207,7 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261205-throwline-stage') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261206-sideways-phones') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
@@ -436,7 +436,7 @@ function assertPageContracts(registry) {
     fail('StagePlotter does not preserve its existing storage and export contracts.');
   }
   const plotForgeBoundary = read('plotforge.html');
-  if (!/<link rel="canonical" href="https:\/\/plotforge-beta\.vercel\.app\/">/.test(plotForgeBoundary) || !/window\.location\.replace\(target\.href\)/.test(plotForgeBoundary)) {
+  if (!/<link rel="canonical" href="https:\/\/plotforge-landing\.vercel\.app\/">/.test(plotForgeBoundary) || !/window\.location\.replace\(target\.href\)/.test(plotForgeBoundary)) {
     fail('PlotForge handoff no longer points to the full deployed application.');
   }
 

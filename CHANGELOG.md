@@ -7,6 +7,34 @@
 - The picture shows a download progress bar, a Reset view button, a one-time hint for mouse or touch, and a Retry button when the 3D view fails. Arrow keys turn the focused model, + and - zoom, 0 or Home resets.
 - The heading carries one size line per entry: the maker's published size and mass and the model's size, each labelled Confirmed, Likely or Unknown from its package definition.
 
+## December 6, 2026. PlotForge landing and FMP labels
+
+- PlotForge at `/plotforge.html` and `/plotforge/` now opens the lighting-plot landing page at plotforge-landing.vercel.app, not the beta app.
+- The homepage film caption no longer sends visitors to the FMP-branded camera simulator. It opens the M/E 1 switcher demo on this site instead.
+- Equipment Lab collection names, roles, viewer links and inspection notes no longer use FMP or venue wording. Catalog and package hashes were rebuilt; the integrity check still passes.
+
+## December 6, 2026. Site review fixes
+
+- The homepage film and its poster no longer carry the burned-in captions in the corner. The desk film, phone film and poster keep their size and encoding.
+- Throwline names its default units by lane and a generic Projector label instead of personal and show-specific names.
+- The console header on phones keeps the full AV by Dave name on one row. Install moves into Menu > Project beside Export, and Learn, Field Kit and Subscribe have 44 px targets.
+- The console footer ends the offline status with a period.
+- The homepage Tools view links to the M/E 1 switcher demo and the $12 Sync & Signal Field Kit.
+- Rehearsal Capture is indexable, has a 1200 by 630 preview image, is listed in the avbydave.com sitemap, and its tabs, breadcrumbs and toast dismiss meet the 44 px target. The blog sitemap entry carries a last-modified date.
+- Field Kit and its download page give in-text links a 44 px target.
+- `av-suite.html?entry=toolbox` opens the empty workspace in the console.
+- `avbydave.com/plotforge/`, `/signal-lab/`, `/thanks/` and `/tools.html` forward to the PlotForge handoff, the blog, the Field Kit download page and the AV tools directory.
+
+## December 6, 2026. Equipment Lab on more phones held sideways
+
+- The model inspector puts its picture beside the item list in a narrow, short panel, such as half of a 740 x 360
+  screen in the AV console. The picture there is 184 x 182 px; it was 333 x 96 px.
+- On a short screen from 480 px wide, the Equipment Lab page keeps its view strip on one row and the view tabs scroll.
+  At 568 x 320 the picture is 295 x 124 px; a wrapped strip had left it 74 px.
+- The browser probe checks both layouts. Sizes are emulated; no physical phone was checked.
+- A WebKit smoke (`npm run test:equipment-lab-webkit`) opens the page and the console on emulated iPhones, upright and
+  held sideways, weekly and on demand. Its first run passed 20 of 20.
+
 ## December 6, 2026. Follow the Picture projection reveal
 
 - The 18-second AV by Dave homepage film pulls back sooner at WST to show the Barco, its beam, and the matte screen. The same Camera 4 picture carries through from the ATEM.

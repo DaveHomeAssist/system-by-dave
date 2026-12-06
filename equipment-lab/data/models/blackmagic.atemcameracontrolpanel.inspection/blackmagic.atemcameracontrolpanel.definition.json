@@ -15,8 +15,8 @@
       "up": "+Y",
       "forward": "+Z",
       "origin": "base centre of this entry's bounds",
-      "geometry": "FMP procedural geometry, unchanged; approximate, not CAD",
-      "geometry_revision": "2026-11-30 extraction of FMP standalone model geometry"
+      "geometry": "Procedural geometry, unchanged; approximate, not CAD",
+      "geometry_revision": "2026-11-30 extraction of standalone model geometry"
     },
     "components": [
       {
@@ -2346,7 +2346,7 @@
           "blackmagic-tech",
           "fmp-ccu"
         ],
-        "limits": "FMP physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. FMP channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
+        "limits": "The physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. Channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
         "action": "camera",
         "aliases": [
           "4 PTZ slot / configuration artifact"
@@ -2366,7 +2366,7 @@
           "blackmagic-manual",
           "blackmagic-tech"
         ],
-        "limits": "FMP physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. FMP channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
+        "limits": "The physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. Channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
         "action": "iris",
         "aliases": [],
         "shape": {}
@@ -2384,7 +2384,7 @@
           "blackmagic-manual",
           "blackmagic-tech"
         ],
-        "limits": "FMP physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. FMP channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
+        "limits": "The physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. Channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
         "action": "preview",
         "aliases": [],
         "shape": {}
@@ -2420,7 +2420,7 @@
           "blackmagic-manual",
           "blackmagic-tech"
         ],
-        "limits": "FMP physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. FMP channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
+        "limits": "The physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. Channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
         "action": "coarse",
         "aliases": [],
         "shape": {}
@@ -2474,7 +2474,7 @@
           "blackmagic-manual",
           "blackmagic-tech"
         ],
-        "limits": "FMP physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. FMP channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
+        "limits": "The physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. Channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
         "action": "call",
         "aliases": [],
         "shape": {}
@@ -2492,7 +2492,7 @@
           "blackmagic-manual",
           "blackmagic-tech"
         ],
-        "limits": "FMP physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. FMP channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
+        "limits": "The physical strip is hardware-verified. Individual geometry is reconstructed from manufacturer product views. Channel 4 is labelled 4 PTZ but does not control the BirdDog P240; treat its URSA_G2 type readout as a configuration artifact pending switcher check.",
         "action": "lock",
         "aliases": [],
         "shape": {}
@@ -2548,7 +2548,7 @@
         "url": "https://www.blackmagicdesign.com/products/atemcameracontrolpanel/techspecs"
       },
       "fmpCcuCatalog": {
-        "label": "FMP CCU4 guide catalog (sources/fmp/models/ccu4.html, source blackmagic-physical): 430 x 141.7 x 389 mm from the Blackmagic physical-spec drawing",
+        "label": "CCU4 guide catalog (sources/fmp/models/ccu4.html, source blackmagic-physical): 430 x 141.7 x 389 mm from the Blackmagic physical-spec drawing",
         "url": "sources/fmp/models/ccu4.html#equipment-catalog"
       },
       "thomannCcu": {
@@ -2560,7 +2560,7 @@
         "url": "https://birddog.tv/p240-techspecs/"
       },
       "fmpP240Catalog": {
-        "label": "FMP P240 guide catalog (sources/fmp/models/p240.html): dimensions_mm [163, 231, 199] with x camera right, y up, z front",
+        "label": "P240 guide catalog (sources/fmp/models/p240.html): dimensions_mm [163, 231, 199] with x camera right, y up, z front",
         "url": "sources/fmp/models/p240.html#equipment-catalog"
       },
       "ptzSpecs": {
@@ -2572,7 +2572,7 @@
         "url": "https://www.fullcompass.com/common/files/59840-PTSuperJoyG1UserGuide.pdf"
       },
       "fmpSuperjoyReadme": {
-        "label": "FMP SuperJoy tool README: published envelope X=354.1, Y=101.1, Z=180.1 mm",
+        "label": "SuperJoy tool README: published envelope X=354.1, Y=101.1, Z=180.1 mm",
         "url": "sources/fmp/tools/superjoy/README.md"
       }
     },
@@ -19285,7 +19285,7 @@
     },
     "geometry": {
       "status": "approximate",
-      "basis": "Unchanged pinned FMP geometry; extracted, not re-authored",
+      "basis": "Unchanged pinned geometry; extracted, not re-authored",
       "sourceRevision": "541af46c184ad056e141afe6f47ff0d53c9f23f5"
     },
     "physical": {

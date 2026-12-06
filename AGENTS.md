@@ -65,7 +65,7 @@ to make stale documentation true.
   `stage-plot.v1` storage key and the legacy `system-by-dave.plotforge.v1`
   export schema unless a separately tested migration is commissioned.
 - **PlotForge** is the separate full lighting-plot application in the
-  `DaveHomeAssist/plotforge` repository. `plotforge.html` is its noindex handoff
+  `DaveHomeAssist/plotforge` repository. `plotforge.html` is its noindex handoff to https://plotforge-landing.vercel.app
   and must not normalize or redirect back to StagePlotter.
 
 ## Source-of-truth map
