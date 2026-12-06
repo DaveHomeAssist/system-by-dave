@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. Public Rehearsal Capture appearance and saved settings
+
+- The AV by Dave viewer uses neutral theme controls and carries the earlier photo layout and review theme forward. Saved cue notes retain their session keys. A browser regression uses two fictional runs with an overlapping cue ID.
+- AV by Dave domain staging checks published filenames and text for named venues and employers, and checks the viewer for retired production identifiers outside its compatibility readers.
+
 ## December 6, 2026. Console rail titles stay on one line
 
 - On the `/av/` console rail, item titles are 12px on the labeled desktop rail and stay on one line. A title that still does not fit uses an ellipsis, with the full name in the tooltip and the accessible name. Descriptions stay on the line under the title. The rail stays 224px wide, up to 260px.

@@ -4,9 +4,9 @@
    by default and Call Sheet (light) under [data-theme="light"], the same
    attribute the viewer's theme control sets. Photo wells stay neutral. */
 :root, :root[data-theme="dark"], :root[data-theme="light"] {
-  --frozen-ground: var(--ground); --frozen-surface: var(--surface); --frozen-raised: var(--surface-raised); --frozen-sunken: var(--surface-sunken);
-  --frozen-ink: var(--ink); --frozen-muted: var(--ink-muted); --frozen-faint: var(--ink-faint); --frozen-hairline: var(--hairline); --frozen-control: var(--line-control);
-  --frozen-accent: var(--tape); --frozen-on-accent: var(--on-tape); --frozen-focus: var(--focus-ring); --frozen-hover: var(--action-hover); --frozen-aurora: var(--surface-raised);
+  --rc-ground: var(--ground); --rc-surface: var(--surface); --rc-raised: var(--surface-raised); --rc-sunken: var(--surface-sunken);
+  --rc-ink: var(--ink); --rc-muted: var(--ink-muted); --rc-faint: var(--ink-faint); --rc-hairline: var(--hairline); --rc-control: var(--line-control);
+  --rc-accent: var(--tape); --rc-on-accent: var(--on-tape); --rc-focus: var(--focus-ring); --rc-hover: var(--action-hover); --rc-aurora: var(--surface-raised);
   --ok: var(--state-done); --fix: var(--state-blocked); --q: var(--state-active);
 }
 html, body { font-family: var(--font-sans); }
@@ -37,6 +37,6 @@ code, kbd { font-family: var(--font-mono); }
 .sbd-skip-link:focus { transform: translateY(0); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .sbd-skip-link { transition: none; } }
 /* Targets of at least 44 by 44: breadcrumb links, view tabs and the toast dismiss. */
-.brand h1 a.frozen-home-link { display: inline-flex; align-items: center; min-height: 44px; }
+.brand h1 a.rc-home-link { display: inline-flex; align-items: center; min-height: 44px; }
 button[id^="t-"] { min-height: 44px; }
 #toast-dismiss { min-width: 44px; min-height: 44px; }
