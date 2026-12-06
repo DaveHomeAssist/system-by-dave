@@ -1850,7 +1850,7 @@ const quadSdi = (() => {
   }
 
   return {duration,mount,unmount:host=>views.delete(host),restore,save,seek,useEdition,
-    snapshot:()=>({elapsed,inputs:inputs.map(input=>({...input})),...result})};
+    snapshot:()=>({elapsed,timing,inputs:inputs.map(input=>({...input})),...result})};
 })();
 
 function openLabModel(name) {
@@ -6527,6 +6527,12 @@ void main() {
       ["Turn conversion off","In Controls, set Frame Rate mode to Off. The output follows the input and every slot shows a new picture. Try 60p input and Fractional mode to see a skip."],
       ["Check the detected formats","Compare the input and output formats in Mini-Config. Keep conversion off when the downstream chain accepts the source rate."]
     ],
+    sdiTiming:[
+      ["Use SDI 1 as zero","The Timing view shows each edge relative to SDI 1. SDI 2 starts 300 ns early and SDI 3 starts 300 ns late."],
+      ["Compare the outermost edges","SDI 2 and SDI 3 are 600 ns apart. The 12GM timing check compares every pair against the 400 ns link-to-link limit."],
+      ["Bring the late edge back","In Controls, set SDI 3 timing offset to 0 ns. The span drops to 300 ns and the timing check passes. Reset example restores the original offsets."],
+      ["Find the delay on site","In Mini-Config’s Timing tab, subtract the earliest Total offset from the latest. Check the two signal chains for unequal processing or cabling if the spread exceeds 400 ns."]
+    ],
     sdi:[
       ["Four links make one picture","The source splits one UHD picture across four 3G-SDI paths. At the receiver, Auto checks that they describe the same signal."],
       ["Find the odd input","In Controls, change any input. The status compares it with the first connected input. A 60p input among 59.94p inputs blocks the format check."],
@@ -6551,7 +6557,8 @@ void main() {
   };
   function stop() {if(timeline)timeline.pause();$("labPlay").textContent="Play";$("labPlay").setAttribute("aria-pressed","false");}
   function updateGuide() {
-    const item=guides[state.mode][guideIndex];
+    const guide = state.mode === "sdi" && quadSdi.snapshot().timing ? guides.sdiTiming : guides[state.mode];
+    const item=guide[guideIndex];
     $("labGuideTitle").textContent=item[0];$("labGuideText").textContent=item[1];
     const node=$("labGuideText"),container=node.parentElement,available=container.clientHeight-$("labGuideTitle").offsetHeight;
     guideParts=[];
@@ -6583,7 +6590,8 @@ void main() {
       $("labLegend").textContent = "BLUE: INPUT · AMBER: CADENCE CORRECTION";
     } else if (diagnostic) {
       text = diagnostic.title;
-      $("labLegend").textContent = "MINT: MATCH · AMBER: MISMATCH · GRAY: NO SIGNAL";
+      $("labLegend").textContent = diagnostic.timing ? "MINT: IN TOLERANCE · AMBER: LINK SPREAD EXCEEDS LIMIT"
+        : "MINT: MATCH · AMBER: MISMATCH · GRAY: NO SIGNAL";
     } else {
       text=state.t<.7?(state.failed?"A interrupted · B copy available":"Packet 42: matching A/B copies"):state.t<.96?"Packet 42: one selected output":"Packet 42: output complete";
       $("labLegend").textContent="BLUE: PATH A · AMBER: PATH B · WHITE: SELECTED COPY";
