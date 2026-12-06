@@ -368,7 +368,8 @@ Recorded on 6 December 2026. The two sizes above still passed on the live
 site that day, for C02, P01, P02 and P03 (32 of 32 states on build `1bb7d2d`).
 Measuring eleven more phone sizes found two where the picture fell under
 120 px, both fixed in Equipment Lab's own stylesheet with no shared console
-rule and no change of behaviour:
+rule and no change of behaviour
+([pull request 695](https://github.com/DaveHomeAssist/system-by-dave/pull/695)):
 
 - **Narrow, short panel (half of a 740 x 360 screen in the AV console).** Each
   of the console's two panels is 333 px wide there, under the 360 px the

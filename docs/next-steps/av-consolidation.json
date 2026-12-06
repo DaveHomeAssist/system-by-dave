@@ -1428,6 +1428,8 @@
         "checkedOn": "2026-12-06",
         "scope": "More phones held sideways: the model inspector puts the picture beside the item list in a panel from 320 px wide that is under 280 px tall, and the Equipment Lab page keeps its view strip on one row on a short screen from 480 px wide",
         "hostBase": "abcb5f1bbdcffd80dfff3084e7c1de229b9842c3",
+        "pullRequest": "https://github.com/DaveHomeAssist/system-by-dave/pull/695",
+        "verifiedImplementation": "d0a2877618bac51d021ba41deb97124bdb935b5f",
         "status": "Scoped source and browser checks pass in a cloud session; CI, merge, publication and live read-back are separate gates",
         "cacheGeneration": "v20261206-sideways-phones",
         "compatibility": "Equipment Lab's stylesheet and its probe only. No shared console rule, catalog, package, ID, deep link, storage or release import change",
