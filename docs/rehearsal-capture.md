@@ -73,3 +73,8 @@ changes. Commit the refreshed `apps/rehearsal-capture/` and `rehearsal-capture/i
 - The console lists it as the `rehearsal-capture` own-app handoff in `js/sbd-registry.js`
   (`EXTERNALS`, `MENU.showTools`), not as a registry tool, so tool counts and the offline
   suite are unchanged.
+
+
+## Local notes runs
+
+**Notes run without MIDI** opens from the welcome screen or the Notes tab. Each timestamped observation can hold text, a review mark and an original JPEG, PNG or WebP photo. Runs are stored in a separate IndexedDB database on this origin. Exported notes-run JSON includes the images and can be reopened on another device. If a write fails or another tab saves a newer revision, export the current in-memory copy. Captured cue archives retain their existing reader, identities and review storage.

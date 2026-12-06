@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Rehearsal notes and field fixes
+
+- Rehearsal Capture can record photos, observations and review marks without MIDI, reopen a saved run and export a portable copy. The Field Kit adds two anonymized field notes with a reader tip address.
+
 ## December 6, 2026. Audience viewing and camera geometry
 
 - Compare catalog LED pitches with the nearest viewer, estimate the detail a back-row viewer can read, and calculate camera shot width. The tools accept metric, decimal feet, and fractional feet and inches.

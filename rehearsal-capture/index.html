@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-poKAfWpTcE3BLa2qM1XxaoTJM3RtvcYU/ogz06p/sic=' 'sha256-Ky7d5fY0YqfUf4w/FK6nQpmjyylZW6O8fq+o4yjx3Bk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-poKAfWpTcE3BLa2qM1XxaoTJM3RtvcYU/ogz06p/sic=' 'sha256-9YUnEsLMvh1L8aI7+IKzleXnvsMxg+LPk5CtfP8O91o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
@@ -607,6 +607,15 @@ dialog h2 { margin: 0 0 10px; font-size: var(--fs-l); }
 #run-strip { touch-action:none; }
 #strip-tooltip { position:fixed; z-index:8; pointer-events:none; padding:4px 8px; background:#14181d; color:#e6e4df; border:1px solid #475569; border-radius:4px; font:12px monospace; max-width:90vw; }
 
+#notes-run-dialog { width: min(92vw, 36rem); max-height: 86vh; overflow: auto; }
+#notes-run-dialog header { display: flex; gap: 1rem; justify-content: space-between; align-items: center; }
+#notes-run-dialog label { display: block; margin: .65rem 0; font-weight: 600; }
+#notes-run-dialog input, #notes-run-dialog select, #notes-run-dialog textarea { display: block; width: 100%; margin-top: .2rem; min-height: 44px; font: inherit; }
+#notes-run-dialog button, #open-notes-run { min-height: 44px; }
+#notes-run-dialog li { padding: .6rem 0; overflow-wrap: anywhere; }
+#notes-run-dialog li p { white-space: pre-wrap; }
+#notes-run-dialog img { display: block; max-width: 100%; max-height: 18rem; object-fit: contain; }
+
 /* AV by Dave skin for the Rehearsal Capture managed release (docs/rehearsal-capture.md).
    Inlined after the viewer's own styles by scripts/build_rehearsal_capture.mjs.
    Colors come from css/avd/tokens.css, which the page links: Gaffer (dark)
@@ -695,6 +704,7 @@ button[id^="t-"] { min-height: 44px; }
             <a class="btn" href="../av-home/rehearsal-example.zip" download>Download sample archive</a>
           </div>
           <p class="muted rr-sample-hint">Choose Open archive to review the downloaded ZIP.</p>
+          <button type="button" class="btn" id="open-notes-run">Notes run without MIDI</button>
         </div>
       </div>
       <div class="run" id="run" hidden>
@@ -767,6 +777,7 @@ button[id^="t-"] { min-height: 44px; }
     </section>
 
     <section role="tabpanel" id="notes" aria-labelledby="t-notes" hidden>
+      <button type="button" class="btn" id="nr-from-notes">Notes run without MIDI</button>
       <div class="notes-tools">
         <label>Reviewer <input type="text" id="reviewer" placeholder="Your name" autocomplete="name"></label>
         <div class="btn-row">
@@ -845,6 +856,24 @@ button[id^="t-"] { min-height: 44px; }
   <img id="photo-preview" alt="">
 </dialog>
 
+<dialog id="notes-run-dialog" aria-labelledby="notes-run-title">
+  <header><h2 id="notes-run-title">Notes run without MIDI</h2><button class="btn" type="button" id="nr-close">Close</button></header>
+  <p>Record an observation, attach a photo and mark it for review. Export the run to move it to another device.</p>
+  <label>Run name<input id="nr-title" maxlength="180" placeholder="Evening rehearsal"></label>
+  <button class="btn" type="button" id="nr-new">Start new run</button>
+  <label>Reopen a saved run<select id="nr-list"><option value="">Choose a run</option></select></label>
+  <label>Open a notes run file<input id="nr-file" type="file" accept=".json,application/json"></label>
+  <p id="nr-status" role="status" aria-live="polite"></p>
+  <section id="nr-editor" hidden aria-labelledby="nr-active">
+    <h3 id="nr-active"></h3><p id="nr-start"></p>
+    <label>Observation<textarea rows="3" maxlength="8000" id="nr-observation"></textarea></label>
+    <label>Photo (optional)<input id="nr-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <label>Review mark<select id="nr-mark"><option>Unreviewed</option><option>Looks right</option><option>Needs work</option><option>Question</option></select></label>
+    <button class="btn" type="button" id="nr-add">Add observation</button>
+    <button class="btn" type="button" id="nr-export">Export run and photos</button>
+    <ol id="nr-records" aria-label="Recorded observations"></ol>
+  </section>
+</dialog>
 <div id="print-root"></div>
 <script>/* Minimal read-only ZIP reader: central directory plus stored/deflate entries.
    Works in browsers (DecompressionStream) and Node 22+. No writes, no dependencies. */
@@ -1668,12 +1697,209 @@ button[id^="t-"] { min-height: 44px; }
   FRC.hosted = { catalog, source, attach, assetURL };
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* Standalone, device-local observations. Captured cue sessions keep their own schema and identity. */
+(function (root) {
+  'use strict';
+  const FRC = root.FRC = root.FRC || {};
+  const schema = 'rehearsal.notes-run.v1';
+  const marks = ['Unreviewed', 'Looks right', 'Needs work', 'Question'];
+  const photoLimit = 12 * 1024 * 1024, runLimit = 76 * 1024 * 1024;
+  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const uuid = value => typeof value === 'string' && uuidPattern.test(value);
+  function time(value) { return typeof value === 'string' && value.length < 32 && Number.isFinite(Date.parse(value)); }
+  function validPhoto(photo) {
+    if (!photo || typeof photo.name !== 'string' || photo.name.length > 255 || typeof photo.data !== 'string' || photo.data.length > photoLimit * 4 / 3 + 40) return false;
+    const comma = photo.data.indexOf(',');
+    const mime = photo.data.slice(0, comma), body = photo.data.slice(comma + 1);
+    if (body.length < 16 || body.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body)) return false;
+    const head = atob(body.slice(0, 16));
+    return (mime === 'data:image/jpeg;base64' && head.startsWith('\xff\xd8\xff')) ||
+      (mime === 'data:image/png;base64' && head.startsWith('\x89PNG\r\n\x1a\n')) ||
+      (mime === 'data:image/webp;base64' && head.startsWith('RIFF') && head.slice(8, 12) === 'WEBP');
+  }
+  function validate(data) {
+    if (data?.schema !== schema || !uuid(data.id) || !time(data.startedAt) || typeof data.title !== 'string' ||
+        !data.title.trim() || data.title.length > 180 || !Array.isArray(data.observations) || data.observations.length > 5000) throw Error('Invalid notes run. Check the selected JSON file.');
+    const ids = new Set();
+    let bytes = 0;
+    const observations = data.observations.map(row => {
+      if (!row || !uuid(row.id) || ids.has(row.id) || !time(row.observedAt) ||
+          typeof row.text !== 'string' || row.text.length > 8000 || (!row.text.trim() && !row.photo) ||
+          !marks.includes(row.mark) || (row.photo != null && !validPhoto(row.photo))) throw Error('An observation, review mark or photo is invalid.');
+      ids.add(row.id); bytes += (row.photo?.data.length || 0) + row.text.length * 3;
+      if (bytes > runLimit) throw Error('This run is full. Export it and start another run.');
+      return { id: row.id, observedAt: row.observedAt, text: row.text, mark: row.mark, photo: row.photo ? {name: row.photo.name, data: row.photo.data} : null };
+    });
+    return { schema, id: data.id, startedAt: data.startedAt, title: data.title.trim(), observations };
+  }
+  FRC.notesRun = { schema, validate };
+  if (typeof document === 'undefined') return;
+  const el = id => document.getElementById(id);
+  const dialog = el('notes-run-dialog');
+  const status = text => { el('nr-status').textContent = text; };
+  let run = null, revision = 0, unsaved = false, busy = false, connection = null;
+  function db() {
+    if (!connection) connection = new Promise((resolve, reject) => {
+      const req = indexedDB.open('rehearsal.notes-runs.v1', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('runs', {keyPath:'id'}).createIndex('list', ['startedAt','title']);
+      req.onsuccess = () => { req.result.onversionchange = () => { req.result.close(); connection = null; }; resolve(req.result); };
+      req.onerror = () => reject(req.error);
+      req.onblocked = () => reject(Error('Close the other review tab and try again.'));
+    }).catch(error => { connection = null; throw error; });
+    return connection;
+  }
+  async function lookup(id) {
+    const database = await db();
+    return new Promise((resolve, reject) => {
+      const req = database.transaction('runs').objectStore('runs').get(id);
+      req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
+    });
+  }
+  async function persist(next) {
+    const database = await db();
+    return new Promise((resolve, reject) => {
+      const tx = database.transaction('runs','readwrite'), store = tx.objectStore('runs');
+      const req = store.get(next.id);
+      let error;
+      req.onsuccess = () => {
+        if ((req.result?.revision || 0) !== revision) {
+          error = Error('This run changed in another tab. Export this copy before reopening the saved version.'); tx.abort(); return;
+        }
+        store.put({ id: next.id, title: next.title, startedAt: next.startedAt, revision: revision + 1, run: next });
+      };
+      tx.oncomplete = () => resolve(revision + 1);
+      tx.onabort = () => reject(error || tx.error || Error('Local storage failed.'));
+    });
+  }
+  async function list() {
+    const database = await db();
+    const options = await new Promise((resolve, reject) => {
+      const rows = [], req = database.transaction('runs').objectStore('runs').index('list').openKeyCursor(null, 'prev');
+      req.onsuccess = () => {
+        const cursor = req.result;
+        if (!cursor) return resolve(rows);
+        rows.push(new Option(cursor.key[1] + ' · ' + new Date(cursor.key[0]).toLocaleString(), cursor.primaryKey));
+        cursor.continue();
+      };
+      req.onerror = () => reject(req.error);
+    });
+    el('nr-list').replaceChildren(new Option('Choose a run',''), ...options);
+    el('nr-list').value = run?.id || '';
+  }
+  function draft() { return Boolean(el('nr-observation').value.trim() || el('nr-photo').files.length); }
+  function switchOkay() { return (!unsaved && !draft()) || root.confirm('Leave these unsaved edits? Export recorded observations and add any pending observation first.'); }
+  function resetEntry() { el('nr-observation').value = ''; el('nr-photo').value = ''; el('nr-mark').value = marks[0]; }
+  function showRun() {
+    el('nr-editor').hidden = !run;
+    if (!run) return;
+    el('nr-active').textContent = run.title;
+    el('nr-start').textContent = 'Started ' + new Date(run.startedAt).toLocaleString() + ' · ' + run.observations.length + ' observations';
+    const fragment = document.createDocumentFragment();
+    for (const row of [...run.observations].reverse()) {
+      const li = document.createElement('li'), label = document.createElement('label');
+      const stamp = document.createElement('time'); stamp.dateTime = row.observedAt; stamp.textContent = new Date(row.observedAt).toLocaleTimeString();
+      const text = document.createElement('p'); text.textContent = row.text; li.append(stamp, text);
+      if (row.photo) {
+        const photo = document.createElement('img'); photo.alt = row.photo.name || 'Observation photo'; photo.loading = 'lazy'; photo.src = row.photo.data; li.append(photo);
+      }
+      label.textContent = 'Review mark at ' + stamp.textContent;
+      const select = document.createElement('select');
+      select.replaceChildren(...marks.map(mark => new Option(mark,mark))); select.value = row.mark;
+      select.onchange = () => action(async () => {
+        await commit({ ...run, observations: run.observations.map(item => item.id === row.id ? {...item, mark: select.value} : item) });
+        el('nr-records').querySelector('[data-observation="' + row.id + '"]')?.focus();
+      });
+      select.dataset.observation = row.id; label.append(select); li.append(label); fragment.append(li);
+    }
+    el('nr-records').replaceChildren(fragment);
+  }
+  async function commit(next) {
+    run = next; unsaved = true;
+    try { revision = await persist(next); unsaved = false; status('Saved on this device.'); }
+    catch (error) { status('Not saved on this device. Export the run to keep it. ' + error.message); }
+    showRun();
+    if (!unsaved) await list();
+  }
+  async function action(fn) {
+    if (busy) return;
+    busy = true;
+    const controls = dialog.querySelectorAll('button, input, select, textarea');
+    for (const control of controls) control.disabled = true;
+    try { await fn(); } catch (error) { status(error.message || String(error)); }
+    finally { busy = false; for (const control of controls) control.disabled = false; }
+  }
+  async function importRun(data) {
+    const next = validate(data);
+    if (!switchOkay()) return;
+    let saved;
+    try { saved = await lookup(next.id); } catch { /* Export remains available without storage. */ }
+    if (saved && JSON.stringify(validate(saved.run)) === JSON.stringify(next)) {
+      run = saved.run; revision = saved.revision; unsaved = false; resetEntry(); showRun(); await list(); status('Reopened the saved run.'); return;
+    }
+    if (saved) next.id = crypto.randomUUID();
+    revision = 0; resetEntry(); await commit(next);
+    if (saved && !unsaved) status('Imported as a separate run. Both versions are saved.');
+  }
+  async function open(data) {
+    if (!dialog.open) dialog.showModal();
+    if (data) return action(() => importRun(data));
+    try { await list(); } catch { status('Local storage is unavailable. Export a file to keep your run.'); }
+  }
+  FRC.notesRun.open = open;
+  el('open-notes-run').onclick = () => open();
+  el('nr-from-notes').onclick = () => open();
+  el('nr-close').onclick = () => dialog.close();
+  dialog.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
+  dialog.addEventListener('keydown', e => e.stopPropagation());
+  el('nr-new').onclick = () => action(async () => {
+    const title = el('nr-title').value.trim();
+    if (!title) throw Error('Enter a run name first.');
+    if (!switchOkay()) return;
+    revision = 0; resetEntry(); await commit({schema, id: crypto.randomUUID(), title, startedAt: new Date().toISOString(), observations: []});
+  });
+  el('nr-list').onchange = () => action(async () => {
+    const id = el('nr-list').value;
+    if (!id || !switchOkay()) { el('nr-list').value = run?.id || ''; return; }
+    const saved = await lookup(id); if (!saved) throw Error('The selected run could not be reopened.');
+    run = validate(saved.run); revision = saved.revision; unsaved = false; resetEntry(); showRun(); status('Reopened the saved run.');
+  });
+  el('nr-file').onchange = () => action(async () => {
+    const file = el('nr-file').files[0]; el('nr-file').value = ''; if (!file) return;
+    if (file.size > 100 * 1024 * 1024) throw Error('Choose a notes run smaller than 100 MB.');
+    await importRun(JSON.parse(await file.text()));
+  });
+  el('nr-add').onclick = () => action(async () => {
+    const observedAt = new Date().toISOString(), text = el('nr-observation').value.trim(), file = el('nr-photo').files[0];
+    if (!text && !file) throw Error('Enter an observation or choose a photo.');
+    let photo = null;
+    if (file) {
+      if (file.size > photoLimit) throw Error('Choose a photo no larger than 12 MB.');
+      const data = await new Promise((resolve, reject) => {
+        const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(reader.error); reader.readAsDataURL(file);
+      });
+      photo = { name: file.name, data };
+      if (!validPhoto(photo)) throw Error('Choose a JPEG, PNG or WebP photo.');
+    }
+    const next = validate({...run, observations: [...run.observations, { id: crypto.randomUUID(), observedAt, text, photo, mark: el('nr-mark').value }]});
+    resetEntry(); await commit(next);
+  });
+  el('nr-export').onclick = () => {
+    if (!run) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(run)], {type:'application/json'}));
+    const link = document.createElement('a'); link.href = url;
+    link.download = (run.title.replace(/[^a-z0-9_-]+/gi,'-').slice(0,75) || 'rehearsal') + '.notes-run.json';
+    document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+    status('Exported ' + run.observations.length + ' recorded observations with their photos and review marks.');
+  };
+  root.addEventListener('beforeunload', e => { if (busy || unsaved || draft()) { e.preventDefault(); e.returnValue = ''; } });
+})(globalThis);
+
 /* Rehearsal Review v0.2: designer-facing viewer for rehearsal captures. Read-only on every source. */
 (function () {
   'use strict';
   const FRC = window.FRC;
   const VERSION = '0.3.0';
-  const BUILT = '2026-11-20T08:18:09Z';
+  const BUILT = '2026-12-06T14:30:55Z';
   const TZ = 'America/New_York';
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
@@ -2520,8 +2746,10 @@ button[id^="t-"] { min-height: 44px; }
     if (zips[0]) { try { await openSource(zipSource(zips[0].name, await zips[0].arrayBuffer())); } catch (err) { toast(err.message, true); } }
     for (const file of jsons) {
       try {
+        if (/\.notes-run\.json$/i.test(file.name) && file.size > 100 * 1024 * 1024) throw Error('Choose a notes run smaller than 100 MB.');
         const data = JSON.parse(await file.text());
-        if (data && Object.hasOwn(data, 'cues')) applyReference(data, file.name);
+        if (data?.schema === FRC.notesRun.schema) await FRC.notesRun.open(data);
+        else if (data && Object.hasOwn(data, 'cues')) applyReference(data, file.name);
         else if (S.session) importNotes(data, file.name);
         else toast('Open a session before importing notes.', true);
       } catch (err) { importWarning(`${file.name}: ${err.message} Check this file and retry; existing notes and capture were retained.`); }
@@ -2954,7 +3182,7 @@ button[id^="t-"] { min-height: 44px; }
     if (e.isComposing || e.defaultPrevented) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.isContentEditable || e.target.closest?.('input, textarea, select')) { if (e.key === 'Escape') e.target.blur(); return; }
-    if ($('#help-dialog').open) return;
+    if ($('#help-dialog').open || $('#notes-run-dialog').open) return;
     if ($('#photo-dialog').open) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stepPreview(e.key === 'ArrowRight' ? 1 : -1); }
       return;

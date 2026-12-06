@@ -108,7 +108,7 @@
         <p class="kit-buy-note" id="kit-buy-note">Secure checkout by Stripe. Your download link appears right after payment.</p>
       </div>
 
-      <nav class="kit-reference-links" aria-label="Free signal references"><a href="viewing/">Viewing and camera calculators</a><a href="#bandwidth-fit">Video bandwidth fit</a><a href="#timecode-math">Timecode calculator</a><a href="#frame-rates">Frame rate field card</a><a href="#three-clocks">Three clocks demo</a><a href="#connector-capabilities">Connector capability sheet</a><a href="#extender-check">HDMI extender check</a><a href="#sdi-reach">SDI cable reach</a></nav>
+      <nav class="kit-reference-links" aria-label="Free signal references"><a href="#field-notes">Field Notes</a><a href="viewing/">Viewing and camera calculators</a><a href="#bandwidth-fit">Video bandwidth fit</a><a href="#timecode-math">Timecode calculator</a><a href="#frame-rates">Frame rate field card</a><a href="#three-clocks">Three clocks demo</a><a href="#connector-capabilities">Connector capability sheet</a><a href="#extender-check">HDMI extender check</a><a href="#sdi-reach">SDI cable reach</a></nav>
       <ul class="kit-grid" aria-label="What's in the kit">
         <li><img src="img/troubleshooting-card-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the tearing troubleshooting card: the symptom table and the first checks" /><h2>Tearing troubleshooting card</h2><p>The checks in order, from "is it the source or the display?" to frame rate, vsync/frame lock and reference. One printable page, one phone-sized version.</p></li>
         <li id="edid-hdcp-tree"><img src="img/edid-hdcp-tree-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the EDID/HDCP decision tree: the opening yes/no questions" /><h2>EDID/HDCP decision tree</h2><p>No picture, wrong resolution, or a black screen that flickers back: a yes/no path through the handshake, with what to swap or reset at each branch.</p></li>
@@ -138,6 +138,19 @@
           <li>General troubleshooting guidance, not a manufacturer procedure. Follow your gear's manual and your venue's rules.</li>
           <li>The free <a href="https://systembydave.com/demos/frame-sync.html?utm_source=avbydave&amp;utm_medium=referral&amp;utm_campaign=field-kit&amp;utm_content=kit-page">frame sync demo</a> covers the basics; the kit is the field reference.</li>
         </ul>
+      </section>
+      <section id="field-notes" class="kit-reference" aria-labelledby="field-notes-title">
+        <h2 id="field-notes-title">Field Notes</h2>
+        <article><h3>The cue ran, but the projector stayed dark</h3>
+          <p>The controller could close a projector shutter. When the operator ran the stored open cue, the projector still reported <strong>Closed</strong>. Sending that same stored message directly produced no reply.</p>
+          <p>The operator corrected the command text and sent it directly. The projector acknowledged it, reported <strong>Open</strong>, and a camera showed its internal white pattern on the surface. That verified the shutter. The playback output stayed black with the pattern off. The saved cue still needed its own reopen test.</p>
+          <p><strong>Takeaway.</strong> Write down what each observation proves. A device reply checks the command, a projected test pattern checks the optical path, and program content checks the playback path.</p>
+        </article>
+        <article><h3>Several fixtures disappeared from one switch port</h3>
+          <p>A lighting group stopped responding. The upstream switch logged one port going down and several downstream devices disappearing together. The crew traced the branch and found that a moving cable loop had caught on scenery and disconnected power from its local switch.</p>
+          <p><strong>Takeaway.</strong> Check what the missing devices share before changing network settings. The crew identified the power interruption. The incident record left cable restraint and a movement retest open.</p>
+        </article>
+        <p>Have a field fix? Include the symptom, the check that isolated it, and what confirmed recovery. Leave out people, shows, sites and network addresses. <a href="mailto:avbydave@gmail.com?subject=Field%20Notes%20tip">Email a tip to avbydave@gmail.com</a>.</p>
       </section>
       <section id="extender-check" class="kit-reference" aria-labelledby="extender-title">
         <h2 id="extender-title">HDMI and HDBaseT extender check</h2>

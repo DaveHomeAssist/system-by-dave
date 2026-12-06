@@ -386,6 +386,7 @@
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
     {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'field-notes',icon:'book',name:'Field Notes',href:'field-kit/#field-notes',badge:'GUIDE',blurb:'Anonymized show-floor fixes with observed outcomes and a reader tip address.',keywords:['incident','shutter','lighting','switch','troubleshooting','tips']},
     {id:'led-pitch',icon:'signal',name:'LED Pitch Picker',href:'field-kit/viewing/#led-pitch',badge:'CALC',blurb:'Shortlist cabinet pitches for the audience, budget and camera.',keywords:['led','pixel pitch','moiré','camera','viewing distance']},
     {id:'back-row',icon:'book',name:'Back-row Legibility',href:'field-kit/viewing/#back-row',badge:'CALC',blurb:'Check image height and pixel detail at the farthest seat.',keywords:['screen','legibility','discas','element height','back row']},
     {id:'camera-width',icon:'signal',name:'Camera Shot Width',href:'field-kit/viewing/#camera-width',badge:'CALC',blurb:'Estimate the horizontal view from active sensor width, lens and distance.',keywords:['camera','lens','field of view','shot size','sensor','focal length']},
@@ -467,7 +468,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-viewing-geometry',
+    version:'v20261206-manual-runs',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
