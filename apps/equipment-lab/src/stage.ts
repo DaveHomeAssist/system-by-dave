@@ -15,15 +15,23 @@ export const STAGE = {
   shadow: .32,
   highlight: { color: '#c0601c', strong: .55, soft: .2 },
 } as const;
-export function setupStage(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
+/* The reflection map costs about a second to build on a software renderer (SwiftShader, llvmpipe), which only test browsers use,
+   and the probe opens a viewer many times. Those renderers skip it unless the link says `stage=full`; real GPUs always build it. */
+export function softwareRenderer(renderer: THREE.WebGLRenderer) {
+  const gl = renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
+  return !!info && /swiftshader|llvmpipe|software/i.test(String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)));
+}
+export function setupStage(renderer: THREE.WebGLRenderer, scene: THREE.Scene, full = false) {
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = STAGE.exposure;
-  const pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment(), environment = pmrem.fromScene(room, .04).texture;
-  pmrem.dispose(); room.dispose?.();
-  scene.environment = environment; scene.environmentIntensity = STAGE.environment;
+  let environment: THREE.Texture | null = null;
+  if (full || !softwareRenderer(renderer) || new URLSearchParams(location.search).get('stage') === 'full') {
+    const pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment(); environment = pmrem.fromScene(room, .04).texture;
+    pmrem.dispose(); room.dispose?.(); scene.environment = environment; scene.environmentIntensity = STAGE.environment;
+  }
   const { hemi, key, fill } = STAGE, lights = [new THREE.HemisphereLight(hemi.sky, hemi.ground, hemi.intensity), new THREE.DirectionalLight(key.color, key.intensity), new THREE.DirectionalLight(fill.color, fill.intensity)];
   lights[1].position.set(key.position[0], key.position[1], key.position[2]); lights[2].position.set(fill.position[0], fill.position[1], fill.position[2]);
   scene.add(...lights);
-  return () => { environment.dispose(); scene.environment = null; scene.remove(...lights); lights.forEach(light => light.dispose()); };
+  return () => { environment?.dispose(); scene.environment = null; scene.remove(...lights); lights.forEach(light => light.dispose()); };
 }
 /* A soft disc under the model's footprint: one draw call, no shadow map. Not part of the model, so selection ignores it. */
 export function contactShadow(bounds: THREE.Box3) {
