@@ -93,19 +93,29 @@
     if (lengthUnit === 'm') return format(feet * 0.3048,digits) + ' m';
     return (feet < 0 ? '−' : '') + window.AVLength.showLength(Math.abs(feet) * 0.3048,'ftin');
   }
-  function writeLength(field, feet) {
-    const displayed = window.AVLength.showLength(feet * 0.3048,lengthUnit);
+  const unitFor = field => state[field.dataset.distanceUnit] || lengthUnit;
+  const isLength = field => field.hasAttribute('data-length-ft') || field.hasAttribute('data-distance-unit');
+  function writeLength(field, value) {
+    const unit = unitFor(field);
+    const displayed = field.dataset.distanceUnit ? window.AVLength.displayDistance(value,unit)
+      : window.AVLength.showLength(value * 0.3048,unit);
     field.value = displayed;
     field.dataset.lastDisplay = displayed;
-    field.dataset.lastFeet = String(feet);
+    field.dataset.lastQuantity = String(value);
     field.setCustomValidity('');
   }
-  function readFeet(field) {
-    // Changing display units or validating a different field must keep the original precision.
-    const feet = field.value === field.dataset.lastDisplay
-      ? Number(field.dataset.lastFeet)
-      : Number((window.AVLength.readLength(field.value,lengthUnit) / 0.3048).toFixed(12));
-    return feet >= Number(field.min) && feet <= Number(field.max) ? feet : NaN;
+  function readQuantity(field) {
+    const unit = unitFor(field);
+    const scale = field.dataset.distanceUnit && unit === 'm' ? 1 : 0.3048;
+    const value = field.value === field.dataset.lastDisplay ? Number(field.dataset.lastQuantity)
+      : Number((window.AVLength.readLength(field.value,unit) / scale).toFixed(12));
+    if (field.dataset.distanceUnit) return window.AVLength.validDistance(value,unit,Number(field.max)) ? value : NaN;
+    return value >= Number(field.min) && value <= Number(field.max) ? value : NaN;
+  }
+  function displayJobDistance(field) {
+    field.type = 'text';
+    field.inputMode = unitFor(field) === 'ftin' ? 'text' : 'decimal';
+    writeLength(field,state[field.dataset.key]);
   }
   function applyLengthUnits() {
     for (const selector of unitPickers) selector.value = lengthUnit;
@@ -348,13 +358,13 @@
 
   function inputDefaults(saved = {}) {
     const defaults = { ...DEFAULTS };
-    if (window.AVUnits?.get() !== 'm') return defaults;
+    const unitDefault = window.AVUnits?.get() || 'ftin';
     // Existing field sets sometimes stored only one half of a pair. Retain
     // the historical interpretation whenever either member already exists.
     for (const [unit, distance] of [['delayUnit', 'delayDistance'], ['ledClosestViewerUnit', 'ledClosestViewer']]) {
       if (Object.hasOwn(saved, unit) || Object.hasOwn(saved, distance)) continue;
-      defaults[unit] = 'm';
-      defaults[distance] = Number((DEFAULTS[distance] * 0.3048).toFixed(1));
+      defaults[unit] = unitDefault;
+      if (unitDefault === 'm') defaults[distance] = Number((DEFAULTS[distance] * 0.3048).toFixed(1));
     }
     return defaults;
   }
@@ -637,11 +647,13 @@
 
   function normalizeNumericField(field) {
     const key = field.dataset.key;
-    if (field.hasAttribute('data-length-ft')) {
-      const entered = readFeet(field);
+    if (isLength(field)) {
+      const entered = readQuantity(field);
       const valid = Number.isFinite(entered);
       const previous = Number(state[key]);
-      const value = valid ? entered : Number.isFinite(previous) && previous >= Number(field.min) && previous <= Number(field.max) ? previous : DEFAULTS[key];
+      const previousValid = field.dataset.distanceUnit ? window.AVLength.validDistance(previous,unitFor(field),Number(field.max))
+        : Number.isFinite(previous) && previous >= Number(field.min) && previous <= Number(field.max);
+      const value = valid ? entered : previousValid ? previous : DEFAULTS[key];
       writeLength(field,value);
       field.removeAttribute('aria-invalid');
       associateCorrection(field,!valid);
@@ -752,8 +764,8 @@
     fields.forEach(field => {
       if (field.disabled) return;
       const key = field.dataset.key;
-      if (field.hasAttribute('data-length-ft')) {
-        const feet = readFeet(field);
+      if (isLength(field)) {
+        const feet = readQuantity(field);
         if (Number.isFinite(feet)) state[key] = feet;
         else complete = false;
       } else if (field.dataset.kind === 'url') {
@@ -780,7 +792,8 @@
     fields.forEach(field => {
       const key = field.dataset.key;
       if (state[key] === undefined) return;
-      if (field.hasAttribute('data-length-ft')) writeLength(field,state[key]);
+      if (field.dataset.distanceUnit) displayJobDistance(field);
+      else if (field.hasAttribute('data-length-ft')) writeLength(field,state[key]);
       else field.value = state[key] === null ? '' : String(state[key]);
     });
   }
@@ -833,7 +846,7 @@
         field.removeAttribute('aria-invalid');
         return;
       }
-      if (field.hasAttribute('data-length-ft')) field.setCustomValidity(Number.isFinite(readFeet(field)) ? '' : 'Enter a length within the field limits in the selected units.');
+      if (isLength(field)) field.setCustomValidity(Number.isFinite(readQuantity(field)) ? '' : 'Enter a length within the field limits in the selected units.');
       const bad = !field.validity.valid;
       if (bad) {
         field.setAttribute('aria-invalid', 'true');
@@ -846,6 +859,16 @@
   }
 
   function readFields(event) {
+    const selector = event.target;
+    const distance = document.querySelector('[data-distance-unit="' + selector.dataset.key + '"]');
+    if (distance && state[selector.dataset.key] !== selector.value) {
+      const previous = state[selector.dataset.key], next = selector.value, key = distance.dataset.key;
+      const factor = previous === 'm' ? 1 / 0.3048 : 0.3048;
+      if ((previous === 'm') !== (next === 'm')) state[key] = Number((state[key] * factor).toPrecision(15));
+      state[selector.dataset.key] = next;
+      displayJobDistance(distance);
+      window.AVUnits?.set(next);
+    }
     if (isLedPage && LED_PROFILE_KEYS.includes(event.target.dataset.key)) {
       if (state.ledCatalogId) {
         if (LED_CATALOG_OVERRIDE_KEYS.has(event.target.dataset.key)) {
@@ -914,8 +937,8 @@
     const tempF = numberValue('delayTemp');
     const tempC = (tempF - 32) * 5 / 9;
     const speedMps = 331.3 + (0.606 * tempC);
-    const speedFps = speedMps * 3.28084;
-    const distanceFt = unit === 'm' ? distanceInput * 3.28084 : distanceInput;
+    const speedFps = speedMps / 0.3048;
+    const distanceFt = unit === 'm' ? distanceInput / 0.3048 : distanceInput;
     const delayMs = speedFps > 0 ? distanceFt / speedFps * 1000 : 0;
     const frameRate = numberValue('delayFrameRate');
     const frames = delayMs / 1000 * frameRate;

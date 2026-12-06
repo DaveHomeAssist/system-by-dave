@@ -4,6 +4,14 @@
   if (!api) return;
   const KEY = 'avCalculator.fieldSets.v1';
   const SCHEMA = 'system-by-dave.av-calculator-field-set.v1';
+  const PRECISE = 'system-by-dave.av-calculator-field-set.v2';
+  // Use v1 when older readers can restore the original unit and exact distance.
+  function schemaFor(values) {
+    const legacyLimit = Number(document.querySelector('[data-key="delayDistance"]').max);
+    const tenths = Number((values.delayDistance * 10).toPrecision(15));
+    const compatible = values.delayUnit !== 'ftin' && values.delayDistance <= legacyLimit && Number.isInteger(tenths);
+    return compatible ? SCHEMA : PRECISE;
+  }
   const el = id => document.getElementById(id);
   const dialog = el('fieldSetsDialog');
   const select = el('fieldSetSelect');
@@ -26,7 +34,7 @@
     return added.every(key => !Object.hasOwn(values, key)) ? { ...api.projectionDefaults, ...values } : values;
   }
 
-  function validValues(values) {
+  function validValues(values, schema = SCHEMA) {
     values = currentValues(values);
     if (!values || typeof values !== 'object' || Array.isArray(values) ||
       Object.keys(values).length !== api.keys.length) return false;
@@ -36,6 +44,10 @@
       if (!field) return false;
       const value = values[key];
       if (field.tagName === 'SELECT') return [...field.options].some(option => option.value === String(value));
+      if (field.dataset.distanceUnit) {
+        if (typeof value !== 'number' || !window.AVLength.validDistance(value,values[field.dataset.distanceUnit],Number(field.max))) return false;
+        return schema === PRECISE || schemaFor(values) === SCHEMA;
+      }
       if (field.type === 'number' || field.hasAttribute('data-length-ft')) {
         if (typeof value !== 'number' || !Number.isFinite(value)) return false;
         if (field.min !== '' && value < Number(field.min)) return false;
@@ -56,7 +68,7 @@
     return item && typeof item === 'object' && !Array.isArray(item) &&
       typeof item.id === 'string' && item.id.length > 0 && item.id.length <= 100 &&
       typeof item.name === 'string' && item.name.trim().length > 0 && item.name.length <= 80 &&
-      validValues(item.values);
+      [undefined,SCHEMA,PRECISE].includes(item.schema) && validValues(item.values,item.schema);
   }
 
   function readSaved() {
@@ -115,7 +127,7 @@
       const name = document.createElement('dt');
       name.textContent = label?.textContent?.trim() || key;
       const value = document.createElement('dd');
-      value.textContent = field.hasAttribute('data-length-ft') ? window.AVLength.showLength(item.values[key] * 0.3048,window.AVUnits.get()) : field.tagName === 'SELECT'
+      value.textContent = field.dataset.distanceUnit ? window.AVLength.displayDistance(item.values[key],item.values[field.dataset.distanceUnit]) : field.hasAttribute('data-length-ft') ? window.AVLength.showLength(item.values[key] * 0.3048,window.AVUnits.get()) : field.tagName === 'SELECT'
         ? [...field.options].find(option => option.value === String(item.values[key]))?.textContent || String(item.values[key])
         : String(item.values[key]);
       list.append(name, value);
@@ -123,7 +135,7 @@
   }
 
   function download(set) {
-    const file = new Blob([JSON.stringify({ schema: SCHEMA, name: set.name, values: set.values }, null, 2)], { type: 'application/json' });
+    const file = new Blob([JSON.stringify({ schema: set.schema || SCHEMA, name: set.name, values: set.values }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
@@ -138,9 +150,10 @@
     const name = el('fieldSetName').value.trim();
     if (!name) { note('Enter a name before saving.', true); return; }
     const values = api.capture();
-    if (!validValues(values)) { note('Current inputs need correction before saving.', true); return; }
+    const schema = schemaFor(values);
+    if (!validValues(values,schema)) { note('Current inputs need correction before saving.', true); return; }
     const id = crypto.randomUUID();
-    if (persist([...sets, { id, name, values }])) {
+    if (persist([...sets, { id, name, values, schema }])) {
       render(id);
       note(`“${name}” saved in this browser.`);
     }
@@ -171,9 +184,9 @@
     if (file.size > 100000) { note('The file is too large for one field set.', true); return; }
     try {
       const parsed = JSON.parse(await file.text());
-      if (!parsed || parsed.schema !== SCHEMA || typeof parsed.name !== 'string' ||
-        !parsed.name.trim() || parsed.name.length > 80 || !validValues(parsed.values)) throw new Error('invalid file');
-      pending = { name: parsed.name.trim(), values: parsed.values };
+      if (!parsed || ![SCHEMA,PRECISE].includes(parsed.schema) || typeof parsed.name !== 'string' ||
+        !parsed.name.trim() || parsed.name.length > 80 || !validValues(parsed.values,parsed.schema)) throw new Error('invalid file');
+      pending = { name: parsed.name.trim(), values: parsed.values, schema: parsed.schema };
       el('fieldSetPreviewText').textContent = `Ready to add “${pending.name}” with ${api.keys.length} inputs. Current values will stay as they are.`;
       showPreview(pending);
       el('fieldSetPreview').hidden = false;

@@ -101,11 +101,12 @@
         <div class="card-body">
           <div class="field">
             <label for="delayDistance">Distance</label>
-            <input id="delayDistance" data-key="delayDistance" type="number" min="0" max="10000" step="0.1" value="72">
+            <input id="delayDistance" data-key="delayDistance" data-distance-unit="delayUnit" type="number" min="0" max="10000" step="0.1" value="72">
           </div>
           <div class="field">
             <label for="delayUnit">Unit</label>
             <select id="delayUnit" data-key="delayUnit">
+              <option value="ftin">Feet and inches</option>
               <option value="ft">Feet</option>
               <option value="m">Meters</option>
             </select>

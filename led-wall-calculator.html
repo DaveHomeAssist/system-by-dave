@@ -236,7 +236,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   });
 })();
 
-window.AVWorkspaceVersion="v20261206-rig";
+window.AVWorkspaceVersion="v20261206-distances";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -731,11 +731,12 @@ window.AVWorkspaceVersion="v20261206-rig";
             </div>
             <div class="field">
               <label for="ledClosestViewer">Closest Audience Distance</label>
-              <input id="ledClosestViewer" data-key="ledClosestViewer" type="number" min="0" max="100000" step="0.1" value="15" inputmode="decimal">
+              <input id="ledClosestViewer" data-key="ledClosestViewer" data-distance-unit="ledClosestViewerUnit" type="number" min="0" max="100000" step="0.1" value="15" inputmode="decimal">
             </div>
             <div class="field">
               <label for="ledClosestViewerUnit">Distance Unit</label>
               <select id="ledClosestViewerUnit" data-key="ledClosestViewerUnit">
+              <option value="ftin">Feet and inches</option>
                 <option value="ft" selected>Feet</option>
                 <option value="m">Meters</option>
               </select>

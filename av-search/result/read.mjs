@@ -35,7 +35,7 @@ async function show() {
     const inputs = document.querySelector('#inputs');
     for (const [key,value] of Object.entries(shared.values)) {
       const field = model.getElementById(key);
-      const display = field.tagName === 'SELECT' ? [...field.options].find(option => option.value === value).text : value;
+      const display = field.dataset.distanceUnit ? window.AVLength.displayDistance(value, shared.values[field.dataset.distanceUnit]) : field.tagName === 'SELECT' ? [...field.options].find(option => option.value === value).text : value;
       append(inputs,model.querySelector('label[for="'+key+'"]')?.textContent || key,display ?? 'Not entered');
     }
     document.querySelector('h1').textContent = api.panels[id][0];

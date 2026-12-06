@@ -141,7 +141,8 @@ try {
   await page.locator('#fieldSetExport').click();
   const fieldSetFile = await fieldSetExport;
   const exportedSet = JSON.parse(await readFile(await fieldSetFile.path(), 'utf8'));
-  assert.equal(exportedSet.schema, 'system-by-dave.av-calculator-field-set.v1');
+  assert.equal(exportedSet.schema, 'system-by-dave.av-calculator-field-set.v2');
+  assert.equal(exportedSet.values.delayUnit, 'ftin');
   assert.equal(exportedSet.values.delayDistance, 123);
   await page.locator('#fieldSetsClose').click();
   await page.locator('.console-panel #delayDistance').fill('99');

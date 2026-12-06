@@ -20,11 +20,16 @@
     }
     return keys;
   }
-  function parseField(field, raw) {
+  function parseField(field, raw, get) {
     if (!field || typeof raw !== 'string' || raw.length > 32) throw Error('Invalid field');
     if (field.tagName === 'SELECT') {
       if (![...field.options].some(option => option.value === raw)) throw Error('Invalid option');
       return raw;
+    }
+    if (field.dataset.distanceUnit) {
+      const value = Number(raw);
+      if (!/^\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(raw) || !window.AVLength.validDistance(value,get(field.dataset.distanceUnit),Number(field.max))) throw Error('Invalid distance');
+      return value;
     }
     if (field.hasAttribute('data-length-ft')) {
       const feet = Number(raw);
@@ -50,7 +55,7 @@
     const values = {};
     for (const key of keys) {
       if (params.getAll(key).length !== 1) throw Error('Missing or repeated input');
-      values[key] = parseField(doc.getElementById(key),params.get(key));
+      values[key] = parseField(doc.getElementById(key),params.get(key),name => params.get(name));
     }
     return {id,values,unit};
   }
@@ -66,7 +71,7 @@
           if (!field.disabled && (field.getAttribute('aria-invalid') === 'true' || !field.validity.valid)) throw Error('Uncommitted input');
           const value = key === 'ledPowerFactor' && !state.ledPowerFactorEntered ? null : state[key];
           const raw = value == null ? '' : String(value);
-          parseField(field,raw);
+          parseField(field,raw,name => state[name]);
           params.set(key,raw);
         }
         link.href = '/av-search/result/#' + params;

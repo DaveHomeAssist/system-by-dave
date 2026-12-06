@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import { test } from 'node:test';
 import { chromium } from 'playwright';
 import { serveFamilies } from './av-family-probe.mjs';
@@ -111,4 +112,62 @@ test('native metric and fractional lengths keep the exact saved feet through uni
   assert.equal((await saved()).ledTargetWidthFt,initial.ledTargetWidthFt);
   await page.reload();
   assert.equal((await saved()).screenWidth,accepted.screenWidth);
+});
+
+test('delay and audience distance preserve fractional feet through metric display, result links, field sets and reload', async t => {
+  const site = await serveFamilies();
+  t.after(()=>site.close());
+  const browser = await chromium.launch({executablePath:process.env.CHROME_BIN || undefined});
+  t.after(()=>browser.close());
+  const page = await browser.newPage(), recipient = await browser.newPage();
+  for (const [route,key,unit,panel,result] of [
+    ['av-calculator.html','delayDistance','delayUnit','audioCard','delayMs'],
+    ['led-wall-calculator.html','ledClosestViewer','ledClosestViewerUnit','ledWallConfigurator','ledPreviewViewer']
+  ]) {
+    await page.goto(site.base+'/'+route);
+    const select = page.locator('#'+unit), distance = page.locator('#'+key);
+    const choose = value => select.evaluate((el,value)=>{
+      el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
+    },value);
+    await choose('ftin');
+    await distance.evaluate(el=>{
+      el.value="4' 8 3/8\"";el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    const feet = 4+8.375/12;
+    const state = ()=>page.evaluate(()=>JSON.parse(localStorage.getItem('avCalculator.v1')));
+    assert.ok(Math.abs((await state())[key]-feet)<1e-10);
+    const original = await page.locator('#'+result).textContent();
+    await choose('m');
+    assert.ok(Math.abs((await state())[key]-feet*.3048)<1e-10);
+    assert.equal(await page.locator('#'+result).textContent(),original);
+    const link = await page.locator('[data-native-result="'+panel+'"]').getAttribute('href');
+    await recipient.goto(new URL(link,site.base).href);
+    await recipient.locator('#report:visible').waitFor();
+    if (panel === 'ledWallConfigurator') {
+      const warnings = await page.locator('#ledWarnings').textContent();
+      assert.ok(warnings.trim());
+      assert.ok((await recipient.locator('#note').textContent()).includes(warnings));
+    } else assert.ok((await recipient.locator('#results dd').allTextContents()).includes(original));
+    if (unit === 'delayUnit') {
+      await page.getByRole('button',{name:'Field sets',exact:true}).first().click();
+      await page.locator('#fieldSetName').fill('Fractional measurement');
+      await page.locator('#fieldSetSave').click();
+      const downloaded = page.waitForEvent('download');
+      await page.locator('#fieldSetExport').click();
+      const file = await (await downloaded).path();
+      const imported = JSON.parse(await readFile(file,'utf8'));
+      assert.equal(imported.schema,'system-by-dave.av-calculator-field-set.v2');
+      await page.locator('#fieldSetImport').setInputFiles(file);
+      await page.locator('#fieldSetApply').click();
+      await page.locator('#fieldSetsClose').click();
+      const backup = imported.values;
+      await choose('ft');
+      assert.equal(await page.evaluate(data=>window.AvCalculatorFieldSets.restore(data),backup),true);
+      assert.ok(Math.abs((await state()).delayDistance-feet*.3048)<1e-10);
+    }
+    await page.reload();
+    assert.equal(await select.inputValue(),'m');
+    await choose('ftin');
+    assert.equal(await distance.inputValue(),"4' 8 3/8\"");
+  }
 });

@@ -23,5 +23,13 @@
     while (numerator && numerator % 2 === 0) { numerator /= 2; denominator /= 2; }
     return feet + "' " + inches + (numerator ? ' ' + numerator + '/' + denominator : '') + '"';
   }
-  globalThis.AVLength = Object.freeze({readLength,showLength});
+  // The original limits applied to either unit. Preserve the largest supported physical span.
+  function validDistance(value, unit, maxMetres) {
+    return Number.isFinite(value) && value >= 0 && (unit === 'm' ? value : value * FOOT) <= maxMetres + 1e-9;
+  }
+  function displayDistance(value, unit) {
+    if (unit === 'ftin' && Number.isInteger(value)) return String(value);
+    return showLength(unit === 'm' ? value : value * FOOT,unit);
+  }
+  globalThis.AVLength = Object.freeze({readLength,showLength,validDistance,displayDistance});
 })();

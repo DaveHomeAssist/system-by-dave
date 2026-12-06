@@ -16,6 +16,7 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(new URL('av-calculator.html', base).href);
     await page.waitForSelector('html[data-calculator-viewport="ready"]');
+    await (await reveal(page, '#delayUnit')).selectOption('ft');
     await (await reveal(page, '#delayDistance')).fill('90');
     await fieldSets(page);
     await page.locator('#fieldSetName').fill('Ballroom A');
