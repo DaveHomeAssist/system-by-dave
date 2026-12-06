@@ -126,6 +126,7 @@
     "verify:equipment-lab": "node scripts/equipment_lab_release.mjs --check",
     "sync:equipment-lab": "node scripts/equipment_lab_release.mjs",
     "test:equipment-lab-browser": "node scripts/probe_equipment_lab.mjs",
+    "test:equipment-lab-webkit": "node scripts/probe_equipment_lab_webkit.mjs",
     "test:av-routes-browser": "AV_FAMILY_REDIRECTS=1 node scripts/probe_av_routes.mjs",
     "test:av-retained-browser": "node scripts/probe_av_retained.mjs",
     "test:av-families-browser": "node scripts/av-family-probe.mjs",
