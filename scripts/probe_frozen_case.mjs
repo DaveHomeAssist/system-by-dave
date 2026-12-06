@@ -202,9 +202,11 @@ let saved = null;
 async function stageOne() {
   await step('open-console', 'Open the AV by Dave console', async () => {
     await page.goto(`${base}/av/`); await page.locator('.suite-app').first().waitFor(); await pause(900);
-    ensure(await page.locator('.console-panel').count() === 0, 'the console should open on an empty Workspace view');
-    return { url: new URL(page.url()).pathname, savedKeys: Object.keys(await storage()) };
-  }, { detail: 'Expect an empty Workspace view and nothing saved.' });
+    const view = (await page.locator('.console-strip .topic-menu-trigger').innerText()).replace(/\s+/g, ' ').trim();
+    ensure(/Sample show/.test(view), 'a first visit should open the labelled Sample show', { view });
+    ensure(await savedRaw() === null, 'the Sample show should save no Video plan');
+    return { url: new URL(page.url()).pathname, view, savedKeys: Object.keys(await storage()) };
+  }, { detail: 'Expect the labelled Sample show, shown from memory, and nothing saved.' });
 
   await step('dismiss-welcome', 'Dismiss the welcome banner', async () => {
     const dismiss = page.getByRole('button', { name: 'Dismiss', exact: true });

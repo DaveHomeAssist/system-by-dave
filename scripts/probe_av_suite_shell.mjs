@@ -71,8 +71,9 @@ try {
   assert.match(await page.locator('.console-strip .topic-menu-trigger').innerText(), /Sample show/);
   assert.equal(await page.locator('.console-empty').count(), 0, 'a first visit is not an empty grid');
   assert.ok(await page.locator('.console-panel').count() >= 1, 'the sample show has panels');
-  const samplePlan = await storage('sbd.avVideo.v1');
-  assert.match(samplePlan || '', /Sample show/);
+  // The sample plan is shown from memory: a first visit writes no Video plan.
+  assert.match(await page.locator('.console-context').allInnerTexts().then(texts => texts.join(' ')), /[1-9]\d* routes/, 'the sample show panels hold the example plan');
+  assert.equal(await storage('sbd.avVideo.v1'), null, 'the sample show writes no Video plan');
   assert.equal(await page.locator('.sbd-rail__toolbox').getAttribute('aria-current'), 'page', 'Workspace is current on the Rail');
   assert.equal(new URL(await page.locator('.sbd-rail__toolbox').getAttribute('href'), BASE).pathname, '/av/');
   assert.equal(await page.locator('iframe').count(), 0, 'no application iframes on the empty view');
@@ -243,7 +244,7 @@ try {
   assert.equal(stored.version, 1);
   const mixed = stored.views.find(view => view.panels.some(panel => panel.type === 'lighting:fixtures') && view.panels.some(panel => panel.type === 'video:flow'));
   assert.ok(mixed, 'mixed view stored by the shell');
-  assert.equal(await storage('sbd.avVideo.v1'), samplePlan, 'storing a view writes no application document');
+  assert.equal(await storage('sbd.avVideo.v1'), null, 'storing a view writes no application document');
   assert.equal(await storage('sbd.avLighting.v1'), null);
   await page.reload();
   await heading().waitFor();
@@ -280,7 +281,7 @@ try {
   await savePack(page);
   await page.waitForFunction(() => /Saved/.test(document.querySelector('.suite-plan')?.textContent || ''));
   assert.equal(JSON.parse(await storage('sbd.avLighting.v1')).items.length, 1, 'Lighting saved one fixture');
-  assert.equal(await storage('sbd.avVideo.v1'), samplePlan, 'Lighting Save never writes the Video plan');
+  assert.equal(await storage('sbd.avVideo.v1'), null, 'Lighting Save never writes the Video plan');
   assert.equal(await storage('sbd.avAudio.v1'), null);
 
   // Disabled Video modules remain selectable without mutating their flags.

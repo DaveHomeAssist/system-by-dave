@@ -45,8 +45,9 @@ serial numbers, and adds no venue material to this repository.
 
 `scripts/probe_frozen_case.mjs` runs 22 steps in one disposable browser context:
 
-1. Open the console on an empty Workspace, clear the welcome banner, choose AV
-   Video on the Rail. Opening must save nothing.
+1. Open the console on the labelled Sample show (since December 6, 2026; it was
+   an empty Workspace), clear the welcome banner, choose AV Video on the Rail.
+   Opening must save nothing: the sample plan is shown from memory.
 2. Name the plan and the venue. Video lead stays empty.
 3. Add a projection record for each lane: screen, surface, plotted size,
    native raster, projector, lens, position, input and the record's note. Throw

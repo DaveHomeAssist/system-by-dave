@@ -2,7 +2,8 @@
 
 ## December 6, 2026. Sample show on a first console visit
 
-- A browser with no saved workspace opens on a view named Sample show, with signal flow, multiview and the switcher bus, and a video plan titled Sample show. The empty Workspace view stays on the Rail.
+- A browser with no saved workspace opens on a view named Sample show, with signal flow, multiview and the switcher bus, showing an example video plan titled Sample show. The plan is held in memory and never written to the visitor's own AV Video plan; Save keeps it, and leaving the view untouched returns to an empty plan. The empty Workspace view stays on the Rail.
+- The Frozen case's first step now expects the Sample show on a first visit, still with nothing saved.
 - Try a demo stays in the console and opens that sample. The intro hides once a panel is opened or the view changes.
 
 ## December 6, 2026. Site review fixes

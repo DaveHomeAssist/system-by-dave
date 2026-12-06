@@ -20,6 +20,10 @@ export type PackHost = {
   /* Short types of this pack's panels currently on screen, and the mode. */
   panels: () => string[];
   mode: () => "phone" | "tablet" | "desktop";
+  /* True while the shell shows the first-visit Sample show view. A pack may
+     show example data then, held in memory only; nothing is saved unless the
+     operator saves it. */
+  sample?: () => boolean;
 };
 
 export type PackRecovery = {

@@ -95,10 +95,12 @@ try {
       label: document.querySelector('.console-strip .topic-menu-trigger')?.textContent?.replace(/\s+/g, ' ').trim() || '',
       panels: document.querySelectorAll('.console-panel').length,
       plan: localStorage.getItem('sbd.avVideo.v1') || '',
+      context: [...document.querySelectorAll('.console-context')].map(node => node.textContent || '').join(' '),
     }));
     if (!/Sample show/.test(sample.label)) fail(`${tag} first visit is not labelled Sample show (${sample.label})`);
     if (sample.panels < 1) fail(`${tag} first visit has no sample panels`);
-    if (!sample.plan.includes('Sample show')) fail(`${tag} sample plan was not loaded`);
+    if (sample.plan) fail(`${tag} the sample show wrote a Video plan`);
+    if (!/[1-9]\d* routes/.test(sample.context)) fail(`${tag} the sample panels do not show the example plan (${sample.context})`);
     if (errors.length) fail(`${tag} errors: ${errors.join(' | ')}`);
 
     // Keyboard dismiss: focus goes to the workspace, choice survives a reload.

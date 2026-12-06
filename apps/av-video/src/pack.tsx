@@ -160,6 +160,29 @@ export function useVideoPack(host: PackHost): Pack {
   useEffect(() => {
     if (selected && !doc.routes.some(r => r.id === selected)) setSelected(doc.routes[0]?.id || "");
   }, [doc, selected]);
+  /* First-visit Sample show (docs/av-suite-shell.md). While the shell shows that
+     view and this browser has no saved plan, the panels show an example plan held
+     in memory only: nothing is written, and Save is what keeps it as the
+     operator's plan. Leaving the view with the example untouched returns to an
+     empty plan, so the operator's own plan never starts from the sample. */
+  const sampleShown = useRef<string | null>(null);
+  useEffect(() => {
+    const on = host.sample?.() ?? false;
+    if (on && sampleShown.current === null) {
+      if (baseline.current !== null || initial.error || dirty || draftOffer || doc.routes.length || doc.graphDevices.length) return;
+      const example: VideoDocument = { ...sampleDocument(), title: "Sample show" };
+      const raw = JSON.stringify(example);
+      sampleShown.current = raw;
+      setHistory(createHistory(example)); setSavedSnapshot(raw); setSelected(example.routes[0]?.id || "");
+      notify("Sample show: an example plan, not saved. Save keeps it as your plan.");
+    } else if (!on && sampleShown.current !== null) {
+      if (baseline.current === null && JSON.stringify(currentDoc.current) === sampleShown.current) {
+        const blank = emptyDocument();
+        setHistory(createHistory(blank)); setSavedSnapshot(JSON.stringify(blank)); setSelected("");
+      }
+      sampleShown.current = null;
+    }
+  });
   useEffect(() => {
     const requested = new URLSearchParams(location.search).get("view");
     if (requested === "project") { show("project"); return; }

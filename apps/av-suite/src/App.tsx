@@ -7,7 +7,6 @@ import type { Panel, View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
-import { sampleDocument, STORE as VIDEO_STORE } from "../../av-video/src/model";
 import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, SAMPLE_VIEW_ID, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
 
 /* AV Suite shell (docs/av-suite-shell.md): one console. Every application is a
@@ -32,21 +31,12 @@ function firstVisit(): boolean {
   } catch { /* storage blocked: show it; dismissal then lasts for this visit */ }
   return true;
 }
-/* Captured once, before the sample plan is written, so Strict Mode's second
-   render still treats this load as a first visit. */
+/* Captured once, before the first visit writes any saved state, so Strict
+   Mode's second render still treats this load as a first visit. */
 let firstVisitDecision: boolean | undefined;
 function rememberFirstVisit(): boolean {
   if (firstVisitDecision === undefined) firstVisitDecision = firstVisit();
   return firstVisitDecision;
-}
-let sampleSeeded = false;
-function seedSamplePlan() {
-  if (!rememberFirstVisit() || sampleSeeded) return;
-  sampleSeeded = true;
-  try {
-    if (localStorage.getItem(VIDEO_STORE)) return;
-    localStorage.setItem(VIDEO_STORE, JSON.stringify({ ...sampleDocument(), title: "Sample show" }));
-  } catch { /* the Sample show view still opens; its panels stay empty */ }
 }
 const PALETTES = ["light", "dark", "white", "black"] as const;
 type Palette = typeof PALETTES[number];
@@ -79,7 +69,6 @@ function embedHref(href: string) {
 }
 
 export function App() {
-  seedSamplePlan();
   const [showIntro] = useState(rememberFirstVisit);
   const workspace = useRef<ReturnType<typeof useConsoleWorkspace> | null>(null);
   const [status, setStatus] = useState<Status>({ app: "", text: "Pick an application on the Rail, or add any panel to this view.", error: false });
@@ -89,6 +78,7 @@ export function App() {
     resetLayout: () => { workspace.current?.setMax({}); },
     panels: () => (workspace.current?.panels || []).filter(panel => appOf(panel.type) === def.id).map(panel => shortOf(panel.type)),
     mode: () => workspace.current?.mode || "desktop",
+    sample: () => workspace.current?.viewId === SAMPLE_VIEW_ID,
   }])));
   // PACKS is a module constant, so this hook order never changes between renders.
   const packs: Pack[] = PACKS.map(def => def.use(hosts[def.id]));
