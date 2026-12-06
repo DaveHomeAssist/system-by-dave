@@ -6,7 +6,10 @@ import { serveFamilies } from './av-family-probe.mjs';
 const require = createRequire(import.meta.url);
 const { SBD_REGISTRY } = require('../js/sbd-registry.js');
 const axePath = require.resolve('axe-core/axe.min.js');
+const learnRoutes = require('../av-search/catalog.json').map(entry => entry.href).filter(href => href.startsWith('/learn/'));
+const consoleApps = ['video','audio','show-control','show-ops','front-office','shop','infrastructure','lighting','calculator','equipment-lab'];
 const routes = new Set([
+  ...learnRoutes, ...consoleApps.map(id => 'av/?app=' + id),
   ...SBD_REGISTRY.tools.filter(tool => !tool.retired).map(tool => tool.href),
   'av-home/', 'av-search/', 'av-search/result/#panel=splCard&splRef=100&splRefDist=3&splTargetDist=50', 'av/?app=show-ops&start=gig', 'rehearsal-capture/', 'console-guide/', 'console-guide/desks/', 'console-guide/protocols/', 'field-kit/', 'field-kit/viewing/', 'field-kit/network/', 'field-kit/learn/', 'field-kit/power-lighting/', 'field-kit/troubleshooting/', 'field-kit/references/',
 ]);
@@ -26,6 +29,7 @@ try {
         const response = await page.goto(new URL(route, server.base).href, { waitUntil: 'load' });
         assert.ok(response?.ok(), 'Entry must return a successful HTTP response');
         await page.waitForFunction(() => Boolean(document.body?.innerText.trim()));
+        if (route.startsWith('av/?app=')) await page.locator('.console-panel').first().waitFor();
         await page.evaluate(() => document.fonts.ready);
         await page.addScriptTag({ path: axePath });
         const violations = await page.evaluate(async tags => {
@@ -34,9 +38,10 @@ try {
             rule: rule.id, targets: rule.nodes.map(node => node.target),
           }));
         }, tags);
-        if (violations.length) failures.push({ route, width, violations });
+        console.log(JSON.stringify({route, width, height, violations}));
+        if (violations.length) failures.push({ route, width, height, violations });
       } catch (error) {
-        failures.push({ route, width, error: error.message });
+        failures.push({ route, width, height, error: error.message });
       } finally {
         await page.close();
       }

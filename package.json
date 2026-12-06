@@ -79,7 +79,7 @@
     "build:av-video": "vite build --config apps/av-video/vite.config.ts",
     "build:av-suite": "vite build --config apps/av-suite/vite.config.ts",
     "typecheck:av-suite": "tsc -p apps/av-suite/tsconfig.json --noEmit",
-    "test:av-accessibility": "node scripts/probe_av_accessibility.mjs",
+    "test:av-accessibility": "node --test scripts/av_accessibility_journey.test.mjs && node scripts/probe_av_accessibility.mjs",
     "test:av-suite-browser": "node scripts/probe_av_suite_shell.mjs --no-sandbox",
     "probe:av-rail-short": "node scripts/probe_av_rail_short.mjs --no-sandbox",
     "test:frozen-case": "node scripts/probe_frozen_case.mjs",
