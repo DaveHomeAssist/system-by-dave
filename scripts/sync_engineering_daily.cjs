@@ -68,3 +68,5 @@ for(const record of records){
 fs.writeFileSync(path.join(root,'index.html'),html);
 fs.writeFileSync(path.join(root,'release.json'),JSON.stringify({schema:1,sourceSha256:sha(source),publicSha256:sha(html),editions:records.length,files},null,2)+'\n');
 console.log(JSON.stringify({editions:records.length,files:files.length,publicSha256:sha(html)}));
+
+require('./sync_av_search.cjs').writeIndex();

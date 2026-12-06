@@ -199,6 +199,12 @@
     './js/av-theme.js',
     './js/av-theme-mode.js',
     './js/av-show-site.js',
+    './js/av-result-links.mjs',
+    './css/av-result-links.css',
+    './av-search/',
+    './av-search/search.mjs',
+    './av-search/search.css',
+    './av-search/catalog.json',
     './js/av-glossary.mjs',
     './css/av-glossary.css',
     './js/sbd-handoff.js',
@@ -416,6 +422,7 @@
     {id:'kb-connect-ptz',icon:'book',name:'Connect a PTZ camera',href:'learn/cameras-connect-a-ptz/',badge:'ARTICLE',blurb:'Picture, IP control and finding a camera address.',keywords:['ptz','camera','ip address','visca','ndi','discovery','joystick']},
     {id:'kb-unicast-multicast',icon:'book',name:'Unicast vs multicast on a lighting network',href:'learn/lighting-unicast-vs-multicast/',badge:'ARTICLE',blurb:'sACN and Art-Net delivery, IGMP snooping and the querier.',keywords:['sacn','art-net','multicast','unicast','igmp','universe']},
     {id:'kb-guest-laptops',icon:'book',name:'Guest laptops and show-control loops',href:'learn/networks-guest-laptops-and-feedback-loops/',badge:'ARTICLE',blurb:'Plug in an outside laptop without firing cues.',keywords:['osc','guest laptop','feedback loop','show network','qlab','eos','vlan']},
+    {id:'public-search',icon:'search',name:'Search AV by Dave',href:'av-search/',badge:'GUIDE',blurb:'Find tools, field guides, equipment models and Daily lessons.',keywords:['search','find','directory']},
     {id:'desk-specs',icon:'book',name:'Switcher and Audio Desk Specs',href:'console-guide/desks/',badge:'GUIDE',blurb:'Compare physical I/O and processing capacity for audio consoles and video switchers.',keywords:['switcher','audio','roland','atem','allen heath','yamaha','dm7','sq5','desk']},
     {id:'console-spec',icon:'book',name:'Console Spec Guide',href:'console-guide/',badge:'GUIDE',blurb:'~50 lighting desks, free',keywords:['console','spec','desk','lighting','guide']},
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
@@ -521,7 +528,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-glossary',
+    version:'v20261206-search',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

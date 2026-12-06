@@ -3033,7 +3033,10 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   if (window.AVUnits) return;
   const key = 'av.units.v1';
   const valid = value => ['m', 'ft', 'ftin'].includes(value);
-  let temporary = null;
+  // A public result link has its own display units for this visit.
+  const params = new URLSearchParams(window.location?.search || '');
+  const shared = Boolean(document.querySelector('script[data-av-share]') && params.has('calc'));
+  let temporary = shared && valid(params.get('unit')) ? params.get('unit') : null;
   window.AVUnits = Object.freeze({
     get() {
       if (temporary) return temporary;
@@ -3047,6 +3050,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
     },
     set(value) {
       if (!valid(value)) return false;
+      if (shared) { temporary = value; return true; }
       try {
         window.localStorage.setItem(key, value);
         temporary = null;
@@ -3059,7 +3063,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   });
 })();
 
-window.AVWorkspaceVersion="v20261206-glossary";
+window.AVWorkspaceVersion="v20261206-search";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';

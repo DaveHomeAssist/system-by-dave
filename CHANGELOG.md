@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. AV search
+
+The homepage links to a searchable directory of public tools, equipment models, field guides and Daily editions. Search results open the matching page, model or lesson. Thirteen Field Kit calculators can share their numeric and enumerated inputs. Opening a result link preserves the recipient’s saved unit preference.
+
 ## December 6, 2026. Learn
 
 avbydave.com/learn/ is a free library of sourced AV articles: HDMI to SDI conversion, connecting a PTZ camera, unicast and multicast on a lighting network, and guest laptops on a show network. Each article shows its sources and an accuracy log, links the console tools and Field Kit references it explains, and is searchable from the console. The console's Learn group opens it first. Pages are generated from `data/kb/` and gated by `npm run verify:kb` (`docs/kb-contract.md`).

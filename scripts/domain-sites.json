@@ -99,6 +99,7 @@
       "registry": true,
       "pages": [
         "av-home/",
+        "av-search/",
         "av/",
         "av-suite.html",
         "av-workbook.html",

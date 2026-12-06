@@ -1,0 +1,7 @@
+.av-result-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-block:12px}
+.av-result-links>div:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.av-result-links button,.av-result-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;font:inherit;color:inherit}
+.av-result-links button{background:transparent;border:1px solid currentColor;border-radius:5px;cursor:pointer}
+.av-result-links [role=status]{flex-basis:100%}
+.av-result-links [role=status]:empty{display:none}
+@media print{.av-result-links{display:none}}

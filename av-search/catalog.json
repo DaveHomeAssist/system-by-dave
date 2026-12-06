@@ -1,0 +1,950 @@
+[
+  {
+    "title": "Learn",
+    "href": "/learn/",
+    "category": "Guide",
+    "keywords": "Sourced AV explainers and field procedures. learn knowledge base articles how to explainer guide"
+  },
+  {
+    "title": "HDMI to SDI: converters, DAs and monitors",
+    "href": "/learn/video-hdmi-to-sdi-conversion/",
+    "category": "Guide",
+    "keywords": "Pick the right box to convert, distribute or see a signal. hdmi sdi converter scaler distribution amplifier decimator flypack"
+  },
+  {
+    "title": "Connect a PTZ camera",
+    "href": "/learn/cameras-connect-a-ptz/",
+    "category": "Guide",
+    "keywords": "Picture, IP control and finding a camera address. ptz camera ip address visca ndi discovery joystick"
+  },
+  {
+    "title": "Unicast vs multicast on a lighting network",
+    "href": "/learn/lighting-unicast-vs-multicast/",
+    "category": "Guide",
+    "keywords": "sACN and Art-Net delivery, IGMP snooping and the querier. sacn art-net multicast unicast igmp universe"
+  },
+  {
+    "title": "Guest laptops and show-control loops",
+    "href": "/learn/networks-guest-laptops-and-feedback-loops/",
+    "category": "Guide",
+    "keywords": "Plug in an outside laptop without firing cues. osc guest laptop feedback loop show network qlab eos vlan"
+  },
+  {
+    "title": "Switcher and Audio Desk Specs",
+    "href": "/console-guide/desks/",
+    "category": "Guide",
+    "keywords": "Compare physical I/O and processing capacity for audio consoles and video switchers. switcher audio roland atem allen heath yamaha dm7 sq5 desk"
+  },
+  {
+    "title": "Console Spec Guide",
+    "href": "/console-guide/",
+    "category": "Guide",
+    "keywords": "~50 lighting desks, free console spec desk lighting guide"
+  },
+  {
+    "title": "HDR and Chroma",
+    "href": "/field-kit/references/#color",
+    "category": "Guide",
+    "keywords": "Compare primaries, transfer, video range and chroma samples. hdr chroma hlg pq color colour"
+  },
+  {
+    "title": "Audio Levels and Gain",
+    "href": "/field-kit/references/#levels",
+    "category": "Guide",
+    "keywords": "Compare mic, instrument and line levels and convert dBu or dBV. dbu dbv dbfs gain headroom audio"
+  },
+  {
+    "title": "Connector Identification",
+    "href": "/field-kit/references/#connectors",
+    "category": "Guide",
+    "keywords": "Identify six physical connector families in labeled drawings. plug bnc xlr powercon trs 8p8c"
+  },
+  {
+    "title": "Wireless RF Coordination",
+    "href": "/field-kit/references/#rf",
+    "category": "Guide",
+    "keywords": "Practice a three-mic scan and review US and UK regional rules. rf wireless microphone intermodulation antenna"
+  },
+  {
+    "title": "Crew Intercom and IFB",
+    "href": "/field-kit/references/#comms",
+    "category": "Guide",
+    "keywords": "Trace party-line, matrix and presenter cues. comms ifb intercom four-wire two-wire partyline"
+  },
+  {
+    "title": "Rigging Terms",
+    "href": "/field-kit/references/#rigging",
+    "category": "Guide",
+    "keywords": "Read rating terminology and identify questions for a qualified rigger. rigging sling shackle hoist wll"
+  },
+  {
+    "title": "HDMI Handshake Walkthrough",
+    "href": "/field-kit/troubleshooting/#handshake",
+    "category": "Guide",
+    "keywords": "Trace EDID, transport and protected playback in three signal paths. hdcp edid handshake video"
+  },
+  {
+    "title": "Fault-Finding Scenario Packs",
+    "href": "/field-kit/troubleshooting/#game",
+    "category": "Guide",
+    "keywords": "Diagnose six audio, network and LED cases using observed evidence. fault practice audio led network"
+  },
+  {
+    "title": "No Audio or Hum",
+    "href": "/field-kit/troubleshooting/#audio",
+    "category": "Guide",
+    "keywords": "Trace a quiet mic, mute, record bus, gain or noisy audio interconnection. audio hum buzz phantom gain mute"
+  },
+  {
+    "title": "LED Wall Artifact Tree",
+    "href": "/field-kit/troubleshooting/#wall",
+    "category": "Guide",
+    "keywords": "Distinguish camera artifacts from cabinet and data-chain faults. led flicker scan refresh cabinet data chain"
+  },
+  {
+    "title": "Distro and Generator Running Load",
+    "href": "/field-kit/power-lighting/#power",
+    "category": "Guide",
+    "keywords": "Compare single-phase or wye running loads, leg imbalance and generator capacity. distro power generator watts phase amps kva"
+  },
+  {
+    "title": "Lighting Beam and Address Planner",
+    "href": "/field-kit/power-lighting/#beam",
+    "category": "Guide",
+    "keywords": "Estimate spot diameter and assign contiguous DMX fixture ranges. lighting beam throw dmx sacn art-net patch universe"
+  },
+  {
+    "title": "Your First AV Gig",
+    "href": "/field-kit/learn/#first-gig",
+    "category": "Guide",
+    "keywords": "Work a fictional keynote from signal flow through safety. first gig training beginner keynote practice"
+  },
+  {
+    "title": "Crew Role Paths",
+    "href": "/field-kit/learn/#role-paths",
+    "category": "Guide",
+    "keywords": "Practice seven crew roles and export the handoff. a1 a2 v1 camera ld td stagehand roles"
+  },
+  {
+    "title": "CTS Study Cards",
+    "href": "/field-kit/learn/#cts-cards",
+    "category": "Guide",
+    "keywords": "Original scenarios mapped to the four CTS duties. cts avixa study review certification"
+  },
+  {
+    "title": "Network and PoE Budgets",
+    "href": "/field-kit/network/#uplink",
+    "category": "Guide",
+    "keywords": "Count AV streams on one uplink and device allocations on a PoE switch. dante aes67 ndi switch poe power network bandwidth"
+  },
+  {
+    "title": "Fiber Link Budget",
+    "href": "/field-kit/network/#fiber",
+    "category": "Guide",
+    "keywords": "Compare optical transmit and receive levels with plant loss and reserve. fiber fibre optical sfp sensitivity splice connector"
+  },
+  {
+    "title": "AV-over-IP Discovery",
+    "href": "/field-kit/network/#discovery",
+    "category": "Guide",
+    "keywords": "Separate endpoint, discovery, multicast forwarding and clock faults. vlan subnet discovery multicast firewall ptp igmp"
+  },
+  {
+    "title": "Field Notes",
+    "href": "/field-kit/#field-notes",
+    "category": "Guide",
+    "keywords": "Anonymized show-floor fixes with observed outcomes and a reader tip address. incident shutter lighting switch troubleshooting tips"
+  },
+  {
+    "title": "LED Pitch Picker",
+    "href": "/field-kit/viewing/#led-pitch",
+    "category": "Guide",
+    "keywords": "Shortlist cabinet pitches for the audience, budget and camera. led pixel pitch moiré camera viewing distance"
+  },
+  {
+    "title": "Back-row Legibility",
+    "href": "/field-kit/viewing/#back-row",
+    "category": "Guide",
+    "keywords": "Check image height and pixel detail at the farthest seat. screen legibility discas element height back row"
+  },
+  {
+    "title": "Camera Shot Width",
+    "href": "/field-kit/viewing/#camera-width",
+    "category": "Guide",
+    "keywords": "Estimate the horizontal view from active sensor width, lens and distance. camera lens field of view shot size sensor focal length"
+  },
+  {
+    "title": "Three Clocks Demo",
+    "href": "/field-kit/#three-clocks",
+    "category": "Guide",
+    "keywords": "Compare video phase, frame addresses and audio sample timing. genlock black burst tri-level timecode ltc word clock sample clock"
+  },
+  {
+    "title": "Timecode Calculator",
+    "href": "/field-kit/#timecode-math",
+    "category": "Guide",
+    "keywords": "Add or subtract frames and read elapsed milliseconds. timecode frame count drop-frame smpte duration milliseconds"
+  },
+  {
+    "title": "Frame Rate Field Card",
+    "href": "/field-kit/#frame-rates",
+    "category": "Guide",
+    "keywords": "Read fractional rates, drop-frame addresses and pulldown. pulldown interlaced progressive drop-frame cadence"
+  },
+  {
+    "title": "Connector Capability Sheet",
+    "href": "/field-kit/#connector-capabilities",
+    "category": "Guide",
+    "keywords": "Check the port, cable, adapter and negotiated video mode. hdmi displayport usb-c thunderbolt cable adapter"
+  },
+  {
+    "title": "Video Bandwidth Fit",
+    "href": "/field-kit/#bandwidth-fit",
+    "category": "Guide",
+    "keywords": "Compare picture data and wire rate with the available link. transport hdmi sdi ethernet ndi 2110 bandwidth"
+  },
+  {
+    "title": "HDMI Extender Check",
+    "href": "/field-kit/#extender-check",
+    "category": "Guide",
+    "keywords": "Trace a missing picture from source to display. hdbaset hdmi loop-out edid extender"
+  },
+  {
+    "title": "SDI Cable Reach",
+    "href": "/field-kit/#sdi-reach",
+    "category": "Guide",
+    "keywords": "Manufacturer distances by cable and SDI rate. sdi coax bnc belden distance bandwidth"
+  },
+  {
+    "title": "Sync & Signal Field Kit",
+    "href": "/field-kit/",
+    "category": "Guide",
+    "keywords": "The sync and signal reference edid hdcp sync genlock field kit signal"
+  },
+  {
+    "title": "Equipment Lab",
+    "href": "/equipment-lab/",
+    "category": "Tool",
+    "keywords": "Shared equipment library, native model inspection, practice and source references. Reference"
+  },
+  {
+    "title": "AV Video",
+    "href": "/av-video/",
+    "category": "Tool",
+    "keywords": "Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules. Video"
+  },
+  {
+    "title": "Audio",
+    "href": "/av-audio/",
+    "category": "Tool",
+    "keywords": "Inputs, patch, line checks and speaker zones in one saved Audio plan. Audio"
+  },
+  {
+    "title": "Show Control",
+    "href": "/show-control/",
+    "category": "Tool",
+    "keywords": "Configurable calling, rundown, notes and log panels; CueForge remains the executable show-control product. Show Flow"
+  },
+  {
+    "title": "Show Ops",
+    "href": "/show-ops/",
+    "category": "Tool",
+    "keywords": "Room readiness, crew calls, tasks and show handoff in one saved workspace. Rooms"
+  },
+  {
+    "title": "Front Office",
+    "href": "/front-office/",
+    "category": "Tool",
+    "keywords": "Working client, venue, job and advance panels with explicit Save and an independent local document. Client"
+  },
+  {
+    "title": "The Shop",
+    "href": "/the-shop/",
+    "category": "Tool",
+    "keywords": "Configurable worklist, item inspector, plan/import and backup panels with source-preserving copies. Logistics"
+  },
+  {
+    "title": "Infrastructure",
+    "href": "/infrastructure/",
+    "category": "Tool",
+    "keywords": "Working power, network, cable and issue panels with compatible imports and explicit Save. Power"
+  },
+  {
+    "title": "Lighting",
+    "href": "/av-lighting/",
+    "category": "Tool",
+    "keywords": "Working fixture, patch, focus and import panels; PlotForge remains the full lighting-plot product. Lighting"
+  },
+  {
+    "title": "Teleprompter",
+    "href": "/teleprompter.html",
+    "category": "Tool",
+    "keywords": "Script reader with formatting, saved scripts, cues, remote mode, rundown, and a compact read view. Show Flow"
+  },
+  {
+    "title": "Show Timer",
+    "href": "/show-timer.html",
+    "category": "Tool",
+    "keywords": "Countdown, count up, clock mode, stage view, warning states, and keyboard control. Show Flow"
+  },
+  {
+    "title": "Cue Sheet",
+    "href": "/cue-sheet.html",
+    "category": "Tool",
+    "keywords": "Browser based rundown control with preview, lightweight layered playback, monitor output, capture inputs, print, JSON, and CSV. Show Flow"
+  },
+  {
+    "title": "PixelForge",
+    "href": "/pixelforge/",
+    "category": "Tool",
+    "keywords": "Raster, vector, text, and image-editing workspace for show graphics, signage fixes, simple overlays, and PNG export. Graphics"
+  },
+  {
+    "title": "Throwline",
+    "href": "/ProjectorThrow/",
+    "category": "Tool",
+    "keywords": "Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff. Video"
+  },
+  {
+    "title": "StagePlotter",
+    "href": "/stage-plot.html",
+    "category": "Tool",
+    "keywords": "Offline-capable room layout sketcher with illustrated stages, screens, cameras, speakers, mics, furniture, power, people, and cable paths. Planning"
+  },
+  {
+    "title": "Gear Reference",
+    "href": "/gear-reference.html",
+    "category": "Tool",
+    "keywords": "Offline per-device field sheets with specifications, schematics, procedures, consumables, intake checks, and source confidence. Logistics"
+  },
+  {
+    "title": "AV Calculator",
+    "href": "/av-calculator.html",
+    "category": "Tool",
+    "keywords": "Working calculation and summary panels with named field sets and configurable views. Utility"
+  },
+  {
+    "title": "LED Wall Calculator",
+    "href": "/led-wall-calculator.html",
+    "category": "Tool",
+    "keywords": "Cabinet-aware wall geometry, native raster, content fit, processor port, viewing, and power planning. Utility"
+  },
+  {
+    "title": "OnTrack",
+    "href": "/ontrack.html",
+    "category": "Tool",
+    "keywords": "DJ set intelligence — rekordbox library import, planned vs played sets, tags, and per-track debrief notes. Music"
+  },
+  {
+    "title": "AV by Dave | Live event video, projection and show tools",
+    "href": "/",
+    "category": "Page",
+    "keywords": "Live video engineering, projection and show control in the Philadelphia region. Explore AV by Dave’s production tools and interactive lessons."
+  },
+  {
+    "title": "AV by Dave",
+    "href": "/av/",
+    "category": "Page",
+    "keywords": "One console for live-show crews: video, audio, show control, show ops, front office, the shop, infrastructure, lighting and the specialist tools as resizable panels. Opens on an empty workspace; call up any panel."
+  },
+  {
+    "title": "Throwline Stage 3D · Spatial workspace",
+    "href": "/ProjectorThrow/Stage3D.html",
+    "category": "Page",
+    "keywords": "Throwline Stage 3D is an offline-capable spatial workspace for projector placement, throw geometry, field verification, room planning, and model export."
+  },
+  {
+    "title": "Viewing and camera calculators",
+    "href": "/field-kit/viewing/",
+    "category": "Page",
+    "keywords": "Size content for the back row, select LED pitch for the nearest viewer, and calculate camera coverage from an active sensor width and lens."
+  },
+  {
+    "title": "Network, PoE and fiber checks",
+    "href": "/field-kit/network/",
+    "category": "Page",
+    "keywords": "Budget AV traffic, PoE allocations and an optical path, then isolate media discovery and timing faults."
+  },
+  {
+    "title": "Live AV practice",
+    "href": "/field-kit/learn/",
+    "category": "Page",
+    "keywords": "Rehearse a first AV gig, follow seven crew role paths and study original CTS practice cards."
+  },
+  {
+    "title": "Power and lighting planners",
+    "href": "/field-kit/power-lighting/",
+    "category": "Page",
+    "keywords": "Plan running loads, compare generator capacity, estimate beam diameter and count lighting addresses."
+  },
+  {
+    "title": "Troubleshooting practice",
+    "href": "/field-kit/troubleshooting/",
+    "category": "Page",
+    "keywords": "Follow display handshakes, diagnose audio and LED symptoms and test a diagnosis using simulated observations."
+  },
+  {
+    "title": "AV field references",
+    "href": "/field-kit/references/",
+    "category": "Page",
+    "keywords": "Look up HDR and chroma, audio level references, wireless coordination, crew intercom and rated rigging terms."
+  },
+  {
+    "title": "Rehearsal Capture",
+    "href": "/rehearsal-capture/",
+    "category": "Page",
+    "keywords": "Step through a rehearsal capture cue by cue: photos, MIDI firings and observations, with review marks and notes kept in this browser."
+  },
+  {
+    "title": "Video Engineering Daily",
+    "href": "/blog/",
+    "category": "Page",
+    "keywords": "blog calendar lessons Signal Lab"
+  },
+  {
+    "title": "Quad Link timing is a spread",
+    "href": "/blog/#view=reader&edition=45&section=fact&month=2026-12",
+    "category": "Daily",
+    "keywords": "Synchronization Edition 45 2026-12-06"
+  },
+  {
+    "title": "60p to 59.94p skips a frame",
+    "href": "/blog/#view=reader&edition=44&section=fact&month=2026-12",
+    "category": "Daily",
+    "keywords": "Bandwidth Edition 44 2026-12-04"
+  },
+  {
+    "title": "59.94p to 60p repeats a frame",
+    "href": "/blog/#view=reader&edition=43&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Bandwidth Edition 43 2026-11-29"
+  },
+  {
+    "title": "Four SDI inputs must agree",
+    "href": "/blog/#view=reader&edition=42&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Transport Edition 42 2026-11-28"
+  },
+  {
+    "title": "SDI checkfield stress test",
+    "href": "/blog/#view=reader&edition=40&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Troubleshooting Edition 40 2026-11-27"
+  },
+  {
+    "title": "SDI Auto can choose Level A",
+    "href": "/blog/#view=reader&edition=41&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Transport Edition 41 2026-11-26"
+  },
+  {
+    "title": "When audio delay follows video",
+    "href": "/blog/#view=reader&edition=39&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Synchronization Edition 39 2026-11-15"
+  },
+  {
+    "title": "SDI CRC error counts",
+    "href": "/blog/#view=reader&edition=38&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Troubleshooting Edition 38 2026-11-14"
+  },
+  {
+    "title": "RTP repair before playout",
+    "href": "/blog/#view=reader&edition=37&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Video over IP Edition 37 2026-11-13"
+  },
+  {
+    "title": "Combined lens shift limits",
+    "href": "/blog/#view=reader&edition=36&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Projection Edition 36 2026-11-12"
+  },
+  {
+    "title": "Shutter angle and exposure",
+    "href": "/blog/#view=reader&edition=35&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Cameras Edition 35 2026-11-11"
+  },
+  {
+    "title": "HDR graphics white",
+    "href": "/blog/#view=reader&edition=34&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Color Edition 34 2026-11-10"
+  },
+  {
+    "title": "JPEG XS line latency",
+    "href": "/blog/#view=reader&edition=33&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Compression Edition 33 2026-11-09"
+  },
+  {
+    "title": "DisplayPort MST shared capacity",
+    "href": "/blog/#view=reader&edition=32&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Transport Edition 32 2026-11-08"
+  },
+  {
+    "title": "Return loss and reflections",
+    "href": "/blog/#view=reader&edition=31&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Troubleshooting Edition 31 2026-11-07"
+  },
+  {
+    "title": "ST 2110 essence routing",
+    "href": "/blog/#view=reader&edition=30&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "IP & Fiber Edition 30 2026-11-06"
+  },
+  {
+    "title": "Rolling shutter row timing",
+    "href": "/blog/#view=reader&edition=29&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Cameras Edition 29 2026-11-05"
+  },
+  {
+    "title": "Processing depth and input depth",
+    "href": "/blog/#view=reader&edition=28&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Color & HDR Edition 28 2026-11-04"
+  },
+  {
+    "title": "Quad link image mapping",
+    "href": "/blog/#view=reader&edition=27&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Transport Edition 27 2026-11-03"
+  },
+  {
+    "title": "Active HDMI cable direction",
+    "href": "/blog/#view=reader&edition=26&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Troubleshooting Edition 26 2026-11-02"
+  },
+  {
+    "title": "LED refresh and shutter exposure",
+    "href": "/blog/#view=reader&edition=25&section=fact&month=2026-11",
+    "category": "Daily",
+    "keywords": "Displays Edition 25 2026-11-01"
+  },
+  {
+    "title": "B frame reordering",
+    "href": "/blog/#view=reader&edition=24&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Bandwidth Edition 24 2026-10-31"
+  },
+  {
+    "title": "Frame rate conversion families",
+    "href": "/blog/#view=reader&edition=23&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Cameras Edition 23 2026-10-30"
+  },
+  {
+    "title": "Fiber mode and wavelength",
+    "href": "/blog/#view=reader&edition=22&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "IP & fiber Edition 22 2026-10-29"
+  },
+  {
+    "title": "Timecode versus genlock",
+    "href": "/blog/#view=reader&edition=21&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Sync Edition 21 2026-10-28"
+  },
+  {
+    "title": "Chroma sampling and fine text",
+    "href": "/blog/#view=reader&edition=20&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Color & HDR Edition 20 2026-10-27"
+  },
+  {
+    "title": "SDI reclocking rate coverage",
+    "href": "/blog/#view=reader&edition=19&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Troubleshooting Edition 19 2026-10-26"
+  },
+  {
+    "title": "NDI discovery and media paths",
+    "href": "/blog/#view=reader&edition=18&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "IP & fiber Edition 18 2026-10-25"
+  },
+  {
+    "title": "Projection throw ratio",
+    "href": "/blog/#view=reader&edition=17&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Displays Edition 17 2026-10-24"
+  },
+  {
+    "title": "Drop-frame timecode numbering",
+    "href": "/blog/#view=reader&edition=16&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Sync Edition 16 2026-10-23"
+  },
+  {
+    "title": "Optical link power budget",
+    "href": "/blog/#view=reader&edition=15&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "IP & fiber Edition 15 2026-10-22"
+  },
+  {
+    "title": "Progressive segmented frame transport",
+    "href": "/blog/#view=reader&edition=14&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Cameras Edition 14 2026-10-21"
+  },
+  {
+    "title": "BT.709 signal ranges",
+    "href": "/blog/#view=reader&edition=13&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Color & HDR Edition 13 2026-10-20"
+  },
+  {
+    "title": "10-bit 4:2:2 data rate",
+    "href": "/blog/#view=reader&edition=12&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Bandwidth Edition 12 2026-10-19"
+  },
+  {
+    "title": "12G-SDI interface and image mapping",
+    "href": "/blog/#view=reader&edition=11&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Transport Edition 11 2026-10-18"
+  },
+  {
+    "title": "SDI equalizer reach",
+    "href": "/blog/#view=reader&edition=10&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Troubleshooting Edition 10 2026-10-17"
+  },
+  {
+    "title": "Frame synchronizer latency",
+    "href": "/blog/#view=reader&edition=9&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Cameras Edition 9 2026-10-16"
+  },
+  {
+    "title": "EDID changes and source detection",
+    "href": "/blog/#view=reader&edition=8&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Displays Edition 8 2026-10-15"
+  },
+  {
+    "title": "ST 2022-7 packet redundancy",
+    "href": "/blog/#view=reader&edition=7&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "IP & fiber Edition 7 2026-10-14"
+  },
+  {
+    "title": "3G-SDI mapping levels",
+    "href": "/blog/#view=reader&edition=6&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Transport Edition 6 2026-10-14"
+  },
+  {
+    "title": "HDMI cable and device capabilities",
+    "href": "/blog/#view=reader&edition=5&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Transport Edition 5 2026-10-13"
+  },
+  {
+    "title": "PQ and HLG transfer functions",
+    "href": "/blog/#view=reader&edition=4&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Color & HDR Edition 4 2026-10-12"
+  },
+  {
+    "title": "RTP timestamps at 59.94 fps",
+    "href": "/blog/#view=reader&edition=3&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Bandwidth Edition 3 2026-10-11"
+  },
+  {
+    "title": "HDCP status indicators",
+    "href": "/blog/#view=reader&edition=2&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Displays Edition 2 2026-10-10"
+  },
+  {
+    "title": "PTP timing in SMPTE ST 2110",
+    "href": "/blog/#view=reader&edition=1&section=fact&month=2026-10",
+    "category": "Daily",
+    "keywords": "Sync Edition 1 2026-10-09"
+  },
+  {
+    "title": "Electro-Voice S-181 (modified, Bauder plate)",
+    "href": "/equipment-lab/?equipment=N01",
+    "category": "Equipment",
+    "keywords": "N01 Subwoofer; modified owned-unit study"
+  },
+  {
+    "title": "Electro-Voice ZLX-15BT (first generation)",
+    "href": "/equipment-lab/?equipment=N02",
+    "category": "Equipment",
+    "keywords": "N02 Powered loudspeaker study"
+  },
+  {
+    "title": "QSC GX7",
+    "href": "/equipment-lab/?equipment=N03",
+    "category": "Equipment",
+    "keywords": "N03 Two-channel amplifier study"
+  },
+  {
+    "title": "QSC GX5",
+    "href": "/equipment-lab/?equipment=N04",
+    "category": "Equipment",
+    "keywords": "N04 Two-channel amplifier study"
+  },
+  {
+    "title": "Pioneer DJ CDJ-3000",
+    "href": "/equipment-lab/?equipment=N05",
+    "category": "Equipment",
+    "keywords": "N05 DJ media player study"
+  },
+  {
+    "title": "Pioneer DJ DJM-A9",
+    "href": "/equipment-lab/?equipment=N06",
+    "category": "Equipment",
+    "keywords": "N06 DJ mixer study and local control practice"
+  },
+  {
+    "title": "Pioneer DJ XDJ-XZ",
+    "href": "/equipment-lab/?equipment=N07",
+    "category": "Equipment",
+    "keywords": "N07 DJ system study"
+  },
+  {
+    "title": "Denon DJ PRIME 4 (original)",
+    "href": "/equipment-lab/?equipment=N08",
+    "category": "Equipment",
+    "keywords": "N08 DJ system study"
+  },
+  {
+    "title": "Cerwin-Vega CVA-118 (CVA-118X)",
+    "href": "/equipment-lab/?equipment=N09",
+    "category": "Equipment",
+    "keywords": "N09 Powered subwoofer study"
+  },
+  {
+    "title": "Electro-Voice EKX-15SP",
+    "href": "/equipment-lab/?equipment=N10",
+    "category": "Equipment",
+    "keywords": "N10 Powered subwoofer study"
+  },
+  {
+    "title": "Chauvet DJ J-Six",
+    "href": "/equipment-lab/?equipment=N11",
+    "category": "Equipment",
+    "keywords": "N11 Lighting effect study"
+  },
+  {
+    "title": "ADJ Vertigo Tri LED",
+    "href": "/equipment-lab/?equipment=N12",
+    "category": "Equipment",
+    "keywords": "N12 Lighting effect study"
+  },
+  {
+    "title": "Chauvet DJ Hurricane Haze 1DX",
+    "href": "/equipment-lab/?equipment=N13",
+    "category": "Equipment",
+    "keywords": "N13 Haze machine study"
+  },
+  {
+    "title": "X-Laser LaserCube 2W (LC-1000)",
+    "href": "/equipment-lab/?equipment=N14",
+    "category": "Equipment",
+    "keywords": "N14 Laser effect study"
+  },
+  {
+    "title": "Godox TL60",
+    "href": "/equipment-lab/?equipment=N15",
+    "category": "Equipment",
+    "keywords": "N15 Tube light study"
+  },
+  {
+    "title": "Shure SM58",
+    "href": "/equipment-lab/?equipment=N16",
+    "category": "Equipment",
+    "keywords": "N16 Handheld microphone study"
+  },
+  {
+    "title": "Blackmagic ATEM Television Studio HD8 ISO",
+    "href": "/equipment-lab/?equipment=F01",
+    "category": "Equipment",
+    "keywords": "F01 Video switcher study and local simulation"
+  },
+  {
+    "title": "Blackmagic ATEM Camera Control Panel",
+    "href": "/equipment-lab/?equipment=F02",
+    "category": "Equipment",
+    "keywords": "F02 Four-channel camera shading panel study"
+  },
+  {
+    "title": "BirdDog P240",
+    "href": "/equipment-lab/?equipment=F03",
+    "category": "Equipment",
+    "keywords": "F03 PTZ camera study and local pose practice"
+  },
+  {
+    "title": "PTZOptics SuperJoy G1",
+    "href": "/equipment-lab/?equipment=F04",
+    "category": "Equipment",
+    "keywords": "F04 PTZ controller study"
+  },
+  {
+    "title": "Blackmagic URSA Broadcast G2 body",
+    "href": "/equipment-lab/?equipment=R01",
+    "category": "Equipment",
+    "keywords": "R01 Camera body in the composite rig"
+  },
+  {
+    "title": "Fujinon LA16x8BRM-XB1A",
+    "href": "/equipment-lab/?equipment=R02",
+    "category": "Equipment",
+    "keywords": "R02 Broadcast lens in the composite rig"
+  },
+  {
+    "title": "Blackmagic URSA Studio Viewfinder G2, 7-inch",
+    "href": "/equipment-lab/?equipment=R03",
+    "category": "Equipment",
+    "keywords": "R03 Mounted viewfinder"
+  },
+  {
+    "title": "Blackmagic Camera Fiber Converter",
+    "href": "/equipment-lab/?equipment=R04",
+    "category": "Equipment",
+    "keywords": "R04 Camera-mounted fiber interface"
+  },
+  {
+    "title": "Blackmagic Studio Fiber Converter",
+    "href": "/equipment-lab/?equipment=R05",
+    "category": "Equipment",
+    "keywords": "R05 Separate studio-side converter assembly"
+  },
+  {
+    "title": "Vinten-style pan-and-tilt head",
+    "href": "/equipment-lab/?equipment=R06",
+    "category": "Equipment",
+    "keywords": "R06 Camera support head"
+  },
+  {
+    "title": "Vinten-style tripod legs and bowl",
+    "href": "/equipment-lab/?equipment=R07",
+    "category": "Equipment",
+    "keywords": "R07 Camera support"
+  },
+  {
+    "title": "Fujinon FMM-X1 manual focus module",
+    "href": "/equipment-lab/?equipment=R08",
+    "category": "Equipment",
+    "keywords": "R08 Lens-mounted accessory model"
+  },
+  {
+    "title": "Handle-mounted zoom demand",
+    "href": "/equipment-lab/?equipment=R09",
+    "category": "Equipment",
+    "keywords": "R09 Generic control accessory"
+  },
+  {
+    "title": "Twist-focus grip, mounting clamp and mechanical cable",
+    "href": "/equipment-lab/?equipment=R10",
+    "category": "Equipment",
+    "keywords": "R10 Generic control accessory assembly"
+  },
+  {
+    "title": "Twin pan bars and clamps",
+    "href": "/equipment-lab/?equipment=R11",
+    "category": "Equipment",
+    "keywords": "R11 Support accessory assembly"
+  },
+  {
+    "title": "Camera plate and mounting assembly",
+    "href": "/equipment-lab/?equipment=R12",
+    "category": "Equipment",
+    "keywords": "R12 Support accessory assembly"
+  },
+  {
+    "title": "Ground-level spreader",
+    "href": "/equipment-lab/?equipment=R13",
+    "category": "Equipment",
+    "keywords": "R13 Support accessory model"
+  },
+  {
+    "title": "ETC Ion (original/classic)",
+    "href": "/equipment-lab/?equipment=I01",
+    "category": "Equipment",
+    "keywords": "I01 Lighting console study"
+  },
+  {
+    "title": "ETC Universal 2×20 fader wing",
+    "href": "/equipment-lab/?equipment=I02",
+    "category": "Equipment",
+    "keywords": "I02 Lighting console expansion and local fader practice"
+  },
+  {
+    "title": "ETC SmartFade 1248",
+    "href": "/equipment-lab/?equipment=I03",
+    "category": "Equipment",
+    "keywords": "I03 Lighting console study"
+  },
+  {
+    "title": "Fujinon DigiPower 66 / XA66x9.3BESM family",
+    "href": "/equipment-lab/?equipment=C01",
+    "category": "Equipment",
+    "keywords": "C01 Box lens; principal model"
+  },
+  {
+    "title": "Cartoni Maxima 30",
+    "href": "/equipment-lab/?equipment=C02",
+    "category": "Equipment",
+    "keywords": "C02 Fluid head; principal model"
+  },
+  {
+    "title": "Generic Panasonic broadcast camera body",
+    "href": "/equipment-lab/?equipment=C03",
+    "category": "Equipment",
+    "keywords": "C03 Context model"
+  },
+  {
+    "title": "Generic studio viewfinder",
+    "href": "/equipment-lab/?equipment=C04",
+    "category": "Equipment",
+    "keywords": "C04 Context model"
+  },
+  {
+    "title": "Generic lens support cradle",
+    "href": "/equipment-lab/?equipment=C05",
+    "category": "Equipment",
+    "keywords": "C05 Support context model"
+  },
+  {
+    "title": "Generic tripod",
+    "href": "/equipment-lab/?equipment=C06",
+    "category": "Equipment",
+    "keywords": "C06 Support context model"
+  },
+  {
+    "title": "Pan bars, rosettes and generic lens demand units",
+    "href": "/equipment-lab/?equipment=C07",
+    "category": "Equipment",
+    "keywords": "C07 Control/support accessory assembly"
+  },
+  {
+    "title": "Barco UDM-4K22",
+    "href": "/equipment-lab/?equipment=P01",
+    "category": "Equipment",
+    "keywords": "P01 Large-venue laser projector; inspection model"
+  },
+  {
+    "title": "Panasonic PT-DW830",
+    "href": "/equipment-lab/?equipment=P02",
+    "category": "Equipment",
+    "keywords": "P02 Large-venue lamp projector; inspection model with lamp and air filter access"
+  },
+  {
+    "title": "Panasonic PT-RZ970",
+    "href": "/equipment-lab/?equipment=P03",
+    "category": "Equipment",
+    "keywords": "P03 Large-venue laser projector; inspection model"
+  }
+]

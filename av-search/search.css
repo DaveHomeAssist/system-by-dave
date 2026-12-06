@@ -1,0 +1,4 @@
+#results{list-style:none;padding:0;display:grid;gap:0}
+#results li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:2px 0;border-bottom:1px solid var(--av-line)}
+#results a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+#results span{font-size:.85rem;color:var(--av-muted)}
