@@ -12,6 +12,14 @@
 - `av-suite.html?entry=toolbox` opens the empty workspace in the console.
 - `avbydave.com/plotforge/`, `/signal-lab/`, `/thanks/` and `/tools.html` forward to the PlotForge handoff, the blog, the Field Kit download page and the AV tools directory.
 
+## December 6, 2026. Equipment Lab on more phones held sideways
+
+- The model inspector puts its picture beside the item list in a narrow, short panel, such as half of a 740 x 360
+  screen in the AV console. The picture there is 184 x 182 px; it was 333 x 96 px.
+- On a short screen from 480 px wide, the Equipment Lab page keeps its view strip on one row and the view tabs scroll.
+  At 568 x 320 the picture is 295 x 124 px; a wrapped strip had left it 74 px.
+- The browser probe checks both layouts. Sizes are emulated; no physical phone or WebKit browser was checked.
+
 ## December 6, 2026. Follow the Picture projection reveal
 
 - The 18-second AV by Dave homepage film pulls back sooner at WST to show the Barco, its beam, and the matte screen. The same Camera 4 picture carries through from the ATEM.

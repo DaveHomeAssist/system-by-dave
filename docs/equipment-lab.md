@@ -328,6 +328,7 @@ screen says little about the room it has.
 | 420 px tall or more | Heading, picture, view buttons, hint, item list, as before. |
 | Under 420 px tall | The hint and the collection line go. The picture keeps a floor of 96 to 120 px. |
 | Under 340 px tall and 360 px wide or more | The picture sits beside the item list at the full height of the panel. |
+| Under 280 px tall and 320 px wide or more | The same, with a narrower list column so the picture stays at least 180 px wide (since 6 December 2026). |
 | Under 480 px wide, and the side column above | The view buttons stay on one scrolling row. |
 
 Whatever still cannot fit scrolls inside the inspector. In the side-by-side
@@ -360,6 +361,52 @@ header, view strip and switcher leave the panel no room, as before. No physical
 phone or WebKit browser was checked.
 
 Rollback: revert the host commit. No data, package or storage changes with it.
+
+### More phones held sideways
+
+Recorded on 6 December 2026. The two sizes above still passed on the live
+site that day, for C02, P01, P02 and P03 (32 of 32 states on build `1bb7d2d`).
+Measuring eleven more phone sizes found two where the picture fell under
+120 px, both fixed in Equipment Lab's own stylesheet with no shared console
+rule and no change of behaviour
+([pull request 695](https://github.com/DaveHomeAssist/system-by-dave/pull/695)):
+
+- **Narrow, short panel (half of a 740 x 360 screen in the AV console).** Each
+  of the console's two panels is 333 px wide there, under the 360 px the
+  side-by-side layout asked for, so the inspector stacked and the picture sat
+  at its 96 px floor. The side-by-side layout now starts at 320 px wide once
+  the panel is under 280 px tall, and the list column narrows (to 140 px at
+  the least) so the picture keeps at least 180 px of width.
+- **Page under about 580 px wide (568 x 320).** The view strip wrapped onto a
+  second row and took 50 px from the panel. On a short screen from 480 px wide
+  the strip now stays on one row and the view tabs scroll in the room the
+  buttons leave.
+
+| Screen | Where | Picture before | Picture now |
+| --- | --- | --- | --- |
+| 740 x 360 | AV console | 333 x 96 | 184 x 182 |
+| 720 x 360 | AV console | not measured | 183 x 182 |
+| 800 x 360 | AV console | 173 x 182 | 184 x 182 |
+| 375 x 667 | AV console | 173 x 330 | 184 x 330 |
+| 568 x 320 | Page | 295 x 74 | 295 x 124 |
+| 480 x 320 | Page | not measured | 230 x 124 |
+
+The probe checks 568 x 360 on the page and 740 x 360 in the console. On the
+previous build both fail: the page's panel body is 508 x 114, and the
+console's picture is 333 x 96. The page check uses 360 px of height so that it
+is about the strip's row and not about the last few pixels at 320 px. Cache
+generation is `v20261206-sideways-phones`.
+
+Limits, all measured in emulated Chromium:
+
+- The page's header, strip, panel bar and switcher take 196 px, so the picture
+  is under 120 px on a screen less than 316 px tall. A 360 px tall phone whose
+  browser keeps a toolbar showing can be there: at 800 x 304 the picture is
+  422 x 108.
+- Inside the console the picture is 325 x 113 at 568 x 320 and 274 x 109 at
+  480 x 320. The shell's bars and status footer leave the panel that much;
+  the inspector cannot give the picture more than its panel has.
+- No physical phone or WebKit browser was checked.
 
 ## Verification record
 
