@@ -18,8 +18,8 @@
     },
     "definition": {
       "name": "ptzoptics.superjoyg1.definition.json",
-      "bytes": 285504,
-      "sha256": "d38a7b52f027387e751c61954e0298000593c2ded9f7c7010b10eeca80de1a66"
+      "bytes": 285481,
+      "sha256": "6a5bbe9a9f58844706acb848c5f0a5a36969fdbdbd8a6999fc0bb7d3ef425766"
     }
   },
   "sourceHashes": {
@@ -64,5 +64,5 @@
     "includeCustomExtensions": false,
     "compression": "none"
   },
-  "qualification": "Not qualified. Approximate inspection geometry from the pinned FMP source; no physical comparison."
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned source; no physical comparison."
 }

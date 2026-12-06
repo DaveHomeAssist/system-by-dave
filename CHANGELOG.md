@@ -1,5 +1,11 @@
 # Changelog
 
+## December 6, 2026. PlotForge landing and FMP labels
+
+- PlotForge at `/plotforge.html` and `/plotforge/` now opens the lighting-plot landing page at plotforge-landing.vercel.app, not the beta app.
+- The homepage film caption no longer sends visitors to the FMP-branded camera simulator. It opens the M/E 1 switcher demo on this site instead.
+- Equipment Lab collection names, roles, viewer links and inspection notes no longer use FMP or venue wording. Catalog and package hashes were rebuilt; the integrity check still passes.
+
 ## December 6, 2026. Site review fixes
 
 - The homepage film and its poster no longer carry the burned-in captions in the corner. The desk film, phone film and poster keep their size and encoding.

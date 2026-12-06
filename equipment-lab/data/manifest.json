@@ -4,8 +4,8 @@
   "catalog": "catalog.json",
   "files": {
     "catalog.json": {
-      "bytes": 45644,
-      "sha256": "e99239f930b8cb0ba6a89c2a3d78eeafcd1a62677523fa5383c64631c32a7ef0"
+      "bytes": 45382,
+      "sha256": "5236f2b952dc5a4d0061c67af4c27fcfc8a7289a63f6c2aad37327c9c64fb4d0"
     },
     "models/barco.udm4k22.inspection/README.md": {
       "bytes": 4207,
@@ -72,16 +72,16 @@
       "sha256": "77ddd7ac81079214b9dd0bf957bc8ad0ece5815062dc8b7b446247d72f8677d1"
     },
     "models/birddog.p240.inspection/birddog.p240.definition.json": {
-      "bytes": 77130,
-      "sha256": "afe3c440d55a38168a6d93371f9b0df82b07e6b733870ab36448b67b5bc2b668"
+      "bytes": 77096,
+      "sha256": "86f3c08746f7e0da1c9b308f17023dfd845bd2c3c561e35cbf47d6213af289c8"
     },
     "models/birddog.p240.inspection/birddog.p240.inspection.glb": {
       "bytes": 525300,
       "sha256": "97b2c56070b5b45b6c9436babf38da9a23bd00324fc101f0730fafeac5f96f25"
     },
     "models/birddog.p240.inspection/birddog.p240.manifest.json": {
-      "bytes": 3642,
-      "sha256": "3c5151e7689f1068701f51768acb3b71d3a738a34871c52be7415e69533ab9ba"
+      "bytes": 3638,
+      "sha256": "878e6595e8ba64cf7d948dae8176367df5dddc9a587a0e21467cdb4e5489a5af"
     },
     "models/birddog.p240.inspection/evidence/front.png": {
       "bytes": 70420,
@@ -116,16 +116,16 @@
       "sha256": "4317f85d730ad52e27e0c57d5c6a7f984ce6765d6fce95dd9068093ce2cd9696"
     },
     "models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.definition.json": {
-      "bytes": 496442,
-      "sha256": "9fea7a33407f2e2c6e26d34f4abcd15f67fb735f8e394cc3238466b3953100c1"
+      "bytes": 496394,
+      "sha256": "abb3fcd9cf4f1d7770c0b6491918987a906e0e516e48ad1ff0416c61e38bbecd"
     },
     "models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.inspection.glb": {
       "bytes": 835560,
       "sha256": "b0dfd79fd3ca9b1e1b8dcf07088153c8b83f49090d56cb227b59f514c7687afa"
     },
     "models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.manifest.json": {
-      "bytes": 3685,
-      "sha256": "782b35bd22730c05372f722b3812dbc9ef8f21ba5205e5542cc4354f0e395dde"
+      "bytes": 3681,
+      "sha256": "f879684cf337486d71ab5bf5359f07dcbbf154d2ec711798138ce0444ac8b367"
     },
     "models/blackmagic.atemcameracontrolpanel.inspection/evidence/front.png": {
       "bytes": 99145,
@@ -160,16 +160,16 @@
       "sha256": "849beabe0aa9c03d27bb919126482ff3ea770228a67c51a7e23b4d270f45e55e"
     },
     "models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.definition.json": {
-      "bytes": 987743,
-      "sha256": "38755e37e559e053b04e8766e9e8bb4ca851025570069f8ea3cca51d0df7eb62"
+      "bytes": 987710,
+      "sha256": "da41b38e39c6a60189d6b0dc53906187915ba97a8f8f18b2b6435dc09011c548"
     },
     "models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.inspection.glb": {
       "bytes": 2961912,
       "sha256": "ac8ac081b3e2dcb112e1e4f3697fadebbfb44e9d1d1d6f3b3c06c333eb2a0dec"
     },
     "models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.manifest.json": {
-      "bytes": 3568,
-      "sha256": "2a9b5f5da30ad71a74c1d0ba577b42eda4abffd823110f1020ecafc12119845d"
+      "bytes": 3564,
+      "sha256": "9332d6c8048327cd4b1dd82ee2845da38ce4bbb362e6ab7de933bab34e292787"
     },
     "models/blackmagic.atemtvshd8iso.inspection/evidence/front.png": {
       "bytes": 89504,
@@ -580,16 +580,16 @@
       "sha256": "90c13899576a927bbe312d838d9f61afed99431cf95748d4096234296d5f3b8a"
     },
     "models/fmp.camerarig.inspection/fmp.camerarig.definition.json": {
-      "bytes": 1244688,
-      "sha256": "106d15190f9b8a340c05778689a9b11c0a470f0d167679d1aedfd07fe6b660bd"
+      "bytes": 1244763,
+      "sha256": "e4b3dc73873e704abac679a42aa19b330321dff8a34b9739e8290ccc532850af"
     },
     "models/fmp.camerarig.inspection/fmp.camerarig.inspection.glb": {
       "bytes": 11634836,
       "sha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     "models/fmp.camerarig.inspection/fmp.camerarig.manifest.json": {
-      "bytes": 3516,
-      "sha256": "fc372fee4047af94986f0d6c704c505635d4a555e271fcefea927eb373241be2"
+      "bytes": 3519,
+      "sha256": "44fa3d852f9c0a4cd83cb7a86565f0529e585226be138ababf271c981f253b49"
     },
     "models/fmp.camerarig.inspection/preview.jpg": {
       "bytes": 13193,
@@ -1040,16 +1040,16 @@
       "sha256": "583c0604b0d0bc10968d8fb5541fe1b23effdcfcfb9a85c5f83eafca6557851c"
     },
     "models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.definition.json": {
-      "bytes": 285504,
-      "sha256": "d38a7b52f027387e751c61954e0298000593c2ded9f7c7010b10eeca80de1a66"
+      "bytes": 285481,
+      "sha256": "6a5bbe9a9f58844706acb848c5f0a5a36969fdbdbd8a6999fc0bb7d3ef425766"
     },
     "models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.inspection.glb": {
       "bytes": 1634580,
       "sha256": "cd2310196794ba5b17997ec243261d91759692a73ad0d855a27c582f8a3898d2"
     },
     "models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.manifest.json": {
-      "bytes": 3778,
-      "sha256": "8b3b1e5635d25590b52e6abb35fb4408e27c5b67916b53a1c100c8e08114c128"
+      "bytes": 3774,
+      "sha256": "328d726e9b34caa40352105cd6622389570f810f075db898a0ddbca8835dda34"
     }
   }
 }

@@ -18,8 +18,8 @@
     },
     "definition": {
       "name": "fmp.camerarig.definition.json",
-      "bytes": 1244688,
-      "sha256": "106d15190f9b8a340c05778689a9b11c0a470f0d167679d1aedfd07fe6b660bd"
+      "bytes": 1244763,
+      "sha256": "e4b3dc73873e704abac679a42aa19b330321dff8a34b9739e8290ccc532850af"
     }
   },
   "sourceHashes": {
@@ -73,5 +73,5 @@
     "includeCustomExtensions": false,
     "compression": "none"
   },
-  "qualification": "Not qualified. Approximate inspection geometry from the pinned FMP rig source; no physical comparison."
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned camera-rig source; no physical comparison."
 }
