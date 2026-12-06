@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Equipment release provenance
+
+The Equipment Lab receipt identifies the original owner manifest and the revision that actually supplied the expanded catalog. Four generated gear sheets now name their neutral producer.
+
 ## December 6, 2026. AV glossary
 
 Tap or focus a term in a Field Kit tool or the Daily reader to see its definition. The Daily selects terms from the current edition, and closing a definition preserves reading position.

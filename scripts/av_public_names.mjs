@@ -30,6 +30,7 @@ export function publicNameProblems(root) {
       const match = viewerIdentifiers.exec(source);
       if (match) problems.push(`${relative}: production identifier "${match[0]}"`);
     }
+    if (/scripts\/build_gear_from_fmp\.js/i.test(source)) problems.push(`${relative}: internal gear generator in published output`);
     const match = venueNames.exec(source);
     if (match) problems.push(`${relative}: venue or employer "${match[0]}"`);
   }

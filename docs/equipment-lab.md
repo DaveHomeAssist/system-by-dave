@@ -5,6 +5,12 @@ The standalone and console libraries open a shared equipment class guide. Its fi
 Decision: Option A approved by Dave on 26 October 2026.
 Contract: ECP-1.0 revision 1.0.
 
+## December 6 package provenance
+
+The deployed 262-file package can be reproduced from [the host manifest](https://github.com/DaveHomeAssist/system-by-dave/blob/5bed2e8a38723142d412f66391d544a92c2dcb9e/equipment-lab/data/manifest.json). Comparison with [the original 100-file owner manifest](https://github.com/DaveHomeAssist/equipment-lab/blob/7c81bb60335e68ff4d767093a34de32919a21601/release/manifest.json) finds 99 identical files, a changed catalog and 162 host additions. The consumer receipt records both revisions and both SHA-256 hashes. The host’s 46 inventory IDs remain the lookup keys. New upstream imports still require an explicit migration before removing a listed file.
+
+Run `npm run verify:equipment-lab` to verify every listed byte and the receipt comparison. For this exact historical host manifest, `node scripts/equipment_lab_release.mjs --reconcile-host-receipt` reproduces the receipt from the checked owner fixture. Native camera-rig package names still need an owner release and compatibility checks.
+
 ## Problem and outcome
 
 The confirmed 43 equipment and accessory entries are spread between Ion,

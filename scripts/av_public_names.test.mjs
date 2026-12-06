@@ -20,3 +20,12 @@ test('staged text and filenames identify their offending asset', t => {
   assert.deepEqual(publicNameProblems(root).map(message => message.split(':')[0]).sort(),
     ['cached.js', 'rehearsal-capture/index.html', 'walnut-street-theatre.png']);
 });
+
+test('a generated gear sheet identifies the public file leaking the old producer name', t => {
+  const root = mkdtempSync(join(tmpdir(), 'av-gear-names-'));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  writeFileSync(join(root,'equipment.json'),JSON.stringify({by:'scripts/build_gear_from_fmp.js'}));
+  assert.deepEqual(publicNameProblems(root),['equipment.json: internal gear generator in published output']);
+  writeFileSync(join(root,'equipment.json'),JSON.stringify({by:'scripts/build_gear_reference.js'}));
+  assert.deepEqual(publicNameProblems(root),[]);
+});

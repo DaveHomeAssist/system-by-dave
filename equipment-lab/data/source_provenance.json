@@ -1,7 +1,18 @@
 {
-  "schema": "equipment.lab.consumer.v1",
-  "repository": "DaveHomeAssist/equipment-lab",
-  "commit": "7c81bb60335e68ff4d767093a34de32919a21601",
+  "schema": "equipment.lab.consumer.v2",
+  "repository": "DaveHomeAssist/system-by-dave",
+  "commit": "5bed2e8a38723142d412f66391d544a92c2dcb9e",
+  "manifestPath": "equipment-lab/data/manifest.json",
   "manifestHash": "ba915bf2fb05f1a4e5499657a12a44b61e9edfe4eae53a88c287bc429881cea2",
-  "files": 262
+  "files": 262,
+  "upstream": {
+    "repository": "DaveHomeAssist/equipment-lab",
+    "commit": "7c81bb60335e68ff4d767093a34de32919a21601",
+    "manifestPath": "release/manifest.json",
+    "manifestHash": "3e5ab3636feec73883fcd908843d228c8ace1ea947a64c8196d43808b41fa541",
+    "files": 100,
+    "identicalFiles": 99,
+    "modifiedFiles": 1,
+    "hostAddedFiles": 162
+  }
 }

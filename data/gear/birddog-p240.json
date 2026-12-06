@@ -12,7 +12,7 @@
   "status": "catalog-derived",
   "updated": "2026-10-01",
   "generated": {
-    "by": "scripts/build_gear_from_fmp.js",
+    "by": "scripts/build_gear_reference.js",
     "revision": "1.0.1"
   },
   "summary": "Equipment reference for BirdDog P240. Product details and source confidence.",

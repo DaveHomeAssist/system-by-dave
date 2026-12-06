@@ -9,7 +9,7 @@ const { originFor, sitemapFor } = require('./domain_sites_lib');
 const ROOT = path.resolve(__dirname, '..');
 const failures = [];
 const ALLOWED_TYPES = new Set(['specTable', 'table', 'figure', 'figure+table', 'procedure', 'checklist', 'cards', 'accuracyLog', 'parts']);
-// Sheets generated from FMP equipment catalogs (scripts/build_gear_from_fmp.js checks they are current).
+// Sheets generated from FMP equipment catalogs (scripts/build_gear_reference.js checks they are current).
 const { EQUIPMENT } = require('./gear_equipment_adapter');
 const GENERATED = new Set(EQUIPMENT.map((item) => item.id));
 const ALLOWED_STATUSES = new Set(['confirmed', 'corrected', 'unverified', 'estimate']);

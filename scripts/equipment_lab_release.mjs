@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, lstatSync, readdirSync, copyFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { resolve, dirname, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -38,6 +39,28 @@ function verify(base, revisions = [CURRENT]) {
   return { ...manifest, entries: ids.length, additions };
 }
 const describe = manifest => `${manifest.entries} catalog entries (${FAMILY} family${manifest.additions.length ? ' + ' + manifest.additions.join(', ') : ''})`;
+// This host package contains additions made after the verified owner release.
+// Both manifest digests identify immutable Git blobs, independent of checkout depth.
+const HOST_SNAPSHOT = '5bed2e8a38723142d412f66391d544a92c2dcb9e';
+const HOST_HASH = 'ba915bf2fb05f1a4e5499657a12a44b61e9edfe4eae53a88c287bc429881cea2';
+const OWNER_BASE = '7c81bb60335e68ff4d767093a34de32919a21601';
+const OWNER_HASH = '3e5ab3636feec73883fcd908843d228c8ace1ea947a64c8196d43808b41fa541';
+function hostReceipt(manifest) {
+  const original = readFileSync(resolve(root,'scripts/fixtures/equipment-lab/upstream-1.2.0-manifest.json'));
+  const currentHash = hash(readFileSync(resolve(target,'manifest.json')));
+  if (hash(original) !== OWNER_HASH || currentHash !== HOST_HASH) throw Error('Equipment Lab historical manifest changed');
+  const baseline = JSON.parse(original).files;
+  const names = Object.keys(baseline);
+  if (names.some(name => !manifest.files[name])) throw Error('Equipment Lab upstream file is missing from the host snapshot');
+  const identical = names.filter(name => isDeepStrictEqual(baseline[name],manifest.files[name])).length;
+  const count = Object.keys(manifest.files).length;
+  return {
+    schema:'equipment.lab.consumer.v2', repository:'DaveHomeAssist/system-by-dave', commit:HOST_SNAPSHOT,
+    manifestPath:'equipment-lab/data/manifest.json', manifestHash:currentHash, files:count,
+    upstream:{repository:'DaveHomeAssist/equipment-lab',commit:OWNER_BASE,manifestPath:'release/manifest.json',
+      manifestHash:OWNER_HASH,files:names.length,identicalFiles:identical,modifiedFiles:names.length-identical,hostAddedFiles:count-names.length}
+  };
+}
 if (process.argv.includes('--check')) {
   const classRoot = resolve(root, 'apps/equipment-lab/classes');
   const classPin = read(resolve(classRoot, 'source.json'));
@@ -47,8 +70,17 @@ if (process.argv.includes('--check')) {
   const classes = read(classFile), inventory = new Set(read(resolve(target, 'catalog.json')).entries.map(row => row.inventoryId));
   if (classes.schema !== 'equipment.lab.classes.v1' || !classes.classes.every(entry => entry.examples.every(id => inventory.has(id)))) throw Error('Equipment class example missing from host catalog');
   const manifest = verify(target), provenance = read(resolve(target,'source_provenance.json'));
-  if (provenance.repository !== 'DaveHomeAssist/equipment-lab' || !/^[a-f0-9]{40}$/.test(provenance.commit) || provenance.manifestHash !== hash(readFileSync(resolve(target,'manifest.json')))) throw Error('Equipment Lab provenance mismatch');
+  const currentHash = hash(readFileSync(resolve(target,'manifest.json')));
+  if (currentHash === HOST_HASH && (provenance.schema === 'equipment.lab.consumer.v2' || provenance.commit === OWNER_BASE)) {
+    if (!isDeepStrictEqual(provenance,hostReceipt(manifest))) throw Error('Equipment Lab mixed-source receipt mismatch');
+  } else if (provenance.schema !== 'equipment.lab.consumer.v1' || provenance.repository !== 'DaveHomeAssist/equipment-lab' ||
+      !/^[a-f0-9]{40}$/.test(provenance.commit) || provenance.files !== Object.keys(manifest.files).length || provenance.manifestHash !== currentHash) {
+    throw Error('Equipment Lab provenance mismatch');
+  }
   console.log(`Equipment Lab: ${describe(manifest)}, ${Object.keys(manifest.files).length} pinned files, generic Panasonic`);
+} else if (process.argv.includes('--reconcile-host-receipt')) {
+  const receipt = hostReceipt(verify(target));
+  writeFileSync(resolve(target,'source_provenance.json'),JSON.stringify(receipt,null,2)+'\n');
 } else {
   const arg = process.argv.indexOf('--source'); if (arg < 0 || !process.argv[arg+1]) throw Error('Use --source with the clean Equipment Lab checkout');
   const source = resolve(process.argv[arg+1]); const git = (...args) => execFileSync('git',['-C',source,...args],{encoding:'utf8'}).trim();
