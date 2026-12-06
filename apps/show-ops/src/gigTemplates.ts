@@ -46,12 +46,20 @@ export const gigExamples: Example[] = [
     tasks: [["Check spoken word", "Listen in the house and the stream return."], ["Rehearse the lyric handoff", "Confirm the final verse and transition to the reading."]]
   },
   {
-    id: "esports", label: "Esports and broadcast", title: "Campus LAN final",
+    id: "esports", label: "Esports", title: "Campus LAN final",
     brief: "Two teams, a commentary desk and a multi-camera stream with replay.",
     tools: ["av-video", "av-calculator", "cue-sheet"],
     rooms: [["Commentary desk", "Two headsets and a program return."], ["Control room", "Program, clean feed and replay."]],
     crew: [["Technical director", "Switch game, desk and replay sources."], ["Stream operator", "Monitor program return and record status."]],
     tasks: [["Confirm clean and program feeds", "Check logo and score graphics on each output."], ["Run a replay handoff", "Check commentary return and cue back to live play."]]
+  },
+  {
+    id: "broadcast", label: "Broadcast", title: "Harbor Desk Live",
+    brief: "A studio host and a remote guest deliver a live bulletin with a clean feed and a captioned program output.",
+    tools: ["av-video", "cue-sheet", "teleprompter"],
+    rooms: [["Studio floor", "Host on camera one with a confidence return."], ["Gallery", "Program, clean, captions and transmission return."]],
+    crew: [["Technical director", "Switch the studio and remote contributions."], ["Broadcast audio mixer", "Supply a mix-minus to the remote guest."]],
+    tasks: [["Prove the remote return", "Confirm the guest hears the host without their own delayed voice."], ["Check transmission return", "Compare captioned program and the clean recording before going on air."]]
   }
 ];
 

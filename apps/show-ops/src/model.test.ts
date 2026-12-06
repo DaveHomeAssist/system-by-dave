@@ -3,6 +3,7 @@ import { empty, addRecord, copyRoomCheck, previewRoomCheck, KEY } from "../../..
 import { DEFAULT_VIEWS, loadDocument, parseDocument, preserveWorkspace, saveDocument } from "./model";
 
 import { gigExamples, makeGigDocument } from "./gigTemplates";
+import { phases, phaseTasks } from "./gigChecklists";
 
 const memory = (initial: string | null = null) => {
   let raw = initial;
@@ -60,5 +61,16 @@ describe("fictional gig templates", () => {
     saveDocument(storage, sample, null);
     expect(loadDocument(storage).doc).toEqual(sample);
     expect(new Set([...sample.rooms, ...sample.crew, ...sample.tasks].map(row => row.id)).size).toBe(6);
+  });
+});
+
+describe("gig phase checklists", () => {
+  it.each(gigExamples)("generates stable native task IDs for every phase of $label", example => {
+    const rows = phases.flatMap(phase => phaseTasks(example.id, phase));
+    expect(rows.length).toBe(12);
+    expect(new Set(rows.map(row => row.id)).size).toBe(12);
+    expect(rows).toEqual(phases.flatMap(phase => phaseTasks(example.id, phase)));
+    const doc = { ...makeGigDocument(example), tasks: rows };
+    expect(parseDocument(JSON.parse(JSON.stringify(doc))).tasks).toEqual(rows);
   });
 });

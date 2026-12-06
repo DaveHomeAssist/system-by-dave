@@ -3,6 +3,7 @@ import type { Panel, View } from "../../shared/av-console/layout";
 import { download, errorText, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
 import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview } from "../../../show-ops/model.mjs";
 import { DEFAULT_VIEWS, LIBRARY, loadDocument, parseDocument, preserveWorkspace, saveDocument, type ShowDocument } from "./model";
+import { GigChecklist } from "./GigChecklist";
 import { GigTemplatePicker } from "./GigTemplatePicker";
 import { useRecovery } from "./recovery";
 
@@ -145,6 +146,12 @@ export function useShowOpsPack(host: PackHost): Pack {
     </div> };
     return { context: doc.show || "Untitled show", body: <div className="ops-scroll ops-backup" data-web2-scroll role="region" aria-label="Show Ops document" tabIndex={0}>
       <GigTemplatePicker review={file => void readFile(file)} cancelPreview={() => { reading.current++; setPending(null); }} />
+      <GigChecklist key={doc.show} doc={doc}
+        add={rows => {
+          if (doc.tasks.length + rows.length > 2000) { notify("The show can hold up to 2,000 tasks.", true); return; }
+          setDoc(current => ({ ...current, tasks: [...current.tasks, ...rows.filter(row => !current.tasks.some(task => task.id === row.id))] }));
+        }}
+        toggle={row => setDoc(current => preserveWorkspace(current, updateRecord(current, "tasks", row.id, "status", row.status === "Done" ? "Open" : "Done")))} />
       <section><h2>Restore a Show Ops backup</h2>{fileInput("import", "JSON backup")}<div id="preview">{pending && <div className="ops-preview"><strong>{pending.doc.show || "Untitled show"}</strong><p>{pending.doc.date || "No date"} · {pending.doc.rooms.length} rooms · {pending.doc.crew.length} crew · {pending.doc.tasks.length} tasks</p><button id="confirm-import" className="primary" onClick={confirmRestore}>Replace current show</button><button id="cancel-import" onClick={() => { reading.current++; setPending(null); notify("Import cancelled. Nothing saved."); }}>Cancel</button></div>}</div></section>
       <section className="ops-form"><h2>Show</h2><label>Show name<input id="name" maxLength={200} value={doc.show} onChange={e => setDoc(d => ({ ...d, show: e.target.value }))} placeholder="e.g. Fall gala" /></label><label>Show date<input id="date" type="date" value={doc.date} onChange={e => setDoc(d => ({ ...d, date: e.target.value }))} /></label><label className="ops-notes">Operating notes<textarea id="notes" maxLength={10000} value={doc.notes} onChange={e => setDoc(d => ({ ...d, notes: e.target.value }))} placeholder="Venue, contacts, briefing…" /></label></section>
       <section><h2>Save and backup</h2><p>Export current edits, views and exact source text. Copies may contain crew phone numbers; keep backups private.</p><button id="saveDocBtn" className="primary" disabled={blocked} onClick={() => void store()}>Save show</button><button id="export" onClick={() => download("show-ops-backup.json", JSON.stringify(doc, null, 2))}>Export JSON</button>{initial.raw !== null && blocked && <button onClick={() => download("show-ops-original.txt", initial.raw!)}>Download original saved bytes</button>}</section>

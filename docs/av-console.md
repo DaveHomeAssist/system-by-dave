@@ -133,3 +133,7 @@ The existing AV Video, graph and Displays probes run against the panel workspace
 `npm run test:equipment-lab-browser` checks the phone presentation on a short, wide screen (844 x 390) and at 320px: the switcher is a bar, the open panel has a body and its controls can be reached. A page that does not scroll can still hide its panel, so page containment alone does not show a usable layout.
 
 Automated checks don't establish physical touch behaviour or operator acceptance.
+
+### Show Ops gig checklists
+
+Open **Project** in Show Ops to choose a fictional show or add a checklist to the current show. Each of the six gig types has tasks for Advance, Prep, Load In, Show, Strike and Closeout. Adding a phase creates ordinary Show Ops tasks. Use **Save show** to persist their status. Adding the same phase again preserves existing records. **Open printable phase checklist** opens the selected phase with its current task states. **Generate advance questions** previews power, network, rigging, access and labor questions for the selected gig. Operators can exclude a topic and download the questions as plain text.

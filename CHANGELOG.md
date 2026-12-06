@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Broadcast sample and gig checklists
+
+- Show Ops now includes a studio broadcast alongside the esports final. Build a phase checklist for any of the six gig types, track its tasks in the existing show, and open a printable copy of the selected phase. Generate and download advance questions by gig and topic.
+
 ## December 6, 2026. Timecode and frame counting
 
 - Add or subtract a frame count or timecode interval, check a signed frame index and convert the interval to milliseconds. The field card explains fractional rates, drop-frame labels and 2:3 pulldown. The Three Clocks demo lets operators change genlock, LTC and audio word clock independently.
