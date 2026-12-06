@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Network and optical budgets
+
+- The Field Kit now budgets Dante, AES67 and NDI traffic on one uplink, tests per-port and switch-wide PoE limits, and checks fiber loss, reserve and receiver overload. The AV-over-IP guide separates discovery, forwarding and clock symptoms.
+
 ## December 6, 2026. Rehearsal notes and field fixes
 
 - Rehearsal Capture can record photos, observations and review marks without MIDI, reopen a saved run and export a portable copy. The Field Kit adds two anonymized field notes with a reader tip address.

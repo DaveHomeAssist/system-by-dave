@@ -242,6 +242,10 @@
     './js/sbd-rail-mount.js',
     './js/av-offline.js',
     './js/av-units.js',
+    './js/av-length.mjs',
+    './field-kit/network/',
+    './field-kit/network/network.mjs',
+    './field-kit/network/budgets.mjs',
     './field-kit/viewing/',
     './field-kit/viewing/geometry.mjs',
     './field-kit/viewing/viewing.mjs',
@@ -386,6 +390,9 @@
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
     {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'network-budget',icon:'signal',name:'Network and PoE Budgets',href:'field-kit/network/#uplink',badge:'CALC',blurb:'Count AV streams on one uplink and device allocations on a PoE switch.',keywords:['dante','aes67','ndi','switch','poe','power','network','bandwidth']},
+    {id:'fiber-budget',icon:'signal',name:'Fiber Link Budget',href:'field-kit/network/#fiber',badge:'CALC',blurb:'Compare optical transmit and receive levels with plant loss and reserve.',keywords:['fiber','fibre','optical','sfp','sensitivity','splice','connector']},
+    {id:'av-ip-discovery',icon:'book',name:'AV-over-IP Discovery',href:'field-kit/network/#discovery',badge:'GUIDE',blurb:'Separate endpoint, discovery, multicast forwarding and clock faults.',keywords:['vlan','subnet','discovery','multicast','firewall','ptp','igmp']},
     {id:'field-notes',icon:'book',name:'Field Notes',href:'field-kit/#field-notes',badge:'GUIDE',blurb:'Anonymized show-floor fixes with observed outcomes and a reader tip address.',keywords:['incident','shutter','lighting','switch','troubleshooting','tips']},
     {id:'led-pitch',icon:'signal',name:'LED Pitch Picker',href:'field-kit/viewing/#led-pitch',badge:'CALC',blurb:'Shortlist cabinet pitches for the audience, budget and camera.',keywords:['led','pixel pitch','moiré','camera','viewing distance']},
     {id:'back-row',icon:'book',name:'Back-row Legibility',href:'field-kit/viewing/#back-row',badge:'CALC',blurb:'Check image height and pixel detail at the farthest seat.',keywords:['screen','legibility','discas','element height','back row']},
@@ -468,7 +475,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-manual-runs',
+    version:'v20261206-network-budgets',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

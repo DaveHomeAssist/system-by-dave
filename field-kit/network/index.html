@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-av-theme="system">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network, PoE and fiber checks | AV by Dave</title>
+<meta name="description" content="Budget AV traffic, PoE allocations and an optical path, then isolate media discovery and timing faults.">
+<meta name="theme-color" content="#0c1016">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Network, PoE and fiber checks | AV by Dave"><meta name="twitter:description" content="Calculate network and optical margins for an AV signal path."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="canonical" href="https://avbydave.com/field-kit/network/">
+<meta property="og:title" content="Network, PoE and fiber checks | AV by Dave"><meta property="og:description" content="Ethernet uplink, PoE and fiber calculations with a signal-discovery guide."><meta property="og:type" content="website"><meta property="og:url" content="https://avbydave.com/field-kit/network/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../viewing/viewing.css">
+<script src="../../js/av-theme-mode.js"></script><script src="../../js/av-units.js"></script>
+<script type="module" src="network.mjs"></script>
+</head>
+<body><a href="#main" class="skip">Skip to field checks</a><header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
+<main id="main"><h1>Network, PoE and fiber checks</h1>
+<nav aria-label="Field checks"><a href="#uplink">Uplink</a><a href="#poe">PoE</a><a href="#fiber">Fiber</a><a href="#discovery">Discovery</a></nav>
+<noscript><p>Enable JavaScript to calculate a budget. The worked examples and discovery guide are also readable offline.</p></noscript>
+<section id="uplink"><h2>Will the uplink carry the show?</h2><p>Budget one link in one direction at peak load. Count the stream copies that cross that link. Multiple unicast subscriptions can create separate copies. A multicast group crossing the link once counts once.</p>
+<div class="inputs">
+<label>Uplink rate (Mb/s)<input id="speed" type="number" min="1" value="1000"></label>
+<label>Planning reserve (%)<input id="reserve" type="number" min="0" max="99" value="20"></label>
+<label>Other peak traffic (Mb/s)<input id="other" type="number" min="0" value="25"></label>
+<label>Dante flows crossing link<input id="dante" type="number" min="0" value="4"></label>
+<label>Peak per Dante flow (Mb/s)<input id="danteRate" type="number" min="0" step="any" value="6"></label>
+<label>AES67 streams crossing link<input id="aes67" type="number" min="0" value="1"></label>
+<label>Channels per AES67 stream<input id="channels" type="number" min="1" max="8" value="8"></label>
+<label>NDI copies crossing link<input id="ndi" type="number" min="0" value="2"></label>
+<label>Peak per NDI copy (Mb/s)<input id="ndiRate" type="number" min="0" step="any" value="150"></label>
+</div><p class="result" role="status" id="uplink-result"></p>
+<p>Dante starts at Audinate’s approximate rate for a typical unicast audio flow. The NDI starting value is an illustrative 1080p60 High Bandwidth rate. Replace both with measured peaks that include wire overhead for your mode. The AES67 estimate uses 48 kHz, 24-bit PCM, 1 ms packets, IPv4, RTP/UDP and one VLAN tag. The reserve is an operator choice.</p>
+<p><a href="https://www.getdante.com/app/uploads/2024/10/dante-information-for-network-admins.pdf">Dante flow estimates</a> · <a href="https://docs.ndi.video/all/getting-started/white-paper/bandwidth">NDI bandwidth</a> · <a href="https://help.qsys.com/Content/Schematic_Library/aes67_tx.htm">Q-SYS AES67 profile</a></p></section>
+<section id="poe"><h2>Will the switch power the devices?</h2><div class="inputs">
+<label>Switch PoE budget (W)<input id="powerTotal" type="number" min="0" step="any" value="120"></label>
+<label>Already allocated (W)<input id="allocated" type="number" min="0" step="any" value="60"></label>
+<label>New devices of this type<input id="count" type="number" min="0" value="2"></label>
+<label>Switch allocation per device (W)<input id="watts" type="number" min="0" step="any" value="30"></label>
+<label>Per-port allocation limit (W)<input id="perPort" type="number" min="0" step="any" value="30"></label></div>
+<p class="result" role="status" id="poe-result"></p><p>Use switch-side allocations for the installed power supplies and redundancy mode. A fixture drawing 18 W can reserve more than 18 W. Check the port’s power class and the negotiated allocation. A 120 W budget with 60 W already allocated has room for exactly two new 30 W allocations.</p>
+<p><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/poe/poe-configuration-guide/g-poe/r-guidelines-for-poe.html">Cisco PoE allocation guidance</a></p></section>
+<section id="fiber"><h2>Fiber link budget</h2><p>Use the module’s optical specifications at the operating wavelength and loss values for the installed fiber. Check each direction separately.</p>
+<div class="inputs">
+<label>Minimum transmitter output (dBm)<input id="txMin" type="number" step="any" value="-5"></label>
+<label>Receiver sensitivity (dBm)<input id="sensitivity" type="number" step="any" value="-16"></label>
+<label>Length units<select id="length-unit"><option value="m">Metres</option><option value="ft">Decimal feet</option><option value="ftin">Feet and inches</option></select></label>
+<label>Fiber length <span id="length-suffix"></span><input id="length" type="text" value="1000"></label>
+<label>Fiber loss (dB/km)<input id="lossKm" type="number" min="0" step="any" value=".4"></label>
+<label>Mated connector pairs<input id="pairs" type="number" min="0" value="4"></label>
+<label>Loss per pair (dB)<input id="perPair" type="number" min="0" step="any" value=".5"></label>
+<label>Splices<input id="splices" type="number" min="0" value="2"></label>
+<label>Loss per splice (dB)<input id="perSplice" type="number" min="0" step="any" value=".1"></label>
+<label>Other passive loss (dB)<input id="extraLoss" type="number" min="0" step="any" value="0"></label>
+<label>Design reserve (dB)<input id="fiberReserve" type="number" min="0" step="any" value="3"></label></div>
+<details><summary>Check receiver overload</summary><p>Use the strongest transmitter output and the smallest plausible path loss for this check.</p><div class="inputs">
+<label>Maximum transmitter output (dBm)<input id="txMax" type="number" step="any"></label>
+<label>Receiver overload limit (dBm)<input id="receiverMax" type="number" step="any"></label>
+<label>Minimum path loss (dB)<input id="minimumLoss" type="number" min="0" step="any"></label></div></details>
+<p class="result" role="status" id="fiber-result"></p><p>Example: one kilometre at 0.4 dB/km, four 0.5 dB mated pairs and two 0.1 dB splices lose 2.6 dB. With −5 dBm transmit and −16 dBm sensitivity, the optical margin is 8.4 dB before reserve. Confirm the module pair, fiber type, reach and measured insertion loss.</p>
+<p><a href="https://www.foa.org/tech/lossbudg.htm">FOA link loss budgets</a> · <a href="https://www.foa.org/tech/ref/basic/design.html">FOA receiver power limits</a></p></section>
+<section id="discovery"><h2>Why can’t the receiver find the source?</h2>
+<details><summary>1. The endpoint or switch port is down</summary><p>Read both port link states and the endpoint’s power indication. A group of devices lost on the same port can share a downstream switch or its power feed. Verify the intended adapter, physical connection and negotiated speed.</p><a href="../#field-notes">Read the switch-power field note</a></details>
+<details><summary>2. Both links are up, but the source list is empty</summary><p>Compare the selected interfaces, subnet masks and VLAN assignments against the show plan. For a routed design, confirm the supported discovery method between the two networks. NDI’s configured Discovery Server and visible source groups must agree with the sender and receiver setup. Read the endpoint’s discovery permissions for the intended interface. AES67 receivers can require a sender announcement (SAP) or an imported session description (SDP).</p></details>
+<details><summary>3. The source is listed, but one receiver has no media</summary><p>Check its subscription and compare a working receiver on the same group. Read the switch’s multicast membership and uplink forwarding status. On an IGMP-managed VLAN, confirm the elected querier. Ask the network owner to check the endpoint firewall policy for this application and interface against the maker’s published requirements.</p></details>
+<details><summary>4. Media arrives, but audio unlocks or breaks up</summary><p>Check PTP leader, lock, domain and profile, and the receiver’s sample rate and packet interval. Compare these with the sending device. Read port drops, link use and the QoS policy for clock and media. Start with the clock when the receiver reports unlock; use the bandwidth budget when drops rise under load.</p></details>
+<div id="practice" hidden><h3>Practice a discovery fault</h3><div class="inputs">
+<label>Field example<select id="case"><option value="camera">Camera feed</option><option value="screen">Overflow screen</option><option value="audio">Recording feed</option></select></label>
+<label>Next check<select id="diagnosis"><option value="">Choose a check</option><option value="network">Addressing and VLAN</option><option value="membership">Group membership and uplink</option><option value="clock">Clock profile and lock</option></select></label></div>
+<p id="symptom"></p><p id="feedback" class="result" role="status"></p></div>
+<p><a href="https://docs.ndi.video/all/getting-started/white-paper/discovery-and-registration/discovery-server">NDI discovery</a> · <a href="https://docs.ndi.video/all/getting-started/white-paper/ndi-related-network-ports">NDI firewall reference</a> · <a href="https://support.getdante.com/hc/en-gb/articles/6164509527327-Recommended-IGMP-snooping-configuration-for-Dante">Audinate IGMP guidance</a> · <a href="https://help.qsys.com/Content/Schematic_Library/aes67_rx.htm">Q-SYS AES67 receiver</a></p>
+</section></main></body></html>

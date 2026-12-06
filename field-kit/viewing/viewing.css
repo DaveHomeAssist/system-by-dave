@@ -17,3 +17,5 @@ input, select { display: block; min-height: 44px; width: 100%; margin-top: .25re
 :focus-visible { outline: 3px solid var(--av-focus); outline-offset: 3px; }
 [hidden], :empty:is(.result, #unit-error) { display: none; }
 @media print { header, nav, .skip { display: none; } section { break-inside: avoid; } }
+
+details > summary { min-height: 44px; align-content: center; cursor: pointer; }
