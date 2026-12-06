@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Signal field references
+
+- The Field Kit page and console guide search now link to a free HDMI/HDBaseT extender diagnostic and Belden SDI reach table. The diagnostic separates direct HDMI, local loop-out, transport, and format failures. The table gives maker values in metres and feet and marks missing ratings.
+
 ## December 6, 2026. Equipment class field guide
 
 - Browse PTZ cameras, 1U video switchers, audio stageboxes, LED cabinets and laser projectors in the standalone or console Equipment Lab. Each class has field checks. Verified catalog examples open through the existing equipment links.

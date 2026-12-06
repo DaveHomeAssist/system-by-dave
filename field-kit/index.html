@@ -67,6 +67,18 @@
       /* Links inside running text keep the line height but have a 44 by 44 target. */
       main p a:not([class]), main li a:not([class]) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -11px; }
       @media (min-width: 720px) { .kit-grid { grid-template-columns: 1fr 1fr; } }
+
+      .kit-reference-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+      .kit-reference-links a, .kit-reference summary { display: inline-flex; align-items: center; min-height: 44px; }
+      .kit-reference { padding-block: 18px; border-top: 1px solid var(--av-line); scroll-margin-block-start: 10px; }
+      .kit-reference h2 { margin: 0; }
+      .kit-reference details { border-bottom: 1px solid var(--av-line); }
+      .kit-reference details details { margin-inline-start: .8rem; }
+      .kit-reference summary { display: list-item; align-content: center; padding: .65rem 0; font-weight: 650; cursor: pointer; }
+      .kit-reference table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      .kit-reference caption { text-align: left; margin-block: .5rem; font-weight: 650; }
+      .kit-reference th, .kit-reference td { padding: .4rem; text-align: left; border-bottom: 1px solid var(--av-line); }
+      @media (max-width: 410px) { .kit-reference table { font-size: .88rem; } }
     </style>
   </head>
   <body>
@@ -90,9 +102,10 @@
         <p class="kit-buy-note" id="kit-buy-note">Secure checkout by Stripe. Your download link appears right after payment.</p>
       </div>
 
+      <nav class="kit-reference-links" aria-label="Free signal references"><a href="#extender-check">HDMI extender check</a><a href="#sdi-reach">SDI cable reach</a></nav>
       <ul class="kit-grid" aria-label="What's in the kit">
         <li><img src="img/troubleshooting-card-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the tearing troubleshooting card: the symptom table and the first checks" /><h2>Tearing troubleshooting card</h2><p>The checks in order, from "is it the source or the display?" to frame rate, vsync/frame lock and reference. One printable page, one phone-sized version.</p></li>
-        <li><img src="img/edid-hdcp-tree-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the EDID/HDCP decision tree: the opening yes/no questions" /><h2>EDID/HDCP decision tree</h2><p>No picture, wrong resolution, or a black screen that flickers back: a yes/no path through the handshake, with what to swap or reset at each branch.</p></li>
+        <li id="edid-hdcp-tree"><img src="img/edid-hdcp-tree-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the EDID/HDCP decision tree: the opening yes/no questions" /><h2>EDID/HDCP decision tree</h2><p>No picture, wrong resolution, or a black screen that flickers back: a yes/no path through the handshake, with what to swap or reset at each branch.</p></li>
         <li><img src="img/genlock-checklist-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the genlock and reference checklist: the planning tick boxes" /><h2>Genlock and reference checklist</h2><p>Reference type and format, termination, which devices should lock, and how to confirm each one actually did, before doors.</p></li>
         <li><img src="img/tear-test-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Preview of the browser tear-test page: moving white bars with frame and late-frame counters" /><h2>Browser tear-test page</h2><p>Open it on any screen to see whether the path tears or stutters: moving bars, a frame counter and a refresh-rate readout.</p></li>
       </ul>
@@ -119,6 +132,51 @@
           <li>General troubleshooting guidance, not a manufacturer procedure. Follow your gear's manual and your venue's rules.</li>
           <li>The free <a href="https://systembydave.com/demos/frame-sync.html?utm_source=avbydave&amp;utm_medium=referral&amp;utm_campaign=field-kit&amp;utm_content=kit-page">frame sync demo</a> covers the basics; the kit is the field reference.</li>
         </ul>
+      </section>
+      <section id="extender-check" class="kit-reference" aria-labelledby="extender-title">
+        <h2 id="extender-title">HDMI and HDBaseT extender check</h2>
+        <p>Use a test source during a changeover. First connect it directly to the destination with a short HDMI cable you have already tested. Pick the input and a timing both devices accept.</p>
+        <details><summary>No picture on the direct connection</summary>
+          <p>Check the selected input and the source’s output setting. Substitute one known-working display, then one source. Keep the combination that produces a stable picture as your baseline before reconnecting the extenders.</p>
+        </details>
+        <details><summary>The direct connection works</summary>
+          <p>Reconnect the transmitter and receiver. If the transmitter has HDMI loop-out, connect the baseline display there and compare it with the remote picture. A working loop-out confirms only the local path. If loop-out is blank, verify its documented EDID mode and repeat with the baseline source cable.</p>
+          <details><summary>The HDBaseT link light is off or unstable</summary>
+            <p>Check that the transmitter and receiver are a supported pair, the correct ports are joined, and both units show their expected power state. Bench-test with one short, factory-terminated category cable of the required grade, directly between the units.</p>
+            <ul><li><strong>The link returns.</strong> Reintroduce the installed run and each patch point separately. Record where the link drops.</li><li><strong>The link stays down.</strong> Check the pair’s documented power arrangement and substitute a known-working matched pair on the bench.</li></ul>
+          </details>
+          <details><summary>The link is stable but the remote picture is missing</summary>
+            <p>Test the receiver’s HDMI output with the baseline HDMI cable and display. Try a lower, mutually supported format. Record resolution, refresh, chroma, bit depth and whether the source material requires HDCP.</p>
+            <ul><li><strong>The lower format works.</strong> Compare the original format with the capabilities of all four endpoints. If supported, lock or emulate an EDID that advertises a format the entire chain accepts. Restore the original EDID when the test ends.</li><li><strong>Only protected material fails.</strong> Verify HDCP compatibility through the complete chain using a legitimate source and compatible display. Follow the <a href="#edid-hdcp-tree">Field Kit EDID/HDCP decision tree</a>.</li><li><strong>Neither format appears.</strong> Inspect the sink input and receiver output with the baseline devices separately. Record link, signal and HDCP indicators before swapping hardware.</li></ul>
+          </details>
+        </details>
+        <details><summary>Repeat the handshake after a supported change</summary>
+          <p>On an isolated test path, follow the model’s startup sequence. When separate power and the manuals permit it, bring up the display, receiver, transmitter and source in that order. A remotely powered pair may start together. Confirm the resulting format on the actual destination.</p>
+        </details>
+        <p>Manufacturer guidance comes from <a href="https://support.atlona.com/hc/en-us/articles/360023869994-KB01591-Troubleshooting-HDBaseT-Extenders">Atlona extender diagnostics</a> and <a href="https://support.atlona.com/hc/en-us/articles/360017079173-KB01554-No-4K-Video-with-UHD-EX-HDBaseT-Extenders">UHD-EX format limits and EDID</a>.</p>
+      </section>
+      <section id="sdi-reach" class="kit-reference" aria-labelledby="sdi-title">
+        <h2 id="sdi-title">SDI cable reach</h2>
+        <p>Read the part number on the jacket and the signal format at the source. These are Belden’s single-coax recommendations for three cable models. Distances in each cell are metres and feet.</p>
+        <table>
+          <caption>Recommended cable length by signal and cable</caption>
+          <thead><tr><th scope="col">Signal per link</th><th scope="col">1855A</th><th scope="col">1694A</th><th scope="col">4694R</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">270M SD<br>ST 259</th><td>236 m<br>775 ft</td><td>419 m<br>1,376 ft</td><td>407 m<br>1,336 ft</td></tr>
+            <tr><th scope="row">1.5G HD<br>ST 292</th><td>66 m<br>215 ft</td><td>112 m<br>367 ft</td><td>117 m<br>383 ft</td></tr>
+            <tr><th scope="row">3G HD<br>ST 424</th><td>46 m<br>151 ft</td><td>78 m<br>255 ft</td><td>82 m<br>269 ft</td></tr>
+            <tr><th scope="row">6G UHD<br>ST 2081-1</th><td>63 m<br>207 ft</td><td>104 m<br>340 ft</td><td>114 m<br>374 ft</td></tr>
+            <tr><th scope="row">12G UHD<br>ST 2082-1</th><td>Unrated</td><td>Unrated</td><td>78 m<br>257 ft</td></tr>
+          </tbody>
+        </table>
+        <details><summary>Why can the 6G number be longer than the 3G number?</summary>
+          <p>Belden uses different receiver loss budgets in these two columns. Its ST 424 calculation uses 20 dB at half the clock rate. Its ST 2081 calculation uses 40 dB. Check the actual receiver specification before applying either figure. “Unrated” means the selected manufacturer table gives no value for that combination.</p>
+        </details>
+        <details><summary>Check an installed run</summary>
+          <p>Use 75 Ω video connectors matched to the exact cable and data rate. Record both end devices, jumper lengths, barrels and patch panels. Each passive connection contributes loss. Confirm the intended format on the complete path with the destination receiver and an error counter where available. A picture at one moment cannot establish the remaining margin.</p>
+          <p>One manufacturer example is the 75 Ω Belden 4694RBUHD1 B50 12 GHz BNC. Check the cable and connector assembly instructions for your exact part numbers.</p>
+        </details>
+        <p>Sources checked December 6, 2026. The SD and HD rows use Belden’s ST 259/292/424 table. The UHD rows use its separate 6 and 12 Gb/s per-link columns. <a href="https://www.belden.com/products/cable/broadcast-cable/sdi-video-coax-cable?tab=2">Belden distance charts and assumptions</a> · <a href="https://catalog.belden.com/techdata/EN/4694RBUHD1B50_techdata.pdf">BNC data sheet</a>.</p>
       </section>
     </main>
     <footer>

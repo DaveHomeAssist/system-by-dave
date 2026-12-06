@@ -381,6 +381,8 @@
     {id:'console-spec',icon:'book',name:'Console Spec Guide',href:'console-guide/',badge:'GUIDE',blurb:'~50 lighting desks, free',keywords:['console','spec','desk','lighting','guide']},
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'extender-check',icon:'signal',name:'HDMI Extender Check',href:'field-kit/#extender-check',badge:'GUIDE',blurb:'Trace a missing picture from source to display.',keywords:['hdbaset','hdmi','loop-out','edid','extender']},
+    {id:'sdi-reach',icon:'book',name:'SDI Cable Reach',href:'field-kit/#sdi-reach',badge:'GUIDE',blurb:'Manufacturer distances by cable and SDI rate.',keywords:['sdi','coax','bnc','belden','distance','bandwidth']},
     {id:'field-kit',icon:'signal',name:'Sync & Signal Field Kit',href:'field-kit/',badge:'$12',blurb:'The sync and signal reference',keywords:['edid','hdcp','sync','genlock','field kit','signal']}
   ];
 
@@ -452,7 +454,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-equipment-classes',
+    version:'v20261206-signal-guides',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
