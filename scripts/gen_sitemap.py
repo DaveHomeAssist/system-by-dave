@@ -64,6 +64,7 @@ STATIC_PAGES = [
     ("demos/fault-finding.html", "monthly", "0.8"),
     # avbydave.com's Field Kit: listed only once checkout is live (field_kit_checkout_live).
     ("field-kit/", "monthly", "0.8"),
+    ("field-kit/viewing/", "monthly", "0.7"),
     # Rehearsal Capture is public-facing (linked from the avbydave.com home page and the console).
     ("rehearsal-capture/", "monthly", "0.7"),
     # hat-in-ring/ is a noindex handoff; production lives at hatinring.com.

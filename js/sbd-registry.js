@@ -242,6 +242,10 @@
     './js/sbd-rail-mount.js',
     './js/av-offline.js',
     './js/av-units.js',
+    './field-kit/viewing/',
+    './field-kit/viewing/geometry.mjs',
+    './field-kit/viewing/viewing.mjs',
+    './field-kit/viewing/viewing.css',
     './css/responsive-tables.css',
     './css/fonts.css',
     './data/gear/index.json',
@@ -382,6 +386,9 @@
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
     {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'led-pitch',icon:'signal',name:'LED Pitch Picker',href:'field-kit/viewing/#led-pitch',badge:'CALC',blurb:'Shortlist cabinet pitches for the audience, budget and camera.',keywords:['led','pixel pitch','moiré','camera','viewing distance']},
+    {id:'back-row',icon:'book',name:'Back-row Legibility',href:'field-kit/viewing/#back-row',badge:'CALC',blurb:'Check image height and pixel detail at the farthest seat.',keywords:['screen','legibility','discas','element height','back row']},
+    {id:'camera-width',icon:'signal',name:'Camera Shot Width',href:'field-kit/viewing/#camera-width',badge:'CALC',blurb:'Estimate the horizontal view from active sensor width, lens and distance.',keywords:['camera','lens','field of view','shot size','sensor','focal length']},
     {id:'three-clocks',icon:'sync',name:'Three Clocks Demo',href:'field-kit/#three-clocks',badge:'DEMO',blurb:'Compare video phase, frame addresses and audio sample timing.',keywords:['genlock','black burst','tri-level','timecode','ltc','word clock','sample clock']},
     {id:'timecode-math',icon:'sync',name:'Timecode Calculator',href:'field-kit/#timecode-math',badge:'CALC',blurb:'Add or subtract frames and read elapsed milliseconds.',keywords:['timecode','frame count','drop-frame','smpte','duration','milliseconds']},
     {id:'frame-rates',icon:'book',name:'Frame Rate Field Card',href:'field-kit/#frame-rates',badge:'GUIDE',blurb:'Read fractional rates, drop-frame addresses and pulldown.',keywords:['pulldown','interlaced','progressive','drop-frame','cadence']},
@@ -460,7 +467,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-tech-rider',
+    version:'v20261206-viewing-geometry',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

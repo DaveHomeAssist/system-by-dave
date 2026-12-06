@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Audience viewing and camera geometry
+
+- Compare catalog LED pitches with the nearest viewer, estimate the detail a back-row viewer can read, and calculate camera shot width. The tools accept metric, decimal feet, and fractional feet and inches.
+
 ## December 6, 2026. One-page tech rider
 
 - Show Ops can print selected audio inputs, a StagePlotter layout and production needs together. The preview checks that the selections fit on one US Letter page at actual size.

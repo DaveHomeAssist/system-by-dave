@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-av-theme="system">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewing and camera calculators | AV by Dave</title>
+<meta name="description" content="Size content for the back row, select LED pitch for the nearest viewer, and calculate camera coverage from an active sensor width and lens.">
+<meta name="theme-color" content="#0c1016">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Viewing and camera calculators | AV by Dave"><meta name="twitter:description" content="Check audience viewing distance, screen detail and camera shot width."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="canonical" href="https://avbydave.com/field-kit/viewing/">
+<meta property="og:title" content="Viewing and camera calculators | AV by Dave"><meta property="og:description" content="LED pitch, back-row legibility and camera shot width."><meta property="og:type" content="website"><meta property="og:url" content="https://avbydave.com/field-kit/viewing/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="viewing.css">
+<script src="../../js/av-theme-mode.js"></script><script src="../../js/av-units.js"></script>
+<script type="module" src="viewing.mjs"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to calculators</a>
+<header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
+<main id="main">
+<h1>Viewing and camera calculators</h1>
+<nav aria-label="Calculators"><a href="#led-pitch">LED pitch</a><a href="#back-row">Back-row legibility</a><a href="#camera-width">Camera shot width</a></nav>
+<noscript><p>Enable JavaScript to calculate with your measurements. Worked examples and source references are available below.</p></noscript>
+<label class="setting" for="units">Distance units<select id="units"><option value="m">Metres</option><option value="ft">Decimal feet</option><option value="ftin">Feet and inches</option></select></label>
+<p id="units-help">Feet and inches accepts entries such as 12′ 6½″ written as 12' 6 1/2". A plain number means feet.</p>
+<p id="unit-error" role="status"></p>
+<section id="led-pitch" aria-labelledby="pitch-title"><h2 id="pitch-title">LED pitch picker</h2>
+<div class="inputs">
+<label>Nearest viewer <span data-unit></span><input id="nearest" type="text" data-metres="10" value="10" aria-describedby="units-help"></label>
+<label>Budget priority<select id="budget"><option value="economy">Economy</option><option value="balanced" selected>Balanced</option><option value="detail">Finest available detail</option></select></label>
+<label>Camera use<select id="camera"><option value="none">Audience viewing only</option><option value="background">Wall behind talent</option><option value="close">Close or in-focus wall</option></select></label>
+</div><p id="pitch-result" class="result" role="status"></p>
+<p>At 8.595 m, 2.5 mm spans about one arcminute. The picker compares the acuity limit against pitches in the cabinet catalog. Economy starts with the coarsest qualifying pitch. Balanced or a background shot moves one step finer. Detail or a close shot moves two steps finer when available. Compare supplier quotes for actual cost.</p>
+<p>With the wall on camera, record a focus pull and the tightest planned shot. Review the recording at full resolution for moiré. Check refresh and shutter timing separately for bands.</p>
+<p><a href="../../led-wall-calculator.html">Open the LED cabinet planner</a> · <a href="https://www.planar.com/media/439462/understanding-viewing-distance.pdf">Planar viewing-distance method</a> · <a href="https://77snszqv.media.zestyio.com/Sony-CLED-WhitePaper.pdf#page=9">Sony camera tests</a></p>
+</section>
+<section id="back-row" aria-labelledby="screen-title"><h2 id="screen-title">Back-row legibility</h2>
+<div class="inputs">
+<label>Farthest viewer <span data-unit></span><input id="back" type="text" data-metres="18.288" value="18.288" aria-describedby="units-help"></label>
+<label>Active image height <span data-unit></span><input id="image" type="text" data-metres="3.048" value="3.048" aria-describedby="units-help"></label>
+<label>Vertical image raster (px)<input id="raster" type="number" min="1" step="1" value="1080"></label>
+<label>Smallest important element (px)<input id="element" type="number" min="1" step="1" value="32"></label>
+</div><p id="screen-result" class="result" role="status"></p>
+<p>Measure the visible detail in the final image, such as the actual height of a chart label. At six image heights, the AVIXA basic decision-making table calls for 3% of image height, or 33 whole pixels in a 1080-line image. For reading fine diagnostic detail or checking the closest seats, use the full design calculator.</p>
+<p><a href="https://www.avixa.org/resources/display-image-size-calculators/learn-more-about-display-size">AVIXA viewing-ratio table</a> · <a href="https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations">AVIXA DISCAS calculators</a></p>
+</section>
+<section id="camera-width" aria-labelledby="camera-title"><h2 id="camera-title">Camera shot width</h2>
+<div class="inputs">
+<label>Active sensor width (mm)<input id="sensor" type="number" min=".01" step="any" value="36"></label>
+<label>Lens focal length (mm)<input id="focal" type="number" min=".01" step="any" value="50"></label>
+<label>Lens to subject plane <span data-unit></span><input id="subject" type="text" data-metres="10" value="10" aria-describedby="units-help"></label>
+</div><p id="camera-result" class="result" role="status"></p>
+<p>A 36 mm active width and 50 mm lens cover about 7.2 m at 10 m. Use the active sensor width for the selected recording mode and the actual lens focal length. This rectilinear estimate assumes a flat subject plane square to the lens. Confirm coverage on the camera for close focus, breathing, distortion or stabilization crop.</p>
+<p><a href="https://www.edmundoptics.com/knowledge-center/application-notes/imaging/understanding-focal-length-and-field-of-view/">Edmund Optics field-of-view equations</a></p>
+</section></main></body></html>
