@@ -13,7 +13,7 @@ export const STAGE = {
   /* Previews and a bare inspector open from the front, right and above. */
   angle: [.85, .65, 1],
   shadow: .32,
-  highlight: { color: '#c0601c', strong: .55, soft: .2 },
+  highlight: { color: '#c0601c', strong: .55, soft: .1 },
 } as const;
 /* The reflection map costs about a second to build on a software renderer (SwiftShader, llvmpipe), which only test browsers use,
    and the probe opens a viewer many times. Those renderers skip it unless the link says `stage=full`; real GPUs always build it. */
