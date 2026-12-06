@@ -8,9 +8,9 @@
       "inventoryIds": [
         "F01"
       ],
-      "source": "equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/preview.jpg, copied unchanged",
-      "bytes": 22837,
-      "sha256": "1111f288653d628fe193a7fc413b67f97d3d37218f74af3ff8e66c1a345ef7cf",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 25354,
+      "sha256": "9dad48573c169719f823e01877bf3a798a5a1ccc93cd69a50379e1910a88e902",
       "geometrySourceSha256": "ac8ac081b3e2dcb112e1e4f3697fadebbfb44e9d1d1d6f3b3c06c333eb2a0dec"
     },
     {
@@ -18,9 +18,9 @@
       "inventoryIds": [
         "P01"
       ],
-      "source": "DaveHomeAssist/equipment-lab@27561a2bb5a27be756df38315a6389aa2235aa17 release/models/barco.udm4k22.inspection/preview.jpg, unchanged; rendered from the reloaded GLB by the package build, light stage #e9eae0",
-      "bytes": 21772,
-      "sha256": "77ddd7ac81079214b9dd0bf957bc8ad0ece5815062dc8b7b446247d72f8677d1",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 16912,
+      "sha256": "6dc598e32aa7e9cbc945c47cb14afe0f6754d9af33f1bed49562f0db4903920b",
       "geometrySourceSha256": "9583dc58786b7dd54442822b1b34b269aa5b2224dcb23ce1fa5b558b712744ba"
     },
     {
@@ -28,9 +28,9 @@
       "inventoryIds": [
         "R04"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R04.jpg, copied unchanged",
-      "bytes": 27795,
-      "sha256": "82453bcd74b7b404a114bb323799960dc332fd3ce56452e194a0ad0c56a97988",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 13715,
+      "sha256": "d45251b66c45c8cdfa346bcbb855fbb7d81575ea1816b756b66b3179f17e76a7",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -38,9 +38,9 @@
       "inventoryIds": [
         "R12"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R12.jpg, copied unchanged",
-      "bytes": 32199,
-      "sha256": "1a1823d2f32b23ba830acaee0afc29fd30b5967ab9f9a5e25f7b5ea31aa6289a",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 29889,
+      "sha256": "36728724ff4cf514cdbe9bc0a72412a483c979aaaa756156f6e424f4f9716830",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -55,18 +55,18 @@
       "inventoryIds": [
         "C02"
       ],
-      "source": "Ion Workbench camera viewer capture from the Cartoni pilot at source revision 26108848220775fe258d1aa6b66c716877ed855c, cropped to the stage",
-      "bytes": 28753,
-      "sha256": "b935235dbc91561273d587450b73c6c6a6c4c1ba9c8438ea421a6aefd66b68c8"
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 18619,
+      "sha256": "f22dd6a468d06a139bb850e82878b51797c72af68f942cc4df4a33254e628114"
     },
     {
       "file": "cartoni-pan-bars.jpg",
       "inventoryIds": [
         "C07"
       ],
-      "source": "equipment-lab/data/models/cartoni.panbars.inspection/preview.jpg, copied unchanged",
-      "bytes": 9563,
-      "sha256": "c185b8b713d2de825c67689dd8740a4cbb89589db0295957e4b8fb8d2be35106",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 11243,
+      "sha256": "a26439e2684e3c4537597c649448ccc9b247c1e6e3f4950559a910ae571375a4",
       "geometrySourceSha256": "9fee2784ba6694df8c38dd77cbe31f39d865146920b5b44aed5e04ee4e2760d3"
     },
     {
@@ -74,9 +74,9 @@
       "inventoryIds": [
         "F02"
       ],
-      "source": "equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/preview.jpg, copied unchanged",
-      "bytes": 24683,
-      "sha256": "849beabe0aa9c03d27bb919126482ff3ea770228a67c51a7e23b4d270f45e55e",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 26557,
+      "sha256": "c370e91d29c5134089c7f808bf0db4d5b9c2e0450a96cc39cc092a5483d96b4b",
       "geometrySourceSha256": "b0dfd79fd3ca9b1e1b8dcf07088153c8b83f49090d56cb227b59f514c7687afa"
     },
     {
@@ -84,9 +84,9 @@
       "inventoryIds": [
         "I02"
       ],
-      "source": "equipment-lab/data/models/etc.fadewing2x20.inspection/preview.jpg, copied unchanged",
-      "bytes": 23775,
-      "sha256": "c796e37fbcf135bfc7a52033c6e70b194bd08c83a6a3d8f69bad09c1feaf7562",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 25986,
+      "sha256": "b732284fdd37532113ea1ea6db98d32ede0b042f7bc47fdf977211daaeffa650",
       "geometrySourceSha256": "2ad54c7b667393bc78e64596e4103683f9b914a273c7eb26b7742d0a5efe3ab3"
     },
     {
@@ -94,9 +94,9 @@
       "inventoryIds": [
         "I01"
       ],
-      "source": "equipment-lab/data/models/etc.ion.inspection/preview.jpg, copied unchanged",
-      "bytes": 19043,
-      "sha256": "880410dafbad7cf508e5f3e7f9abf4b177e01ec65b721ec7e16ab42513fe4476",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 20301,
+      "sha256": "8e436d2de51bca56afe18ebd5ec45aff765774a49042f3eb1e0009aa947b8ea3",
       "geometrySourceSha256": "8f94c6e5be23b9d1d1319af856a8e692b5a296faea0b809a3558607a615ec327"
     },
     {
@@ -104,9 +104,9 @@
       "inventoryIds": [
         "I03"
       ],
-      "source": "equipment-lab/data/models/etc.smartfade1248.inspection/preview.jpg, copied unchanged",
-      "bytes": 24181,
-      "sha256": "59cac94bbccc64c8e45545a134be6e1cc0ac612d703b7d1be71191bfc423c484",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 27146,
+      "sha256": "c0daae639ee3b70ecd3b0b2f2058731d624050f4bc54ef795e403100e76ac887",
       "geometrySourceSha256": "75919b2561f713fc124371ff02777cd706666bd386f52262a2370dd6e8862a2f"
     },
     {
@@ -121,9 +121,9 @@
       "inventoryIds": [
         "R10"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R10.jpg, copied unchanged",
-      "bytes": 26883,
-      "sha256": "e130a3e0de49b86abcf3af3d269322e283264a34c7f3a4de54e87664858aba3c",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 22467,
+      "sha256": "233696fa0187c737d27ca61d8cc17432e89d0db4030550cda7edabe4d0700289",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -138,9 +138,9 @@
       "inventoryIds": [
         "R08"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R08.jpg, copied unchanged",
-      "bytes": 33003,
-      "sha256": "0f32e509aa661293149f692823517aa1ff95fa254c9e358e7d048eca85638484",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 30396,
+      "sha256": "901dcffedd580132fb07d4e31f12a0c92ad51af3454b0a8937d6053f869ca205",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -148,9 +148,9 @@
       "inventoryIds": [
         "R02"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R02.jpg, copied unchanged",
-      "bytes": 25296,
-      "sha256": "81e07a566da495c53904db36766dcea987d80a83331caf8375789ae5c5138481",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 25802,
+      "sha256": "83ccb01999678f7c77a678109682426cadec050b36d4cc50d8661a548412cd25",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -158,9 +158,9 @@
       "inventoryIds": [
         "C01"
       ],
-      "source": "equipment-lab/data/models/fujinon.xa66.inspection/preview.jpg, copied unchanged",
-      "bytes": 13944,
-      "sha256": "2a9d904c5f6d96256b81a353ac2553e440a445d0ba5e94b0e7238434dbb7714c",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 14984,
+      "sha256": "7612326673485c7b7d8ec078cc7b6ea545e34513e5c6733732285ed5aa9fc255",
       "geometrySourceSha256": "7641d24dfaa91843a6fcfabba1b4ce6adb117a7da5d92d030fb9555b6d4839ba"
     },
     {
@@ -168,9 +168,9 @@
       "inventoryIds": [
         "C03"
       ],
-      "source": "equipment-lab/data/models/generic.camerabody.inspection/preview.jpg, copied unchanged",
-      "bytes": 11915,
-      "sha256": "9e0b18a1aaac5cf7266f3438baff7d4acc92cc7da691ede8747f1143db9eb0c0",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 12714,
+      "sha256": "978a3e147b6880e807425ea5044aa0bc58c94360947fb1923debc95ff4c2f7cc",
       "geometrySourceSha256": "d20c6f233c304b04ce995beed6de41bb165dc176bae595b449e761d5e7d27218"
     },
     {
@@ -178,9 +178,9 @@
       "inventoryIds": [
         "C05"
       ],
-      "source": "equipment-lab/data/models/generic.lenscradle.inspection/preview.jpg, copied unchanged",
-      "bytes": 7586,
-      "sha256": "9c3d17df67efd9f5add59dd87d8912296f7acde64187a5b5cd67e771110c5386",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 7029,
+      "sha256": "3d2ac8e11cf04795a30ff3cf9a52f61872ea4670a4b8886c78e3b93d44868ad0",
       "geometrySourceSha256": "2051b233003c1acdc2bae820fc6873e6f2e7ca553e9f75ce4d2fe3ca8532cea8"
     },
     {
@@ -188,9 +188,9 @@
       "inventoryIds": [
         "C04"
       ],
-      "source": "equipment-lab/data/models/generic.studiofinder.inspection/preview.jpg, copied unchanged",
-      "bytes": 9556,
-      "sha256": "6ffaa796df7e38dbcfac0621a0bd4b528a22c6f9b2fa164be6ee20d6a4fe24cc",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 10911,
+      "sha256": "1e36bfc4764d46da4e6f082d4cde6973d54560d6c739444c2295bcca2e0e8558",
       "geometrySourceSha256": "eb7b65e84cc4160998fd05ce83754e7e26963dd9ba3da2bcff2d4d706e0286e4"
     },
     {
@@ -198,9 +198,9 @@
       "inventoryIds": [
         "C06"
       ],
-      "source": "equipment-lab/data/models/generic.tripod.inspection/preview.jpg, copied unchanged",
-      "bytes": 10599,
-      "sha256": "b43946608702885d9794152308d72c3f767ca1142289aac1b8b0d86b0f854825",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 12114,
+      "sha256": "982ab93fe3423cddd08823e11ee8ff40f7ae9090c6b51e1314fed153a6a81477",
       "geometrySourceSha256": "ec9360e18a2adc17d558bb64b22ad2a261fcc1e45f355674d614bff1c2f54e86"
     },
     {
@@ -386,9 +386,9 @@
       "inventoryIds": [
         "F03"
       ],
-      "source": "equipment-lab/data/models/birddog.p240.inspection/preview.jpg, copied unchanged",
-      "bytes": 13759,
-      "sha256": "4317f85d730ad52e27e0c57d5c6a7f984ce6765d6fce95dd9068093ce2cd9696",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 14637,
+      "sha256": "e1029ec071ae6a008d68e76571258330242a31fd59c57c9cb1d8d22e9f489bb7",
       "geometrySourceSha256": "97b2c56070b5b45b6c9436babf38da9a23bd00324fc101f0730fafeac5f96f25"
     },
     {
@@ -396,9 +396,9 @@
       "inventoryIds": [
         "P02"
       ],
-      "source": "DaveHomeAssist/equipment-lab@7c81bb60335e68ff4d767093a34de32919a21601 release/models/panasonic.ptdw830.inspection/preview.jpg, unchanged; rendered from the reloaded GLB by the package build, light stage #e9eae0",
-      "bytes": 20306,
-      "sha256": "dbcd16d15f639b9f387dec1fc0c1887e423857f975ce702cb429c63ac3b4960d",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 16053,
+      "sha256": "aea40c36fe9339b329638cb5754b14fa66d3008525bea843587e0a4ebc934319",
       "geometrySourceSha256": "b555022fc2ba289d341668605a6d99760dfe13552db31058c91b602d128caaba"
     },
     {
@@ -406,9 +406,9 @@
       "inventoryIds": [
         "P03"
       ],
-      "source": "DaveHomeAssist/equipment-lab@7c81bb60335e68ff4d767093a34de32919a21601 release/models/panasonic.ptrz970.inspection/preview.jpg, unchanged; rendered from the reloaded GLB by the package build, light stage #e9eae0",
-      "bytes": 20076,
-      "sha256": "d3f02e97b3cb05b4ec8fe6a8f7ed7e6daef69f5cae3ef4642ca53c8007291a9c",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 15802,
+      "sha256": "94d7bdc40174eccd44a3d389a28cadf5d61cd7c1c488a8538cae7820826f1489",
       "geometrySourceSha256": "0c139dd9d72c73f55f86631b188e2e9c513d73423df7d7d1a053cc030d4a8006"
     },
     {
@@ -416,9 +416,9 @@
       "inventoryIds": [
         "R11"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R11.jpg, copied unchanged",
-      "bytes": 30295,
-      "sha256": "9ba9d105dbe6af01accc63f968e8066408dbcfdfdfdb339bdd77bd37a364c4da",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 31464,
+      "sha256": "9978b49c4ee45dd3ecce7bf59d1259eea5ac489aceb3456c9345e1bc9f131835",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -433,9 +433,9 @@
       "inventoryIds": [
         "R05"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R05.jpg, copied unchanged",
-      "bytes": 13991,
-      "sha256": "d5d41567167bd445ed7cbb3256d6955ec21d5f7d1c5aefdd01039835a3e88202",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 16743,
+      "sha256": "13faf15da168481cd0b2ebba12fa99bbf5ab51891be16460e2424e3f48082150",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -443,9 +443,9 @@
       "inventoryIds": [
         "F04"
       ],
-      "source": "equipment-lab/data/models/ptzoptics.superjoyg1.inspection/preview.jpg, copied unchanged",
-      "bytes": 14266,
-      "sha256": "583c0604b0d0bc10968d8fb5541fe1b23effdcfcfb9a85c5f83eafca6557851c",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 15594,
+      "sha256": "2b758c20c85d3f2665f53e04e6f6c6bf446705184ab2eb9dc0d3f814b5d70b2b",
       "geometrySourceSha256": "cd2310196794ba5b17997ec243261d91759692a73ad0d855a27c582f8a3898d2"
     },
     {
@@ -453,9 +453,9 @@
       "inventoryIds": [
         "R13"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R13.jpg, copied unchanged",
-      "bytes": 14080,
-      "sha256": "0b821117f77b52b00005303740117f055da1194bce43bd005f4a4e2f9bc74cb3",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 15792,
+      "sha256": "4bb1500d84ae49dd727c6a1e2671bb858ddd64f3b63eb7cc46e8d9b14eabff61",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -463,9 +463,9 @@
       "inventoryIds": [
         "R01"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R01.jpg, copied unchanged",
-      "bytes": 24830,
-      "sha256": "d60b1256667b8e79385db9b32692483b9abfaae443d0e62668516a7989f407fd",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 22104,
+      "sha256": "e6889dd8340644de8ad8c7671a9d5e6c3c9ad6a5e236673f7657b8dd0f0ebdc1",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -473,9 +473,9 @@
       "inventoryIds": [
         "R03"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R03.jpg, copied unchanged",
-      "bytes": 19895,
-      "sha256": "833019d03278eb1a07558356ec6fbd99632a96bfa5d8735082bb24ef44ba2314",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 17181,
+      "sha256": "23329395b1cc5ce13b677efc233fab9a4f9e807be05b7c0cc1a26634c6f8c56c",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -483,9 +483,9 @@
       "inventoryIds": [
         "R06"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R06.jpg, copied unchanged",
-      "bytes": 31772,
-      "sha256": "34b6775cdff4e6e0594cb9cd28e86c626bb6bd0fc70ac46bc01fdecd78135e70",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 39791,
+      "sha256": "8daefeb73563787988944f5b601402af1a59e08d12935aa98258a96b2259a6c1",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -493,9 +493,9 @@
       "inventoryIds": [
         "R07"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R07.jpg, copied unchanged",
-      "bytes": 16185,
-      "sha256": "6b85061e88bdb52ec1799933cf6eb9d38fc801a4cd154bba461583beed00547b",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 14767,
+      "sha256": "792f6688eb33538d307153d3ae6c055eab09849ffebb1d4a1158c608c30327f5",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     },
     {
@@ -503,9 +503,9 @@
       "inventoryIds": [
         "R09"
       ],
-      "source": "equipment-lab/data/models/fmp.camerarig.inspection/previews/R09.jpg, copied unchanged",
-      "bytes": 34705,
-      "sha256": "b90667eefb2fb3d30373e9d38bbcd71a5ea7ec140086add6d372f8617ced1538",
+      "source": "Rendered by scripts/equipment_lab_previews.mjs on the inspector stage (apps/equipment-lab/src/stage.ts) from the view the inspector opens on; only a shared rig marks its row, as the inspector does; 800 x 500 JPEG",
+      "bytes": 24418,
+      "sha256": "9a4566f38bbe654ae27a7c475cb07c04089b73b081d69980648f02c8056efc8f",
       "geometrySourceSha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
     }
   ]

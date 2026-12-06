@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. Gear Library preview cards on one stage
+
+- The 30 cards of entries that open in the 3D inspector are re-rendered on the inspector's stage, from the view it opens on, with the same background, lighting, tone mapping and contact shadow. Each rig card (R01 to R13) is framed on its own part and marks it, so the thirteen no longer look alike.
+- `node scripts/equipment_lab_previews.mjs [id ...]` regenerates them and rewrites `equipment-lab/previews/manifest.json`. Cards for entries that open an existing viewer are unchanged.
+
 ## December 6, 2026. Gear Library inspector polish
 
 - Every Equipment Lab model now opens on one shared stage (`apps/equipment-lab/src/stage.ts`): neutral tone mapping, a small room environment for metal and plastic, a warm key and cool fill, and a soft contact shadow under the footprint. It adds one draw call per model.
