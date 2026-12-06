@@ -137,3 +137,8 @@ Automated checks don't establish physical touch behaviour or operator acceptance
 ### Show Ops gig checklists
 
 Open **Project** in Show Ops to choose a fictional show or add a checklist to the current show. Each of the six gig types has tasks for Advance, Prep, Load In, Show, Strike and Closeout. Adding a phase creates ordinary Show Ops tasks. Use **Save show** to persist their status. Adding the same phase again preserves existing records. **Open printable phase checklist** opens the selected phase with its current task states. **Generate advance questions** previews power, network, rigging, access and labor questions for the selected gig. Operators can exclude a topic and download the questions as plain text.
+
+
+### Show Ops tech rider
+
+In **Project**, name the show and open **Tech rider**. Load an Audio plan or older Input List JSON, then load the StagePlotter JSON for the same show. Select the inputs and stage items the recipient needs and enter the production needs. The print preview preserves stage positions, rotations and numbered labels. If the rider is too long for US Letter, reduce the selection or shorten the text and preview again. Use the browser print dialog to save the PDF. The rider draft stays in the current Show Ops session and clears when another show replaces it. Source exports stay on the device.

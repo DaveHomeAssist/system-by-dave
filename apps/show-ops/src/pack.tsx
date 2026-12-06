@@ -3,6 +3,7 @@ import type { Panel, View } from "../../shared/av-console/layout";
 import { download, errorText, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
 import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview } from "../../../show-ops/model.mjs";
 import { DEFAULT_VIEWS, LIBRARY, loadDocument, parseDocument, preserveWorkspace, saveDocument, type ShowDocument } from "./model";
+import { useTechRider } from "./TechRider";
 import { GigChecklist } from "./GigChecklist";
 import { GigTemplatePicker } from "./GigTemplatePicker";
 import { useRecovery } from "./recovery";
@@ -59,6 +60,7 @@ export function useShowOpsPack(host: PackHost): Pack {
   });
   const [doc, setDoc] = useState<ShowDocument>(initial.doc);
   const [saved, setSaved] = useState(JSON.stringify(initial.doc));
+  const rider = useTechRider(doc.show, doc.date);
   const baseline = useRef(initial.raw);
   const currentDoc = useRef(doc); currentDoc.current = doc;
   const dirty = JSON.stringify(doc) !== saved;
@@ -72,7 +74,7 @@ export function useShowOpsPack(host: PackHost): Pack {
   const views = useMemo(() => doc.workspace?.views.length ? doc.workspace.views : DEFAULT_VIEWS, [doc.workspace]);
   const open = handoff(doc);
   function notify(text: string, error = false) { setMessage(text); setProblem(error); host.notify(text, error); }
-  function recoverDocument(next: ShowDocument) { setDoc(next); setCopy(null); setPending(null); host.resetLayout(); }
+  function recoverDocument(next: ShowDocument) { rider.clear(); setDoc(next); setCopy(null); setPending(null); host.resetLayout(); }
 
   async function store() {
     try {
@@ -127,7 +129,7 @@ export function useShowOpsPack(host: PackHost): Pack {
     if (!pending) return;
     try {
       if (JSON.stringify(doc) !== pending.before || localStorage.getItem(KEY) !== pending.stored) throw new Error("Show Ops changed after preview. Review the backup again before replacing edits.");
-      setDoc(pending.doc); setPending(null); setCopy(null); host.resetLayout();
+      rider.clear(); setDoc(pending.doc); setPending(null); setCopy(null); host.resetLayout();
       notify("Backup loaded as unsaved edits. Save to keep it on this device.");
     } catch (error) { setPending(null); notify(errorText(error, fallback), true); }
   }
@@ -152,6 +154,7 @@ export function useShowOpsPack(host: PackHost): Pack {
           setDoc(current => ({ ...current, tasks: [...current.tasks, ...rows.filter(row => !current.tasks.some(task => task.id === row.id))] }));
         }}
         toggle={row => setDoc(current => preserveWorkspace(current, updateRecord(current, "tasks", row.id, "status", row.status === "Done" ? "Open" : "Done")))} />
+      {rider.editor}
       <section><h2>Restore a Show Ops backup</h2>{fileInput("import", "JSON backup")}<div id="preview">{pending && <div className="ops-preview"><strong>{pending.doc.show || "Untitled show"}</strong><p>{pending.doc.date || "No date"} · {pending.doc.rooms.length} rooms · {pending.doc.crew.length} crew · {pending.doc.tasks.length} tasks</p><button id="confirm-import" className="primary" onClick={confirmRestore}>Replace current show</button><button id="cancel-import" onClick={() => { reading.current++; setPending(null); notify("Import cancelled. Nothing saved."); }}>Cancel</button></div>}</div></section>
       <section className="ops-form"><h2>Show</h2><label>Show name<input id="name" maxLength={200} value={doc.show} onChange={e => setDoc(d => ({ ...d, show: e.target.value }))} placeholder="e.g. Fall gala" /></label><label>Show date<input id="date" type="date" value={doc.date} onChange={e => setDoc(d => ({ ...d, date: e.target.value }))} /></label><label className="ops-notes">Operating notes<textarea id="notes" maxLength={10000} value={doc.notes} onChange={e => setDoc(d => ({ ...d, notes: e.target.value }))} placeholder="Venue, contacts, briefing…" /></label></section>
       <section><h2>Save and backup</h2><p>Export current edits, views and exact source text. Copies may contain crew phone numbers; keep backups private.</p><button id="saveDocBtn" className="primary" disabled={blocked} onClick={() => void store()}>Save show</button><button id="export" onClick={() => download("show-ops-backup.json", JSON.stringify(doc, null, 2))}>Export JSON</button>{initial.raw !== null && blocked && <button onClick={() => download("show-ops-original.txt", initial.raw!)}>Download original saved bytes</button>}</section>

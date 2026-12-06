@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. One-page tech rider
+
+- Show Ops can print selected audio inputs, a StagePlotter layout and production needs together. The preview checks that the selections fit on one US Letter page at actual size.
+
 ## December 6, 2026. Broadcast sample and gig checklists
 
 - Show Ops now includes a studio broadcast alongside the esports final. Build a phase checklist for any of the six gig types, track its tasks in the existing show, and open a printable copy of the selected phase. Generate and download advance questions by gig and topic.
