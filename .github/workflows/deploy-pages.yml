@@ -547,6 +547,12 @@ jobs:
           CUTOVER_AUTH_VERIFIED: ${{ vars.HOUSEVIDEO_WALK_AUTH_VERIFIED }}
         run: node scripts/check_domain_cutover_ready.mjs housevideo-walk --preflight
 
+      - name: Verify FMP cutover prerequisites
+        env:
+          DEPLOY_KEY: ${{ secrets.HOUSEVIDEO_FMP_DEPLOY_KEY }}
+          CUTOVER_AUTH_VERIFIED: ${{ vars.HOUSEVIDEO_FMP_AUTH_VERIFIED }}
+        run: node scripts/check_domain_cutover_ready.mjs housevideo-fmp --preflight
+
       - name: Stage public site
         run: |
           node scripts/stage_public_site.mjs --out _site
@@ -571,6 +577,17 @@ jobs:
 
       - name: Verify walk destination before publishing redirects
         run: node scripts/check_domain_cutover_ready.mjs housevideo-walk --live _sites/housevideo-walk
+
+      # FMP Video Operations moved from housevideo.app to fmp.housevideo.app. Publish and read
+      # it back before systembydave.com or housevideo.app start redirecting to it.
+      - name: Publish fmp.housevideo.app
+        env:
+          DEPLOY_KEY: ${{ secrets.HOUSEVIDEO_FMP_DEPLOY_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: scripts/publish_domain_site.sh housevideo-fmp _sites/housevideo-fmp DaveHomeAssist/housevideo-fmp "$GITHUB_SHA"
+
+      - name: Verify FMP destination before publishing redirects
+        run: node scripts/check_domain_cutover_ready.mjs housevideo-fmp --live _sites/housevideo-fmp
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

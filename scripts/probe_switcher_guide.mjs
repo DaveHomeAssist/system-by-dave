@@ -108,7 +108,7 @@ await check('the offline copy opens from disk with no network', () => {
   assert(offline.requests.every((url) => url.startsWith('file:') || url.startsWith('data:')), `network requests: ${offline.requests.filter((url) => !url.startsWith('file:') && !url.startsWith('data:')).join(', ')}`);
   assert(offline.status === model.status && offline.parts === model.parts, `offline ${offline.status} ${offline.parts}`);
   assert(offline.skip === '#atem-explorer', `skip link ${offline.skip}`);
-  assert(offline.parent === 'https://housevideo.app/fmp/', `site bar parent ${offline.parent}`);
+  assert(offline.parent === 'https://fmp.housevideo.app/fmp/', `site bar parent ${offline.parent}`);
 });
 
 const noWebgl = await launch(['--disable-webgl', '--disable-3d-apis']);

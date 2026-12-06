@@ -20,7 +20,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MODEL = 'fmp/models/atem-hd8-iso.html';
 const OUT = 'switcher/guide';
 const OFFLINE = 'atem-hd8-iso-guide-offline.html';
-const ORIGIN = 'https://housevideo.app';
+const ORIGIN = 'https://fmp.housevideo.app';
 const TITLE = 'ATEM HD8 ISO Interactive Guide | FMP Video Operations';
 const DESCRIPTION = 'Interactive ATEM Television Studio HD8 ISO study model with 227 sourced components and local switching practice.';
 const read = (file, encoding = 'utf8') => readFileSync(join(ROOT, file), encoding);

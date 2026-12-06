@@ -5,10 +5,67 @@
   "sites": [
     {
       "id": "housevideo",
-      "name": "FMP Video Operations",
+      "name": "House Video",
       "domain": "housevideo.app",
       "repository": "DaveHomeAssist/housevideo",
       "deployKeySecret": "HOUSEVIDEO_DEPLOY_KEY",
+      "cutover": true,
+      "home": "/",
+      "landingPage": "housevideo-home/index.html",
+      "pages": [
+        "housevideo-home/"
+      ],
+      "movedTo": {
+        "fmp/": "housevideo-fmp",
+        "fmp-index/": "housevideo-fmp",
+        "switcher/": "housevideo-fmp",
+        "shader/": "housevideo-fmp",
+        "ursa-broadcast-g2/": "housevideo-fmp",
+        "backfocus/": "housevideo-fmp",
+        "camera-sim/": "housevideo-fmp",
+        "fmpwalk/": "housevideo-walk",
+        "fmp-walk/": "housevideo-walk"
+      },
+      "redirects": [
+        {
+          "path": "walk/",
+          "target": "https://walk.housevideo.app/fmpwalk/",
+          "title": "FMP Preshow Walk",
+          "description": "The FMP preshow walk lives at walk.housevideo.app."
+        }
+      ],
+      "retireWorkers": [
+        {
+          "path": "shader/practice-worker.js",
+          "cachePrefix": "sbd-shader-practice-"
+        }
+      ],
+      "assets": [],
+      "robotsDisallow": [
+        "/404.html",
+        "/transfer.html"
+      ],
+      "storage": {
+        "registryKeys": false,
+        "revision": 2,
+        "keys": [
+          "shader.practice.session.v1",
+          "shader.practice.theme.v1"
+        ],
+        "prefixes": [
+          "fmp"
+        ],
+        "indexedDB": [
+          "fmpPhotosV1"
+        ]
+      }
+    },
+    {
+      "id": "housevideo-fmp",
+      "name": "FMP Video Operations",
+      "domain": "fmp.housevideo.app",
+      "repository": "DaveHomeAssist/housevideo-fmp",
+      "deployKeySecret": "HOUSEVIDEO_FMP_DEPLOY_KEY",
       "keepPreviousAssets": [
         "camera-sim"
       ],
@@ -23,10 +80,6 @@
         "backfocus/",
         "camera-sim/"
       ],
-      "movedTo": {
-        "fmpwalk/": "housevideo-walk",
-        "fmp-walk/": "housevideo-walk"
-      },
       "assets": [],
       "robotsDisallow": [
         "/404.html",

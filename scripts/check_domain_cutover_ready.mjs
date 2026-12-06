@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 
 export function checkPrerequisites(env) {
-  assert.ok(env.DEPLOY_KEY?.trim(), 'Missing destination deploy key; keep the existing walk live.');
+  assert.ok(env.DEPLOY_KEY?.trim(), 'Missing destination deploy key; keep the existing site live.');
   assert.equal(env.CUTOVER_AUTH_VERIFIED, 'true',
-    'Verify Google OAuth origins and backend FMP_ALLOWED_ORIGINS, then record HOUSEVIDEO_WALK_AUTH_VERIFIED=true.');
+    'Verify Google OAuth origins and backend FMP_ALLOWED_ORIGINS for the new origin, then record its repository variable '
+    + '(HOUSEVIDEO_WALK_AUTH_VERIFIED or HOUSEVIDEO_FMP_AUTH_VERIFIED)=true.');
 }
 
 // GitHub Pages sends cache-control: max-age=600 and its CDN ignores the query

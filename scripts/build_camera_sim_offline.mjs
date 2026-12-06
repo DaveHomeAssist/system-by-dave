@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'camera-sim');
 const OFFLINE_FILE = 'fmp-camera-simulator-offline.html';
-const SUITE_ORIGIN = 'https://housevideo.app';
+const SUITE_ORIGIN = 'https://fmp.housevideo.app';
 
 function fail(message) {
   console.error(`build_camera_sim_offline: ${message}`);

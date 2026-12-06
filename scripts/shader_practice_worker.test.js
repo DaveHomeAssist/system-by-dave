@@ -10,7 +10,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const SOURCE = fs.readFileSync(path.join(__dirname, '..', 'shader', 'practice-worker.js'), 'utf8');
-const SCOPE = 'https://housevideo.app/shader/';
+const SCOPE = 'https://fmp.housevideo.app/shader/';
 
 class MemoryCache {
   constructor() { this.entries = new Map(); }

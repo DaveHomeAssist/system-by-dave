@@ -294,7 +294,11 @@ function resolveRef(file, raw, site) {
     try { url = new URL(ref); } catch { return { kind: 'skip' }; }
     const host = url.host.toLowerCase();
     if (SOURCE_HOSTS.has(host)) return { kind: 'source', path: decodeURIComponent(url.pathname) };
-    if (host !== site.domain && host !== `www.${site.domain}`) return { kind: 'skip' };
+    // A site that took over routes from another domain (that site's movedTo) still finds
+    // absolute links to those routes on the previous domain; they name its own files.
+    const alias = (site.aliasRoutes || []).find((entry) => (host === entry.domain || host === `www.${entry.domain}`)
+      && entry.routes.some((route) => url.pathname.startsWith(`/${route}`) || url.pathname === `/${route.replace(/\/$/, '')}`));
+    if (!alias && host !== site.domain && host !== `www.${site.domain}`) return { kind: 'skip' };
     pathname = decodeURIComponent(url.pathname);
   } else {
     const clean = ref.split(/[?#]/)[0];
@@ -509,7 +513,7 @@ function stageEngineeringBlog(dir, origin) {
   }
 }
 
-function notFoundPage(site) {
+function notFoundPage(site, options = {}) {
   const title = escapeHtml(site.name);
   if (site.registry) {
     return `<!doctype html>
@@ -564,13 +568,18 @@ button.btn{font:inherit;cursor:pointer;margin-top:16px}
 </html>
 `;
   }
+  const forward = options.config ? movedRouteForwarder(site, options) : '';
+  const scriptPolicy = forward ? ` script-src 'sha256-${crypto.createHash('sha256').update(forward).digest('base64')}';` : '';
+  const movedLinks = forward ? Object.entries(site.movedTo).map(([route, targetId]) => options.config.sites.find((entry) => entry.id === targetId))
+    .filter((target, index, all) => all.indexOf(target) === index)
+    .map((target) => `<a href="${escapeHtml(options.siteOrigins[target.id] || `https://${target.domain}`)}${escapeHtml(target.home)}">${escapeHtml(target.name)}</a>`).join(' · ') : '';
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Page not found | ${title}</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline';${scriptPolicy} base-uri 'none'; form-action 'none'">
+${forward ? `<script>${forward}</script>\n` : ''}<title>Page not found | ${title}</title>
 <meta name="description" content="That address is not part of ${title}.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
@@ -582,7 +591,7 @@ button.btn{font:inherit;cursor:pointer;margin-top:16px}
 <main id="main" tabindex="-1">
 <h1>Page not found</h1>
 <p>That address is not part of ${title} on ${escapeHtml(site.domain)}.</p>
-<p><a href="${site.home}">Open ${title}</a> · <a href="/">${escapeHtml(site.domain)} home</a></p>
+${movedLinks ? `<p>Moved: ${movedLinks}</p>\n` : ''}<p>${site.home === '/' ? '' : `<a href="${site.home}">Open ${title}</a> · `}<a href="/">${escapeHtml(site.domain)} home</a></p>
 </main>
 </body>
 </html>
@@ -626,6 +635,82 @@ function transferPage(site, origin) {
 </body>
 </html>
 `;
+}
+
+// Absolute links to a route that moved from one domain to another (a site's movedTo) are
+// rewritten to the new domain in every staged copy, so pages never bounce through the
+// previous domain's redirect stub. Managed exports (fmp/, fmpwalk/) keep their committed
+// bytes in this repository; only the published copy changes.
+const REWRITE_TEXT = /\.(?:html?|m?js|css|json|xml|webmanifest|txt)$/i;
+
+function movedRouteRewrites(config, siteOrigins, simulate) {
+  const rewrites = [];
+  for (const site of config.sites) {
+    for (const [route, targetId] of Object.entries(site.movedTo || {})) {
+      const target = config.sites.find((entry) => entry.id === targetId);
+      if (!target || !(target.cutover || simulate)) continue;
+      const to = `${siteOrigins[target.id] || `https://${target.domain}`}/${route}`;
+      for (const host of [site.domain, `www.${site.domain}`]) rewrites.push([`https://${host}/${route}`, to]);
+    }
+  }
+  return rewrites.sort((a, b) => b[0].length - a[0].length);
+}
+
+function rewriteMovedRoutes(text, rewrites, html = false) {
+  const swap = (part) => {
+    let out = part;
+    for (const [from, to] of rewrites) if (from !== to) out = out.split(from).join(to);
+    return out;
+  };
+  if (!html) return swap(text);
+  // Inline scripts and styles are often pinned by a CSP hash; their bytes never change.
+  return text.split(/(<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>)/i)
+    .map((part, index) => (index % 2 ? part : swap(part))).join('');
+}
+
+// Only sites that hand routes to each other (movedTo) rewrite: other sites keep linking to the
+// previous domain, whose redirect stubs still lead to the new one.
+function rewritesFor(site, options) {
+  const linked = options.config.sites.some((entry) => Object.keys(entry.movedTo || {}).length
+    && (entry.id === site.id || Object.values(entry.movedTo).includes(site.id)));
+  return linked ? options.rewrites : [];
+}
+
+// Replaces a service worker that used to run on this domain for pages that moved away:
+// it deletes that worker's caches, unregisters itself and reloads open pages so they
+// reach the redirect stubs instead of a cached copy.
+function retireWorkerScript(site, worker) {
+  const prefix = String(worker.cachePrefix || '');
+  if (!prefix) throw new Error(`${site.id} retireWorkers ${worker.path} needs a cachePrefix.`);
+  return `'use strict';
+
+/* ${worker.path} moved off ${site.domain}. This replaces the old worker: it deletes
+   its caches, unregisters itself and reloads open pages so they reach the redirect.
+   Generated by scripts/stage_domain_sites.mjs (retireWorkers in scripts/domain-sites.json). */
+self.addEventListener('install', function(){ self.skipWaiting(); });
+self.addEventListener('activate', function(event){
+  event.waitUntil(caches.keys().then(function(names){
+    return Promise.all(names.filter(function(name){ return name.indexOf(${JSON.stringify(prefix)})===0; }).map(function(name){ return caches.delete(name); }));
+  }).then(function(){
+    return self.registration.unregister();
+  }).then(function(){
+    return self.clients.matchAll({type:'window'});
+  }).then(function(clients){
+    clients.forEach(function(client){ if('navigate' in client) client.navigate(client.url); });
+  }));
+});
+`;
+}
+
+// The previous domain's 404 page forwards any other address under a moved route
+// (path, query and hash kept), so deep links the stubs do not cover still land.
+function movedRouteForwarder(site, options) {
+  const map = Object.entries(site.movedTo || {}).map(([route, targetId]) => {
+    const target = options.config.sites.find((entry) => entry.id === targetId);
+    return [`/${route}`, options.siteOrigins[targetId] || `https://${target.domain}`];
+  }).sort((a, b) => b[0].length - a[0].length);
+  if (!map.length) return '';
+  return `(function(){var m=${JSON.stringify(map)},p=location.pathname;for(var i=0;i<m.length;i++){var r=m[i][0];if(p===r.slice(0,-1)||p.indexOf(r)===0){location.replace(m[i][1]+(p===r.slice(0,-1)?r:p)+location.search+location.hash);return;}}})();`;
 }
 
 function stubPage(site, origin, file, host) {
@@ -817,18 +902,25 @@ function stageSite(site, closed, policy, options) {
   const dir = path.join(options.out, site.id);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
+  const rewrites = rewritesFor(site, options);
   for (const file of [...closed.files].sort()) {
     const target = path.join(dir, file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     if (file === FIELD_KIT_PAGE) {
       // Indexed only once checkout is live (scripts/field_kit_launch.mjs).
       fs.writeFileSync(target, stagedFieldKitPage(read('js/sbd-launch-config.js'), read(file)));
+    } else if (rewrites.length && REWRITE_TEXT.test(file)) {
+      const text = read(file);
+      const rewritten = rewriteMovedRoutes(text, rewrites, /\.html?$/i.test(file));
+      if (rewritten === text) fs.copyFileSync(abs(file), target);
+      else fs.writeFileSync(target, rewritten);
     } else {
       fs.copyFileSync(abs(file), target);
     }
   }
   const origin = options.siteOrigins[site.id] || `https://${site.domain}`;
   const sourceOrigin = options.sourceOrigin || options.config.origin;
+  const stubs = [];
   if (site.landingPage) {
     const landing = read(site.landingPage);
     if (!landing.includes('content="noindex,follow"') || !landing.includes(`href="https://${site.domain}/"`)) {
@@ -845,7 +937,20 @@ function stageSite(site, closed, policy, options) {
       throw new Error(`${site.id} movedTo route ${route} is not owned by ${targetId}.`);
     }
     const movedOrigin = options.siteOrigins[moved.id] || `https://${moved.domain}`;
-    writeFile(dir, `${route}index.html`, stubPage(moved, movedOrigin, `${route}index.html`, site));
+    // Every page under the route gets its own stub, so a bookmark or printed link to a
+    // deep page keeps its path on the new domain (and the 404 page covers the rest).
+    const movedPages = [...(options.entriesById?.[moved.id]?.pages || [])]
+      .filter((file) => file.startsWith(route) && /\.html?$/i.test(file));
+    if (!movedPages.includes(`${route}index.html`)) movedPages.push(`${route}index.html`);
+    for (const file of movedPages.sort()) {
+      writeFile(dir, file, stubPage(moved, movedOrigin, file, site));
+      stubs.push(file);
+    }
+  }
+  for (const worker of site.retireWorkers || []) {
+    const rel = String(worker.path || '');
+    if (!rel || rel.startsWith('/') || rel.includes('..') || !/\.m?js$/.test(rel)) throw new Error(`${site.id} retireWorkers path ${rel || '(empty)'} must be a relative script path.`);
+    writeFile(dir, rel, retireWorkerScript(site, worker));
   }
   if (Object.keys(site.movedTo || {}).length) {
     for (const asset of ['js/domain-move.js', 'js/domain-storage.js', 'css/domain-move.css']) {
@@ -857,7 +962,7 @@ function stageSite(site, closed, policy, options) {
     stageEngineeringBlog(dir, origin);
   }
   stageRedirects(dir, site);
-  writeFile(dir, '404.html', notFoundPage(site));
+  writeFile(dir, '404.html', notFoundPage(site, options));
   writeFile(dir, 'transfer.html', transferPage(site, origin));
   writeFile(dir, 'js/domain-transfer-config.js', `window.SBD_DOMAIN_TRANSFER=${JSON.stringify({
     site: site.id, name: site.name, domain: site.domain, home: site.home, sourceOrigin,
@@ -903,8 +1008,7 @@ function stageSite(site, closed, policy, options) {
   // are guarded by verify:fmp. Source comments and the data-transfer origin constant
   // are not branding, so the rule is titles, link previews and navigation, which is what these are.
   if (site.home.startsWith('/fmp')) {
-    const generated = ['index.html', '404.html', 'transfer.html',
-      ...Object.keys(site.movedTo || {}).map((route) => `${route}index.html`)];
+    const generated = ['index.html', '404.html', 'transfer.html', ...stubs];
     for (const rel of generated) {
       const page = fs.readFileSync(path.join(dir, rel), 'utf8');
       if (/System by Dave|systembydave\.com/i.test(page)) {
@@ -1041,7 +1145,15 @@ function main() {
     const missing = config.sites.filter((site) => !args.siteOrigins[site.id]).map((site) => site.id);
     if (missing.length) throw new Error(`--simulate needs --site-origin for: ${missing.join(', ')}`);
   }
-  const options = { config, out, commit: sourceCommit(), siteOrigins: args.siteOrigins, sourceOrigin: args.sourceOrigin };
+  const options = { config, out, commit: sourceCommit(), siteOrigins: args.siteOrigins, sourceOrigin: args.sourceOrigin,
+    rewrites: movedRouteRewrites(config, args.siteOrigins, args.simulate), entriesById: {} };
+  for (const site of config.sites) {
+    const aliasRoutes = config.sites.map((previous) => ({
+      domain: previous.domain,
+      routes: Object.entries(previous.movedTo || {}).filter(([, targetId]) => targetId === site.id).map(([route]) => route)
+    })).filter((entry) => entry.routes.length);
+    Object.defineProperty(site, 'aliasRoutes', { value: aliasRoutes, enumerable: false });
+  }
   const generated = new Set(['index.html', '404.html', 'transfer.html', 'robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll', 'source.json', 'js/domain-transfer-config.js']);
   const policies = {};
   const movedIndex = new Map();
@@ -1065,6 +1177,7 @@ function main() {
       throw new Error(`${site.id} home ${site.home} is not one of its pages.`);
     }
     policies[site.id] = storagePolicy(site, registry);
+    options.entriesById[site.id] = entries;
     plans.push({ site, entries, cutover });
   }
 

@@ -117,7 +117,8 @@ const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // (workbench, camera rig, panel preview, and the Cartoni checklist).
 // The noindex reader at teleprompter/ (avbydave.com/teleprompter/) adds one.
 // It stays out of both sitemaps. The registry tool remains teleprompter.html.
-const expectedUnlisted = fieldKitListed ? 239 : 240;
+// The House Video front door source at housevideo-home/ is noindex; it is published at housevideo.app/ (one more).
+const expectedUnlisted = fieldKitListed ? 240 : 241;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;

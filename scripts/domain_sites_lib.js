@@ -77,4 +77,25 @@ function cutoverSites() {
   return config.sites.filter((site) => site.cutover);
 }
 
-module.exports = { SOURCE_ORIGIN, siteFor, originFor, sitemapFor, siteSitemap, cutoverSites };
+// scripts/stage_domain_sites.mjs rewrites absolute links to a route that moved between two
+// of these domains (a site's movedTo) in the published copy. Managed exports keep the
+// previous domain in their committed bytes, so gates read them through the same rewrite.
+function movedRouteRewrites() {
+  const rewrites = [];
+  for (const site of config.sites) {
+    for (const [route, targetId] of Object.entries(site.movedTo || {})) {
+      const target = config.sites.find((entry) => entry.id === targetId);
+      if (!target || !target.cutover) continue;
+      for (const host of [site.domain, `www.${site.domain}`]) rewrites.push([`https://${host}/${route}`, `https://${target.domain}/${route}`]);
+    }
+  }
+  return rewrites.sort((a, b) => b[0].length - a[0].length);
+}
+
+function publishedText(text) {
+  let out = String(text);
+  for (const [from, to] of movedRouteRewrites()) out = out.split(from).join(to);
+  return out;
+}
+
+module.exports = { SOURCE_ORIGIN, siteFor, originFor, sitemapFor, siteSitemap, cutoverSites, publishedText };

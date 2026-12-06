@@ -57,7 +57,8 @@ test('does nothing on a first publish or for an app that is gone', () => withTem
   assert.deepEqual(keepPreviousAssets(previous, join(root, 'empty'), 'camera-sim'), []);
 }));
 
-test('housevideo.app keeps the previous camera-sim build', () => {
-  assert.deepEqual(appsForSite('housevideo'), ['camera-sim']);
+test('fmp.housevideo.app keeps the previous camera-sim build', () => {
+  assert.deepEqual(appsForSite('housevideo-fmp'), ['camera-sim']);
+  assert.deepEqual(appsForSite('housevideo'), []);
   assert.deepEqual(appsForSite('housevideo-walk'), []);
 });

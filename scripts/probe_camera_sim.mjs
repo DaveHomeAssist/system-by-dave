@@ -221,7 +221,7 @@ async function closePanel(page) {
   await check('page loads with its metadata and no script errors', async () => {
     assert((await page.title()) === 'Camera Simulator | FMP Video Operations', `title ${await page.title()}`);
     assert((await page.locator('meta[name="robots"]').getAttribute('content')).includes('noindex'), 'robots meta is not noindex');
-    assert((await page.locator('link[rel="canonical"]').getAttribute('href')) === 'https://housevideo.app/camera-sim/', 'canonical');
+    assert((await page.locator('link[rel="canonical"]').getAttribute('href')) === 'https://fmp.housevideo.app/camera-sim/', 'canonical');
     assert((await page.locator('h1').count()) === 1, 'expected exactly one h1');
     assert(problems.length === 0, problems.join(' | '));
   });
@@ -1032,10 +1032,10 @@ await check('the standalone offline file runs from disk with networking disabled
   assert((await sim(page).snapshot()).pose.pan > 0, 'offline copy did not respond');
   assert(requests.every((url) => url.startsWith('file:') || url.startsWith('data:')), `network requests: ${requests.filter((u) => !u.startsWith('file:')).join(', ')}`);
   assert(problems.length === 0, problems.join(' | '));
-  assert((await page.locator('a[href="https://housevideo.app/fmp/"]').count()) > 0, 'suite link is not absolute');
+  assert((await page.locator('a[href="https://fmp.housevideo.app/fmp/"]').count()) > 0, 'suite link is not absolute');
   assert(await dmSansLoaded(page), 'the offline copy did not load its inlined DM Sans');
   await showTab(page, 'Session');
-  for (const href of ['https://housevideo.app/shader/practice.html', 'https://housevideo.app/fmp/rig/?equipment=rig&part=body']) {
+  for (const href of ['https://fmp.housevideo.app/shader/practice.html', 'https://fmp.housevideo.app/fmp/rig/?equipment=rig&part=body']) {
     assert((await page.locator(`a[href="${href}"]`).count()) > 0, `the offline copy does not link ${href}`);
   }
   await context.close();

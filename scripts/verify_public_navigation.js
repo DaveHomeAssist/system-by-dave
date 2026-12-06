@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { originFor } = require('./domain_sites_lib');
+const { originFor, publishedText } = require('./domain_sites_lib');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', '_hat-in-ring-src']);
@@ -107,7 +107,7 @@ const FMP_MANAGED_DIRS = ['fmp', 'fmpwalk'];
 // struck from them as well (Dave, 2026-09-22), so their return path is the FMP hub or the walk rather
 // than the publisher home. Exempting them from the home link is not a pass: each must carry that return.
 const FMP_SIBLING_PAGES = ['switcher/index.html', 'switcher/guide/index.html', 'switcher/guide/atem-hd8-iso-guide-offline.html', 'shader/index.html', 'shader/practice.html', 'backfocus/index.html', 'ursa-broadcast-g2/index.html', 'fmp-index/index.html', 'fmp-walk/index.html', 'camera-sim/index.html', 'camera-sim/fmp-camera-simulator-offline.html'];
-const FMP_RETURN_LINK = /href=["'](?:\/fmp\/|https:\/\/housevideo\.app\/fmp\/|\/fmpwalk\/|https:\/\/walk\.housevideo\.app\/fmpwalk\/)["']/i;
+const FMP_RETURN_LINK = /href=["'](?:\/fmp\/|https:\/\/(?:fmp\.)?housevideo\.app\/fmp\/|\/fmpwalk\/|https:\/\/walk\.housevideo\.app\/fmpwalk\/)["']/i;
 const FMP_SHELL_PAGES = [
   FMP_HUB,
   'fmp/camera/index.html',
@@ -206,7 +206,8 @@ function fmpShellGaps(file, source) {
   const pageUrl = new URL(routeFor(file), origin);
   const baseTag = source.match(/<base\s[^>]*>/i)?.[0];
   const baseUrl = baseTag && attribute(baseTag, 'href') !== undefined ? new URL(attribute(baseTag, 'href'), pageUrl) : pageUrl;
-  const body = bodyMarkup(source);
+  // Managed exports keep the previous domain in their bytes; read the published copy (scripts/stage_domain_sites.mjs).
+  const body = bodyMarkup(publishedText(source));
   const links = Array.from(body.matchAll(/<a\s[^>]*>/gi), (match) => attribute(match[0], 'href'))
     .filter((href) => href !== undefined)
     .map((href) => new URL(href, baseUrl));

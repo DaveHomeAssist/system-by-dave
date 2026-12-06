@@ -31,7 +31,12 @@ async function serve(directory) {
       if (!pathname.endsWith('/')) { response.writeHead(301, { Location: pathname + '/' }).end(); return; }
       file = path.join(file, 'index.html');
     }
-    if (!fs.existsSync(file)) { response.writeHead(404).end('Not found'); return; }
+    if (!fs.existsSync(file)) {
+      // GitHub Pages answers a missing path with the site's own 404.html.
+      const notFound = path.join(directory, '404.html');
+      if (fs.existsSync(notFound)) { response.writeHead(404, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' }); fs.createReadStream(notFound).pipe(response); return; }
+      response.writeHead(404).end('Not found'); return;
+    }
     const send = () => {
       response.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
       fs.createReadStream(file).pipe(response);
@@ -45,7 +50,10 @@ async function serve(directory) {
 
 let source = 'https://systembydave.com';
 const sites = [
-  { id: 'housevideo', origin: 'https://housevideo.app', route: '/fmp/', key: 'fmp.cutover.acceptance', database: 'fmpPhotosV1' },
+  // FMP Video Operations moved from housevideo.app to its own origin; housevideo.app is the
+  // House Video front door and keeps the FMP storage policy for backups made for it.
+  { id: 'housevideo-fmp', origin: 'https://fmp.housevideo.app', route: '/fmp/', key: 'fmp.cutover.acceptance', database: 'fmpPhotosV1' },
+  { id: 'housevideo', origin: 'https://housevideo.app', route: '/housevideo-home/', key: 'fmp.front-door.acceptance', database: 'fmpPhotosV1' },
   { id: 'avbydave', origin: 'https://avbydave.com', route: '/av/', key: 'sbd.showboard.cutover-acceptance', database: 'PixelForge' },
   // The preshow walk is its own origin. It claims the same fmp prefix and photo
   // database as the hub, so its acceptance key is distinct to keep the two apart.
@@ -215,8 +223,10 @@ try {
     for (const [route, targetId] of Object.entries(from.movedTo || {})) {
       const target = sites.find(site => site.id === targetId);
       assert.ok(target, `Missing acceptance target ${targetId}`);
+      // A moved page lands at its own path; a moved alias page (fmp-index/, fmp-walk/) forwards on to the target's home.
+      const alias = /http-equiv=["']refresh["']/i.test(fs.readFileSync(path.join(root, route, 'index.html'), 'utf8'));
       migrations.push({ ...target, sourceOrigin: sites.find(site => site.id === from.id).origin,
-        fromRoute: '/' + route, label: `${from.id} ${route} to ${targetId}` });
+        fromRoute: '/' + route, route: alias ? target.route : '/' + route, label: `${from.id} ${route} to ${targetId}` });
     }
   }
   const portfolioSource = source;
@@ -389,8 +399,8 @@ try {
 
   // Shading practice saves outside the fmp prefix; revision 2 offers the move
   // again to browsers that moved or skipped before its keys were listed.
-  await test('Shading practice session and theme reach housevideo.app after an older moved decision', async (page, context) => {
-    const site = sites.find(entry => entry.id === 'housevideo');
+  await test('Shading practice session and theme reach fmp.housevideo.app after an older moved decision', async (page, context) => {
+    const site = sites.find(entry => entry.id === 'housevideo-fmp');
     const expected = {
       'shader.practice.session.v1': JSON.stringify({ fixture: 'shading-session', attempt: 3 }),
       'shader.practice.theme.v1': 'light'
@@ -398,7 +408,7 @@ try {
     await page.goto(source + '/index.html');
     await page.evaluate(values => {
       Object.entries(values).forEach(([key, value]) => localStorage.setItem(key, value));
-      localStorage.setItem('sbd.domainMove.housevideo.v1', JSON.stringify({ state: 'moved', at: '2026-09-20T00:00:00.000Z' }));
+      localStorage.setItem('sbd.domainMove.housevideo-fmp.v1', JSON.stringify({ state: 'moved', at: '2026-09-20T00:00:00.000Z' }));
     }, expected);
     // The reference page runs no script, so nothing rewrites the keys on arrival.
     await page.goto(source + '/shader/?cutover=shading');
@@ -410,7 +420,7 @@ try {
     const original = await context.newPage();
     await original.goto(source + '/index.html');
     assert.deepEqual(await readValues(original), expected);
-    assert.equal(await original.evaluate(() => JSON.parse(localStorage.getItem('sbd.domainMove.housevideo.v1')).revision), 2);
+    assert.equal(await original.evaluate(() => JSON.parse(localStorage.getItem('sbd.domainMove.housevideo-fmp.v1')).revision), 2);
   });
 
   await test('AV registry storage keys survive transfer and backup restore', async (page, context) => {
@@ -645,7 +655,7 @@ try {
   await test('AV offline manifest and every supported page', async (page, context) => {
     page.setDefaultNavigationTimeout(20000);
     page.setDefaultTimeout(20000);
-    const site = sites[1];
+    const site = sites.find(entry => entry.id === 'avbydave');
     await page.goto(site.origin + '/av/');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000, polling: 100 });
     const manifest = await page.evaluate(async () => {
@@ -673,7 +683,7 @@ try {
   });
 
   if (!live) await test('AV claims a destination navigation missed during activation', async (page, context) => {
-    const site = sites[1];
+    const site = sites.find(entry => entry.id === 'avbydave');
     const directory = path.join(temporary, site.id);
     const observer = await context.newPage();
     let holdReturn = false, releaseCache, releaseNavigation;
@@ -733,9 +743,37 @@ try {
     }
   });
 
+  await test('House Video front door, walk redirect, deep-link forwarding and retired shader worker', async page => {
+    const home = sites.find(entry => entry.id === 'housevideo');
+    const fmp = sites.find(entry => entry.id === 'housevideo-fmp');
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const response = await page.goto(home.origin + '/');
+    assert.equal(response.status(), 200);
+    assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index,follow');
+    assert.match(await page.locator('h1').innerText(), /House Video/);
+    const mailtos = await page.locator('a[href^="mailto:"]').evaluateAll(links => [...new Set(links.map(link => new URL(link.href).pathname))]);
+    assert.deepEqual(mailtos, ['avbydave@gmail.com']);
+    assert.equal(await page.locator('a[href*="wst."]').count(), 0);
+    assert.doesNotMatch(await page.locator('body').innerText(), /\bWST\b/);
+    const walk = await (await page.request.get(home.origin + '/walk/')).text();
+    assert.match(walk, /rel="canonical" href="https:\/\/walk\.housevideo\.app\/fmpwalk\/"/);
+    assert.match(walk, /http-equiv="refresh" content="0; url=https:\/\/walk\.housevideo\.app\/fmpwalk\/"/);
+    assert.match(walk, /name="robots" content="noindex,follow"/);
+    // A path no stub covers: the 404 page forwards it with its query and hash.
+    await page.goto(home.origin + '/fmp/retired-page/?from=404#kept', { waitUntil: 'commit' });
+    await page.waitForURL(fmp.origin + '/fmp/retired-page/?from=404#kept');
+    await page.goto(home.origin + '/camera-sim?from=404#kept', { waitUntil: 'commit' });
+    await page.waitForURL(url => url.origin === fmp.origin && url.pathname === '/camera-sim/');
+    const worker = await (await page.request.get(home.origin + '/shader/practice-worker.js')).text();
+    assert.match(worker, /registration\.unregister\(\)/);
+    assert.match(worker, /sbd-shader-practice-/);
+    assert.deepEqual(errors, []);
+  });
+
   await test('FMP published pages and intentional CSP', async page => {
-    const site = sites[0];
-    const routes = ['/fmp/', '/fmp/house/', '/fmp/guide/', '/fmp/rig/', '/fmp/gear/', '/fmp/build/', '/fmp/ptz/', '/fmp/camera/', '/fmpwalk/', '/fmp-index/', '/fmp-walk/', '/switcher/', '/shader/', '/backfocus/', '/transfer.html'];
+    const site = sites.find(entry => entry.id === 'housevideo-fmp');
+    const routes = ['/fmp/', '/fmp/house/', '/fmp/guide/', '/fmp/rig/', '/fmp/gear/', '/fmp/build/', '/fmp/ptz/', '/fmp/camera/', '/fmp-index/', '/switcher/', '/switcher/guide/', '/shader/', '/shader/practice.html', '/ursa-broadcast-g2/', '/backfocus/', '/camera-sim/', '/transfer.html'];
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const route of routes) {

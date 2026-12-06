@@ -5,7 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const { modelFiles, modelContract } = require('./fmp_model_contract');
-const { originFor } = require('./domain_sites_lib');
+const { originFor, publishedText } = require('./domain_sites_lib');
 
 const site = path.resolve(__dirname, '..');
 const hash = data => crypto.createHash('sha256').update(data).digest('hex');
@@ -110,7 +110,8 @@ for (const release of releases) {
     for (const [, target] of source.matchAll(/href="#([^"]+)"/g)) assert.ok(source.includes(`id="${target}"`), `${release.directory}/${name}: missing skip target #${target}`);
     const route = name.replace(/index\.html$/, '');
     const canonical = `${originFor(`${release.directory}/`)}/${release.directory}/${route}`;
-    assert.ok(source.includes(`href="${canonical}"`), `${release.directory}/${name}: ${canonical}`);
+    // Managed exports keep their committed bytes; the stager rewrites moved-route links in the published copy.
+    assert.ok(publishedText(source).includes(`href="${canonical}"`), `${release.directory}/${name}: ${canonical}`);
     assert.ok(!sitemap.includes(`<loc>${canonical}</loc>`));
     if (release.directory === 'fmp') {
       // WEB-1: every FMP page takes the light-first fmpTheme preference before first paint, never the AV Suite key.
@@ -135,7 +136,7 @@ for (const release of releases) {
   release.provenance = provenance;
 }
 
-const entry = fs.readFileSync(path.join(site, 'fmp/index.html'), 'utf8');
+const entry = publishedText(fs.readFileSync(path.join(site, 'fmp/index.html'), 'utf8'));
 assert.match(entry, /class="startup-guidance"/);
 // The walk is an operator task on its own origin: the hub's Operators panel launches it by its
 // absolute address. The camera workspace, house board and bowl guide do not link it.
@@ -145,7 +146,7 @@ assert.doesNotMatch(entry, /href=["']\/fmpwalk\//, 'fmp/index.html: links the wa
 for (const name of ['camera.js', 'house/index.html', 'guide/index.html']) {
   assert.doesNotMatch(fs.readFileSync(path.join(site, 'fmp', name), 'utf8'), /(?:href=["'](?:https:\/\/walk\.housevideo\.app)?\/fmpwalk\/|['"]https:\/\/walk\.housevideo\.app\/fmpwalk\/['"])/, `${name}: walk launch remains in the operator/reference site`);
 }
-for (const target of ['https://housevideo.app/camera-sim/', '/shader/practice.html', 'rig/', 'models/atem-hd8-iso.html', 'ptz/SuperJoy-G1-Interactive-Guide.html', 'models/p240.html', 'models/ccu4.html']) {
+for (const target of [`${originFor('camera-sim/')}/camera-sim/`, '/shader/practice.html', 'rig/', 'models/atem-hd8-iso.html', 'ptz/SuperJoy-G1-Interactive-Guide.html', 'models/p240.html', 'models/ccu4.html']) {
   assert.ok(entry.includes(`<a class="model-card" href="${target}"`), `The 3D Gear Models tab must reach ${target}`);
 }
 assert.match(entry, /<span>3D Gear Models<\/span>/, 'fmp/index.html: the models panel is labelled 3D Gear Models');
@@ -166,10 +167,12 @@ assert.match(walkEntry, /Gmail opens a compose window; you decide whether to sen
 // /fmp/camera/ would resolve against the walk's domain, where nothing serves it.
 const walkCameraRoot = `${originFor('fmp/camera/')}/fmp/camera/`;
 assert.doesNotMatch(walkEntry, /id="cameraLaunch"|id="p-cam"|data-tab="cam"/, 'camera work is absent from Walk');
-assert.ok(walkEntry.includes(`var cameraRoot = "${walkCameraRoot}";`), 'walk legacy camera redirect is absolute');
+// The walk names the camera root inside an inline script whose CSP hash pins its bytes, so the stager leaves it;
+// the previous housevideo.app address still forwards to fmp.housevideo.app through its redirect stub.
+assert.ok([walkCameraRoot, 'https://housevideo.app/fmp/camera/'].some((root) => walkEntry.includes(`var cameraRoot = "${root}";`)), 'walk legacy camera redirect is absolute');
 assert.doesNotMatch(walkEntry, /["']\.{1,2}\/camera\//);
 assert.equal((walkEntry.match(/<h1\b/g) || []).length, 1);
-assert.ok(walkEntry.includes(`href="${originFor('fmp/')}/fmp/"`), 'The walk must link its operations hub at the suite\'s canonical origin.');
+assert.ok(publishedText(walkEntry).includes(`href="${originFor('fmp/')}/fmp/"`), 'The walk must link its operations hub at the suite\'s canonical origin.');
 assert.doesNotMatch(walkEntry, /davehomeassist\.github\.io/);
 const rigEntry = fs.readFileSync(path.join(site, 'fmp/rig/index.html'), 'utf8');
 assert.doesNotMatch(rigEntry, /unpkg|https:\/\/cdn/i);

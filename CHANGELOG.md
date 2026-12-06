@@ -1,5 +1,13 @@
 # Changelog
 
+## December 6, 2026. House Video front door and fmp.housevideo.app (branch, not released)
+
+- housevideo.app becomes the House Video front door for venues; the CTA is email only (avbydave@gmail.com).
+  Venue copy is a draft with marked placeholders.
+- FMP Video Operations, the switcher and its guide, URSA, Back Focus, shader and shader practice, and the camera
+  simulator move to fmp.housevideo.app with the same paths. The old addresses keep noindex stubs that forward with
+  query and hash and offer to transfer saved data; `/walk/` redirects to walk.housevideo.app.
+
 ## December 6, 2026. Three-panel views on a phone held sideways
 
 - Decision PHONE-LANDSCAPE-1 is settled as option C (Dave, 2026-12-06). In the `/av/` console, on a screen under 500px tall and 720px to 1099px wide, a view of one or two panels stays side by side and a view of three or more shows one panel with the switcher under it. At 844 × 390 that panel's body is 780 × 167. It was 385 × 79 in the three-panel views that seven of the ten applications open on. The Shop, Lighting and Equipment Lab open on two panels and are unchanged at 385 × 212.
