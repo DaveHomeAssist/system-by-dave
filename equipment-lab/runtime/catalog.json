@@ -616,8 +616,8 @@
       },
       "representation": {
         "kind": "glb",
-        "base": "models/blackmagic.atemtvshd8iso.inspection/",
-        "manifest": "blackmagic.atemtvshd8iso.manifest.json"
+        "base": "../runtime/panels/f01/",
+        "manifest": "manifest.json"
       }
     },
     {
@@ -649,8 +649,8 @@
       },
       "representation": {
         "kind": "glb",
-        "base": "models/blackmagic.atemcameracontrolpanel.inspection/",
-        "manifest": "blackmagic.atemcameracontrolpanel.manifest.json"
+        "base": "../runtime/panels/f02/",
+        "manifest": "manifest.json"
       }
     },
     {
@@ -682,8 +682,8 @@
       },
       "representation": {
         "kind": "glb",
-        "base": "models/birddog.p240.inspection/",
-        "manifest": "birddog.p240.manifest.json"
+        "base": "../runtime/panels/f03/",
+        "manifest": "manifest.json"
       }
     },
     {
@@ -706,8 +706,8 @@
       },
       "representation": {
         "kind": "glb",
-        "base": "models/ptzoptics.superjoyg1.inspection/",
-        "manifest": "ptzoptics.superjoyg1.manifest.json"
+        "base": "../runtime/panels/f04/",
+        "manifest": "manifest.json"
       }
     },
     {

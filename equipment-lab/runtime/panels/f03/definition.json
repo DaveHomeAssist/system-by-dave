@@ -1,0 +1,198 @@
+{
+  "schema": "equipment.reference.v1",
+  "revision": "1.0.0",
+  "assetId": "F03",
+  "representation": "inspection",
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "base centre of the entry bounds (bounds centre in X and Z, lowest point at Y = 0)",
+    "nativeToPortable": [
+      0.001,
+      0,
+      0,
+      0,
+      0,
+      0.001,
+      0,
+      0,
+      0,
+      0,
+      0.001,
+      0,
+      0,
+      0.009,
+      0.0047,
+      1
+    ],
+    "nativeOrigin": "origin of the source model root (before its presentation pose)",
+    "sourceUnits": "mm",
+    "metresPerSourceUnit": 0.001,
+    "widthFit": null,
+    "sourceTransform": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationXYZ": [
+        0,
+        0.15,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "note": "The source turns the whole camera 0.15 rad about Y for presentation; that pose is removed so the lens faces +Z."
+    }
+  },
+  "componentMap": {
+    "p240.chassis": "p240.chassis",
+    "p240.oled": "p240.oled",
+    "p240.mount": "p240.mount",
+    "p240.pan-axis": "p240.pan-axis",
+    "p240.tilt-axis": "p240.tilt-axis",
+    "p240.lens": "p240.lens",
+    "p240.ir": "p240.ir",
+    "p240.tally.mohawk": "p240.tally.mohawk",
+    "p240.camera-id": "p240.camera-id",
+    "p240.io.usb": "p240.io.usb",
+    "p240.io.format": "p240.io.format",
+    "p240.io.remote-id": "p240.io.remote-id",
+    "p240.io.audio-in": "p240.io.audio-in",
+    "p240.io.audio-out": "p240.io.audio-out",
+    "p240.io.audio-mode": "p240.io.audio-mode",
+    "p240.io.balanced-audio": "p240.io.balanced-audio",
+    "p240.io.dc": "p240.io.dc",
+    "p240.io.rs232": "p240.io.rs232",
+    "p240.io.rs422": "p240.io.rs422",
+    "p240.io.ethernet": "p240.io.ethernet",
+    "p240.io.hdmi": "p240.io.hdmi",
+    "p240.io.sdi": "p240.io.sdi"
+  },
+  "textures": [
+    {
+      "name": "p240.texture.p240.label.0003.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0004.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0005.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0006.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0007.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0008.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0009.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0010.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0011.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0012.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0013.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0014.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0015.color",
+      "width": 180,
+      "height": 60,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0001.color",
+      "width": 600,
+      "height": 248,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "p240.texture.p240.label.0002.color",
+      "width": 256,
+      "height": 180,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    }
+  ]
+}

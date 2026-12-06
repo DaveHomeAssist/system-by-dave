@@ -191,6 +191,28 @@ try {
   const noGL=await browser.newContext({viewport:{width:375,height:812}});await noGL.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(/^webgl/.test(type))return null;return get.call(this,type,...args);};});const fallback=await noGL.newPage();await fallback.goto(`${base}/equipment-lab/?equipment=${pack.id}`);await fallback.locator('.console-quick').getByRole('button',{name:'Inspect',exact:true}).click();await fallback.getByText('WebGL is unavailable.',{exact:false}).waitFor();assert.equal(await fallback.locator('.lab-control option').count(),pack.controls);await noGL.close();
   for(const type of ['missing','corrupt','schema','other']) {const ctx=await browser.newContext();await ctx.route(`**/${pack.manifest}`,route=> type==='missing'?route.fulfill({status:404,body:''}):route.fulfill({json:type==='schema'?{schema:'unknown'}:{schema:'equipment.reference.manifest.v1',revision:'1.0.0',assetId:type==='other'?'X00':pack.id,files:{}}}));const p=await ctx.newPage();await p.goto(`${base}/equipment-lab/?equipment=${pack.id}`);await p.locator('.lab-error').waitFor();assert.equal(await p.locator('.lab-control option').count(),pack.controls);await ctx.close();}
  }
+ // Inspect the actual operator requests and linked component for every standalone video model.
+ const videoModels=[
+  ['F01','atem.transition.cut',227,149],['F02','ccu4.chassis',138,33],
+  ['F03','p240.chassis',22,15],['F04','superjoy.joystick',60,71]
+ ];
+ const videoContext=await browser.newContext({serviceWorkers:'block',viewport:{width:1440,height:900}});
+ try{
+  const inspector=await videoContext.newPage();
+  for(const [id,part,controls,textures] of videoModels){
+   const resources=[];
+   const record=request=>{
+    const path=new URL(request.url()).pathname;
+    if(path.startsWith('/equipment-lab/data/models/') || path.startsWith('/equipment-lab/runtime/')) resources.push(path);
+   };
+   inspector.on('request',record);
+   await inspector.goto(base+'/equipment-lab/?equipment='+id+'&component='+encodeURIComponent(part));
+   await inspector.locator(`.lab-canvas[data-ready=true][data-controls="${controls}"][data-textures="${textures}"][data-selected="${part}"]`).waitFor({timeout:60000});
+   const prefix='/equipment-lab/runtime/panels/'+id.toLowerCase()+'/';
+   assert.deepEqual(resources.sort(),['definition.json','manifest.json','model.glb'].map(file=>prefix+file),id+' inspector fetches');
+   inspector.off('request',record);
+  }
+ }finally{await videoContext.close();}
  // R01–R13 share one rig. Opening another row must not fetch the GLB again, and a part lights its whole row.
  await page.setViewportSize({width:1440,height:900});
  const rigGlb=[];
@@ -235,5 +257,5 @@ try {
    const response=await plain.request.get(new URL(url,base).href);
    assert.ok(response.ok());assert.deepEqual(await response.json(),catalog);
  }finally{await plain.close();}
- assert.deepEqual(errors,[]);assert.equal(losses,PACKAGES.length,'each package loses its context once, on purpose');console.log(JSON.stringify({result:'pass',entries:ENTRIES,packages:Object.fromEntries(PACKAGES.map(pack=>[pack.id,{controls:pack.controls,textures:pack.textures,views:pack.views,...(pack.states?{states:pack.states.length,jointNodes:pack.joints,steps:pack.steps}:{})}])),nativePanels:4,catalogExport:catalog.entries.length,splashCards:ENTRIES,splashPreviews:previews.length,viewportChecks:results.length,panelChecks,fallback:true,contextLoss:losses,failureCases:4*PACKAGES.length,errors,base}));if(out)await writeFile(join(out,'results.json'),JSON.stringify({result:'pass',results,errors,base},null,2));
+ assert.deepEqual(errors,[]);assert.equal(losses,PACKAGES.length,'each package loses its context once, on purpose');console.log(JSON.stringify({result:'pass',entries:ENTRIES,packages:Object.fromEntries(PACKAGES.map(pack=>[pack.id,{controls:pack.controls,textures:pack.textures,views:pack.views,...(pack.states?{states:pack.states.length,jointNodes:pack.joints,steps:pack.steps}:{})}])),nativePanels:videoModels.length,panelControls:447,panelTextures:268,catalogExport:catalog.entries.length,splashCards:ENTRIES,splashPreviews:previews.length,viewportChecks:results.length,panelChecks,fallback:true,contextLoss:losses,failureCases:4*PACKAGES.length,errors,base}));if(out)await writeFile(join(out,'results.json'),JSON.stringify({result:'pass',results,errors,base},null,2));
 }finally{await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));}

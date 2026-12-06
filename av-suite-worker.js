@@ -22,51 +22,61 @@ var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();
 var OFFLINE_URLS=OFFLINE_ASSETS.map(function(asset){return new URL(asset,self.registration.scope).href;});
 
-// Installed camera-rig viewers can finish reading their original checksum pair.
-var RIG_CURRENT = './equipment-lab/runtime/camera-rig/';
-var RIG_PREVIOUS = './equipment-lab/data/models/fmp.camerarig.inspection/';
-var RIG_MIGRATION = [
-  {old:'fmp.camerarig.manifest.json', now:'manifest.json', backup:'legacy-manifest'},
-  {old:'fmp.camerarig.definition.json', now:'definition.json', backup:'legacy-definition'},
-  {old:'fmp.camerarig.inspection.glb', now:'model.glb'}
-];
+// Previous viewers may still open a native manifest and expect its exact definition bytes.
 var LAB_RENAMES = [
   {old:'./equipment-lab/data/catalog.json',asset:'./equipment-lab/runtime/catalog.json',saved:'./equipment-lab/runtime/previous-catalog'},
   {old:'./equipment-lab/previews/fmp-rig.jpg',asset:'./equipment-lab/previews/broadcast-camera-assembly.jpg'}
 ];
-function rigUrl(base,name){return new URL(base+name,self.registration.scope).href;}
-function rigAlias(request){
+var INSPECTION_MIGRATIONS = [
+  ['fmp.camerarig','camera-rig'],
+  ['blackmagic.atemtvshd8iso','panels/f01'],
+  ['blackmagic.atemcameracontrolpanel','panels/f02'],
+  ['birddog.p240','panels/f03'],
+  ['ptzoptics.superjoyg1','panels/f04']
+].map(function(pair){
+  var oldBase='./equipment-lab/data/models/'+pair[0]+'.inspection/';
+  var base='./equipment-lab/runtime/'+pair[1]+'/';
+  return ['manifest','definition','model'].map(function(key){
+    var file=key==='model'?'model.glb':key+'.json';
+    var oldName=pair[0]+(key==='model'?'.inspection.glb':'.'+file);
+    return {old:oldBase+oldName,asset:base+file,alternate:oldBase+file,saved:key==='model'?null:base+'legacy-'+key};
+  });
+});
+var LAB_MIGRATIONS=LAB_RENAMES.concat(...INSPECTION_MIGRATIONS);
+function scoped(path){return new URL(path,self.registration.scope).href;}
+var LAB_ALIASES=new Map();
+var LAB_ORIGINALS=new Map();
+for(var row of LAB_MIGRATIONS){
+  LAB_ALIASES.set(scoped(row.old),row);
+  LAB_ORIGINALS.set(row.asset,scoped(row.old));
+  // A previous viewer may receive the new manifest and join its filenames to the old base.
+  if(row.alternate)LAB_ALIASES.set(scoped(row.alternate),{asset:row.asset});
+}
+function labAlias(request){
   if(request.method!=='GET')return null;
   var url=new URL(request.url);
   url.search='';url.hash='';
-  for(var asset of LAB_RENAMES) if(url.href===new URL(asset.old,self.registration.scope).href) return asset;
-  for(var row of RIG_MIGRATION){
-    if(url.href===rigUrl(RIG_PREVIOUS,row.old)) return row;
-    // A previous script joining its base to names from the new manifest.
-    if(url.href===rigUrl(RIG_PREVIOUS,row.now)) return {now:row.now};
-  }
-  return null;
+  return LAB_ALIASES.get(url.href);
 }
-async function carryRigReceipts(previous,current){
-  for(var asset of LAB_RENAMES.filter(function(item){return item.saved;})){
-    var archived=await previous.match(new URL(asset.saved,self.registration.scope).href) || await previous.match(new URL(asset.old,self.registration.scope).href);
-    if(archived)await current.put(new URL(asset.saved,self.registration.scope).href,archived);
-  }
-  var receipts=RIG_MIGRATION.filter(function(row){return row.backup;});
-  var copies=await Promise.all(receipts.map(async function(row){
-    return await previous.match(rigUrl(RIG_CURRENT,row.backup)) || await previous.match(rigUrl(RIG_PREVIOUS,row.old));
-  }));
-  if(copies.every(Boolean)) await Promise.all(copies.map(function(response,i){
-    return current.put(rigUrl(RIG_CURRENT,receipts[i].backup),response);
-  }));
+async function carryReceipts(previous,current,rows){
+  var saved=await Promise.all(rows.map(function(row){return previous.match(scoped(row.saved));}));
+  // Select an entire manifest/definition pair from one generation.
+  if(!saved.every(Boolean))saved=await Promise.all(rows.map(function(row){return previous.match(scoped(row.old));}));
+  if(saved.every(Boolean))await Promise.all(rows.map(function(row,i){return current.put(scoped(row.saved),saved[i]);}));
 }
-async function rigResponse(row){
+async function carryLabReceipts(previous,current){
+  await carryReceipts(previous,current,LAB_RENAMES.filter(function(row){return row.saved;}));
+  for(var model of INSPECTION_MIGRATIONS){
+    await carryReceipts(previous,current,model.filter(function(row){return row.saved;}));
+  }
+}
+async function labResponse(row){
   var cache=await caches.open(CACHE_NAME);
-  var backup=row.backup && await cache.match(rigUrl(RIG_CURRENT,row.backup));
-  if(row.saved)backup=await cache.match(new URL(row.saved,self.registration.scope).href);
-  if(backup)return backup;
-  var url=row.asset ? new URL(row.asset,self.registration.scope).href : rigUrl(RIG_CURRENT,row.now);
-  return await cache.match(url) || fetch(url);
+  if(row.saved){
+    var backup=await cache.match(scoped(row.saved));
+    if(backup)return backup;
+  }
+  return await cache.match(scoped(row.asset)) || fetch(scoped(row.asset));
 }
 
 function canonicalUrl(requestUrl){
@@ -167,11 +177,9 @@ self.addEventListener('install',function(event){
         var names=await caches.keys();
         for(var name of names.filter(function(key){return key.startsWith(CACHE_PREFIX)&&key!==CACHE_NAME;})){
           var previous=await caches.open(name);
-          await carryRigReceipts(previous,cache);
+          await carryLabReceipts(previous,cache);
           for(var row of missing){
-            var rig=RIG_MIGRATION.find(function(entry){return row.asset===RIG_CURRENT+entry.now;});
-            var alias=LAB_RENAMES.find(function(entry){return row.asset===entry.asset;});
-            var oldUrl=rig ? rigUrl(RIG_PREVIOUS,rig.old) : alias && new URL(alias.old,self.registration.scope).href;
+            var oldUrl=LAB_ORIGINALS.get(row.asset);
             if(await previous.match(new URL(row.asset,self.registration.scope).href)
               || (oldUrl && await previous.match(oldUrl))){
               await caches.delete(CACHE_NAME);
@@ -252,8 +260,8 @@ function savedPage(cache,request){
 
 self.addEventListener('fetch',function(event){
   var request=event.request;
-  var rig=rigAlias(request);
-  if(rig){event.respondWith(rigResponse(rig));return;}
+  var alias=labAlias(request);
+  if(alias){event.respondWith(labResponse(alias));return;}
   if(!isKnownRequest(request)){
     if(request.method==='GET'&&request.mode==='navigate'&&inScope(new URL(request.url))){
       event.respondWith(fetch(request).catch(offlinePage));

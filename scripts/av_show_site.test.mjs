@@ -95,11 +95,17 @@ test('a phone can repair the show-site cache, retain it through an interrupted u
   await context.close();
 });
 
-test('the installed rig cache survives an interrupted rename and serves both checksum pairs after two reloads', {timeout:120000}, async t=>{
+test('five installed model packages survive an interrupted upgrade and two offline reloads', {timeout:120000}, async t=>{
   const {site,browser}=await openBrowserFixture(t);
-  const oldBase='/equipment-lab/data/models/fmp.camerarig.inspection/';
-  const newBase='/equipment-lab/runtime/camera-rig/';
-  const original=['fmp.camerarig.manifest.json','fmp.camerarig.definition.json','fmp.camerarig.inspection.glb'];
+  const models=[
+    ['fmp.camerarig','camera-rig'],['blackmagic.atemtvshd8iso','panels/f01'],
+    ['blackmagic.atemcameracontrolpanel','panels/f02'],['birddog.p240','panels/f03'],
+    ['ptzoptics.superjoyg1','panels/f04']
+  ].map(([stem,folder])=>{
+    const oldBase='/equipment-lab/data/models/'+stem+'.inspection/';
+    return {oldBase,oldManifest:oldBase+stem+'.manifest.json',current:'/equipment-lab/runtime/'+folder+'/',
+      originals:['.manifest.json','.definition.json','.inspection.glb'].map(ext=>oldBase+stem+ext)};
+  });
   const entry='/field-kit/references/';
   let generation=1,interrupt=false;
   const server=createServer(async(req,res)=>{
@@ -107,13 +113,15 @@ test('the installed rig cache survives an interrupted rename and serves both che
     try{
       if(path==='/av-suite-worker.js' && generation===1){
         res.setHeader('content-type','application/javascript');
-        res.end("self.addEventListener('install',e=>e.waitUntil(caches.open('sbd-av-suite-previous-rig').then(c=>c.addAll("+JSON.stringify([...original.map(name=>oldBase+name),'/equipment-lab/data/catalog.json',entry])+")).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));");return;
+        res.end("self.addEventListener('install',e=>e.waitUntil(caches.open('sbd-av-suite-previous-rig').then(c=>c.addAll("+JSON.stringify([...models.flatMap(model=>model.originals),'/equipment-lab/data/catalog.json',entry])+")).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));");return;
       }
-      if(interrupt && path===newBase+'definition.json'){res.writeHead(503).end();return;}
+      if(interrupt && path===models[3].current+'definition.json'){res.writeHead(503).end();return;}
       const source=await fetch(new URL(req.url,site.base));
       const bytes=Buffer.from(await source.arrayBuffer());
       res.writeHead(source.status,{'content-type':source.headers.get('content-type')||'application/octet-stream','cache-control':'no-store'});
-      res.end(path==='/av-suite-worker.js'?bytes.toString()+'\n// test generation '+generation:bytes);
+      if(path==='/av-suite-worker.js')res.end(bytes.toString()+'\n// test generation '+generation);
+      else if(path==='/js/sbd-registry.js')res.end(bytes.toString().replace(/version:'([^']+)'/,"version:'inspection-test-"+generation+"'"));
+      else res.end(bytes);
     }catch{res.end();}
   });
   await new Promise(done=>server.listen(0,'127.0.0.1',done));t.after(()=>server.close());
@@ -140,10 +148,13 @@ test('the installed rig cache survives an interrupted rename and serves both che
   generation=3;interrupt=false;
   assert.equal(await update(),'activated');
   await page.waitForFunction(async()=>!(await caches.keys()).includes('sbd-av-suite-previous-rig'));
+  generation=4;
+  assert.equal(await update(),'activated');
+  await page.waitForFunction(async()=>(await caches.keys()).length===1);
   await context.setOffline(true);
   for(let reload=0;reload<2;reload++){
     await page.reload();
-    const report=await page.evaluate(async({oldBase,newBase,original})=>{
+    const report=await page.evaluate(async models=>{
       async function validate(manifestUrl){
         const response=await fetch(manifestUrl);
         const manifest=await response.json();
@@ -163,11 +174,21 @@ test('the installed rig cache survives an interrupted rename and serves both che
       const currentCatalog=await (await fetch('/equipment-lab/runtime/catalog.json')).json();
       if (/\bfmp/i.test(JSON.stringify(currentCatalog)) || !/\bfmp/i.test(JSON.stringify(oldCatalog))) throw Error('Wrong catalog generation');
       if(oldCatalog.entries.length!==46 || currentCatalog.entries.length!==46) throw Error('Missing inventory');
-      return {old:await validate(oldBase+original[0]),current:await validate(newBase+'manifest.json'),
+      const comparisons=[];
+      for(const model of models){
+        const old=await validate(model.oldManifest);
+        const current=await validate(model.current+'manifest.json');
+        const alternate=await validate(model.oldBase+'manifest.json');
+        comparisons.push({old,current,alternate});
+      }
+      return {comparisons,
         preview:Array.from(new Uint8Array(previewHash),b=>b.toString(16).padStart(2,'0')).join('')};
-    },{oldBase,newBase,original});
+    },models);
     assert.equal(report.preview,'3676fd83638a984bf003115b7552f0a7c6e325b296d10922ece8a13797e01455');
-    assert.equal(report.old.model,report.current.model);
-    assert.notEqual(report.old.definition,report.current.definition);
+    for(const {old,current,alternate} of report.comparisons){
+      assert.equal(old.model,current.model);
+      assert.notEqual(old.definition,current.definition);
+      assert.deepEqual(alternate,current);
+    }
   }
 });

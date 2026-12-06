@@ -16,8 +16,8 @@ const sourceRecord={
 };
 const publicCatalog={...raw,entries:raw.entries.map(row=>{
   if (!affected.includes(row.inventoryId) && !rigIds.includes(row.inventoryId)) return row;
-  const representation=rigIds.includes(row.inventoryId)
-    ? {...row.representation,base:'../runtime/camera-rig/',manifest:'manifest.json'} : row.representation;
+  const folder=rigIds.includes(row.inventoryId)?'camera-rig':'panels/'+row.inventoryId.toLowerCase();
+  const representation={...row.representation,base:'../runtime/'+folder+'/',manifest:'manifest.json'};
   const nativeIdentity=row.nativeIdentity.filter(field=>field.field!=='guide_id');
   return {...row,nativeIdentity,source:sourceRecord,representation};
 })};
