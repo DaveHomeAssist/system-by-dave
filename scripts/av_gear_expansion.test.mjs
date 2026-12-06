@@ -82,5 +82,8 @@ test('the directional matrix filters 32 documented paths and renders without scr
   const fallback=await browser.newPage({javaScriptEnabled:false});
   await fallback.goto(site.base+'/console-guide/protocols/');
   assert.equal(await fallback.locator('tbody tr:visible').count(),32);
+  const publishedRows=await fallback.locator('tbody tr:visible').count();
+  await fallback.getByText('Verification on physical desks is pending for all '+publishedRows+' entries.',{exact:false}).waitFor();
+  assert.equal(await fallback.getByRole('columnheader',{name:'Documented direction'}).count(),4);
   assert.equal(await fallback.locator('#filters').isVisible(),false);
 });

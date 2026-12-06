@@ -20,6 +20,7 @@
 <body><a class="skip" href="#main">Skip to protocol matrix</a>
 <header><a href="/">AV by Dave</a><a href="../">Console Spec Guide</a></header>
 <main id="main"><h1>Console control protocol matrix</h1>
+<p>The linked manufacturer manuals document these signal paths. Verification on physical desks is pending for all 32 entries.</p>
 <p>Read the direction from the desk. <strong>In</strong> means the desk receives the signal, <strong>Out</strong> means it sends, and <strong>Both</strong> means the manual documents both directions. A single direction confirms only the path described. Some ports must switch modes.</p>
 <form class="inputs" id="filters" hidden><label>Console<select id="desk"><option value="">All consoles</option>
 <option value="gio">ETC Gio</option>
@@ -37,7 +38,7 @@
 <option value="dmx">DMX</option>
 </select></label></form><p id="count" role="status"></p>
 <section id="gio" data-desk><h2>ETC Gio</h2><p>Eos family software. Later Gio hardware can require a class-compliant USB MIDI interface for local MIDI.</p>
-<table><caption>ETC Gio signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Direction</th><th scope="col">Field check</th></tr></thead><tbody>
+<table><caption>ETC Gio signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Documented direction</th><th scope="col">Port and setup notes</th></tr></thead><tbody>
 <tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>Both</td><td>Local MIDI or a show control gateway. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for MSC on ETC Gio">[1]</a></td></tr>
 <tr data-protocol="osc"><th scope="row">OSC<small>Control messages</small></th><td>Both</td><td>Send and receive with Eos 2.3 or later. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for OSC on ETC Gio">[1]</a></td></tr>
 <tr data-protocol="midi"><th scope="row">MIDI Notes<small>Note events</small></th><td>Both</td><td>Use local MIDI for incoming notes on 2.6 or later. The Net3 Show Control Gateway cannot receive notes. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for MIDI Notes on ETC Gio">[1]</a> <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Configuring_Eos_Show_Control_to_Respond_to_MIDI_Notes" aria-label="[2] Incoming MIDI Notes for MIDI Notes on ETC Gio">[2]</a></td></tr>
@@ -53,7 +54,7 @@
 <li><a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/02_Eos_Family_Product_Overview_and_Setup/Consoles/Gio.htm">Gio ports and level output</a></li>
 </ol></details></section>
 <section id="ma3" data-desk><h2>MA Lighting grandMA3 full-size</h2><p>grandMA3 software 2.5. Confirm the session master and connector direction before patching.</p>
-<table><caption>MA Lighting grandMA3 full-size signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Direction</th><th scope="col">Field check</th></tr></thead><tbody>
+<table><caption>MA Lighting grandMA3 full-size signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Documented direction</th><th scope="col">Port and setup notes</th></tr></thead><tbody>
 <tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>Both</td><td>Select the required MSC direction in the MIDI configuration. <a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_msc.html" aria-label="[1] MSC for MSC on MA Lighting grandMA3 full-size">[1]</a></td></tr>
 <tr data-protocol="osc"><th scope="row">OSC<small>Control messages</small></th><td>Both</td><td>Each OSC configuration line has receive and send options. <a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_osc.html" aria-label="[2] OSC for OSC on MA Lighting grandMA3 full-size">[2]</a></td></tr>
 <tr data-protocol="midi"><th scope="row">MIDI Notes<small>Note events</small></th><td>Both</td><td>Incoming MIDI notes map to remotes. Outgoing note messages use the send functions. <a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_midi.html" aria-label="[3] MIDI Remotes for MIDI Notes on MA Lighting grandMA3 full-size">[3]</a></td></tr>
@@ -73,7 +74,7 @@
 <li><a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_port_config.html">DMX port configuration</a></li>
 </ol></details></section>
 <section id="hog4" data-desk><h2>High End Systems Hog 4</h2><p>Hog 4 hardware and Hog 4 OS. The full-size desk, PC version and smaller consoles have different physical connections.</p>
-<table><caption>High End Systems Hog 4 signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Direction</th><th scope="col">Field check</th></tr></thead><tbody>
+<table><caption>High End Systems Hog 4 signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Documented direction</th><th scope="col">Port and setup notes</th></tr></thead><tbody>
 <tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>Both</td><td>Show control messages can trigger playback or be sent from the desk. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-midi_show_control.htm" aria-label="[1] MSC for MSC on High End Systems Hog 4">[1]</a></td></tr>
 <tr data-protocol="osc"><th scope="row">OSC<small>Control messages</small></th><td>Both</td><td>Configure OSC input and output separately in the console settings. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-connecting_osc.htm" aria-label="[2] OSC input for OSC on High End Systems Hog 4">[2]</a></td></tr>
 <tr data-protocol="midi"><th scope="row">MIDI Notes<small>Note events</small></th><td>In</td><td>Notes can operate mapped keys, faders and macros. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-midi_note_input.htm" aria-label="[3] MIDI Note and CC input for MIDI Notes on High End Systems Hog 4">[3]</a></td></tr>
@@ -92,7 +93,7 @@
 <li><a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-dmx_artnet_input.htm">Art-Net routing and physical DMX input</a></li>
 </ol></details></section>
 <section id="mq250" data-desk><h2>ChamSys MagicQ MQ250M</h2><p>MQ250M Stadium hardware. MIDI and OSC behavior below uses the MagicQ 1.9.9.x reference.</p>
-<table><caption>ChamSys MagicQ MQ250M signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Direction</th><th scope="col">Field check</th></tr></thead><tbody>
+<table><caption>ChamSys MagicQ MQ250M signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Documented direction</th><th scope="col">Port and setup notes</th></tr></thead><tbody>
 <tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>In</td><td>The MIDI reference lists MSC receive for this console. <a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/MIDI.html" aria-label="[1] MIDI capabilities by device for MSC on ChamSys MagicQ MQ250M">[1]</a></td></tr>
 <tr data-protocol="osc"><th scope="row">OSC<small>Control messages</small></th><td>Both</td><td>Use receive mappings for controls and programmed messages for transmit. <a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/OSC.html" aria-label="[2] OSC for OSC on ChamSys MagicQ MQ250M">[2]</a></td></tr>
 <tr data-protocol="midi"><th scope="row">MIDI Notes<small>Note events</small></th><td>Both</td><td>Configure MIDI In Type and MIDI Out Type separately. <a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/MIDI.html" aria-label="[1] MIDI capabilities by device for MIDI Notes on ChamSys MagicQ MQ250M">[1]</a></td></tr>
