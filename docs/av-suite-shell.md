@@ -6,6 +6,12 @@
 done and pauses further per-family console conversions under the
 [October 9 rollout](av-console-rollout.md).
 
+## Show-site mode
+
+Open **Menu → Show-site mode** to enable low light and larger reading text. The setting travels across participating tools on the same origin. Disabling it restores the selected palette. Before leaving connectivity, use **Check offline files** and wait for the full count. The count covers the service worker’s AV tool manifest. Operator documents remain in their existing browser storage.
+
+If a newer install misses a file the previous generation saved, the old worker stays active. Reconnect to complete the update. Browser storage can still be cleared or evicted.
+
 ## November 21 site home
 
 Dave decided on November 21 that avbydave.com opens on a home page and the

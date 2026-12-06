@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Show-site mode
+
+The console menu now offers a low-light, large-type display and a count of saved offline files. Crews can recheck missing files before leaving a connection. An interrupted update retains the previous generation when it contains an affected tool.
+
 ## December 6, 2026. Equipment catalog expansion
 
 Throwline adds two Epson zoom lenses with three verified picture shapes each. The LED cabinet planner adds four ROE Carbon variants. The Lighting Console Spec Guide now links to searchable audio desk and video switcher specifications.

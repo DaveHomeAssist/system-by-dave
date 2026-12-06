@@ -49,6 +49,13 @@ const OFFLINE_STATUS: Record<string, string> = {
   unavailable: "Offline use is not available in this browser.",
 };
 
+declare global {
+  interface Window {
+    AVOffline?: { prepare(repair?: boolean): Promise<boolean> };
+    AVShowSite?: { set(enabled: boolean): boolean };
+  }
+}
+
 function railRef(app: string, toolId?: string) {
   if (app === SUITE_PREFIX) return "toolbox";
   if (app === TOOL_PREFIX) { const tool = SPECIALISTS.find(entry => entry.id === toolId); return tool?.consoleId ? `console:${tool.consoleId}` : `tool:${toolId}`; }
@@ -236,14 +243,25 @@ export function App() {
   // Readiness as js/av-offline.js reports it. Offline ready is withheld until a
   // service worker actually controls this page.
   const [offline, setOffline] = useState(document.documentElement.dataset.workspaceOffline || "");
+  const [showSite, setShowSite] = useState(document.documentElement.dataset.avShowSite === "true");
+  const [inventory, setInventory] = useState({ total: 0, missing: 0 });
+  const [checking, setChecking] = useState(false);
+  async function checkFieldCache() {
+    setChecking(true);
+    try { await window.AVOffline?.prepare(true); } finally { setChecking(false); }
+  }
   const [persisted, setPersisted] = useState(document.documentElement.dataset.storagePersisted || "");
   const [controlled, setControlled] = useState(() => Boolean(navigator.serviceWorker?.controller));
   const [installEvent, setInstallEvent] = useState<{ prompt: () => Promise<void> } | null>(null);
   useEffect(() => {
     const root = document.documentElement;
-    const read = () => { setOffline(root.dataset.workspaceOffline || ""); setPersisted(root.dataset.storagePersisted || ""); };
+    const read = () => { setOffline(root.dataset.workspaceOffline || ""); setPersisted(root.dataset.storagePersisted || "");
+      setInventory({ total: Number(root.dataset.workspaceOfflineTotal) || 0, missing: Number(root.dataset.workspaceOfflineMissing) || 0 });
+      setShowSite(root.dataset.avShowSite === "true");
+    };
+    read();
     const observer = new MutationObserver(read);
-    observer.observe(root, { attributes: true, attributeFilter: ["data-workspace-offline", "data-storage-persisted"] });
+    observer.observe(root, { attributes: true, attributeFilter: ["data-workspace-offline", "data-workspace-offline-total", "data-workspace-offline-missing", "data-storage-persisted", "data-av-show-site"] });
     const worker = navigator.serviceWorker;
     const onController = () => setControlled(Boolean(worker?.controller));
     worker?.addEventListener("controllerchange", onController);
@@ -251,7 +269,7 @@ export function App() {
     window.addEventListener("beforeinstallprompt", onInstall);
     return () => { observer.disconnect(); worker?.removeEventListener("controllerchange", onController); window.removeEventListener("beforeinstallprompt", onInstall); };
   }, []);
-  const offlineLabel = offline === "ready" && controlled ? OFFLINE_STATUS.ready : offline === "ready" ? OFFLINE_STATUS.preparing : (OFFLINE_STATUS[offline] || OFFLINE_STATUS.preparing);
+  const offlineLabel = offline === "ready" && controlled ? (inventory.missing ? `Console saved. ${inventory.missing} offline file${inventory.missing === 1 ? "" : "s"} missing.` : OFFLINE_STATUS.ready) : offline === "ready" ? OFFLINE_STATUS.preparing : (OFFLINE_STATUS[offline] || OFFLINE_STATUS.preparing);
   const storageLabel = persisted === "true" ? "Storage kept on this device." : persisted === "false" ? "Storage can be cleared by this browser." : "Checking whether this browser will keep saved shows.";
   async function promptInstall() { if (!installEvent) return; await installEvent.prompt(); setInstallEvent(null); }
   const [intro, setIntro] = useState(firstVisit);
@@ -291,6 +309,15 @@ export function App() {
             <label className="theme-label"><span>Palette</span><select aria-label="Palette" value={theme === "system" ? systemPalette : theme} onChange={e => changeTheme(e.target.value as Palette)}><option value="light">Light</option><option value="dark">Dark</option><option value="white">White</option><option value="black">Black</option></select></label>
         <label className="follow-system"><input type="checkbox" checked={theme === "system"} onChange={e => changeTheme(e.target.checked ? "system" : systemPalette)} /><span>Follow system</span></label>
         <button type="button" className="focus-toggle" aria-label={focusMode ? "Exit focus" : "Focus"} aria-pressed={focusMode} title={focusMode ? "Restore workspace chrome" : "Collapse workspace chrome"} onClick={toggleFocus}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={focusMode ? "M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5" : "M9 4H4v5m16 0V4h-5m0 16h5v-5M4 15v5h5"} /></svg><span>{focusMode ? "Exit focus" : "Focus"}</span></button>
+          </> },
+          { name: "Show-site mode", description: "Low light, large type and offline files", content: <>
+            <label className="follow-system"><input type="checkbox" checked={showSite} onChange={event => {
+              const enabled = event.target.checked;
+              if (!window.AVShowSite?.set(enabled)) setStatus({ app: "", text: "Display setting lasts for this visit.", error: true });
+              if (enabled) void checkFieldCache();
+            }} /><span>Low light and large type</span></label>
+            <p role="status">{offlineLabel} {offline === "ready" && controlled && inventory.total > 0 && `${inventory.total - inventory.missing} of ${inventory.total} offline files saved.`}</p>
+            <button type="button" disabled={checking} onClick={() => void checkFieldCache()}>{checking ? "Checking files…" : "Check offline files"}</button>
           </> },
           { name: "Status", description: "Plan summary, saved state and offline readiness", content: <><p>{activePack?.title || "Workspace"}</p><p>{activePack?.summary || "Add any panel to this workspace."}</p><p>{offlineLabel}</p><p>{storageLabel}</p>{context && <p>{context}</p>}{dirtyApps.length > 0 && <p>Unsaved: {dirtyApps.join(", ")}</p>}</> },
         ]} />

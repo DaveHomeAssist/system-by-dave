@@ -208,7 +208,8 @@ html[data-av-theme="dark"] {
   --av-brand-line: rgba(88, 195, 139, .46);
 }
 
-html[data-av-theme="black"] {
+html[data-av-theme="black"],
+html[data-av-theme][data-av-show-site="true"] {
   color-scheme: dark;
   --av-bg: #000000;
   --av-surface: #080808;
@@ -388,7 +389,8 @@ html[data-av-tool="av-suite"][data-av-theme="dark"] {
   --av-shadow-pop: 0 30px 88px -24px rgba(0, 0, 0, .90);
 }
 
-html[data-av-tool="av-suite"][data-av-theme="black"] {
+html[data-av-tool="av-suite"][data-av-theme="black"],
+html[data-av-tool="av-suite"][data-av-show-site="true"] {
   --av-bg: #000000;
   --av-surface: #0a0a09;
   --av-surface-2: #141412;
@@ -1079,4 +1081,17 @@ html[data-av-theme] :where(.circuit-node, .device-node, .flow-node, .unit-node) 
 }
 html[data-av-theme] .conflict-warn {
   color: var(--av-danger);
+}
+
+/* Field reading sizes apply to content and controls. Icon-only layout and
+   navigation controls keep their existing mobile geometry. */
+html[data-av-show-site="true"] :is(main, dialog, .suite-app) :is(p, label, li, td, th, select, textarea, input:not([type="checkbox"]):not([type="radio"]), .console-bar h2, .topic-menu-content button) {
+  font-size: max(1.0625rem, 17px);
+  line-height: 1.4;
+}
+html[data-av-show-site="true"] .suite-app .message {
+  font-size: 1rem;
+  line-height: 1.35;
+  max-height: 3.2em;
+  overflow: auto;
 }

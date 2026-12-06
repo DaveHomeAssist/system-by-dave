@@ -36,3 +36,8 @@ html[data-av-workspace] body{margin:0;padding:var(--av-safe-top) var(--av-safe-r
 
 /* Native WebKit selectors do not consistently honor min-height alone. */
 [data-av-workspace] select{height:var(--av-touch)}
+
+html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-panel) :is(label, p, td, select, input[type="number"]) {
+  font-size: max(1.0625rem, 17px);
+  line-height: 1.4;
+}
