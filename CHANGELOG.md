@@ -1,5 +1,11 @@
 # Changelog
 
+## December 6, 2026. NoteForge audit follow-ups
+
+- The NoteForge page fills the visible screen on phones: the shell integration style now uses `100dvh` (with a `100vh` fallback), so the bottom tab bar no longer sits under a collapsing browser toolbar. Re-synced from NoteForge 3990526; only `noteforge/index.html` and its provenance changed.
+- The Tools card describes NoteForge with the same line the app uses: private, offline Markdown notes with linked pages, no account.
+- The privacy policy has a NoteForge section: notes stay in the browser, remote images in notes load from their own servers, and the GitHub Pages copy keeps separate notes.
+
 ## December 6, 2026. Gear Library preview cards on one stage
 
 - The 30 cards of entries that open in the 3D inspector are re-rendered on the inspector's stage, from the view it opens on, with the same background, lighting, tone mapping and contact shadow. Each rig card (R01 to R13) is framed on its own part and marks it, so the thirteen no longer look alike.
