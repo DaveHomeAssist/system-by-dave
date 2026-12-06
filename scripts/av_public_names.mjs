@@ -23,11 +23,15 @@ export function publicNameProblems(root) {
     const relative = path.relative(root, file).split(path.sep).join('/');
     const nameMatch = venueNames.exec(relative);
     if (nameMatch) problems.push(`${relative}: venue or employer in published path`);
+    if (relative.startsWith('equipment-lab/previews/') && /\bfmp/i.test(relative)) {
+      problems.push(`${relative}: production identifier in a public preview filename`);
+    }
     if (!entry.isFile() || !textFile.test(relative)) continue;
     let source = fs.readFileSync(file, 'utf8');
-    if ((relative === 'js/sbd-registry.js' || relative.startsWith('equipment-lab/runtime/')) &&
-        /\bfmp(?:[._/-]|\b)/i.test(source)) {
-      problems.push(`${relative}: production identifier in the offline inventory or runtime package`);
+    const protectedAsset = ['js/sbd-registry.js','js/sbd-public-nav.js','equipment-lab/assets/equipment-lab.js','av/assets/av-suite.js'].includes(relative)
+      || relative.startsWith('equipment-lab/runtime/') || relative === 'equipment-lab/previews/manifest.json';
+    if (protectedAsset && /\bfmp/i.test(source)) {
+      problems.push(`${relative}: production identifier in a public navigation, application or runtime asset`);
     }
     if (relative === 'rehearsal-capture/index.html') {
       for (const reader of viewerReaders) source = source.replace(reader, '');

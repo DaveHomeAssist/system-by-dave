@@ -30,11 +30,16 @@ var RIG_MIGRATION = [
   {old:'fmp.camerarig.definition.json', now:'definition.json', backup:'legacy-definition'},
   {old:'fmp.camerarig.inspection.glb', now:'model.glb'}
 ];
+var LAB_RENAMES = [
+  {old:'./equipment-lab/data/catalog.json',asset:'./equipment-lab/runtime/catalog.json',saved:'./equipment-lab/runtime/previous-catalog'},
+  {old:'./equipment-lab/previews/fmp-rig.jpg',asset:'./equipment-lab/previews/broadcast-camera-assembly.jpg'}
+];
 function rigUrl(base,name){return new URL(base+name,self.registration.scope).href;}
 function rigAlias(request){
   if(request.method!=='GET')return null;
   var url=new URL(request.url);
   url.search='';url.hash='';
+  for(var asset of LAB_RENAMES) if(url.href===new URL(asset.old,self.registration.scope).href) return asset;
   for(var row of RIG_MIGRATION){
     if(url.href===rigUrl(RIG_PREVIOUS,row.old)) return row;
     // A previous script joining its base to names from the new manifest.
@@ -43,6 +48,10 @@ function rigAlias(request){
   return null;
 }
 async function carryRigReceipts(previous,current){
+  for(var asset of LAB_RENAMES.filter(function(item){return item.saved;})){
+    var archived=await previous.match(new URL(asset.saved,self.registration.scope).href) || await previous.match(new URL(asset.old,self.registration.scope).href);
+    if(archived)await current.put(new URL(asset.saved,self.registration.scope).href,archived);
+  }
   var receipts=RIG_MIGRATION.filter(function(row){return row.backup;});
   var copies=await Promise.all(receipts.map(async function(row){
     return await previous.match(rigUrl(RIG_CURRENT,row.backup)) || await previous.match(rigUrl(RIG_PREVIOUS,row.old));
@@ -54,8 +63,9 @@ async function carryRigReceipts(previous,current){
 async function rigResponse(row){
   var cache=await caches.open(CACHE_NAME);
   var backup=row.backup && await cache.match(rigUrl(RIG_CURRENT,row.backup));
+  if(row.saved)backup=await cache.match(new URL(row.saved,self.registration.scope).href);
   if(backup)return backup;
-  var url=rigUrl(RIG_CURRENT,row.now);
+  var url=row.asset ? new URL(row.asset,self.registration.scope).href : rigUrl(RIG_CURRENT,row.now);
   return await cache.match(url) || fetch(url);
 }
 
@@ -160,8 +170,10 @@ self.addEventListener('install',function(event){
           await carryRigReceipts(previous,cache);
           for(var row of missing){
             var rig=RIG_MIGRATION.find(function(entry){return row.asset===RIG_CURRENT+entry.now;});
+            var alias=LAB_RENAMES.find(function(entry){return row.asset===entry.asset;});
+            var oldUrl=rig ? rigUrl(RIG_PREVIOUS,rig.old) : alias && new URL(alias.old,self.registration.scope).href;
             if(await previous.match(new URL(row.asset,self.registration.scope).href)
-              || (rig && await previous.match(rigUrl(RIG_PREVIOUS,rig.old)))){
+              || (oldUrl && await previous.match(oldUrl))){
               await caches.delete(CACHE_NAME);
               throw new Error('Update interrupted while saving '+row.asset);
             }

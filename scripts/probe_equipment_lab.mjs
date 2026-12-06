@@ -216,5 +216,24 @@ try {
  await page.locator('.lab-canvas[data-ready=true][data-selected="body"][data-highlight="45"]').waitFor({timeout:60000});
  await page.getByRole('alert').getByText('Unknown part link.',{exact:false}).waitFor();
  page.removeListener('request',countRig);
- assert.deepEqual(errors,[]);assert.equal(losses,PACKAGES.length,'each package loses its context once, on purpose');console.log(JSON.stringify({result:'pass',entries:ENTRIES,packages:Object.fromEntries(PACKAGES.map(pack=>[pack.id,{controls:pack.controls,textures:pack.textures,views:pack.views,...(pack.states?{states:pack.states.length,jointNodes:pack.joints,steps:pack.steps}:{})}])),nativePanels:4,splashCards:ENTRIES,splashPreviews:previews.length,viewportChecks:results.length,panelChecks,fallback:true,contextLoss:losses,failureCases:4*PACKAGES.length,errors,base}));if(out)await writeFile(join(out,'results.json'),JSON.stringify({result:'pass',results,errors,base},null,2));
+
+ // Compare the real console export with the standalone catalog linked when scripts are disabled.
+ await page.goto(base+'/av/?app=equipment-lab');
+ const downloadEvent=page.waitForEvent('download');
+ await page.getByRole('button',{name:'Export show',exact:true}).click();
+ const download=await downloadEvent;
+ assert.equal(download.suggestedFilename(),'equipment-lab-catalog.json');
+ const catalog=JSON.parse(await readFile(await download.path(),'utf8'));
+ assert.equal(catalog.entries.length,ENTRIES);
+ assert.doesNotMatch(JSON.stringify(catalog),/\bfmp/i);
+ const plain=await browser.newContext({javaScriptEnabled:false});
+ try{
+   const noScript=await plain.newPage();
+   await noScript.goto(base+'/equipment-lab/');
+   const url=await noScript.getByRole('link',{name:'Download the equipment catalog'}).getAttribute('href');
+   assert.equal(url,'/equipment-lab/runtime/catalog.json');
+   const response=await plain.request.get(new URL(url,base).href);
+   assert.ok(response.ok());assert.deepEqual(await response.json(),catalog);
+ }finally{await plain.close();}
+ assert.deepEqual(errors,[]);assert.equal(losses,PACKAGES.length,'each package loses its context once, on purpose');console.log(JSON.stringify({result:'pass',entries:ENTRIES,packages:Object.fromEntries(PACKAGES.map(pack=>[pack.id,{controls:pack.controls,textures:pack.textures,views:pack.views,...(pack.states?{states:pack.states.length,jointNodes:pack.joints,steps:pack.steps}:{})}])),nativePanels:4,catalogExport:catalog.entries.length,splashCards:ENTRIES,splashPreviews:previews.length,viewportChecks:results.length,panelChecks,fallback:true,contextLoss:losses,failureCases:4*PACKAGES.length,errors,base}));if(out)await writeFile(join(out,'results.json'),JSON.stringify({result:'pass',results,errors,base},null,2));
 }finally{await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));}

@@ -40,3 +40,19 @@ test('a venue-coded camera path cannot reenter the public offline list or the ru
   }
   assert.equal(publicNameProblems(root).length,2);
 });
+
+test('both compiled catalog applications reject an internal source identifier', t=>{
+  const root=mkdtempSync(join(tmpdir(),'av-catalog-names-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  for(const folder of ['equipment-lab/assets','av/assets']) mkdirSync(join(root,folder),{recursive:true});
+  for(const file of ['equipment-lab/assets/equipment-lab.js','av/assets/av-suite.js']) writeFileSync(join(root,file),'{"source_ids":["fmpP240Catalog"]}');
+  assert.equal(publicNameProblems(root).length,2);
+});
+
+test('retired preview names fail staging even when the image is binary', t=>{
+  const root=mkdtempSync(join(tmpdir(),'av-preview-names-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  mkdirSync(join(root,'equipment-lab/previews'),{recursive:true});
+  writeFileSync(join(root,'equipment-lab/previews/fmp-rig.jpg'),Buffer.from([255,216,255]));
+  assert.equal(publicNameProblems(root).length,1);
+});

@@ -35,7 +35,6 @@ const PREVIEWS: Record<string, string> = {
 };
 // Assembly renders, shared by every entry that opens in the same viewer.
 const SHARED_PREVIEWS: Record<string, { file: string; pos: string }> = {
-  '/equipment-lab/#camera-rig': { file: 'fmp-rig.jpg', pos: '50% 38%' },
   '/equipment-lab/viewers/ion/camera/': { file: 'camera-rig.jpg', pos: '50% 45%' },
 };
 // Qualified against the reference checklist shipped in its model package.

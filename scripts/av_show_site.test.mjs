@@ -107,7 +107,7 @@ test('the installed rig cache survives an interrupted rename and serves both che
     try{
       if(path==='/av-suite-worker.js' && generation===1){
         res.setHeader('content-type','application/javascript');
-        res.end("self.addEventListener('install',e=>e.waitUntil(caches.open('sbd-av-suite-previous-rig').then(c=>c.addAll("+JSON.stringify([...original.map(name=>oldBase+name),entry])+")).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));");return;
+        res.end("self.addEventListener('install',e=>e.waitUntil(caches.open('sbd-av-suite-previous-rig').then(c=>c.addAll("+JSON.stringify([...original.map(name=>oldBase+name),'/equipment-lab/data/catalog.json',entry])+")).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));");return;
       }
       if(interrupt && path===newBase+'definition.json'){res.writeHead(503).end();return;}
       const source=await fetch(new URL(req.url,site.base));
@@ -157,8 +157,16 @@ test('the installed rig cache survives an interrupted rename and serves both che
         }
         return files;
       }
-      return {old:await validate(oldBase+original[0]),current:await validate(newBase+'manifest.json')};
+      const preview=await fetch('/equipment-lab/previews/fmp-rig.jpg');
+      const previewHash=await crypto.subtle.digest('SHA-256',await preview.arrayBuffer());
+      const oldCatalog=await (await fetch('/equipment-lab/data/catalog.json')).json();
+      const currentCatalog=await (await fetch('/equipment-lab/runtime/catalog.json')).json();
+      if (/\bfmp/i.test(JSON.stringify(currentCatalog)) || !/\bfmp/i.test(JSON.stringify(oldCatalog))) throw Error('Wrong catalog generation');
+      if(oldCatalog.entries.length!==46 || currentCatalog.entries.length!==46) throw Error('Missing inventory');
+      return {old:await validate(oldBase+original[0]),current:await validate(newBase+'manifest.json'),
+        preview:Array.from(new Uint8Array(previewHash),b=>b.toString(16).padStart(2,'0')).join('')};
     },{oldBase,newBase,original});
+    assert.equal(report.preview,'3676fd83638a984bf003115b7552f0a7c6e325b296d10922ece8a13797e01455');
     assert.equal(report.old.model,report.current.model);
     assert.notEqual(report.old.definition,report.current.definition);
   }

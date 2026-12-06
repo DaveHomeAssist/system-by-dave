@@ -135,7 +135,8 @@
     './equipment-lab/assets/equipment-lab-Viewer.js',
     './equipment-lab/assets/index.css',
     './av/assets/av-suite-Viewer.js',
-    './equipment-lab/data/catalog.json',
+    './equipment-lab/runtime/catalog.json',
+    './equipment-lab/previews/broadcast-camera-assembly.jpg',
     './equipment-lab/data/models/cartoni.maxima30.reference/cartoni.maxima30.manifest.json',
     './equipment-lab/data/models/cartoni.maxima30.reference/cartoni.maxima30.definition.json',
     './equipment-lab/data/models/cartoni.maxima30.reference/cartoni.maxima30.inspection.glb',
@@ -535,7 +536,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-distances',
+    version:'v20261206-public-catalog',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

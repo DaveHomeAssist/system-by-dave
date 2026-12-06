@@ -110,9 +110,9 @@
       "geometrySourceSha256": "75919b2561f713fc124371ff02777cd706666bd386f52262a2370dd6e8862a2f"
     },
     {
-      "file": "fmp-rig.jpg",
+      "file": "broadcast-camera-assembly.jpg",
       "inventoryIds": [],
-      "source": "DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212 models/previews capture, resized; no longer used by R01-R13, which have their own package previews",
+      "source": "Archived assembly preview from revision ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212, resized. R01–R13 now have individual previews.",
       "bytes": 38155,
       "sha256": "3676fd83638a984bf003115b7552f0a7c6e325b296d10922ece8a13797e01455"
     },

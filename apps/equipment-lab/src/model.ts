@@ -1,4 +1,4 @@
-import catalog from '../../../equipment-lab/data/catalog.json';
+import catalog from '../../../equipment-lab/runtime/catalog.json';
 import definition from '../../../equipment-lab/data/models/cartoni.maxima30.reference/cartoni.maxima30.definition.json';
 // Named imports keep the projector's long surface and material lists out of the bundle.
 import { native as projector, componentMap as projectorMap, dimensions as projectorDims, evidence as projectorEvidence } from '../../../equipment-lab/data/models/barco.udm4k22.inspection/barco.udm4k22.definition.json';
@@ -16,12 +16,14 @@ import { native as panBars, componentMap as panBarsMap, dimensions as panBarsDim
 import { native as ion, componentMap as ionMap, dimensions as ionDims } from '../../../equipment-lab/data/models/etc.ion.inspection/etc.ion.definition.json';
 import { native as wing, componentMap as wingMap, dimensions as wingDims } from '../../../equipment-lab/data/models/etc.fadewing2x20.inspection/etc.fadewing2x20.definition.json';
 import { native as smartFade, componentMap as smartFadeMap, dimensions as smartFadeDims } from '../../../equipment-lab/data/models/etc.smartfade1248.inspection/etc.smartfade1248.definition.json';
-import { native as atem, componentMap as atemMap, dimensions as atemDims } from '../../../equipment-lab/data/models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.definition.json';
-import { native as ccu, componentMap as ccuMap, dimensions as ccuDims } from '../../../equipment-lab/data/models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.definition.json';
-import { native as p240, componentMap as p240Map, dimensions as p240Dims } from '../../../equipment-lab/data/models/birddog.p240.inspection/birddog.p240.definition.json';
-import { native as superJoy, componentMap as superJoyMap, dimensions as superJoyDims } from '../../../equipment-lab/data/models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.definition.json';
-import { native as rig, componentMap as rigMap, dimensions as rigDims } from '../../../equipment-lab/data/models/fmp.camerarig.inspection/fmp.camerarig.definition.json';
 import type { PanelDef, View } from '../../shared/av-console/layout';
+import inspections from '../../../equipment-lab/runtime/inspection-controls.json';
+const {native:atem,componentMap:atemMap,dimensions:atemDims}=inspections.F01;
+const {native:ccu,componentMap:ccuMap,dimensions:ccuDims}=inspections.F02;
+const {native:p240,componentMap:p240Map,dimensions:p240Dims}=inspections.F03;
+const {native:superJoy,componentMap:superJoyMap,dimensions:superJoyDims}=inspections.F04;
+const {native:rig,componentMap:rigMap,dimensions:rigDims}=inspections.R01;
+
 export const CATALOG = catalog;
 export const ENTRIES = catalog.entries;
 export type Entry = typeof ENTRIES[number];

@@ -819,6 +819,8 @@ function stageSite(site, closed, policy, options) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   for (const file of [...closed.files].sort()) {
+    // The source archive keeps the retired filename. The public archive uses the identical neutral preview.
+    if (site.id === 'avbydave' && file === 'equipment-lab/previews/fmp-rig.jpg') continue;
     const target = path.join(dir, file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     if (file === FIELD_KIT_PAGE) {

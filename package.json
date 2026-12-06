@@ -127,7 +127,7 @@
     "test:av-audio-flow-browser": "node scripts/probe_av_audio_flow.mjs",
     "build:equipment-lab": "vite build --config apps/equipment-lab/vite.config.ts",
     "typecheck:equipment-lab": "tsc -p apps/equipment-lab/tsconfig.json --noEmit",
-    "verify:equipment-lab": "node scripts/equipment_lab_release.mjs --check && node scripts/equipment_lab_rig_transport.mjs --check",
+    "verify:equipment-lab": "node scripts/equipment_lab_release.mjs --check && node scripts/equipment_lab_rig_transport.mjs --check && node scripts/equipment_lab_public_catalog.mjs --check",
     "sync:equipment-lab": "node scripts/equipment_lab_release.mjs",
     "test:equipment-lab-browser": "node scripts/probe_equipment_lab.mjs",
     "test:equipment-lab-webkit": "node scripts/probe_equipment_lab_webkit.mjs",
