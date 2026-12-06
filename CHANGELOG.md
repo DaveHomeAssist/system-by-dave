@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. Accessible AV controls
+
+- Navigation, Console Guide sources and Teleprompter controls expose their visible wording to voice and screen reader users. The calculator separates its controls button from the workspace tabs. The video patch list accepts keyboard focus for scrolling.
+- Run `npm run test:av-accessibility` for the public tool registry and five additional entries in portrait, landscape and desktop Chromium. The check covers initial views under reduced motion. Manual assistive technology and interaction checks are tracked separately.
+
 ## December 6, 2026. Fictional show files by gig type
 
 - The homepage and the console Project menu open the Show Ops template picker. Each of five gigs includes rooms, crew, tasks and three starter tools. Download a JSON file or review it using the existing Show Ops import confirmation. Save remains explicit.

@@ -353,8 +353,10 @@ export function ConsoleWorkspace({ ws, label, quick, render, onViewsChange, noti
   }, [chooser, group, query, choices.length, mode, compact]);
   const popTop = chooser ? chooserTop ?? chooser.top : 0;
 
-  const viewBar = <div role="tablist" aria-label={`${label} views`} className="console-views">
+  const viewBar = <div className="console-views">
+        <div role="tablist" aria-label={`${label} views`}>
         {visibleViewTabs.map(v => <button key={v.id} type="button" role="tab" aria-selected={v.id === ws.viewId} onClick={() => { ws.setViewId(v.id); close(); }}>{v.name}{v.id === ws.viewId && changed && <span className="console-dot" title="Arrangement changed. Store or update the view to keep it." aria-label="arrangement changed" />}</button>)}
+        </div>
         {extraViews}
       </div>;
   const quickBar = <nav className="console-quick" aria-label="Panels">

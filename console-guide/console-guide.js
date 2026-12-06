@@ -97,7 +97,7 @@
           var f = el('a', null, 'More sources ↗');
           f.href = fs; f.target = '_blank'; f.rel = 'noopener noreferrer';
           f.title = 'Also confirms: ' + extra.join(', ');
-          f.setAttribute('aria-label', 'Second source for ' + r.model + ' ' + extra.join(', ') + ' (opens in a new tab)');
+          f.setAttribute('aria-label', 'More sources for ' + r.model + ' ' + extra.join(', ') + ' (opens in a new tab)');
           links.appendChild(f);
         }
       }
