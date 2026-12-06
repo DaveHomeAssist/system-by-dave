@@ -395,7 +395,18 @@ The probe checks 568 x 360 on the page and 740 x 360 in the console. On the
 previous build both fail: the page's panel body is 508 x 114, and the
 console's picture is 333 x 96. The page check uses 360 px of height so that it
 is about the strip's row and not about the last few pixels at 320 px. Cache
-generation is `v20261206-sideways-phones`.
+generation is `v20261206-sideways-phones`. Merged as `19de797` and read back
+on avbydave.com the same day: the probe passes against the live site.
+
+WebKit: `npm run test:equipment-lab-webkit` opens the page and the console's
+inspector in Playwright's WebKit on an emulated iPhone 13 and iPhone SE
+(3rd gen), upright and held sideways, for C02 and P02. It applies the layout
+checks the Chromium probe uses (`scripts/equipment_lab_layout.mjs`). Its first
+run, on 6 December 2026 in WebKit 26.6, passed 20 of 20: the picture rendered,
+at 393 x 146 on the page and 184 x 164 in the console on a sideways iPhone 13
+(750 x 342). It runs weekly, on demand and on changes to itself
+([pull request 697](https://github.com/DaveHomeAssist/system-by-dave/pull/697)),
+and is not a pull-request gate. Emulated WebKit is not physical Safari.
 
 Limits, all measured in emulated Chromium:
 
@@ -406,7 +417,7 @@ Limits, all measured in emulated Chromium:
 - Inside the console the picture is 325 x 113 at 568 x 320 and 274 x 109 at
   480 x 320. The shell's bars and status footer leave the panel that much;
   the inspector cannot give the picture more than its panel has.
-- No physical phone or WebKit browser was checked.
+- No physical phone was checked.
 
 ## Verification record
 
