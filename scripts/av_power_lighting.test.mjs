@@ -53,7 +53,8 @@ test('operator changes phase balance, distance units and Art-Net mapping on a ph
   page.setDefaultTimeout(6500);
   await page.goto(site.base + '/field-kit/');
   await page.getByRole('link',{name:'Power and lighting planners'}).click();
-  assert.match(await page.locator('#load-result').innerText(),/10 A.*1.35 kW and 1.5 kVA/);
+  const runningLoad = page.locator('#load-result').filter({ hasText: /10 A.*1.35 kW and 1.5 kVA/ });
+  await runningLoad.waitFor();
   await page.locator('#mode').selectOption('wye');
   assert.match(await page.locator('#load-result').innerText(),/deviation from mean phase current 50%/);
   for (const id of ['a','b','c']) await page.locator('#'+id).fill('720');

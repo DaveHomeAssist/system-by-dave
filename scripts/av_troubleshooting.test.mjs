@@ -8,6 +8,7 @@ test('each free handshake reaches the existing Field Kit preview and identifies 
   const page = await browser.newPage({viewport:{width:320,height:700}});
   await page.goto(site.base + '/field-kit/');
   await page.getByRole('link',{name:'Troubleshooting practice'}).click();
+  await page.locator('#trace-status').filter({ hasText: 'Ready to observe' }).waitFor();
   for (const [path, trace] of Object.entries(handshakes)) {
     await page.locator('#path').selectOption(path);
     await page.locator('#restart').click();
