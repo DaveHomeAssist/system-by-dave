@@ -36,12 +36,12 @@
       if (!field) return false;
       const value = values[key];
       if (field.tagName === 'SELECT') return [...field.options].some(option => option.value === String(value));
-      if (field.type === 'number') {
+      if (field.type === 'number' || field.hasAttribute('data-length-ft')) {
         if (typeof value !== 'number' || !Number.isFinite(value)) return false;
         if (field.min !== '' && value < Number(field.min)) return false;
         if (field.max !== '' && value > Number(field.max)) return false;
         const step = Number(field.step);
-        if (field.step !== 'any' && Number.isFinite(step) && step > 0) {
+        if (!field.hasAttribute('data-length-ft') && field.step !== 'any' && Number.isFinite(step) && step > 0) {
           const base = field.min === '' ? 0 : Number(field.min);
           const offset = (value - base) / step;
           if (Math.abs(offset - Math.round(offset)) > Math.max(1, Math.abs(offset)) * Number.EPSILON * 8) return false;
@@ -115,7 +115,7 @@
       const name = document.createElement('dt');
       name.textContent = label?.textContent?.trim() || key;
       const value = document.createElement('dd');
-      value.textContent = field.tagName === 'SELECT'
+      value.textContent = field.hasAttribute('data-length-ft') ? window.AVLength.showLength(item.values[key] * 0.3048,window.AVUnits.get()) : field.tagName === 'SELECT'
         ? [...field.options].find(option => option.value === String(item.values[key]))?.textContent || String(item.values[key])
         : String(item.values[key]);
       list.append(name, value);

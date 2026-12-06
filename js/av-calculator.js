@@ -84,6 +84,41 @@
     ledClosestViewerUnit: 'ft'
   };
 
+  const lengthFields = Array.from(document.querySelectorAll('[data-length-ft]'));
+  const unitPickers = Array.from(document.querySelectorAll('[data-length-units]'));
+  let lengthUnit = shared?.unit || window.AVUnits?.get() || 'ftin';
+  const unitLabels = {m:'m',ft:'ft',ftin:'ft and in'};
+  function renderLength(feet, digits = 2) {
+    if (lengthUnit === 'ft') return format(feet,digits) + ' ft';
+    if (lengthUnit === 'm') return format(feet * 0.3048,digits) + ' m';
+    return (feet < 0 ? '−' : '') + window.AVLength.showLength(Math.abs(feet) * 0.3048,'ftin');
+  }
+  function writeLength(field, feet) {
+    const displayed = window.AVLength.showLength(feet * 0.3048,lengthUnit);
+    field.value = displayed;
+    field.dataset.lastDisplay = displayed;
+    field.dataset.lastFeet = String(feet);
+    field.setCustomValidity('');
+  }
+  function readFeet(field) {
+    // Changing display units or validating a different field must keep the original precision.
+    const feet = field.value === field.dataset.lastDisplay
+      ? Number(field.dataset.lastFeet)
+      : Number((window.AVLength.readLength(field.value,lengthUnit) / 0.3048).toFixed(12));
+    return feet >= Number(field.min) && feet <= Number(field.max) ? feet : NaN;
+  }
+  function applyLengthUnits() {
+    for (const selector of unitPickers) selector.value = lengthUnit;
+    for (const field of lengthFields) {
+      const label = document.querySelector('label[for="'+field.id+'"]');
+      label.dataset.original ||= label.textContent;
+      label.textContent = label.dataset.original.replace(/\bFt\b/, '(' + unitLabels[lengthUnit] + ')');
+      field.type = 'text';
+      field.inputMode = lengthUnit === 'ftin' ? 'text' : 'decimal';
+      field.placeholder = lengthUnit === 'ftin' ? "12' 3 1/2\"" : '0';
+      writeLength(field,state[field.dataset.key]);
+    }
+  }
   const fields = Array.from(document.querySelectorAll('[data-key]'));
   const isLedPage = document.documentElement.dataset.avTool === 'led-wall-calculator';
   const activeKeys = new Set(fields.map(field => field.dataset.key));
@@ -602,6 +637,16 @@
 
   function normalizeNumericField(field) {
     const key = field.dataset.key;
+    if (field.hasAttribute('data-length-ft')) {
+      const entered = readFeet(field);
+      const valid = Number.isFinite(entered);
+      const previous = Number(state[key]);
+      const value = valid ? entered : Number.isFinite(previous) && previous >= Number(field.min) && previous <= Number(field.max) ? previous : DEFAULTS[key];
+      writeLength(field,value);
+      field.removeAttribute('aria-invalid');
+      associateCorrection(field,!valid);
+      return {value,message:valid ? '' : fieldLabel(field) + ' was restored to ' + field.value + '.'};
+    }
     const raw = field.value.trim();
     if (field.dataset.optional === 'true' && raw === '') {
       field.removeAttribute('aria-invalid');
@@ -707,7 +752,11 @@
     fields.forEach(field => {
       if (field.disabled) return;
       const key = field.dataset.key;
-      if (field.dataset.kind === 'url') {
+      if (field.hasAttribute('data-length-ft')) {
+        const feet = readFeet(field);
+        if (Number.isFinite(feet)) state[key] = feet;
+        else complete = false;
+      } else if (field.dataset.kind === 'url') {
         if (validSpecSource(field.value.trim())) state[key] = field.value.trim();
         else complete = false;
       } else if (field.dataset.kind === 'text') {
@@ -731,7 +780,8 @@
     fields.forEach(field => {
       const key = field.dataset.key;
       if (state[key] === undefined) return;
-      field.value = state[key] === null ? '' : String(state[key]);
+      if (field.hasAttribute('data-length-ft')) writeLength(field,state[key]);
+      else field.value = state[key] === null ? '' : String(state[key]);
     });
   }
 
@@ -783,6 +833,7 @@
         field.removeAttribute('aria-invalid');
         return;
       }
+      if (field.hasAttribute('data-length-ft')) field.setCustomValidity(Number.isFinite(readFeet(field)) ? '' : 'Enter a length within the field limits in the selected units.');
       const bad = !field.validity.valid;
       if (bad) {
         field.setAttribute('aria-invalid', 'true');
@@ -807,7 +858,7 @@
     }
     if (event.type === 'input') {
       markDraftValidity();
-      window.AVNativeResults?.updateLinks(document,state);
+      window.AVNativeResults?.updateLinks(document,state,lengthUnit);
       if (isLedPage && event.target === els.ledPowerFactor) {
         state.ledPowerFactorEntered = event.target.value !== '' && event.target.validity.valid;
       }
@@ -843,7 +894,7 @@
   }
 
   function calculate() {
-    window.AVNativeResults?.updateLinks(document,state);
+    window.AVNativeResults?.updateLinks(document,state,lengthUnit);
     if (isLedPage) {
       calculateLedWall();
       return;
@@ -888,11 +939,11 @@
     const idealThrowFt = widthFt * throwRatio;
     const requiredRatio = actualDistance / widthFt;
     const varianceFt = actualDistance - idealThrowFt;
-    els.screenHeight.textContent = `${format(heightFt, 2)} ft`;
-    els.screenDiagonal.textContent = `${format(diagonalIn, 0)} in`;
-    els.idealThrow.textContent = `${format(idealThrowFt, 1)} ft`;
-    els.projectionHint.textContent = `Actual distance needs a ${format(requiredRatio, 2)}:1 lens. Variance from selected ratio is ${format(varianceFt, 1)} ft.`;
-    els.widthAtDistance.textContent = actualDistance > 0 ? `${format(actualDistance / throwRatio, 2)} ft` : 'Enter the throw distance';
+    els.screenHeight.textContent = renderLength(heightFt);
+    els.screenDiagonal.textContent = lengthUnit === 'm' ? renderLength(diagonalIn / 12) : `${format(diagonalIn, 0)} in`;
+    els.idealThrow.textContent = renderLength(idealThrowFt,1);
+    els.projectionHint.textContent = `Actual distance needs a ${format(requiredRatio, 2)}:1 lens. Variance from selected ratio is ${renderLength(varianceFt,1)}.`;
+    els.widthAtDistance.textContent = actualDistance > 0 ? renderLength(actualDistance / throwRatio) : 'Enter the throw distance';
     const areaFt2 = widthFt * heightFt;
     const gain = numberValue('screenGain');
     const usable = numberValue('usableLightPct') / 100;
@@ -1315,8 +1366,12 @@
     els.ledPreviewViewerRail.style.setProperty('--rail-fill', `${viewerFill}%`);
     els.ledPreviewViewer.textContent = led.viewing.status === 'good' ? 'Optimal' : led.viewing.status === 'warn' ? 'Review' : 'Too close';
 
-    els.ledWallDimensions.textContent = `${format(led.wallWidthFt, 2)} × ${format(led.wallHeightFt, 2)} ft`;
-    els.ledWallDimensionsMetric.textContent = `${format(led.wallWidthM, 2)} × ${format(led.wallHeightM, 2)} m`;
+    const metricSize = `${format(led.wallWidthM,2)} × ${format(led.wallHeightM,2)} m`;
+    const imperialSize = lengthUnit === 'ftin'
+      ? `${renderLength(led.wallWidthFt)} × ${renderLength(led.wallHeightFt)}`
+      : `${format(led.wallWidthFt,2)} × ${format(led.wallHeightFt,2)} ft`;
+    els.ledWallDimensions.textContent = lengthUnit === 'm' ? metricSize : imperialSize;
+    els.ledWallDimensionsMetric.textContent = lengthUnit === 'm' ? imperialSize : metricSize;
     els.ledNativeRaster.textContent = `${format(led.wallWidthPx, 0)} × ${format(led.wallHeightPx, 0)} px`;
     els.ledNativeMeta.textContent = `${format(led.totalPixels / 1e6, 2)} MP · ${format(led.aspectRatio, 3)}:1`;
     els.ledContentFit.textContent = led.content.fitLabel;
@@ -1752,6 +1807,14 @@
     els.saveStatus.textContent = 'Storage blocked';
   }
   if (isLedPage) refreshLedProfileOptions();
+  applyLengthUnits();
+  for (const selector of unitPickers) selector.addEventListener('change', () => {
+    if (!Object.hasOwn(unitLabels,selector.value)) return;
+    lengthUnit = selector.value;
+    window.AVUnits?.set(lengthUnit);
+    applyLengthUnits();
+    calculate();
+  });
   setFieldValues();
   if (isLedPage) {
     syncLedModeUI();

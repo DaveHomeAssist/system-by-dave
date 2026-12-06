@@ -26,6 +26,11 @@
       if (![...field.options].some(option => option.value === raw)) throw Error('Invalid option');
       return raw;
     }
+    if (field.hasAttribute('data-length-ft')) {
+      const feet = Number(raw);
+      if (!/^\d+(?:\.\d+)?$/.test(raw) || !Number.isFinite(feet) || feet < Number(field.min) || feet > Number(field.max)) throw Error('Invalid length');
+      return feet;
+    }
     if (field.type !== 'number') throw Error('Unexpected field');
     if (raw === '' && field.dataset.optional === 'true') return null;
     if (!/^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) || !Number.isFinite(Number(raw))) throw Error('Invalid number');
@@ -39,18 +44,21 @@
     const id = params.get('panel');
     if (!Object.hasOwn(panels,id)) throw Error('Unknown calculation');
     const keys = inputKeys(id, key => params.get(key));
-    if (params.size !== keys.length + 1 || params.getAll('panel').length !== 1) throw Error('Unexpected inputs');
+    const unit = params.get('unit') || 'ft';
+    if (!['ft','ftin','m'].includes(unit) || params.getAll('unit').length > 1) throw Error('Invalid units');
+    if (params.size !== keys.length + 1 + Number(params.has('unit')) || params.getAll('panel').length !== 1) throw Error('Unexpected inputs');
     const values = {};
     for (const key of keys) {
       if (params.getAll(key).length !== 1) throw Error('Missing or repeated input');
       values[key] = parseField(doc.getElementById(key),params.get(key));
     }
-    return {id,values};
+    return {id,values,unit};
   }
-  function updateLinks(doc, state) {
+  function updateLinks(doc, state, unit) {
     for (const link of doc.querySelectorAll('[data-native-result]')) {
       const id = link.dataset.nativeResult;
       const params = new URLSearchParams({panel:id});
+      if (id === 'projectionCard' || id === 'ledWallConfigurator') params.set('unit',unit);
       const keys = inputKeys(id, key => state[key]);
       try {
         for (const key of keys) {

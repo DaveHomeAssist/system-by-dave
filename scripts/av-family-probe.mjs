@@ -47,7 +47,8 @@ export async function serveFamilies({ retained = false } = {}) {
         }
       }
       if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
-      res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(await readFile(file));
+      const bytes = await readFile(file);
+      res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(bytes);
     } catch { res.writeHead(404).end(); }
   });
   await new Promise(ready => server.listen(0, '127.0.0.1', ready));

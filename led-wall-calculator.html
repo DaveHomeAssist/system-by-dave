@@ -236,7 +236,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   });
 })();
 
-window.AVWorkspaceVersion="v20261206-results";
+window.AVWorkspaceVersion="v20261206-lengths";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -592,13 +592,14 @@ window.AVWorkspaceVersion="v20261206-results";
               </div>
             </div>
             <div class="led-mode-fields led-module-fields full" id="ledTargetSizeFields" hidden>
+          <div class="field"><label for="ledTargetSizeFieldsUnits">Length units</label><select id="ledTargetSizeFieldsUnits" data-length-units><option value="ftin">Feet and inches</option><option value="ft">Decimal feet</option><option value="m">Metres</option></select></div>
               <div class="field">
                 <label for="ledTargetWidthFt">Target Width Ft</label>
-                <input id="ledTargetWidthFt" data-key="ledTargetWidthFt" type="number" min="0.1" max="10000" step="0.1" value="16" inputmode="decimal" disabled>
+                <input id="ledTargetWidthFt" data-key="ledTargetWidthFt" data-length-ft type="number" min="0.1" max="10000" step="0.1" value="16" inputmode="decimal" disabled>
               </div>
               <div class="field">
                 <label for="ledTargetHeightFt">Target Height Ft</label>
-                <input id="ledTargetHeightFt" data-key="ledTargetHeightFt" type="number" min="0.1" max="10000" step="0.1" value="9" inputmode="decimal" disabled>
+                <input id="ledTargetHeightFt" data-key="ledTargetHeightFt" data-length-ft type="number" min="0.1" max="10000" step="0.1" value="9" inputmode="decimal" disabled>
               </div>
             </div>
             <div class="led-mode-fields led-module-fields full" id="ledTargetRasterFields" hidden>
@@ -817,6 +818,8 @@ window.AVWorkspaceVersion="v20261206-results";
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/sbd-registry.js"></script>
 <script src="js/av-suite-context.js"></script>
+<script src="js/av-units.js"></script>
+<script src="js/av-length-core.js"></script>
 <script src="js/av-native-results.js"></script>
 <script src="js/av-calculator.js"></script>
 <script type="module" src="js/led-wall-viewer.js"></script>

@@ -141,9 +141,10 @@
           <span>Screen and throw</span>
         </div>
         <div class="card-body">
+          <div class="field"><label for="projectionCardUnits">Length units</label><select id="projectionCardUnits" data-length-units><option value="ftin">Feet and inches</option><option value="ft">Decimal feet</option><option value="m">Metres</option></select></div>
           <div class="field">
             <label for="screenWidth">Screen Width Ft</label>
-            <input id="screenWidth" data-key="screenWidth" type="number" min="0.1" max="1000" step="0.1" value="16">
+            <input id="screenWidth" data-key="screenWidth" data-length-ft type="number" min="0.1" max="1000" step="0.1" value="16">
           </div>
           <div class="field">
             <label for="aspectRatio">Aspect</label>
@@ -160,7 +161,7 @@
           </div>
           <div class="field">
             <label for="throwDistance">Actual Distance Ft</label>
-            <input id="throwDistance" data-key="throwDistance" type="number" min="0" max="10000" step="0.1" value="24">
+            <input id="throwDistance" data-key="throwDistance" data-length-ft type="number" min="0" max="10000" step="0.1" value="24">
           </div>
           <div class="field"><label for="projectorLumens">Projector output (lumens)</label><input id="projectorLumens" data-key="projectorLumens" type="number" min="1" max="1000000" step="1" value="5000"></div>
           <div class="field"><label for="screenGain">Screen gain</label><input id="screenGain" data-key="screenGain" type="number" min="0.1" max="10" step="0.01" value="1"></div>
@@ -283,13 +284,14 @@
           <span>Cable run loss</span>
         </div>
         <div class="card-body">
+          <div class="field"><label for="voltageDropCardUnits">Length units</label><select id="voltageDropCardUnits" data-length-units><option value="ftin">Feet and inches</option><option value="ft">Decimal feet</option><option value="m">Metres</option></select></div>
           <div class="field">
             <label for="dropAmps">Load Amps</label>
             <input id="dropAmps" data-key="dropAmps" type="number" min="0" max="10000" step="0.1" value="12">
           </div>
           <div class="field">
             <label for="dropLength">Run Ft (one way)</label>
-            <input id="dropLength" data-key="dropLength" type="number" min="0" max="100000" step="1" value="100">
+            <input id="dropLength" data-key="dropLength" data-length-ft type="number" min="0" max="100000" step="1" value="100">
           </div>
           <div class="field">
             <label for="dropGauge">Wire Gauge</label>
@@ -328,17 +330,18 @@
           <span>Inverse square loss</span>
         </div>
         <div class="card-body">
+          <div class="field"><label for="splCardUnits">Length units</label><select id="splCardUnits" data-length-units><option value="ftin">Feet and inches</option><option value="ft">Decimal feet</option><option value="m">Metres</option></select></div>
           <div class="field">
             <label for="splRef">Reference SPL dB</label>
             <input id="splRef" data-key="splRef" type="number" min="0" max="200" step="1" value="100">
           </div>
           <div class="field">
             <label for="splRefDist">Reference Ft</label>
-            <input id="splRefDist" data-key="splRefDist" type="number" min="0.1" max="100000" step="0.1" value="3">
+            <input id="splRefDist" data-key="splRefDist" data-length-ft type="number" min="0.1" max="100000" step="0.1" value="3">
           </div>
           <div class="field">
             <label for="splTargetDist">Target Ft</label>
-            <input id="splTargetDist" data-key="splTargetDist" type="number" min="0.1" max="100000" step="0.1" value="50">
+            <input id="splTargetDist" data-key="splTargetDist" data-length-ft type="number" min="0.1" max="100000" step="0.1" value="50">
           </div>
           <div class="field"><a data-native-result="splCard">Open shareable result</a></div>
         </div>
@@ -402,6 +405,7 @@
 <script src="js/sbd-registry.js"></script>
 <script src="js/av-suite-context.js"></script>
 <script src="js/av-units.js"></script>
+<script src="js/av-length-core.js"></script>
 <script src="js/av-native-results.js"></script>
 <script src="js/av-calculator.js"></script>
 <script src="js/av-calculator-field-sets.js"></script>

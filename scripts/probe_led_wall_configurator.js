@@ -800,10 +800,10 @@ async function main() {
       const state = JSON.parse(localStorage.getItem('avCalculator.v1'));
       return { initial, changed, ledPitch: state.ledPitchMm };
     })()`);
-    if (quick.initial.delay !== '63.9 ms' || quick.initial.projection !== '24.0 ft' || quick.initial.storage !== '162.0 GB'
+    if (quick.initial.delay !== '63.9 ms' || quick.initial.projection !== "24' 0\"" || quick.initial.storage !== '162.0 GB'
       || quick.initial.watts !== '—' || quick.initial.current !== '—' || quick.initial.drop !== '2.40 V'
       || quick.initial.spl !== '75.6 dB' || quick.initial.summary.includes('LED wall:')
-      || quick.changed.delay !== '88.8 ms' || quick.changed.projection !== '30.0 ft'
+      || quick.changed.delay !== '88.8 ms' || quick.changed.projection !== "30' 0\""
       || quick.changed.storage !== '324.0 GB' || quick.changed.current !== '~27.08 A'
       || quick.changed.drop !== '4.80 V' || quick.changed.spl !== '94.0 dB' || quick.ledPitch !== ledBeforeHandoff.ledPitch) {
       throw new Error(`Quick calculator regression failed: ${JSON.stringify(quick)}.`);
