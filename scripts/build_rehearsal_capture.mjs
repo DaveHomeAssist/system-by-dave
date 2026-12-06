@@ -116,6 +116,26 @@ export function buildRehearsalCapture(upstream, skin) {
   // on every visit. Hosted capture stays unwired (docs/rehearsal-capture.md).
   html = once(html, "const catalogResponse = await fetch('catalog.json', { cache: 'no-store' });", 'const catalogResponse = { status: 404, ok: false };', 'catalog probe');
   html = once(html, "const res = await fetch('source/config.json', { cache: 'no-store' });", 'const res = { status: 404, ok: false };', 'local source probe');
+  // Only presentation identifiers change across every occurrence. Storage and
+  // archive contracts use explicit, per-key mappings below.
+  html = html.replaceAll('--frozen-', '--rc-')
+    .replaceAll('frozen-theme-menu', 'rc-theme-menu')
+    .replaceAll('frozen-home-link', 'rc-home-link')
+    .replaceAll('frozen-brand', 'rc-brand')
+    .replaceAll('window.FrozenTheme', 'window.RehearsalCaptureTheme');
+  html = once(html, 'Shared Frozen surfaces.', 'Shared review surfaces.', 'surface comment');
+  html = once(html, 'Frozen review skin uses the canonical WST palette', 'Review skin uses the shared palette', 'palette comment');
+  html = once(html, "store.get('frozen-review-layout')", "readPreviousPreference('rehearsal-capture.photo-layout', 'frozen-review-layout')", 'layout read');
+  html = once(html, "store.set('frozen-review-layout',", "store.set('rehearsal-capture.photo-layout',", 'layout write');
+  html = once(html, "store.get('frozen-review-theme')", "readPreviousPreference('rehearsal-capture.review-theme', 'frozen-review-theme')", 'legacy review theme');
+  html = once(html, 'const unsavedNotes = new Map();', `function readPreviousPreference(currentKey, legacyKey) {
+    const current = store.get(currentKey);
+    if (current !== null) return current;
+    const previous = store.get(legacyKey);
+    if (previous !== null) store.set(currentKey, previous);
+    return previous;
+  }
+  const unsavedNotes = new Map();`, 'preference migration');
   return withReviewCsp(html);
 }
 

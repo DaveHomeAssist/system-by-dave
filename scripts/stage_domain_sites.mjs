@@ -19,6 +19,7 @@
 // --site-origin <id>=<origin>. Stale canonical links are warnings in simulation.
 import fs from 'node:fs';
 import os from 'node:os';
+import { publicNameProblems } from './av_public_names.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
@@ -1193,9 +1194,10 @@ function main() {
     }
     const result = stageSite(site, closed, policies[site.id], { ...options, policies, cutover });
     const crawlProblems = cutover ? crawlPolicyProblems(site, result.dir) : [];
+    if (site.id === 'avbydave') crawlProblems.push(...publicNameProblems(result.dir));
     if (crawlProblems.length) {
       failed = true;
-      crawlProblems.forEach((problem) => console.error(`FAIL ${site.id} crawl policy: ${problem}`));
+      crawlProblems.forEach((problem) => console.error(`FAIL ${site.id} publication check: ${problem}`));
       continue;
     }
     staged.push({ site, entries, cutover, result });

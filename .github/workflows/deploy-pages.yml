@@ -244,6 +244,7 @@ jobs:
           npm run build:av-suite
           git diff --exit-code -- av
           npm run test:av-suite-browser
+          node --test scripts/av_gig_templates.test.mjs
           npm run test:av-canvas-menus-browser
 
       - name: Committed builds match their source

@@ -28,6 +28,7 @@ jobs:
       # ubuntu-latest already supplies Chromium's runtime libraries. Match the
       # domain gate: headless tests need the shell, not a stalled apt mirror.
       - run: npx playwright install --only-shell chromium
+      - run: node --test scripts/rehearsal_saved_data.test.mjs
       - run: node scripts/probe_brand_reference.mjs
       - name: Verify AOM board policy and operator views
         run: |

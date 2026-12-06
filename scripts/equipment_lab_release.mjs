@@ -39,6 +39,13 @@ function verify(base, revisions = [CURRENT]) {
 }
 const describe = manifest => `${manifest.entries} catalog entries (${FAMILY} family${manifest.additions.length ? ' + ' + manifest.additions.join(', ') : ''})`;
 if (process.argv.includes('--check')) {
+  const classRoot = resolve(root, 'apps/equipment-lab/classes');
+  const classPin = read(resolve(classRoot, 'source.json'));
+  if (classPin.repository !== 'DaveHomeAssist/equipment-lab' || !/^[a-f0-9]{40}$/.test(classPin.commit) || classPin.path !== 'release/equipment-classes.v1.json') throw Error('Equipment class source mismatch');
+  const classFile = resolve(classRoot, 'equipment-classes.v1.json');
+  if (hash(readFileSync(classFile)) !== classPin.sha256) throw Error('Equipment class data changed since its source pin');
+  const classes = read(classFile), inventory = new Set(read(resolve(target, 'catalog.json')).entries.map(row => row.inventoryId));
+  if (classes.schema !== 'equipment.lab.classes.v1' || !classes.classes.every(entry => entry.examples.every(id => inventory.has(id)))) throw Error('Equipment class example missing from host catalog');
   const manifest = verify(target), provenance = read(resolve(target,'source_provenance.json'));
   if (provenance.repository !== 'DaveHomeAssist/equipment-lab' || !/^[a-f0-9]{40}$/.test(provenance.commit) || provenance.manifestHash !== hash(readFileSync(resolve(target,'manifest.json')))) throw Error('Equipment Lab provenance mismatch');
   console.log(`Equipment Lab: ${describe(manifest)}, ${Object.keys(manifest.files).length} pinned files, generic Panasonic`);

@@ -414,7 +414,9 @@ test('responsive stylesheet encodes the settled breakpoints and accessibility fo
   assert.match(css, /grid-template-columns: auto minmax\(0, 1fr\);/);
   assert.match(css, /safe-area-inset-top/);
   assert.match(css, /safe-area-inset-bottom/);
-  assert.match(css, /\.sbd-rail__entry\.is-planned:focus-visible[\s\S]*overflow-wrap: anywhere;/);
+  assert.match(css, /\.sbd-rail__entry\.is-planned:focus-visible[\s\S]*white-space: nowrap;[\s\S]*text-overflow: ellipsis;/);
+  assert.match(css, /\.sbd-rail__title[\s\S]*white-space: nowrap;/);
+  assert.match(css, /\.sbd-rail__label \{[\s\S]*font-size: 12px;/);
   assert.match(css, /@media print/);
 
   const collapsedStart = css.indexOf('@media (max-width: 1439px)');
@@ -427,6 +429,30 @@ test('responsive stylesheet encodes the settled breakpoints and accessibility fo
   assert.match(collapsed, /\.sbd-rail__section \+ \.sbd-rail__section\s*\{[\s\S]*border-top:\s*1px solid var\(--av-line,/);
   assert.doesNotMatch(wide, /\.sbd-rail__badge/);
   assert.doesNotMatch(wide, /\.sbd-rail__section \+ \.sbd-rail__section/);
+  assert.match(wide, /font-size: 12px;/);
+  assert.match(wide, /white-space: nowrap;/);
+  assert.match(wide, /text-overflow: ellipsis;/);
+  assert.doesNotMatch(wide, /overflow-wrap: anywhere/);
+});
+
+test('rail entries keep a one-line title and a full-name tooltip', () => {
+  const { rail, registry } = loadRuntime();
+  const document = new FakeDocument();
+  const rendered = rail.render(new FakeElement('div', document), { registry });
+  const entries = elementsByClass(rendered.shell, 'sbd-rail__entry');
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const ref = entry.getAttribute('data-rail-ref');
+    const titleEl = descendants(entry).find((node) => hasClass(node, 'sbd-rail__title'));
+    assert.ok(titleEl, `${ref} has a title span`);
+    const labelText = titleEl.textContent;
+    assert.ok(labelText, `${ref} title is not empty`);
+    const tip = entry.getAttribute('title');
+    assert.ok(tip, `${ref} has a title tooltip`);
+    assert.ok(tip.startsWith(labelText), `${ref} tooltip starts with the visible title (${tip} / ${labelText})`);
+    const aria = entry.getAttribute('aria-label');
+    if (aria) assert.ok(aria.includes(labelText), `${ref} accessible name includes the title`);
+  }
 });
 
 test('default rail gives every entry its own icon and puts badges in the tooltip', () => {

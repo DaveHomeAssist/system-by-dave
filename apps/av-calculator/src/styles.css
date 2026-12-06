@@ -42,7 +42,7 @@ a { color: var(--av-accent); }
 .calculator-pages button { flex: none; padding: 5px 8px; }
 #summaryCard .calculator-items { grid-template-columns: minmax(0, 1fr); }
 #summaryOutput { width: 100%; min-height: 0; max-height: none; margin: 0; padding: 6px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; overscroll-behavior: contain; font-size: 12px; color: var(--av-text); background: var(--av-surface-2); }
-#summaryCard .calculator-items a { display: flex; align-items: center; min-height: 44px; padding: 6px; }
+#quickStageLink, #quickBrightnessDialog a, #summaryCard .calculator-items a { display: flex; align-items: center; min-height: 44px; padding: 6px; }
 .calculator-app .console-quick { justify-content: flex-start; }
 .calculator-app .console-quick button { flex-shrink: 0; }
 .calculator-controls, .field-sets-dialog { width: min(620px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 10px; overflow: auto; border: 1px solid var(--av-line-strong); border-radius: 8px; background: var(--av-surface); color: var(--av-text); }

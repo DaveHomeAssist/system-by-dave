@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IbZ77Po1UF98hxOpYB7LhpaINQ0UA2sGlrURTsic/nQ=' 'sha256-Y4VHTToRExv9UqNIT+x7FgL6t/riVNCGgoXokahwY3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-poKAfWpTcE3BLa2qM1XxaoTJM3RtvcYU/ogz06p/sic=' 'sha256-Ky7d5fY0YqfUf4w/FK6nQpmjyylZW6O8fq+o4yjx3Bk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
@@ -30,7 +30,7 @@
 <script>// Rehearsal Capture appearance, shared with the console. Earlier browser keys are copied forward on read.
 // Loaded before styles so a remembered dark choice does not flash light first.
 (() => {
-  if (window.FrozenTheme) return;
+  if (window.RehearsalCaptureTheme) return;
   const KEY = 'av-theme-mode.v1';
   const modes = ['light', 'dark', 'system'];
   const valid = value => modes.includes(value);
@@ -69,7 +69,7 @@
     if (save) { try { localStorage.setItem(KEY, mode); persisted = true; } catch { persisted = false; } }
     apply();
   }
-  window.FrozenTheme = { get mode() { return mode; }, get theme() { return theme(); }, get persisted() { return persisted; }, set };
+  window.RehearsalCaptureTheme = { get mode() { return mode; }, get theme() { return theme(); }, get persisted() { return persisted; }, set };
   mode = read(); apply();
   media.addEventListener('change', () => { if (mode === 'system') apply(); });
   window.addEventListener('storage', event => { if (event.key === KEY || event.key === null) { inherited = false; mode = read(); apply(); } });
@@ -78,7 +78,7 @@
     const trigger = document.querySelector('#theme');
     let menu;
     if (trigger) {
-      menu = document.createElement('div'); menu.id = 'frozen-theme-menu'; menu.className = 'frozen-theme-menu';
+      menu = document.createElement('div'); menu.id = 'rc-theme-menu'; menu.className = 'rc-theme-menu';
       menu.setAttribute('popover', 'auto'); menu.setAttribute('role', 'group'); menu.setAttribute('aria-label', 'Theme preference');
       const heading = document.createElement('strong'); heading.textContent = 'Appearance'; menu.append(heading);
       for (const choice of modes) {
@@ -102,33 +102,33 @@
   });
 })();
 </script>
-<style>/* Shared Frozen surfaces. State and projector lane colors retain their operational meanings. */
+<style>/* Shared review surfaces. State and projector lane colors retain their operational meanings. */
 :root {
-  --frozen-ground:#edf5fa; --frozen-surface:#ffffff; --frozen-raised:#e2eff7; --frozen-sunken:#e8f2f8;
-  --frozen-ink:#153149; --frozen-muted:#465f73; --frozen-faint:#526b7e; --frozen-hairline:#c4d9e6; --frozen-control:#728fa3;
-  --frozen-accent:#175778; --frozen-on-accent:#ffffff; --frozen-focus:#006c96; --frozen-hover:#10425d; --frozen-aurora:#d8eef0;
+  --rc-ground:#edf5fa; --rc-surface:#ffffff; --rc-raised:#e2eff7; --rc-sunken:#e8f2f8;
+  --rc-ink:#153149; --rc-muted:#465f73; --rc-faint:#526b7e; --rc-hairline:#c4d9e6; --rc-control:#728fa3;
+  --rc-accent:#175778; --rc-on-accent:#ffffff; --rc-focus:#006c96; --rc-hover:#10425d; --rc-aurora:#d8eef0;
 }
 :root[data-theme="dark"] {
-  --frozen-ground:#081421; --frozen-surface:#102438; --frozen-raised:#18334a; --frozen-sunken:#0a1b2c;
-  --frozen-ink:#edf7ff; --frozen-muted:#b1cbdc; --frozen-faint:#a2bdd1; --frozen-hairline:#2b4b63; --frozen-control:#7192aa;
-  --frozen-accent:#a3e6ee; --frozen-on-accent:#0b2536; --frozen-focus:#b1f5f5; --frozen-hover:#d1ffff; --frozen-aurora:#173f4c;
+  --rc-ground:#081421; --rc-surface:#102438; --rc-raised:#18334a; --rc-sunken:#0a1b2c;
+  --rc-ink:#edf7ff; --rc-muted:#b1cbdc; --rc-faint:#a2bdd1; --rc-hairline:#2b4b63; --rc-control:#7192aa;
+  --rc-accent:#a3e6ee; --rc-on-accent:#0b2536; --rc-focus:#b1f5f5; --rc-hover:#d1ffff; --rc-aurora:#173f4c;
 }
-.frozen-theme-menu { position:fixed; inset:62px 12px auto auto; width:230px; max-width:calc(100vw - 24px); padding:12px; border:1px solid var(--line-control,var(--line,#9aabb6)); border-radius:12px; background:var(--surface,#fff); color:var(--ink,#19364a); box-shadow:0 10px 36px #0003; }
-.frozen-theme-menu:popover-open { display:grid; gap:8px; }
-.frozen-theme-menu strong { font:600 15px/1.4 system-ui,sans-serif; }
-.frozen-theme-menu button { min-height:44px; width:100%; padding:8px 12px; text-align:left; font:600 14px/1.4 system-ui,sans-serif; background:var(--surface,#fff); color:var(--ink,#19364a); border:1px solid var(--line-control,var(--line,#9aabb6)); border-radius:7px; cursor:pointer; }
-.frozen-theme-menu button[aria-pressed=true] { box-shadow:inset 4px 0 0 var(--accent,#127391); font-weight:750; }
-.frozen-theme-menu button:hover { background:var(--surface-raised,var(--tag,#dfeef5)); }
-.frozen-theme-menu button:focus-visible { outline:3px solid var(--focus-ring,var(--accent,#127391)); outline-offset:2px; }
-.frozen-theme-menu small { font:12px/1.5 system-ui,sans-serif; color:var(--ink-muted,var(--muted,#536a79)); }
+.rc-theme-menu { position:fixed; inset:62px 12px auto auto; width:230px; max-width:calc(100vw - 24px); padding:12px; border:1px solid var(--line-control,var(--line,#9aabb6)); border-radius:12px; background:var(--surface,#fff); color:var(--ink,#19364a); box-shadow:0 10px 36px #0003; }
+.rc-theme-menu:popover-open { display:grid; gap:8px; }
+.rc-theme-menu strong { font:600 15px/1.4 system-ui,sans-serif; }
+.rc-theme-menu button { min-height:44px; width:100%; padding:8px 12px; text-align:left; font:600 14px/1.4 system-ui,sans-serif; background:var(--surface,#fff); color:var(--ink,#19364a); border:1px solid var(--line-control,var(--line,#9aabb6)); border-radius:7px; cursor:pointer; }
+.rc-theme-menu button[aria-pressed=true] { box-shadow:inset 4px 0 0 var(--accent,#127391); font-weight:750; }
+.rc-theme-menu button:hover { background:var(--surface-raised,var(--tag,#dfeef5)); }
+.rc-theme-menu button:focus-visible { outline:3px solid var(--focus-ring,var(--accent,#127391)); outline-offset:2px; }
+.rc-theme-menu small { font:12px/1.5 system-ui,sans-serif; color:var(--ink-muted,var(--muted,#536a79)); }
 
-/* Frozen review skin uses the canonical WST palette; photo wells remain neutral. */
+/* Review skin uses the shared palette; photo wells remain neutral. */
 :root {
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
   --fs-xs: 11px; --fs-s: 12px; --fs-m: 13px; --fs-b: 14px; --fs-l: 16px;
   --radius: 10px; --radius-s: 6px;
-  --bg: var(--frozen-ground); --panel: var(--frozen-surface); --panel-2: var(--frozen-sunken); --fg: var(--frozen-ink); --muted: var(--frozen-muted); --faint: var(--frozen-faint); --line: var(--frozen-hairline); --line-2: var(--frozen-control);
-  --accent: var(--frozen-accent); --accent-soft: var(--frozen-raised);
+  --bg: var(--rc-ground); --panel: var(--rc-surface); --panel-2: var(--rc-sunken); --fg: var(--rc-ink); --muted: var(--rc-muted); --faint: var(--rc-faint); --line: var(--rc-hairline); --line-2: var(--rc-control);
+  --accent: var(--rc-accent); --accent-soft: var(--rc-raised);
   --ok: #1d7444; --fix: #b3261e; --q: #855700; --ok-soft: #e5f2ea; --fix-soft: #fbeae8; --q-soft: #fbf2df;
   --well: #17181b; --well-2: #212327; --well-line: #2c2f35; --well-fg: #e4e6ea; --well-muted: #a3a7af; --warn-on-well: #f3c96f; --bad-on-well: #ffaba3; --info-on-well: #a9c6ff;
   --tick: #8b8f97; --tick-early: #cfd1d5; --band: #ebe9e4; --band-2: #e3e1db;
@@ -143,7 +143,7 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--fg); font: var(--fs-b)/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--frozen-focus); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--rc-focus); outline-offset: 2px; }
 .sr-only { position: fixed; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .muted { color: var(--muted); }
 code, kbd { font: var(--fs-s)/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -155,14 +155,14 @@ svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor;
 .shell { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
 .top { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4); background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--s3); }
-.frozen-brand { color: var(--accent); }
+.rc-brand { color: var(--accent); }
 .brand-divider { color: var(--faint); font-weight: 400; }
 .brand h1 { margin: 0; font-size: var(--fs-l); letter-spacing: -0.01em; white-space: nowrap; }
 .sub { margin: 0; font-size: var(--fs-s); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .actions { display: flex; gap: var(--s1); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line-2); background: var(--panel); border-radius: 8px; padding: 5px 11px; cursor: pointer; min-height: 32px; font-size: var(--fs-m); }
 .btn:hover { background: var(--accent-soft); border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--frozen-on-accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--rc-on-accent); }
 
 .btn.icon { width: 32px; padding: 0; }
 .link-btn { border: 0; background: none; padding: 2px 0; color: var(--accent); cursor: pointer; font-size: var(--fs-s); display: inline-flex; gap: 4px; align-items: center; }
@@ -524,9 +524,9 @@ dialog h2 { margin: 0 0 10px; font-size: var(--fs-l); }
 #photo-preview { width: 100%; height: 100%; object-fit: contain; min-height: 0; background: #070d14; }
 #photo-caption { flex: 1; font-variant-numeric: tabular-nums; }
 .actions label { min-width: 0; }
-.frozen-home-link { text-decoration: none; border-radius: .2rem; }
-.frozen-home-link:hover, .frozen-home-link:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
-.frozen-home-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.rc-home-link { text-decoration: none; border-radius: .2rem; }
+.rc-home-link:hover, .rc-home-link:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+.rc-home-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @media (max-width: 900px) {
   .stage-actions .lbl { display: none; }
   .stage-actions { gap: 0; }
@@ -613,9 +613,9 @@ dialog h2 { margin: 0 0 10px; font-size: var(--fs-l); }
    by default and Call Sheet (light) under [data-theme="light"], the same
    attribute the viewer's theme control sets. Photo wells stay neutral. */
 :root, :root[data-theme="dark"], :root[data-theme="light"] {
-  --frozen-ground: var(--ground); --frozen-surface: var(--surface); --frozen-raised: var(--surface-raised); --frozen-sunken: var(--surface-sunken);
-  --frozen-ink: var(--ink); --frozen-muted: var(--ink-muted); --frozen-faint: var(--ink-faint); --frozen-hairline: var(--hairline); --frozen-control: var(--line-control);
-  --frozen-accent: var(--tape); --frozen-on-accent: var(--on-tape); --frozen-focus: var(--focus-ring); --frozen-hover: var(--action-hover); --frozen-aurora: var(--surface-raised);
+  --rc-ground: var(--ground); --rc-surface: var(--surface); --rc-raised: var(--surface-raised); --rc-sunken: var(--surface-sunken);
+  --rc-ink: var(--ink); --rc-muted: var(--ink-muted); --rc-faint: var(--ink-faint); --rc-hairline: var(--hairline); --rc-control: var(--line-control);
+  --rc-accent: var(--tape); --rc-on-accent: var(--on-tape); --rc-focus: var(--focus-ring); --rc-hover: var(--action-hover); --rc-aurora: var(--surface-raised);
   --ok: var(--state-done); --fix: var(--state-blocked); --q: var(--state-active);
 }
 html, body { font-family: var(--font-sans); }
@@ -646,7 +646,7 @@ code, kbd { font-family: var(--font-mono); }
 .sbd-skip-link:focus { transform: translateY(0); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .sbd-skip-link { transition: none; } }
 /* Targets of at least 44 by 44: breadcrumb links, view tabs and the toast dismiss. */
-.brand h1 a.frozen-home-link { display: inline-flex; align-items: center; min-height: 44px; }
+.brand h1 a.rc-home-link { display: inline-flex; align-items: center; min-height: 44px; }
 button[id^="t-"] { min-height: 44px; }
 #toast-dismiss { min-width: 44px; min-height: 44px; }
 </style>
@@ -658,7 +658,7 @@ button[id^="t-"] { min-height: 44px; }
 <div class="shell" id="shell">
   <header class="top">
     <div class="brand">
-      <h1><a id="workspace-link" class="avd-crumb-home frozen-home-link" href="/">AV by Dave</a><span class="brand-divider" aria-hidden="true"> / </span><a class="avd-crumb-parent frozen-home-link" href="/av/">Console</a><span class="brand-divider" aria-hidden="true"> / </span><span class="avd-crumb-current" aria-current="page">Rehearsal Capture</span></h1>
+      <h1><a id="workspace-link" class="avd-crumb-home rc-home-link" href="/">AV by Dave</a><span class="brand-divider" aria-hidden="true"> / </span><a class="avd-crumb-parent rc-home-link" href="/av/">Console</a><span class="brand-divider" aria-hidden="true"> / </span><span class="avd-crumb-current" aria-current="page">Rehearsal Capture</span></h1>
       <p class="sub" id="session-title">No session open</p>
     </div>
     <div class="actions">
@@ -1911,6 +1911,13 @@ button[id^="t-"] { min-height: 44px; }
 
   /* ---------- notes and progress ---------- */
   const notesKey = () => 'frc-notes:' + S.session.key;
+  function readPreviousPreference(currentKey, legacyKey) {
+    const current = store.get(currentKey);
+    if (current !== null) return current;
+    const previous = store.get(legacyKey);
+    if (previous !== null) store.set(currentKey, previous);
+    return previous;
+  }
   const unsavedNotes = new Map();
   function loadNotes() {
     S.noteSaveFailed = unsavedNotes.has(notesKey());
@@ -2683,8 +2690,8 @@ button[id^="t-"] { min-height: 44px; }
       if (matches.length > 1) toast(`Firing ${next.occurrence} of ${next.total}. Jump again for the next repeat.`);
     };
     for (const kind of ['act', 'song']) $('#' + kind + '-filter').onchange = e => { S[kind] = e.target.value; renderList(); drawStrip(); const first = visible()[0]; if (first && (!current() || !matches(current()))) select(first.id); };
-    $('#photo-layout').value = store.get('frozen-review-layout') === 'across' ? 'across' : 'grid';
-    $('#photo-layout').onchange = e => { store.set('frozen-review-layout', e.target.value); S.mode = 'all'; renderStage(); };
+    $('#photo-layout').value = readPreviousPreference('rehearsal-capture.photo-layout', 'frozen-review-layout') === 'across' ? 'across' : 'grid';
+    $('#photo-layout').onchange = e => { store.set('rehearsal-capture.photo-layout', e.target.value); S.mode = 'all'; renderStage(); };
     $('#context-toggle').onclick = () => setDetails(!$('#review-grid').classList.contains('show-details'));
     $('#share-firing').onclick = async () => { updateShareURL(); try { await navigator.clipboard.writeText(location.href); toast('Link copied to this firing.'); } catch { toast('Copy the current address to share this firing.', true); } };
     $('#photo-close').onclick = () => $('#photo-dialog').close();
@@ -2740,7 +2747,7 @@ button[id^="t-"] { min-height: 44px; }
   }
 
   function setTheme(theme) {
-    window.FrozenTheme.set(theme);
+    window.RehearsalCaptureTheme.set(theme);
     store.set('frc-theme', theme);
   }
 
@@ -2748,9 +2755,9 @@ button[id^="t-"] { min-height: 44px; }
   function wire() {
     for (const el of $$('[data-icon]')) el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon));
     const sharedTheme = store.get('av-theme-mode.v1');
-    const legacyTheme = store.get('frc-theme') || store.get('frozen-review-theme');
-    if (!['light', 'dark', 'system', 'white', 'black'].includes(sharedTheme) && ['light', 'dark'].includes(legacyTheme)) window.FrozenTheme.set(legacyTheme);
-    paintTheme(window.FrozenTheme.theme);
+    const legacyTheme = store.get('frc-theme') || readPreviousPreference('rehearsal-capture.review-theme', 'frozen-review-theme');
+    if (!['light', 'dark', 'system', 'white', 'black'].includes(sharedTheme) && ['light', 'dark'].includes(legacyTheme)) window.RehearsalCaptureTheme.set(legacyTheme);
+    paintTheme(window.RehearsalCaptureTheme.theme);
     addEventListener('rehearsal-capture:themechange', event => paintTheme(event.detail.theme));
     wireReviewControls();
     $('#theme-btn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));

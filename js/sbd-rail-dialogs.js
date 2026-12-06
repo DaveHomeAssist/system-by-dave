@@ -401,6 +401,7 @@
       card.className='sbd-rail-dialog__card'+(route.ok?'':' is-status');
       card.setAttribute('data-rail-ref',entry.ref);
       card.setAttribute('data-entry-type',entryType(entry));
+      card.setAttribute('title',entry.label);
       if(route.ok){
         card.setAttribute('href',route.href);
         if(entry.namespace==='external'||entry.external){card.setAttribute('rel','noopener noreferrer');card.setAttribute('target','_blank');}

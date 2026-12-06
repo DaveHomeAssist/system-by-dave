@@ -318,6 +318,11 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
  .archive th {padding:2px;font-size:9px}.archive td {padding:2px}.archive th:first-child {width:32px}.archive th:nth-child(2) {width:66px}.archive th:last-child {width:48px}
  .archive .entry {font-size:11px}.archive .storyLink {font-size:9px}
 }
+.illustration .skewLabel {font:12px monospace;fill:#eaf5ff}
+.illustration .skew-alarm {fill:#ffc384}
+.illustration .skew-ok {fill:#9fedc7}
+.illustration .skew-accent {fill:#a1e6f9}
+.illustration .skew-muted {fill:#bed2e0}
 /* Diagnostic instrument shared by the reader and Signal Lab. */
 .sdiMonitor {
   --sdi-bg:#101a22; --sdi-well:#091119; --sdi-edge:#344958;
@@ -371,6 +376,9 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 }
 .sdiInput[data-state="mismatch"] {border-color:#ad7e48}
 .sdiInput[data-state="missing"] {border-style:dashed}
+.sdiMonitor[data-check="timing"] .sdiInput {grid-template-columns:minmax(0,1fr)}
+.sdiMonitor[data-check="timing"] .sdiTrace {grid-template-columns:42px minmax(0,1fr) 60px}
+.sdiMonitor .sdiTime[hidden] {display:none}
 .sdiInput strong {grid-column:1/-1; color:var(--sdi-text); font:700 12px/1.4 var(--mono); margin-bottom:4px}
 .sdiMonitor .sdiInput label {display:grid; gap:3px; font-size:11px; color:var(--sdi-muted); min-width:0}
 .sdiMonitor select, .sdiMonitor button {
@@ -664,6 +672,27 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <script id="archive-data" type="application/json">
 [
   {
+    "id": 45,
+    "date": "2026-12-06",
+    "track": "Genlock, timecode, synchronization, and latency",
+    "trackShort": "Synchronization",
+    "title": "Quad Link timing is a spread",
+    "fact": "The AJA 12GM Timing tab shows offsets from SDI 1. Its 400 ns Quad Link limit applies between any two inputs.",
+    "why": "One link can arrive 300 ns early and another 300 ns late. Each is close to SDI 1, yet those two links arrive 600 ns apart.",
+    "takeaway": "In Mini-Config’s Timing tab, subtract the earliest Total offset from the latest. If the spread exceeds 400 ns, check what differs along those two signal paths.",
+    "sourceLabel": "AJA 12GM Mini-Converter Manual v1.16, pp. 16–17, Timing Tab Screen",
+    "sourceUrl": "https://www.rentex.com/wp-content/uploads/2026/02/AJA_12GM_Manual_v1.16.pdf#page=16",
+    "basis": "AJA documents a link-to-link comparison with SDI 1 as the display reference. The scenario holds format and signal presence constant and illustrates the timing check only.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 400",
+      "interactive": "quad-sdi",
+      "quadTiming": true,
+      "body": "<rect x=\"0\" y=\"0\" width=\"240\" height=\"280\" rx=\"8\" fill=\"#0d1820\"/><text x=\"15\" y=\"19\" class=\"skewLabel skew-accent\" font-size=\"12\" text-anchor=\"start\">QUAD LINK TIMING</text><text x=\"15\" y=\"36\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SIMULATED · RELATIVE TO SDI 1</text><rect x=\"8\" y=\"46\" width=\"224\" height=\"100\" rx=\"6\" fill=\"#13242e\" stroke=\"#365362\"/><text x=\"15\" y=\"62\" class=\"skewLabel skew-alarm\" font-size=\"12\" text-anchor=\"start\">BEFORE · 600 ns · FAIL</text><rect x=\"15\" y=\"69\" width=\"210\" height=\"68\" rx=\"4\" fill=\"#09131a\"/><path d=\"M68 72v62\" stroke=\"#294650\" stroke-width=\".7\"/><path d=\"M92 72v62\" stroke=\"#294650\" stroke-width=\".7\"/><path d=\"M116 72v62\" stroke=\"#294650\" stroke-width=\".7\"/><path d=\"M140 72v62\" stroke=\"#294650\" stroke-width=\".7\"/><path d=\"M164 72v62\" stroke=\"#294650\" stroke-width=\".7\"/><text x=\"21\" y=\"83\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SDI 1</text><path d=\"M62 84H116.0v-8H169\" fill=\"none\" stroke=\"#8fdaf2\" stroke-width=\"1.4\"/><text x=\"221\" y=\"82\" class=\"skewLabel skew-ink\" font-size=\"12\" text-anchor=\"end\">0 ns</text><text x=\"21\" y=\"99\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SDI 2</text><path d=\"M62 100H92.0v-8H169\" fill=\"none\" stroke=\"#ffc384\" stroke-width=\"1.4\"/><text x=\"221\" y=\"98\" class=\"skewLabel skew-ink\" font-size=\"12\" text-anchor=\"end\">-300 ns</text><text x=\"21\" y=\"115\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SDI 3</text><path d=\"M62 116H140.0v-8H169\" fill=\"none\" stroke=\"#ffc384\" stroke-width=\"1.4\"/><text x=\"221\" y=\"114\" class=\"skewLabel skew-ink\" font-size=\"12\" text-anchor=\"end\">+300 ns</text><text x=\"21\" y=\"131\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SDI 4</text><path d=\"M62 132H116.0v-8H169\" fill=\"none\" stroke=\"#8fdaf2\" stroke-width=\"1.4\"/><text x=\"221\" y=\"130\" class=\"skewLabel skew-ink\" font-size=\"12\" text-anchor=\"end\">0 ns</text><rect x=\"8\" y=\"155\" width=\"224\" height=\"100\" rx=\"6\" fill=\"#13242e\" stroke=\"#365362\"/><text x=\"15\" y=\"171\" class=\"skewLabel skew-ok\" font-size=\"12\" text-anchor=\"start\">AFTER  · 300 ns · PASS</text><rect x=\"15\" y=\"178\" width=\"210\" height=\"68\" rx=\"4\" fill=\"#09131a\"/><path d=\"M68 181v62\" stroke=\"#294650\" stroke-width=\".7\"/><path d=\"M92 181v62\" stroke=\"#294650\" stroke-width=\".7\"/><path d=\"M116 181v62\" stroke=\"#294650\" stroke-width=\".7\"/><path d=\"M140 181v62\" stroke=\"#294650\" stroke-width=\".7\"/><path d=\"M164 181v62\" stroke=\"#294650\" stroke-width=\".7\"/><text x=\"21\" y=\"192\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SDI 1</text><path d=\"M62 193H116.0v-8H169\" fill=\"none\" stroke=\"#8fdaf2\" stroke-width=\"1.4\"/><text x=\"221\" y=\"191\" class=\"skewLabel skew-ink\" font-size=\"12\" text-anchor=\"end\">0 ns</text><text x=\"21\" y=\"208\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SDI 2</text><path d=\"M62 209H92.0v-8H169\" fill=\"none\" stroke=\"#9fedc7\" stroke-width=\"1.4\"/><text x=\"221\" y=\"207\" class=\"skewLabel skew-ink\" font-size=\"12\" text-anchor=\"end\">-300 ns</text><text x=\"21\" y=\"224\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SDI 3</text><path d=\"M62 225H116.0v-8H169\" fill=\"none\" stroke=\"#9fedc7\" stroke-width=\"1.4\"/><text x=\"221\" y=\"223\" class=\"skewLabel skew-ink\" font-size=\"12\" text-anchor=\"end\">0 ns</text><text x=\"21\" y=\"240\" class=\"skewLabel skew-muted\" font-size=\"12\" text-anchor=\"start\">SDI 4</text><path d=\"M62 241H116.0v-8H169\" fill=\"none\" stroke=\"#8fdaf2\" stroke-width=\"1.4\"/><text x=\"221\" y=\"239\" class=\"skewLabel skew-ink\" font-size=\"12\" text-anchor=\"end\">0 ns</text><text x=\"15\" y=\"272\" class=\"skewLabel skew-accent\" font-size=\"12\" text-anchor=\"start\">LIMIT: 400 ns LINK TO LINK</text>",
+      "caption": "The outermost inputs are 600 ns apart. Move the late link back to the reference and the span drops to 300 ns. Compare earliest with latest at line check."
+    }
+  },
+  {
     "id": 44,
     "date": "2026-12-04",
     "track": "Resolution, frame rates, bandwidth, and compression",
@@ -675,7 +704,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "AJA 12GM Mini-Converter Manual v1.16, p. 20, Frame Rate",
     "sourceUrl": "https://www.rentex.com/wp-content/uploads/2026/02/AJA_12GM_Manual_v1.16.pdf#page=20",
     "basis": "Manufacturer documentation",
-    "current": true,
+    "current": false,
     "illustration": {
       "body": "<rect width=\"240\" height=\"400\" rx=\"8\" fill=\"#101d25\"/><text x=\"14\" y=\"32\" fill=\"#8be9f6\" font-size=\"15\">FRAME CADENCE<\/text><text x=\"14\" y=\"76\" fill=\"#9bf6cb\" font-size=\"15\">OFF / 60p<\/text><rect x=\"14\" y=\"90\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M21 110h8\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"18\" y=\"132\" fill=\"#9bf6cb\" font-size=\"13\">F998<\/text><rect x=\"67\" y=\"90\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M74 110h15\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"71\" y=\"132\" fill=\"#9bf6cb\" font-size=\"13\">F999<\/text><rect x=\"120\" y=\"90\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M127 110h22\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"124\" y=\"132\" fill=\"#9bf6cb\" font-size=\"13\">F1000<\/text><rect x=\"173\" y=\"90\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#9bf6cb\"/><path d=\"M180 110h29\" stroke=\"#9bf6cb\" stroke-width=\"3\"/><text x=\"177\" y=\"132\" fill=\"#9bf6cb\" font-size=\"13\">F1001<\/text><text x=\"14\" y=\"181\" fill=\"#ffcb88\" font-size=\"15\">FRACTIONAL / 59.94p<\/text><rect x=\"14\" y=\"195\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffcb88\"/><path d=\"M21 215h8\" stroke=\"#ffcb88\" stroke-width=\"3\"/><text x=\"18\" y=\"237\" fill=\"#ffcb88\" font-size=\"13\">F998<\/text><rect x=\"67\" y=\"195\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffcb88\"/><path d=\"M74 215h15\" stroke=\"#ffcb88\" stroke-width=\"3\"/><text x=\"71\" y=\"237\" fill=\"#ffcb88\" font-size=\"13\">F999<\/text><rect x=\"120\" y=\"195\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffcb88\"/><path d=\"M127 215h22\" stroke=\"#ffcb88\" stroke-width=\"3\"/><text x=\"124\" y=\"237\" fill=\"#ffcb88\" font-size=\"13\">F1001<\/text><rect x=\"173\" y=\"195\" width=\"49\" height=\"52\" rx=\"3\" fill=\"#20323d\" stroke=\"#ffcb88\"/><path d=\"M180 215h29\" stroke=\"#ffcb88\" stroke-width=\"3\"/><text x=\"177\" y=\"237\" fill=\"#ffcb88\" font-size=\"13\">F1002<\/text><text x=\"14\" y=\"294\" fill=\"#ffcb88\" font-size=\"16\">F1000 is skipped<\/text><text x=\"14\" y=\"332\" fill=\"#a9bdc9\" font-size=\"13\">Illustrated frame IDs<\/text>",
       "caption": "At the illustrated drop, output jumps from F999 to F1001. Frame Rate Off passes F1000 in order.",
@@ -1598,7 +1627,13 @@ const quadSdi = (() => {
   const initialTime = 6;
   const rates = {"50":50, "59.94":60000/1001, "60":60, off:0};
   const mappings = { "2si":"2SI", sqd:"SQD" };
-  const resetInputs = () => ["59.94","59.94","59.94","60"].map(rate => ({rate,mapping:"2si"}));
+  const initialOffsets = [0,-300,300,0];
+  const timingLimit = 400;
+  const offsetValues = Array.from({length:11},(_,i)=>(i-5)*100);
+  const offsetLabel = value => (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value) + " ns";
+  let timing = false;
+  let offsets = [...initialOffsets];
+  const resetInputs = () => ["59.94","59.94","59.94",timing ? "59.94" : "60"].map(rate => ({rate,mapping:"2si"}));
   const validSetting = (name, value) => Object.hasOwn(name === "rate" ? rates : mappings, value);
   const rateLabel = rate => rate === "off" ? "No signal" : rate + "p";
   const clone = id => document.getElementById(id).content.firstElementChild.cloneNode(true);
@@ -1606,7 +1641,21 @@ const quadSdi = (() => {
   let inputs = resetInputs();
   let elapsed = initialTime;
 
+  function diagnoseTiming() {
+    const earliest = Math.min(...offsets);
+    const latest = Math.max(...offsets);
+    const span = latest - earliest;
+    const eligible = span <= timingLimit;
+    const title = eligible ? "TIMING IN SPEC" : "TIMING OUT OF SPEC";
+    const detail = span ? "SDI " + (offsets.indexOf(earliest)+1) + " to SDI " + (offsets.indexOf(latest)+1) +
+      " spans " + span + " ns. Link-to-link limit: " + timingLimit + " ns."
+      : "All four edges align. Link-to-link span: 0 ns.";
+    const states = offsets.map(value => value-earliest > timingLimit || latest-value > timingLimit ? "mismatch" : "match");
+    return {eligible,title,detail,states,referenceIndex:0};
+  }
+
   function diagnose() {
+    if (timing) return diagnoseTiming();
     const referenceIndex = inputs.findIndex(input => input.rate !== "off");
     const reference = inputs[referenceIndex];
     const issues = [];
@@ -1649,11 +1698,25 @@ const quadSdi = (() => {
     view.time.value = String(elapsed);
     view.time.setAttribute("aria-valuetext", elapsed.toFixed(1) + " seconds");
     view.seconds.textContent = elapsed.toFixed(1) + " s";
-    inputs.forEach((input,index) => view.paths[index].setAttribute("d",trace(rates[input.rate],start)));
+    inputs.forEach((input,index) => {
+      const edge = 160 + offsets[index] * .256;
+      const path = timing ? "M0 22H" + edge + "V6H320" : trace(rates[input.rate],start);
+      view.paths[index].setAttribute("d",path);
+    });
   }
 
   function showSettings(view) {
     view.root.dataset.ready = String(result.eligible);
+    view.root.dataset.check = timing ? "timing" : "format";
+    view.heading.textContent = timing ? "Quad Link timing monitor" : "Quad Link input monitor";
+    view.badge.textContent = timing ? "SIMULATED LINK OFFSETS" : "ILLUSTRATIVE FORMAT CHECK";
+    view.scopeTitle.textContent = timing ? "ARRIVAL EDGES" : "FRAME STARTS";
+    view.scopeRange.textContent = timing ? "−625 to +625 ns · SDI 1 at center" : "64 ms window";
+    view.time.closest(".sdiTime").hidden = timing;
+    view.note.textContent = timing ? "Adjust SDI 2–4 relative to SDI 1. Compare the first and last edges; all four links have matching formats in this example." : view.formatNote;
+    if (view.settings.firstElementChild !== (timing ? view.timingRows : view.controls)[0].row) {
+      view.settings.replaceChildren(...(timing ? view.timingRows : view.controls).map(control=>control.row));
+    }
     view.statusTitle.textContent = result.title;
     view.statusDetail.textContent = result.detail;
     inputs.forEach((input,index) => {
@@ -1662,7 +1725,11 @@ const quadSdi = (() => {
       control.rate.value = input.rate;
       control.mapping.value = input.mapping;
       control.mapping.disabled = input.rate === "off";
-      view.traces[index].lastElementChild.textContent = input.rate === "off" ? "OFF" : rateLabel(input.rate);
+      const timingControl = view.timingRows[index];
+      timingControl.row.dataset.state = result.states[index];
+      if (timingControl.select) timingControl.select.value = String(offsets[index]);
+      view.traces[index].lastElementChild.textContent = timing ? offsetLabel(offsets[index])
+        : input.rate === "off" ? "OFF" : rateLabel(input.rate);
     });
     showTime(view);
   }
@@ -1712,12 +1779,36 @@ const quadSdi = (() => {
       settings.append(row);
       return {row,rate,mapping};
     });
-    const view = {root,controls,traces,paths:traces.map(row=>row.querySelector("path")),
+    const timingRows = inputs.map((_,index) => {
+      const row = clone("sdiInputTemplate");
+      const name = "SDI " + (index+1);
+      row.firstElementChild.textContent = name;
+      row.querySelectorAll("label").forEach(label=>label.remove());
+      const label = document.createElement("label");
+      label.textContent = index ? "Offset" : "Reference · 0 ns";
+      row.append(label);
+      if (!index) return {row,select:null};
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", name + " timing offset");
+      for (const value of offsetValues) select.add(new Option(offsetLabel(value),String(value)));
+      select.addEventListener("change",()=>{
+        offsets[index] = Number(select.value);
+        refresh();
+        notify("settings");
+      });
+      label.append(select);
+      return {row,select};
+    });
+    const note = root.querySelector(".sdiNote");
+    const view = {root,controls,traces,settings,timingRows,note,formatNote:note.textContent,
+      heading:root.querySelector("h3"),badge:root.querySelector(".sdiEyebrow"),
+      scopeTitle:root.querySelector(".sdiScopeHead strong"),scopeRange:root.querySelector(".sdiScopeHead span"),
+      paths:traces.map(row=>row.querySelector("path")),
       time:root.querySelector('input[type="range"]'),seconds:root.querySelector("output"),
       statusTitle:root.querySelector(".sdiReceiver strong"),statusDetail:root.querySelector(".sdiReceiver p")};
     view.time.addEventListener("input",() => {seek(view.time.value);notify("time");});
     root.querySelector(".sdiReset").onclick = () => {
-      inputs=resetInputs(); elapsed=initialTime; refresh(); notify("reset");
+      inputs=resetInputs(); offsets=[...initialOffsets]; elapsed=initialTime; refresh(); notify("reset");
     };
     const open = root.querySelector(".sdiOpen");
     open.textContent = action;
@@ -1727,11 +1818,24 @@ const quadSdi = (() => {
     showSettings(view);
   }
 
+  function useEdition(fact) {
+    const next = fact?.illustration?.quadTiming === true;
+    if (timing !== next) {
+      timing = next;
+      restore(new URLSearchParams());
+    }
+    const back = document.querySelector("#labSdiMonitor .sdiOpen");
+    if (back) back.textContent = "Read Edition " + String(fact?.illustration?.interactive === "quad-sdi" ? fact.id : 42).padStart(3,"0");
+  }
+
   function restore(route) {
+    const values = route.get("skew")?.split(",").map(Number);
+    offsets = timing && values?.length === 3 && values.every(value=>offsetValues.includes(value))
+      ? [0,...values] : [...initialOffsets];
     const fields = route.get("sdi")?.split(",").map(value => value.split(":"));
     const valid = fields?.length === 4 && fields.every(pair => pair.length === 2 &&
       validSetting("rate",pair[0]) && validSetting("mapping",pair[1]));
-    inputs = valid ? fields.map(([rate,mapping]) => ({rate,mapping})) : resetInputs();
+    inputs = valid && !timing ? fields.map(([rate,mapping]) => ({rate,mapping})) : resetInputs();
     const time = route.get("sditime");
     elapsed = time !== null && time.trim() !== "" && Number.isFinite(Number(time))
       ? Math.round(Math.min(duration,Math.max(0,Number(time)))*100)/100 : initialTime;
@@ -1739,13 +1843,14 @@ const quadSdi = (() => {
   }
 
   function save(route) {
+    if (timing && offsets.some((value,index)=>value!==initialOffsets[index])) route.set("skew",offsets.slice(1).join(","));
     const changed = resetInputs().some((input,index) => input.rate !== inputs[index].rate || input.mapping !== inputs[index].mapping);
     if (changed) route.set("sdi",inputs.map(input => input.rate + ":" + input.mapping).join(","));
     if (elapsed !== initialTime) route.set("sditime",String(elapsed));
   }
 
-  return {duration,mount,unmount:host=>views.delete(host),restore,save,seek,
-    snapshot:()=>({elapsed,inputs:inputs.map(input=>({...input})),...result})};
+  return {duration,mount,unmount:host=>views.delete(host),restore,save,seek,useEdition,
+    snapshot:()=>({elapsed,timing,inputs:inputs.map(input=>({...input})),...result})};
 })();
 
 function openLabModel(name) {
@@ -1760,7 +1865,7 @@ function openLabModel(name) {
 }
 function openModelEdition(scenario) {
   const edition = selected?.illustration?.interactive === scenario ? selected
-    : facts.find(fact => scenario === "frame-cadence" ? fact.id === 43 : fact.illustration?.interactive === scenario);
+    : facts.find(fact => scenario === "frame-cadence" ? fact.id === 43 : scenario === "quad-sdi" ? fact.id === 42 : fact.illustration?.interactive === scenario);
   if (!edition) return;
   display(edition);
   setReaderTab("fact");
@@ -2019,13 +2124,14 @@ function queueNavigation(mode = "push") {
 function restoreNavigation() {
   restoringNavigation=true;
   const route=new URLSearchParams(location.hash.slice(1));
-  quadSdi.restore(route);
   controlPage=Math.max(0,Math.min(5,Number.parseInt(route.get('controlpage'),10)||0));
   const month=route.get("month")||"";
   calendarMonth=/^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&Number(month.slice(0,4))>=100?month:(facts.find(f=>String(f.id)===route.get("edition"))||facts[0])?.date.slice(0,7)||newYorkDate().slice(0,7);
   const requestedEdition=route.get("edition");
   const requestedFact=facts.find(f=>String(f.id)===requestedEdition);
   const fact=requestedFact||facts[0];
+  quadSdi.useEdition(fact);
+  quadSdi.restore(route);
   frameCadence.useEdition(fact);
   frameCadence.restore(route);
   calendarPage=Math.max(0,Math.min(30,Number.parseInt(route.get("daypage"),10)||0));calendarPageMonth=calendarMonth;calendarPageSelection=route.has('daypage')?(fact?.date||''):'';
@@ -2066,6 +2172,8 @@ window.addEventListener("hashchange",restoreNavigation);
 function display(fact) {
   if(!restoringNavigation){const notice=document.getElementById("archiveMessage");notice.textContent=archiveProblem;notice.hidden=!archiveProblem;}
   if (!restoringNavigation && selected?.id !== fact.id) {
+    quadSdi.useEdition(fact);
+    window.signalLab?.updateSdi("settings");
     frameCadence.useEdition(fact);
     if (fact.illustration?.interactive === "frame-cadence") {
       frameCadence.restore(new URLSearchParams());
@@ -6419,6 +6527,12 @@ void main() {
       ["Turn conversion off","In Controls, set Frame Rate mode to Off. The output follows the input and every slot shows a new picture. Try 60p input and Fractional mode to see a skip."],
       ["Check the detected formats","Compare the input and output formats in Mini-Config. Keep conversion off when the downstream chain accepts the source rate."]
     ],
+    sdiTiming:[
+      ["Use SDI 1 as zero","The Timing view shows each edge relative to SDI 1. SDI 2 starts 300 ns early and SDI 3 starts 300 ns late."],
+      ["Compare the outermost edges","SDI 2 and SDI 3 are 600 ns apart. The 12GM timing check compares every pair against the 400 ns link-to-link limit."],
+      ["Bring the late edge back","In Controls, set SDI 3 timing offset to 0 ns. The span drops to 300 ns and the timing check passes. Reset example restores the original offsets."],
+      ["Find the delay on site","In Mini-Config’s Timing tab, subtract the earliest Total offset from the latest. Check the two signal chains for unequal processing or cabling if the spread exceeds 400 ns."]
+    ],
     sdi:[
       ["Four links make one picture","The source splits one UHD picture across four 3G-SDI paths. At the receiver, Auto checks that they describe the same signal."],
       ["Find the odd input","In Controls, change any input. The status compares it with the first connected input. A 60p input among 59.94p inputs blocks the format check."],
@@ -6443,7 +6557,8 @@ void main() {
   };
   function stop() {if(timeline)timeline.pause();$("labPlay").textContent="Play";$("labPlay").setAttribute("aria-pressed","false");}
   function updateGuide() {
-    const item=guides[state.mode][guideIndex];
+    const guide = state.mode === "sdi" && quadSdi.snapshot().timing ? guides.sdiTiming : guides[state.mode];
+    const item=guide[guideIndex];
     $("labGuideTitle").textContent=item[0];$("labGuideText").textContent=item[1];
     const node=$("labGuideText"),container=node.parentElement,available=container.clientHeight-$("labGuideTitle").offsetHeight;
     guideParts=[];
@@ -6455,7 +6570,7 @@ void main() {
     $("labGuideCount").textContent=(guideIndex+1)+" / 4"+(guideParts.length>1?' · '+(guidePart+1)+'/'+guideParts.length:'');
     $("labGuidePrev").disabled=guideIndex===0&&guidePart===0;$("labGuideNext").disabled=guideIndex===3&&guidePart===guideParts.length-1;
     const f = state.mode === "sdi"
-      ? facts.find(edition => edition.illustration?.interactive === "quad-sdi")
+      ? (selected?.illustration?.interactive === "quad-sdi" ? selected : facts.find(edition => edition.id === 42))
       : facts.find(edition => state.mode === "cadence"
         ? edition.illustration?.interactive === "frame-cadence"
         : edition.title === (state.mode === "sync" ? "Frame synchronizer latency" : "ST 2022-7 packet redundancy"));
@@ -6475,7 +6590,8 @@ void main() {
       $("labLegend").textContent = "BLUE: INPUT · AMBER: CADENCE CORRECTION";
     } else if (diagnostic) {
       text = diagnostic.title;
-      $("labLegend").textContent = "MINT: MATCH · AMBER: MISMATCH · GRAY: NO SIGNAL";
+      $("labLegend").textContent = diagnostic.timing ? "MINT: IN TOLERANCE · AMBER: LINK SPREAD EXCEEDS LIMIT"
+        : "MINT: MATCH · AMBER: MISMATCH · GRAY: NO SIGNAL";
     } else {
       text=state.t<.7?(state.failed?"A interrupted · B copy available":"Packet 42: matching A/B copies"):state.t<.96?"Packet 42: one selected output":"Packet 42: output complete";
       $("labLegend").textContent="BLUE: PATH A · AMBER: PATH B · WHITE: SELECTED COPY";

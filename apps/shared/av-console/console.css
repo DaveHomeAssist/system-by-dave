@@ -4,6 +4,7 @@
 .console-shell button{min-height:44px}
 .console-strip{display:flex;align-items:center;gap:6px;padding:4px 12px;border-bottom:1px solid var(--av-line);background:var(--av-surface);min-width:0;flex-wrap:wrap}
 .console-views{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.console-views > [role=tablist]{display:flex;gap:inherit}
 .console-views button{display:flex;align-items:center;gap:6px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:8px 12px;white-space:nowrap;color:var(--av-text-2)}
 .console-views button[aria-selected=true]{border-bottom-color:var(--av-accent);color:var(--av-text);font-weight:700}
 .console-dot{width:7px;height:7px;border-radius:50%;background:var(--av-warning);display:inline-block}

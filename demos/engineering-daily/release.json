@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "b07b52b43dc879df2991bb1fa48c9c1681bbdf908b9bfd2e470a9dc2a81cac4d",
-  "publicSha256": "03b6932538ecfd117e7e3aeffbd1f4f3e47223d16278db201fcee430b7659041",
-  "editions": 44,
+  "sourceSha256": "7597c0569bfb9820f3b4c668542a1368243fb2a24b895ad286e6199bbd697885",
+  "publicSha256": "96c9414383a0489740056be0300f80b6b19ded0e0ee9f660d672359870a70ad7",
+  "editions": 45,
   "files": [
+    {
+      "name": "Edition 045.svg",
+      "id": 45,
+      "date": "2026-12-06",
+      "title": "Quad Link timing is a spread",
+      "sha256": "1e158e676e5ac570c93b4d206dc62b071e47566b0101fad197216e1f76279d28"
+    },
+    {
+      "name": "Edition 045.png",
+      "id": 45,
+      "date": "2026-12-06",
+      "title": "Quad Link timing is a spread",
+      "sha256": "0d973e183ebe6ca3b03d5197f7d7016ddc6954d4ea0b73f2d84beca5c3497f20"
+    },
     {
       "name": "Edition 044.svg",
       "id": 44,

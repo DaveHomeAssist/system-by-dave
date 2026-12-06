@@ -1,5 +1,47 @@
 # Changelog
 
+## December 6, 2026. Video bandwidth fit
+
+- Compare active-picture bandwidth with HDMI TMDS, single-link SDI, ST 2110-20 and NDI transport profiles. Each result gives its assumptions and source. SDI results link to the cable reach table. The connector capability sheet covers HDMI, DisplayPort, USB-C and Thunderbolt ports, cables, and optional features. The console and bandwidth checker link directly to the existing frame-rate conversion demo in Daily edition 043.
+
+## December 6, 2026. Projection brightness and 3D handoff
+
+- Quick Throw calculates projected fL and nits, source lumens for a brightness or measured-contrast target, and a manual-geometry link to Throwline. The operator summary includes the estimate. Older calculator field sets can still be imported and recalled.
+
+## December 6, 2026. Signal field references
+
+- The Field Kit page and console guide search now link to a free HDMI/HDBaseT extender diagnostic and Belden SDI reach table. The diagnostic separates direct HDMI, local loop-out, transport, and format failures. The table gives maker values in metres and feet and marks missing ratings.
+
+## December 6, 2026. Equipment class field guide
+
+- Browse PTZ cameras, 1U video switchers, audio stageboxes, LED cabinets and laser projectors in the standalone or console Equipment Lab. Each class has field checks. Verified catalog examples open through the existing equipment links.
+- Cue Sheet uses a matched surface and text color for its page counters.
+
+## December 6, 2026. Gig picker measurement units
+
+- Choose metres, decimal feet or feet and inches from the show template picker or detailed Throwline planner. Stage 3D uses the same choice and retains its earlier saved preference. Linked and saved Throwline jobs keep their own units.
+- Fresh Audio Delay and LED closest-viewer fields use the selected system. Existing calculator values and older field sets retain their original units.
+
+## December 6, 2026. Accessible AV controls
+
+- Navigation, Console Guide sources and Teleprompter controls expose their visible wording to voice and screen reader users. The calculator separates its controls button from the workspace tabs. The video patch list accepts keyboard focus for scrolling.
+- Run `npm run test:av-accessibility` for the public tool registry and five additional entries in portrait, landscape and desktop Chromium. The check covers initial views under reduced motion. Manual assistive technology and interaction checks are tracked separately.
+
+## December 6, 2026. Fictional show files by gig type
+
+- The homepage and the console Project menu open the Show Ops template picker. Each of five gigs includes rooms, crew, tasks and three starter tools. Download a JSON file or review it using the existing Show Ops import confirmation. Save remains explicit.
+- The console offline generation is `v20261206-gig-templates`.
+
+## December 6, 2026. Public Rehearsal Capture appearance and saved settings
+
+- The AV by Dave viewer uses neutral theme controls and carries the earlier photo layout and review theme forward. Saved cue notes retain their session keys. A browser regression uses two fictional runs with an overlapping cue ID.
+- AV by Dave domain staging checks published filenames and text for named venues and employers, and checks the viewer for retired production identifiers outside its compatibility readers.
+
+## December 6, 2026. Console rail titles stay on one line
+
+- On the `/av/` console rail, item titles are 12px on the labeled desktop rail and stay on one line. A title that still does not fit uses an ellipsis, with the full name in the tooltip and the accessible name. Descriptions stay on the line under the title. The rail stays 224px wide, up to 260px.
+- In the phone All apps sheet, card titles stay 14px on one line, with the same ellipsis fallback. Tap targets stay at least 44px. Label wording is unchanged.
+
 ## December 6, 2026. House Video front door and fmp.housevideo.app (branch, not released)
 
 - housevideo.app becomes the House Video front door for venues; the CTA is email only (avbydave@gmail.com).

@@ -61,7 +61,7 @@
     {id:'video-patch',retired:'video',consolidatedInto:'av-video',name:'Video Patch',href:'video-patch.html',dept:'Video',phases:['prep','loadin','show'],tag:'Video',desc:'Sources, formats, connectors, switcher inputs, converters, destinations, routes, backups, and tests.',storageKeys:[{key:'sbd.videoPatch.v1',label:'Video Patch'}]},
     {id:'display-plan',retired:'video',name:'Display Plan',href:'display-plan.html',dept:'Video',phases:['advance','prep','loadin'],tag:'Displays',desc:'Displays, inputs, processors, resolutions, aspect ratios, refresh rates, routes, backups, and status.',storageKeys:[{key:'display-plan.v1',label:'Display Plan'}]},
     {id:'projection-plan',retired:'video',name:'Projection Plan',href:'projection-plan.html',dept:'Video',phases:['advance','prep','loadin'],tag:'Projection',desc:'Screens, surfaces, projectors, lenses, throw, positions, routes, blends, backup paths, and alignment.',storageKeys:[{key:'sbd.projectionPlan.v1',label:'Projection Plan'}]},
-    {id:'throwline',icon:'throwline',name:'Throwline',href:'ProjectorThrow/',dept:'Video',phases:['advance','prep','loadin','show'],tag:'Projection',desc:'Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff.',keywords:['throw','projector','lens','stage 3d'],storageKeys:[{key:'throwline:lenses:v2',label:'Throwline custom lenses'},{key:'throwline:jobs:v2',label:'Throwline saved jobs'},{key:'throwline:shift-profiles:v1',label:'Throwline shift profiles'},{key:'throwline:inventory:v1',label:'Throwline crew inventory'},{key:'throwline:show:v1',label:'Throwline current show'},{key:'throwline:stage-scene:v1',label:'Throwline Stage scenes'},{key:'throwline:stage-scene:v2',label:'Throwline Stage scenes v2'},{key:'throwline:stage-onboarding:v1',label:'Throwline Stage onboarding'},{key:'throwline:stage-units:v1',label:'Throwline Stage measurement units'},{key:'throwline:theme:v1',label:'Throwline theme'}]},
+    {id:'throwline',icon:'throwline',name:'Throwline',href:'ProjectorThrow/',dept:'Video',phases:['advance','prep','loadin','show'],tag:'Projection',desc:'Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff.',keywords:['throw','projector','lens','stage 3d'],storageKeys:[{key:'throwline:lenses:v2',label:'Throwline custom lenses'},{key:'throwline:jobs:v2',label:'Throwline saved jobs'},{key:'throwline:shift-profiles:v1',label:'Throwline shift profiles'},{key:'throwline:inventory:v1',label:'Throwline crew inventory'},{key:'throwline:show:v1',label:'Throwline current show'},{key:'throwline:stage-scene:v1',label:'Throwline Stage scenes'},{key:'throwline:stage-scene:v2',label:'Throwline Stage scenes v2'},{key:'throwline:stage-onboarding:v1',label:'Throwline Stage onboarding'},{key:'throwline:stage-units:v1',label:'Earlier Throwline Stage measurement units'},{key:'av.units.v1',label:'Shared measurement units'},{key:'throwline:theme:v1',label:'Throwline theme'}]},
     {id:'lighting-patch',retired:'lighting',name:'Lighting Patch',href:'lighting-patch.html',dept:'Lighting',phases:['advance','prep','loadin','show'],tag:'LX',desc:'Fixtures, positions, modes, universes, addresses, channels, dimmers, colors, focus notes, and status.',storageKeys:[{key:'lighting-patch.v1',label:'Lighting Patch'}]},
     {id:'cable-plan',retired:'infrastructure',name:'Cable Plan',href:'cable-plan.html',dept:'Build',phases:['prep','loadin','strike'],tag:'Cable',desc:'Cable types, lengths, source, destination, path, labels, owners, pull status, trip, and slack issues.',storageKeys:[{key:'cable-plan.v1',label:'Cable Plan'}]},
     {id:'rf-coordination',retired:'audio',name:'RF Coordination',href:'rf-coordination.html',dept:'Comms',phases:['advance','prep','show'],tag:'RF',desc:'Wireless mics, IEM, IFB, comms packs, receivers, frequencies, bands, conflicts, and backups.',storageKeys:[{key:'rf-coordination.v1',label:'RF Coordination'}]},
@@ -241,6 +241,7 @@
     './js/sbd-rail-dialogs.js',
     './js/sbd-rail-mount.js',
     './js/av-offline.js',
+    './js/av-units.js',
     './css/responsive-tables.css',
     './css/fonts.css',
     './data/gear/index.json',
@@ -379,7 +380,12 @@
   var GUIDES=[
     {id:'console-spec',icon:'book',name:'Console Spec Guide',href:'console-guide/',badge:'GUIDE',blurb:'~50 lighting desks, free',keywords:['console','spec','desk','lighting','guide']},
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
+    {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'connector-capabilities',icon:'book',name:'Connector Capability Sheet',href:'field-kit/#connector-capabilities',badge:'GUIDE',blurb:'Check the port, cable, adapter and negotiated video mode.',keywords:['hdmi','displayport','usb-c','thunderbolt','cable','adapter']},
+    {id:'bandwidth-fit',icon:'signal',name:'Video Bandwidth Fit',href:'field-kit/#bandwidth-fit',badge:'CALC',blurb:'Compare picture data and wire rate with the available link.',keywords:['transport','hdmi','sdi','ethernet','ndi','2110','bandwidth']},
+    {id:'extender-check',icon:'signal',name:'HDMI Extender Check',href:'field-kit/#extender-check',badge:'GUIDE',blurb:'Trace a missing picture from source to display.',keywords:['hdbaset','hdmi','loop-out','edid','extender']},
+    {id:'sdi-reach',icon:'book',name:'SDI Cable Reach',href:'field-kit/#sdi-reach',badge:'GUIDE',blurb:'Manufacturer distances by cable and SDI rate.',keywords:['sdi','coax','bnc','belden','distance','bandwidth']},
     {id:'field-kit',icon:'signal',name:'Sync & Signal Field Kit',href:'field-kit/',badge:'$12',blurb:'The sync and signal reference',keywords:['edid','hdcp','sync','genlock','field kit','signal']}
   ];
 
@@ -451,7 +457,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-landscape-switcher',
+    version:'v20261206-video-bandwidth',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

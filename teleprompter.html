@@ -1325,9 +1325,9 @@
     <div class="group">
       <button id="playBtn" class="primary" type="button" aria-pressed="false">▶ Play</button>
       <button id="backBtn" type="button" title="Back 5 seconds (Arrow Left)" aria-label="Back 5 seconds">↶ Back</button>
-      <button id="cueBtn" type="button" title="3 second cue then play (C)" aria-label="Cue then play">Cue + Play</button>
+      <button id="cueBtn" type="button" title="3 second cue then play (C)">Cue + Play</button>
       <button id="controlsInlineToggleBtn" class="controls-toggle-inline" type="button" aria-controls="toolbar" aria-expanded="true" aria-pressed="false" aria-label="Hide controls and maximize script" title="Hide controls and maximize script (H)">Hide controls</button>
-      <button id="toolbarCompactBtn" class="toolbar-compact-toggle" type="button" aria-controls="toolbar" aria-expanded="false" aria-pressed="true" aria-label="Show advanced teleprompter controls" title="Show advanced teleprompter controls (A)">More controls</button>
+      <button id="toolbarCompactBtn" class="toolbar-compact-toggle" type="button" aria-controls="toolbar" aria-expanded="false" aria-pressed="true" title="Show advanced teleprompter controls (A)">More controls</button>
       <button id="restartBtn" class="icon" type="button" title="Restart from top (R)" aria-label="Restart from top">⮌</button>
     </div>
 
@@ -1390,9 +1390,9 @@
 
     <div class="group" aria-label="Font size">
       <span class="label">Font</span>
-      <button class="icon" type="button" data-act="fontDown" title="Smaller text (Minus)" aria-label="Decrease font size">A−</button>
+      <button class="icon" type="button" data-act="fontDown" title="Smaller text (Minus)" aria-label="A− (Decrease font size)">A−</button>
       <span class="readout" id="fontOut">48</span>
-      <button class="icon" type="button" data-act="fontUp" title="Larger text (Plus)" aria-label="Increase font size">A+</button>
+      <button class="icon" type="button" data-act="fontUp" title="Larger text (Plus)" aria-label="A+ (Increase font size)">A+</button>
     </div>
 
     <div class="group toolbar-advanced" aria-label="Line height">
@@ -1727,12 +1727,12 @@
         <span class="fb-label">Selection</span>
         <button id="fbBold" class="fb-btn" type="button" title="Bold selection (Ctrl/Cmd+B)" aria-label="Bold selection"><b>B</b></button>
         <label class="fb-swatch" title="Text color of selection"><span aria-hidden="true">A</span><input id="fbColor" type="color" value="#ffffff" aria-label="Text color of selection"></label>
-        <button id="fbColorClear" class="fb-btn" type="button" title="Clear text color" aria-label="Clear text color">A⌫</button>
+        <button id="fbColorClear" class="fb-btn" type="button" title="Clear text color" aria-label="A⌫ (Clear text color)">A⌫</button>
         <label class="fb-swatch fb-hi" title="Highlight color of selection"><span aria-hidden="true">▦</span><input id="fbHi" type="color" value="#ffd400" aria-label="Highlight color of selection"></label>
         <button id="fbHiClear" class="fb-btn" type="button" title="Clear highlight" aria-label="Clear highlight">▦⌫</button>
-        <button id="fbSizeDown" class="fb-btn" type="button" title="Smaller selection" aria-label="Smaller selection">A−</button>
-        <button id="fbSizeUp" class="fb-btn" type="button" title="Bigger selection" aria-label="Bigger selection">A+</button>
-        <button id="fbSizeReset" class="fb-btn" type="button" title="Reset selection size" aria-label="Reset selection size">A↺</button>
+        <button id="fbSizeDown" class="fb-btn" type="button" title="Smaller selection" aria-label="A− (Smaller selection)">A−</button>
+        <button id="fbSizeUp" class="fb-btn" type="button" title="Bigger selection" aria-label="A+ (Bigger selection)">A+</button>
+        <button id="fbSizeReset" class="fb-btn" type="button" title="Reset selection size" aria-label="A↺ (Reset selection size)">A↺</button>
         <button id="fbClear" class="fb-btn" type="button" title="Clear all formatting on selection" aria-label="Clear all formatting on selection">Clear</button>
       </div>
       <textarea id="script" spellcheck="true" autocomplete="off"
@@ -2840,7 +2840,6 @@ Format as you type: **bold**, *italic*, ==highlight==, ~~strike~~, [[camera cue]
       toolbarCompactBtn.textContent = label;
       toolbarCompactBtn.setAttribute('aria-expanded', String(!compact));
       toolbarCompactBtn.setAttribute('aria-pressed', String(compact));
-      toolbarCompactBtn.setAttribute('aria-label', fullLabel);
       toolbarCompactBtn.setAttribute('title', fullLabel + ' (A)');
     }
     window.requestAnimationFrame(function(){
