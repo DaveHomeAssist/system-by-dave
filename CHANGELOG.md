@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. Console rail titles stay on one line
+
+- On the `/av/` console rail, item titles are 12px on the labeled desktop rail and stay on one line. A title that still does not fit uses an ellipsis, with the full name in the tooltip and the accessible name. Descriptions stay on the line under the title. The rail stays 224px wide, up to 260px.
+- In the phone All apps sheet, card titles stay 14px on one line, with the same ellipsis fallback. Tap targets stay at least 44px. Label wording is unchanged.
+
 ## December 6, 2026. Three-panel views on a phone held sideways
 
 - Decision PHONE-LANDSCAPE-1 is settled as option C (Dave, 2026-12-06). In the `/av/` console, on a screen under 500px tall and 720px to 1099px wide, a view of one or two panels stays side by side and a view of three or more shows one panel with the switcher under it. At 844 × 390 that panel's body is 780 × 167. It was 385 × 79 in the three-panel views that seven of the ten applications open on. The Shop, Lighting and Equipment Lab open on two panels and are unchanged at 385 × 212.

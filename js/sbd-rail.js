@@ -279,7 +279,10 @@
   function labelSpan(documentRef,label){
     var span=documentRef.createElement('span');
     span.className='sbd-rail__label';
-    span.textContent=label;
+    var title=documentRef.createElement('span');
+    title.className='sbd-rail__title';
+    title.textContent=label;
+    span.appendChild(title);
     return span;
   }
 
@@ -368,6 +371,7 @@
     button.className='sbd-rail__entry sbd-rail__entry--featured';
     button.setAttribute('data-rail-ref','panel:'+item.type);
     button.setAttribute('data-label',item.label);
+    button.setAttribute('title',item.label);
     button.appendChild(svgIcon(documentRef,iconPaths(item.icon,STATIC_ICONS.tool)));
     button.appendChild(labelSpan(documentRef,item.label));
     entryBlurb(documentRef,button,item.blurb,'');
@@ -568,6 +572,7 @@
         row.type='button';
         row.className='sbd-rail__search-hit';
         row.textContent=hit.label+(hit.blurb?' — '+hit.blurb:'');
+        row.setAttribute('title',row.textContent);
         row.addEventListener('click',function(){
           searchList.hidden=true;
           searchInput.value='';
