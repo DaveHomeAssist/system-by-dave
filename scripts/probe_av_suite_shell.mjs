@@ -595,8 +595,10 @@ try {
       assert.ok(Math.abs(state.panels[0].frame.y - state.panels[1].frame.y) < 1 && state.panels[1].frame.x > state.panels[0].frame.right - 1, `${at}: The Shop's two panels share one row`);
       assert.deepEqual(state.panels.filter(panel => panel.body.h < 120), [], `${at}: both bodies are usable`);
       // A third panel, from another department, moves the view to the switcher, which lists it by department.
+      // The two panels fill the view, so Add panel first asks how to make space.
       await sidewaysPage.locator('.console-tools').getByRole('button', { name: /Add panel/ }).click();
       const sidewaysChooser = sidewaysPage.getByRole('dialog', { name: 'Add panel' });
+      await sidewaysChooser.getByRole('button', { name: 'Split the focused panel', exact: true }).click();
       await sidewaysChooser.getByRole('button', { name: 'Lighting', exact: true }).click();
       await sidewaysChooser.locator('.console-choices button').filter({ hasText: 'Fixtures' }).click();
       await sidewaysPage.locator('.console-shell.mode-phone .console-panel[data-app="Lighting"]').waitFor();
