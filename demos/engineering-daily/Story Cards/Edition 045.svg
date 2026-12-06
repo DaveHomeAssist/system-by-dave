@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="title desc">
+<title id="title">Quad Link timing is a spread</title><desc id="desc">The outermost inputs are 600 ns apart. Move the late link back to the reference and the span drops to 300 ns. Compare earliest with latest at line check.</desc>
+<style>:root {
+  --ground:#111111; --surface:#191919; --surface-raised:#242424; --raised:#303030;
+  --line:#3c3c3c; --ink:#eeeeee; --muted:#b6b6b6; --faint:#a0a0a0;
+  --blue:#a8bed9; --cyan:#becbd9; --amber:#d0c0a0; --red:#e6a8a8;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+} text {font-family:system-ui,sans-serif;fill:#eaf5ff} .eyebrow{fill:#a1e6f9;letter-spacing:3px}.story-title{font-weight:750}.story-caption{fill:#eaf5ff}.story-source{fill:#bed2e0}    .illustration text { fill: var(--ink); font: 16px var(--sans); }
+    .illustration .node { fill: var(--surface); stroke: var(--cyan); stroke-width: 2; }
+    .illustration .wire { fill: none; stroke: var(--blue); stroke-width: 3; }
+    .illustration .alternate { stroke: var(--amber); }
+    .illustration .note { fill: var(--amber); }
+    .illustration .canvas { fill: var(--surface); }
+    .illustration .panel { fill: var(--surface-raised); stroke: var(--line); stroke-width: 1; }
+    .illustration .diagram-index { fill: var(--cyan); font-family: var(--mono); font-weight: 700; }
+    .illustration .diagram-heading { font-weight: 700; }
+    .illustration .rule { fill: none; stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-label { fill: var(--blue); }
+    .illustration .good-label { fill: var(--cyan); }
+    .illustration .fault { fill: var(--red); font-weight: 700; }
+    .illustration .result { fill: var(--ground); stroke: var(--cyan); stroke-width: 1; }
+    .illustration .limit { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .packet, .illustration .picture { fill: var(--ground); stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-packet { fill: var(--ground); stroke: var(--blue); stroke-width: 1; }
+    .illustration .amber-packet { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .missing { fill: var(--ground); stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; }
+    .illustration .packet-label { font-family: var(--mono); }
+    .illustration .reference { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 4; }
+.illustration [fill][font-size]{fill:inherit; font-size:15px}.illustration text[fill="#eff8fa"]{fill:#eff8fa}.illustration text[fill="#8be9f6"]{fill:#8be9f6}.illustration text[fill="#9bf6cb"]{fill:#9bf6cb}.illustration text[fill="#ffbf78"]{fill:#ffbf78}.illustration text[fill="#b8cbd4"]{fill:#b8cbd4}
+.illustration text[fill="#e9f6fa"]{fill:#e9f6fa;font-size:15px}.editionDiagramToggle{min-height:44px;margin:4px auto 0;padding:4px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.illustration .skewLabel {font:12px monospace;fill:#eaf5ff}
+.illustration .skew-alarm {fill:#ffc384}
+.illustration .skew-ok {fill:#9fedc7}
+.illustration .skew-accent {fill:#a1e6f9}
+.illustration .skew-muted {fill:#bed2e0}</style>
+<rect width="1080" height="1920" fill="#0b141b"/>
+<text x="108" y="148" font-size="28" class="eyebrow">VIDEO ENGINEERING DAILY · 045</text>
+<text x="108" y="228" font-size="54" class="story-title">Quad Link timing is a spread</text>
+<g class="illustration" transform="translate(108 334) scale(3.6)"><rect x="0" y="0" width="240" height="280" rx="8" fill="#0d1820"/><text x="15" y="19" class="skewLabel skew-accent" font-size="12" text-anchor="start">QUAD LINK TIMING</text><text x="15" y="36" class="skewLabel skew-muted" font-size="12" text-anchor="start">SIMULATED · RELATIVE TO SDI 1</text><rect x="8" y="46" width="224" height="100" rx="6" fill="#13242e" stroke="#365362"/><text x="15" y="62" class="skewLabel skew-alarm" font-size="12" text-anchor="start">BEFORE · 600 ns · FAIL</text><rect x="15" y="69" width="210" height="68" rx="4" fill="#09131a"/><path d="M68 72v62" stroke="#294650" stroke-width=".7"/><path d="M92 72v62" stroke="#294650" stroke-width=".7"/><path d="M116 72v62" stroke="#294650" stroke-width=".7"/><path d="M140 72v62" stroke="#294650" stroke-width=".7"/><path d="M164 72v62" stroke="#294650" stroke-width=".7"/><text x="21" y="83" class="skewLabel skew-muted" font-size="12" text-anchor="start">SDI 1</text><path d="M62 84H116.0v-8H169" fill="none" stroke="#8fdaf2" stroke-width="1.4"/><text x="221" y="82" class="skewLabel skew-ink" font-size="12" text-anchor="end">0 ns</text><text x="21" y="99" class="skewLabel skew-muted" font-size="12" text-anchor="start">SDI 2</text><path d="M62 100H92.0v-8H169" fill="none" stroke="#ffc384" stroke-width="1.4"/><text x="221" y="98" class="skewLabel skew-ink" font-size="12" text-anchor="end">-300 ns</text><text x="21" y="115" class="skewLabel skew-muted" font-size="12" text-anchor="start">SDI 3</text><path d="M62 116H140.0v-8H169" fill="none" stroke="#ffc384" stroke-width="1.4"/><text x="221" y="114" class="skewLabel skew-ink" font-size="12" text-anchor="end">+300 ns</text><text x="21" y="131" class="skewLabel skew-muted" font-size="12" text-anchor="start">SDI 4</text><path d="M62 132H116.0v-8H169" fill="none" stroke="#8fdaf2" stroke-width="1.4"/><text x="221" y="130" class="skewLabel skew-ink" font-size="12" text-anchor="end">0 ns</text><rect x="8" y="155" width="224" height="100" rx="6" fill="#13242e" stroke="#365362"/><text x="15" y="171" class="skewLabel skew-ok" font-size="12" text-anchor="start">AFTER  · 300 ns · PASS</text><rect x="15" y="178" width="210" height="68" rx="4" fill="#09131a"/><path d="M68 181v62" stroke="#294650" stroke-width=".7"/><path d="M92 181v62" stroke="#294650" stroke-width=".7"/><path d="M116 181v62" stroke="#294650" stroke-width=".7"/><path d="M140 181v62" stroke="#294650" stroke-width=".7"/><path d="M164 181v62" stroke="#294650" stroke-width=".7"/><text x="21" y="192" class="skewLabel skew-muted" font-size="12" text-anchor="start">SDI 1</text><path d="M62 193H116.0v-8H169" fill="none" stroke="#8fdaf2" stroke-width="1.4"/><text x="221" y="191" class="skewLabel skew-ink" font-size="12" text-anchor="end">0 ns</text><text x="21" y="208" class="skewLabel skew-muted" font-size="12" text-anchor="start">SDI 2</text><path d="M62 209H92.0v-8H169" fill="none" stroke="#9fedc7" stroke-width="1.4"/><text x="221" y="207" class="skewLabel skew-ink" font-size="12" text-anchor="end">-300 ns</text><text x="21" y="224" class="skewLabel skew-muted" font-size="12" text-anchor="start">SDI 3</text><path d="M62 225H116.0v-8H169" fill="none" stroke="#9fedc7" stroke-width="1.4"/><text x="221" y="223" class="skewLabel skew-ink" font-size="12" text-anchor="end">0 ns</text><text x="21" y="240" class="skewLabel skew-muted" font-size="12" text-anchor="start">SDI 4</text><path d="M62 241H116.0v-8H169" fill="none" stroke="#8fdaf2" stroke-width="1.4"/><text x="221" y="239" class="skewLabel skew-ink" font-size="12" text-anchor="end">0 ns</text><text x="15" y="272" class="skewLabel skew-accent" font-size="12" text-anchor="start">LIMIT: 400 ns LINK TO LINK</text></g>
+<path d="M108 1460H972" stroke="#365362"/>
+<text x="108" y="1506" font-size="40" class="story-caption">The outermost inputs are 600 ns</text>
+<text x="108" y="1558" font-size="40" class="story-caption">apart. Move the late link back to</text>
+<text x="108" y="1610" font-size="40" class="story-caption">the reference and the span drops to</text>
+<text x="108" y="1662" font-size="40" class="story-caption">300 ns. Compare earliest with latest</text>
+<text x="108" y="1714" font-size="40" class="story-caption">at line check.</text>
+<a href="https://www.rentex.com/wp-content/uploads/2026/02/AJA_12GM_Manual_v1.16.pdf#page=16"><text x="108" y="1808" font-size="28" class="story-source">AJA 12GM Mini-Converter Manual v1.16, pp. 16–17, Timing</text>
+<text x="108" y="1842" font-size="28" class="story-source">Tab Screen</text></a>
+</svg>
