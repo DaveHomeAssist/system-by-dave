@@ -39,7 +39,7 @@ try {
   await mkdir(output, { recursive: true }); browser = await chromium.launch({ headless: true, ...launch, args: ['--no-sandbox'] });
   const primary = await fresh(); page = primary.page;
   assert.equal(await page.locator('html').getAttribute('data-av-theme'), 'dark');
-  assert.equal(await page.locator('[data-key]').count(), 26); assert.equal(await read(page, viewsKey), null);
+  assert.equal(await page.locator('[data-key]').count(), 32); assert.equal(await read(page, viewsKey), null);
   await fill(page, '#delayDistance', '100'); assert.match(await page.locator('#delayMs').textContent(), /88\.8/);
   await fill(page, '#screenWidth', '20'); assert.match(await page.locator('#idealThrow').textContent(), /30/);
   await fill(page, '#bitrate', '100'); assert.match(await page.locator('#baseStorage').textContent(), /270/);
@@ -54,7 +54,7 @@ try {
 
   await activate(page, 'audioCard'); await button(page, 'Audio Delay options').click(); await page.getByRole('menuitem', { name: 'Close panel', exact: true }).click(); assert.equal(await page.locator('.console-panel[data-panel=audioCard]').count(), 0); await activate(page, 'audioCard'); assert.equal(await page.locator('#delayDistance').inputValue(), '100');
   await button(page, 'Maximize Audio Delay').click(); assert.equal(await page.locator('.console-panel').count(), 1); await button(page, 'Restore Audio Delay').click();
-  await button(page, 'View options').click(); await page.getByRole('menuitem', { name: 'Store as new view', exact: true }).click(); await button(page, 'Save views *').click(); await page.waitForFunction(key => localStorage.getItem(key) !== null, viewsKey); const storedViews = await read(page, viewsKey); assert.equal(await read(page, key), before); await page.reload(); assert.equal(await read(page, viewsKey), storedViews); assert.equal(await page.locator('[data-key]').count(), 26);
+  await button(page, 'View options').click(); await page.getByRole('menuitem', { name: 'Store as new view', exact: true }).click(); await button(page, 'Save views *').click(); await page.waitForFunction(key => localStorage.getItem(key) !== null, viewsKey); const storedViews = await read(page, viewsKey); assert.equal(await read(page, key), before); await page.reload(); assert.equal(await read(page, viewsKey), storedViews); assert.equal(await page.locator('[data-key]').count(), 32);
   await page.evaluate(() => { location.hash = 'powerCard'; }); await page.locator('.console-panel[data-panel=powerCard]').waitFor(); await page.evaluate(() => { location.hash = 'audioCard'; }); await page.locator('.console-panel[data-panel=audioCard]').waitFor();
   await page.goBack(); await page.locator('.console-panel[data-panel=powerCard]').waitFor();
   pass('close/reopen, maximize, stored layouts, deep links/history and single original control instances');

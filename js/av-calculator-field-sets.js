@@ -18,7 +18,16 @@
     status.dataset.error = String(error);
   }
 
+  // Earlier v1 files contain the complete original field list. Extend those
+  // values only when reading them for validation, preview or recall.
+  function currentValues(values) {
+    if (!values || typeof values !== 'object' || Array.isArray(values)) return values;
+    const added = Object.keys(api.projectionDefaults);
+    return added.every(key => !Object.hasOwn(values, key)) ? { ...api.projectionDefaults, ...values } : values;
+  }
+
   function validValues(values) {
+    values = currentValues(values);
     if (!values || typeof values !== 'object' || Array.isArray(values) ||
       Object.keys(values).length !== api.keys.length) return false;
     return api.keys.every(key => {
@@ -97,6 +106,7 @@
   function selected() { return sets.find(set => set.id === select.value); }
 
   function showPreview(item) {
+    item = { ...item, values: currentValues(item.values) };
     const list = el('fieldSetPreviewValues');
     list.replaceChildren();
     api.keys.forEach(key => {
@@ -138,7 +148,7 @@
   el('fieldSetRecall').addEventListener('click', () => {
     const set = selected();
     if (!set) { note('Choose a saved set to recall.', true); return; }
-    if (!api.restore(set.values)) { note('Set could not be recalled. Current inputs were preserved.', true); return; }
+    if (!api.restore(currentValues(set.values))) { note('Set could not be recalled. Current inputs were preserved.', true); return; }
     note(`“${set.name}” recalled. Results were recalculated.`);
     dialog.close();
   });

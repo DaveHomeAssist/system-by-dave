@@ -2,7 +2,16 @@
   'use strict';
 
   const STORE = 'avCalculator.v1';
+  const projectionDefaults = Object.freeze({
+    projectorLumens: 5000,
+    screenGain: 1,
+    usableLightPct: 75,
+    targetFl: 30,
+    screenBlackNits: 0,
+    contrastGoal: 10,
+  });
   const DEFAULTS = {
+    ...projectionDefaults,
     delayDistance: 72,
     delayUnit: 'ft',
     delayTemp: 68,
@@ -82,6 +91,10 @@
     delaySamples: document.getElementById('delaySamples'),
     delayHint: document.getElementById('delayHint'),
     screenHeight: document.getElementById('screenHeight'),
+    widthAtDistance: document.getElementById('widthAtDistance'),
+    whiteBrightness: document.getElementById('whiteBrightness'),
+    lumensNeeded: document.getElementById('lumensNeeded'),
+    quickStageLink: document.getElementById('quickStageLink'),
     screenDiagonal: document.getElementById('screenDiagonal'),
     idealThrow: document.getElementById('idealThrow'),
     projectionHint: document.getElementById('projectionHint'),
@@ -511,6 +524,7 @@
   if (!isLedPage) {
     window.AvCalculatorFieldSets = Object.freeze({
       keys: Object.freeze([...activeKeys]),
+      projectionDefaults,
       capture: () => Object.fromEntries([...activeKeys].map(key => [key, state[key]])),
       restore(values) {
         if (!values || typeof values !== 'object' || Array.isArray(values) ||
@@ -862,7 +876,28 @@
     els.screenDiagonal.textContent = `${format(diagonalIn, 0)} in`;
     els.idealThrow.textContent = `${format(idealThrowFt, 1)} ft`;
     els.projectionHint.textContent = `Actual distance needs a ${format(requiredRatio, 2)}:1 lens. Variance from selected ratio is ${format(varianceFt, 1)} ft.`;
-    return { widthFt, heightFt, diagonalIn, throwRatio, idealThrowFt, actualDistance, requiredRatio, varianceFt };
+    els.widthAtDistance.textContent = actualDistance > 0 ? `${format(actualDistance / throwRatio, 2)} ft` : 'Enter the throw distance';
+    const areaFt2 = widthFt * heightFt;
+    const gain = numberValue('screenGain');
+    const usable = numberValue('usableLightPct') / 100;
+    const ftLamberts = numberValue('projectorLumens') * usable * gain / areaFt2;
+    const nitsPerFl = 3.426259;
+    const targetNits = numberValue('targetFl') * nitsPerFl;
+    const contrastNits = numberValue('screenBlackNits') * (numberValue('contrastGoal') - 1);
+    const needed = Math.ceil(Math.max(targetNits, contrastNits) / nitsPerFl * areaFt2 / (usable * gain));
+    els.whiteBrightness.textContent = `${format(ftLamberts, 1)} fL · ${format(ftLamberts * nitsPerFl, 1)} nits`;
+    els.lumensNeeded.textContent = `${format(needed, 0)} lm`;
+    els.projectionHint.textContent += contrastNits > targetNits ? ' The measured black level and contrast target set the required output.' : ' The projected brightness target sets the required output.';
+    const canTransfer = widthFt >= 2 && widthFt <= 200 && actualDistance >= 1 && actualDistance <= 300;
+    if (canTransfer) {
+      const params = new URLSearchParams({ mode: 'manual', u: 'ft', w: String(widthFt), ar: String(aspect), dist: String(actualDistance), min: String(throwRatio), max: String(throwRatio) });
+      els.quickStageLink.href = '/ProjectorThrow/Stage3D.html?' + params;
+      els.quickStageLink.textContent = 'Open geometry in Throwline 3D';
+    } else {
+      els.quickStageLink.removeAttribute('href');
+      els.quickStageLink.textContent = '3D transfer supports widths of 2–200 ft and distances of 1–300 ft.';
+    }
+    return { widthFt, heightFt, diagonalIn, throwRatio, idealThrowFt, actualDistance, requiredRatio, varianceFt, ftLamberts, needed };
   }
 
   function calculateStorage() {
@@ -1492,7 +1527,7 @@
         : 'Power estimate: enter the manufacturer power factor; the calculator will not silently assume PF 1. Include startup or inrush demand and verify the distribution before assigning circuits.';
     els.summaryOutput.textContent = [
       `Audio delay: ${format(audio.delayMs, 1)} ms for ${format(audio.distanceInput, 1)} ${audio.unit} at ${format(audio.tempF, 0)} F (${format(audio.frames, 2)} frames at ${state.delayFrameRate} fps).`,
-      `Projection: ${format(projection.widthFt, 1)} ft wide screen is ${format(projection.heightFt, 2)} ft high, ${format(projection.diagonalIn, 0)} in diagonal. Ideal throw at ${format(projection.throwRatio, 2)}:1 is ${format(projection.idealThrowFt, 1)} ft. Actual distance needs ${format(projection.requiredRatio, 2)}:1.`,
+      `Projection: ${format(projection.widthFt, 1)} ft wide screen is ${format(projection.heightFt, 2)} ft high, ${format(projection.diagonalIn, 0)} in diagonal. Ideal throw at ${format(projection.throwRatio, 2)}:1 is ${format(projection.idealThrowFt, 1)} ft. Actual distance needs ${format(projection.requiredRatio, 2)}:1. Estimated ${format(projection.ftLamberts, 1)} fL. Target needs ${format(projection.needed, 0)} source lumens.`,
       `Record storage: ${storageCalc.feeds} feed(s) at ${format(storageCalc.bitrate, 0)} Mbps for ${format(storageCalc.hours, 2)} hr needs ${format(storageCalc.totalGb, 1)} GB with ${format(storageCalc.headroom, 0)} percent headroom.`,
       powerSummary,
       `Voltage drop: ${format(drop.amps, 1)} A over ${format(drop.lengthFt, 0)} ft of ${drop.gauge} AWG at ${format(drop.voltage, 0)} V drops ${format(drop.dropV, 2)} V (${format(drop.percent, 1)} percent), ending at ${format(drop.endV, 1)} V.`,
@@ -1690,6 +1725,8 @@
     });
     window.addEventListener('pagehide', () => { if (previewMotion) previewMotion.kill(); }, { once: true });
   } else {
+    const brightnessDialog = document.getElementById('quickBrightnessDialog');
+    document.getElementById('quickBrightnessHelp').addEventListener('click', () => brightnessDialog.showModal());
     els.copyButtons.forEach(button => button.addEventListener('click', () => copySummary(button)));
     els.downloadSummaryBtn.addEventListener('click', downloadSummary);
   }

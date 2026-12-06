@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Projection brightness and 3D handoff
+
+- Quick Throw calculates projected fL and nits, source lumens for a brightness or measured-contrast target, and a manual-geometry link to Throwline. The operator summary includes the estimate. Older calculator field sets can still be imported and recalled.
+
 ## December 6, 2026. Signal field references
 
 - The Field Kit page and console guide search now link to a free HDMI/HDBaseT extender diagnostic and Belden SDI reach table. The diagnostic separates direct HDMI, local loop-out, transport, and format failures. The table gives maker values in metres and feet and marks missing ratings.

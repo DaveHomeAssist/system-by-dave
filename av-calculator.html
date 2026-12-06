@@ -161,11 +161,29 @@
             <label for="throwDistance">Actual Distance Ft</label>
             <input id="throwDistance" data-key="throwDistance" type="number" min="0" max="10000" step="0.1" value="24">
           </div>
+          <div class="field"><label for="projectorLumens">Projector output (lumens)</label><input id="projectorLumens" data-key="projectorLumens" type="number" min="1" max="1000000" step="1" value="5000"></div>
+          <div class="field"><label for="screenGain">Screen gain</label><input id="screenGain" data-key="screenGain" type="number" min="0.1" max="10" step="0.01" value="1"></div>
+          <div class="field"><label for="usableLightPct">Usable output after losses (%)</label><input id="usableLightPct" data-key="usableLightPct" type="number" min="1" max="100" step="0.1" value="75"></div>
+          <div class="field"><label for="targetFl">Target projected brightness (fL)</label><input id="targetFl" data-key="targetFl" type="number" min="0.1" max="1000" step="0.1" value="30"></div>
+          <div class="field"><label for="screenBlackNits">Measured screen black under show lighting (nits)</label><input id="screenBlackNits" data-key="screenBlackNits" type="number" min="0" max="1000" step="0.01" value="0"></div>
+          <div class="field"><label for="contrastGoal">Target white-to-black ratio</label><input id="contrastGoal" data-key="contrastGoal" type="number" min="1" max="1000" step="0.1" value="10"></div>
         </div>
         <div class="result-grid">
           <div class="result"><span>Height</span><strong id="screenHeight">0 ft</strong></div>
           <div class="result"><span>Diagonal</span><strong id="screenDiagonal">0 in</strong></div>
           <div class="result"><span>Ideal Throw</span><strong id="idealThrow">0 ft</strong></div>
+          <div class="result"><span>Image width at actual distance</span><strong id="widthAtDistance"></strong></div>
+          <div class="result"><span>Projected white contribution</span><strong id="whiteBrightness"></strong></div>
+          <div class="result"><span>Source lumens needed</span><strong id="lumensNeeded"></strong></div>
+          <div class="field"><a id="quickStageLink" href="/ProjectorThrow/Stage3D.html">Open geometry in Throwline 3D</a></div>
+          <div class="field">
+            <button id="quickBrightnessHelp" type="button" aria-haspopup="dialog">Brightness assumptions and example</button>
+            <dialog id="quickBrightnessDialog" aria-labelledby="quickBrightnessTitle" class="calculator-controls">
+              <h3 id="quickBrightnessTitle">Brightness assumptions and example</h3>
+              <p>For the entered screen width and aspect, assuming the image fills that screen, projected fL equals source lumens × usable fraction × gain ÷ image area in ft². One fL is 3.426259 nits. Use 100% if your lumens already include the losses. Gain describes the viewing direction.</p><p>For a 16 × 9 ft image, 4,800 lumens at 75% usable output and gain 1 gives 25 fL, or 85.7 nits. With room light, enter a black reading from the screen in the viewing direction. The estimated white contribution required for contrast is measured black × (target contrast − 1). Zero skips the contrast calculation.</p><p><a href="https://www.projectorscreen.com/pages/projector-screen-calculators">Projection formula</a> · <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9">NIST luminance conversion</a></p>
+              <form method="dialog"><button>Close</button></form>
+            </dialog>
+          </div>
         </div>
         <div class="hint" id="projectionHint">Use actual distance to compare against the lens throw ratio.</div>
       </section>

@@ -454,7 +454,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-signal-guides',
+    version:'v20261206-quick-brightness',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
