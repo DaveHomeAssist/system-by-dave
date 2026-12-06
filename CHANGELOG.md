@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Follow the Picture projection reveal
+
+- The 18-second AV by Dave homepage film pulls back sooner at WST to show the Barco, its beam, and the matte screen. The same Camera 4 picture carries through from the ATEM.
+
 ## December 5, 2026. Throwline Stage 3D makeover
 
 - Give the projection scene a larger viewport, direct camera controls and a raster alignment pattern clipped to visible screen coverage. Keep the active set mark and optical stops in view and withhold the lens range when the calculation is blocked. Show the revised workspace on the homepage.
