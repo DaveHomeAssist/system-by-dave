@@ -19,6 +19,12 @@ if(out)await mkdir(out,{recursive:true});
 const ENTRIES=46;
 // The two phone sizes whose panels were unusable: a phone held sideways, and the narrowest phone upright.
 const SMALL=[[844,390],[320,568]];
+// Two more phones held sideways, each a size where the picture fell under 120px. Under about 580px wide (the smallest
+// phones, 568px across) the page's view strip wrapped onto a second row and took 50px from the panel; 568x360 checks
+// the strip at that width with a little height to spare, so the check is about the row and not the last few pixels.
+// At 740x360 the AV console's two panels are each too narrow for a stacked inspector to show more than its floor,
+// so the picture has to sit beside the list.
+const SIDEWAYS={page:[568,360],console:[740,360]};
 const PACKAGES=[
  {id:'C02',find:'Cartoni',link:'head.panLock',first:'head.tiltDrag',away:'head.bubble',controls:10,textures:22,views:4,manifest:'cartoni.maxima30.manifest.json',unknown:'Unknown control link.'},
  {id:'P01',find:'Barco',link:'io.hdmi',first:'io.keypad',away:'body.feet',controls:26,textures:14,views:6,manifest:'barco.udm4k22.manifest.json',unknown:'Unknown part link.'},
@@ -136,12 +142,12 @@ try {
   assert.equal(await page.locator('.lab-control select').inputValue(),pack.first);
   for(const theme of ['light','dark']) {
    if(await page.locator('html').getAttribute('data-av-theme')!==theme) await page.getByRole('button',{name:theme==='dark'?'Dark mode':'Light mode',exact:true}).click();
-   for(const [width,height] of pack.matrix===false?[[1440,900],[375,812]]:[[1440,900],[680,900],[375,812],[844,390],[320,568],[320,256],[3840,1080]]) {
+   for(const [width,height] of pack.matrix===false?[[1440,900],[375,812]]:[[1440,900],[680,900],[375,812],[844,390],SIDEWAYS.page,[320,568],[320,256],[3840,1080]]) {
     await page.setViewportSize({width,height}); await bounds(`${pack.id} ${theme} ${width}x${height}`);
     for(const name of ['Inspect','Practice','Reference','Library']) {await page.locator('.console-quick').getByRole('button',{name,exact:true}).click();await bounds(`${pack.id} ${theme} ${width}x${height} ${name}`);await usable(`${pack.id} ${theme} ${width}x${height} ${name}`,name==='Inspect');}
     if(width===3840) { const overflow=await page.locator('.lab-card').evaluateAll(nodes=>nodes.some(node=>node.scrollHeight>node.clientHeight+1)); assert.equal(overflow,false,'Catalog card text must fit'); }
     if(out && [1440,375,3840].includes(width)) {await page.locator('.console-quick').getByRole('button',{name:'Inspect',exact:true}).click();await painted();await page.screenshot({path:join(out,`equipment-${pack.id}-${width}-${theme}.png`)});}
-    if(out && SMALL.some(size=>size[0]===width&&size[1]===height)) {await page.locator('.console-quick').getByRole('button',{name:'Inspect',exact:true}).click();await painted();await page.screenshot({path:join(out,`equipment-${pack.id}-${width}x${height}-${theme}.png`)});}
+    if(out && [...SMALL,SIDEWAYS.page].some(size=>size[0]===width&&size[1]===height)) {await page.locator('.console-quick').getByRole('button',{name:'Inspect',exact:true}).click();await painted();await page.screenshot({path:join(out,`equipment-${pack.id}-${width}x${height}-${theme}.png`)});}
    }
   }
   await page.getByRole('button',{name:'Light mode',exact:true}).click();
@@ -152,10 +158,10 @@ try {
   await page.evaluate(()=>{const canvas=document.querySelector('.lab-canvas canvas');(canvas.getContext('webgl2')||canvas.getContext('webgl')).getExtension('WEBGL_lose_context').loseContext();});
   await page.locator('.lab-error').getByText('3D view unavailable.',{exact:false}).waitFor();assert.equal(await page.locator('.lab-control option').count(),pack.controls);
   await page.goto(`${base}/av/?app=equipment-lab&equipment=${pack.id}`);await ready(pack);assert.equal(await page.locator('iframe').count(),0);await bounds(`native AV Equipment Lab ${pack.id}`);
-  // The same inspector inside the AV console, which shows two panels across at 844x390 and one with a switcher at 320x568.
+  // The same inspector inside the AV console, which shows two panels across at 844x390 and 740x360 and one with a switcher at 320x568.
   for(const theme of ['light','dark']) {
    await page.evaluate(value=>{document.documentElement.dataset.avTheme=value;},theme);
-   for(const [width,height] of SMALL) {
+   for(const [width,height] of [...SMALL,SIDEWAYS.console]) {
     await page.setViewportSize({width,height});await page.locator(`.console-shell.mode-${width<720?'phone':'tablet'}`).waitFor();
     if(width<720) await page.locator('.console-shell>.console-quick').getByRole('button',{name:'Inspect',exact:true}).click();
     await bounds(`native AV ${pack.id} ${theme} ${width}x${height}`);await usable(`native AV ${pack.id} ${theme} ${width}x${height}`,true);
