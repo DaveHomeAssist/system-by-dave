@@ -65,8 +65,10 @@ changes. Commit the refreshed `apps/rehearsal-capture/` and `rehearsal-capture/i
 
 - `wst.housevideo.app/run-review/` is built by `wst/hosting/scripts/integrate-review.mjs`
   and is untouched by this release.
-- The route is noindex,follow with its canonical on avbydave.com, so it is outside the
-  sitemap and the public tool count. Listing it publicly is a separate decision.
+- The route is indexable with its canonical on avbydave.com and a 1200x630 Open Graph
+  image (`img/rehearsal-capture-og.png`, a capture of the page with the synthetic sample
+  archive open). It is listed in the avbydave.com sitemap but is not a registry tool, so the
+  public tool count is unchanged.
 - The console lists it as the `rehearsal-capture` own-app handoff in `js/sbd-registry.js`
   (`EXTERNALS`, `MENU.showTools`), not as a registry tool, so tool counts and the offline
   suite are unchanged.

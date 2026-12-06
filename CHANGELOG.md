@@ -1,5 +1,17 @@
 # Changelog
 
+## December 6, 2026. Site review fixes
+
+- The homepage film and its poster no longer carry the burned-in captions in the corner. The desk film, phone film and poster keep their size and encoding.
+- Throwline names its default units by lane and a generic Projector label instead of personal and show-specific names.
+- The console header on phones keeps the full AV by Dave name on one row. Install moves into Menu > Project beside Export, and Learn, Field Kit and Subscribe have 44 px targets.
+- The console footer ends the offline status with a period.
+- The homepage Tools view links to the M/E 1 switcher demo and the $12 Sync & Signal Field Kit.
+- Rehearsal Capture is indexable, has a 1200 by 630 preview image, is listed in the avbydave.com sitemap, and its tabs, breadcrumbs and toast dismiss meet the 44 px target. The blog sitemap entry carries a last-modified date.
+- Field Kit and its download page give in-text links a 44 px target.
+- `av-suite.html?entry=toolbox` opens the empty workspace in the console.
+- `avbydave.com/plotforge/`, `/signal-lab/`, `/thanks/` and `/tools.html` forward to the PlotForge handoff, the blog, the Field Kit download page and the AV tools directory.
+
 ## December 6, 2026. Equipment Lab on more phones held sideways
 
 - The model inspector puts its picture beside the item list in a narrow, short panel, such as half of a 740 x 360

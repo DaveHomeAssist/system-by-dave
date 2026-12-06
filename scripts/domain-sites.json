@@ -119,6 +119,30 @@
           "target": "https://systembydave.com/demos/",
           "title": "AV demos",
           "description": "The AV demos live at systembydave.com/demos/."
+        },
+        {
+          "path": "plotforge/",
+          "target": "https://avbydave.com/plotforge.html",
+          "title": "PlotForge",
+          "description": "PlotForge opens from avbydave.com/plotforge.html."
+        },
+        {
+          "path": "signal-lab/",
+          "target": "https://avbydave.com/blog/",
+          "title": "Signal Lab",
+          "description": "Signal Lab is part of the AV by Dave blog."
+        },
+        {
+          "path": "thanks/",
+          "target": "https://avbydave.com/field-kit/thanks/",
+          "title": "Field Kit thanks",
+          "description": "The Field Kit thank-you page lives at avbydave.com/field-kit/thanks/."
+        },
+        {
+          "path": "tools.html",
+          "target": "https://systembydave.com/tools.html",
+          "title": "AV tools directory",
+          "description": "The AV tools directory lives at systembydave.com/tools.html."
         }
       ],
       "assets": [
@@ -128,6 +152,7 @@
         "img/av-by-dave-og.png",
         "img/av-by-dave-console.webp",
         "img/rehearsal-review-example.webp",
+        "img/rehearsal-capture-og.png",
         "img/throwline.webp",
         "img/pixelforge-640.webp",
         "img/ontrack-share.jpg",

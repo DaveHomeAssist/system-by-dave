@@ -408,16 +408,20 @@ function redirectPage(site, redirect) {
 `;
 }
 
+function redirectFile(route) {
+  return route.endsWith('/') ? `${route}index.html` : route;
+}
+
 function stageRedirects(dir, site) {
   for (const redirect of site.redirects || []) {
     const route = String(redirect.path || '');
-    if (!route.endsWith('/') || route.startsWith('/') || route.includes('..')) {
-      throw new Error(`${site.id} redirect path ${route || '(empty)'} must be a relative directory such as demos/.`);
+    if (!(route.endsWith('/') || /^[a-z0-9-]+\.html$/.test(route)) || route.startsWith('/') || route.includes('..')) {
+      throw new Error(`${site.id} redirect path ${route || '(empty)'} must be a relative directory such as demos/ or a top-level page such as tools.html.`);
     }
     let target;
     try { target = new URL(redirect.target); } catch { target = null; }
     if (!target || target.protocol !== 'https:') throw new Error(`${site.id} redirect ${route} needs an https target.`);
-    const rel = `${route}index.html`;
+    const rel = redirectFile(route);
     if (fs.existsSync(path.join(dir, rel))) throw new Error(`${site.id} redirect ${route} would replace a page the site already serves.`);
     writeFile(dir, rel, redirectPage(site, redirect));
   }
@@ -428,7 +432,7 @@ function assertRedirects(dir, site, origin) {
   const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
   for (const redirect of site.redirects || []) {
     const route = `/${redirect.path}`;
-    const page = fs.readFileSync(path.join(dir, `${redirect.path}index.html`), 'utf8');
+    const page = fs.readFileSync(path.join(dir, redirectFile(redirect.path)), 'utf8');
     if (!declaresNoindex(page)) throw new Error(`${site.id} ${route} redirect is missing noindex.`);
     if (!page.includes(`rel="canonical" href="${redirect.target}"`)) throw new Error(`${site.id} ${route} redirect canonical is not ${redirect.target}.`);
     if (!page.includes('http-equiv="refresh"') || !page.includes(`url=${redirect.target}`)) throw new Error(`${site.id} ${route} redirect is missing its meta refresh.`);
@@ -869,7 +873,10 @@ function stageSite(site, closed, policy, options) {
     if (hasSitemap && site.id === 'avbydave') {
       const sitemap = path.join(dir, 'sitemap.xml');
       const xml = fs.readFileSync(sitemap, 'utf8');
-      fs.writeFileSync(sitemap, xml.replace('</urlset>', '  <url><loc>' + origin + '/blog/</loc></url>\n</urlset>'));
+      // The blog is built from demos/engineering-daily/, so its date is that archive's last commit (full history only).
+      const blogDate = execFileSync('git', ['log', '-1', '--format=%cs', 'HEAD', '--', 'demos/engineering-daily'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      const blogMod = /^\d{4}-\d{2}-\d{2}$/.test(blogDate) && execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8' }).trim() === 'false' ? `<lastmod>${blogDate}</lastmod>` : '';
+      fs.writeFileSync(sitemap, xml.replace('</urlset>', '  <url><loc>' + origin + '/blog/</loc>' + blogMod + '</url>\n</urlset>'));
     }
   }
   assertRedirects(dir, site, origin);

@@ -38,8 +38,8 @@ type Status = { app: string; text: string; error: boolean };
 /* One line per state js/av-offline.js can report, so a cache that failed or
    cannot exist never reads as "preparing" in the Status menu. */
 const OFFLINE_STATUS: Record<string, string> = {
-  ready: "Offline ready",
-  preparing: "Offline cache preparing",
+  ready: "Offline ready.",
+  preparing: "Offline cache preparing.",
   partial: "Offline not ready. Stay online.",
   error: "Offline unavailable. Keep your connection.",
   unavailable: "Offline use is not available in this browser.",
@@ -261,6 +261,7 @@ export function App() {
         <TopicMenu label="Menu" topics={[
           { name: "Project", description: "Save, export and edit history", content: <>{activePack?.actions}
             <button type="button" className="primary" disabled={!activePack || activePack.blocked} onClick={() => void activePack?.save()}>Save{activePack?.dirty ? " •" : ""}</button>
+        {installEvent && <button type="button" className="suite-install-menu" onClick={() => void promptInstall()}>Install app</button>}
         <button type="button" disabled={!activePack} onClick={() => activePack?.exportDoc()}>Export</button></> },
           { name: "Appearance", description: "Palette, system theme and focus", content: <>
             <label className="theme-label"><span>Palette</span><select aria-label="Palette" value={theme === "system" ? systemPalette : theme} onChange={e => changeTheme(e.target.value as Palette)}><option value="light">Light</option><option value="dark">Dark</option><option value="white">White</option><option value="black">Black</option></select></label>
