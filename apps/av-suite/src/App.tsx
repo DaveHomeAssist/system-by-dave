@@ -38,8 +38,8 @@ type Status = { app: string; text: string; error: boolean };
 /* One line per state js/av-offline.js can report, so a cache that failed or
    cannot exist never reads as "preparing" in the Status menu. */
 const OFFLINE_STATUS: Record<string, string> = {
-  ready: "Offline ready",
-  preparing: "Offline cache preparing",
+  ready: "Offline ready.",
+  preparing: "Offline cache preparing.",
   partial: "Offline not ready. Stay online.",
   error: "Offline unavailable. Keep your connection.",
   unavailable: "Offline use is not available in this browser.",

@@ -51,7 +51,9 @@
       .ty-small { font-size: 13px; color: var(--av-muted); }
       .ty-ref { font-family: var(--av-font-mono, monospace); }
       footer { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; color: var(--av-muted); font-size: 13px; border-top: 1px solid var(--av-line); }
-      footer a { color: var(--av-text-2); display: inline-flex; min-height: 44px; align-items: center; margin-right: 14px; }
+      footer a { color: var(--av-text-2); display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; margin-right: 14px; }
+      /* Links inside running text keep the line height but have a 44 by 44 target. */
+      main p a:not([class]), main li a:not([class]) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -11px; }
     </style>
   </head>
   <body>

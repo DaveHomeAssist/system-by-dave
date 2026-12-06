@@ -64,6 +64,8 @@ STATIC_PAGES = [
     ("demos/fault-finding.html", "monthly", "0.8"),
     # avbydave.com's Field Kit: listed only once checkout is live (field_kit_checkout_live).
     ("field-kit/", "monthly", "0.8"),
+    # Rehearsal Capture is public-facing (linked from the avbydave.com home page and the console).
+    ("rehearsal-capture/", "monthly", "0.7"),
     # hat-in-ring/ is a noindex handoff; production lives at hatinring.com.
     # marsscape/ moved to mixmash.games/mars/ (2026-07-03); the page there is a
     # save-migration redirect and should not be indexed.

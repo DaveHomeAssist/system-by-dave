@@ -7,7 +7,6 @@
 <meta name="color-scheme" content="light dark">
 <title>Rehearsal Capture | AV by Dave</title>
 <meta name="description" content="Step through a rehearsal capture cue by cue: photos, MIDI firings and observations, with review marks and notes kept in this browser.">
-<meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#f3f2ec">
 <link rel="canonical" href="https://avbydave.com/rehearsal-capture/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -19,9 +18,15 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://avbydave.com/rehearsal-capture/">
 <meta property="og:site_name" content="AV by Dave">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://avbydave.com/img/rehearsal-capture-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rehearsal Capture reviewing a sample session: the before and after photos around cue 21 with the cue strip underneath">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rehearsal Capture | AV by Dave">
 <meta name="twitter:description" content="Step through a rehearsal capture cue by cue: photos, MIDI firings and observations, with review marks and notes kept in this browser.">
+<meta name="twitter:image" content="https://avbydave.com/img/rehearsal-capture-og.png">
+<meta name="twitter:image:alt" content="Rehearsal Capture reviewing a sample session: the before and after photos around cue 21 with the cue strip underneath">
 <script>// Rehearsal Capture appearance, shared with the console. Earlier browser keys are copied forward on read.
 // Loaded before styles so a remembered dark choice does not flash light first.
 (() => {
@@ -640,6 +645,10 @@ code, kbd { font-family: var(--font-mono); }
 .sbd-skip-link { position: fixed; top: 8px; left: 8px; z-index: 2147483647; min-height: 44px; display: inline-flex; align-items: center; padding: 10px 14px; border-radius: var(--radius-md); background: var(--tape); color: var(--on-tape); font: 700 14px/1.2 var(--font-sans); text-decoration: none; transform: translateY(-160%); }
 .sbd-skip-link:focus { transform: translateY(0); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .sbd-skip-link { transition: none; } }
+/* Targets of at least 44 by 44: breadcrumb links, view tabs and the toast dismiss. */
+.brand h1 a.frozen-home-link { display: inline-flex; align-items: center; min-height: 44px; }
+button[id^="t-"] { min-height: 44px; }
+#toast-dismiss { min-width: 44px; min-height: 44px; }
 </style>
 <noscript><style>.shell, .sbd-skip-link { display: none; }</style></noscript>
 </head>
