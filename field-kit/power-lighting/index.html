@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-av-theme="system">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power and lighting planners | AV by Dave</title>
+<meta name="description" content="Plan running loads, compare generator capacity, estimate beam diameter and count lighting addresses.">
+<meta name="theme-color" content="#0c1016">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Power and lighting planners | AV by Dave"><meta name="twitter:description" content="Estimate phase loads, lighting coverage and fixture addresses."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="canonical" href="https://avbydave.com/field-kit/power-lighting/">
+<meta property="og:title" content="Power and lighting planners | AV by Dave"><meta property="og:description" content="Distribution, generator capacity, beam geometry and universe planning."><meta property="og:type" content="website"><meta property="og:url" content="https://avbydave.com/field-kit/power-lighting/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../viewing/viewing.css">
+<script src="../../js/av-theme-mode.js"></script><script src="../../js/av-units.js"></script>
+<script type="module" src="planner.mjs"></script>
+</head>
+<body><a href="#main" class="skip">Skip to field checks</a><header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
+<main id="main"><h1>Power and lighting planners</h1>
+<nav aria-label="Planning tools"><a href="#power">Distro and generator</a><a href="#beam">Beam coverage</a><a href="#patch">Fixture addresses</a></nav>
+<noscript><p>Enable JavaScript to calculate a plan. The examples and manufacturer references below can be read without it.</p></noscript>
+<section id="power"><h2>Distro and generator running load</h2>
+<p>Enter simultaneous running watts. For a three-phase wye supply, assign single-phase line-to-neutral loads to A, B and C. Enter the combined watts of balanced three-phase equipment separately. All entries use the same true power factor. Model loads with other power factors, single-phase line-to-line branches or nonlinear harmonics with the supplier.</p>
+<div class="inputs">
+<label>Supply type<select id="mode"><option value="single">Single phase</option><option value="wye">Three phase, wye</option></select></label>
+<label><span id="volts-label">Single-phase supply voltage (V)</span><input type="number" step="any" min="1" id="volts" value="120"></label>
+<label>True load power factor<input id="factor" type="number" min="0.01" max="1" step="any" value="0.9"></label>
+<label><span id="a-label">Single-phase running load (W)</span><input type="number" id="a" min="0" value="1080" step="any"></label>
+<label data-wye hidden>Line B to neutral (W)<input id="b" type="number" value="540" min="0" step="any"></label>
+<label data-wye hidden>Line C to neutral (W)<input id="c" type="number" value="540" min="0" step="any"></label>
+<label data-wye hidden>Balanced three-phase load, total (W)<input id="balanced" type="number" min="0" step="any" value="0"></label>
+<label>Running capacity to leave unused (%)<input id="reserve" type="number" min="0" max="99.9" step="any" value="20"></label>
+</div><p id="load-result" class="result" role="status"></p>
+<p>At 120 V and 0.9 PF, 1,080 W draws 10 A. The generator estimate displays a running kW floor and a kVA floor that accounts for the busiest phase. Displayed capacity floors round up to the next 0.01. The reserve is a planning choice. Moving a single-phase load between legs changes the busiest leg while total running kW stays the same.</p>
+<p>Have the qualified event electrician and supplier review the actual nameplates, available voltage, starting kVA, permissible phase imbalance, harmonics, duty rating and site derating. Local electrical code and the authority having jurisdiction govern the installation. This worksheet cannot establish breaker or cable sizes, grounding, neutral loading, or final generator selection.</p>
+<p><a href="https://www.se.com/us/en/faqs/FA101600/">Schneider Electric kVA equations</a> · <a href="https://www.cummins.com/sites/default/files/2024-08/t030-Liquid-cooled-gen-set-application-manual.pdf">Cummins generator application manual</a> · <a href="../../av/?app=infrastructure">Power, Network &amp; Cable console</a></p></section>
+<section id="beam"><h2>Beam diameter at throw</h2>
+<div class="inputs"><label>Distance units<select id="units"><option value="ftin">Feet and inches</option><option value="ft">Decimal feet</option><option value="m">Metres</option></select></label>
+<label>Throw along optical axis <span id="suffix"></span><input id="throw" type="text" aria-describedby="throw-help"></label>
+<label>Full included beam angle (degrees)<input type="number" id="angle" min="0.01" max="179.99" step="any" value="30"></label></div>
+<p id="throw-help">For fractional inches enter 12' 6 1/2". A bare number in either feet mode means feet.</p>
+<p id="beam-result" class="result" role="status"></p><p>A 30° beam at 10 m covers about 5.36 m on a flat surface square to the beam axis. Use the published full beam angle for the fixture and zoom position. The outer field angle describes a different intensity contour. An oblique surface or an elliptical optic needs its own geometry.</p>
+<p><a href="https://www.gravissystem.com/en/guide/glossary/">Beam and field photometry</a></p></section>
+<section id="patch"><h2>Fixture address counter</h2>
+<p>Enter the complete slot footprint of the fixture’s selected personality. Each fixture occupies consecutive addresses on one output universe. Check the actual gateway mapping before using the worksheet.</p>
+<div class="inputs"><label>Universe numbering<select id="protocol"><option value="dmx">Physical DMX output labels, starting at 1</option><option value="sacn">sACN universe, 1–63999</option><option value="art">Art-Net Port-Address, 1–32767</option><option value="legacyArt">Art-Net legacy mapping, 0–32767</option></select></label>
+<label>Starting universe or Port-Address<input id="universe" type="number" value="1" step="1"></label>
+<label>Starting DMX slot<input id="address" type="number" value="499" min="1" max="512"></label>
+<label>Slots per fixture<input id="footprint" type="number" value="10" min="1" max="512"></label>
+<label>Fixture count<input id="count" type="number" value="3" min="1" max="512"></label></div>
+<p id="patch-result" class="result" role="status"></p><details><summary>Fixture-by-fixture patch</summary><ol id="patch-list"></ol></details>
+<p>Starting at 1/499, a ten-slot fixture occupies 499–508. The next fixture begins at 2/1. Physical DMX output labels here are local worksheet labels from 1 to 65535. They require a gateway or console assignment. Art-Net shows decimal Net:Sub-Net:Universe and the actual wire Port-Address. Some consoles label wire address zero as display universe one. Address zero is deprecated in the current specification and is available here only for an existing legacy mapping.</p>
+<p><a href="https://www.etcconnect.com/WebDocs/Networking/GCEHelp/Content/00Definitions/Universe.htm">ETC DMX universe</a> · <a href="https://www.etcconnect.com/webdocs/Controls/LightDesigner_OnlineHelp5.1/Content/10UsingPatch/CreateACNUniverse.htm">ETC sACN numbering</a> · <a href="https://art-net.org.uk/downloads/art-net.pdf">Artistic Licence Art-Net specification</a> · <a href="../../av/?app=lighting">Open the Lighting console</a></p></section>
+</main></body></html>

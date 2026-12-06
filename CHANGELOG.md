@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Distro and lighting planning
+
+The Field Kit compares single-phase and three-phase wye demand and generator running capacity. Beam diameter uses the shared distance preference. The fixture counter assigns complete footprints and displays DMX, sACN and Art-Net addresses.
+
 ## December 6, 2026. Crew practice and CTS cards
 
 - The Ballroom keynote template opens a five-part first-gig exercise. Seven crew roles lead to a working tool and a downloadable practice handoff. Eight original study cards map to the four AVIXA CTS duties.

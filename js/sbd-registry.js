@@ -243,6 +243,9 @@
     './js/av-offline.js',
     './js/av-units.js',
     './js/av-length.mjs',
+    './field-kit/power-lighting/',
+    './field-kit/power-lighting/calculations.mjs',
+    './field-kit/power-lighting/planner.mjs',
     './field-kit/learn/',
     './field-kit/learn/content.mjs',
     './field-kit/learn/learn.mjs',
@@ -394,6 +397,8 @@
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
     {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'distro-planner',icon:'signal',name:'Distro and Generator Running Load',href:'field-kit/power-lighting/#power',badge:'CALC',blurb:'Compare single-phase or wye running loads, leg imbalance and generator capacity.',keywords:['distro','power','generator','watts','phase','amps','kva']},
+    {id:'lighting-planner',icon:'signal',name:'Lighting Beam and Address Planner',href:'field-kit/power-lighting/#beam',badge:'CALC',blurb:'Estimate spot diameter and assign contiguous DMX fixture ranges.',keywords:['lighting','beam','throw','dmx','sacn','art-net','patch','universe']},
     {id:'first-av-gig',icon:'book',name:'Your First AV Gig',href:'field-kit/learn/#first-gig',badge:'PRACTICE',blurb:'Work a fictional keynote from signal flow through safety.',keywords:['first gig','training','beginner','keynote','practice']},
     {id:'crew-roles',icon:'book',name:'Crew Role Paths',href:'field-kit/learn/#role-paths',badge:'PRACTICE',blurb:'Practice seven crew roles and export the handoff.',keywords:['a1','a2','v1','camera','ld','td','stagehand','roles']},
     {id:'cts-cards',icon:'book',name:'CTS Study Cards',href:'field-kit/learn/#cts-cards',badge:'STUDY',blurb:'Original scenarios mapped to the four CTS duties.',keywords:['cts','avixa','study','review','certification']},
@@ -482,7 +487,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-crew-practice',
+    version:'v20261206-power-lighting',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

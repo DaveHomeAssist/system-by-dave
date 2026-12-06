@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { distribution, spotDiameter, fixturePatch, artAddress } from '../field-kit/power-lighting/calculations.mjs';
+import { openBrowserFixture } from './av-family-probe.mjs';
+
+const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, actual + ' ≠ ' + expected);
+test('single, balanced and imbalanced running demand keeps two independent generator ratings', () => {
+  const load = { mode:'single', volts:120, factor:.9, branches:[1080], balancedWatts:0, reserve:20 };
+  const single = distribution(load);
+  close(single.currents[0],10);
+  close(single.minimumKW,1.35);
+  close(single.minimumKVA,1.5);
+  const three = {...load,mode:'wye',volts:120 * Math.sqrt(3),branches:[1080,540,540]};
+  const uneven = distribution(three);
+  assert.deepEqual(uneven.currents.map(Math.round),[10,5,5]);
+  close(uneven.deviationPercent,50);
+  close(uneven.runningKW,2.16);
+  close(uneven.runningKVA,2.4);
+  close(uneven.minimumKVA,4.5);
+  const even = distribution({...three, branches:[720,720,720]});
+  close(even.minimumKVA,3);
+  close(even.deviationPercent,0);
+  close(distribution({...three,branches:[0,0,0],balancedWatts:3240}).currents[2],10);
+  close(distribution({...three,branches:[0,0,0]}).deviationPercent,0);
+  for (const invalid of [{factor:0},{factor:1.1},{volts:0},{reserve:100},{balancedWatts:1},{branches:[-1]}]) {
+    assert.throws(() => distribution({...load,...invalid}));
+  }
+});
+test('fixture footprints avoid universe splits and reserve protocol boundary behavior', () => {
+  close(spotDiameter(10,30),5.358983848622454);
+  close(spotDiameter(6,90),12);
+  assert.throws(()=>spotDiameter(0,30));
+  assert.throws(()=>spotDiameter(10,180));
+  const slot = {protocol:'sacn',universe:1,address:499,footprint:10,count:3};
+  const plan = fixturePatch(slot);
+  assert.deepEqual(plan.rows.map(r=>[r.universe,r.address,r.end]),[[1,499,508],[2,1,10],[2,11,20]]);
+  assert.equal(plan.skipped,4);
+  const exact = fixturePatch({...slot,address:503,count:2});
+  assert.equal(exact.skipped,0);
+  assert.equal(exact.rows[1].address,1);
+  assert.throws(()=>fixturePatch({...slot,universe:63999}));
+  assert.throws(()=>fixturePatch({...slot,protocol:'art',universe:0}));
+  assert.throws(()=>fixturePatch({...slot,protocol:'art',universe:32767}));
+  assert.equal(artAddress(0),'0:0:0');
+  assert.equal(artAddress(256),'1:0:0');
+  assert.equal(artAddress(32767),'127:15:15');
+  assert.equal(fixturePatch({...slot,protocol:'legacyArt',universe:0}).rows[0].universe,0);
+  assert.throws(()=>fixturePatch({...slot,count:1.25}));
+});
+test('operator changes phase balance, distance units and Art-Net mapping on a phone', async t => {
+  const { site, browser } = await openBrowserFixture(t);
+  const page = await browser.newPage({viewport:{width:320,height:720}});
+  page.setDefaultTimeout(6500);
+  await page.goto(site.base + '/field-kit/');
+  await page.getByRole('link',{name:'Power and lighting planners'}).click();
+  assert.match(await page.locator('#load-result').innerText(),/10 A.*1.35 kW and 1.5 kVA/);
+  await page.locator('#mode').selectOption('wye');
+  assert.match(await page.locator('#load-result').innerText(),/deviation from mean phase current 50%/);
+  for (const id of ['a','b','c']) await page.locator('#'+id).fill('720');
+  assert.match(await page.locator('#load-result').innerText(),/deviation from mean phase current 0%/);
+  await page.locator('#units').selectOption('m');
+  assert.match(await page.locator('#beam-result').innerText(),/5.36 m/);
+  await page.locator('#units').selectOption('ftin');
+  await page.locator('#throw').fill('10\' 6 1/2"');
+  await page.locator('#angle').fill('90');
+  assert.match(await page.locator('#beam-result').innerText(),/21' 1"/);
+  await page.locator('#protocol').selectOption('art');
+  await page.locator('#universe').fill('255');
+  assert.match(await page.locator('#patch-result').innerText(),/255\/499–508 \(Art-Net 0:15:15\).*256\/11–20 \(Art-Net 1:0:0\).*4/);
+  await page.locator('#universe').fill('32767');
+  assert.match(await page.locator('#patch-result').innerText(),/exceed/);
+  assert.equal(await page.locator('#patch-list li').count(),0);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+});
