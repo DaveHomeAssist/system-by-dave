@@ -1,18 +1,19 @@
 {
   "schemaVersion": 1,
   "meta": {
-    "catalogId": "throwline-verified-2026-09-04",
+    "catalogId": "throwline-verified-2026-12-06",
     "authorityPolicy": "deep-research-2026-08-25",
+    "catalogExpansion": {"verifiedOn":"2026-12-06","sourceId":"SRC-018","opticalProfiles":["OPT-013","OPT-014"],"makerPdfSha256":"ed0ea33a4a455659e8ed1d50dc67cd3667056f68393602ce6ed5cf6e21bd254e"},
     "sourceWorkbook": "Throwline_Projector_Lens_Database_Pilot.xlsx",
     "sourceWorkbookSha256": "4a70b2b553df12beee1373592e251e30ed1d84257304848b9c32cbc1e3ea818d",
-    "verifiedOn": "2026-09-04",
-    "calculationReadyCount": 10,
+    "verifiedOn": "2026-12-06",
+    "calculationReadyCount": 12,
     "counts": {
       "manufacturers": 5,
       "projectors": 4,
-      "lenses": 13,
-      "compatibility": 13,
-      "opticalProfiles": 12,
+      "lenses": 15,
+      "compatibility": 15,
+      "opticalProfiles": 14,
       "sources": 18,
       "researchExceptions": 9
     },
@@ -510,6 +511,44 @@
       "last_verified_at": "2026-08-24",
       "confidence": "needs_verification",
       "record_notes": "Throw ratio 1.25-1.6:1 per UDX-4K32 spec sheet lens list"
+    },
+    {
+      "lens_id": "LNS-014",
+      "manufacturer_id": "MFR-002",
+      "manufacturer_name": "Epson",
+      "lens_model_number": "ELPLW07",
+      "lens_name": "Wide zoom",
+      "canonical_lens_key": "epson elplw07",
+      "lens_type": "zoom",
+      "focal_length_or_range": "40.6–55.2",
+      "f_number_or_range": "2.2–2.5",
+      "zoom_ratio": "1.4×",
+      "lens_protrusion_mm": 38.8,
+      "lens_protrusion_source_id": "SRC-018",
+      "lens_shift_notes": "Epson gives a combined shift diagram on page 24. Consult it for the selected lens and position. The automatic profile covers throw only.",
+      "datasheet_url": "https://files.support.epson.com/pdf/specs/specification_l30000useries_v120_en.pdf",
+      "last_verified_at": "2026-12-06",
+      "confidence": "official_primary",
+      "record_notes": "Optical and physical lens parameters from the Epson specification, page 5."
+    },
+    {
+      "lens_id": "LNS-015",
+      "manufacturer_id": "MFR-002",
+      "manufacturer_name": "Epson",
+      "lens_model_number": "ELPLL09",
+      "lens_name": "Long zoom",
+      "canonical_lens_key": "epson elpll09",
+      "lens_type": "zoom",
+      "focal_length_or_range": "149.7–225.0",
+      "f_number_or_range": "2.1–2.5",
+      "zoom_ratio": "1.5×",
+      "lens_protrusion_mm": 26.4,
+      "lens_protrusion_source_id": "SRC-018",
+      "lens_shift_notes": "Epson gives a combined shift diagram on page 24. Consult it for the selected lens and position. The automatic profile covers throw only.",
+      "datasheet_url": "https://files.support.epson.com/pdf/specs/specification_l30000useries_v120_en.pdf",
+      "last_verified_at": "2026-12-06",
+      "confidence": "official_primary",
+      "record_notes": "Optical and physical lens parameters from the Epson specification, page 5."
     }
   ],
   "compatibility": [
@@ -641,6 +680,26 @@
       "compatibility_source_id": "SRC-012",
       "compatibility_notes": "Listed in Barco UDX-4K32 spec sheet lens lineup (TLD+ family)",
       "last_verified_at": "2026-08-24",
+      "confidence": "official_primary"
+    },
+    {
+      "compatibility_id": "COMP-014",
+      "projector_id": "PRJ-002",
+      "lens_id": "LNS-014",
+      "compatibility_status": "officially_compatible",
+      "compatibility_source_id": "SRC-018",
+      "compatibility_notes": "Epson lists ELPLW07 in the EB-L30000U compatibility table on page 20.",
+      "last_verified_at": "2026-12-06",
+      "confidence": "official_primary"
+    },
+    {
+      "compatibility_id": "COMP-015",
+      "projector_id": "PRJ-002",
+      "lens_id": "LNS-015",
+      "compatibility_status": "officially_compatible",
+      "compatibility_source_id": "SRC-018",
+      "compatibility_notes": "Epson lists ELPLL09 in the EB-L30000U compatibility table on page 20.",
+      "last_verified_at": "2026-12-06",
       "confidence": "official_primary"
     }
   ],
@@ -2030,6 +2089,278 @@
         "basis": "maker_note",
         "source_id": "SRC-018",
         "note": "EB-L30000U specification: when the horizontal direction is at its maximum the image cannot be moved upward. The horizontal maximum for ELPLX03 is not stated in readable maker text, so the combined check cannot run until it is."
+      }
+    },
+    {
+      "optical_profile_id": "OPT-013",
+      "projector_id": "PRJ-002",
+      "lens_id": "LNS-014",
+      "compatibility_id": "COMP-014",
+      "profile_name": "Pro L30000UNL + ELPLW07",
+      "throw_ratio_min": 1.29,
+      "throw_ratio_max": 1.76,
+      "throw_ratio_basis": "image_width",
+      "throw_ratio_source_raw_value": "1.29–1.76 (16:10)",
+      "throw_ratio_is_derived": false,
+      "supported_aspect_ratios": "16:10, 16:9, 4:3",
+      "aspect_ratio_condition_notes": "Use the ratio published for the displayed picture shape.",
+      "screen_size_or_image_size_conditions": "See the dimension and projection distance tables on pages 18–19.",
+      "projection_distance_reference_point": "Lens to screen, dimension ③ in the projector specification.",
+      "notes_for_throwline": "Epson gives a combined shift diagram on page 24. Consult it for the selected lens and position. The automatic profile covers throw only.",
+      "lens_shift_limit_notes": "Epson gives a combined shift diagram on page 24. Consult it for the selected lens and position. The automatic profile covers throw only.",
+      "primary_source_id": "SRC-018",
+      "source_raw_excerpt": "ELPLW07, 16:10, 1.29–1.76",
+      "last_verified_at": "2026-12-06",
+      "confidence": "official_primary",
+      "data_quality_status": "verified",
+      "reportedThrowRatioBasis": "image_width",
+      "calculationState": "verified_image_width",
+      "automaticCalculationAllowed": true,
+      "calculationGateReason": "",
+      "basisAspect": 1.6,
+      "basisAspectLabel": "16:10",
+      "aspectVariants": [
+        {
+          "aspect": 1.6,
+          "label": "16:10",
+          "throw_ratio_min": 1.29,
+          "throw_ratio_max": 1.76,
+          "source_raw_value": "1.29–1.76 (16:10)",
+          "distanceFormula": {
+            "unit": "cm",
+            "variable": "screen diagonal in inches",
+            "min": {
+              "a": 2.82,
+              "b": -10.15
+            },
+            "max": {
+              "a": 3.85,
+              "b": -10.49
+            },
+            "expression": "L = a x size + b"
+          }
+        },
+        {
+          "aspect": 1.7777777777777777,
+          "label": "16:9",
+          "throw_ratio_min": 1.29,
+          "throw_ratio_max": 1.76,
+          "source_raw_value": "1.29–1.76 (16:9)",
+          "distanceFormula": {
+            "unit": "cm",
+            "variable": "screen diagonal in inches",
+            "min": {
+              "a": 2.9,
+              "b": -10.15
+            },
+            "max": {
+              "a": 3.96,
+              "b": -10.49
+            },
+            "expression": "L = a x size + b"
+          }
+        },
+        {
+          "aspect": 1.3333333333333333,
+          "label": "4:3",
+          "throw_ratio_min": 1.54,
+          "throw_ratio_max": 2.12,
+          "source_raw_value": "1.54–2.12 (4:3)",
+          "distanceFormula": {
+            "unit": "cm",
+            "variable": "screen diagonal in inches",
+            "min": {
+              "a": 3.19,
+              "b": -10.15
+            },
+            "max": {
+              "a": 4.36,
+              "b": -10.49
+            },
+            "expression": "L = a x size + b"
+          }
+        }
+      ],
+      "verificationEvidence": {
+        "checkedOn": "2026-12-06",
+        "checkedBy": "AV by Dave catalog review",
+        "method": "Checked the full manufacturer specification. Matched the lens and projector in the compatibility table, extracted the three width-based ratio and distance formulas, and checked all six endpoints against its 200-inch image tables.",
+        "source_id": "SRC-018",
+        "excerpt": "ELPLW07: 200-inch 16:10 image width 431 cm, throw 554 to 760 cm.",
+        "crossChecks": [
+          {
+            "aspectLabel": "16:10",
+            "screenSizeIn": 200,
+            "imageWidthM": 4.31,
+            "distanceMinM": 5.54,
+            "distanceMaxM": 7.6,
+            "ratioMinComputed": 1.28538,
+            "ratioMaxComputed": 1.76334,
+            "ratioMinPublished": 1.29,
+            "ratioMaxPublished": 1.76,
+            "source_id": "SRC-018"
+          },
+          {
+            "aspectLabel": "16:9",
+            "screenSizeIn": 200,
+            "imageWidthM": 4.43,
+            "distanceMinM": 5.7,
+            "distanceMaxM": 7.81,
+            "ratioMinComputed": 1.28668,
+            "ratioMaxComputed": 1.76298,
+            "ratioMinPublished": 1.29,
+            "ratioMaxPublished": 1.76,
+            "source_id": "SRC-018"
+          },
+          {
+            "aspectLabel": "4:3",
+            "screenSizeIn": 200,
+            "imageWidthM": 4.06,
+            "distanceMinM": 6.29,
+            "distanceMaxM": 8.61,
+            "ratioMinComputed": 1.54926,
+            "ratioMaxComputed": 2.12069,
+            "ratioMinPublished": 1.54,
+            "ratioMaxPublished": 2.12,
+            "source_id": "SRC-018"
+          }
+        ]
+      }
+    },
+    {
+      "optical_profile_id": "OPT-014",
+      "projector_id": "PRJ-002",
+      "lens_id": "LNS-015",
+      "compatibility_id": "COMP-015",
+      "profile_name": "Pro L30000UNL + ELPLL09",
+      "throw_ratio_min": 4.79,
+      "throw_ratio_max": 7.2,
+      "throw_ratio_basis": "image_width",
+      "throw_ratio_source_raw_value": "4.79–7.2 (16:10)",
+      "throw_ratio_is_derived": false,
+      "supported_aspect_ratios": "16:10, 16:9, 4:3",
+      "aspect_ratio_condition_notes": "Use the ratio published for the displayed picture shape.",
+      "screen_size_or_image_size_conditions": "See the dimension and projection distance tables on pages 18–19.",
+      "projection_distance_reference_point": "Lens to screen, dimension ③ in the projector specification.",
+      "notes_for_throwline": "Epson gives a combined shift diagram on page 24. Consult it for the selected lens and position. The automatic profile covers throw only.",
+      "lens_shift_limit_notes": "Epson gives a combined shift diagram on page 24. Consult it for the selected lens and position. The automatic profile covers throw only.",
+      "primary_source_id": "SRC-018",
+      "source_raw_excerpt": "ELPLL09, 16:10, 4.79–7.2",
+      "last_verified_at": "2026-12-06",
+      "confidence": "official_primary",
+      "data_quality_status": "verified",
+      "reportedThrowRatioBasis": "image_width",
+      "calculationState": "verified_image_width",
+      "automaticCalculationAllowed": true,
+      "calculationGateReason": "",
+      "basisAspect": 1.6,
+      "basisAspectLabel": "16:10",
+      "aspectVariants": [
+        {
+          "aspect": 1.6,
+          "label": "16:10",
+          "throw_ratio_min": 4.79,
+          "throw_ratio_max": 7.2,
+          "source_raw_value": "4.79–7.2 (16:10)",
+          "distanceFormula": {
+            "unit": "cm",
+            "variable": "screen diagonal in inches",
+            "min": {
+              "a": 10.1,
+              "b": 43.96
+            },
+            "max": {
+              "a": 15.3,
+              "b": 43.65
+            },
+            "expression": "L = a x size + b"
+          }
+        },
+        {
+          "aspect": 1.7777777777777777,
+          "label": "16:9",
+          "throw_ratio_min": 4.79,
+          "throw_ratio_max": 7.2,
+          "source_raw_value": "4.79–7.2 (16:9)",
+          "distanceFormula": {
+            "unit": "cm",
+            "variable": "screen diagonal in inches",
+            "min": {
+              "a": 10.38,
+              "b": 43.96
+            },
+            "max": {
+              "a": 15.72,
+              "b": 43.65
+            },
+            "expression": "L = a x size + b"
+          }
+        },
+        {
+          "aspect": 1.3333333333333333,
+          "label": "4:3",
+          "throw_ratio_min": 5.75,
+          "throw_ratio_max": 8.64,
+          "source_raw_value": "5.75–8.64 (4:3)",
+          "distanceFormula": {
+            "unit": "cm",
+            "variable": "screen diagonal in inches",
+            "min": {
+              "a": 11.43,
+              "b": 43.96
+            },
+            "max": {
+              "a": 17.32,
+              "b": 43.65
+            },
+            "expression": "L = a x size + b"
+          }
+        }
+      ],
+      "verificationEvidence": {
+        "checkedOn": "2026-12-06",
+        "checkedBy": "AV by Dave catalog review",
+        "method": "Checked the full manufacturer specification. Matched the lens and projector in the compatibility table, extracted the three width-based ratio and distance formulas, and checked all six endpoints against its 200-inch image tables.",
+        "source_id": "SRC-018",
+        "excerpt": "ELPLL09: 200-inch 16:10 image width 431 cm, throw 2064 to 3103 cm.",
+        "crossChecks": [
+          {
+            "aspectLabel": "16:10",
+            "screenSizeIn": 200,
+            "imageWidthM": 4.31,
+            "distanceMinM": 20.64,
+            "distanceMaxM": 31.03,
+            "ratioMinComputed": 4.78886,
+            "ratioMaxComputed": 7.19954,
+            "ratioMinPublished": 4.79,
+            "ratioMaxPublished": 7.2,
+            "source_id": "SRC-018"
+          },
+          {
+            "aspectLabel": "16:9",
+            "screenSizeIn": 200,
+            "imageWidthM": 4.43,
+            "distanceMinM": 21.2,
+            "distanceMaxM": 31.88,
+            "ratioMinComputed": 4.78555,
+            "ratioMaxComputed": 7.19639,
+            "ratioMinPublished": 4.79,
+            "ratioMaxPublished": 7.2,
+            "source_id": "SRC-018"
+          },
+          {
+            "aspectLabel": "4:3",
+            "screenSizeIn": 200,
+            "imageWidthM": 4.06,
+            "distanceMinM": 23.3,
+            "distanceMaxM": 35.08,
+            "ratioMinComputed": 5.73892,
+            "ratioMaxComputed": 8.64039,
+            "ratioMinPublished": 5.75,
+            "ratioMaxPublished": 8.64,
+            "source_id": "SRC-018"
+          }
+        ]
       }
     }
   ],

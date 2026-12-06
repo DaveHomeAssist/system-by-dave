@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Equipment catalog expansion
+
+Throwline adds two Epson zoom lenses with three verified picture shapes each. The LED cabinet planner adds four ROE Carbon variants. The Lighting Console Spec Guide now links to searchable audio desk and video switcher specifications.
+
 ## December 6, 2026. AV field references
 
 Six Field Kit references cover HDR and chroma, gain structure, connector identification, wireless coordination, intercom and rigging terminology. The reference page includes six original connector diagrams and a US/UK scan and coordination exercise.

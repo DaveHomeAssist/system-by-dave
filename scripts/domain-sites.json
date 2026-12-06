@@ -117,7 +117,8 @@
         "rehearsal-capture/",
         "run-review/",
         "teleprompter/",
-        "console-guide/"
+        "console-guide/",
+        "console-guide/desks/"
       ],
       "redirects": [
         {

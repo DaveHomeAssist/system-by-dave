@@ -200,7 +200,7 @@ async function main() {
       if (catalogCount) break;
       await delay(100);
     }
-    if (catalogCount !== 6) throw new Error(`Expected six sourced cabinet profiles, found ${catalogCount}.`);
+    if (catalogCount !== 10) throw new Error(`Expected ten sourced cabinet profiles, found ${catalogCount}.`);
     const catalogVariants = await evaluate(`(() => {
       const select = document.getElementById('ledProfileSelect');
       return Array.from(select.querySelectorAll('option[value^="catalog:"]'), option => {
@@ -260,7 +260,7 @@ async function main() {
       restoredCatalog = await evaluate(`(() => ({ selected: document.getElementById('ledProfileSelect')?.value,
         count: document.querySelectorAll('#ledProfileSelect option[value^="catalog:"]').length,
         note: document.getElementById('ledProfileEvidence')?.textContent }))()`);
-      if (restoredCatalog.count === 6 && restoredCatalog.selected === 'catalog:absen-pl1-9-plus-v2-500x500') break;
+      if (restoredCatalog.count === 10 && restoredCatalog.selected === 'catalog:absen-pl1-9-plus-v2-500x500') break;
       await delay(100);
     }
     if (!restoredCatalog.note.includes('Specification V20240914')) {

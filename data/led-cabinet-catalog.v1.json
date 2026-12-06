@@ -73,6 +73,90 @@
       "evidenceNote": "Absen states ±15% power-consumption tolerance. Cabinet watts are calculated from the stated W/m² and cabinet area; an older manual has conflicting values.",
       "supportNote": "The specification lists a maximum rigging quantity, but hardware and project conditions are not established here. No stack limit is supplied.",
       "cabinet": { "pitchMm": 3.9, "widthMm": 500, "heightMm": 1000, "pixelsWide": 128, "pixelsHigh": 256, "weightKg": 13, "maxWatts": 400, "typicalWatts": 133.5 }
+    },
+    {
+      "id": "roe-carbon-cb3-mkii-600x1200",
+      "manufacturer": "ROE Visual",
+      "name": "Carbon CB3 MKII · 600 × 1200 mm",
+      "environment": "Outdoor IP65",
+      "sourceRevision": "CB MarkII product specifications checked December 6, 2026",
+      "sourceUrl": "https://www.roevisual.com/en/products/cb-mark2",
+      "powerEvidence": "Manufacturer maximum and average watts per panel",
+      "evidenceNote": "Values apply to the CB3 MKII row. Confirm the installed panel and corresponding power label.",
+      "supportNote": "Mounting requires the applicable ROE hardware, manual and project structural review.",
+      "cabinet": {
+        "pitchMm": 3.75,
+        "widthMm": 600,
+        "heightMm": 1200,
+        "pixelsWide": 160,
+        "pixelsHigh": 320,
+        "weightKg": 14.4,
+        "maxWatts": 600,
+        "typicalWatts": 300
+      }
+    },
+    {
+      "id": "roe-carbon-cb3-mkii-half-600x600",
+      "manufacturer": "ROE Visual",
+      "name": "Carbon CB3 MKII Half · 600 × 600 mm",
+      "environment": "Outdoor IP65",
+      "sourceRevision": "CB MarkII product specifications checked December 6, 2026",
+      "sourceUrl": "https://www.roevisual.com/en/products/cb-mark2",
+      "powerEvidence": "Manufacturer maximum and average watts per panel",
+      "evidenceNote": "Values apply to the CB3 MKII Half row. Confirm the installed panel and corresponding power label.",
+      "supportNote": "Mounting requires the applicable ROE hardware, manual and project structural review.",
+      "cabinet": {
+        "pitchMm": 3.75,
+        "widthMm": 600,
+        "heightMm": 600,
+        "pixelsWide": 160,
+        "pixelsHigh": 160,
+        "weightKg": 7.8,
+        "maxWatts": 290,
+        "typicalWatts": 145
+      }
+    },
+    {
+      "id": "roe-carbon-cb5-mkii-half-600x600",
+      "manufacturer": "ROE Visual",
+      "name": "Carbon CB5 MKII Half · 600 × 600 mm",
+      "environment": "Outdoor IP65",
+      "sourceRevision": "CB MarkII product specifications checked December 6, 2026",
+      "sourceUrl": "https://www.roevisual.com/en/products/cb-mark2",
+      "powerEvidence": "Manufacturer maximum and average watts per panel",
+      "evidenceNote": "Values apply to the CB5 MKII Half row. Confirm the installed panel and corresponding power label.",
+      "supportNote": "Mounting requires the applicable ROE hardware, manual and project structural review.",
+      "cabinet": {
+        "pitchMm": 5.77,
+        "widthMm": 600,
+        "heightMm": 600,
+        "pixelsWide": 104,
+        "pixelsHigh": 104,
+        "weightKg": 7.2,
+        "maxWatts": 250,
+        "typicalWatts": 125
+      }
+    },
+    {
+      "id": "roe-carbon-cb8-mkii-600x1200",
+      "manufacturer": "ROE Visual",
+      "name": "Carbon CB8 MKII · 600 × 1200 mm",
+      "environment": "Outdoor IP65",
+      "sourceRevision": "CB MarkII product specifications checked December 6, 2026",
+      "sourceUrl": "https://www.roevisual.com/en/products/cb-mark2",
+      "powerEvidence": "Manufacturer maximum and average watts per panel",
+      "evidenceNote": "Values apply to the CB8 MKII row. Confirm the installed panel and corresponding power label.",
+      "supportNote": "Mounting requires the applicable ROE hardware, manual and project structural review.",
+      "cabinet": {
+        "pitchMm": 8.33,
+        "widthMm": 600,
+        "heightMm": 1200,
+        "pixelsWide": 72,
+        "pixelsHigh": 144,
+        "weightKg": 11,
+        "maxWatts": 530,
+        "typicalWatts": 260
+      }
     }
   ]
 }

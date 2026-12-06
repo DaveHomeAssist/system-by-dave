@@ -12,18 +12,16 @@ never says what the values mean, and one of the two is not checked by any gate.
 
 | Array | Rows | What it is |
 | --- | --- | --- |
-| `manufacturers` | 4 | Manufacturer records |
+| `manufacturers` | 5 | Manufacturer records |
 | `projectors` | 4 | Audited canonical projector records, `PRJ-001`–`PRJ-004` |
-| `lenses` | 13 | Lens records |
-| `compatibility` | 13 | Which lens fits which projector |
-| `opticalProfiles` | 12 | Throw and shift behaviour for a projector and lens together |
+| `lenses` | 15 | Lens records |
+| `compatibility` | 15 | Which lens fits which projector |
+| `opticalProfiles` | 14 | Throw and shift behaviour for a projector and lens together |
 | `sources` | 18 | Cited documents |
 | `researchExceptions` | 9 | Known unresolved questions, recorded rather than hidden |
 | `projectorReferenceAppendix` | — | Raw evidence rows, **not** planning inputs |
 
-The pilot arrays are frozen: the verifier fails if their counts change, if an ID
-is missing or duplicated, or if a row differs from the frozen pilot. Any catalog
-edit has to be re-pinned deliberately.
+The original pilot rows retain their frozen digests. The December 6 expansion appends two Epson lens and compatibility records and two optical profiles. Separate digests pin the appended rows. The gate also checks each measured distance against its aspect-specific ratio. Both new profiles support 16:10, 16:9 and 4:3. The combined shift diagrams on page 24 of Epson’s specification remain manual checks for these pairs.
 
 ## `confidence`
 

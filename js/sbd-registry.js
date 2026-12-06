@@ -243,6 +243,8 @@
     './js/av-offline.js',
     './js/av-units.js',
     './js/av-length.mjs',
+    './console-guide/desks/',
+    './console-guide/desks/desks.mjs',
     './field-kit/references/',
     './field-kit/references/references.mjs',
     './field-kit/references/references.css',
@@ -399,6 +401,7 @@
   /* Guide pages are not tools: they stay out of the sitemap, the offline
      suite and the public tool count. Search and the Learn section link them. */
   var GUIDES=[
+    {id:'desk-specs',icon:'book',name:'Switcher and Audio Desk Specs',href:'console-guide/desks/',badge:'GUIDE',blurb:'Compare physical I/O and processing capacity for audio consoles and video switchers.',keywords:['switcher','audio','roland','atem','allen heath','yamaha','dm7','sq5','desk']},
     {id:'console-spec',icon:'book',name:'Console Spec Guide',href:'console-guide/',badge:'GUIDE',blurb:'~50 lighting desks, free',keywords:['console','spec','desk','lighting','guide']},
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
     {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
@@ -503,7 +506,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-field-references',
+    version:'v20261206-gear-specs',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

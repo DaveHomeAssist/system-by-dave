@@ -52,13 +52,19 @@ const PILOT_ARRAY_SHA256 = {
   compatibility: '97e740b4c48ea9913119256a7ea5268f2754ddf98c485daee540aaca604b4085',
   opticalProfiles: 'c8cbab5b81422d0a06a05db2d1af197e2e627fc4455e1ce7861e7a4eef602f83',
 };
+const PILOT_COUNTS = { projectors: 4, lenses: 13, compatibility: 13, opticalProfiles: 12 };
+const EXPANSION_SHA256 = {
+  lenses: 'a2841e3e6165e2a15dcdf5b98d41d2e175c004ef4cea6a256d57025b795c53d2',
+  compatibility: '152d4d9f8bc5ccc42372227c894fcab2d7538ffca35eb583b01ce9d19f15778b',
+  opticalProfiles: '09545e25155825c377bc784d6ddeee593caa8833be7ed34ee16488949a9a5488',
+};
 const MAKER_DOMAINS = {
   'MFR-001': ['panasonic.com'],
   'MFR-002': ['epson.com'],
   'MFR-003': ['sony.net', 'sony.com'],
   'MFR-004': ['barco.com'],
 };
-const CALCULATION_READY_PROFILE_IDS = ['OPT-001', 'OPT-002', 'OPT-003', 'OPT-004', 'OPT-005', 'OPT-006', 'OPT-009', 'OPT-010', 'OPT-011', 'OPT-012'];
+const CALCULATION_READY_PROFILE_IDS = ['OPT-001', 'OPT-002', 'OPT-003', 'OPT-004', 'OPT-005', 'OPT-006', 'OPT-009', 'OPT-010', 'OPT-011', 'OPT-012', 'OPT-013', 'OPT-014'];
 const CALCULATION_BLOCKED_PROFILE_IDS = ['OPT-007', 'OPT-008'];
 const APPENDIX_OVERLAP_PROJECTOR_IDS = ['PRJ-001', 'PRJ-002', 'PRJ-003', 'PRJ-004'];
 const APPENDIX_NEW_PROJECTOR_IDS = [
@@ -273,9 +279,9 @@ if (catalog) {
   const expectedCounts = {
     manufacturers: 5,
     projectors: 4,
-    lenses: 13,
-    compatibility: 13,
-    opticalProfiles: 12,
+    lenses: 15,
+    compatibility: 15,
+    opticalProfiles: 14,
     sources: 18,
     researchExceptions: 9,
   };
@@ -334,8 +340,13 @@ if (catalog) {
 
   Object.entries(PILOT_ARRAY_SHA256).forEach(([name, expectedSha256]) => {
     const rows = Array.isArray(catalog[name]) ? catalog[name] : [];
-    if (hashJson(rows) !== expectedSha256) fail(`Throwline pilot catalog ${name} changed from the frozen pilot array.`);
+    if (hashJson(rows.slice(0, PILOT_COUNTS[name])) !== expectedSha256) fail(`Throwline pilot catalog ${name} changed from the frozen pilot array.`);
   });
+
+  for (const [name, digest] of Object.entries(EXPANSION_SHA256)) {
+    const added = collectionRows[name].slice(PILOT_COUNTS[name]);
+    if (hashJson(added) !== digest) fail(`Throwline reviewed catalog expansion differs in ${name}.`);
+  }
 
   // confidence was a required field whose value nothing checked, so a typo shipped silently.
   Object.entries(CONFIDENCE_ROW_ID).forEach(([name, idField]) => {
