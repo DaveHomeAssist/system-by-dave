@@ -170,6 +170,8 @@ try {
   await broken.close();
   // The console shell registers the suite worker; AV Video then edits and reloads offline.
   const toolbox = await browser.newContext(); const hub = await toolbox.newPage();
+  // A returning visitor: a first /av/ visit seeds the Sample show plan into AV Video's store.
+  await toolbox.addInitScript(() => { try { localStorage.setItem('sbd.avSuite.intro.v1', 'dismissed'); } catch {} });
   await hub.goto(`${BASE}/av/`); await hub.evaluate(() => navigator.serviceWorker.ready);
   await hub.goto(url); await hub.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
   await hub.waitForFunction(() => navigator.serviceWorker.controller);
