@@ -1,5 +1,9 @@
 # Changelog
 
+## December 6, 2026. Video bandwidth fit
+
+- Compare active-picture bandwidth with HDMI TMDS, single-link SDI, ST 2110-20 and NDI transport profiles. Each result gives its assumptions and source. SDI results link to the cable reach table. The connector capability sheet covers HDMI, DisplayPort, USB-C and Thunderbolt ports, cables, and optional features. The console and bandwidth checker link directly to the existing frame-rate conversion demo in Daily edition 043.
+
 ## December 6, 2026. Projection brightness and 3D handoff
 
 - Quick Throw calculates projected fL and nits, source lumens for a brightness or measured-contrast target, and a manual-geometry link to Throwline. The operator summary includes the estimate. Older calculator field sets can still be imported and recalled.

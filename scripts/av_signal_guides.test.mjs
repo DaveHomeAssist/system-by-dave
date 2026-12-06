@@ -11,6 +11,15 @@ test('field references retain distinct diagnostic paths and published model/rate
   for (const viewport of [{ width: 320, height: 650 }, { width: 844, height: 390 }, { width: 1280, height: 800 }]) {
     const page = await browser.newPage({ viewport, javaScriptEnabled: false });
     await page.goto(site.base + '/field-kit/');
+    await page.getByRole('link', { name: 'Connector capability sheet', exact: true }).click();
+    const capabilities = page.locator('#connector-capabilities');
+    assert.equal(await capabilities.locator('summary').count(), 4);
+    const usb = capabilities.locator('summary').filter({ hasText: 'USB-C' });
+    await usb.focus();
+    await page.keyboard.press('Enter');
+    assert.ok(await capabilities.getByText(/USB 2.0 cable can be rated for 240 W/).isVisible());
+    await page.keyboard.press('Enter');
+    assert.equal(await usb.evaluate(el => el.parentElement.open), false);
     await page.getByRole('link', { name: 'HDMI extender check', exact: true }).click();
     const question = label => page.locator('#extender-check summary').filter({ hasText: label });
     await question('No picture on the direct connection').focus();

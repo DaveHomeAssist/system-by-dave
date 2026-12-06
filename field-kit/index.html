@@ -79,6 +79,11 @@
       .kit-reference caption { text-align: left; margin-block: .5rem; font-weight: 650; }
       .kit-reference th, .kit-reference td { padding: .4rem; text-align: left; border-bottom: 1px solid var(--av-line); }
       @media (max-width: 410px) { .kit-reference table { font-size: .88rem; } }
+      .bandwidth-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .75rem; }
+      .bandwidth-fields label { display: grid; gap: .25rem; font-weight: 650; }
+      .bandwidth-fields :is(select, input) { width: 100%; min-height: 44px; padding: .4rem; font: inherit; color: var(--av-text); background: var(--av-surface); border: 1px solid var(--av-line-strong); }
+      .bandwidth-results { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+      .bandwidth-results dd { margin: 0; font-variant-numeric: tabular-nums; }
     </style>
   </head>
   <body>
@@ -102,7 +107,7 @@
         <p class="kit-buy-note" id="kit-buy-note">Secure checkout by Stripe. Your download link appears right after payment.</p>
       </div>
 
-      <nav class="kit-reference-links" aria-label="Free signal references"><a href="#extender-check">HDMI extender check</a><a href="#sdi-reach">SDI cable reach</a></nav>
+      <nav class="kit-reference-links" aria-label="Free signal references"><a href="#bandwidth-fit">Video bandwidth fit</a><a href="#connector-capabilities">Connector capability sheet</a><a href="#extender-check">HDMI extender check</a><a href="#sdi-reach">SDI cable reach</a></nav>
       <ul class="kit-grid" aria-label="What's in the kit">
         <li><img src="img/troubleshooting-card-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the tearing troubleshooting card: the symptom table and the first checks" /><h2>Tearing troubleshooting card</h2><p>The checks in order, from "is it the source or the display?" to frame rate, vsync/frame lock and reference. One printable page, one phone-sized version.</p></li>
         <li id="edid-hdcp-tree"><img src="img/edid-hdcp-tree-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the EDID/HDCP decision tree: the opening yes/no questions" /><h2>EDID/HDCP decision tree</h2><p>No picture, wrong resolution, or a black screen that flickers back: a yes/no path through the handshake, with what to swap or reset at each branch.</p></li>
@@ -155,6 +160,56 @@
         </details>
         <p>Manufacturer guidance comes from <a href="https://support.atlona.com/hc/en-us/articles/360023869994-KB01591-Troubleshooting-HDBaseT-Extenders">Atlona extender diagnostics</a> and <a href="https://support.atlona.com/hc/en-us/articles/360017079173-KB01554-No-4K-Video-with-UHD-EX-HDBaseT-Extenders">UHD-EX format limits and EDID</a>.</p>
       </section>
+      <section id="bandwidth-fit" class="kit-reference" aria-labelledby="bandwidth-title">
+        <h2 id="bandwidth-title">Video bandwidth fit</h2>
+        <p>Compare one progressive video signal with the narrowest link in its path. Use the clock rate shown by the source. These presets use whole frame rates. <a href="https://systembydave.com/demos/engineering-daily/#view=reader&amp;edition=43&amp;section=fact&amp;month=2026-11">See 59.94 and 60 fps conversion frame by frame</a>.</p>
+        <div id="bw-interactive" hidden>
+          <div class="bandwidth-fields">
+            <label>Picture timing<select id="bw-timing"><option value="hd60">1920 × 1080p60</option><option value="uhd30">3840 × 2160p30</option><option value="uhd60">3840 × 2160p60</option></select></label>
+            <label>Color sampling<select id="bw-chroma"><option value="444">4:4:4</option><option value="422">4:2:2</option><option value="420">4:2:0</option></select></label>
+            <label>Bits per component<select id="bw-depth"><option>8</option><option>10</option></select></label>
+            <label>Available transport<select id="bw-link">
+              <optgroup label="HDMI TMDS"><option value="tmds10">10.2 Gb/s TMDS</option><option value="tmds18">18 Gb/s TMDS</option></optgroup>
+              <optgroup label="Single-link SDI"><option value="sdi3">Up to 3G-SDI</option><option value="sdi6">Up to 6G-SDI</option><option value="sdi12">Up to 12G-SDI</option></optgroup>
+              <optgroup label="ST 2110-20 video"><option value="ip1">1 GbE</option><option value="ip10">10 GbE</option><option value="ip25">25 GbE</option></optgroup>
+              <optgroup label="NDI on 1 GbE"><option value="ndiUnknown">NDI format unknown</option><option value="ndiHigh">NDI High Bandwidth</option><option value="ndiHx3">NDI HX3, HEVC</option></optgroup>
+            </select></label>
+            <label id="bw-peak-label" hidden>Measured peak on wire (Mb/s)<input id="bw-peak" type="number" min="0" step="any" inputmode="decimal"></label>
+          </div>
+          <div role="status">
+            <h3 id="bw-status"></h3>
+            <dl class="bandwidth-results"><dt>Active picture</dt><dd id="bw-active"></dd><dt>On wire</dt><dd id="bw-wire"></dd><dt>Link capacity</dt><dd id="bw-capacity"></dd></dl>
+            <p id="bw-notes"></p>
+          </div>
+          <p><a id="bw-source"></a></p>
+          <p id="bw-reach" hidden><a href="#sdi-reach">Check the Belden cable reach for this SDI rate</a>.</p>
+        </div>
+        <p><a href="#connector-capabilities">Check the port, cable and adapter capabilities</a>.</p>
+        <details><summary>Worked example and formula</summary>
+          <p>1920 × 1080 × 60 frames/s × 3 samples/pixel × 8 bits = 2,985.984 Mb/s of active 4:4:4 picture. At 148.5 MHz the three TMDS channels transmit 4,455 Mb/s including timing and encoding. That fits a 10.2 Gb/s path. Verify the actual mode on both devices.</p>
+          <p>For active samples use 3 components per pixel for 4:4:4, 2 for 4:2:2 and 1.5 for 4:2:0. Link rates use decimal bits per second. <a href="https://www.rfc-editor.org/rfc/rfc4175.html">RFC 4175 sampling and packing</a> · <a href="https://www.hdmi.org/spec/premiumcable">HDMI cable certification</a>.</p>
+        </details>
+      </section>
+      <section id="connector-capabilities" class="kit-reference" aria-labelledby="connector-title">
+        <h2 id="connector-title">Connector capability sheet</h2>
+        <p>Read the exact output and input model, including the port number. For a dock or adapter, record its input mode and output limit. Then check the cable marking against the signal you intend to send.</p>
+        <details><summary>HDMI</summary>
+          <p><strong>Port and mode.</strong> Check the source, switcher and sink for the intended timing, color sampling and depth. Record TMDS or FRL. Check eARC on the designated ports when running return audio.</p>
+          <p><strong>Cable.</strong> Premium High Speed certification covers 18 Gb/s. Ultra High Speed certification covers up to 48 Gb/s. The cable rating alone tells you nothing about a sink’s supported input modes. <a href="https://www.hdmi.org/spec/premiumcable">Premium High Speed</a> · <a href="https://www.hdmi.org/spec2sub/ultrahdmicables">Ultra High Speed</a>.</p>
+        </details>
+        <details><summary>DisplayPort</summary>
+          <p><strong>Port and mode.</strong> Check the common link rate and lane count. If the desired timing depends on Display Stream Compression, confirm DSC on both devices and any adapter. For a DisplayPort-to-HDMI conversion, check the converter’s direction and output format.</p>
+          <p><strong>Cable.</strong> A VESA DP80 cable supports four UHBR20 lanes, up to 80 Gb/s raw. Actual payload depends on link coding and the negotiated mode. <a href="https://www.displayport.org/faq/">VESA DisplayPort FAQ</a> · <a href="https://www.displayport.org/product-category/dp80-certified-cables/">Certified DP80 cables</a>.</p>
+        </details>
+        <details><summary>USB-C</summary>
+          <p><strong>Port and mode.</strong> Look up DisplayPort Alt Mode or documented display tunneling on the host and dock. Check whether simultaneous USB data changes the available display lanes. Confirm the dock’s display output independently.</p>
+          <p><strong>Cable.</strong> Data rate and power rating are separate markings. A USB 2.0 cable can be rated for 240 W. A charging display with a black screen still needs a verified video-capable port, cable and mode. <a href="https://www.displayport.org/displayport-over-usb-c/">VESA DisplayPort over USB-C</a> · <a href="https://usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_jan26_final.pdf">USB-IF cable markings</a>.</p>
+        </details>
+        <details><summary>Thunderbolt</summary>
+          <p><strong>Port and mode.</strong> Identify the generation at the host, cable and dock. Thunderbolt 4 specifies 40 Gb/s. Thunderbolt 5 supports 80 Gb/s bidirectionally and up to 120 Gb/s in one direction with Bandwidth Boost. Check the host’s display-count limits and the dock’s supported timings.</p>
+          <p><strong>Cable.</strong> Check the Thunderbolt certification and generation for the actual cable length. Test the intended displays while any high-bandwidth storage or capture devices are active. <a href="https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html">Intel Thunderbolt generation comparison</a>.</p>
+        </details>
+      </section>
       <section id="sdi-reach" class="kit-reference" aria-labelledby="sdi-title">
         <h2 id="sdi-title">SDI cable reach</h2>
         <p>Read the part number on the jacket and the signal format at the source. These are Belden’s single-coax recommendations for three cable models. Distances in each cell are metres and feet.</p>
@@ -186,5 +241,6 @@
     <script src="../js/sbd-launch-config.js"></script>
     <script src="../js/sbd-checkout.js"></script>
     <script src="field-kit.js"></script>
+    <script type="module" src="bandwidth.mjs"></script>
   </body>
 </html>

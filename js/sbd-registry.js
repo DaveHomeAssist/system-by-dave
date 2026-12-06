@@ -380,7 +380,10 @@
   var GUIDES=[
     {id:'console-spec',icon:'book',name:'Console Spec Guide',href:'console-guide/',badge:'GUIDE',blurb:'~50 lighting desks, free',keywords:['console','spec','desk','lighting','guide']},
     {id:'frame-sync',icon:'sync',name:'Frame-sync demo',href:'https://systembydave.com/demos/frame-sync.html',external:true,blurb:'Genlock, sync and EDID',keywords:['sync','genlock','edid','hdcp','frame','signal']},
+    {id:'frame-cadence',icon:'sync',name:'Frame-Rate Conversion Demo',href:'https://systembydave.com/demos/engineering-daily/#view=reader&edition=43&section=fact&month=2026-11',external:true,blurb:'Step through the repeated or skipped picture at 59.94 and 60 fps.',keywords:['cadence','conversion','59.94','60','frame rate','dropped frame']},
     {id:'fault-finding',icon:'search',name:'Fault-finding game',href:'https://systembydave.com/demos/fault-finding.html',external:true,blurb:'Swap to isolate a fault',keywords:['fault','troubleshoot','swap','signal']},
+    {id:'connector-capabilities',icon:'book',name:'Connector Capability Sheet',href:'field-kit/#connector-capabilities',badge:'GUIDE',blurb:'Check the port, cable, adapter and negotiated video mode.',keywords:['hdmi','displayport','usb-c','thunderbolt','cable','adapter']},
+    {id:'bandwidth-fit',icon:'signal',name:'Video Bandwidth Fit',href:'field-kit/#bandwidth-fit',badge:'CALC',blurb:'Compare picture data and wire rate with the available link.',keywords:['transport','hdmi','sdi','ethernet','ndi','2110','bandwidth']},
     {id:'extender-check',icon:'signal',name:'HDMI Extender Check',href:'field-kit/#extender-check',badge:'GUIDE',blurb:'Trace a missing picture from source to display.',keywords:['hdbaset','hdmi','loop-out','edid','extender']},
     {id:'sdi-reach',icon:'book',name:'SDI Cable Reach',href:'field-kit/#sdi-reach',badge:'GUIDE',blurb:'Manufacturer distances by cable and SDI rate.',keywords:['sdi','coax','bnc','belden','distance','bandwidth']},
     {id:'field-kit',icon:'signal',name:'Sync & Signal Field Kit',href:'field-kit/',badge:'$12',blurb:'The sync and signal reference',keywords:['edid','hdcp','sync','genlock','field kit','signal']}
@@ -454,7 +457,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-quick-brightness',
+    version:'v20261206-video-bandwidth',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
