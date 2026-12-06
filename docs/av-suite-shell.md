@@ -385,3 +385,7 @@ Dave asked for three things after using the console on a show plan.
   panels show at 1024 by 580.
 
 Panel types, views, layouts and saved documents are unchanged.
+
+## Fictional show templates
+
+The homepage link `/av/?app=show-ops&start=gig` and Menu > Project > Pick your gig type open the Show Ops Project panel. Its five templates produce ordinary Show Ops v1 documents. Browsing and downloading leave the current show in place. Review sample for import uses the file import preview and its concurrent-edit guard. Replace current show loads the sample into working edits, and Save persists it. Starter links resolve from the AV registry and open separately so the operator retains their workspace.

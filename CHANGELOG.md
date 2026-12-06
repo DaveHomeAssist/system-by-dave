@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. Fictional show files by gig type
+
+- The homepage and the console Project menu open the Show Ops template picker. Each of five gigs includes rooms, crew, tasks and three starter tools. Download a JSON file or review it using the existing Show Ops import confirmation. Save remains explicit.
+- The console offline generation is `v20261206-gig-templates`.
+
 ## December 6, 2026. Public Rehearsal Capture appearance and saved settings
 
 - The AV by Dave viewer uses neutral theme controls and carries the earlier photo layout and review theme forward. Saved cue notes retain their session keys. A browser regression uses two fictional runs with an overlapping cue ID.
