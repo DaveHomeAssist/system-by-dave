@@ -2,6 +2,40 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 
+// Render unpublished candidate records in an intercepted browser response only.
+async function checkEditorialTracks(browser,url){
+ const {applyEditorialTracks}=require('./engineering_daily_polish.cjs');
+ const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+ try{
+  const response=await context.request.get(url);
+  assert.ok(response.ok(),'Daily archive is unavailable');
+  const original=await response.text();
+  const data=/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/;
+  const records=JSON.parse(original.match(data)[1]);
+  assert.equal(applyEditorialTracks(original,records),original,'published categories must already be registered');
+  const lastId=Math.max(...records.map(r=>r.id));
+  const samples=['Audio','Lighting','Network','Power'].map((track,i)=>({
+   ...records[0],id:lastId+i+1,current:false,track,trackShort:track,title:'Unpublished track check '+track
+  }));
+  const candidate=[...records,...samples];
+  const html=applyEditorialTracks(original.replace(data,()=>'<script id="archive-data" type="application/json">'+JSON.stringify(candidate)+'</script>'),candidate);
+  assert.equal(applyEditorialTracks(html,candidate),html);
+  assert.throws(()=>applyEditorialTracks(original,[{id:lastId+1,track:'Unregistered test track'}]),/unregistered track/);
+  await context.route(url,route=>route.fulfill({contentType:'text/html',body:html}));
+  const page=await context.newPage();
+  for(const sample of samples){
+   await page.goto(url+'#view=reader&edition='+sample.id+'&section=fact');
+   await page.waitForFunction(title=>document.querySelector('#title')?.textContent===title,sample.title);
+   assert.equal(await page.locator('#trackLabel').innerText(),sample.track);
+   assert.match(decodeURIComponent(await page.locator('#selectedStory').getAttribute('href')),new RegExp('Edition '+String(sample.id).padStart(3,'0')+'\\.png$'));
+   await page.locator('#calendarButton').click();
+   await page.locator('.railChip').filter({hasText:new RegExp('^'+sample.track+'$')}).click();
+   assert.equal(await page.locator('#category').inputValue(),sample.track);
+   assert.ok(await page.locator('.entry[data-edition="'+sample.id+'"]').count());
+  }
+ }finally{await context.close();}
+}
+
 async function checkFrameCadence(browser, url, errors) {
  for (const [width,height] of [[1440,900],[680,900],[375,812],[320,256]]) {
   const reducedMotion = width === 1440 ? 'no-preference' : 'reduce';
@@ -234,6 +268,7 @@ async function checkQuadSdi(browser,url,errors) {
  }
  await checkQuadSdi(browser,process.env.SDI_BLOG_URL||url,errors);
  await checkFrameCadence(browser,process.env.SDI_BLOG_URL||url,errors);
+ await checkEditorialTracks(browser,process.env.SDI_BLOG_URL||url);
  assert.deepEqual(errors,[]);const report={url,browser:browser.version(),views,errors};console.log(JSON.stringify(report));
  if(process.env.EVIDENCE_DIR)require('node:fs').writeFileSync(process.env.EVIDENCE_DIR+'/public-results.json',JSON.stringify(report,null,2));
  await browser.close();

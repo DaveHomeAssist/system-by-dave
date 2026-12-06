@@ -158,6 +158,24 @@ function applyGlossary(html){
  if(!html.includes(assets))html=html.replace('</head>',assets+'\n</head>');
  return html;
 }
+// The standalone reader validates editions against its track list before rendering them.
+function applyEditorialTracks(html,records){
+ const declaration=/^([ \t]*const tracks\s*=\s*)(\[[\s\S]*?\])(;\s*const trackNames\s*=\s*)(\[[\s\S]*?\]);/m;
+ const match=declaration.exec(html);
+ if(!match)throw Error('Cannot verify the Daily reader track declarations.');
+ const tracks=JSON.parse(match[2]),labels=JSON.parse(match[4]);
+ if(tracks.length!==labels.length||new Set(tracks).size!==tracks.length)throw Error('Daily reader tracks and labels disagree.');
+ const approved=['Audio','Lighting','Network','Power'];
+ const added=approved.filter(track=>!tracks.includes(track)&&records.some(record=>record.track===track));
+ const accepted=new Set([...tracks,...added]);
+ for(const record of records){
+  if(!accepted.has(record.track))throw Error('Edition '+record.id+' has an unregistered track: '+JSON.stringify(record.track));
+ }
+ if(!added.length)return html;
+ // Preserve original authoring literals, including escapes in existing category labels.
+ const append=(arrayText,names)=>arrayText.slice(0,-1)+(JSON.parse(arrayText).length?',':'')+names.map(name=>JSON.stringify(name)).join(',')+']';
+ return html.replace(declaration,()=>match[1]+append(match[2],added)+match[3]+append(match[4],added)+';');
+}
 function applyPolish(html,root=path.resolve(__dirname,'..')){
  const gsapSrc=fs.readFileSync(path.join(root,'js/vendor/gsap.min.js'),'utf8').replace(/<\/script/gi,'<\\/script');
  html=block(html,'/* daily-polish */','/* end-daily-polish */',CSS,h=>h.replace(/<\/style>(?![\s\S]*<\/style>[\s\S]*<body)/,CSS+'\n</style>'));
@@ -169,5 +187,5 @@ function applyPolish(html,root=path.resolve(__dirname,'..')){
  html=block(html,'<script id="daily-polish">','/* end-daily-polish-js */</script>',js,h=>h.replace(/<\/body>(?![\s\S]*<\/body>)/,js+'\n</body>'));
  return applyGlossary(html);
 }
-module.exports={applyPolish,applyGlossary};
+module.exports={applyPolish,applyGlossary,applyEditorialTracks};
 if(require.main===module){const f=process.argv[2];fs.writeFileSync(f,applyPolish(fs.readFileSync(f,'utf8')));}

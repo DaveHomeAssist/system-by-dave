@@ -51,20 +51,24 @@ const calendarTitleCss=`/* calendar-title-clamp */
 if(html.includes('/* calendar-title-clamp */'))html=html.replace(/\/\* calendar-title-clamp \*\/[\s\S]*?\/\* end-calendar-title-clamp \*\//,calendarTitleCss);
 else html=html.replace('noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}\n</style>','noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var(--ink);padding:24px}\n'+calendarTitleCss+'\n</style>');
 html=html.replace('const paged=grid.clientWidth<314||available<weeks*44;','const paged=grid.clientWidth<480||available<weeks*44;');
-html=require('./engineering_daily_polish.cjs').applyPolish(html);
+const {applyPolish,applyEditorialTracks}=require('./engineering_daily_polish.cjs');
+html=applyPolish(applyEditorialTracks(html,records));
 html=html.split('\n').map(line=>line.replace(/[ \t]+$/,'').replace(/^ +(?=\t)/,'')).join('\n');
 if(html.includes('/'+'Users/'))throw Error('Private local path in export');
-fs.mkdirSync(path.join(root,'Story Cards'),{recursive:true});
-const files=[];
+const files=[],preparedCards=[];
 for(const record of records){
  if(!record.illustration?.body||!record.illustration?.caption)throw Error('Missing diagram '+record.id);
  for(const ext of ['svg','png']){
   const name='Edition '+String(record.id).padStart(3,'0')+'.'+ext;
   const bytes=fs.readFileSync(path.join(path.dirname(input),'Story Cards',name));
   if(ext==='png'&&(!bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||bytes.readUInt32BE(16)!==1080||bytes.readUInt32BE(20)!==1920))throw Error('Invalid PNG '+name);
-  fs.writeFileSync(path.join(root,'Story Cards',name),bytes);files.push({name,id:record.id,date:record.date,title:record.title,sha256:sha(bytes)});
+  preparedCards.push({name,bytes});
+  files.push({name,id:record.id,date:record.date,title:record.title,sha256:sha(bytes)});
  }
 }
+// An incomplete candidate must leave the existing archive, cards and receipt together.
+fs.mkdirSync(path.join(root,'Story Cards'),{recursive:true});
+for(const {name,bytes} of preparedCards)fs.writeFileSync(path.join(root,'Story Cards',name),bytes);
 fs.writeFileSync(path.join(root,'index.html'),html);
 fs.writeFileSync(path.join(root,'release.json'),JSON.stringify({schema:1,sourceSha256:sha(source),publicSha256:sha(html),editions:records.length,files},null,2)+'\n');
 console.log(JSON.stringify({editions:records.length,files:files.length,publicSha256:sha(html)}));
