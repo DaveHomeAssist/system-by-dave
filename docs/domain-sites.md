@@ -1,13 +1,14 @@
 # Domain sites
 
-This repository configures three sets of pages on their own domains as well as on
+This repository configures four sets of pages on their own domains as well as on
 systembydave.com. The source stays here and passes the same release gates; the
 Pages workflow stages each set as its own site and pushes it to that domain's
 GitHub Pages repository.
 
 | Site id | Domain | Repository | Pages | Cutover |
 | --- | --- | --- | --- | --- |
-| `housevideo` | housevideo.app | `DaveHomeAssist/housevideo` | `/fmp/` and its routes, the `/fmp-index/` redirect, `/switcher/` and its routes, `/shader/`, `/ursa-broadcast-g2/`, `/backfocus/`, `/camera-sim/` | 2026-09-18 |
+| `housevideo` | housevideo.app | `DaveHomeAssist/housevideo` | House Video front door at `/` (from `housevideo-home/`), the `/walk/` redirect, and noindex moved-page stubs for every former FMP route | 2026-09-18; front door pending the FMP split |
+| `housevideo-fmp` | fmp.housevideo.app | `DaveHomeAssist/housevideo-fmp` | `/fmp/` and its routes, the `/fmp-index/` redirect, `/switcher/` and its routes, `/shader/`, `/ursa-broadcast-g2/`, `/backfocus/`, `/camera-sim/` | Pending (branch `matrix/housevideo-front-door`) |
 | `housevideo-walk` | walk.housevideo.app | `DaveHomeAssist/housevideo-walk` | `/fmpwalk/` and the `/fmp-walk/` redirect | 2026-09-20; authenticated walk acceptance pending |
 | `avbydave` | avbydave.com | `DaveHomeAssist/avbydave` | Home page at `/` (from `av-home/`), AV by Dave console at `/av/`, `/av-suite-landing.html` redirect for the retired previous landing, `av-suite.html`, every registry tool and offline page (including `plotforge.html`), `av-workbook.html`, `av-tool-suite/`, and the noindex `/teleprompter/` reader | 2026-09-18 |
 
@@ -390,3 +391,35 @@ generated assets into `pixelforge/assets/` and update the asset references and
 offline asset list in `js/sbd-registry.js` must match the active bundle. Keep the
 prior hashed files available for browsers that opened the previous page.
 Preserve the public shell, route aliases and origin-scoped project storage.
+
+## The FMP split and the House Video front door
+
+FMP Video Operations, its reference pages and the camera simulator move from
+housevideo.app to `fmp.housevideo.app`, keeping their paths (`/fmp/`, `/switcher/`,
+`/shader/`, `/ursa-broadcast-g2/`, `/backfocus/`, `/camera-sim/`, `/fmp-index/`).
+housevideo.app becomes the House Video front door, served from
+`housevideo-home/index.html` at `/`.
+
+- Every HTML page under a moved route keeps a noindex stub on housevideo.app: a
+  canonical to the new address, a meta refresh, and a script that keeps the query
+  and hash and offers to transfer saved data (storage is per origin).
+- A path with no stub reaches the housevideo.app 404 page, whose script forwards
+  `/fmp/*`, `/switcher/*`, `/shader/*` and the other moved routes to the same path
+  on fmp.housevideo.app.
+- `/shader/practice-worker.js` on housevideo.app is a retiring worker: it deletes its
+  `sbd-shader-practice-` caches and unregisters, so an installed copy stops serving
+  the old pages.
+- `/walk/` redirects to `https://walk.housevideo.app/fmpwalk/`.
+- The managed `fmp/` and `fmpwalk/` exports still name `https://housevideo.app/<route>/`
+  for moved pages. Staging rewrites those links to the new origin (outside inline
+  `<script>`/`<style>` blocks, whose CSP hashes are pinned), and the release gates
+  compare against `publishedText()`. The fmp-suite exporter should adopt the new
+  addresses so the rewrite becomes a no-op.
+
+The deploy workflow publishes fmp.housevideo.app first (gated by
+`HOUSEVIDEO_FMP_DEPLOY_KEY` and `HOUSEVIDEO_FMP_AUTH_VERIFIED`), checks it is live,
+and only then publishes the housevideo.app front door and stubs. Before merging:
+create the Pages repository and deploy key, enable Pages with the custom domain,
+add the `fmp` CNAME to `davehomeassist.github.io.`, wait for the certificate and
+enforce HTTPS, and add `https://fmp.housevideo.app` to the FMP Google OAuth
+client's JavaScript origins and the walk Notion backend's `FMP_ALLOWED_ORIGINS`.

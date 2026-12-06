@@ -21,7 +21,7 @@ describe("exercise links", () => {
 });
 
 describe("suite links", () => {
-  it("are root paths on housevideo.app", () => {
+  it("are root paths on fmp.housevideo.app", () => {
     for (const path of Object.values(SUITE_LINKS)) expect(path.startsWith("/")).toBe(true);
   });
 });

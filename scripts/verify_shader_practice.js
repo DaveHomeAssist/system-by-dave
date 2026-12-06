@@ -32,7 +32,7 @@ const canonical = `${originFor(route)}/${route}`;
 const scripts = { 'shader/practice-theme.js': themeBoot, 'shader/shading-practice-state.js': engine, 'shader/practice-render.js': renderer, 'shader/fmp-training.js': training, 'shader/practice-app.js': app };
 
 // Identity, statements, and navigation.
-requireMatch(page, /<link rel="canonical" href="https:\/\/housevideo\.app\/shader\/practice\.html">/, 'Shader Practice must declare the housevideo canonical route.');
+requireMatch(page, /<link rel="canonical" href="https:\/\/fmp\.housevideo\.app\/shader\/practice\.html">/, 'Shader Practice must declare the housevideo canonical route.');
 requireMatch(page, /SIMULATION FOR PRACTICE/, 'Shader Practice must identify itself as a simulation.');
 requireMatch(page, /Generated practice signal · not a measurement/, 'Shader Practice must disclaim measurement claims beside the scopes.');
 requireMatch(page, /Nothing here reads or controls real equipment\./, 'Shader Practice must state that nothing reads or controls real equipment.');
@@ -141,7 +141,7 @@ requireMatch(worker, /SBD_OFFLINE_VERSION/, 'Shader Practice worker must report 
 requireMatch(reference, /href="practice\.html">Practice<\/a>/, 'The Shader reference navigation must expose Practice.');
 requireMatch(reference, /href="practice\.html">Open camera shading practice →<\/a>/, 'The Shader matching section must expose the practice exercise.');
 requireMatch(redirect, /noindex,follow/, 'The legacy Throwline practice route must be a noindex compatibility page.');
-requireMatch(redirect, /https:\/\/housevideo\.app\/shader\/practice\.html/, 'The legacy Throwline practice route must point to Shader Practice.');
+requireMatch(redirect, /https:\/\/fmp\.housevideo\.app\/shader\/practice\.html/, 'The legacy Throwline practice route must point to Shader Practice.');
 if (/scopePracticeLink|nav-practice|Scope Practice|camera shading practice/i.test(throwline)) fail('Throwline UI still promotes camera shading practice.');
 if (/ProjectorThrow\/practice|throwline-practice-state|throwline\.practice\.theme|shader\//.test(registry)) fail('The AV registry must not own Shader Practice assets or storage.');
 // Legacy import support is the only permitted mention: the old schema, the old

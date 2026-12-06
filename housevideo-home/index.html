@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>House Video | Bring your venue into the system</title>
+<meta name="description" content="House Video is a venue-by-venue operations ecosystem for house video crews. Talk to Dave about onboarding your venue.">
+<!-- Source path is noindex; scripts/stage_domain_sites.mjs publishes it at https://housevideo.app/ as index,follow. -->
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://housevideo.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House Video">
+<meta property="og:title" content="House Video | Bring your venue into the system">
+<meta property="og:description" content="House Video is a venue-by-venue operations ecosystem for house video crews. Talk to Dave about onboarding your venue.">
+<meta property="og:url" content="https://housevideo.app/">
+<meta property="og:image" content="https://housevideo.app/housevideo-home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="House Video | Bring your venue into the system">
+<meta name="twitter:description" content="House Video is a venue-by-venue operations ecosystem for house video crews. Talk to Dave about onboarding your venue.">
+<meta name="twitter:image" content="https://housevideo.app/housevideo-home/og.png">
+<meta name="theme-color" content="#eee8df">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/fonts.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:#eee8df;--surface:#fffcf7;--surface2:#f7f2ea;--line:#d6cabc;--text:#211d1a;--text2:#4e463f;--muted:#62594f;
+  --accent:#9e432b;--accent-strong:#7d3322;--on-accent:#fffaf4;--focus:#2f658d;--grid:rgba(77,57,39,.055);
+  --serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;}
+@media (prefers-color-scheme:dark){:root{--bg:#15110e;--surface:#1e1914;--surface2:#262019;--line:#3c3329;--text:#f1e9df;--text2:#cfc3b5;--muted:#b3a698;--accent:#e08a69;--accent-strong:#f0a37f;--on-accent:#1a0f0a;--focus:#8dc3ea;--grid:rgba(255,235,210,.04)}}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:var(--accent-strong)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:12px;top:12px;background:var(--text);color:var(--bg);padding:10px 16px;font:600 12px var(--mono);transform:translateY(-200%);z-index:20}
+.skip:focus{transform:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(6px)}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font:400 22px var(--serif);color:var(--text);text-decoration:none;margin-right:auto}
+.brand b{color:var(--accent);font-weight:400}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:var(--text2);text-decoration:none;font-size:14px;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--accent-strong);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-strong)}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--surface2)}
+.kicker{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.01em;margin:14px 0 20px}
+h1 i{color:var(--accent);font-style:normal}
+h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px}
+h3{font-size:22px;margin-bottom:8px}
+.hero{padding:72px 24px 56px}
+.hero p.lede{font-size:clamp(17px,2vw,20px);color:var(--text2);max-width:46rem}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .fine{font:500 12px var(--mono);color:var(--muted);margin-top:16px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section p.intro{color:var(--text2);max-width:44rem;margin-bottom:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 16px 50px -34px rgba(57,41,29,.5)}
+.card p{color:var(--text2);font-size:15px}
+.card .tag{font:600 11px var(--mono);letter-spacing:.1em;color:var(--accent);margin-bottom:10px;display:block}
+ol.steps{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+ol.steps li::before{content:"0" counter(s);font:600 12px var(--mono);color:var(--accent);display:block;margin-bottom:10px;letter-spacing:.1em}
+ol.steps p{color:var(--text2);font-size:15px}
+ul.get{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+ul.get li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 48px;position:relative;font-size:15px;color:var(--text2)}
+ul.get li::before{content:"✓";position:absolute;left:18px;top:14px;color:var(--accent);font-weight:700}
+ul.get strong{color:var(--text);display:block}
+.venue{display:flex;flex-direction:column;gap:12px}
+.venue .host{font:600 13px var(--mono);color:var(--accent-strong)}
+.venue .links{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+.venue.you{border-style:dashed;background:transparent}
+.ph{font:500 .86em var(--mono);background:var(--surface2);border:1px dashed var(--accent);border-radius:6px;padding:1px 7px;color:var(--accent-strong);white-space:normal}
+.cta{background:var(--surface);border:1px solid var(--accent);border-radius:18px;padding:40px;text-align:center;box-shadow:0 28px 80px -50px rgba(57,41,29,.6)}
+.cta p{color:var(--text2);max-width:36rem;margin:0 auto 22px}
+.cta .mail{display:block;margin-top:14px;font:500 14px var(--mono)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:640px){.wrap{padding:0 18px}.hero{padding:44px 18px 36px}section{padding:40px 0}.cta{padding:28px 20px}nav.main{display:none}.btn{justify-content:center}header.top .btn{padding:8px 14px;width:auto}.hero .actions .btn,.venue .links .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to page content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">House Video<b>.</b></a>
+    <nav class="main" aria-label="Primary">
+      <a href="#what">What it is</a>
+      <a href="#get">What a venue gets</a>
+      <a href="#onboarding">How onboarding works</a>
+      <a href="#venues">Venues</a>
+    </nav>
+    <a class="btn primary" href="mailto:avbydave@gmail.com?subject=House%20Video%20venue%20onboarding">Talk to Dave</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="wrap hero">
+  <span class="kicker">House Video · for venues</span>
+  <h1>Bring your venue into the <i>House Video</i> system.</h1>
+  <p class="lede">House Video is a venue-by-venue operations ecosystem for house video crews: the house systems documented, camera workflows by position, a preshow walk, and equipment references. Every venue gets its own home, on its own address.</p>
+  <div class="actions">
+    <a class="btn primary" href="mailto:avbydave@gmail.com?subject=House%20Video%20venue%20onboarding">Email Dave about your venue →</a>
+    <a class="btn ghost" href="#venues">See venues already live</a>
+  </div>
+  <p class="fine">Hero copy is a draft built from what the live venue sites do today. <span class="ph">[Dave to approve headline and promise]</span></p>
+</div>
+
+<section id="what" aria-labelledby="what-h">
+  <div class="wrap">
+    <span class="kicker">What it is</span>
+    <h2 id="what-h">One system, one home per venue.</h2>
+    <p class="intro">Each venue site is built from the same parts, shaped to that room. These are the parts that exist today across the live venue sites.</p>
+    <div class="grid">
+      <article class="card"><span class="tag">01 · KNOW THE HOUSE</span><h3>House reference</h3><p>Displays, rack, sources and site plan for the room, kept in one place the whole crew can open.</p></article>
+      <article class="card"><span class="tag">02 · RUN THE SHOW</span><h3>Operator workflows</h3><p>Camera workflows by position: build, prove signal and comms, show-ready gate, find a fault, strike.</p></article>
+      <article class="card"><span class="tag">03 · WALK BEFORE DOORS</span><h3>Preshow walk</h3><p>Check the displays, capture faults, and export a reviewed report. Works offline; nothing sends automatically.</p></article>
+      <article class="card"><span class="tag">04 · KNOW THE GEAR</span><h3>Equipment references</h3><p>Guides and 3D models for the cameras, switcher and controllers in the house.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <span class="kicker">What a venue gets</span>
+    <h2 id="get-h">A site your crew can actually use.</h2>
+    <p class="intro">Proposed scope, to be confirmed. <span class="ph">[Dave to confirm what is included for a new venue]</span></p>
+    <ul class="get">
+      <li><strong>Its own address</strong>venue.housevideo.app, separate from every other venue.</li>
+      <li><strong>The house, documented</strong>Your displays, rack and sources, written up from your systems. <span class="ph">[scope / who gathers the info: TBD]</span></li>
+      <li><strong>Position workflows</strong>Operator workflows fitted to your camera positions. <span class="ph">[number of positions: TBD]</span></li>
+      <li><strong>Preshow walk</strong>An offline-capable walk of your venue with a reviewed report.</li>
+      <li><strong>Equipment references</strong>Gear guides and 3D models for the equipment in your house. <span class="ph">[which gear: TBD]</span></li>
+      <li><strong>Support and handoff</strong>Crew walkthrough at launch. <span class="ph">[ongoing support terms: TBD]</span></li>
+    </ul>
+    <p class="intro" style="margin-top:20px"><strong>Pricing:</strong> <span class="ph">[pricing: Dave has not provided any; do not publish a number]</span></p>
+  </div>
+</section>
+
+<section id="onboarding" aria-labelledby="onb-h">
+  <div class="wrap">
+    <span class="kicker">How onboarding works</span>
+    <h2 id="onb-h">Four steps from hello to live.</h2>
+    <p class="intro">Proposed process. <span class="ph">[Dave to confirm steps and timeline: TBD]</span></p>
+    <ol class="steps">
+      <li><h3>Say hello</h3><p>Email Dave with the venue, the room and what your crew needs most.</p></li>
+      <li><h3>Survey the house</h3><p>Gather the displays, rack, camera positions and sources that make the room work.</p></li>
+      <li><h3>Build your site</h3><p>Your venue gets its own address, built from the House Video parts and fitted to your house.</p></li>
+      <li><h3>Hand it to the crew</h3><p>Walk the crew through it, then keep it current as the house changes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="venues" aria-labelledby="ven-h">
+  <div class="wrap">
+    <span class="kicker">Venues</span>
+    <h2 id="ven-h">Already live.</h2>
+    <p class="intro">Each venue lives on its own subdomain.</p>
+    <div class="grid">
+      <article class="card venue">
+        <span class="tag">VENUE · LIVE</span>
+        <h3>Freedom Mortgage Pavilion</h3>
+        <p>Camera workflows by position, 3D gear models, the house board and a camera simulator.</p>
+        <span class="host">fmp.housevideo.app</span>
+        <div class="links">
+          <a class="btn primary" href="https://fmp.housevideo.app/fmp/">Open FMP →</a>
+          <a class="btn ghost" href="https://walk.housevideo.app/fmpwalk/">Preshow walk</a>
+        </div>
+      </article>
+      <article class="card venue you">
+        <span class="tag">YOUR VENUE</span>
+        <h3>Next in line</h3>
+        <p>Your room, on <span class="host">yourvenue.housevideo.app</span>.</p>
+        <div class="links"><a class="btn ghost" href="mailto:avbydave@gmail.com?subject=House%20Video%20venue%20onboarding">Start the conversation →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="cta">
+      <span class="kicker">Get started</span>
+      <h2 id="cta-h">Want your venue on House Video?</h2>
+      <p>Tell Dave about the room. One email starts the conversation.</p>
+      <a class="btn primary" href="mailto:avbydave@gmail.com?subject=House%20Video%20venue%20onboarding">Email avbydave@gmail.com</a>
+      <span class="mail">avbydave@gmail.com</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>House Video · by <a href="https://avbydave.com/">AV by Dave</a></span>
+    <span>Contact: <a href="mailto:avbydave@gmail.com">avbydave@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

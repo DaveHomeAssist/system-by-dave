@@ -1,5 +1,13 @@
 # Changelog
 
+## December 6, 2026. House Video front door and fmp.housevideo.app (branch, not released)
+
+- housevideo.app becomes the House Video front door for venues; the CTA is email only (avbydave@gmail.com).
+  Venue copy is a draft with marked placeholders.
+- FMP Video Operations, the switcher and its guide, URSA, Back Focus, shader and shader practice, and the camera
+  simulator move to fmp.housevideo.app with the same paths. The old addresses keep noindex stubs that forward with
+  query and hash and offer to transfer saved data; `/walk/` redirects to walk.housevideo.app.
+
 ## December 6, 2026. Equipment Lab on more phones held sideways
 
 - The model inspector puts its picture beside the item list in a narrow, short panel, such as half of a 740 x 360

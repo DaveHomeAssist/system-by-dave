@@ -1,11 +1,11 @@
-// Links into the FMP suite. The hosted page uses root paths on housevideo.app; the standalone
+// Links into the FMP suite. The hosted page uses root paths on fmp.housevideo.app; the standalone
 // offline file (html[data-build="offline"]) opens from disk, so it names the suite absolutely.
 // Every target here is listed in docs/camera-training-links.md, and
 // scripts/camera_training_links.test.mjs checks that each one still exists.
 
 import { EXERCISE_IDS, type ExerciseId } from "../domain/session";
 
-export const SUITE_ORIGIN = "https://housevideo.app";
+export const SUITE_ORIGIN = "https://fmp.housevideo.app";
 
 export const isOfflineBuild = (): boolean =>
   typeof document !== "undefined" && document.documentElement.dataset.build === "offline";
