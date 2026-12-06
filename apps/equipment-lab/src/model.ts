@@ -198,7 +198,9 @@ const PACKAGES: Record<string, ModelPackage> = {
 /* The state a package rests in, and the one a link may ask for. */
 export const restState = (pack?: ModelPackage) => pack?.states?.[0]?.id || '';
 /* Where a native package is served from, read from the catalog row. */
-export const packageBase = (entry: Entry) => entry.representation.kind === 'glb' ? `/equipment-lab/data/${entry.representation.base}` : '';
+const usesRigRuntime = (entry: Entry) => PACKAGES[entry.inventoryId]?.id === RIG.id;
+export const packageBase = (entry: Entry) => usesRigRuntime(entry) ? '/equipment-lab/runtime/camera-rig/' : entry.representation.kind === 'glb' ? `/equipment-lab/data/${entry.representation.base}` : '';
+export const packageManifest = (entry: Entry) => usesRigRuntime(entry) ? 'manifest.json' : entry.representation.manifest!;
 export const packageOf = (entry: Entry): ModelPackage | undefined => entry.representation.kind === 'glb' ? PACKAGES[entry.inventoryId] : undefined;
 
 export const LIBRARY: PanelDef[] = [

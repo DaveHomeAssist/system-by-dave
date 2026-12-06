@@ -22,6 +22,43 @@ var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();
 var OFFLINE_URLS=OFFLINE_ASSETS.map(function(asset){return new URL(asset,self.registration.scope).href;});
 
+// Installed camera-rig viewers can finish reading their original checksum pair.
+var RIG_CURRENT = './equipment-lab/runtime/camera-rig/';
+var RIG_PREVIOUS = './equipment-lab/data/models/fmp.camerarig.inspection/';
+var RIG_MIGRATION = [
+  {old:'fmp.camerarig.manifest.json', now:'manifest.json', backup:'legacy-manifest'},
+  {old:'fmp.camerarig.definition.json', now:'definition.json', backup:'legacy-definition'},
+  {old:'fmp.camerarig.inspection.glb', now:'model.glb'}
+];
+function rigUrl(base,name){return new URL(base+name,self.registration.scope).href;}
+function rigAlias(request){
+  if(request.method!=='GET')return null;
+  var url=new URL(request.url);
+  url.search='';url.hash='';
+  for(var row of RIG_MIGRATION){
+    if(url.href===rigUrl(RIG_PREVIOUS,row.old)) return row;
+    // A previous script joining its base to names from the new manifest.
+    if(url.href===rigUrl(RIG_PREVIOUS,row.now)) return {now:row.now};
+  }
+  return null;
+}
+async function carryRigReceipts(previous,current){
+  var receipts=RIG_MIGRATION.filter(function(row){return row.backup;});
+  var copies=await Promise.all(receipts.map(async function(row){
+    return await previous.match(rigUrl(RIG_CURRENT,row.backup)) || await previous.match(rigUrl(RIG_PREVIOUS,row.old));
+  }));
+  if(copies.every(Boolean)) await Promise.all(copies.map(function(response,i){
+    return current.put(rigUrl(RIG_CURRENT,receipts[i].backup),response);
+  }));
+}
+async function rigResponse(row){
+  var cache=await caches.open(CACHE_NAME);
+  var backup=row.backup && await cache.match(rigUrl(RIG_CURRENT,row.backup));
+  if(backup)return backup;
+  var url=rigUrl(RIG_CURRENT,row.now);
+  return await cache.match(url) || fetch(url);
+}
+
 function canonicalUrl(requestUrl){
   var url=new URL(requestUrl);
   url.search='';
@@ -114,14 +151,17 @@ self.addEventListener('install',function(event){
     return cache.addAll(CRITICAL_ASSETS.map(fresh)).then(function(){
       return cacheOptionalAssets(cache).then(async function(results){
         var missing=results.filter(function(row){return !row.ok;});
-        if(!missing.length||!self.registration.active)return;
+        if(!self.registration.active)return;
         // Keep a working previous generation when a network interruption would
         // take an already-saved tool away. Never mix releases to fill the gap.
         var names=await caches.keys();
         for(var name of names.filter(function(key){return key.startsWith(CACHE_PREFIX)&&key!==CACHE_NAME;})){
           var previous=await caches.open(name);
+          await carryRigReceipts(previous,cache);
           for(var row of missing){
-            if(await previous.match(new URL(row.asset,self.registration.scope).href)){
+            var rig=RIG_MIGRATION.find(function(entry){return row.asset===RIG_CURRENT+entry.now;});
+            if(await previous.match(new URL(row.asset,self.registration.scope).href)
+              || (rig && await previous.match(rigUrl(RIG_PREVIOUS,rig.old)))){
               await caches.delete(CACHE_NAME);
               throw new Error('Update interrupted while saving '+row.asset);
             }
@@ -200,6 +240,8 @@ function savedPage(cache,request){
 
 self.addEventListener('fetch',function(event){
   var request=event.request;
+  var rig=rigAlias(request);
+  if(rig){event.respondWith(rigResponse(rig));return;}
   if(!isKnownRequest(request)){
     if(request.method==='GET'&&request.mode==='navigate'&&inScope(new URL(request.url))){
       event.respondWith(fetch(request).catch(offlinePage));

@@ -1,0 +1,1032 @@
+{
+  "schema": "equipment.reference.v1",
+  "revision": "1.0.0",
+  "assetId": "R01-R13",
+  "representation": "inspection",
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "base centre of the package bounds (bounds centre in X and Z, lowest point at Y = 0)",
+    "models": {
+      "rig": {
+        "metresPerUnit": 0.1,
+        "fit": null,
+        "turnY": 1.5707963267948966,
+        "front": "lens (source -X)",
+        "nativeToPortable": [
+          0,
+          0,
+          -0.1,
+          0,
+          0,
+          0.1,
+          0,
+          0,
+          0.1,
+          0,
+          0,
+          0,
+          -0.25515,
+          0.939,
+          0.02071,
+          1
+        ]
+      },
+      "studio": {
+        "metresPerUnit": 0.037264109,
+        "fit": {
+          "component": "studio-body",
+          "sourceWidthUnits": 5.6435,
+          "publishedWidthM": 0.2103,
+          "metresPerUnit": 0.037264109
+        },
+        "turnY": 3.141592653589793,
+        "front": "front panel with LCD and SMPTE socket (source -Z)",
+        "nativeToPortable": [
+          -0.03726,
+          0,
+          0,
+          0,
+          0,
+          0.03726,
+          0,
+          0,
+          0,
+          0,
+          -0.03726,
+          0,
+          0.48397,
+          0.00328,
+          -0.11828,
+          1
+        ]
+      }
+    },
+    "studioPlacement": {
+      "translationBeforeCentring_m": [
+        0.73912,
+        -0.93572,
+        -0.13899
+      ],
+      "note": "Presentation placement: the studio unit stands on the floor beside the rig, 0.3 m clear. The source shows it alone in a separate Studio view."
+    },
+    "nativeOrigin": "origin of each source model root (models.rig, models.studio)"
+  },
+  "componentMap": {
+    "body": "body",
+    "nd-filter": "nd-filter",
+    "body-power": "body-power",
+    "settings-selector": "settings-selector",
+    "settings-wheel": "settings-wheel",
+    "body-menu": "body-menu",
+    "body-back": "body-back",
+    "forward-lock": "forward-lock",
+    "body-gain": "body-gain",
+    "body-shutter": "body-shutter",
+    "body-wb": "body-wb",
+    "body-f1": "body-f1",
+    "body-f2": "body-f2",
+    "body-hfr": "body-hfr",
+    "body-rec": "body-rec",
+    "body-auto-wb": "body-auto-wb",
+    "handle": "handle",
+    "lcd": "lcd",
+    "door-status": "door-status",
+    "door-speaker": "door-speaker",
+    "door-channel": "door-channel",
+    "door-lock": "door-lock",
+    "door-still": "door-still",
+    "door-hold": "door-hold",
+    "door-reset": "door-reset",
+    "door-timecode": "door-timecode",
+    "door-bright": "door-bright",
+    "door-iris": "door-iris",
+    "door-focus": "door-focus",
+    "door-pgm": "door-pgm",
+    "door-prev": "door-prev",
+    "door-play": "door-play",
+    "door-next": "door-next",
+    "door-audio1": "door-audio1",
+    "door-audio2": "door-audio2",
+    "mount": "mount",
+    "fluid-head": "fluid-head",
+    "pan-lock": "pan-lock",
+    "tilt-lock": "tilt-lock",
+    "tilt-drag": "tilt-drag",
+    "pan-drag": "pan-drag",
+    "counterbalance": "counterbalance",
+    "plate-clamp": "plate-clamp",
+    "plate-release": "plate-release",
+    "plate-safety": "plate-safety",
+    "tripod": "tripod",
+    "spreader": "spreader",
+    "pan-bars": "pan-bars",
+    "zoom-demand": "zoom-demand",
+    "focus-clamp": "focus-clamp",
+    "focus-demand": "focus-demand",
+    "lens-barrel": "lens-barrel",
+    "iris": "iris",
+    "zoom": "zoom",
+    "focus": "focus",
+    "hood": "hood",
+    "grip": "grip",
+    "rocker": "rocker",
+    "iris-mode": "iris-mode",
+    "push-auto": "push-auto",
+    "ret": "ret",
+    "zoom-mode": "zoom-mode",
+    "back-focus": "back-focus",
+    "focus-module": "focus-module",
+    "focus-cable": "focus-cable",
+    "front-sdi": "front-sdi",
+    "accessory-power": "accessory-power",
+    "lanc": "lanc",
+    "lens-control": "lens-control",
+    "camera-fiber": "camera-fiber",
+    "fiber-return-controls": "fiber-return-controls",
+    "fiber-camera-controls": "fiber-camera-controls",
+    "fiber-intercom": "fiber-intercom",
+    "fiber-audio": "fiber-audio",
+    "fiber-loop-outs": "fiber-loop-outs",
+    "fiber-utility": "fiber-utility",
+    "fiber-side-controls": "fiber-side-controls",
+    "fiber-camera-links": "fiber-camera-links",
+    "fiber-hybrid": "fiber-hybrid",
+    "viewfinder": "viewfinder",
+    "vf-sunshade": "vf-sunshade",
+    "vf-handles": "vf-handles",
+    "vf-mount": "vf-mount",
+    "vf-tally": "vf-tally",
+    "vf-brightness": "vf-brightness",
+    "vf-contrast": "vf-contrast",
+    "vf-peaking": "vf-peaking",
+    "vf-menu": "vf-menu",
+    "vf-functions": "vf-functions",
+    "vf-power": "vf-power",
+    "vf-cables": "vf-cables",
+    "rear-sdi-out": "rear-sdi-out",
+    "rear-sdi-in": "rear-sdi-in",
+    "reference": "reference",
+    "dc-in": "dc-in",
+    "headset": "headset",
+    "usb": "usb",
+    "studio-body": "studio-body",
+    "studio-audio": "studio-audio",
+    "studio-ac": "studio-ac",
+    "studio-intercom": "studio-intercom",
+    "studio-ptz": "studio-ptz",
+    "studio-optical": "studio-optical",
+    "studio-ethernet": "studio-ethernet",
+    "studio-out": "studio-out",
+    "studio-returns": "studio-returns",
+    "studio-ref": "studio-ref",
+    "studio-lcd": "studio-lcd",
+    "studio-menu": "studio-menu",
+    "studio-power": "studio-power",
+    "studio-usb": "studio-usb",
+    "studio-hybrid": "studio-hybrid"
+  },
+  "textures": [
+    {
+      "name": "rig.texture.rig.label.0001.color",
+      "width": 768,
+      "height": 99,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0002.color",
+      "width": 768,
+      "height": 99,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0003.color",
+      "width": 768,
+      "height": 99,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0004.color",
+      "width": 768,
+      "height": 99,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0006.color",
+      "width": 768,
+      "height": 141,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0007.color",
+      "width": 768,
+      "height": 141,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0008.color",
+      "width": 768,
+      "height": 181,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0011.color",
+      "width": 768,
+      "height": 237,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0020.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0021.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0023.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0024.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0005.color",
+      "width": 768,
+      "height": 161,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0009.color",
+      "width": 768,
+      "height": 195,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0010.color",
+      "width": 768,
+      "height": 321,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0012.color",
+      "width": 768,
+      "height": 149,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0013.color",
+      "width": 768,
+      "height": 149,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0014.color",
+      "width": 768,
+      "height": 149,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0015.color",
+      "width": 768,
+      "height": 404,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0016.color",
+      "width": 768,
+      "height": 404,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0017.color",
+      "width": 768,
+      "height": 404,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0018.color",
+      "width": 768,
+      "height": 378,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0019.color",
+      "width": 768,
+      "height": 323,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0025.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0026.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0028.color",
+      "width": 768,
+      "height": 177,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0029.color",
+      "width": 768,
+      "height": 177,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0030.color",
+      "width": 768,
+      "height": 230,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0027.color",
+      "width": 512,
+      "height": 256,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0031.color",
+      "width": 768,
+      "height": 133,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0032.color",
+      "width": 768,
+      "height": 133,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0033.color",
+      "width": 768,
+      "height": 133,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0034.color",
+      "width": 768,
+      "height": 133,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0035.color",
+      "width": 768,
+      "height": 133,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0036.color",
+      "width": 768,
+      "height": 321,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0037.color",
+      "width": 768,
+      "height": 321,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0038.color",
+      "width": 768,
+      "height": 321,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0039.color",
+      "width": 768,
+      "height": 321,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0040.color",
+      "width": 768,
+      "height": 321,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0041.color",
+      "width": 768,
+      "height": 321,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0042.color",
+      "width": 768,
+      "height": 149,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0043.color",
+      "width": 768,
+      "height": 149,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0045.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0046.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0048.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0049.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0050.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0051.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.cylinder.0026.color",
+      "width": 1024,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.cylinder.0028.color",
+      "width": 1024,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.cylinder.0030.color",
+      "width": 1024,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0052.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0053.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0054.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0055.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0056.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0057.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0058.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0059.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0060.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0061.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0062.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0063.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0064.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0065.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0067.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0069.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0070.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0071.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0072.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0073.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0074.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0075.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0076.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0077.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0083.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0084.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0086.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0091.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0093.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0094.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0095.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0096.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0097.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0101.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0104.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0106.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0107.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0108.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0109.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0110.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0111.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0112.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0113.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0114.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0115.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0116.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0117.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0118.color",
+      "width": 1680,
+      "height": 710,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0121.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0122.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0123.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0124.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0125.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    },
+    {
+      "name": "rig.texture.rig.label.0126.color",
+      "width": 768,
+      "height": 128,
+      "colorSpace": "srgb",
+      "role": "color",
+      "embedded": true
+    }
+  ]
+}

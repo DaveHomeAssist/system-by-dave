@@ -29,3 +29,14 @@ test('a generated gear sheet identifies the public file leaking the old producer
   writeFileSync(join(root,'equipment.json'),JSON.stringify({by:'scripts/build_gear_reference.js'}));
   assert.deepEqual(publicNameProblems(root),[]);
 });
+
+test('a venue-coded camera path cannot reenter the public offline list or the runtime receipt', t=>{
+  const root=mkdtempSync(join(tmpdir(),'av-runtime-names-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  mkdirSync(join(root,'js'),{recursive:true});
+  mkdirSync(join(root,'equipment-lab/runtime/camera-rig'),{recursive:true});
+  for(const file of ['js/sbd-registry.js','equipment-lab/runtime/camera-rig/manifest.json']) {
+    writeFileSync(join(root,file),'models/fmp.camerarig.inspection/');
+  }
+  assert.equal(publicNameProblems(root).length,2);
+});

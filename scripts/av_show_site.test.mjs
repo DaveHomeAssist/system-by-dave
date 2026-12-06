@@ -94,3 +94,72 @@ test('a phone can repair the show-site cache, retain it through an interrupted u
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),KEY),documentBytes);
   await context.close();
 });
+
+test('the installed rig cache survives an interrupted rename and serves both checksum pairs after two reloads', {timeout:120000}, async t=>{
+  const {site,browser}=await openBrowserFixture(t);
+  const oldBase='/equipment-lab/data/models/fmp.camerarig.inspection/';
+  const newBase='/equipment-lab/runtime/camera-rig/';
+  const original=['fmp.camerarig.manifest.json','fmp.camerarig.definition.json','fmp.camerarig.inspection.glb'];
+  const entry='/field-kit/references/';
+  let generation=1,interrupt=false;
+  const server=createServer(async(req,res)=>{
+    const path=new URL(req.url,site.base).pathname;
+    try{
+      if(path==='/av-suite-worker.js' && generation===1){
+        res.setHeader('content-type','application/javascript');
+        res.end("self.addEventListener('install',e=>e.waitUntil(caches.open('sbd-av-suite-previous-rig').then(c=>c.addAll("+JSON.stringify([...original.map(name=>oldBase+name),entry])+")).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));");return;
+      }
+      if(interrupt && path===newBase+'definition.json'){res.writeHead(503).end();return;}
+      const source=await fetch(new URL(req.url,site.base));
+      const bytes=Buffer.from(await source.arrayBuffer());
+      res.writeHead(source.status,{'content-type':source.headers.get('content-type')||'application/octet-stream','cache-control':'no-store'});
+      res.end(path==='/av-suite-worker.js'?bytes.toString()+'\n// test generation '+generation:bytes);
+    }catch{res.end();}
+  });
+  await new Promise(done=>server.listen(0,'127.0.0.1',done));t.after(()=>server.close());
+  const origin='http://127.0.0.1:'+server.address().port;
+  const context=await browser.newContext();const page=await context.newPage();
+  await page.goto(origin+entry);
+  await page.evaluate(async()=>{await navigator.serviceWorker.register('/av-suite-worker.js');await navigator.serviceWorker.ready;});
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  async function update(){
+    return page.evaluate(async()=>{
+      const registration=await navigator.serviceWorker.getRegistration();
+      return new Promise((resolve,reject)=>{
+        registration.addEventListener('updatefound',()=>{
+          const worker=registration.installing;
+          worker.addEventListener('statechange',()=>{if(['redundant','activated'].includes(worker.state))resolve(worker.state);});
+        },{once:true});
+        registration.update().catch(reject);
+      });
+    });
+  }
+  generation=2;interrupt=true;
+  assert.equal(await update(),'redundant');
+  assert.ok((await page.evaluate(()=>caches.keys())).includes('sbd-av-suite-previous-rig'));
+  generation=3;interrupt=false;
+  assert.equal(await update(),'activated');
+  await page.waitForFunction(async()=>!(await caches.keys()).includes('sbd-av-suite-previous-rig'));
+  await context.setOffline(true);
+  for(let reload=0;reload<2;reload++){
+    await page.reload();
+    const report=await page.evaluate(async({oldBase,newBase,original})=>{
+      async function validate(manifestUrl){
+        const response=await fetch(manifestUrl);
+        const manifest=await response.json();
+        const files={};
+        for(const [key,record] of Object.entries(manifest.files)){
+          const file=await fetch(new URL(record.name,new URL(manifestUrl,location.origin)));
+          const bytes=await file.arrayBuffer();
+          const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+          if(bytes.byteLength!==record.bytes||digest!==record.sha256) throw Error('Hash mismatch: '+key);
+          files[key]=digest;
+        }
+        return files;
+      }
+      return {old:await validate(oldBase+original[0]),current:await validate(newBase+'manifest.json')};
+    },{oldBase,newBase,original});
+    assert.equal(report.old.model,report.current.model);
+    assert.notEqual(report.old.definition,report.current.definition);
+  }
+});

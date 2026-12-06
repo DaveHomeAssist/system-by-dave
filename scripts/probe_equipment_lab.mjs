@@ -194,7 +194,7 @@ try {
  // R01–R13 share one rig. Opening another row must not fetch the GLB again, and a part lights its whole row.
  await page.setViewportSize({width:1440,height:900});
  const rigGlb=[];
- const countRig=request=>{if(request.url().includes('fmp.camerarig.inspection.glb'))rigGlb.push(request.url());};
+ const countRig=request=>{if(request.url().endsWith('/equipment-lab/runtime/camera-rig/model.glb'))rigGlb.push(request.url());};
  page.on('request',countRig);
  await page.goto(`${base}/equipment-lab/?equipment=R01`);
  await page.locator('.lab-canvas[data-ready=true][data-controls="112"][data-textures="105"][data-selected="body"][data-highlight="45"]').waitFor({timeout:60000});

@@ -25,6 +25,10 @@ export function publicNameProblems(root) {
     if (nameMatch) problems.push(`${relative}: venue or employer in published path`);
     if (!entry.isFile() || !textFile.test(relative)) continue;
     let source = fs.readFileSync(file, 'utf8');
+    if ((relative === 'js/sbd-registry.js' || relative.startsWith('equipment-lab/runtime/')) &&
+        /\bfmp(?:[._/-]|\b)/i.test(source)) {
+      problems.push(`${relative}: production identifier in the offline inventory or runtime package`);
+    }
     if (relative === 'rehearsal-capture/index.html') {
       for (const reader of viewerReaders) source = source.replace(reader, '');
       const match = viewerIdentifiers.exec(source);

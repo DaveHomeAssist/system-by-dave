@@ -552,3 +552,7 @@ passes pointer events through. The heading's size line reads each definition's
 `dimensions` block into a published figure and a model figure with Confirmed, Likely or
 Unknown labels; a published figure without a label is Confirmed, or Likely when the
 definition records a conflict between the maker's sheets.
+
+The standalone Equipment Lab and AV console use the same camera-rig viewer payload in `equipment-lab/runtime/camera-rig/`. Build it with `node scripts/equipment_lab_rig_transport.mjs`. The generator verifies the source bytes against the reconciled host snapshot. It preserves the GLB, 13 inventory entries, 112 component IDs, 105 embedded texture records and the original coordinate frame. The runtime definition contains the fields the viewer validates. The full native package, source evidence and export remain in the pinned catalog.
+
+The worker installs the three neutral resource names. On upgrade it carries forward a previously cached native manifest and its matching definition together. This lets an already-open viewer finish its old checksum sequence. The model bytes are identical. A failed replacement of a formerly cached resource leaves the installed generation recoverable.
