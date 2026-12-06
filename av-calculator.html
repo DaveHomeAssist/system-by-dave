@@ -125,6 +125,7 @@
               <option value="60">60</option>
             </select>
           </div>
+          <div class="field"><a data-native-result="audioCard">Open shareable result</a></div>
         </div>
         <div class="result-grid">
           <div class="result"><span>Delay</span><strong id="delayMs">0 ms</strong></div>
@@ -167,6 +168,7 @@
           <div class="field"><label for="targetFl">Target projected brightness (fL)</label><input id="targetFl" data-key="targetFl" type="number" min="0.1" max="1000" step="0.1" value="30"></div>
           <div class="field"><label for="screenBlackNits">Measured screen black under show lighting (nits)</label><input id="screenBlackNits" data-key="screenBlackNits" type="number" min="0" max="1000" step="0.01" value="0"></div>
           <div class="field"><label for="contrastGoal">Target white-to-black ratio</label><input id="contrastGoal" data-key="contrastGoal" type="number" min="1" max="1000" step="0.1" value="10"></div>
+          <div class="field"><a data-native-result="projectionCard">Open shareable result</a></div>
         </div>
         <div class="result-grid">
           <div class="result"><span>Height</span><strong id="screenHeight">0 ft</strong></div>
@@ -210,6 +212,7 @@
             <label for="storageHeadroom">Headroom Percent</label>
             <input id="storageHeadroom" data-key="storageHeadroom" type="number" min="0" max="200" step="1" value="20">
           </div>
+          <div class="field"><a data-native-result="storageCard">Open shareable result</a></div>
         </div>
         <div class="result-grid">
           <div class="result"><span>Base Size</span><strong id="baseStorage">0 GB</strong></div>
@@ -308,6 +311,8 @@
               <option value="230">230 V</option>
             </select>
           </div>
+          <div class="field"><a data-native-result="powerCard">Open shareable result</a></div>
+          <div class="field"><a data-native-result="voltageDropCard">Open shareable result</a></div>
         </div>
         <div class="result-grid">
           <div class="result"><span>Drop</span><strong id="voltageDrop">0 V</strong></div>
@@ -335,6 +340,7 @@
             <label for="splTargetDist">Target Ft</label>
             <input id="splTargetDist" data-key="splTargetDist" type="number" min="0.1" max="100000" step="0.1" value="50">
           </div>
+          <div class="field"><a data-native-result="splCard">Open shareable result</a></div>
         </div>
         <div class="result-grid">
           <div class="result"><span>SPL At Target</span><strong id="splOut">0 dB</strong></div>
@@ -396,6 +402,7 @@
 <script src="js/sbd-registry.js"></script>
 <script src="js/av-suite-context.js"></script>
 <script src="js/av-units.js"></script>
+<script src="js/av-native-results.js"></script>
 <script src="js/av-calculator.js"></script>
 <script src="js/av-calculator-field-sets.js"></script>
 <script src="js/av-viewport.js"></script>

@@ -210,6 +210,9 @@
     './js/sbd-handoff.js',
     './js/responsive-tables.js',
     './js/av-calculator.js',
+    './js/av-native-results.js',
+    './av-search/result/',
+    './av-search/result/read.mjs',
     './js/av-calculator-viewport.js',
     './js/av-viewport.js',
     './js/av-stage-viewport.js',
@@ -531,7 +534,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-protocols',
+    version:'v20261206-results',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

@@ -11,7 +11,7 @@ export function calculatorNative(): Plugin {
     resolveId: id => id.startsWith("virtual:calculator-native") ? "\0" + id.slice(8) : undefined,
     load(id) {
       const read = (file: string) => { const path = resolve(__dirname, "../..", file); this.addWatchFile(path); return readFileSync(path, "utf8"); };
-      if (id === "\0calculator-native") return `export function initializeCalculator(document) {\n${read("js/av-viewport.js")}\n${read("js/av-calculator.js")}\n${read("js/av-calculator-field-sets.js")}\n}`;
+      if (id === "\0calculator-native") return `export function initializeCalculator(document) {\n${read("js/av-viewport.js")}\n${read("js/av-native-results.js")}\n${read("js/av-calculator.js")}\n${read("js/av-calculator-field-sets.js")}\n}`;
       if (id !== "\0calculator-native.css") return;
       return ["css/av-calculator.css", "css/av-viewport.css", "apps/av-calculator/src/styles.css"].map(file => {
         const css = postcss.parse(read(file));

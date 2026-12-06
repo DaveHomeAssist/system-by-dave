@@ -1,4 +1,10 @@
-(() => {
+(function bootCalculator(hostDocument, initialize) {
+  if (hostDocument.documentElement.dataset.avTool === 'shared-result') {
+    window.renderAVSharedCalculation = initialize;
+  } else {
+    initialize(hostDocument);
+  }
+})(document, function initialize(document, shared) {
   'use strict';
 
   const STORE = 'avCalculator.v1';
@@ -231,6 +237,16 @@
     'ledReceiverPixelsWide', 'ledReceiverPixelsHigh', 'ledCabinetsPerHomeRun'
   ]);
 
+  let state, ledCatalog = [], ledCatalogUnavailable = false;
+  if (shared) {
+    state = { ...DEFAULTS, ...shared.values };
+    state.ledPowerFactorEntered = state.ledPowerFactor != null;
+    const calculators = {audioCard:calculateDelay, projectionCard:calculateProjection,
+      storageCard:calculateStorage, powerCard:calculatePower, voltageDropCard:calculateVoltageDrop,
+      splCard:calculateSpl, ledWallConfigurator:calculateLedWall};
+    calculators[shared.id]();
+    return;
+  }
   const storage = (() => {
     try {
       const probe = 'avCalculator.storage.probe';
@@ -292,10 +308,8 @@
   const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
   if (colorScheme.addEventListener) colorScheme.addEventListener('change', syncThemeToggle);
 
-  let state = loadState();
+  state = loadState();
   let ledProfiles = loadLedProfiles();
-  let ledCatalog = [];
-  let ledCatalogUnavailable = false;
 
   function inputDefaults(saved = {}) {
     const defaults = { ...DEFAULTS };
@@ -793,6 +807,7 @@
     }
     if (event.type === 'input') {
       markDraftValidity();
+      window.AVNativeResults?.updateLinks(document,state);
       if (isLedPage && event.target === els.ledPowerFactor) {
         state.ledPowerFactorEntered = event.target.value !== '' && event.target.validity.valid;
       }
@@ -828,6 +843,7 @@
   }
 
   function calculate() {
+    window.AVNativeResults?.updateLinks(document,state);
     if (isLedPage) {
       calculateLedWall();
       return;
@@ -1759,4 +1775,4 @@
   } else {
     updateStatus(initialSaved ? 'Default calculator values loaded, calculated, and saved.' : 'Default calculator values loaded and calculated, but storage is unavailable.', initialSaved ? 'success' : 'error');
   }
-})();
+});
