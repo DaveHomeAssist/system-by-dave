@@ -7,7 +7,8 @@ import type { Panel, View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
-import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
+import { sampleDocument, STORE as VIDEO_STORE } from "../../av-video/src/model";
+import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, packLibrary, SAMPLE_VIEW_ID, saveViews, shortOf, specialistLibrary, SUITE_PREFIX, TOOL_PREFIX, viewApp, viewTool } from "./views";
 
 /* AV Suite shell (docs/av-suite-shell.md): one console. Every application is a
    native panel pack mounted here; specialist tools without a pack yet are
@@ -30,6 +31,22 @@ function firstVisit(): boolean {
     for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i) !== INTRO_KEY) return false;
   } catch { /* storage blocked: show it; dismissal then lasts for this visit */ }
   return true;
+}
+/* Captured once, before the sample plan is written, so Strict Mode's second
+   render still treats this load as a first visit. */
+let firstVisitDecision: boolean | undefined;
+function rememberFirstVisit(): boolean {
+  if (firstVisitDecision === undefined) firstVisitDecision = firstVisit();
+  return firstVisitDecision;
+}
+let sampleSeeded = false;
+function seedSamplePlan() {
+  if (!rememberFirstVisit() || sampleSeeded) return;
+  sampleSeeded = true;
+  try {
+    if (localStorage.getItem(VIDEO_STORE)) return;
+    localStorage.setItem(VIDEO_STORE, JSON.stringify({ ...sampleDocument(), title: "Sample show" }));
+  } catch { /* the Sample show view still opens; its panels stay empty */ }
 }
 const PALETTES = ["light", "dark", "white", "black"] as const;
 type Palette = typeof PALETTES[number];
@@ -62,6 +79,8 @@ function embedHref(href: string) {
 }
 
 export function App() {
+  seedSamplePlan();
+  const [showIntro] = useState(rememberFirstVisit);
   const workspace = useRef<ReturnType<typeof useConsoleWorkspace> | null>(null);
   const [status, setStatus] = useState<Status>({ app: "", text: "Pick an application on the Rail, or add any panel to this view.", error: false });
   const [hosts] = useState<Record<string, PackHost>>(() => Object.fromEntries(PACKS.map(def => [def.id, {
@@ -231,7 +250,13 @@ export function App() {
   const offlineLabel = offline === "ready" && controlled ? OFFLINE_STATUS.ready : offline === "ready" ? OFFLINE_STATUS.preparing : (OFFLINE_STATUS[offline] || OFFLINE_STATUS.preparing);
   const storageLabel = persisted === "true" ? "Storage kept on this device." : persisted === "false" ? "Storage can be cleared by this browser." : "Checking whether this browser will keep saved shows.";
   async function promptInstall() { if (!installEvent) return; await installEvent.prompt(); setInstallEvent(null); }
-  const [intro, setIntro] = useState(firstVisit);
+  const [intro, setIntro] = useState(showIntro);
+  const introBaseline = useRef<string | null>(null);
+  function showSample() {
+    if (!viewsRef.current.some(view => view.id === SAMPLE_VIEW_ID)) return;
+    ws.setViewId(SAMPLE_VIEW_ID);
+    setStatus({ app: "", text: "Sample show. An example plan in this browser.", error: false });
+  }
   // Phone widths start collapsed so the workspace switcher is not pushed down.
   // The heading button opens it again. Dismiss is what remembers a first visit.
   const [introOpen, setIntroOpen] = useState(() => typeof matchMedia !== "function" || !matchMedia(PHONE_INTRO).matches);
@@ -240,6 +265,12 @@ export function App() {
     try { localStorage.setItem(INTRO_KEY, "dismissed"); } catch { /* dismissed for this visit */ }
     if (moveFocus) requestAnimationFrame(() => document.getElementById("workspace")?.focus());
   }
+  useEffect(() => {
+    if (!intro) return;
+    const signature = `${ws.viewId}:${ws.panels.length}`;
+    if (introBaseline.current === null) { introBaseline.current = signature; return; }
+    if (ws.panels.length > 0 && signature !== introBaseline.current) closeIntro(false);
+  }, [intro, ws.viewId, ws.panels.length]);
   const context = showContext();
   const offer = activePack?.recovery.offer;
   const dirtyApps = packs.filter(pack => pack.dirty).map(pack => pack.label);
@@ -274,7 +305,7 @@ export function App() {
     </header>
     {intro && <section className={introOpen ? "suite-intro" : "suite-intro suite-intro--collapsed"} aria-labelledby="suite-intro-title">
       <div className="suite-intro__text"><h2 id="suite-intro-title">{introOpen ? "New to AV by Dave?" : <button type="button" aria-expanded="false" onClick={() => setIntroOpen(true)}>New to AV by Dave?</button>}</h2>{introOpen && <p>This is a working console of AV production tools (video, audio, lighting, show control and more) that runs in your browser. Add any panel to the workspace below; what you save stays in this browser.</p>}</div>
-      {introOpen && <div className="suite-intro__actions"><a className="suite-intro__primary" href="https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console" onClick={() => closeIntro(false)}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
+      {introOpen && <div className="suite-intro__actions"><a className="suite-intro__primary" href="/av/" onClick={event => { event.preventDefault(); showSample(); closeIntro(false); }}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
     </section>}
     {offer && activePack && <div className="draft-offer" role="alert"><p><strong>{activePack.label} unsaved edits</strong> from {new Date(offer.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}<span className="draft-more"> were kept on this device. Restore them to keep working, then Save.</span></p><div className="row-actions"><button type="button" className="primary" onClick={() => void activePack.recovery.restore()}>Restore draft</button><button type="button" onClick={() => void activePack.recovery.discard()}>Discard draft</button></div></div>}
     <main id="workspace" tabIndex={-1} className="workspace-host">

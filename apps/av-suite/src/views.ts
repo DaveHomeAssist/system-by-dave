@@ -4,13 +4,28 @@ import { DEFAULT_VIEWS as calculatorViews } from "../../av-calculator/src/model"
 import { SPECIALISTS, type Specialist } from "./packs";
 
 /* Shell-owned views (docs/av-suite-shell.md). Panel types and view ids are
-   namespaced `<app>:<name>`; application documents never hold them. The
-   console opens on an empty Workspace view: call up any panels from there. */
+   namespaced `<app>:<name>`; application documents never hold them. A browser
+   with no saved workspace opens on the labelled Sample show. The empty
+   Workspace view stays available from the Rail. */
 export const WORKSPACE_KEY = "sbd.avSuite.workspace.v1";
 export const LAYOUT_KEY = "sbd.avSuite.layout.v1";
 export const TOOL_PREFIX = "tool";
 export const SUITE_PREFIX = "suite";
 export const BLANK_VIEW: View = { id: `${SUITE_PREFIX}:workspace`, name: "Workspace", panels: [] };
+export const SAMPLE_VIEW_ID = `${SUITE_PREFIX}:sample`;
+/* The example arrangement for a first visit. It uses the video sample plan
+   (seeded separately) so the grid is a show, not an empty placeholder. */
+export function sampleShowView(): View {
+  return {
+    id: SAMPLE_VIEW_ID,
+    name: "Sample show",
+    panels: [
+      { id: "sample-flow", type: "video:flow", x: 0, y: 0, w: 7, h: 5 },
+      { id: "sample-multiview", type: "video:multiview", x: 7, y: 0, w: 5, h: 8 },
+      { id: "sample-bus", type: "video:bus", x: 0, y: 5, w: 7, h: 3 },
+    ],
+  };
+}
 
 export const appOf = (id: string) => id.includes(":") ? id.slice(0, id.indexOf(":")) : "";
 export const shortOf = (id: string) => id.slice(id.indexOf(":") + 1);
@@ -53,7 +68,7 @@ export function defaultViews(packs: PackDef[], specialists: Specialist[] = SPECI
 export function loadViews(storage: Pick<Storage, "getItem">, defaults: View[]): { views: View[]; error?: string } {
   let raw: string | null = null;
   try { raw = storage.getItem(WORKSPACE_KEY); } catch { return { views: defaults, error: "Browser storage is unavailable. Views stay in this visit." }; }
-  if (raw === null) return { views: defaults };
+  if (raw === null) return { views: [sampleShowView(), ...defaults] };
   try {
     const stored = workspaceSchema.parse(JSON.parse(raw)).views.map(view => ({ ...view, panels: nativePanels(view.panels) }));
     const missing = defaults.filter(view => !stored.some(existing => existing.id === view.id) && !stored.some(existing => appOf(existing.id) === appOf(view.id) && view.panels.length > 0 && view.panels.every(panel => existing.panels.some(p => p.type === panel.type))));

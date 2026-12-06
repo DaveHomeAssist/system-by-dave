@@ -1,5 +1,10 @@
 # Changelog
 
+## December 6, 2026. Sample show on a first console visit
+
+- A browser with no saved workspace opens on a view named Sample show, with signal flow, multiview and the switcher bus, and a video plan titled Sample show. The empty Workspace view stays on the Rail.
+- Try a demo stays in the console and opens that sample. The intro hides once a panel is opened or the view changes.
+
 ## December 6, 2026. Site review fixes
 
 - The homepage film and its poster no longer carry the burned-in captions in the corner. The desk film, phone film and poster keep their size and encoding.
