@@ -120,6 +120,7 @@
         "run-review/",
         "teleprompter/",
         "console-guide/",
+        "console-guide/protocols/",
         "console-guide/desks/"
       ],
       "redirects": [

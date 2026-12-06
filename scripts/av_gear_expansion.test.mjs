@@ -55,3 +55,31 @@ test('four ROE variants apply matching raster and watts, and desk guide filters 
   assert.match(await page.locator('section[data-department]:visible').innerText(),/72 mono/);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 });
+
+test('the directional matrix filters 32 documented paths and renders without scripts', async t => {
+  const {site,browser} = await openBrowserFixture(t);
+  const page = await browser.newPage({viewport:{width:320,height:720}});
+  await page.goto(site.base+'/console-guide/');
+  await page.getByRole('link',{name:'Control protocol matrix'}).click();
+  assert.equal(await page.locator('#count').innerText(),'32 protocol entries');
+  for (const desk of ['gio','ma3','hog4','mq250']) {
+    await page.locator('#desk').selectOption(desk);
+    assert.equal(await page.locator('section:visible tbody tr:visible').count(),8);
+    for (const protocol of ['msc','osc','midi','mtc','ltc','sacn','artnet','dmx']) {
+      await page.locator('#protocol').selectOption(protocol);
+      const row=page.locator('section:visible tbody tr:visible');
+      assert.equal(await row.count(),1);
+      const source=await row.locator('a').first().getAttribute('href');
+      assert.ok(['etcconnect.com','malighting.com','chamsys.co.uk','chamsyslighting.com']
+        .some(host=>new URL(source).hostname===host || new URL(source).hostname.endsWith('.'+host)));
+      if(protocol==='ltc' && desk==='gio') assert.match(await row.innerText(),/gateway/);
+      if(protocol==='dmx' && desk==='hog4') assert.match(await row.innerText(),/does not support physical DMX input/);
+    }
+    await page.locator('#protocol').selectOption('');
+  }
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const fallback=await browser.newPage({javaScriptEnabled:false});
+  await fallback.goto(site.base+'/console-guide/protocols/');
+  assert.equal(await fallback.locator('tbody tr:visible').count(),32);
+  assert.equal(await fallback.locator('#filters').isVisible(),false);
+});

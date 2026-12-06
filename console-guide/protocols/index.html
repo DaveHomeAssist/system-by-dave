@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-av-theme="system">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console control protocol matrix | AV by Dave</title>
+<meta name="description" content="Check MSC, OSC, MIDI Notes, MTC, LTC, sACN, Art-Net and DMX directions on four lighting consoles.">
+<meta name="theme-color" content="#0c1016">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Console control protocol matrix | AV by Dave"><meta name="twitter:description" content="Compare cue triggers, timecode and lighting levels by console."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="canonical" href="https://avbydave.com/console-guide/protocols/">
+<meta property="og:title" content="Console control protocol matrix | AV by Dave"><meta property="og:description" content="Signal directions and physical interfaces with manufacturer references."><meta property="og:type" content="website"><meta property="og:url" content="https://avbydave.com/console-guide/protocols/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../../field-kit/viewing/viewing.css">
+<script src="../../js/av-show-site.js"></script>
+<script src="../../js/av-theme-mode.js"></script>
+<script type="module" src="protocols.mjs"></script>
+<link rel="stylesheet" href="protocols.css">
+</head>
+
+<body><a class="skip" href="#main">Skip to protocol matrix</a>
+<header><a href="/">AV by Dave</a><a href="../">Console Spec Guide</a></header>
+<main id="main"><h1>Console control protocol matrix</h1>
+<p>Read the direction from the desk. <strong>In</strong> means the desk receives the signal, <strong>Out</strong> means it sends, and <strong>Both</strong> means the manual documents both directions. A single direction confirms only the path described. Some ports must switch modes.</p>
+<form class="inputs" id="filters" hidden><label>Console<select id="desk"><option value="">All consoles</option>
+<option value="gio">ETC Gio</option>
+<option value="ma3">MA Lighting grandMA3 full-size</option>
+<option value="hog4">High End Systems Hog 4</option>
+<option value="mq250">ChamSys MagicQ MQ250M</option>
+</select></label><label>Protocol<select id="protocol"><option value="">All protocols</option>
+<option value="msc">MSC</option>
+<option value="osc">OSC</option>
+<option value="midi">MIDI Notes</option>
+<option value="mtc">MTC</option>
+<option value="ltc">LTC</option>
+<option value="sacn">sACN</option>
+<option value="artnet">Art-Net</option>
+<option value="dmx">DMX</option>
+</select></label></form><p id="count" role="status"></p>
+<section id="gio" data-desk><h2>ETC Gio</h2><p>Eos family software. Later Gio hardware can require a class-compliant USB MIDI interface for local MIDI.</p>
+<table><caption>ETC Gio signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Direction</th><th scope="col">Field check</th></tr></thead><tbody>
+<tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>Both</td><td>Local MIDI or a show control gateway. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for MSC on ETC Gio">[1]</a></td></tr>
+<tr data-protocol="osc"><th scope="row">OSC<small>Control messages</small></th><td>Both</td><td>Send and receive with Eos 2.3 or later. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for OSC on ETC Gio">[1]</a></td></tr>
+<tr data-protocol="midi"><th scope="row">MIDI Notes<small>Note events</small></th><td>Both</td><td>Use local MIDI for incoming notes on 2.6 or later. The Net3 Show Control Gateway cannot receive notes. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for MIDI Notes on ETC Gio">[1]</a> <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Configuring_Eos_Show_Control_to_Respond_to_MIDI_Notes" aria-label="[2] Incoming MIDI Notes for MIDI Notes on ETC Gio">[2]</a></td></tr>
+<tr data-protocol="mtc"><th scope="row">MTC<small>Position clock</small></th><td>In</td><td>Local MIDI or a show control gateway can supply the clock. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for MTC on ETC Gio">[1]</a></td></tr>
+<tr data-protocol="ltc"><th scope="row">LTC<small>Position clock</small></th><td>In</td><td>Requires an external show control gateway. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for LTC on ETC Gio">[1]</a></td></tr>
+<tr data-protocol="sacn"><th scope="row">sACN<small>Network levels</small></th><td>Both</td><td>Inbound levels can trigger show control events. Outbound levels drive receivers. <a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/22_Show_Control/sACN_Input.htm" aria-label="[3] sACN input events for sACN on ETC Gio">[3]</a> <a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/02_Eos_Family_Product_Overview_and_Setup/Consoles/Gio.htm" aria-label="[4] Gio ports and level output for sACN on ETC Gio">[4]</a></td></tr>
+<tr data-protocol="artnet"><th scope="row">Art-Net<small>Network levels</small></th><td>Out</td><td>Sends levels to an Art-Net receiver. <a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/02_Eos_Family_Product_Overview_and_Setup/Consoles/Gio.htm" aria-label="[4] Gio ports and level output for Art-Net on ETC Gio">[4]</a></td></tr>
+<tr data-protocol="dmx"><th scope="row">DMX<small>Physical levels</small></th><td>Out</td><td>Use an assigned rear five-pin XLR output. <a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/02_Eos_Family_Product_Overview_and_Setup/Consoles/Gio.htm" aria-label="[4] Gio ports and level output for DMX on ETC Gio">[4]</a></td></tr>
+</tbody></table><details><summary>Manufacturer references</summary><ol>
+<li><a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities">Gio show control and hardware revisions</a></li>
+<li><a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Configuring_Eos_Show_Control_to_Respond_to_MIDI_Notes">Incoming MIDI Notes</a></li>
+<li><a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/22_Show_Control/sACN_Input.htm">sACN input events</a></li>
+<li><a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/02_Eos_Family_Product_Overview_and_Setup/Consoles/Gio.htm">Gio ports and level output</a></li>
+</ol></details></section>
+<section id="ma3" data-desk><h2>MA Lighting grandMA3 full-size</h2><p>grandMA3 software 2.5. Confirm the session master and connector direction before patching.</p>
+<table><caption>MA Lighting grandMA3 full-size signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Direction</th><th scope="col">Field check</th></tr></thead><tbody>
+<tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>Both</td><td>Select the required MSC direction in the MIDI configuration. <a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_msc.html" aria-label="[1] MSC for MSC on MA Lighting grandMA3 full-size">[1]</a></td></tr>
+<tr data-protocol="osc"><th scope="row">OSC<small>Control messages</small></th><td>Both</td><td>Each OSC configuration line has receive and send options. <a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_osc.html" aria-label="[2] OSC for OSC on MA Lighting grandMA3 full-size">[2]</a></td></tr>
+<tr data-protocol="midi"><th scope="row">MIDI Notes<small>Note events</small></th><td>Both</td><td>Incoming MIDI notes map to remotes. Outgoing note messages use the send functions. <a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_midi.html" aria-label="[3] MIDI Remotes for MIDI Notes on MA Lighting grandMA3 full-size">[3]</a></td></tr>
+<tr data-protocol="mtc"><th scope="row">MTC<small>Position clock</small></th><td>Both</td><td>A slot can follow external MIDI timecode. A configured connector can transmit it. <a href="https://help.malighting.com/grandMA3/2.5/HTML/fs_connect_midi.html" aria-label="[4] MIDI connectors for MTC on MA Lighting grandMA3 full-size">[4]</a> <a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode_external_connections.html" aria-label="[5] External timecode for MTC on MA Lighting grandMA3 full-size">[5]</a></td></tr>
+<tr data-protocol="ltc"><th scope="row">LTC<small>Position clock</small></th><td>Both</td><td>The LTC connector serves one selected direction at a time. <a href="https://help.malighting.com/grandMA3/2.5/HTML/fs_connect_smpte_ltc.html" aria-label="[6] LTC connector for LTC on MA Lighting grandMA3 full-size">[6]</a></td></tr>
+<tr data-protocol="sacn"><th scope="row">sACN<small>Network levels</small></th><td>Both</td><td>Configure network universes on the session master. <a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_ethernet.html" aria-label="[7] Ethernet DMX for sACN on MA Lighting grandMA3 full-size">[7]</a></td></tr>
+<tr data-protocol="artnet"><th scope="row">Art-Net<small>Network levels</small></th><td>Both</td><td>Configure Art-Net input and output universes on the master. <a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_ethernet.html" aria-label="[7] Ethernet DMX for Art-Net on MA Lighting grandMA3 full-size">[7]</a></td></tr>
+<tr data-protocol="dmx"><th scope="row">DMX<small>Physical levels</small></th><td>Both</td><td>Set the direction of each local port. An input can merge into its assigned universe. <a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_port_config.html" aria-label="[8] DMX port configuration for DMX on MA Lighting grandMA3 full-size">[8]</a></td></tr>
+</tbody></table><details><summary>Manufacturer references</summary><ol>
+<li><a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_msc.html">MSC</a></li>
+<li><a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_osc.html">OSC</a></li>
+<li><a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs_midi.html">MIDI Remotes</a></li>
+<li><a href="https://help.malighting.com/grandMA3/2.5/HTML/fs_connect_midi.html">MIDI connectors</a></li>
+<li><a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode_external_connections.html">External timecode</a></li>
+<li><a href="https://help.malighting.com/grandMA3/2.5/HTML/fs_connect_smpte_ltc.html">LTC connector</a></li>
+<li><a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_ethernet.html">Ethernet DMX</a></li>
+<li><a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_port_config.html">DMX port configuration</a></li>
+</ol></details></section>
+<section id="hog4" data-desk><h2>High End Systems Hog 4</h2><p>Hog 4 hardware and Hog 4 OS. The full-size desk, PC version and smaller consoles have different physical connections.</p>
+<table><caption>High End Systems Hog 4 signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Direction</th><th scope="col">Field check</th></tr></thead><tbody>
+<tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>Both</td><td>Show control messages can trigger playback or be sent from the desk. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-midi_show_control.htm" aria-label="[1] MSC for MSC on High End Systems Hog 4">[1]</a></td></tr>
+<tr data-protocol="osc"><th scope="row">OSC<small>Control messages</small></th><td>Both</td><td>Configure OSC input and output separately in the console settings. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-connecting_osc.htm" aria-label="[2] OSC input for OSC on High End Systems Hog 4">[2]</a></td></tr>
+<tr data-protocol="midi"><th scope="row">MIDI Notes<small>Note events</small></th><td>In</td><td>Notes can operate mapped keys, faders and macros. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-midi_note_input.htm" aria-label="[3] MIDI Note and CC input for MIDI Notes on High End Systems Hog 4">[3]</a></td></tr>
+<tr data-protocol="mtc"><th scope="row">MTC<small>Position clock</small></th><td>In</td><td>Map a MIDI timecode device to the desk. <a href="https://www.etcconnect.com/webdocs/controls/hog/html/en/sect-midi_timecode.htm" aria-label="[4] MIDI timecode for MTC on High End Systems Hog 4">[4]</a></td></tr>
+<tr data-protocol="ltc"><th scope="row">LTC<small>Position clock</small></th><td>In</td><td>The full-size desk has a dedicated three-pin XLR LTC input. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-Hog4_tech_spec.htm" aria-label="[5] Hog 4 hardware for LTC on High End Systems Hog 4">[5]</a></td></tr>
+<tr data-protocol="sacn"><th scope="row">sACN<small>Network levels</small></th><td>Out</td><td>The FixtureNet interface transmits levels. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-ww_art_net.htm" aria-label="[6] FixtureNet outputs for sACN on High End Systems Hog 4">[6]</a></td></tr>
+<tr data-protocol="artnet"><th scope="row">Art-Net<small>Network levels</small></th><td>Both</td><td>Incoming network levels route to processor outputs. Confirm the universe and channel mapping. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-ww_art_net.htm" aria-label="[6] FixtureNet outputs for Art-Net on High End Systems Hog 4">[6]</a> <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-dmx_artnet_input.htm" aria-label="[7] Art-Net routing and physical DMX input for Art-Net on High End Systems Hog 4">[7]</a></td></tr>
+<tr data-protocol="dmx"><th scope="row">DMX<small>Physical levels</small></th><td>Out</td><td>The full-size model has eight physical outputs. Hog 4 OS does not support physical DMX input for routing or console control. <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-Hog4_tech_spec.htm" aria-label="[5] Hog 4 hardware for DMX on High End Systems Hog 4">[5]</a> <a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-dmx_artnet_input.htm" aria-label="[7] Art-Net routing and physical DMX input for DMX on High End Systems Hog 4">[7]</a></td></tr>
+</tbody></table><details><summary>Manufacturer references</summary><ol>
+<li><a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-midi_show_control.htm">MSC</a></li>
+<li><a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-connecting_osc.htm">OSC input</a></li>
+<li><a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-midi_note_input.htm">MIDI Note and CC input</a></li>
+<li><a href="https://www.etcconnect.com/webdocs/controls/hog/html/en/sect-midi_timecode.htm">MIDI timecode</a></li>
+<li><a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-Hog4_tech_spec.htm">Hog 4 hardware</a></li>
+<li><a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-ww_art_net.htm">FixtureNet outputs</a></li>
+<li><a href="https://www.etcconnect.com/webdocs/Controls/HOG/HTML/en/sect-dmx_artnet_input.htm">Art-Net routing and physical DMX input</a></li>
+</ol></details></section>
+<section id="mq250" data-desk><h2>ChamSys MagicQ MQ250M</h2><p>MQ250M Stadium hardware. MIDI and OSC behavior below uses the MagicQ 1.9.9.x reference.</p>
+<table><caption>ChamSys MagicQ MQ250M signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Direction</th><th scope="col">Field check</th></tr></thead><tbody>
+<tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>In</td><td>The MIDI reference lists MSC receive for this console. <a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/MIDI.html" aria-label="[1] MIDI capabilities by device for MSC on ChamSys MagicQ MQ250M">[1]</a></td></tr>
+<tr data-protocol="osc"><th scope="row">OSC<small>Control messages</small></th><td>Both</td><td>Use receive mappings for controls and programmed messages for transmit. <a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/OSC.html" aria-label="[2] OSC for OSC on ChamSys MagicQ MQ250M">[2]</a></td></tr>
+<tr data-protocol="midi"><th scope="row">MIDI Notes<small>Note events</small></th><td>Both</td><td>Configure MIDI In Type and MIDI Out Type separately. <a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/MIDI.html" aria-label="[1] MIDI capabilities by device for MIDI Notes on ChamSys MagicQ MQ250M">[1]</a></td></tr>
+<tr data-protocol="mtc"><th scope="row">MTC<small>Position clock</small></th><td>Both</td><td>The console decodes incoming MTC and can generate MTC. <a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/MIDI.html" aria-label="[1] MIDI capabilities by device for MTC on ChamSys MagicQ MQ250M">[1]</a></td></tr>
+<tr data-protocol="ltc"><th scope="row">LTC<small>Position clock</small></th><td>Both</td><td>The Stadium rear panel provides LTC input and output. <a href="https://secure.chamsys.co.uk/docs/mq-stadium-console-qs/_exports/mq-stadium-console-qs.pdf#page=10" aria-label="[3] Stadium connector diagram for LTC on ChamSys MagicQ MQ250M">[3]</a></td></tr>
+<tr data-protocol="sacn"><th scope="row">sACN<small>Network levels</small></th><td>Both</td><td>Use independent input and output universe assignments. <a href="https://chamsyslighting.com/product/magicq-mq250m-stadium-console/" aria-label="[4] MQ250M outputs for sACN on ChamSys MagicQ MQ250M">[4]</a> <a href="https://docs.chamsys.co.uk/magicq/_exports/magicq.pdf#page=594" aria-label="[5] DMX I/O input universes for sACN on ChamSys MagicQ MQ250M">[5]</a></td></tr>
+<tr data-protocol="artnet"><th scope="row">Art-Net<small>Network levels</small></th><td>Both</td><td>Assign different universes when receiving levels from another desk. <a href="https://chamsyslighting.com/product/magicq-mq250m-stadium-console/" aria-label="[4] MQ250M outputs for Art-Net on ChamSys MagicQ MQ250M">[4]</a> <a href="https://docs.chamsys.co.uk/magicq/_exports/magicq.pdf#page=594" aria-label="[5] DMX I/O input universes for Art-Net on ChamSys MagicQ MQ250M">[5]</a></td></tr>
+<tr data-protocol="dmx"><th scope="row">DMX<small>Physical levels</small></th><td>Out</td><td>Patch the local DMX outputs on the Stadium desk. <a href="https://secure.chamsys.co.uk/docs/mq-stadium-console-qs/_exports/mq-stadium-console-qs.pdf#page=10" aria-label="[3] Stadium connector diagram for DMX on ChamSys MagicQ MQ250M">[3]</a> <a href="https://chamsyslighting.com/product/magicq-mq250m-stadium-console/" aria-label="[4] MQ250M outputs for DMX on ChamSys MagicQ MQ250M">[4]</a></td></tr>
+</tbody></table><details><summary>Manufacturer references</summary><ol>
+<li><a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/MIDI.html">MIDI capabilities by device</a></li>
+<li><a href="https://docs.chamsys.co.uk/magicq/1.9.9.x/manual/OSC.html">OSC</a></li>
+<li><a href="https://secure.chamsys.co.uk/docs/mq-stadium-console-qs/_exports/mq-stadium-console-qs.pdf#page=10">Stadium connector diagram</a></li>
+<li><a href="https://chamsyslighting.com/product/magicq-mq250m-stadium-console/">MQ250M outputs</a></li>
+<li><a href="https://docs.chamsys.co.uk/magicq/_exports/magicq.pdf#page=594">DMX I/O input universes</a></li>
+</ol></details></section>
+</main></body></html>

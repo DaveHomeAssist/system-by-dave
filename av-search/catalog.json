@@ -354,6 +354,12 @@
     "keywords": "Throwline Stage 3D is an offline-capable spatial workspace for projector placement, throw geometry, field verification, room planning, and model export."
   },
   {
+    "title": "Console control protocol matrix",
+    "href": "/console-guide/protocols/",
+    "category": "Page",
+    "keywords": "Check MSC, OSC, MIDI Notes, MTC, LTC, sACN, Art-Net and DMX directions on four lighting consoles."
+  },
+  {
     "title": "Viewing and camera calculators",
     "href": "/field-kit/viewing/",
     "category": "Page",

@@ -8,7 +8,7 @@ const { SBD_REGISTRY } = require('../js/sbd-registry.js');
 const axePath = require.resolve('axe-core/axe.min.js');
 const routes = new Set([
   ...SBD_REGISTRY.tools.filter(tool => !tool.retired).map(tool => tool.href),
-  'av-home/', 'av-search/', 'av/?app=show-ops&start=gig', 'rehearsal-capture/', 'console-guide/', 'console-guide/desks/', 'field-kit/', 'field-kit/viewing/', 'field-kit/network/', 'field-kit/learn/', 'field-kit/power-lighting/', 'field-kit/troubleshooting/', 'field-kit/references/',
+  'av-home/', 'av-search/', 'av/?app=show-ops&start=gig', 'rehearsal-capture/', 'console-guide/', 'console-guide/desks/', 'console-guide/protocols/', 'field-kit/', 'field-kit/viewing/', 'field-kit/network/', 'field-kit/learn/', 'field-kit/power-lighting/', 'field-kit/troubleshooting/', 'field-kit/references/',
 ]);
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 const failures = [];

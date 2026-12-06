@@ -59,6 +59,7 @@ STATIC_PAGES = [
     ("noteforge/", "monthly", "0.7"),
     ("console-guide/", "monthly", "0.7"),
     ("av-search/", "weekly", "0.8"),
+    ("console-guide/protocols/", "monthly", "0.7"),
     ("console-guide/desks/", "monthly", "0.7"),
     ("demos/", "weekly", "0.8"),
     ("demos/engineering-daily/", "daily", "0.7"),

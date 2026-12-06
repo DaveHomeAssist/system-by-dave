@@ -252,6 +252,9 @@
     './js/av-offline.js',
     './js/av-units.js',
     './js/av-length.mjs',
+    './console-guide/protocols/',
+    './console-guide/protocols/protocols.mjs',
+    './console-guide/protocols/protocols.css',
     './console-guide/desks/',
     './console-guide/desks/desks.mjs',
     './field-kit/references/',
@@ -528,7 +531,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-search',
+    version:'v20261206-protocols',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
