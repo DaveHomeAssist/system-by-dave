@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "7597c0569bfb9820f3b4c668542a1368243fb2a24b895ad286e6199bbd697885",
-  "publicSha256": "7dacb25ef46cd88038c1f58c42a050132973d6fad741423e986ecc08bfa9988e",
-  "editions": 45,
+  "sourceSha256": "cd369097d1cb8384c8618711fb6910f967416bbef3b99bc0edd530e57399985f",
+  "publicSha256": "a1f58aa627c8fa748b9f9bd5a49f38fe7e11dbd24738d62888ff4adc9183c9ca",
+  "editions": 46,
   "files": [
+    {
+      "name": "Edition 046.svg",
+      "id": 46,
+      "date": "2026-12-07",
+      "title": "A 16-slot fixture fits at 497",
+      "sha256": "1ffa2b1542d9d0505da6ad1c97153685361f64a9140a387c997713e58332e00e"
+    },
+    {
+      "name": "Edition 046.png",
+      "id": 46,
+      "date": "2026-12-07",
+      "title": "A 16-slot fixture fits at 497",
+      "sha256": "4f513558f772554e6e6e7bd9a60b18c0592b049cd382edffd802d3ff6fa8415d"
+    },
     {
       "name": "Edition 045.svg",
       "id": 45,

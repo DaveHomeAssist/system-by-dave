@@ -324,6 +324,23 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .illustration .skew-accent {fill:#a1e6f9}
 .illustration .skew-muted {fill:#bed2e0}
 /* Diagnostic instrument shared by the reader and Signal Lab. */
+.illustration .patchLabel {font:12px monospace;fill:#f0f7ff}
+.illustration .patch-accent {fill:#a3e6fa}
+.illustration .patch-muted {fill:#c3d4df}
+.illustration .patch-fault {fill:#ffc384}
+.illustration .patch-fit {fill:#9fedc7}
+.dmxInputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dmxInputs label {display:grid;gap:4px;color:var(--sdi-text);font-size:12px;min-width:0}
+.dmxInputs input {min-width:0;width:100%;min-height:44px;background:#142832;color:#edfbff;border:1px solid #608394;border-radius:4px;padding:6px 8px;font:inherit}
+.dmxSlots {display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin-top:12px}
+.dmxSlots span {height:28px;background:#345060;border-radius:2px}
+.dmxSlots span[data-used="true"] {background:#ffc384}
+.dmxMonitor[data-ready="true"] .dmxSlots span[data-used="true"] {background:#9fedc7}
+.dmxAxis {display:flex;justify-content:space-between;color:var(--sdi-muted);font:12px var(--mono)}
+.dmxReadout {font-size:14px;color:#ffc384;margin:6px 0 10px}
+.dmxMonitor[data-ready="true"] .dmxReadout {color:#9fedc7}
+.dmxMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+
 .sdiMonitor {
   --sdi-bg:#101a22; --sdi-well:#091119; --sdi-edge:#344958;
   --sdi-text:#eef7fc; --sdi-muted:#b3c8d7; --sdi-accent:#91dcf3;
@@ -674,6 +691,26 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <script id="archive-data" type="application/json">
 [
   {
+    "id": 46,
+    "date": "2026-12-07",
+    "track": "Lighting",
+    "trackShort": "Lighting",
+    "title": "A 16-slot fixture fits at 497",
+    "fact": "A 16-slot DMX fixture can start at slot 497 in a 512-slot universe. At 498, the fixture would need one slot past the end.",
+    "why": "The start address uses the first slot. Counting 16 more from the start is an easy off-by-one mistake when a patch is almost full.",
+    "takeaway": "Check the exact fixture mode. Add its footprint to the start address, then subtract one. If the result exceeds 512, find an earlier free block or patch the whole fixture in another universe.",
+    "sourceLabel": "ETC Mosaic DMX Glossary, Universe, Start Address and Footprint",
+    "sourceUrl": "https://www.etcconnect.com/WebDocs/Apps/MosaicRecordApp/Content/DMX%20Record%20Help/C-Reference/3.1.0-DMXGlossary.htm",
+    "basis": "ETC defines 512 slots per universe, start address as the first controlled slot, and footprint as the number of slots used. The example follows the Field Kit planner’s whole-fixture policy.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 400",
+      "interactive": "fixture-patch",
+      "body": "<rect x=\"0\" y=\"0\" width=\"240\" height=\"280\" rx=\"8\" fill=\"#0d1820\"/><text x=\"15\" y=\"29\" fill=\"#a3e6fa\" font-size=\"12\" class=\"patchLabel patch-accent\">16-SLOT FIXTURE</text><rect x=\"10\" y=\"47\" width=\"220\" height=\"106\" rx=\"5\" fill=\"#15242e\" stroke=\"#456072\"/><text x=\"18\" y=\"65\" fill=\"#ffc384\" font-size=\"12\" class=\"patchLabel patch-fault\">BEFORE · START 498</text><text x=\"18\" y=\"86\" fill=\"#f0f7ff\" font-size=\"12\" class=\"patchLabel patch-ink\">1 SLOT SHORT</text><rect x=\"18\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#435363\"/><rect x=\"30\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"42\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"54\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"66\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"78\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"90\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"102\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"114\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"126\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"138\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"150\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"162\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"174\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"186\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><rect x=\"198\" y=\"99\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#ffc384\"/><line x1=\"211\" y1=\"97\" x2=\"211\" y2=\"123\" stroke=\"#ffc384\" stroke-width=\"2\"/><text x=\"18\" y=\"139\" fill=\"#c3d4df\" font-size=\"12\" class=\"patchLabel patch-muted\">497</text><text x=\"193\" y=\"139\" fill=\"#c3d4df\" font-size=\"12\" class=\"patchLabel patch-muted\">512</text><rect x=\"10\" y=\"162\" width=\"220\" height=\"106\" rx=\"5\" fill=\"#15242e\" stroke=\"#456072\"/><text x=\"18\" y=\"180\" fill=\"#9fedc7\" font-size=\"12\" class=\"patchLabel patch-fit\">AFTER · START 497</text><text x=\"18\" y=\"201\" fill=\"#f0f7ff\" font-size=\"12\" class=\"patchLabel patch-ink\">FITS THROUGH 512</text><rect x=\"18\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"30\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"42\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"54\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"66\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"78\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"90\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"102\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"114\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"126\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"138\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"150\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"162\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"174\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"186\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><rect x=\"198\" y=\"214\" width=\"9\" height=\"22\" rx=\"1\" fill=\"#9fedc7\"/><text x=\"18\" y=\"254\" fill=\"#c3d4df\" font-size=\"12\" class=\"patchLabel patch-muted\">497</text><text x=\"193\" y=\"254\" fill=\"#c3d4df\" font-size=\"12\" class=\"patchLabel patch-muted\">512</text>",
+      "caption": "Check the fixture mode. Add the footprint to the start slot, then subtract one. For one universe, the result must be 512 or less."
+    }
+  },
+  {
     "id": 45,
     "date": "2026-12-06",
     "track": "Genlock, timecode, synchronization, and latency",
@@ -685,7 +722,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "AJA 12GM Mini-Converter Manual v1.16, pp. 16–17, Timing Tab Screen",
     "sourceUrl": "https://www.rentex.com/wp-content/uploads/2026/02/AJA_12GM_Manual_v1.16.pdf#page=16",
     "basis": "AJA documents a link-to-link comparison with SDI 1 as the display reference. The scenario holds format and signal presence constant and illustrates the timing check only.",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 400",
       "interactive": "quad-sdi",
@@ -1581,8 +1618,8 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 </script>
 <script>
 "use strict";
-    const tracks = ["SDI, HDMI, DisplayPort, and signal transport","Resolution, frame rates, bandwidth, and compression","Color spaces, chroma subsampling, bit depth, and HDR","Genlock, timecode, synchronization, and latency","Cameras, switchers, scalers, and capture systems","LED walls, projection, EDID, and HDCP","Fiber, video over IP, NDI, and SMPTE ST 2110","Signal troubleshooting and system design"];
-    const trackNames = ["Transport", "Bandwidth", "Color & HDR", "Sync", "Cameras & processing", "Displays", "IP & fiber", "Troubleshooting"];
+    const tracks = ["SDI, HDMI, DisplayPort, and signal transport","Resolution, frame rates, bandwidth, and compression","Color spaces, chroma subsampling, bit depth, and HDR","Genlock, timecode, synchronization, and latency","Cameras, switchers, scalers, and capture systems","LED walls, projection, EDID, and HDCP","Fiber, video over IP, NDI, and SMPTE ST 2110","Signal troubleshooting and system design","Lighting"];
+    const trackNames = ["Transport", "Bandwidth", "Color & HDR", "Sync", "Cameras & processing", "Displays", "IP & fiber", "Troubleshooting","Lighting"];
     const nonempty = (value) => typeof value === "string" && value.trim().length > 0;
     const validDate = (date) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
     const validUrl = (value) => { try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; } };
@@ -2000,6 +2037,91 @@ const frameCadence = (() => {
   return {mount,unmount:host=>views.delete(host),seek,restore,save,useEdition,snapshot:sequence};
 })();
 
+const fixturePatchModel = (() => {
+  const inRange = (value,min,max) => Number.isInteger(value) && value >= min && value <= max;
+function fixturePatch({ protocol, universe, address, footprint, count }) {
+  const limits = { dmx: [1, 65535], sacn: [1, 63999], art: [1, 32767], legacyArt: [0, 32767] };
+  const limit = limits[protocol];
+  if (!limit || !inRange(universe, ...limit)) throw Error('Enter a starting universe within the selected display range.');
+  if (!inRange(address, 1, 512) || !inRange(footprint, 1, 512) || !inRange(count, 1, 512)) throw Error('Use whole values from 1 through 512 for address, footprint and fixture count.');
+  const rows = [];
+  let skipped = 0;
+  for (let fixture = 1; fixture <= count; fixture++) {
+    if (address + footprint - 1 > 512) {
+      skipped += 513 - address;
+      universe++;
+      address = 1;
+    }
+    if (universe > limit[1]) throw Error('The planned fixtures exceed the selected universe range.');
+    const end = address + footprint - 1;
+    rows.push({ fixture, universe, address, end });
+    address = end + 1;
+  }
+  return { rows, skipped };
+}
+  return fixturePatch;
+})();
+function mountFixturePatch(figure, caption) {
+  const sample = { address: 498, footprint: 16 };
+  const host = document.createElement("div");
+  host.className = "sdiMonitor dmxMonitor";
+  host.innerHTML = `<header><div><span class="sdiEyebrow">PATCH PLANNING</span><h3>DMX fixture address counter</h3></div></header>
+    <div class="dmxInputs"><label>Starting DMX slot<input type="number" min="1" max="512" value="498"></label>
+    <label>Slots per fixture<input type="number" min="1" max="512" value="16"></label></div>
+    <div class="dmxSlots" aria-hidden="true"></div><div class="dmxAxis" aria-hidden="true"></div>
+    <p class="dmxReadout" role="status"></p><footer><button type="button">Reset example</button>
+    <a rel="noopener noreferrer" href="https://avbydave.com/field-kit/power-lighting/#patch">Open address counter</a></footer>`;
+  const [start,size] = host.querySelectorAll("input");
+  const slots = host.querySelector(".dmxSlots");
+  const axis = host.querySelector(".dmxAxis");
+  const status = host.querySelector("[role=status]");
+  const link = host.querySelector("a");
+  function render() {
+    const address = start.valueAsNumber;
+    const footprint = size.valueAsNumber;
+    try {
+      const { rows } = fixturePatchModel({protocol:"dmx", universe:1, address, footprint, count:1});
+      const fit = rows[0].universe === 1;
+      const end = address + footprint - 1;
+      const lower = Math.min(address, 497);
+      const upper = Math.min(Math.max(end,lower+15),512);
+      slots.replaceChildren(...Array.from({length:16}, (_, index) => {
+        const firstSlot = lower + Math.floor((upper - lower + 1) * index / 16);
+        const lastSlot = lower + Math.ceil((upper - lower + 1) * (index+1) / 16) - 1;
+        const segment = document.createElement("span");
+        segment.dataset.used = String(lastSlot >= address && firstSlot <= end);
+        return segment;
+      }));
+      axis.textContent = "";
+      for (const edge of [lower, upper]) {
+        const label = document.createElement("span");
+        label.textContent = edge;
+        axis.append(label);
+      }
+      slots.hidden = axis.hidden = false;
+      host.dataset.ready = String(fit);
+      const excess = end - 512;
+      status.textContent = fit ? `Fits in universe 1. Active slots ${address}–${end}.` :
+        `${excess} ${excess === 1 ? "slot" : "slots"} short. This planner starts the whole fixture at universe 2, slot 1.`;
+      link.href = "https://avbydave.com/field-kit/power-lighting/?" +
+        new URLSearchParams({calc:"patch", "in.protocol":"dmx", "in.universe":1, "in.address":address, "in.footprint":footprint, "in.count":1}) + "#patch";
+    } catch (error) {
+      slots.hidden = axis.hidden = true;
+      host.dataset.ready = "false";
+      status.textContent = error.message;
+      link.href = "https://avbydave.com/field-kit/power-lighting/#patch";
+    }
+  }
+  host.addEventListener("input", render);
+  host.querySelector("button").addEventListener("click", () => {
+    start.value = sample.address;
+    size.value = sample.footprint;
+    render();
+  });
+  figure.insertBefore(host,caption);
+  render();
+}
+
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
@@ -2036,6 +2158,10 @@ const frameCadence = (() => {
         else frameCadence.mount(host, "Open 3D Signal Lab", () => openLabModel("cadence"));
         svg.setAttribute("hidden", "");
         caption.hidden = true;
+        figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "fixture-patch") {
+        mountFixturePatch(figure,caption);
+        svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
       } else if (alternate) {
         const toggle = document.createElement("button");
