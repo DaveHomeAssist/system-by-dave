@@ -4,6 +4,12 @@
   "repos": [
     "DaveHomeAssist/system-by-dave"
   ],
+  "throwlineShowcase": {
+    "date": "2026-12-07",
+    "route": "https://avbydave.com/#tools",
+    "scope": "Lead the Tools view with a manual Stage 3D projection study. Show the same 16 × 9 ft screen with two positions and direct links to the corrected scene and calculator.",
+    "acceptance": "Verify readable front and spatial views, keyboard focus, responsive containment, and both tool routes. The sample is a manual estimate for planning."
+  },
   "throwlineStageDesign": {
     "date": "2026-12-05",
     "route": "https://avbydave.com/ProjectorThrow/Stage3D.html",

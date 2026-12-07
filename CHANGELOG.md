@@ -1,5 +1,11 @@
 # Changelog
 
+## December 7, 2026. Throwline showcase
+
+The AV by Dave Tools page leads with a Stage 3D projection study. Front views
+show what changes between an 18 ft set mark and a 22 ft set mark for the same
+16 × 9 ft screen. Open the manual example in Stage 3D or go to the calculator.
+
 ## December 6, 2026. AV search
 
 The homepage links to a searchable directory of public tools, equipment models, field guides and Daily editions. Search results open the matching page, model or lesson. Thirteen Field Kit calculators can share their numeric and enumerated inputs. Opening a result link preserves the recipient’s saved unit preference.
