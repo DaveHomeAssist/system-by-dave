@@ -2070,7 +2070,7 @@ function mountFixturePatch(figure, caption) {
     <label>Slots per fixture<input type="number" min="1" max="512" value="16"></label></div>
     <div class="dmxSlots" aria-hidden="true"></div><div class="dmxAxis" aria-hidden="true"></div>
     <p class="dmxReadout" role="status"></p><footer><button type="button">Reset example</button>
-    <a href="https://avbydave.com/field-kit/power-lighting/?calc=patch#patch">Open address counter</a></footer>`;
+    <a rel="noopener noreferrer" href="https://avbydave.com/field-kit/power-lighting/#patch">Open address counter</a></footer>`;
   const [start,size] = host.querySelectorAll("input");
   const slots = host.querySelector(".dmxSlots");
   const axis = host.querySelector(".dmxAxis");
@@ -2104,7 +2104,7 @@ function mountFixturePatch(figure, caption) {
       status.textContent = fit ? `Fits in universe 1. Active slots ${address}–${end}.` :
         `${excess} ${excess === 1 ? "slot" : "slots"} short. This planner starts the whole fixture at universe 2, slot 1.`;
       link.href = "https://avbydave.com/field-kit/power-lighting/?" +
-        new URLSearchParams({calc:"patch", protocol:"dmx", universe:1, address, footprint, count:1}) + "#patch";
+        new URLSearchParams({calc:"patch", "in.protocol":"dmx", "in.universe":1, "in.address":address, "in.footprint":footprint, "in.count":1}) + "#patch";
     } catch (error) {
       slots.hidden = axis.hidden = true;
       host.dataset.ready = "false";
