@@ -25,6 +25,14 @@ This directory is application source; `apps/**` is not published to Pages.
 - `vendor/fmp.mjs`, `vendor/performer.mjs` — pinned esbuild bundles of
   `apps/fmp-camera-sim` render modules (entries in `vendor/*-entry.ts`), kept as
   released on December 4, 2026 so the scene does not drift with simulator changes.
+- `performer-hd.mjs` — the presenter: jointed procedural figure (face, hair, headset,
+  shirt with collar/placket/buttons, belt, trousers, shoes) on the same `update()` walk
+  API as `vendor/performer.mjs`, which it replaces in the film.
+- `scene-upgrade.mjs` — the December 8 look pass: animated LED wall with cabinet seams
+  and pixel lattice plus RectAreaLight spill, glossy black deck reflecting the wall,
+  folded velour upstage and WST house drapes, overhead truss with fixtures and haze
+  beams, key/rim spots with shadows, PBR room materials and wood planks at WST, studio
+  environment reflections on the ATEM and Barco, and a light bloom pass.
 - `vendor/meshopt-simplifier.mjs` (meshoptimizer 1.3, MIT) and `vendor/wst-visibility.mjs`.
 
 ## Render the homepage cuts
@@ -46,4 +54,4 @@ in `av-home/index.html`. Quick checks: `node render.cjs --crop desktop --times 2
 renders just those instants. The 2× desktop render takes about 2.7 s per frame on
 SwiftShader.
 
-Current delivery: desktop 1440×1500 (rendered at 1920×2000 and downsampled), phone 1080×994 (rendered at 1440×1324), 30 fps, 540 frames, 18.000 s, H.264 High Level 4.2.
+Current delivery (desktop CRF 26, phone CRF 23): desktop 1440×1500, phone 1080×994 (both rendered with `--scale 1.5`), 30 fps, 540 frames, 18.000 s, H.264 High Level 4.2.
