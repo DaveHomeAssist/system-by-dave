@@ -8,7 +8,7 @@ fps=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['fps'])" "$
 # Canvas PNGs are full-range sRGB; convert to limited-range BT.709. Light temporal
 # denoise plus deband smooths gradient steps without softening edges.
 vf_common='hqdn3d=0:0:2:2,deband=1thr=0.012:2thr=0.012:3thr=0.012:range=12:blur=1'
-x264='aq-mode=3:aq-strength=0.9:deblock=-1,-1:psy-rd=1.0,0.1:bframes=4:ref=5:keyint=60:min-keyint=30'
+x264='aq-mode=3:aq-strength=0.9:deblock=-1,-1:psy-rd=1.0,0.1:bframes=4:ref=4:keyint=60:min-keyint=30'
 enc() {
   ffmpeg -hide_banner -loglevel error -y -framerate "$fps" -i "$1/frame-%04d.png" -an \
     -vf "$2,$vf_common,scale=out_range=limited:in_color_matrix=bt709:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p" \
