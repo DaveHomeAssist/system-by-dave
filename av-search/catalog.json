@@ -30,6 +30,72 @@
     "keywords": "Plug in an outside laptop without firing cues. osc guest laptop feedback loop show network qlab eos vlan"
   },
   {
+    "title": "SDI cable reach: reading maker tables",
+    "href": "/learn/video-sdi-cable-reach/",
+    "category": "Guide",
+    "keywords": "Loss budgets, half clock frequency and real coax reach. sdi coax cable reach loss budget 3g belden canare"
+  },
+  {
+    "title": "Extender won't pass picture",
+    "href": "/learn/video-extender-no-picture/",
+    "category": "Guide",
+    "keywords": "Power, link, then picture: an HDBaseT fault tree. hdbaset extender no picture link light edid hdcp"
+  },
+  {
+    "title": "How a fiber camera chain fits together",
+    "href": "/learn/cameras-fiber-camera-chain/",
+    "category": "Guide",
+    "keywords": "SMPTE fiber, returns, tally, talkback and one locked format. smpte fiber ccu tally talkback return feed broadcast camera"
+  },
+  {
+    "title": "LED processors compared",
+    "href": "/learn/led-processors-compared/",
+    "category": "Guide",
+    "keywords": "Capacity, mapping, calibration, latency and redundancy. led processor brompton novastar receiving card led wall"
+  },
+  {
+    "title": "Projector throw and brightness",
+    "href": "/learn/projection-throw-and-brightness/",
+    "category": "Guide",
+    "keywords": "Throw ratio and foot-lamberts with a worked example. projector throw ratio lumens foot-lambert screen gain"
+  },
+  {
+    "title": "USB DMX interfaces compared",
+    "href": "/learn/lighting-usb-dmx-interfaces/",
+    "category": "Guide",
+    "keywords": "Why buffered, isolated interfaces hold timing. usb dmx enttec dmx dongle isolation rdm"
+  },
+  {
+    "title": "Opto-splitters and RDM faults",
+    "href": "/learn/lighting-opto-splitter-rdm-faults/",
+    "category": "Guide",
+    "keywords": "Read the indicators before you swap the box. opto-splitter dmx splitter rdm proplex fault"
+  },
+  {
+    "title": "Advancing a show: what to ask",
+    "href": "/learn/gig-advancing-a-show/",
+    "category": "Guide",
+    "keywords": "A company-neutral advance checklist. advance run of show load-in show caller checklist"
+  },
+  {
+    "title": "Video Assist menus, hands-on",
+    "href": "/learn/video-video-assist-menus/",
+    "category": "Guide",
+    "keywords": "Where every setting lives on the 7 inch 12G HDR. video assist blackmagic field monitor recorder menus"
+  },
+  {
+    "title": "SoundSwitch quick reference",
+    "href": "/learn/lighting-soundswitch-quick-reference/",
+    "category": "Guide",
+    "keywords": "Console habits translated to a beat-locked timeline. soundswitch dj lighting autoloop engine lighting art-net"
+  },
+  {
+    "title": "SmartFade menu reference",
+    "href": "/learn/lighting-smartfade-menus/",
+    "category": "Guide",
+    "keywords": "Every menu, its risk, and the manual's contradictions. smartfade etc small desk patch stack"
+  },
+  {
     "title": "Switcher and Audio Desk Specs",
     "href": "/console-guide/desks/",
     "category": "Guide",
