@@ -19,7 +19,7 @@ enc() {
 # H.264 Level 4.2 caps a frame at 8704 macroblocks, so desktop is delivered at 1440x1500
 # (8460 MBs); render it with --scale 1.5. Phone renders at --scale 1.5 too.
 enc "$desk" "scale=1440:1500:in_range=full:out_range=full:flags=lanczos" "${DESKTOP_CRF:-26}" "$out/follow-the-picture.mp4"
-enc "$phone" "scale=1080:994:in_range=full:out_range=full:flags=lanczos" "${PHONE_CRF:-23}" "$out/follow-the-picture-phone.mp4"
+enc "$phone" "scale=1080:994:in_range=full:out_range=full:flags=lanczos" "${PHONE_CRF:-26}" "$out/follow-the-picture-phone.mp4"
 # Poster: the same still the homepage has used since release (ATEM multiview, 6.33 s).
 ffmpeg -hide_banner -loglevel error -y -ss 6.333 -i "$out/follow-the-picture.mp4" -frames:v 1 \
   -q:v 3 "$out/follow-the-picture.jpg"
