@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-av-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The extender won't pass picture | AV by Dave</title>
+<meta name="description" content="A fault tree for HDMI over category cable (HDBaseT and similar): power, link, then picture. Split the problem in half with a known-good short cable and a direct connection before you swap anything expensive.">
+<meta name="theme-color" content="#eee8df" data-av-theme-color="light"><meta name="theme-color" content="#0c1016" data-av-theme-color="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://avbydave.com/learn/video-extender-no-picture/">
+<meta property="og:title" content="The extender won't pass picture | AV by Dave"><meta property="og:description" content="A fault tree for HDMI over category cable (HDBaseT and similar): power, link, then picture. Split the problem in half with a known-good short cable and a direct connection before you swap anything expensive."><meta property="og:type" content="article"><meta property="og:url" content="https://avbydave.com/learn/video-extender-no-picture/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The extender won't pass picture | AV by Dave"><meta name="twitter:description" content="A fault tree for HDMI over category cable (HDBaseT and similar): power, link, then picture. Split the problem in half with a known-good short cable and a direct connection before you swap anything expensive."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../../css/av-glossary.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/av-theme-mode.js"></script>
+<script src="../../learn/learn.js" defer></script>
+<script type="module" src="../../js/av-glossary.mjs"></script>
+</head>
+<body>
+<a href="#main" class="kb-skip">Skip to the article</a>
+<header class="kb-top">
+<a class="kb-brand" href="/">AV by Dave</a>
+<nav aria-label="AV by Dave">
+<a href="../../learn/">Learn</a><a href="../../av/">Console</a><a href="../../field-kit/">Field Kit</a><a href="../../blog/">Blog</a>
+</nav>
+<button type="button" class="kb-theme" data-kb-theme aria-pressed="false">Light mode</button>
+</header>
+<div class="kb-shell">
+<nav class="kb-rail" aria-label="Learn articles"><a class="kb-rail-home" href="../../learn/">All articles</a><h2>Video and signal</h2><ul><li><a href="../../learn/video-hdmi-to-sdi-conversion/">HDMI to SDI: converters, DAs and monitors for a flypack</a></li><li><a href="../../learn/video-sdi-cable-reach/">SDI cable reach: how to read the maker's distance table</a></li><li><a href="../../learn/video-extender-no-picture/" aria-current="page">The extender won't pass picture</a></li><li><a href="../../learn/video-video-assist-menus/">Video Assist 7&quot; 12G HDR menus, hands-on</a></li></ul><h2>Cameras</h2><ul><li><a href="../../learn/cameras-connect-a-ptz/">Connect a PTZ camera</a></li><li><a href="../../learn/cameras-fiber-camera-chain/">How a fiber broadcast camera chain fits together</a></li></ul><h2>LED and projection</h2><ul><li><a href="../../learn/led-processors-compared/">LED processors: what the brands actually do differently</a></li><li><a href="../../learn/projection-throw-and-brightness/">Projector throw and brightness, a worked example</a></li></ul><h2>Lighting control</h2><ul><li><a href="../../learn/lighting-unicast-vs-multicast/">Unicast vs multicast on a lighting network</a></li><li><a href="../../learn/lighting-usb-dmx-interfaces/">USB DMX interfaces: why the cheap dongle drops out</a></li><li><a href="../../learn/lighting-opto-splitter-rdm-faults/">Opto-splitters and RDM: reading the lights before you swap the box</a></li><li><a href="../../learn/lighting-soundswitch-quick-reference/">SoundSwitch for console programmers: a quick reference</a></li><li><a href="../../learn/lighting-smartfade-menus/">ETC SmartFade menu reference</a></li></ul><h2>Show networks</h2><ul><li><a href="../../learn/networks-guest-laptops-and-feedback-loops/">Guest laptops on the show network, and how to stop show-control loops</a></li></ul><h2>Working the gig</h2><ul><li><a href="../../learn/gig-advancing-a-show/">Advancing a show: what to ask before load-in</a></li></ul></nav>
+<main id="main" class="kb-main" tabindex="-1">
+<article class="kb-article">
+<p class="kb-crumb"><a href="../">Learn</a> › Video and signal</p>
+<h1>The extender won't pass picture</h1>
+<p class="kb-lead">A fault tree for HDMI over category cable (HDBaseT and similar): power, link, then picture. Split the problem in half with a known-good short cable and a direct connection before you swap anything expensive.</p>
+<p class="kb-meta">Troubleshooting · Last verified 2026-12-08 · <a href="#accuracy">Accuracy log</a></p>
+<div data-av-terms="edid hdcp bit-depth" hidden></div>
+<nav class="kb-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#start-with-a-baseline">Start with a baseline</a></li><li><a href="#1-power">1. Power</a></li><li><a href="#2-link">2. Link</a></li><li><a href="#3-picture">3. Picture</a></li><li><a href="#loop-out-is-only-half-the-answer">Loop-out is only half the answer</a></li><li><a href="#edid-the-quiet-cause">EDID: the quiet cause</a></li><li><a href="#re-run-the-handshake">Re-run the handshake</a></li></ul></nav>
+<p><strong>An extender pair is three problems stacked: power, link, and picture.</strong> Work them in that order and you can usually find the fault in under ten minutes without touching the long cable.</p>
+<aside class="kb-note"><p><strong>Rule of thumb:</strong> before you blame the run in the wall, prove the source and the display work together on a short HDMI cable.</p></aside>
+<h2 id="start-with-a-baseline">Start with a baseline</h2>
+<p>Plug the source straight into the display with a short HDMI cable you already trust. Pick a format both ends accept, such as 1080p60.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Result</th><th scope="col">What it tells you</th><th scope="col">Next</th></tr></thead><tbody><tr><td>No picture direct</td><td>The fault is not the extender</td><td>Check the display input and the source output setting. Swap one device at a time until you have a pair that works</td></tr><tr><td>Picture direct</td><td>Source and display are good</td><td>Put the extender pair back and keep this pair as your baseline</td></tr></tbody></table></div>
+<p>Keep that baseline pair for every test that follows. Changing two things at once is how a ten minute fault becomes an hour.</p>
+<h2 id="1-power">1. Power</h2>
+<p>Both units need to show their expected power state. Some pairs power the far end over the category cable; some need a supply at each end.</p>
+<ul><li><strong>No power light:</strong> check the circuit, then try a known-good supply.</li><li><strong>Remotely powered far end is dark:</strong> the link has to be up before power arrives. Treat it as a link fault.</li></ul>
+<h2 id="2-link">2. Link</h2>
+<p>The link light tells you whether the transmitter and receiver can talk at all.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Link light</th><th scope="col">Meaning</th><th scope="col">Do this</th></tr></thead><tbody><tr><td>Off</td><td>No connection</td><td>Check you joined the HDBaseT ports, not a LAN or control port. Confirm the two units are a supported pair</td></tr><tr><td>Flashing</td><td>Poor connection between the units</td><td>Check terminations and patch points</td></tr><tr><td>Solid</td><td>Link is up</td><td>Move on to picture</td></tr></tbody></table></div>
+<p><strong>The bench test:</strong> connect the transmitter and receiver with one short, factory-made, shielded category cable, 5e or better.</p>
+<ul><li><strong>Link comes up:</strong> the installed cable is the suspect. Put it back one section at a time, run, then each patch panel, and note where the link drops.</li><li><strong>Link stays down:</strong> the pair or its power is the suspect. Try a known-good pair on the same short cable.</li></ul>
+<h2 id="3-picture">3. Picture</h2>
+<p>Link is solid and the screen is still black. Now it is a format or handshake problem.</p>
+<ol><li>Test the receiver's HDMI output with your baseline cable and display.</li><li>Drop the source to a lower format both ends support. Note resolution, refresh, color sampling, bit depth and whether the content is protected.</li><li><strong>Lower format works:</strong> the original format is beyond something in the chain. Compare it against the source, transmitter, receiver and display, and check it against the extender's bandwidth limit.</li><li><strong>Only protected content fails:</strong> it is HDCP. Every device in the chain has to support the version the content requires.</li><li><strong>Nothing works at any format:</strong> check the receiver's output and the display input separately with baseline devices before you swap hardware.</li></ol>
+<h2 id="loop-out-is-only-half-the-answer">Loop-out is only half the answer</h2>
+<p>Many transmitters have an HDMI loop-out. A picture there proves the source and the transmitter's input. It says nothing about the link or the far end. A blank loop-out often means the loop-out's own EDID setting, not a dead transmitter.</p>
+<h2 id="edid-the-quiet-cause">EDID: the quiet cause</h2>
+<p>The source picks its format from the EDID it reads. With an extender in the way, it may read the display's EDID, the transmitter's built-in table, or nothing. If a lower format fixes the picture, lock or emulate an EDID that advertises a format every device can carry, on models that support it. Put the original setting back when the test ends.</p>
+<h2 id="re-run-the-handshake">Re-run the handshake</h2>
+<p>After any change, repeat the startup on an isolated path. If the units have separate power and the manuals allow it, bring up the display, then the receiver, then the transmitter, then the source. Confirm the resulting format on the actual screen, not on a loop-out.</p>
+<p>Walk through it step by step with the <a href="../../field-kit/troubleshooting/#handshake">HDMI Handshake Walkthrough</a>, and check the format against the link with <a href="../../field-kit/#bandwidth-fit">Video bandwidth fit</a>.</p>
+<section class="kb-related" aria-labelledby="try"><h2 id="try">Try it</h2><ul><li><a href="../../field-kit/#extender-check">HDMI Extender Check</a></li><li><a href="../../field-kit/troubleshooting/#handshake">HDMI Handshake Walkthrough</a></li><li><a href="../../field-kit/#bandwidth-fit">Video Bandwidth Fit</a></li><li><a href="../../field-kit/#connector-capabilities">Connector Capability Sheet</a></li><li><a href="../../av-video/">AV Video</a></li></ul></section>
+
+<section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol class="kb-sources"><li id="src-atlona-kb01534"><a href="https://support.atlona.com/hc/en-us/articles/360013492914-KB01534-How-to-Troubleshoot-HDBaseT-Extenders" rel="noopener noreferrer">Atlona KB01534, How to troubleshoot HDBaseT extenders</a></li><li id="src-atlona-kb01284"><a href="https://support.atlona.com/hc/en-us/articles/115002785653-KB01284-What-does-a-flashing-blinking-LINK-LED-light-mean" rel="noopener noreferrer">Atlona KB01284, What a flashing LINK LED means</a></li><li id="src-atlona-edid"><a href="https://support.atlona.com/hc/en-us/articles/360050642573-AVA-Extenders-Enable-Disable-Static-EDID" rel="noopener noreferrer">Atlona, enabling and disabling static EDID on AVA extenders</a></li></ol></section>
+<section aria-labelledby="accuracy"><h2 id="accuracy">Accuracy log</h2>
+<p>Each claim is labeled confirmed, corrected, unverified or estimate, the same scale the Gear Reference uses.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Accuracy log"><table><thead><tr><th scope="col">Claim</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Order of checks is power, then link, then video and audio</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-atlona-kb01534">Source</a>. Read on the Atlona page in December 2026. The page is written for Atlona units; the order applies to any category cable extender.</td></tr><tr><td>Test the link with a short factory-made shielded category 5e or better cable; if the link returns, the installed cable is suspect</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-atlona-kb01534">Source</a>. Read in December 2026.</td></tr><tr><td>A flashing LINK LED means a poor connection between transmitter and receiver, and a healthy link is solid</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-atlona-kb01284">Source</a>. Atlona's meaning. Other brands may use different LED codes; read the model's manual.</td></tr><tr><td>Static or emulated EDID as a fix for a format mismatch</td><td><span class="kb-status kb-unverified" title="Unverified: stated here but not yet rechecked against a primary source.">unverified</span></td><td><a href="#src-atlona-edid">Source</a>. The setting exists on some models only. Confirm in the manual for the unit you have.</td></tr><tr><td>Loop-out proves only the local side, and the power-on order display, receiver, transmitter, source</td><td><span class="kb-status kb-estimate" title="Estimate: field judgement or illustration, not a maker claim.">estimate</span></td><td>Field practice. Some remotely powered pairs start together and have no meaningful order.</td></tr></tbody></table></div>
+</section>
+<nav class="kb-pager" aria-label="More articles"><a href="../video-sdi-cable-reach/" rel="prev">Previous: SDI cable reach: how to read the maker's distance table</a><a href="../cameras-fiber-camera-chain/" rel="next">Next: How a fiber broadcast camera chain fits together</a></nav>
+<p class="kb-foot">Spot an error or have a field tip? <a href="mailto:avbydave@gmail.com">avbydave@gmail.com</a>.</p>
+</article>
+</main>
+</div>
+</body>
+</html>

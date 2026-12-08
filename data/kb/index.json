@@ -3,19 +3,84 @@
   "title": "Learn",
   "summary": "Free, sourced AV explainers and field procedures from a working Philadelphia video engineer. Venue-neutral, with an accuracy log on every article.",
   "categories": [
-    { "id": "video-signal", "name": "Video and signal" },
-    { "id": "cameras", "name": "Cameras" },
-    { "id": "led-projection", "name": "LED and projection" },
-    { "id": "lighting-control", "name": "Lighting control" },
-    { "id": "show-networks", "name": "Show networks" },
-    { "id": "show-control", "name": "Show control and playback" },
-    { "id": "audio-rf-comms", "name": "Audio, RF and comms" },
-    { "id": "working-the-gig", "name": "Working the gig" }
+    {
+      "id": "video-signal",
+      "name": "Video and signal"
+    },
+    {
+      "id": "cameras",
+      "name": "Cameras"
+    },
+    {
+      "id": "led-projection",
+      "name": "LED and projection"
+    },
+    {
+      "id": "lighting-control",
+      "name": "Lighting control"
+    },
+    {
+      "id": "show-networks",
+      "name": "Show networks"
+    },
+    {
+      "id": "show-control",
+      "name": "Show control and playback"
+    },
+    {
+      "id": "audio-rf-comms",
+      "name": "Audio, RF and comms"
+    },
+    {
+      "id": "working-the-gig",
+      "name": "Working the gig"
+    }
   ],
   "articles": [
-    { "id": "video-hdmi-to-sdi-conversion" },
-    { "id": "cameras-connect-a-ptz" },
-    { "id": "lighting-unicast-vs-multicast" },
-    { "id": "networks-guest-laptops-and-feedback-loops" }
+    {
+      "id": "video-hdmi-to-sdi-conversion"
+    },
+    {
+      "id": "cameras-connect-a-ptz"
+    },
+    {
+      "id": "lighting-unicast-vs-multicast"
+    },
+    {
+      "id": "networks-guest-laptops-and-feedback-loops"
+    },
+    {
+      "id": "video-sdi-cable-reach"
+    },
+    {
+      "id": "video-extender-no-picture"
+    },
+    {
+      "id": "cameras-fiber-camera-chain"
+    },
+    {
+      "id": "led-processors-compared"
+    },
+    {
+      "id": "projection-throw-and-brightness"
+    },
+    {
+      "id": "lighting-usb-dmx-interfaces"
+    },
+    {
+      "id": "lighting-opto-splitter-rdm-faults"
+    },
+    {
+      "id": "gig-advancing-a-show"
+    },
+    {
+      "id": "video-video-assist-menus"
+    },
+    {
+      "id": "lighting-soundswitch-quick-reference"
+    },
+    {
+      "id": "lighting-smartfade-menus"
+    }
   ]
 }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-av-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Assist 7&quot; 12G HDR menus, hands-on | AV by Dave</title>
+<meta name="description" content="Where everything lives on a Blackmagic Video Assist 7&quot; 12G HDR: the five menu tabs, the settings you change on every job, and the scope and LUT screens. Mapped from a unit on software 3.12.">
+<meta name="theme-color" content="#eee8df" data-av-theme-color="light"><meta name="theme-color" content="#0c1016" data-av-theme-color="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://avbydave.com/learn/video-video-assist-menus/">
+<meta property="og:title" content="Video Assist 7&quot; 12G HDR menus, hands-on | AV by Dave"><meta property="og:description" content="Where everything lives on a Blackmagic Video Assist 7&quot; 12G HDR: the five menu tabs, the settings you change on every job, and the scope and LUT screens. Mapped from a unit on software 3.12."><meta property="og:type" content="article"><meta property="og:url" content="https://avbydave.com/learn/video-video-assist-menus/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Video Assist 7&quot; 12G HDR menus, hands-on | AV by Dave"><meta name="twitter:description" content="Where everything lives on a Blackmagic Video Assist 7&quot; 12G HDR: the five menu tabs, the settings you change on every job, and the scope and LUT screens. Mapped from a unit on software 3.12."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../../css/av-glossary.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/av-theme-mode.js"></script>
+<script src="../../learn/learn.js" defer></script>
+<script type="module" src="../../js/av-glossary.mjs"></script>
+</head>
+<body>
+<a href="#main" class="kb-skip">Skip to the article</a>
+<header class="kb-top">
+<a class="kb-brand" href="/">AV by Dave</a>
+<nav aria-label="AV by Dave">
+<a href="../../learn/">Learn</a><a href="../../av/">Console</a><a href="../../field-kit/">Field Kit</a><a href="../../blog/">Blog</a>
+</nav>
+<button type="button" class="kb-theme" data-kb-theme aria-pressed="false">Light mode</button>
+</header>
+<div class="kb-shell">
+<nav class="kb-rail" aria-label="Learn articles"><a class="kb-rail-home" href="../../learn/">All articles</a><h2>Video and signal</h2><ul><li><a href="../../learn/video-hdmi-to-sdi-conversion/">HDMI to SDI: converters, DAs and monitors for a flypack</a></li><li><a href="../../learn/video-sdi-cable-reach/">SDI cable reach: how to read the maker's distance table</a></li><li><a href="../../learn/video-extender-no-picture/">The extender won't pass picture</a></li><li><a href="../../learn/video-video-assist-menus/" aria-current="page">Video Assist 7&quot; 12G HDR menus, hands-on</a></li></ul><h2>Cameras</h2><ul><li><a href="../../learn/cameras-connect-a-ptz/">Connect a PTZ camera</a></li><li><a href="../../learn/cameras-fiber-camera-chain/">How a fiber broadcast camera chain fits together</a></li></ul><h2>LED and projection</h2><ul><li><a href="../../learn/led-processors-compared/">LED processors: what the brands actually do differently</a></li><li><a href="../../learn/projection-throw-and-brightness/">Projector throw and brightness, a worked example</a></li></ul><h2>Lighting control</h2><ul><li><a href="../../learn/lighting-unicast-vs-multicast/">Unicast vs multicast on a lighting network</a></li><li><a href="../../learn/lighting-usb-dmx-interfaces/">USB DMX interfaces: why the cheap dongle drops out</a></li><li><a href="../../learn/lighting-opto-splitter-rdm-faults/">Opto-splitters and RDM: reading the lights before you swap the box</a></li><li><a href="../../learn/lighting-soundswitch-quick-reference/">SoundSwitch for console programmers: a quick reference</a></li><li><a href="../../learn/lighting-smartfade-menus/">ETC SmartFade menu reference</a></li></ul><h2>Show networks</h2><ul><li><a href="../../learn/networks-guest-laptops-and-feedback-loops/">Guest laptops on the show network, and how to stop show-control loops</a></li></ul><h2>Working the gig</h2><ul><li><a href="../../learn/gig-advancing-a-show/">Advancing a show: what to ask before load-in</a></li></ul></nav>
+<main id="main" class="kb-main" tabindex="-1">
+<article class="kb-article">
+<p class="kb-crumb"><a href="../">Learn</a> › Video and signal</p>
+<h1>Video Assist 7&quot; 12G HDR menus, hands-on</h1>
+<p class="kb-lead">Where everything lives on a Blackmagic Video Assist 7&quot; 12G HDR: the five menu tabs, the settings you change on every job, and the scope and LUT screens. Mapped from a unit on software 3.12.</p>
+<p class="kb-meta">Gear guide · Last verified 2026-12-08 · <a href="#accuracy">Accuracy log</a></p>
+<div data-av-terms="timecode sdi frame-rate" hidden></div>
+<nav class="kb-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#getting-around">Getting around</a></li><li><a href="#record">RECORD</a></li><li><a href="#monitor">MONITOR</a></li><li><a href="#audio">AUDIO</a></li><li><a href="#setup">SETUP</a></li><li><a href="#luts">LUTS</a></li><li><a href="#before-you-rely-on-it-as-a-converter">Before you rely on it as a converter</a></li></ul></nav>
+<p><strong>It is a monitor first, a recorder second, and a converter almost not at all.</strong> Most of what you'll change on a job lives on five tabs behind one icon. This map comes from a unit on software 3.12; check the version under Setup before trusting a label.</p>
+<aside class="kb-note"><p><strong>Rule of thumb:</strong> edits apply the moment you tap them. There is no confirm step, so look before you touch.</p></aside>
+<h2 id="getting-around">Getting around</h2>
+<p>From the live picture, three icons do almost everything:</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Icon</th><th scope="col">Opens</th></tr></thead><tbody><tr><td>Sliders</td><td>The menu, on the last tab you used. Tap it again to go back to the picture</td></tr><tr><td>Scope</td><td>Scope view: Video, Waveform, Parade, Vector, Histogram. A gear opens scope brightness and background opacity</td></tr><tr><td>Battery</td><td>Battery overlay for both slots</td></tr></tbody></table></div>
+<p>Tabs switch instantly. Chevrons and page dots move between pages inside a tab.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Tab</th><th scope="col">Pages</th><th scope="col">What lives there</th></tr></thead><tbody><tr><td>RECORD</td><td>2</td><td>Input, codec, record trigger</td></tr><tr><td>MONITOR</td><td>2</td><td>Focus assist, overlays, clean feed</td></tr><tr><td>AUDIO</td><td>3</td><td>Channels, XLR inputs, meters, headphones</td></tr><tr><td>SETUP</td><td>4</td><td>Name, timecode, outputs, HDR, reset</td></tr><tr><td>LUTS</td><td>2</td><td>Installed LUT list</td></tr></tbody></table></div>
+<h2 id="record">RECORD</h2>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Options</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Input</td><td>SDI, HDMI</td><td>Pick before anything else</td></tr><tr><td>Codec</td><td>Blackmagic RAW, ProRes, DNxHR</td><td>RAW needs a supported camera</td></tr><tr><td>Codec quality</td><td>Depends on codec</td><td>DNxHR showed HQX, SQ, LB and MXF variants</td></tr><tr><td>Trigger record</td><td>None, Video Start/Stop, Timecode Run</td><td>Use with a camera that sends a record flag</td></tr><tr><td>If card drops frame</td><td>Alert, Stop Recording</td><td>Stop is safer for deliverables</td></tr><tr><td>Apply LUT in file</td><td>On, Off</td><td>Bakes the display LUT into the recording</td></tr></tbody></table></div>
+<h2 id="monitor">MONITOR</h2>
+<p>Page 1 sets focus assist type and color, screen rotation and anamorphic de-squeeze. Page 2 is a grid of on/off toggles: clean feed, display 3D LUT, zebra, focus assist, frame guides, grid, false color and blue only.</p>
+<p><strong>Clean feed</strong> removes the overlays from the screen. Turn it off if you can't find your scopes.</p>
+<h2 id="audio">AUDIO</h2>
+<ul><li><strong>Page 1:</strong> recorded channel count and which channels the XLR inputs record to, with meters for all channels.</li><li><strong>Page 2:</strong> each XLR as Mic or Line, level, a 15 dB pad, and phantom power. Phantom is per input; check it is off before you plug in a line-level source.</li><li><strong>Page 3:</strong> monitor channels, meter type (VU or PPM at two reference levels), speaker level and headphone level.</li></ul>
+<h2 id="setup">SETUP</h2>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Page</th><th scope="col">Settings</th></tr></thead><tbody><tr><td>1</td><td>Unit name, language, date and time, software version, default format</td></tr><tr><td>2</td><td>Timecode input (video input, external, last clip regen, preset), drop or non-drop preference, preset, output</td></tr><tr><td>3</td><td>Tally LED and brightness, filename prefix and timestamp suffix, histogram, 3G-SDI output Level A or B</td></tr><tr><td>4</td><td>Playback and record HDR overrides, LCD white balance calibration, factory reset</td></tr></tbody></table></div>
+<p><strong>Default format</strong> is only a hint for when there is no input. It never overrides a live signal.</p>
+<p><strong>3G-SDI Level A or B</strong> matters at 1080p50 and above. If a downstream device shows no picture on a 3G feed, try the other level before swapping cables.</p>
+<h2 id="luts">LUTS</h2>
+<p>A list of installed LUTs. The bottom bar applies a LUT, opens LUT management and import, and deletes. Apply LUT in file on the RECORD tab decides whether the look is burned in.</p>
+<h2 id="before-you-rely-on-it-as-a-converter">Before you rely on it as a converter</h2>
+<p>It only copies. Whatever arrives on SDI or HDMI goes out both outputs in the same format. It will not change frame rate, interlace, or scale a computer resolution. Use a real converter for that; see <a href="../video-hdmi-to-sdi-conversion/">HDMI to SDI: converters, DAs and monitors</a>.</p>
+<p>Work out recording timecode with the <a href="../../field-kit/#timecode-math">Timecode calculator</a>.</p>
+<section class="kb-related" aria-labelledby="try"><h2 id="try">Try it</h2><ul><li><a href="../../av-video/">AV Video</a></li><li><a href="../../learn/video-hdmi-to-sdi-conversion/">HDMI to SDI: converters, DAs and monitors</a></li><li><a href="../../field-kit/#timecode-math">Timecode Calculator</a></li><li><a href="../../field-kit/references/#color">HDR and Chroma</a></li><li><a href="../../gear-reference.html">Gear Reference</a></li></ul></section>
+
+<section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol class="kb-sources"><li id="src-bmd-va"><a href="https://www.blackmagicdesign.com/products/blackmagicvideoassist" rel="noopener noreferrer">Blackmagic Design, Video Assist product page</a></li><li id="src-bmd-va-support"><a href="https://www.blackmagicdesign.com/support/family/monitoring-and-recording" rel="noopener noreferrer">Blackmagic Design, Video Assist support and manual downloads</a></li></ol></section>
+<section aria-labelledby="accuracy"><h2 id="accuracy">Accuracy log</h2>
+<p>Each claim is labeled confirmed, corrected, unverified or estimate, the same scale the Gear Reference uses.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Accuracy log"><table><thead><tr><th scope="col">Claim</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Menu layout, page counts, labels and options listed in this article</td><td><span class="kb-status kb-unverified" title="Unverified: stated here but not yet rechecked against a primary source.">unverified</span></td><td><a href="#src-bmd-va-support">Source</a>. Mapped from a unit on software 3.12 in November 2026 and checked against the manual where it describes them. Labels can change between software versions.</td></tr><tr><td>ProRes quality options 422 HQ, 422, LT, Proxy and Blackmagic RAW 3:1, 5:1, 8:1, 12:1, Q0, Q1, Q3, Q5</td><td><span class="kb-status kb-unverified" title="Unverified: stated here but not yet rechecked against a primary source.">unverified</span></td><td><a href="#src-bmd-va-support">Source</a>. From the manual; not seen on the mapped unit.</td></tr><tr><td>The monitor copies its active input to both outputs and does not frame-rate convert</td><td><span class="kb-status kb-unverified" title="Unverified: stated here but not yet rechecked against a primary source.">unverified</span></td><td><a href="#src-bmd-va-support">Source</a>. From the manual as read in November 2026.</td></tr><tr><td>Timecode Internal option is in the manual but was absent on the mapped unit</td><td><span class="kb-status kb-unverified" title="Unverified: stated here but not yet rechecked against a primary source.">unverified</span></td><td>Observed on software 3.12. Recheck on later versions.</td></tr></tbody></table></div>
+</section>
+<nav class="kb-pager" aria-label="More articles"><a href="../gig-advancing-a-show/" rel="prev">Previous: Advancing a show: what to ask before load-in</a><a href="../lighting-soundswitch-quick-reference/" rel="next">Next: SoundSwitch for console programmers: a quick reference</a></nav>
+<p class="kb-foot">Spot an error or have a field tip? <a href="mailto:avbydave@gmail.com">avbydave@gmail.com</a>.</p>
+</article>
+</main>
+</div>
+</body>
+</html>

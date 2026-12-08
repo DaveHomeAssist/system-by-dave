@@ -1,5 +1,9 @@
 # Changelog
 
+## December 8, 2026. Learn, eleven more articles
+
+Learn adds eleven sourced articles: reading SDI cable reach, an extender with no picture, the fiber camera chain, LED processors compared, projector throw and brightness, USB DMX interfaces, opto splitter and RDM faults, advancing a show, Video Assist menus, a SoundSwitch quick reference and SmartFade menus. Each is in the console's Learn group and available offline.
+
 ## December 7, 2026. Throwline showcase
 
 The AV by Dave Tools page leads with a Stage 3D projection study. Front views

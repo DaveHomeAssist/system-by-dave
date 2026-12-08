@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-av-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projector throw and brightness, a worked example | AV by Dave</title>
+<meta name="description" content="Two numbers place a projector: throw ratio gives the distance, and lumens over screen area gives the brightness. A full worked example for a 16 foot screen, with the derating that catalog figures leave out.">
+<meta name="theme-color" content="#eee8df" data-av-theme-color="light"><meta name="theme-color" content="#0c1016" data-av-theme-color="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://avbydave.com/learn/projection-throw-and-brightness/">
+<meta property="og:title" content="Projector throw and brightness, a worked example | AV by Dave"><meta property="og:description" content="Two numbers place a projector: throw ratio gives the distance, and lumens over screen area gives the brightness. A full worked example for a 16 foot screen, with the derating that catalog figures leave out."><meta property="og:type" content="article"><meta property="og:url" content="https://avbydave.com/learn/projection-throw-and-brightness/"><meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Projector throw and brightness, a worked example | AV by Dave"><meta name="twitter:description" content="Two numbers place a projector: throw ratio gives the distance, and lumens over screen area gives the brightness. A full worked example for a 16 foot screen, with the derating that catalog figures leave out."><meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/av-theme.css"><link rel="stylesheet" href="../../css/av-glossary.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/av-theme-mode.js"></script>
+<script src="../../learn/learn.js" defer></script>
+<script type="module" src="../../js/av-glossary.mjs"></script>
+</head>
+<body>
+<a href="#main" class="kb-skip">Skip to the article</a>
+<header class="kb-top">
+<a class="kb-brand" href="/">AV by Dave</a>
+<nav aria-label="AV by Dave">
+<a href="../../learn/">Learn</a><a href="../../av/">Console</a><a href="../../field-kit/">Field Kit</a><a href="../../blog/">Blog</a>
+</nav>
+<button type="button" class="kb-theme" data-kb-theme aria-pressed="false">Light mode</button>
+</header>
+<div class="kb-shell">
+<nav class="kb-rail" aria-label="Learn articles"><a class="kb-rail-home" href="../../learn/">All articles</a><h2>Video and signal</h2><ul><li><a href="../../learn/video-hdmi-to-sdi-conversion/">HDMI to SDI: converters, DAs and monitors for a flypack</a></li><li><a href="../../learn/video-sdi-cable-reach/">SDI cable reach: how to read the maker's distance table</a></li><li><a href="../../learn/video-extender-no-picture/">The extender won't pass picture</a></li><li><a href="../../learn/video-video-assist-menus/">Video Assist 7&quot; 12G HDR menus, hands-on</a></li></ul><h2>Cameras</h2><ul><li><a href="../../learn/cameras-connect-a-ptz/">Connect a PTZ camera</a></li><li><a href="../../learn/cameras-fiber-camera-chain/">How a fiber broadcast camera chain fits together</a></li></ul><h2>LED and projection</h2><ul><li><a href="../../learn/led-processors-compared/">LED processors: what the brands actually do differently</a></li><li><a href="../../learn/projection-throw-and-brightness/" aria-current="page">Projector throw and brightness, a worked example</a></li></ul><h2>Lighting control</h2><ul><li><a href="../../learn/lighting-unicast-vs-multicast/">Unicast vs multicast on a lighting network</a></li><li><a href="../../learn/lighting-usb-dmx-interfaces/">USB DMX interfaces: why the cheap dongle drops out</a></li><li><a href="../../learn/lighting-opto-splitter-rdm-faults/">Opto-splitters and RDM: reading the lights before you swap the box</a></li><li><a href="../../learn/lighting-soundswitch-quick-reference/">SoundSwitch for console programmers: a quick reference</a></li><li><a href="../../learn/lighting-smartfade-menus/">ETC SmartFade menu reference</a></li></ul><h2>Show networks</h2><ul><li><a href="../../learn/networks-guest-laptops-and-feedback-loops/">Guest laptops on the show network, and how to stop show-control loops</a></li></ul><h2>Working the gig</h2><ul><li><a href="../../learn/gig-advancing-a-show/">Advancing a show: what to ask before load-in</a></li></ul></nav>
+<main id="main" class="kb-main" tabindex="-1">
+<article class="kb-article">
+<p class="kb-crumb"><a href="../">Learn</a> › LED and projection</p>
+<h1>Projector throw and brightness, a worked example</h1>
+<p class="kb-lead">Two numbers place a projector: throw ratio gives the distance, and lumens over screen area gives the brightness. A full worked example for a 16 foot screen, with the derating that catalog figures leave out.</p>
+<p class="kb-meta">Explainer · Last verified 2026-12-08 · <a href="#accuracy">Accuracy log</a></p>
+<div data-av-terms="throw headroom" hidden></div>
+<nav class="kb-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#throw-ratio">Throw ratio</a></li><li><a href="#brightness">Brightness</a></li><li><a href="#worked-example-a-16-foot-screen">Worked example: a 16 foot screen</a></li><li><a href="#placement-details-that-catch-people">Placement details that catch people</a></li></ul></nav>
+<p><strong>Two numbers place a projector.</strong> The throw ratio tells you how far back it goes. Lumens divided by screen area tells you whether anyone will see the picture with the room lights up. Everything else is a refinement.</p>
+<aside class="kb-note"><p><strong>Rule of thumb:</strong> catalog lumens are a ceiling. Plan the show on about 70% of them.</p></aside>
+<h2 id="throw-ratio">Throw ratio</h2>
+<p><strong>Throw ratio = throw distance ÷ image width.</strong> A 2.0 lens 20 feet back makes a 10 foot wide image. Zoom lenses give a range, such as 1.38 to 2.21, and the projector can sit anywhere between the two distances.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Lens type</th><th scope="col">Typical throw ratio</th><th scope="col">Where it ends up</th></tr></thead><tbody><tr><td>Short throw</td><td>under 1.0</td><td>Close to the screen, often on the floor or a short pole</td></tr><tr><td>Standard zoom</td><td>about 1.2 to 2.2</td><td>Back of a meeting room or mid-house</td></tr><tr><td>Long throw</td><td>above 2.5</td><td>Booth, balcony rail or a truss far upstage of the audience</td></tr></tbody></table></div>
+<p>Rear projection needs a short throw or a mirror, because the depth behind the screen is usually the tightest number in the room.</p>
+<h2 id="brightness">Brightness</h2>
+<p><strong>Foot-lamberts (ftL) = lumens ÷ screen area in square feet × screen gain.</strong> Multiply ftL by about 3.426 to get nits (candela per square meter), the unit LED walls use.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Room</th><th scope="col">Rough target</th></tr></thead><tbody><tr><td>Dark room, cinema style</td><td>about 16 ftL</td></tr><tr><td>Meeting room or ballroom with some light</td><td>about 40 ftL</td></tr><tr><td>Bright room, house lights up, daylight</td><td>about 60 ftL</td></tr></tbody></table></div>
+<p>Screen gain above 1.0 makes the center brighter for people near the axis and dimmer for people off to the side. For a wide audience, keep gain near 1.0 and buy lumens instead.</p>
+<h2 id="worked-example-a-16-foot-screen">Worked example: a 16 foot screen</h2>
+<p><strong>The room:</strong> a ballroom with house lights at about half for a general session. A 16:9 screen, 16 feet wide. The projector will hang from a truss behind the audience.</p>
+<p><strong>1. Screen size.</strong> Height is 16 × 9 ÷ 16 = 9 feet. Area is 16 × 9 = 144 square feet.</p>
+<p><strong>2. Throw range.</strong> With a 1.38 to 2.21 zoom lens:</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Lens end</th><th scope="col">Distance</th></tr></thead><tbody><tr><td>Widest (1.38)</td><td>16 × 1.38 = about 22 feet</td></tr><tr><td>Tightest (2.21)</td><td>16 × 2.21 = about 35 feet</td></tr></tbody></table></div>
+<p>The truss has to land somewhere between 22 and 35 feet from the screen. Outside that range, you need a different lens.</p>
+<p><strong>3. Brightness needed.</strong> Target 40 ftL on a gain 1.0 screen: 40 × 144 ÷ 1.0 = 5,760 lumens actually arriving at the screen.</p>
+<p><strong>4. Derate.</strong> Divide by 0.7 for lamp or laser age, color mode, lens position and eco settings: 5,760 ÷ 0.7 = about 8,200 rated lumens. A 10,000 lumen projector gives comfortable headroom. A 6,000 lumen unit will look washed out with the house at half.</p>
+<p><strong>5. Check the back row.</strong> Text that fills the screen at the front can be unreadable from the last row. Check character height against the farthest seat before you sign off on the screen size.</p>
+<h2 id="placement-details-that-catch-people">Placement details that catch people</h2>
+<ul><li><strong>Lens shift before keystone.</strong> Shift moves the image without losing pixels. Keystone correction throws away resolution and softens text. Use it only for what shift can't reach.</li><li><strong>Offset.</strong> Many projectors put the image above or below the lens center by design. Check the manual's offset figure when you pick a truss height.</li><li><strong>Aspect ratio mismatch.</strong> A 16:10 projector on a 16:9 screen loses a strip top and bottom. Size the image to the screen, not to the projector's native shape.</li><li><strong>Measure, don't trust.</strong> When brightness matters, meter the screen on site with the actual content mode.</li></ul>
+<p>Work the whole room in 3D with <a href="../../ProjectorThrow/">Throwline</a>, and check legibility from the last row with <a href="../../field-kit/viewing/#back-row">Back-row Legibility</a>.</p>
+<section class="kb-related" aria-labelledby="try"><h2 id="try">Try it</h2><ul><li><a href="../../ProjectorThrow/">Throwline</a></li><li><a href="../../field-kit/viewing/#back-row">Back-row Legibility</a></li><li><a href="../../av-video/">AV Video</a></li><li><a href="../../gear-reference.html">Gear Reference</a></li></ul></section>
+<section class="kb-related" aria-labelledby="gear"><h2 id="gear">Gear sheets</h2><ul><li><a href="../../gear-reference.html#epson-powerlite-x39">Epson PowerLite X39</a></li></ul></section>
+<section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol class="kb-sources"><li id="src-benq-throw"><a href="https://www.benq.com/en-us/knowledge-center/knowledge/what-is-throw-ratio-for-projectors" rel="noopener noreferrer">BenQ, What is throw ratio for projectors</a></li><li id="src-screen-ftl"><a href="https://www.projectorscreen.com/blogs/insights/what-are-foot-lamberts-and-why-do-i-care" rel="noopener noreferrer">Projector Screen, What are foot-lamberts and why do I care</a></li><li id="src-footlambert"><a href="https://en.wikipedia.org/wiki/Foot-lambert" rel="noopener noreferrer">Foot-lambert (unit definition)</a></li></ol></section>
+<section aria-labelledby="accuracy"><h2 id="accuracy">Accuracy log</h2>
+<p>Each claim is labeled confirmed, corrected, unverified or estimate, the same scale the Gear Reference uses.</p>
+<div class="kb-table" tabindex="0" role="region" aria-label="Accuracy log"><table><thead><tr><th scope="col">Claim</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Throw ratio is throw distance divided by image width</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-benq-throw">Source</a>. Read in December 2026.</td></tr><tr><td>Foot-lamberts equal lumens divided by screen area in square feet, times screen gain</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-screen-ftl">Source</a>. Read in December 2026.</td></tr><tr><td>Targets of about 16 ftL for a dark room, 40 ftL for moderate ambient light and 60 ftL for high ambient light</td><td><span class="kb-status kb-confirmed" title="Confirmed: the named source states this directly.">confirmed</span></td><td><a href="#src-screen-ftl">Source</a>. The page attributes 16 ftL to SMPTE for dark cinema. Treat the ambient figures as rules of thumb.</td></tr><tr><td>One foot-lambert is about 3.426 candela per square meter (nits)</td><td><span class="kb-status kb-unverified" title="Unverified: stated here but not yet rechecked against a primary source.">unverified</span></td><td><a href="#src-footlambert">Source</a>. Standard unit conversion. Recheck if you need it to more than two decimals.</td></tr><tr><td>Derating rated lumens by roughly 30% for lamp age, eco mode, lens position and color mode</td><td><span class="kb-status kb-estimate" title="Estimate: field judgement or illustration, not a maker claim.">estimate</span></td><td>Field planning margin, not a maker figure. Measure on site when it matters.</td></tr><tr><td>Worked example figures</td><td><span class="kb-status kb-estimate" title="Estimate: field judgement or illustration, not a maker claim.">estimate</span></td><td>Arithmetic only. Use the exact lens table from the projector's manual before rigging.</td></tr></tbody></table></div>
+</section>
+<nav class="kb-pager" aria-label="More articles"><a href="../led-processors-compared/" rel="prev">Previous: LED processors: what the brands actually do differently</a><a href="../lighting-usb-dmx-interfaces/" rel="next">Next: USB DMX interfaces: why the cheap dongle drops out</a></nav>
+<p class="kb-foot">Spot an error or have a field tip? <a href="mailto:avbydave@gmail.com">avbydave@gmail.com</a>.</p>
+</article>
+</main>
+</div>
+</body>
+</html>
