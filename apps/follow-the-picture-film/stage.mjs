@@ -1,5 +1,6 @@
 import * as T from 'three';
-import { buildPerformer } from './vendor/performer.mjs';
+import { buildPerformer } from './performer-hd.mjs';
+import { createWallArt, deckTextures, velourGeometry, velour, hazeBeam, fixture, truss, roomEnvironment, wallEnvironment, upgradeRoom, worldPlanks, createBloom } from './scene-upgrade.mjs';
 import { MeshoptSimplifier } from './vendor/meshopt-simplifier.mjs';
 import { createRoomLayers } from './vendor/wst-visibility.mjs';
 import { GLTFLoader } from './vendor/addons/loaders/GLTFLoader.js';
@@ -11,6 +12,8 @@ const phone = params.get('crop') === 'phone';
 const S = Number(params.get('scale') || 1);
 const FS = Number(params.get('feedScale') || S);
 const captions = params.get('captions') === '1';
+// Profiling switches: ?off=bloom,wall,shadow
+const off = new Set((params.get('off') || '').split(','));
 const width = phone ? 720 : 960;
 const height = phone ? 662 : 1000;
 const aspect = width / height;
@@ -28,6 +31,9 @@ renderer.setSize(Math.max(feedWidth, film.width), surfaceHeight);
 renderer.outputColorSpace = T.SRGBColorSpace;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = !off.has('shadow');
+renderer.shadowMap.type = T.PCFShadowMap;
+const studioEnv = roomEnvironment(renderer);
 
 const feedAspect = 1.6;
 const feedTarget = new T.WebGLRenderTarget(feedWidth, feedHeight, { samples: 2, depthBuffer: true });
@@ -99,6 +105,8 @@ light(fmpStage, ['#c9dfef', '#282f45', .70], [
   ['#ffad69', .65, 5, 6, -14],
 ]);
 fmpStage.add(fmp.root, p240.root);
+fmpStage.environment = studioEnv;
+fmpStage.environmentIntensity = .12;
 // Use the source venue as the set and replace its default color-bar show package for this film.
 fmp.root.getObjectByName('show-package').visible = false;
 for (const [color, power, offset] of [
@@ -115,46 +123,41 @@ light(trackingStage, ['#f3e5db', '#526483', 1.1], [
   ['#ffe8d5', 2.4, -3, 6, 9],
   ['#9ebfff', .85, 4, 5, -4],
 ]);
-const wallCanvas = document.createElement('canvas');
-wallCanvas.width = 2048;
-wallCanvas.height = 1024;
-const art = wallCanvas.getContext('2d', { alpha: false });
-art.scale(2, 2);
-const wash = art.createLinearGradient(0, 0, 1024, 512);
-wash.addColorStop(0, '#243164');
-wash.addColorStop(.58, '#4165ad');
-wash.addColorStop(1, '#ae69ab');
-art.fillStyle = wash;
-art.fillRect(0, 0, 1024, 512);
-art.strokeStyle = '#c1e2fa';
-art.lineWidth = 38;
-for (const radius of [151, 243]) {
-  art.globalAlpha = radius === 151 ? .70 : .29;
-  art.beginPath();
-  art.arc(689, 240, radius, 0, Math.PI * 2);
-  art.stroke();
-}
-art.globalAlpha = .43;
-art.strokeStyle = '#151b36';
-art.lineWidth = 2;
-for (let x = 128; x < 1024; x += 128) {
-  art.beginPath(); art.moveTo(x, 0); art.lineTo(x, 512); art.stroke();
-}
-for (let y = 128; y < 512; y += 128) {
-  art.beginPath(); art.moveTo(0, y); art.lineTo(1024, y); art.stroke();
-}
+const wallArt = createWallArt();
+wallArt.draw(0, duration);
+const wallCanvas = wallArt.canvas;
+const wallTexture = textureFor(wallCanvas);
 const board = new T.Group();
 const backing = new T.Mesh(new T.BoxGeometry(5.0, 2.70, .15),
-  new T.MeshStandardMaterial({ color: '#202738', metalness: .3, roughness: .57 }));
+  new T.MeshStandardMaterial({ color: '#0d0f14', metalness: .55, roughness: .42 }));
 const graphic = new T.Mesh(new T.PlaneGeometry(4.9, 2.59),
-  new T.MeshBasicMaterial({ map: textureFor(wallCanvas), toneMapped: false }));
+  new T.MeshBasicMaterial({ map: wallTexture, toneMapped: false }));
 graphic.position.z = .082;
-board.add(backing, graphic);
+// Black-face edge trim and a ground-stack base under the wall.
+const trimMaterial = new T.MeshStandardMaterial({ color: '#1a1c22', metalness: .8, roughness: .3 });
+for (const [w, h, x, y] of [[5.06, .05, 0, 1.33], [5.06, .05, 0, -1.33], [.05, 2.7, 2.51, 0], [.05, 2.7, -2.51, 0]]) {
+  const trim = new T.Mesh(new T.BoxGeometry(w, h, .17), trimMaterial);
+  trim.position.set(x, y, .01);
+  board.add(trim);
+}
+const base = new T.Mesh(new T.BoxGeometry(5.2, .1, .9), trimMaterial);
+base.position.set(0, -1.63, 0);
+board.add(backing, graphic, base);
 board.position.set(.29, 1.66, -6.7);
+// Light spill from the wall onto the deck and the presenter.
+const spill = new T.RectAreaLight('#7f8de0', .7, 4.9, 2.59);
+spill.position.set(0, 0, .1);
+spill.lookAt(0, -.4, 5);
+board.add(spill);
 const performer = buildPerformer();
-const deck = new T.Mesh(new T.BoxGeometry(34, .18, 18), new T.MeshStandardMaterial({ color: '#303542', roughness: .82 }));
+const deckEnv = wallEnvironment(renderer, wallTexture, vec(.29, 1.66, -6.6), [4.9, 2.59]);
+const deck = new T.Mesh(new T.BoxGeometry(34, .18, 18), new T.MeshStandardMaterial({
+  color: '#0a0b0e', roughness: .3, metalness: .05, envMap: deckEnv, envMapIntensity: .24, ...deckTextures(),
+}));
+deck.receiveShadow = true;
 deck.position.set(0, -.105, -9);
-const upstage = new T.Mesh(new T.PlaneGeometry(34, 11), new T.MeshStandardMaterial({ color: '#131825' }));
+const upstage = new T.Mesh(velourGeometry(34, 11, 46, .11), velour('#0e1018', '#4c5677'));
+upstage.receiveShadow = true;
 upstage.position.set(0, 4.75, -7.22);
 const standMaterial = new T.MeshStandardMaterial({ color: '#242938', roughness: .66 });
 for (const x of [-2.1, 2.1]) {
@@ -178,6 +181,28 @@ const spike = new T.Mesh(new T.PlaneGeometry(.21, .055), new T.MeshBasicMaterial
 spike.position.set(.8, -.01, -4.4);
 spike.rotation.x = -Math.PI / 2;
 trackingStage.add(board, deck, upstage, performer.root, footShadow, spike);
+performer.root.traverse(o => { if (o.material?.isMeshStandardMaterial) { o.material.envMap = deckEnv; o.material.envMapIntensity = .25; } });
+trackingStage.fog = new T.FogExp2('#151a2b', .007);
+// Overhead truss, fixtures and haze beams behind and above the presenter.
+trackingStage.add(truss(16, 6.2, -6.1));
+for (const [x, tx, color, k] of [[-5.2, -2.6, '#b9c8ff', .9], [-2.0, -.6, '#ffd2a6', 1.1], [2.4, 1.4, '#ffd2a6', 1.1], [5.4, 3.2, '#b9c8ff', .9]]) {
+  const origin = vec(x, 6.05, -5.95);
+  const target = vec(tx, 0, -3.6);
+  trackingStage.add(fixture(origin, target), hazeBeam(origin, target, 1.35, color, k * .55));
+}
+const presenterKey = new T.SpotLight('#ffe3c8', 120, 24, .32, .55, 2);
+presenterKey.position.set(-3.2, 7.5, 3.5);
+presenterKey.target.position.set(0, .9, -4.6);
+presenterKey.castShadow = true;
+presenterKey.shadow.mapSize.set(2048, 2048);
+presenterKey.shadow.bias = -.0004;
+presenterKey.shadow.camera.near = 3;
+presenterKey.shadow.camera.far = 20;
+const presenterRim = new T.SpotLight('#a9c4ff', 90, 20, .45, .6, 2);
+presenterRim.position.set(3.5, 5.5, -6.2);
+presenterRim.target.position.set(0, 1.1, -4.6);
+trackingStage.add(presenterKey, presenterKey.target, presenterRim, presenterRim.target);
+footShadow.material.opacity = .6;
 
 function followPerformer(time) {
   const phase = time / duration * Math.PI * 2 - .66;
@@ -215,6 +240,8 @@ const feedQuad = new T.Scene();
 feedQuad.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: feedTarget.texture })));
 
 function renderCameraFeed(time) {
+  if (!off.has('wall')) wallArt.draw(time, duration);
+  wallTexture.needsUpdate = true;
   let aim = followPerformer(time);
   const direction = aim.clone().sub(position);
   p240.setPose(
@@ -231,6 +258,8 @@ function renderCameraFeed(time) {
     // Capture the cached wide shot at a fixed film time so partial renders and spot
     // checks reproduce the matching frames of a full render, whatever frame comes first.
     followPerformer(0);
+    wallArt.draw(0, duration);
+    wallTexture.needsUpdate = true;
     const wide = cam(29, feedAspect);
     look(wide, { position, target: vec(0, .88, -5) });
     fmpStage.add(board, performer.root);
@@ -241,6 +270,8 @@ function renderCameraFeed(time) {
     wideReady = true;
     renderer.setRenderTarget(feedTarget);
     aim = followPerformer(time);
+    if (!off.has('wall')) wallArt.draw(time, duration);
+    wallTexture.needsUpdate = true;
   }
   renderer.render(trackingStage, ptz);
   renderer.setRenderTarget(null);
@@ -286,8 +317,10 @@ take.traverse((part) => {
     takeMaterials.push({ material: part.material, color: part.material.color.clone() });
   }
 });
+switchStage.environment = studioEnv;
+switchStage.environmentIntensity = .18;
 const desk = new T.Mesh(new T.PlaneGeometry(70, 70), new T.MeshStandardMaterial({
-  color: '#151c28', metalness: .14, roughness: .79,
+  color: '#131820', metalness: .25, roughness: .5, ...deckTextures(),
 }));
 desk.rotation.x = -Math.PI / 2;
 desk.position.y = -.014;
@@ -360,6 +393,8 @@ light(theatre, ['#dfe1f6', '#453449', 1.30], [
   ['#89abdf', 1.24, 6, 6, -5],
   ['#ffe1b7', .43, -5, 5, 14],
 ]);
+upgradeRoom(roomAsset.scene, studioEnv);
+roomAsset.scene.traverse(o => { if (o.isMesh && /stage deck/i.test(o.material.name || '')) worldPlanks(o.material); });
 theatre.add(roomAsset.scene);
 const screen = { center: vec(0, 3.48, -4.7), w: 9.45, h: 9.45 / feedAspect };
 const projectedImage = new T.MeshBasicMaterial({ map: feedTarget.texture });
@@ -379,14 +414,45 @@ const cloth = new T.Mesh(new T.BoxGeometry(screen.w + .56, screen.h + .52, .055)
   new T.MeshStandardMaterial({ color: '#b3a694', roughness: 1 }));
 cloth.position.copy(screen.center).add(vec(0, 0, -.037));
 theatre.add(cloth);
-
-const frameMaterial = new T.MeshStandardMaterial({ color: '#28262a', roughness: .83 });
-for (const y of [-1, 1]) {
-  const batten = new T.Mesh(new T.BoxGeometry(screen.w + .66, .094, .095), frameMaterial);
-  batten.position.copy(screen.center).add(vec(0, y * (screen.h + .52) / 2, -.005));
-  theatre.add(batten);
+// Red velvet house drapes framing the proscenium: two legs and a swagged valance.
+roomAsset.scene.updateMatrixWorld(true);
+const piers = [];
+let header = null;
+roomAsset.scene.traverse(o => {
+  const name = String(o.userData.name || o.name || '');
+  if (!o.isMesh && !/proscenium (?:pier|header)/i.test(name)) return;
+  const label = o.isMesh ? String(o.userData.name || o.name || o.parent?.userData.name || o.parent?.name || '') : name;
+  if (!/proscenium (?:pier|header)/i.test(label)) return;
+  const box = new T.Box3().setFromObject(o);
+  if (/pier/i.test(label)) piers.push(box); else header = header ? header.union(box) : box;
+});
+const left = piers.filter(b => b.getCenter(new T.Vector3()).x < 0);
+const right = piers.filter(b => b.getCenter(new T.Vector3()).x > 0);
+const opening = {
+  left: left.length ? Math.max(...left.map(b => b.max.x)) : -6.4,
+  right: right.length ? Math.min(...right.map(b => b.min.x)) : 6.4,
+  bottomOfHeader: header ? header.min.y : 7.0,
+  z: Math.min(...[...piers, header].filter(Boolean).map(b => b.min.z), -.6) - .14,
+};
+const drapeInfo = { piers: piers.length, header: !!header, ...opening };
+{
+  const redVelvet = velour('#6d1018', '#ff5a5a');
+  const legWidth = 1.7, legHeight = opening.bottomOfHeader + .3;
+  for (const side of [-1, 1]) {
+    const leg = new T.Mesh(velourGeometry(legWidth, legHeight, 7, .07, 120), redVelvet);
+    const edge = side < 0 ? opening.left : opening.right;
+    leg.position.set(edge - side * (legWidth / 2 - .45), legHeight / 2 - .02, opening.z);
+    theatre.add(leg);
+  }
+  const span = opening.right - opening.left + .9;
+  const valance = new T.Mesh(velourGeometry(span, .95, 24, .06, 260), redVelvet);
+  valance.position.set((opening.left + opening.right) / 2, opening.bottomOfHeader - .25, opening.z + .02);
+  theatre.add(valance);
+  const fringe = new T.Mesh(new T.BoxGeometry(span, .06, .03),
+    new T.MeshStandardMaterial({ color: '#b48a42', roughness: .35, metalness: .85, envMap: studioEnv, envMapIntensity: .5 }));
+  fringe.position.set(valance.position.x, opening.bottomOfHeader - .72, opening.z + .05);
+  theatre.add(fringe);
 }
-
 const projector = prepareModel(barcoAsset.scene, 1.13);
 projector.position.set(2.44, 1.79, 5.8);
 projector.rotation.y = Math.PI + .18;
@@ -603,6 +669,7 @@ function frameTheatre(time) {
   chapter('WST', 'Barco projection', cue(time, 9.89, 10.88) * (1 - cue(time, 15.32, 16.85)));
 }
 
+const bloom = createBloom(film.width, film.height);
 const frozenFmp = document.createElement('canvas');
 frozenFmp.width = film.width;
 frozenFmp.height = film.height;
@@ -652,12 +719,13 @@ function frameAt(inputTime) {
     }
     target = all;
   }
+  if (!off.has('bloom')) bloom(grade, film, width, height, .22);
   return { time, crop: phone ? 'phone' : 'desktop', target };
 }
 
 window.filmInfo = {
   width: film.width, height: film.height, scale: S, captions, duration, revision: T.REVISION, antialias: renderer.getContext().getContextAttributes().antialias, feed: [feedWidth, feedHeight], samples: feedTarget.samples,
-  mount: position.toArray(),
+  mount: position.toArray(), drapes: drapeInfo,
   venueGeometry: { stage: [venue.geometry.stageWidth, venue.geometry.stageDepth], orientation: venue.geometry.mountOrientation },
   lens: rayStart.toArray(), projectionCenter: screen.center.toArray(), roomInstances, seatLod,
   meshes: [atem, projector, roomAsset.scene].map(root => {

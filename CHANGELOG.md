@@ -1,5 +1,9 @@
 # Changelog
 
+## December 8, 2026. Follow the Picture, scene upgrade
+
+Upgraded the modelling of the AV by Dave homepage film, not just its resolution. The presenter is now a jointed figure with a face, hair, headset, collared shirt, belt, trousers and shoes. The LED wall animates with cabinet seams, a pixel lattice and light spill onto a glossy black deck that reflects it. The upstage is folded black velour, with overhead truss, fixtures, haze beams and key and rim spots that cast shadows. The WST theatre gains red house drapes, wood-plank staging and PBR room materials, and the ATEM and Barco pick up studio reflections, with a light bloom over the whole frame. Timing, framing and the 18-second loop are unchanged. Desktop is now 1440 × 1500 (5.6 MB) and phone 1080 × 994 (2.8 MB), both 30 fps, H.264 High Level 4.2 (desktop uses 4 reference frames to fit the level's decoder buffer). Source is `apps/follow-the-picture-film/`; before and after frames are in `evidence/scene-before-after.png` of the working notes.
+
 ## December 8, 2026. Follow the Picture, 1920-wide re-render
 
 Re-rendered the AV by Dave homepage film from its three.js source, now kept in `apps/follow-the-picture-film/`. The desktop cut is 1920 × 2000 and the phone cut is 1080 × 994 (rendered at 1440 × 1324 and downsampled), both at 30 fps over the same captions-clean 18-second loop, with a sharper LED wall texture and debanded gradients. Desktop 3.6 to 6.0 MB, phone 2.0 to 2.4 MB. The poster is the same multiview still at full resolution.
