@@ -46,5 +46,4 @@ in `av-home/index.html`. Quick checks: `node render.cjs --crop desktop --times 2
 renders just those instants. The 2× desktop render takes about 2.7 s per frame on
 SwiftShader.
 
-Current delivery (desktop CRF 24, phone CRF 23): desktop 1920×2000, phone 1080×994 (rendered at 1440×1324 and downsampled),
-downsampled), 30 fps, 540 frames, 18.000 s.
+Current delivery: desktop 1440×1500 (rendered at 1920×2000 and downsampled), phone 1080×994 (rendered at 1440×1324), 30 fps, 540 frames, 18.000 s, H.264 High Level 4.2.

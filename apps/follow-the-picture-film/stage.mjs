@@ -145,14 +145,14 @@ base.position.set(0, -1.63, 0);
 board.add(backing, graphic, base);
 board.position.set(.29, 1.66, -6.7);
 // Light spill from the wall onto the deck and the presenter.
-const spill = new T.RectAreaLight('#7f8de0', 1.0, 4.9, 2.59);
+const spill = new T.RectAreaLight('#7f8de0', .7, 4.9, 2.59);
 spill.position.set(0, 0, .1);
 spill.lookAt(0, -.4, 5);
 board.add(spill);
 const performer = buildPerformer();
 const deckEnv = wallEnvironment(renderer, wallTexture, vec(.29, 1.66, -6.6), [4.9, 2.59]);
 const deck = new T.Mesh(new T.BoxGeometry(34, .18, 18), new T.MeshStandardMaterial({
-  color: '#0c0d11', roughness: .3, metalness: .05, envMap: deckEnv, envMapIntensity: .3, ...deckTextures(),
+  color: '#0a0b0e', roughness: .3, metalness: .05, envMap: deckEnv, envMapIntensity: .24, ...deckTextures(),
 }));
 deck.receiveShadow = true;
 deck.position.set(0, -.105, -9);
