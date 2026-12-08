@@ -24,8 +24,9 @@ const server = createServer(async (req, res) => {
 });
 (async () => {
   await new Promise(done => server.listen(0, '127.0.0.1', done));
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  let browser;
   try {
+    browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
     const page = await browser.newPage({ viewport: { width: 800, height: 800 }, deviceScaleFactor: 1 });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -52,5 +53,5 @@ const server = createServer(async (req, res) => {
     if (errors.length) throw new Error(errors.join('\n'));
     await writeFile(resolve(out, 'render.json'), JSON.stringify({ info, crop, scale, fps, frames: list.length }, null, 2));
     console.log(`Rendered ${list.length} ${crop} frames, no browser errors`);
-  } finally { await browser.close(); server.close(); }
+  } finally { await browser?.close(); server.closeAllConnections(); server.close(); }
 })().catch(e => { console.error(e.stack || e); process.exitCode = 1; });

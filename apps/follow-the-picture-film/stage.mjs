@@ -215,7 +215,7 @@ const feedQuad = new T.Scene();
 feedQuad.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: feedTarget.texture })));
 
 function renderCameraFeed(time) {
-  const aim = followPerformer(time);
+  let aim = followPerformer(time);
   const direction = aim.clone().sub(position);
   p240.setPose(
     angle(Math.atan2(direction.x, -direction.z)),
@@ -228,6 +228,9 @@ function renderCameraFeed(time) {
   p240.root.visible = false;
   renderer.setRenderTarget(feedTarget);
   if (!wideReady) {
+    // Capture the cached wide shot at a fixed film time so partial renders and spot
+    // checks reproduce the matching frames of a full render, whatever frame comes first.
+    followPerformer(0);
     const wide = cam(29, feedAspect);
     look(wide, { position, target: vec(0, .88, -5) });
     fmpStage.add(board, performer.root);
@@ -237,6 +240,7 @@ function renderCameraFeed(time) {
     copyFeed(wideContext);
     wideReady = true;
     renderer.setRenderTarget(feedTarget);
+    aim = followPerformer(time);
   }
   renderer.render(trackingStage, ptz);
   renderer.setRenderTarget(null);
