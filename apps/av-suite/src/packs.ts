@@ -44,7 +44,17 @@ export function groupIcons(registry: Registry | undefined = typeof window === "u
   return icons;
 }
 
+/* Only a same-site relative path from the registry is used ("pixelforge/",
+   "stage-plot.html?x=1"). Anything with a scheme, a host ("//host"), a
+   backslash or a parent step falls back to the built-in path. */
+const SAFE_PATH = /^(?:\.?\/)?(?![/\\])(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9_\-./]*(?:[?#][^\s\\]*)?$/;
+export function safeToolPath(href: unknown): string | null {
+  if (typeof href !== "string" || !href || href.length > 200 || !SAFE_PATH.test(href)) return null;
+  const path = href.replace(/^\.?\//, "");
+  if (path.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(path)) return null;
+  return `/${path}`;
+}
 export function specialistHref(tool: Specialist) {
-  const registered = window.SBD_REGISTRY?.tools?.find(entry => entry.id === tool.id)?.href;
-  return `/${(registered || tool.fallbackHref).replace(/^\.?\//, "")}`;
+  const registered = typeof window === "undefined" ? undefined : window.SBD_REGISTRY?.tools?.find(entry => entry.id === tool.id)?.href;
+  return safeToolPath(registered) || `/${tool.fallbackHref.replace(/^\.?\//, "")}`;
 }

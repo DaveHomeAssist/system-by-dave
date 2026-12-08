@@ -223,3 +223,18 @@ html[data-av-focus="true"] .suite-intro{display:none}
   .suite-actions{flex:0 0 auto;gap:6px}
   .topic-menu .suite-install-menu{display:inline-flex;align-items:center;min-height:44px}
 }
+/* Audit fixes (Dec 8): views notice, per-panel and whole-console error states. */
+.console-notice--warn{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.console-notice--warn button{min-height:44px;padding:0 14px;border:1px solid var(--av-line-strong,var(--av-line));border-radius:8px;background:var(--av-surface,transparent);color:var(--av-text);font:inherit;cursor:pointer}
+.console-notice--warn button:focus-visible,.suite-panel-error button:focus-visible,.suite-blocked button:focus-visible,.suite-blocked a:focus-visible{outline:2px solid var(--av-focus,var(--av-accent,#e08a4f));outline-offset:2px}
+.suite-panel-error{display:grid;align-content:center;justify-items:start;gap:10px;height:100%;padding:16px;box-sizing:border-box;color:var(--av-text)}
+.suite-panel-error p{margin:0;font-size:14px;line-height:1.45}
+.suite-panel-error button,.suite-blocked button{min-height:44px;padding:0 16px;border:1px solid var(--av-line-strong,var(--av-line));border-radius:8px;background:var(--av-surface-2,transparent);color:var(--av-text);font:inherit;cursor:pointer}
+.suite-blocked a{display:inline-flex;align-items:center;min-height:44px;color:var(--av-accent)}
+.suite-blocked__detail{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px!important;color:var(--av-muted,var(--av-text))!important;overflow-wrap:anywhere}
+.gear-panel-error{margin:0;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--av-text);background:var(--av-warning-soft,transparent);border-top:1px solid var(--av-warning-line,var(--av-line))}
+/* Polish (Dec 8): the console's breadcrumb link sits flat in its bar instead of
+   carrying the floating site-return chip's fill and drop shadow; the phone panel
+   switcher bar is hidden while it has no panels to switch between. */
+html[data-av-theme] .shell-nav .sbd-site-return{background:transparent;box-shadow:none;border-color:transparent}
+.console-quick:empty{display:none}
