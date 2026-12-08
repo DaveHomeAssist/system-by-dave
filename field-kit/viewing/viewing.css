@@ -19,3 +19,5 @@ input, select { display: block; min-height: 44px; width: 100%; margin-top: .25re
 @media print { header, nav, .skip { display: none; } section { break-inside: avoid; } }
 
 details > summary { min-height: 44px; align-content: center; cursor: pointer; }
+/* Stand-alone follow-up links (a details panel's closing link, a connector card's maker link) get a 44px tap target. */
+details > a, .connector-grid article > a { display: inline-flex; align-items: center; min-height: 44px; }
