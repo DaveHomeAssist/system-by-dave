@@ -324,6 +324,25 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .illustration .skew-accent {fill:#a1e6f9}
 .illustration .skew-muted {fill:#bed2e0}
 /* Diagnostic instrument shared by the reader and Signal Lab. */
+.illustration .poeLabel {font:12px monospace;fill:#eef8ff}
+.illustration .poe-accent {fill:#a3e6fa}
+.illustration .poe-muted {fill:#c2d3df}
+.illustration .poe-fault {fill:#ffb682}
+.illustration .poe-ok {fill:#a5efd1}
+.poeSpecs {color:var(--sdi-muted);font:12px var(--mono);margin:7px 0 10px}
+.poeMeter {position:relative;display:flex;min-height:28px;background:#294353;margin-top:12px;border-radius:3px}
+.poeExisting {width:var(--poe-existing);background:#67bce5}
+.poeRequest {width:var(--poe-request);background:#ffb682}
+.poeMonitor[data-ready="true"] .poeRequest {background:#a5efd1}
+.poeLimit {position:absolute;top:-3px;bottom:-3px;left:calc(var(--poe-limit) - 2px);width:2px;background:#eef8ff}
+.poeKey {display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--sdi-muted);font:11px var(--mono);margin-top:7px}
+.poeKey span::before {content:"";display:inline-block;width:7px;height:7px;background:#67bce5;margin-right:5px}
+.poeKey span:nth-child(2)::before {background:#ffb682}
+.poeMonitor[data-ready="true"] .poeKey span:nth-child(2)::before {background:#a5efd1}
+.poeKey span:nth-child(3)::before {background:#eef8ff;width:2px}
+.poeMonitor[data-ready="true"] .dmxReadout {color:#a5efd1}
+.poeMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+
 .illustration .patchLabel {font:12px monospace;fill:#f0f7ff}
 .illustration .patch-accent {fill:#a3e6fa}
 .illustration .patch-muted {fill:#c3d4df}
@@ -691,6 +710,26 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <script id="archive-data" type="application/json">
 [
   {
+    "id": 47,
+    "date": "2026-12-08",
+    "track": "Network",
+    "trackShort": "Network",
+    "title": "An empty PoE port can stay dark",
+    "fact": "A Cisco Catalyst 2960-L can deny PoE to a free port when the switch has too little shared power budget left for the device’s requested allocation.",
+    "why": "A device can fit the port’s rating and still stay off. In this example the switch has 20 W left, and a device asking for 25 W comes up 5 W short.",
+    "takeaway": "Check the per-port limit and the switch’s remaining PoE budget before moving the cable or swapping the endpoint.",
+    "sourceLabel": "Cisco Catalyst 2960-L, Configuring Power over Ethernet, pp. 2–3, Powered-Device Detection and Initial Power Allocation",
+    "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960l/software/15-2_7_e/configuration_guide/b_1527e_consolidated_2960l_cg/m_1525e_poe_cg.pdf#page=3",
+    "basis": "The Cisco guide distinguishes the device allocation from the switch-wide power budget. The example values are illustrative switch-side allocations, separate from measured power draw.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 400",
+      "interactive": "poe-budget",
+      "body": "<rect x=\"0\" y=\"0\" width=\"240\" height=\"280\" rx=\"8\" fill=\"#091820\"/><text class=\"poeLabel poe-accent\" x=\"15\" y=\"25\" text-anchor=\"start\">ONE PORT CAN SUPPLY 30 W</text><rect x=\"8\" y=\"44\" width=\"224\" height=\"99\" rx=\"5\" fill=\"#142632\" stroke=\"#486371\"/><text class=\"poeLabel poe-fault\" x=\"16\" y=\"63\" text-anchor=\"start\">BEFORE · SWITCH DENIES</text><text class=\"poeLabel poe-ink\" x=\"16\" y=\"82\" text-anchor=\"start\">40 W existing + 25 W new</text><rect x=\"16\" y=\"92\" width=\"195\" height=\"22\" rx=\"3\" fill=\"#294353\"/><rect x=\"16\" y=\"92\" width=\"120\" height=\"22\" fill=\"#67bce5\"/><rect x=\"136\" y=\"92\" width=\"75\" height=\"22\" fill=\"#ffb682\"/><path d=\"M196 88v30\" stroke=\"#edf6ff\" stroke-width=\"2\"/><text class=\"poeLabel poe-fault\" x=\"16\" y=\"133\" text-anchor=\"start\">5 W short</text><text class=\"poeLabel poe-muted\" x=\"220\" y=\"133\" text-anchor=\"end\">60 W limit</text><rect x=\"8\" y=\"155\" width=\"224\" height=\"99\" rx=\"5\" fill=\"#142632\" stroke=\"#486371\"/><text class=\"poeLabel poe-ok\" x=\"16\" y=\"174\" text-anchor=\"start\">AFTER · SWITCH CAN GRANT</text><text class=\"poeLabel poe-ink\" x=\"16\" y=\"193\" text-anchor=\"start\">30 W existing + 25 W new</text><rect x=\"16\" y=\"203\" width=\"195\" height=\"22\" rx=\"3\" fill=\"#294353\"/><rect x=\"16\" y=\"203\" width=\"90\" height=\"22\" fill=\"#67bce5\"/><rect x=\"106\" y=\"203\" width=\"75\" height=\"22\" fill=\"#a5efd1\"/><path d=\"M196 199v30\" stroke=\"#edf6ff\" stroke-width=\"2\"/><text class=\"poeLabel poe-ok\" x=\"16\" y=\"244\" text-anchor=\"start\">5 W free</text><text class=\"poeLabel poe-muted\" x=\"220\" y=\"244\" text-anchor=\"end\">60 W limit</text><text class=\"poeLabel poe-muted\" x=\"15\" y=\"274\" text-anchor=\"start\">PLANNING EXAMPLE</text>",
+      "caption": "At line check, compare the endpoint’s requested watts with both the port limit and the switch’s unallocated PoE budget."
+    }
+  },
+  {
     "id": 46,
     "date": "2026-12-07",
     "track": "Lighting",
@@ -702,7 +741,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "ETC Mosaic DMX Glossary, Universe, Start Address and Footprint",
     "sourceUrl": "https://www.etcconnect.com/WebDocs/Apps/MosaicRecordApp/Content/DMX%20Record%20Help/C-Reference/3.1.0-DMXGlossary.htm",
     "basis": "ETC defines 512 slots per universe, start address as the first controlled slot, and footprint as the number of slots used. The example follows the Field Kit planner’s whole-fixture policy.",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 400",
       "interactive": "fixture-patch",
@@ -1618,8 +1657,8 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 </script>
 <script>
 "use strict";
-    const tracks = ["SDI, HDMI, DisplayPort, and signal transport","Resolution, frame rates, bandwidth, and compression","Color spaces, chroma subsampling, bit depth, and HDR","Genlock, timecode, synchronization, and latency","Cameras, switchers, scalers, and capture systems","LED walls, projection, EDID, and HDCP","Fiber, video over IP, NDI, and SMPTE ST 2110","Signal troubleshooting and system design","Lighting"];
-    const trackNames = ["Transport", "Bandwidth", "Color & HDR", "Sync", "Cameras & processing", "Displays", "IP & fiber", "Troubleshooting","Lighting"];
+    const tracks = ["SDI, HDMI, DisplayPort, and signal transport","Resolution, frame rates, bandwidth, and compression","Color spaces, chroma subsampling, bit depth, and HDR","Genlock, timecode, synchronization, and latency","Cameras, switchers, scalers, and capture systems","LED walls, projection, EDID, and HDCP","Fiber, video over IP, NDI, and SMPTE ST 2110","Signal troubleshooting and system design","Lighting","Network"];
+    const trackNames = ["Transport", "Bandwidth", "Color & HDR", "Sync", "Cameras & processing", "Displays", "IP & fiber", "Troubleshooting","Lighting","Network"];
     const nonempty = (value) => typeof value === "string" && value.trim().length > 0;
     const validDate = (date) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
     const validUrl = (value) => { try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; } };
@@ -2122,6 +2161,75 @@ function mountFixturePatch(figure, caption) {
   render();
 }
 
+// Snapshot of Field Kit’s PoE planner calculation for the standalone archive.
+const poeBudgetModel = (() => {
+function quantity(value, label, integer = false) {
+  if (!Number.isFinite(value) || value < 0 || (integer && !Number.isInteger(value))) throw Error('Check ' + label + '. Enter a nonnegative ' + (integer ? 'whole number.' : 'number.'));
+  return value;
+}
+function poe({ total, allocated, count, watts, perPort }) {
+  for (const [label,value] of Object.entries({total,allocated,watts,perPort})) quantity(value,label);
+  quantity(count,'device count',true);
+  if (!total || !perPort || (count && !watts)) throw Error('Enter the available switch budget, per-port limit and requested allocation.');
+  const required = allocated + count * watts;
+  return { required, remaining: total-required, portExceeded: count > 0 && watts > perPort, exhausted: required >= total };
+}
+  return poe;
+})();
+function mountPoeBudget(figure, caption) {
+  const budget = 60, perPort = 30;
+  const host = document.createElement("div");
+  host.className = "sdiMonitor poeMonitor";
+  host.innerHTML = `<header><div><span class="sdiEyebrow">PLANNING EXAMPLE</span><h3>Switch PoE budget</h3></div></header>
+    <p class="poeSpecs">60 W switch budget · 30 W port limit</p>
+    <div class="dmxInputs"><label>Already allocated (W)<input type="number" min="0" step="1" value="40"></label>
+    <label>Device request (W)<input type="number" min="1" step="1" value="25"></label></div>
+    <div class="poeMeter" aria-hidden="true"><span class="poeExisting"></span><span class="poeRequest"></span><span class="poeLimit"></span></div>
+    <div class="poeKey" aria-hidden="true"><span>Allocated</span><span>Request</span><span>Switch limit</span></div>
+    <p class="dmxReadout" role="status"></p><footer><button type="button">Reset example</button>
+    <a rel="noopener noreferrer" href="https://avbydave.com/field-kit/network/#poe">Open PoE planner</a></footer>`;
+  const [allocation,request] = host.querySelectorAll("input");
+  const meter = host.querySelector(".poeMeter");
+  const key = host.querySelector(".poeKey");
+  const status = host.querySelector("[role=status]");
+  const link = host.querySelector("a");
+  const display = new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
+  const planner = "https://avbydave.com/field-kit/network/";
+  function render() {
+    const allocated = allocation.valueAsNumber, watts = request.valueAsNumber;
+    try {
+      if (!allocation.validity.valid || !request.validity.valid) throw Error("Enter whole watts within the control limits.");
+      const result = poeBudgetModel({total:budget,allocated,count:1,watts,perPort});
+      if (!Number.isFinite(result.required)) throw Error("Enter smaller allocation values.");
+      const scale = Math.max(budget + perPort,result.required);
+      meter.style.setProperty("--poe-existing", allocated/scale*100+"%");
+      meter.style.setProperty("--poe-request", watts/scale*100+"%");
+      meter.style.setProperty("--poe-limit", budget/scale*100+"%");
+      meter.hidden = key.hidden = false;
+      host.dataset.ready = String(!result.portExceeded && result.remaining >= 0);
+      const shortage = result.remaining < 0 ? `Switch budget is ${display.format(-result.remaining)} W short.` :
+        `${display.format(result.remaining)} W remains in the switch budget.`;
+      status.textContent = result.portExceeded ? `Request exceeds the 30 W port limit. ${shortage}` :
+        result.remaining < 0 ? `Fits the port. ${shortage}` : `Fits both limits. ${shortage}`;
+      link.href = planner + "?" + new URLSearchParams({calc:"poe","in.powerTotal":budget,"in.allocated":allocated,
+        "in.count":1,"in.watts":watts,"in.perPort":perPort}) + "#poe";
+    } catch (error) {
+      meter.hidden = key.hidden = true;
+      host.dataset.ready = "false";
+      status.textContent = error.message;
+      link.href = planner + "#poe";
+    }
+  }
+  host.addEventListener("input", render);
+  host.querySelector("button").addEventListener("click", () => {
+    allocation.value = 40;
+    request.value = 25;
+    render();
+  });
+  figure.insertBefore(host,caption);
+  render();
+}
+
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
@@ -2161,6 +2269,10 @@ function mountFixturePatch(figure, caption) {
         figure.dataset.monitor = "true";
       } else if (drawing?.interactive === "fixture-patch") {
         mountFixturePatch(figure,caption);
+        svg.setAttribute("hidden", "");
+        figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "poe-budget") {
+        mountPoeBudget(figure,caption);
         svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
       } else if (alternate) {

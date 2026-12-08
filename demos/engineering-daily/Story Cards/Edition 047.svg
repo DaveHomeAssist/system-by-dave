@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="title desc">
+<title id="title">An empty PoE port can stay dark</title><desc id="desc">At line check, compare the endpoint’s requested watts with both the port limit and the switch’s unallocated PoE budget.</desc>
+<style>:root {
+  --ground:#111111; --surface:#191919; --surface-raised:#242424; --raised:#303030;
+  --line:#3c3c3c; --ink:#eeeeee; --muted:#b6b6b6; --faint:#a0a0a0;
+  --blue:#a8bed9; --cyan:#becbd9; --amber:#d0c0a0; --red:#e6a8a8;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+} text {font-family:system-ui,sans-serif;fill:var(--ink)} .eyebrow{fill:var(--cyan);letter-spacing:3px}.story-title{font-weight:750}.story-caption{fill:var(--ink)}.story-source{fill:var(--muted)}    .illustration text { fill: var(--ink); font: 16px var(--sans); }
+    .illustration .node { fill: var(--surface); stroke: var(--cyan); stroke-width: 2; }
+    .illustration .wire { fill: none; stroke: var(--blue); stroke-width: 3; }
+    .illustration .alternate { stroke: var(--amber); }
+    .illustration .note { fill: var(--amber); }
+    .illustration .canvas { fill: var(--surface); }
+    .illustration .panel { fill: var(--surface-raised); stroke: var(--line); stroke-width: 1; }
+    .illustration .diagram-index { fill: var(--cyan); font-family: var(--mono); font-weight: 700; }
+    .illustration .diagram-heading { font-weight: 700; }
+    .illustration .rule { fill: none; stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-label { fill: var(--blue); }
+    .illustration .good-label { fill: var(--cyan); }
+    .illustration .fault { fill: var(--red); font-weight: 700; }
+    .illustration .result { fill: var(--ground); stroke: var(--cyan); stroke-width: 1; }
+    .illustration .limit { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .packet, .illustration .picture { fill: var(--ground); stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-packet { fill: var(--ground); stroke: var(--blue); stroke-width: 1; }
+    .illustration .amber-packet { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .missing { fill: var(--ground); stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; }
+    .illustration .packet-label { font-family: var(--mono); }
+    .illustration .reference { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 4; }
+.illustration [fill][font-size]{fill:inherit; font-size:15px}.illustration text[fill="#eff8fa"]{fill:#eff8fa}.illustration text[fill="#8be9f6"]{fill:#8be9f6}.illustration text[fill="#9bf6cb"]{fill:#9bf6cb}.illustration text[fill="#ffbf78"]{fill:#ffbf78}.illustration text[fill="#b8cbd4"]{fill:#b8cbd4}
+.illustration text[fill="#e9f6fa"]{fill:#e9f6fa;font-size:15px}.editionDiagramToggle{min-height:44px;margin:4px auto 0;padding:4px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.illustration .skewLabel {font:12px monospace;fill:#eaf5ff}
+.illustration .skew-alarm {fill:#ffc384}
+.illustration .skew-ok {fill:#9fedc7}
+.illustration .skew-accent {fill:#a1e6f9}
+.illustration .skew-muted {fill:#bed2e0}
+.illustration .poeLabel {font:12px monospace;fill:#eef8ff}
+.illustration .poe-accent {fill:#a3e6fa}
+.illustration .poe-muted {fill:#c2d3df}
+.illustration .poe-fault {fill:#ffb682}
+.illustration .poe-ok {fill:#a5efd1}
+
+.illustration .patchLabel {font:12px monospace;fill:#f0f7ff}
+.illustration .patch-accent {fill:#a3e6fa}
+.illustration .patch-muted {fill:#c3d4df}
+.illustration .patch-fault {fill:#ffc384}
+.illustration .patch-fit {fill:#9fedc7}.story-title,.story-caption{fill:#eef8ff}.story-source{fill:#c2d3df}.eyebrow{fill:#a3e6fa}</style>
+<rect width="1080" height="1920" fill="#071119"/>
+<text x="108" y="148" font-size="28" class="eyebrow">VIDEO ENGINEERING DAILY · 047</text>
+<text x="108" y="228" font-size="48" class="story-title">An empty PoE port can stay dark</text>
+<g class="illustration" transform="translate(108 334) scale(3.6)"><rect x="0" y="0" width="240" height="280" rx="8" fill="#091820"/><text class="poeLabel poe-accent" x="15" y="25" text-anchor="start">ONE PORT CAN SUPPLY 30 W</text><rect x="8" y="44" width="224" height="99" rx="5" fill="#142632" stroke="#486371"/><text class="poeLabel poe-fault" x="16" y="63" text-anchor="start">BEFORE · SWITCH DENIES</text><text class="poeLabel poe-ink" x="16" y="82" text-anchor="start">40 W existing + 25 W new</text><rect x="16" y="92" width="195" height="22" rx="3" fill="#294353"/><rect x="16" y="92" width="120" height="22" fill="#67bce5"/><rect x="136" y="92" width="75" height="22" fill="#ffb682"/><path d="M196 88v30" stroke="#edf6ff" stroke-width="2"/><text class="poeLabel poe-fault" x="16" y="133" text-anchor="start">5 W short</text><text class="poeLabel poe-muted" x="220" y="133" text-anchor="end">60 W limit</text><rect x="8" y="155" width="224" height="99" rx="5" fill="#142632" stroke="#486371"/><text class="poeLabel poe-ok" x="16" y="174" text-anchor="start">AFTER · SWITCH CAN GRANT</text><text class="poeLabel poe-ink" x="16" y="193" text-anchor="start">30 W existing + 25 W new</text><rect x="16" y="203" width="195" height="22" rx="3" fill="#294353"/><rect x="16" y="203" width="90" height="22" fill="#67bce5"/><rect x="106" y="203" width="75" height="22" fill="#a5efd1"/><path d="M196 199v30" stroke="#edf6ff" stroke-width="2"/><text class="poeLabel poe-ok" x="16" y="244" text-anchor="start">5 W free</text><text class="poeLabel poe-muted" x="220" y="244" text-anchor="end">60 W limit</text><text class="poeLabel poe-muted" x="15" y="274" text-anchor="start">PLANNING EXAMPLE</text></g>
+<path d="M108 1460H972" stroke="#486371"/>
+<text x="108" y="1506" font-size="40" class="story-caption">At line check, compare the</text>
+<text x="108" y="1558" font-size="40" class="story-caption">endpoint’s requested watts with both</text>
+<text x="108" y="1610" font-size="40" class="story-caption">the port limit and the switch’s</text>
+<text x="108" y="1662" font-size="40" class="story-caption">unallocated PoE budget.</text>
+<a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960l/software/15-2_7_e/configuration_guide/b_1527e_consolidated_2960l_cg/m_1525e_poe_cg.pdf#page=3"><text x="108" y="1808" font-size="28" class="story-source">Cisco Catalyst 2960-L, Configuring Power over Ethernet,</text>
+<text x="108" y="1842" font-size="28" class="story-source">pp. 2–3, Powered-Device Detection and Initial Power</text>
+<text x="108" y="1876" font-size="28" class="story-source">Allocation</text></a>
+</svg>

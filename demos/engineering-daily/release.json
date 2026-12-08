@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "cd369097d1cb8384c8618711fb6910f967416bbef3b99bc0edd530e57399985f",
-  "publicSha256": "a1f58aa627c8fa748b9f9bd5a49f38fe7e11dbd24738d62888ff4adc9183c9ca",
-  "editions": 46,
+  "sourceSha256": "9ebcc71eb26b05091114fbca3a3043df5f64dc8ea9b7502339fabe92a465bcea",
+  "publicSha256": "a6bb974db96cb1a1123962e5388bb4397d09d246bc7ac57f843038f0bbe3e41e",
+  "editions": 47,
   "files": [
+    {
+      "name": "Edition 047.svg",
+      "id": 47,
+      "date": "2026-12-08",
+      "title": "An empty PoE port can stay dark",
+      "sha256": "7094966d4cc75e54498fb9778914ca7ba9c083ef135ea3fce68e858a3989688b"
+    },
+    {
+      "name": "Edition 047.png",
+      "id": 47,
+      "date": "2026-12-08",
+      "title": "An empty PoE port can stay dark",
+      "sha256": "6b414958a1d1cf3dab8ecdca9f75a7dde61ad95d7bc2b2973db5ed83646129b2"
+    },
     {
       "name": "Edition 046.svg",
       "id": 46,
