@@ -119,7 +119,8 @@ const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // It stays out of both sitemaps. The registry tool remains teleprompter.html.
 // A shared calculation is selected by its URL fragment. The empty result shell stays unlisted.
 if (sitemapRoutes.has('/av-search/result/') || !/content="noindex,follow"/.test(read('av-search/result/index.html'))) fail('The shared result shell must remain noindex.');
-const expectedUnlisted = fieldKitListed ? 240 : 241;
+// The Follow the Picture film render stage adds one noindex source page (apps/follow-the-picture-film/stage.html, 2026-12-08).
+const expectedUnlisted = fieldKitListed ? 241 : 242;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;

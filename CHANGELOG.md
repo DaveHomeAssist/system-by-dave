@@ -1,5 +1,9 @@
 # Changelog
 
+## December 8, 2026. Follow the Picture, 1920-wide re-render
+
+Re-rendered the AV by Dave homepage film from its three.js source, now kept in `apps/follow-the-picture-film/`. The desktop cut is 1920 × 2000 and the phone cut is 1080 × 994 (rendered at 1440 × 1324 and downsampled), both at 30 fps over the same captions-clean 18-second loop, with a sharper LED wall texture and debanded gradients. Desktop 3.6 to 6.0 MB, phone 2.0 to 2.4 MB. The poster is the same multiview still at full resolution.
+
 ## December 8, 2026. Follow the Picture, cleaner encode
 
 Re-encoded the homepage film's desktop and phone cuts from the live render with a gentler denoise, debanding, light sharpening and a slower H.264 pass. Same 18 seconds, frames and framing, with less blocking in the dark gradients and about 30% smaller files (desktop 5.1 to 3.6 MB, phone 2.9 to 2.0 MB). The poster is the same still frame, re-cut from the new encode.
