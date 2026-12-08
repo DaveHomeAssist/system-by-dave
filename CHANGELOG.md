@@ -1,5 +1,9 @@
 # Changelog
 
+## December 8, 2026. Follow the Picture, cleaner encode
+
+Re-encoded the homepage film's desktop and phone cuts from the live render with a gentler denoise, debanding, light sharpening and a slower H.264 pass. Same 18 seconds, frames and framing, with less blocking in the dark gradients and about 30% smaller files (desktop 5.1 to 3.6 MB, phone 2.9 to 2.0 MB). The poster is the same still frame, re-cut from the new encode.
+
 ## December 8, 2026. Learn, eleven more articles
 
 Learn adds eleven sourced articles: reading SDI cable reach, an extender with no picture, the fiber camera chain, LED processors compared, projector throw and brightness, USB DMX interfaces, opto splitter and RDM faults, advancing a show, Video Assist menus, a SoundSwitch quick reference and SmartFade menus. Each is in the console's Learn group and available offline.
