@@ -1,8 +1,10 @@
-// First, so storage is checked before any pack module runs.
+// First, so storage is checked and crypto.randomUUID exists before any pack module runs.
+import "./polyfills";
 import { storageState } from "./storage";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { ErrorBoundary } from "./ErrorBoundary";
 import "../../shared/av-console/console.css";
 import "../../av-video/src/styles.css";
 import "../../av-video/src/flow.css";
@@ -29,5 +31,5 @@ if (storageState === "unusable") {
   notice.append(title, text);
   root.replaceChildren(notice);
 } else {
-  createRoot(root).render(<React.StrictMode><App /></React.StrictMode>);
+  createRoot(root).render(<React.StrictMode><ErrorBoundary scope="console"><App /></ErrorBoundary></React.StrictMode>);
 }

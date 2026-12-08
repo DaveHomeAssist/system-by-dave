@@ -1,9 +1,11 @@
 import { GEAR_PANELS, GearViewerPanel, gearHref } from './gear-panel/GearViewerPanel';
-import { useEffect, useMemo, useRef, useState } from "react";
+import { carryGearState as carryGear } from './gear-panel/state';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { TopicMenu } from "../../shared/av-console/TopicMenu";
 import { ConsoleWorkspace, useConsoleWorkspace } from "../../shared/av-console/Workspace";
 import { readLayout, writeLayout, type LayoutState } from "../../shared/av-console/drafts";
-import type { Panel, View } from "../../shared/av-console/layout";
+import { overlaps, type Panel, type View } from "../../shared/av-console/layout";
 import { CONTEXT_KEYS, showContext, type Pack, type PackHost } from "../../shared/av-console/pack";
 import { groupIcons, PACKS, SPECIALISTS, specialistHref } from "./packs";
 import { storageState } from "./storage";
@@ -16,10 +18,12 @@ import { appOf, BLANK_VIEW, defaultViews, LAYOUT_KEY, loadViews, nativePanels, p
 const RAIL_SELECT_EVENT = "sbd:rail-console-select";
 const RAIL_ACTIVE_EVENT = "sbd:console-snapshot-active";
 const FOCUS_KEY = "sbd.avSuite.focus.v1";
-/* First-visit explainer (AUD-004): shown only when this browser has no saved AV by Dave
-   state at all and the visit is not a deep link. Dismissing it (or following one of its
-   links) is remembered; any saved state also marks a returning visitor. It sits in the
-   page flow above the workspace, never over it. */
+/* First-visit explainer (AUD-004): shown only when this browser has no saved console
+   state and the visit is not a deep link. Dismissing it (or following one of its
+   links) is remembered; saved console state (sbd.avSuite.*) also marks a returning
+   visitor. Other tools on this site keep their own keys and do not count. It sits in
+   the page flow above the workspace, never over it. */
+const SUITE_KEY_PREFIX = "sbd.avSuite.";
 const INTRO_KEY = "sbd.avSuite.intro.v1";
 const PHONE_INTRO = "(max-width: 719px)";
 // A phone held sideways is tablet width with room for one row of panels. Under this height a view of
@@ -31,7 +35,7 @@ function firstVisit(): boolean {
   if (query.has("app") || query.has("gear") || query.has("sbdEmbed")) return false;
   try {
     if (localStorage.getItem(INTRO_KEY)) return false;
-    for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i) !== INTRO_KEY) return false;
+    for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (key !== INTRO_KEY && key?.startsWith(SUITE_KEY_PREFIX)) return false; }
   } catch { /* storage blocked: show it; dismissal then lasts for this visit */ }
   return true;
 }
@@ -47,7 +51,22 @@ const OFFLINE_STATUS: Record<string, string> = {
   partial: "Offline not ready. Stay online.",
   error: "Offline unavailable. Keep your connection.",
   unavailable: "Offline use is not available in this browser.",
+  unknown: "Offline status unknown. Keep your connection.",
 };
+// js/av-offline.js reports within a few seconds; silence past this means it never loaded or ran.
+const OFFLINE_SILENT_MS = 20000;
+const THEME_KEY = "av-theme-mode.v1";
+const DEFAULT_THEME: ThemeMode = "dark";
+/* Applies a theme to the page: data-av-theme and the theme-color metas. */
+function applyTheme(value: ThemeMode) {
+  document.documentElement.dataset.avTheme = value;
+  for (const meta of Array.from(document.querySelectorAll<HTMLMetaElement>("meta[data-av-theme-color]"))) meta.media = value === "system" ? (["light", "dark"].includes(meta.dataset.avThemeColor || "") ? `(prefers-color-scheme: ${meta.dataset.avThemeColor})` : "not all") : meta.dataset.avThemeColor === value ? "all" : "not all";
+}
+/* A draft's saved time, or null when the stored value is not a real date. */
+function draftTime(at: string): string | null {
+  const date = new Date(at);
+  return Number.isFinite(date.getTime()) ? date.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : null;
+}
 
 declare global {
   interface Window {
@@ -64,13 +83,14 @@ function railRef(app: string, toolId?: string) {
 }
 /* A specialist panel is its own page with the show context forwarded and its
    chrome hidden; nothing else from this page's query reaches it. */
-function embedHref(href: string) {
+function contextHref(href: string, embed: boolean) {
   const target = new URL(href, location.origin);
   const source = new URLSearchParams(location.search);
   for (const key of CONTEXT_KEYS) if (source.has(key)) target.searchParams.set(key, source.get(key)!);
-  target.searchParams.set("sbdEmbed", "panel");
-  return `${target.pathname}${target.search}`;
+  if (embed) target.searchParams.set("sbdEmbed", "panel");
+  return `${target.pathname}${target.search}${target.hash}`;
 }
+const embedHref = (href: string) => contextHref(href, true);
 
 export function App() {
   const workspace = useRef<ReturnType<typeof useConsoleWorkspace> | null>(null);
@@ -110,18 +130,36 @@ export function App() {
     const ref = railRef(activeApp, activeTool);
     if (ref) window.dispatchEvent(new CustomEvent(RAIL_ACTIVE_EVENT, { detail: { ref } }));
   }, [ws.viewId, activeApp, activeTool]);
-  const requestedGearOpened = useRef(false);
+  // A status line from one application does not follow the operator into another.
   useEffect(() => {
-    if (initialViews.error) setStatus({ app: "", text: initialViews.error, error: true });
-    const requested = new URLSearchParams(location.search).get("app");
-    if (requested === "show-ops" && new URLSearchParams(location.search).get("start") === "gig") openGigPicker();
-    else if (requested) openApp(requested);
-    const gear = new URLSearchParams(location.search).get("gear");
+    const label = activePack?.label;
+    setStatus(current => current.app && current.app !== label && PACKS.some(def => def.label === current.app) ? { app: "", text: "Pick an application on the Rail, or add any panel to this view.", error: false } : current);
+  }, [activeApp]);
+  const requestedGearOpened = useRef(false);
+  // The views-load problem stays on screen as its own notice; later status lines never replace it.
+  const [viewsNotice, setViewsNotice] = useState(initialViews.error || "");
+  // A ?gear= panel opens after any ?app= view switch has rendered, so it lands in the view on screen.
+  const [pendingGear, setPendingGear] = useState<{ gear: string; retried: boolean } | null>(null);
+  useEffect(() => {
+    const query = new URLSearchParams(location.search);
+    const requested = query.get("app");
+    if (requested === "show-ops" && query.get("start") === "gig") openGigPicker();
+    else if (requested && !openApp(requested)) setStatus({ app: "", text: `This link asks for "${requested.slice(0, 40)}", which this console does not have. Pick an application on the Rail.`, error: true });
+    const gear = query.get("gear");
     if ((gear === "ion" || gear === "wing" || gear === "smartfade1248" || gear === "smartfade1248-second") && !requestedGearOpened.current) {
       requestedGearOpened.current = true;
-      if (!ws.show(`gear:${gear}`)) setStatus({ app: "Gear 3D", text: "No room in this view. Add the gear panel to an empty workspace area.", error: true });
+      setPendingGear({ gear, retried: false });
     }
   }, []);
+  useEffect(() => {
+    if (!pendingGear) return;
+    setPendingGear(null);
+    if (ws.show(`gear:${pendingGear.gear}`)) return;
+    // No room in the view on screen: open the gear panel in the empty Workspace view instead.
+    const blank = viewsRef.current.find(view => view.id === BLANK_VIEW.id);
+    if (!pendingGear.retried && blank && ws.viewId !== blank.id) { ws.setViewId(blank.id); setPendingGear({ ...pendingGear, retried: true }); return; }
+    setStatus({ app: "Equipment Lab", text: "No room in this view. Add the gear panel to an empty workspace area.", error: true });
+  }, [pendingGear, ws.viewId]);
   function openGigPicker() {
     if (ws.show("show-ops:document")) {
       setStatus({ app: "Show Ops", text: "Choose a gig type to preview its sample.", error: false });
@@ -192,13 +230,18 @@ export function App() {
     systemQuery.addEventListener("change", receive); return () => systemQuery.removeEventListener("change", receive);
   }, [systemQuery]);
   useEffect(() => {
-    const receive = (event: StorageEvent) => { if (event.key === "av-theme-mode.v1" && (event.newValue === "system" || PALETTES.includes(event.newValue as Palette))) { document.documentElement.dataset.avTheme = event.newValue!; setTheme(event.newValue as ThemeMode); } };
+    // Another tab changed (or cleared) the theme: follow it, theme-color metas included.
+    const receive = (event: StorageEvent) => {
+      if (event.key !== THEME_KEY && event.key !== null) return;
+      const value = event.key === null ? null : event.newValue;
+      const next: ThemeMode = value === "system" || PALETTES.includes(value as Palette) ? value as ThemeMode : DEFAULT_THEME;
+      applyTheme(next); setTheme(next);
+    };
     window.addEventListener("storage", receive); return () => window.removeEventListener("storage", receive);
   }, []);
   function changeTheme(value: ThemeMode) {
-    document.documentElement.dataset.avTheme = value; setTheme(value);
-    for (const meta of Array.from(document.querySelectorAll<HTMLMetaElement>("meta[data-av-theme-color]"))) meta.media = value === "system" ? (["light", "dark"].includes(meta.dataset.avThemeColor || "") ? `(prefers-color-scheme: ${meta.dataset.avThemeColor})` : "not all") : meta.dataset.avThemeColor === value ? "all" : "not all";
-    try { localStorage.setItem("av-theme-mode.v1", value); } catch { setStatus({ app: "", text: "Theme changed for this visit; browser preferences could not be saved.", error: true }); }
+    applyTheme(value); setTheme(value);
+    try { localStorage.setItem(THEME_KEY, value); } catch { setStatus({ app: "", text: "Theme changed for this visit; browser preferences could not be saved.", error: true }); }
   }
   /* One tap between light and dark, beside Menu. White and Black swap with each other; Follow system stays in Appearance. */
   const shownPalette: Palette = theme === "system" ? systemPalette : theme;
@@ -212,10 +255,30 @@ export function App() {
     try { localStorage.setItem(FOCUS_KEY, String(next)); } catch { setStatus({ app: "", text: "Focus mode changed for this visit; browser preferences could not be saved.", error: true }); }
   }
   function storeViews(next: View[], text: string) {
-    try { saveViews(localStorage, next); setViews(next); setStatus({ app: "", text: text.replace(/ in the plan/, " in this console").replace(/ Save to keep it\.?/, ""), error: false }); }
-    catch (error) { setViews(next); setStatus({ app: "", text: `${error instanceof Error ? error.message : "Views could not be stored."} They stay for this visit.`, error: true }); }
+    const previous = viewsRef.current;
+    setViews(next);
+    // Stored views that could not be read are never overwritten (see loadViews): changes stay for this visit.
+    if (initialViews.protect) { setStatus({ app: "", text: `${text.replace(/ Save to keep it\.?/, "")} It lasts for this visit; the stored views are left untouched.`, error: true }); return; }
+    try { saveViews(localStorage, next); }
+    catch (error) {
+      const full = error instanceof DOMException && (error.name === "QuotaExceededError" || error.code === 22);
+      setStatus({ app: "", text: full ? "This browser's storage is full, so views could not be saved. They stay for this visit." : "Views could not be saved in this browser. They stay for this visit.", error: true });
+      return;
+    }
+    setStatus({ app: "", text: text.replace(/ in the plan/, " in this console").replace(/ Save to keep it\.?/, ""), error: false });
+    carryGearState(previous, next, ws.viewId);
   }
+  function carryGearState(previous: View[], next: View[], sourceViewId: string) { carryGear(localStorage, previous, next, sourceViewId); }
+  // Each panel body renders inside its own boundary: one failing panel shows a notice, the rest keep working.
+  function guard(label: string, body: ReactNode) { return <ErrorBoundary scope="panel" label={label}>{body}</ErrorBoundary>; }
   function render(type: string, panel: Panel) {
+    let result: ReturnType<typeof renderPanel>;
+    try { result = renderPanel(type, panel); }
+    catch (error) { console.error("AV by Dave panel error", error); result = { body: <p className="muted" role="alert">This panel could not open. The rest of the workspace is unaffected.</p> }; }
+    const label = library.find(def => def.type === type)?.name;
+    return { ...result, body: guard(label || "This panel", result.body) };
+  }
+  function renderPanel(type: string, panel: Panel) {
     const app = appOf(type), short = shortOf(type);
     if (app === "gear" && (short === "ion" || short === "wing" || short === "smartfade1248" || short === "smartfade1248-second")) return {
       body: <GearViewerPanel viewId={ws.viewId} panelId={panel.id} gear={short} theme={theme === "system" ? systemPalette : theme} />,
@@ -226,7 +289,7 @@ export function App() {
       const tool = SPECIALISTS.find(entry => entry.id === short);
       if (!tool) return { body: <p className="muted">This tool is not available.</p> };
       const href = specialistHref(tool);
-      return { body: <iframe className="suite-app-frame" src={embedHref(href)} title={tool.label} />, context: "Own page and saved data", actions: <a className="suite-app-open" href={href} target="_blank" rel="noreferrer">Open full</a> };
+      return { body: <iframe className="suite-app-frame" src={embedHref(href)} title={tool.label} />, context: "Own page and saved data", actions: <a className="suite-app-open" href={contextHref(href, false)} target="_blank" rel="noreferrer">Open full</a> };
     }
     const pack = packs.find(entry => entry.id === app);
     return pack ? pack.render(short, panel) : { body: <p className="muted">This panel is not available.</p> };
@@ -269,7 +332,13 @@ export function App() {
     window.addEventListener("beforeinstallprompt", onInstall);
     return () => { observer.disconnect(); worker?.removeEventListener("controllerchange", onController); window.removeEventListener("beforeinstallprompt", onInstall); };
   }, []);
-  const offlineLabel = offline === "ready" && controlled ? (inventory.missing ? `Console saved. ${inventory.missing} offline file${inventory.missing === 1 ? "" : "s"} missing.` : OFFLINE_STATUS.ready) : offline === "ready" ? OFFLINE_STATUS.preparing : (OFFLINE_STATUS[offline] || OFFLINE_STATUS.preparing);
+  const [offlineSilent, setOfflineSilent] = useState(false);
+  useEffect(() => {
+    if (offline) { setOfflineSilent(false); return; }
+    const timer = setTimeout(() => setOfflineSilent(true), OFFLINE_SILENT_MS);
+    return () => clearTimeout(timer);
+  }, [offline]);
+  const offlineLabel = !offline && offlineSilent ? OFFLINE_STATUS.unknown : offline === "ready" && controlled ? (inventory.missing ? `Console saved. ${inventory.missing} offline file${inventory.missing === 1 ? "" : "s"} missing.` : OFFLINE_STATUS.ready) : offline === "ready" ? OFFLINE_STATUS.preparing : (OFFLINE_STATUS[offline] || OFFLINE_STATUS.preparing);
   const storageLabel = persisted === "true" ? "Storage kept on this device." : persisted === "false" ? "Storage can be cleared by this browser." : "Checking whether this browser will keep saved shows.";
   async function promptInstall() { if (!installEvent) return; await installEvent.prompt(); setInstallEvent(null); }
   const [intro, setIntro] = useState(firstVisit);
@@ -281,6 +350,15 @@ export function App() {
     try { localStorage.setItem(INTRO_KEY, "dismissed"); } catch { /* dismissed for this visit */ }
     if (moveFocus) requestAnimationFrame(() => document.getElementById("workspace")?.focus());
   }
+  const [busy, setBusy] = useState("");
+  // Save, export, restore and discard report failures and ignore repeat clicks while one is running.
+  async function run(action: string, label: string, task: () => unknown) {
+    if (busy) return;
+    setBusy(action);
+    try { await task(); }
+    catch (error) { setStatus({ app: label, text: `${action} did not finish${error instanceof Error && error.message ? `: ${error.message}` : "."} Export your work before leaving.`, error: true }); }
+    finally { setBusy(""); }
+  }
   const context = showContext();
   const offer = activePack?.recovery.offer;
   const dirtyApps = packs.filter(pack => pack.dirty).map(pack => pack.label);
@@ -288,7 +366,13 @@ export function App() {
   // Only an explicit arrangement action changes the live layout; saved views stay intact.
   const panelWorkspace = {
     ...ws, hidden: 0,
-    setPanels: (change: (panels: Panel[]) => Panel[]) => ws.setPanels(current => change(current.filter(panel => library.some(def => def.type === panel.type)))),
+    // Unavailable saved slots are carried through unchanged unless the change puts a panel on top of one.
+    setPanels: (change: (panels: Panel[]) => Panel[]) => ws.setPanels(current => {
+      const known = current.filter(panel => library.some(def => def.type === panel.type));
+      const kept = current.filter(panel => !known.includes(panel));
+      const next = change(known);
+      return [...next, ...kept.filter(slot => !next.some(panel => panel.id === slot.id || overlaps(panel, slot)))];
+    }),
     // Menu selection must supersede the phone quick bar's previously selected type.
     setFocus: (id: Parameters<typeof ws.setFocus>[0]) => { ws.setPhoneType(null); ws.setFocus(id); },
   };
@@ -297,14 +381,14 @@ export function App() {
       <div className="suite-identity"><span className="suite-mark" aria-hidden="true">AV</span><div><h1>{activeTitle}</h1><p className="suite-plan" title={activePack?.title}>{activePack ? `${activePack.title} · ${activePack.dirty ? "Unsaved" : "Saved"}` : activeTool ? "Specialist tool · own saved data" : ws.panels.length ? `${ws.panels.length} ${ws.panels.length === 1 ? "panel" : "panels"} open` : "Empty workspace · add any panel"}</p></div></div>
       {context && <span className="suite-context" aria-label="Read-only show context">{context}</span>}
       <div className="suite-actions">
-        <span className="suite-utilities">{installEvent && <button type="button" onClick={() => void promptInstall()}>Install</button>}<button type="button" disabled={!activePack} title={activePack ? `Export the ${activePack.label} show file` : "Open an application to export its show file"} onClick={() => activePack?.exportDoc()}>Export show</button></span>
+        <span className="suite-utilities">{installEvent && <button type="button" onClick={() => void promptInstall()}>Install</button>}<button type="button" disabled={!activePack} title={activePack ? `Export the ${activePack.label} show file` : "Open an application to export its show file"} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>Export show</button></span>
         <span className="suite-theme-toggle"><button type="button" aria-label={lightShown ? "Switch to dark mode" : "Switch to light mode"} title={lightShown ? "Dark mode" : "Light mode"} onClick={toggleLight}><svg aria-hidden="true" viewBox="0 0 24 24">{lightShown ? <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /> : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}</svg></button></span>
         <TopicMenu label="Menu" topics={[
           { name: "Project", description: "Save, export and edit history", content: <>{activePack?.actions}
             <button type="button" onClick={e => { e.currentTarget.closest("dialog")?.close(); openGigPicker(); }}>Pick your gig type</button>
-            <button type="button" className="primary" disabled={!activePack || activePack.blocked} onClick={() => void activePack?.save()}>Save{activePack?.dirty ? " •" : ""}</button>
+            <button type="button" className="primary" disabled={!activePack || activePack.blocked || busy === "Save"} aria-busy={busy === "Save" || undefined} onClick={() => activePack && void run("Save", activePack.label, () => activePack.save())}>Save{activePack?.dirty ? " •" : ""}</button>
         {installEvent && <button type="button" className="suite-install-menu" onClick={() => void promptInstall()}>Install app</button>}
-        <button type="button" disabled={!activePack} onClick={() => activePack?.exportDoc()}>Export</button></> },
+        <button type="button" disabled={!activePack} onClick={() => activePack && void run("Export", activePack.label, () => activePack.exportDoc())}>Export</button></> },
           { name: "Appearance", description: "Palette, system theme and focus", content: <>
             <label className="theme-label"><span>Palette</span><select aria-label="Palette" value={theme === "system" ? systemPalette : theme} onChange={e => changeTheme(e.target.value as Palette)}><option value="light">Light</option><option value="dark">Dark</option><option value="white">White</option><option value="black">Black</option></select></label>
         <label className="follow-system"><input type="checkbox" checked={theme === "system"} onChange={e => changeTheme(e.target.checked ? "system" : systemPalette)} /><span>Follow system</span></label>
@@ -327,8 +411,9 @@ export function App() {
       <div className="suite-intro__text"><h2 id="suite-intro-title">{introOpen ? "New to AV by Dave?" : <button type="button" aria-expanded="false" onClick={() => setIntroOpen(true)}>New to AV by Dave?</button>}</h2>{introOpen && <p>This is a working console of AV production tools (video, audio, lighting, show control and more) that runs in your browser. Add any panel to the workspace below; what you save stays in this browser.</p>}</div>
       {introOpen && <div className="suite-intro__actions"><a className="suite-intro__primary" href="https://systembydave.com/demos/?utm_source=avbydave&utm_medium=home-explainer&utm_campaign=console" onClick={() => closeIntro(false)}>Try a demo</a><a href="/field-kit/" onClick={() => closeIntro(false)}>See the Field Kit</a><button type="button" onClick={() => closeIntro(true)}>Dismiss</button>{typeof matchMedia === "function" && matchMedia(PHONE_INTRO).matches && <button type="button" onClick={() => setIntroOpen(false)}>Hide</button>}</div>}
     </section>}
-    {offer && activePack && <div className="draft-offer" role="alert"><p><strong>{activePack.label} unsaved edits</strong> from {new Date(offer.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}<span className="draft-more"> were kept on this device. Restore them to keep working, then Save.</span></p><div className="row-actions"><button type="button" className="primary" onClick={() => void activePack.recovery.restore()}>Restore draft</button><button type="button" onClick={() => void activePack.recovery.discard()}>Discard draft</button></div></div>}
+    {offer && activePack && <div className="draft-offer" role="alert"><p><strong>{activePack.label} unsaved edits</strong> {draftTime(offer.at) ? `from ${draftTime(offer.at)}` : "from an unknown time"}<span className="draft-more"> were kept on this device. Restore them to keep working, then Save.</span></p><div className="row-actions"><button type="button" className="primary" disabled={Boolean(busy)} aria-busy={busy === "Restore" || undefined} onClick={() => void run("Restore", activePack.label, () => activePack.recovery.restore())}>Restore draft</button><button type="button" disabled={Boolean(busy)} aria-busy={busy === "Discard" || undefined} onClick={() => void run("Discard", activePack.label, () => activePack.recovery.discard())}>Discard draft</button></div></div>}
     <main id="workspace" tabIndex={-1} className="workspace-host">
+      {viewsNotice && <div className="console-notice console-notice--warn" role="alert"><span>{viewsNotice}</span> <button type="button" onClick={() => setViewsNotice("")}>Dismiss</button></div>}
       {storageState === "blocked" && <div className="console-notice" role="note">This browser is blocking site storage, so nothing can be saved here. Your work lasts for this visit only. Export anything you need before you leave.</div>}
       {ws.hidden > 0 && <div className="console-notice" role="note">{ws.hidden} unavailable saved slot{ws.hidden === 1 ? " is" : "s are"} retained in this layout. Add panels here; the saved view changes only when you store or update it.</div>}
       <ConsoleWorkspace compact ws={panelWorkspace} label="AV Suite" quick={quick} render={render} onViewsChange={storeViews} notify={text => setStatus({ app: "", text, error: false })} viewTabs={viewTabs} defaultGroup={activePack?.label || (activeApp === TOOL_PREFIX ? "Show tools" : undefined)} groupIcons={chooserIcons} />

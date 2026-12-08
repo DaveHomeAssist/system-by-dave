@@ -558,7 +558,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261206-protocol-evidence',
+    version:'v20261208-console-audit',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
