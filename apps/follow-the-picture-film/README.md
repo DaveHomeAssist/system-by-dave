@@ -25,9 +25,10 @@ This directory is application source; `apps/**` is not published to Pages.
 - `vendor/fmp.mjs`, `vendor/performer.mjs` — pinned esbuild bundles of
   `apps/fmp-camera-sim` render modules (entries in `vendor/*-entry.ts`), kept as
   released on December 4, 2026 so the scene does not drift with simulator changes.
-- `performer-hd.mjs` — the presenter: jointed procedural figure (face, hair, headset,
-  shirt with collar/placket/buttons, belt, trousers, shoes) on the same `update()` walk
-  API as `vendor/performer.mjs`, which it replaces in the film.
+- `performer-hd.mjs` — the presenter (replaces `vendor/performer.mjs` in the film): sculpted
+  head, fingers, cloth maps, and `createGait()`, which turns the stage path into planted
+  footfalls (heel strike, foot flat, toe-off) solved with two-bone leg IK; a whole number
+  of gait cycles per loop keeps the film seamless.
 - `scene-upgrade.mjs` — the December 8 look pass: animated LED wall with cabinet seams
   and pixel lattice plus RectAreaLight spill, glossy black deck reflecting the wall,
   folded velour upstage and WST house drapes, overhead truss with fixtures and haze
