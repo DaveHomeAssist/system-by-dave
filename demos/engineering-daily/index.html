@@ -324,6 +324,18 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .illustration .skew-accent {fill:#a1e6f9}
 .illustration .skew-muted {fill:#bed2e0}
 /* Diagnostic instrument shared by the reader and Signal Lab. */
+.illustration .pfLabel {font:12px monospace;fill:#eef8ff}
+.illustration .pf-accent {fill:#a3e6fa}
+.illustration .pf-muted {fill:#c2d3df}
+.illustration .pf-amber {fill:#ffb682}
+.pfComparison {display:grid;gap:8px;margin:12px 0 0;color:var(--sdi-text);font:12px var(--mono)}
+.pfRail {display:flex;height:16px;margin-top:3px;border-radius:3px;overflow:hidden;background:#294353}
+.pfReferenceBar {width:var(--pf-reference);background:#75c9ec}
+.pfSelectedBar {width:var(--pf-selected);background:#ffb682}
+.pfScale {color:var(--sdi-muted)}
+.pfStatus {font-size:14px;color:var(--sdi-text);margin:8px 0}
+.pfMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+
 .illustration .poeLabel {font:12px monospace;fill:#eef8ff}
 .illustration .poe-accent {fill:#a3e6fa}
 .illustration .poe-muted {fill:#c2d3df}
@@ -710,6 +722,26 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <script id="archive-data" type="application/json">
 [
   {
+    "id": 48,
+    "date": "2026-12-09",
+    "track": "Power",
+    "trackShort": "Power",
+    "title": "Same watts, different current",
+    "fact": "At the same voltage and real power, a single-phase AC load with a lower true power factor draws more RMS current.",
+    "why": "At 120 V, 600 W is 5.00 A at a power factor of 1.00 and 6.25 A at 0.80. A watts-only estimate would miss 1.25 A in the second case.",
+    "takeaway": "Start with the equipment’s rated input current. If you only have watts, use the manufacturer’s true power factor at the operating load before estimating current.",
+    "sourceLabel": "Schneider Electric, VA vs watts: What’s the difference anyway? (Feb. 20, 2015), “What is VA?” and “How are watts and VA used in electronics?”",
+    "sourceUrl": "https://blog.se.com/infrastructure-and-grid/power-management-metering-monitoring-power-quality/2015/02/20/watts-vs-va-whats-difference-anyway/",
+    "basis": "Schneider Electric defines apparent power as volts times amps and power factor as watts divided by volt-amperes. The two cases compare steady-state RMS values and illustrate a planning calculation.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 400",
+      "interactive": "power-factor",
+      "body": "<rect x=\"0\" y=\"0\" width=\"240\" height=\"280\" rx=\"8\" fill=\"#091820\"/><text class=\"pfLabel pf-accent\" x=\"15\" y=\"28\" text-anchor=\"start\">600 W · 120 V SINGLE PHASE</text><rect x=\"8\" y=\"45\" width=\"224\" height=\"94\" rx=\"5\" fill=\"#142632\" stroke=\"#486371\"/><text class=\"pfLabel pf-amber\" x=\"16\" y=\"66\" text-anchor=\"start\">LOAD A · PF 0.80</text><text class=\"pfLabel pf-amber\" x=\"223\" y=\"66\" text-anchor=\"end\">6.25 A</text><rect x=\"16\" y=\"79\" width=\"208\" height=\"23\" rx=\"3\" fill=\"#294353\"/><rect x=\"16\" y=\"79\" width=\"162.50\" height=\"23\" rx=\"3\" fill=\"#ffb682\"/><text class=\"pfLabel pf-muted\" x=\"16\" y=\"123\" text-anchor=\"start\">750 VA apparent</text><text class=\"pfLabel pf-muted\" x=\"224\" y=\"123\" text-anchor=\"end\">8 A scale</text><rect x=\"8\" y=\"151\" width=\"224\" height=\"94\" rx=\"5\" fill=\"#142632\" stroke=\"#486371\"/><text class=\"pfLabel pf-accent\" x=\"16\" y=\"172\" text-anchor=\"start\">LOAD B · PF 1.00</text><text class=\"pfLabel pf-accent\" x=\"223\" y=\"172\" text-anchor=\"end\">5.00 A</text><rect x=\"16\" y=\"185\" width=\"208\" height=\"23\" rx=\"3\" fill=\"#294353\"/><rect x=\"16\" y=\"185\" width=\"130.00\" height=\"23\" rx=\"3\" fill=\"#75c9ec\"/><text class=\"pfLabel pf-muted\" x=\"16\" y=\"229\" text-anchor=\"start\">600 VA apparent</text><text class=\"pfLabel pf-muted\" x=\"224\" y=\"229\" text-anchor=\"end\">8 A scale</text><text class=\"pfLabel pf-muted\" x=\"15\" y=\"273\" text-anchor=\"start\">PLANNING ESTIMATES</text>",
+      "caption": "Use the rated input current first. If you have real watts and true power factor, estimate amps as watts ÷ (volts × power factor)."
+    }
+  },
+  {
     "id": 47,
     "date": "2026-12-08",
     "track": "Network",
@@ -721,7 +753,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "Cisco Catalyst 2960-L, Configuring Power over Ethernet, pp. 2–3, Powered-Device Detection and Initial Power Allocation",
     "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960l/software/15-2_7_e/configuration_guide/b_1527e_consolidated_2960l_cg/m_1525e_poe_cg.pdf#page=3",
     "basis": "The Cisco guide distinguishes the device allocation from the switch-wide power budget. The example values are illustrative switch-side allocations, separate from measured power draw.",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 400",
       "interactive": "poe-budget",
@@ -1657,8 +1689,8 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 </script>
 <script>
 "use strict";
-    const tracks = ["SDI, HDMI, DisplayPort, and signal transport","Resolution, frame rates, bandwidth, and compression","Color spaces, chroma subsampling, bit depth, and HDR","Genlock, timecode, synchronization, and latency","Cameras, switchers, scalers, and capture systems","LED walls, projection, EDID, and HDCP","Fiber, video over IP, NDI, and SMPTE ST 2110","Signal troubleshooting and system design","Lighting","Network"];
-    const trackNames = ["Transport", "Bandwidth", "Color & HDR", "Sync", "Cameras & processing", "Displays", "IP & fiber", "Troubleshooting","Lighting","Network"];
+    const tracks = ["SDI, HDMI, DisplayPort, and signal transport","Resolution, frame rates, bandwidth, and compression","Color spaces, chroma subsampling, bit depth, and HDR","Genlock, timecode, synchronization, and latency","Cameras, switchers, scalers, and capture systems","LED walls, projection, EDID, and HDCP","Fiber, video over IP, NDI, and SMPTE ST 2110","Signal troubleshooting and system design","Lighting","Network","Power"];
+    const trackNames = ["Transport", "Bandwidth", "Color & HDR", "Sync", "Cameras & processing", "Displays", "IP & fiber", "Troubleshooting","Lighting","Network","Power"];
     const nonempty = (value) => typeof value === "string" && value.trim().length > 0;
     const validDate = (date) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
     const validUrl = (value) => { try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; } };
@@ -2230,6 +2262,59 @@ function mountPoeBudget(figure, caption) {
   render();
 }
 
+// Single-phase watts-mode calculation from the AV Calculator.
+function mountPowerFactor(figure, caption) {
+  const voltage = 120;
+  const host = document.createElement("div");
+  host.className = "sdiMonitor pfMonitor";
+  host.innerHTML = `<header><div><span class="sdiEyebrow">PLANNING ESTIMATE · 120 V</span><h3>Single-phase current</h3></div></header>
+    <div class="dmxInputs"><label>Real power (W)<input type="number" min="1" max="1000000" step="1" value="600"></label>
+    <label>True power factor<input type="number" min="0.01" max="1" step="0.01" value="0.80"></label></div>
+    <div class="pfComparison"><div><span class="pfReferenceLabel">Reference · PF 1.00</span><div class="pfRail" aria-hidden="true"><span class="pfReferenceBar"></span></div></div>
+    <div><span class="pfSelectedLabel">Selected load</span><div class="pfRail" aria-hidden="true"><span class="pfSelectedBar"></span></div></div>
+    <span class="pfScale"></span></div>
+    <p class="pfStatus" role="status"></p>
+    <footer><button type="button">Reset example</button><a rel="noopener noreferrer" href="https://avbydave.com/av-calculator.html#powerCard">Open power calculation</a></footer>`;
+  const [watts,factor] = host.querySelectorAll("input");
+  const comparison = host.querySelector(".pfComparison");
+  const referenceLabel = host.querySelector(".pfReferenceLabel");
+  const selectedLabel = host.querySelector(".pfSelectedLabel");
+  const scaleLabel = host.querySelector(".pfScale");
+  const status = host.querySelector("[role=status]");
+  const link = host.querySelector("a");
+  const calculator = "https://avbydave.com/av-calculator.html#powerCard";
+  function render() {
+    const totalWatts = watts.valueAsNumber, powerFactor = factor.valueAsNumber;
+    if (!watts.validity.valid || !Number.isFinite(totalWatts) || !factor.validity.valid || !Number.isFinite(powerFactor)) {
+      comparison.hidden = true;
+      status.textContent = !watts.validity.valid || !Number.isFinite(totalWatts) ? "Enter valid real power to estimate current." : "Enter true power factor from 0.01 to 1 before estimating current.";
+      link.href = calculator;
+      return;
+    }
+    const estimate = totalWatts / (voltage * powerFactor);
+    const reference = totalWatts / voltage;
+    const scale = Math.max(8,Math.ceil(estimate));
+    comparison.style.setProperty("--pf-reference", reference / scale * 100 + "%");
+    comparison.style.setProperty("--pf-selected", estimate / scale * 100 + "%");
+    comparison.hidden = false;
+    referenceLabel.textContent = "PF 1.00 · " + reference.toFixed(2) + " A";
+    selectedLabel.textContent = "PF " + powerFactor.toFixed(2) + " · " + estimate.toFixed(2) + " A";
+    scaleLabel.textContent = "Scale · 0 to " + scale + " A";
+    status.textContent = estimate.toFixed(2) + " A estimated at " + totalWatts + " W and 120 V. " +
+      (estimate > reference ? (estimate - reference).toFixed(2) + " A above the unity-PF reference." : "Matches the unity-PF reference.");
+    link.href = "https://avbydave.com/av-search/result/#" + new URLSearchParams({panel:"powerCard",
+      powerMethod:"watts",deviceCount:1,voltage,circuitAmps:20,deviceWatts:totalWatts,powerFactor});
+  }
+  host.addEventListener("input", render);
+  host.querySelector("button").addEventListener("click", () => {
+    watts.value = 600;
+    factor.value = "0.80";
+    render();
+  });
+  figure.insertBefore(host,caption);
+  render();
+}
+
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
@@ -2273,6 +2358,10 @@ function mountPoeBudget(figure, caption) {
         figure.dataset.monitor = "true";
       } else if (drawing?.interactive === "poe-budget") {
         mountPoeBudget(figure,caption);
+        svg.setAttribute("hidden", "");
+        figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "power-factor") {
+        mountPowerFactor(figure,caption);
         svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
       } else if (alternate) {

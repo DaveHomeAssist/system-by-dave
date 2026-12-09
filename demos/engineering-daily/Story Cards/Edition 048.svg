@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="title desc">
+<title id="title">Same watts, different current</title><desc id="desc">Use the rated input current first. If you have real watts and true power factor, estimate amps as watts ÷ (volts × power factor).</desc>
+<style>:root {
+  --ground:#111111; --surface:#191919; --surface-raised:#242424; --raised:#303030;
+  --line:#3c3c3c; --ink:#eeeeee; --muted:#b6b6b6; --faint:#a0a0a0;
+  --blue:#a8bed9; --cyan:#becbd9; --amber:#d0c0a0; --red:#e6a8a8;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+} text {font-family:system-ui,sans-serif;fill:var(--ink)} .eyebrow{fill:var(--cyan);letter-spacing:3px}.story-title{font-weight:750}.story-caption{fill:var(--ink)}.story-source{fill:var(--muted)}    .illustration text { fill: var(--ink); font: 16px var(--sans); }
+    .illustration .node { fill: var(--surface); stroke: var(--cyan); stroke-width: 2; }
+    .illustration .wire { fill: none; stroke: var(--blue); stroke-width: 3; }
+    .illustration .alternate { stroke: var(--amber); }
+    .illustration .note { fill: var(--amber); }
+    .illustration .canvas { fill: var(--surface); }
+    .illustration .panel { fill: var(--surface-raised); stroke: var(--line); stroke-width: 1; }
+    .illustration .diagram-index { fill: var(--cyan); font-family: var(--mono); font-weight: 700; }
+    .illustration .diagram-heading { font-weight: 700; }
+    .illustration .rule { fill: none; stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-label { fill: var(--blue); }
+    .illustration .good-label { fill: var(--cyan); }
+    .illustration .fault { fill: var(--red); font-weight: 700; }
+    .illustration .result { fill: var(--ground); stroke: var(--cyan); stroke-width: 1; }
+    .illustration .limit { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .packet, .illustration .picture { fill: var(--ground); stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-packet { fill: var(--ground); stroke: var(--blue); stroke-width: 1; }
+    .illustration .amber-packet { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .missing { fill: var(--ground); stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; }
+    .illustration .packet-label { font-family: var(--mono); }
+    .illustration .reference { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 4; }
+.illustration [fill][font-size]{fill:inherit; font-size:15px}.illustration text[fill="#eff8fa"]{fill:#eff8fa}.illustration text[fill="#8be9f6"]{fill:#8be9f6}.illustration text[fill="#9bf6cb"]{fill:#9bf6cb}.illustration text[fill="#ffbf78"]{fill:#ffbf78}.illustration text[fill="#b8cbd4"]{fill:#b8cbd4}
+.illustration text[fill="#e9f6fa"]{fill:#e9f6fa;font-size:15px}.editionDiagramToggle{min-height:44px;margin:4px auto 0;padding:4px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.illustration .skewLabel {font:12px monospace;fill:#eaf5ff}
+.illustration .skew-alarm {fill:#ffc384}
+.illustration .skew-ok {fill:#9fedc7}
+.illustration .skew-accent {fill:#a1e6f9}
+.illustration .skew-muted {fill:#bed2e0}
+.illustration .pfLabel {font:12px monospace;fill:#eef8ff}
+.illustration .pf-accent {fill:#a3e6fa}
+.illustration .pf-muted {fill:#c2d3df}
+.illustration .pf-amber {fill:#ffb682}
+
+.illustration .poeLabel {font:12px monospace;fill:#eef8ff}
+.illustration .poe-accent {fill:#a3e6fa}
+.illustration .poe-muted {fill:#c2d3df}
+.illustration .poe-fault {fill:#ffb682}
+.illustration .poe-ok {fill:#a5efd1}
+
+.illustration .patchLabel {font:12px monospace;fill:#f0f7ff}
+.illustration .patch-accent {fill:#a3e6fa}
+.illustration .patch-muted {fill:#c3d4df}
+.illustration .patch-fault {fill:#ffc384}
+.illustration .patch-fit {fill:#9fedc7}.story-title,.story-caption{fill:#eef8ff}.story-source{fill:#c2d3df}.eyebrow{fill:#a3e6fa}</style>
+<rect width="1080" height="1920" fill="#071119"/>
+<text x="108" y="148" font-size="28" class="eyebrow">VIDEO ENGINEERING DAILY · 048</text>
+<text x="108" y="228" font-size="54" class="story-title">Same watts, different current</text>
+<g class="illustration" transform="translate(108 334) scale(3.6)"><rect x="0" y="0" width="240" height="280" rx="8" fill="#091820"/><text class="pfLabel pf-accent" x="15" y="28" text-anchor="start">600 W · 120 V SINGLE PHASE</text><rect x="8" y="45" width="224" height="94" rx="5" fill="#142632" stroke="#486371"/><text class="pfLabel pf-amber" x="16" y="66" text-anchor="start">LOAD A · PF 0.80</text><text class="pfLabel pf-amber" x="223" y="66" text-anchor="end">6.25 A</text><rect x="16" y="79" width="208" height="23" rx="3" fill="#294353"/><rect x="16" y="79" width="162.50" height="23" rx="3" fill="#ffb682"/><text class="pfLabel pf-muted" x="16" y="123" text-anchor="start">750 VA apparent</text><text class="pfLabel pf-muted" x="224" y="123" text-anchor="end">8 A scale</text><rect x="8" y="151" width="224" height="94" rx="5" fill="#142632" stroke="#486371"/><text class="pfLabel pf-accent" x="16" y="172" text-anchor="start">LOAD B · PF 1.00</text><text class="pfLabel pf-accent" x="223" y="172" text-anchor="end">5.00 A</text><rect x="16" y="185" width="208" height="23" rx="3" fill="#294353"/><rect x="16" y="185" width="130.00" height="23" rx="3" fill="#75c9ec"/><text class="pfLabel pf-muted" x="16" y="229" text-anchor="start">600 VA apparent</text><text class="pfLabel pf-muted" x="224" y="229" text-anchor="end">8 A scale</text><text class="pfLabel pf-muted" x="15" y="273" text-anchor="start">PLANNING ESTIMATES</text></g>
+<path d="M108 1460H972" stroke="#486371"/>
+<text x="108" y="1506" font-size="40" class="story-caption">Use the rated input current first.</text>
+<text x="108" y="1558" font-size="40" class="story-caption">If you have real watts and true</text>
+<text x="108" y="1610" font-size="40" class="story-caption">power factor, estimate amps as watts</text>
+<text x="108" y="1662" font-size="40" class="story-caption">÷ (volts × power factor).</text>
+<a href="https://blog.se.com/infrastructure-and-grid/power-management-metering-monitoring-power-quality/2015/02/20/watts-vs-va-whats-difference-anyway/"><text x="108" y="1808" font-size="28" class="story-source">Schneider Electric, VA vs watts: What’s the difference</text>
+<text x="108" y="1842" font-size="28" class="story-source">anyway? (Feb. 20, 2015), “What is VA?” and “How are</text>
+<text x="108" y="1876" font-size="28" class="story-source">watts and VA used in electronics?”</text></a>
+</svg>
