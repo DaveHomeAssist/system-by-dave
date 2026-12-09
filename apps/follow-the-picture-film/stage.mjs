@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { buildPerformer } from './performer-hd.mjs';
+import { buildPerformer, createGait } from './performer-hd.mjs';
 import { createWallArt, deckTextures, velourGeometry, velour, hazeBeam, fixture, truss, roomEnvironment, wallEnvironment, upgradeRoom, worldPlanks, createBloom } from './scene-upgrade.mjs';
 import { MeshoptSimplifier } from './vendor/meshopt-simplifier.mjs';
 import { createRoomLayers } from './vendor/wst-visibility.mjs';
@@ -204,17 +204,28 @@ presenterRim.target.position.set(0, 1.1, -4.6);
 trackingStage.add(presenterKey, presenterKey.target, presenterRim, presenterRim.target);
 footShadow.material.opacity = .6;
 
+function performerPath(time) {
+  const phase = time / duration * Math.PI * 2 - .66;
+  return {
+    x: 2.29 * Math.sin(phase),
+    z: -4.65 + .60 * Math.cos(phase),
+    heading: Math.atan2(2.29 * Math.cos(phase), -.60 * Math.sin(phase)),
+  };
+}
+// Footfalls follow the path: a whole number of gait cycles per loop, feet planted.
+const gait = createGait(performerPath, duration, { height: 1.80 });
+
 function followPerformer(time) {
   const phase = time / duration * Math.PI * 2 - .66;
-  const x = 2.29 * Math.sin(phase);
-  const z = -4.65 + .60 * Math.cos(phase);
-  const heading = Math.atan2(2.29 * Math.cos(phase), -.60 * Math.sin(phase));
+  const { x, z, heading } = performerPath(time);
   performer.update({
     position: { right: -x, upstage: -z, height: 0 },
     height: 1.80,
     facing: -heading,
     moving: true,
     stride: (time / duration * Math.PI * 6 - .56 * Math.sin(phase * 2)) / 2.2,
+    time,
+    gait,
   });
   footShadow.position.set(x, .006, z);
   return vec(x + .40 * Math.cos(phase), 1.08, z);
@@ -724,6 +735,7 @@ function frameAt(inputTime) {
 }
 
 window.filmInfo = {
+  gaitCycles: gait.cycles,
   width: film.width, height: film.height, scale: S, captions, duration, revision: T.REVISION, antialias: renderer.getContext().getContextAttributes().antialias, feed: [feedWidth, feedHeight], samples: feedTarget.samples,
   mount: position.toArray(), drapes: drapeInfo,
   venueGeometry: { stage: [venue.geometry.stageWidth, venue.geometry.stageDepth], orientation: venue.geometry.mountOrientation },
