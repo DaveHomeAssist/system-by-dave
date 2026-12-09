@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "9ebcc71eb26b05091114fbca3a3043df5f64dc8ea9b7502339fabe92a465bcea",
-  "publicSha256": "a6bb974db96cb1a1123962e5388bb4397d09d246bc7ac57f843038f0bbe3e41e",
-  "editions": 47,
+  "sourceSha256": "55aee3c1d4a6a69dc9376de2e20ed71f0524946fc7481365791ce5b29c8e8bc3",
+  "publicSha256": "482dcc39cb4ae611007362080cdbe9e376c8bd68dceb6e1d7220f74400358f28",
+  "editions": 48,
   "files": [
+    {
+      "name": "Edition 048.svg",
+      "id": 48,
+      "date": "2026-12-09",
+      "title": "Same watts, different current",
+      "sha256": "04638ef40e5070cd6d5ba423dbc61f70858ba2518b3eafd0730bfcbaec76a5f4"
+    },
+    {
+      "name": "Edition 048.png",
+      "id": 48,
+      "date": "2026-12-09",
+      "title": "Same watts, different current",
+      "sha256": "a8961c8ee0248f96327b5d4dae3d8dbb112b27fa5a522803d818525194ee37e4"
+    },
     {
       "name": "Edition 047.svg",
       "id": 47,
