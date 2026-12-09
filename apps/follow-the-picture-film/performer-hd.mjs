@@ -188,7 +188,9 @@ function hairGeometry() {
     const edge = smooth((n.y - hairline(n)) / .09);
     const full = .0045 + .009 * smooth((n.y + .1) / 1.1) + .003 * Math.exp(-((a / .5) ** 2)) * smooth((n.y - .5) / .3);
     const tuft = .0012 * Math.sin(a * 13 + n.y * 9) * edge * smooth((n.y - hairline(n) - .05) / .1);
-    v.addScaledVector(n, T.MathUtils.lerp(-.006, full, edge) + tuft);
+    // Below the hairline the shell collapses deep inside the skull, so the edge is a clean cut.
+    if (edge < .03) v.multiplyScalar(.82);
+    else v.addScaledVector(n, T.MathUtils.lerp(.0008, full, edge) + tuft);
     p.setXYZ(i, v.x, v.y, v.z);
   }
   g.computeVertexNormals();
@@ -302,7 +304,6 @@ export function buildPerformer() {
   const welt = std('#5a4534', .6);
   const hair = cloth('#2a1d16', 1, 'hair', 14, [10, 2], .5);
   hair.roughness = .8;
-  Object.assign(hair, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
   const brows = std('#3a281e', .95);
   const iris = std('#4a3020', .25);
   const pupil = std('#060506', .1);
