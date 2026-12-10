@@ -796,7 +796,7 @@ html[data-av-show-site="true"][data-av-workspace] :is(main, dialog, .workflow-pa
   });
 })();
 
-window.AVWorkspaceVersion="v20261208-console-audit";
+window.AVWorkspaceVersion="v20261210-throwline-entry";
 /* View state only: existing form nodes and product calculation state remain authoritative. */
 (function(global){
   'use strict';
@@ -1331,7 +1331,7 @@ const offlineBadge = document.getElementById('offlineBadge');
 const offlineStatusTitle = document.getElementById('offlineStatusTitle');
 const offlineStatusDetail = document.getElementById('offlineStatusDetail');
 const ONBOARDING_STORAGE_KEY = 'throwline:stage-onboarding:v1';
-const OFFLINE_CACHE_VERSION = 'v20261208-console-audit';
+const OFFLINE_CACHE_VERSION = 'v20261210-throwline-entry';
 const WORKFLOW_STAGES = ['setup','place','room','deliver'];
 const workflowTabs = [...document.querySelectorAll('[data-workflow-tab]')];
 const workflowPanels = [...document.querySelectorAll('[data-workflow-panel]')];
@@ -1538,8 +1538,11 @@ onboardingStart.addEventListener('click',()=>beginWorkflowStep('screen'));
 document.querySelectorAll('[data-onboarding-target]').forEach(button=>button.addEventListener('click',()=>beginWorkflowStep(button.dataset.onboardingTarget)));
 onboardingDialog.addEventListener('cancel',rememberOnboarding);
 onboardingDialog.addEventListener('close',()=>{onboardingMotion?.revert();onboardingMotion=null;if(onboardingDialog.dataset.restoreFocus!=='false')onboardingTrigger?.focus();delete onboardingDialog.dataset.restoreFocus;});
-const forceOnboarding=new URLSearchParams(location.search).get('onboarding')==='1';
-if(forceOnboarding||!onboardingSeen())requestAnimationFrame(()=>openOnboarding());
+const launchParams = new URLSearchParams(location.search);
+const linkedProjection = launchParams.has('dist') && launchParams.has('w');
+if (launchParams.get('onboarding') === '1' || (!linkedProjection && !onboardingSeen())) {
+  requestAnimationFrame(() => openOnboarding());
+}
 
 function parseStageCatalog(){
   try {
@@ -2876,7 +2879,8 @@ rebuild();
 stage.setObject(root);
 if(!stage.hasAttribute('context-lost'))document.documentElement.dataset.renderer = 'ready';
 objectMounted = true;
-setCamera(sceneState.view.camera,{saveDefault:true,announceChange:false});
+const launchCamera = linkedProjection && launchParams.get('view') === 'front' ? 'front' : sceneState.view.camera;
+setCamera(launchCamera,{saveDefault:true,announceChange:false});
 announce('Stage 3D ready. Three-quarter camera selected.');
 window.addEventListener('pagehide',event=>{fieldVerificationMotion?.revert();if(!event.persisted)stage.destroy();});
 } catch (error) {
