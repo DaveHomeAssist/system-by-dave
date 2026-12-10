@@ -185,8 +185,14 @@ async function main() {
     const setInput = async (id, value, eventName = 'input') => { await evaluate(`(() => { const input = document.getElementById(${JSON.stringify(id)}); input.value = ${JSON.stringify(String(value))}; input.dispatchEvent(new Event(${JSON.stringify(eventName)}, { bubbles: true })); })()`); await delay(120); return readout(); };
 
     const linked = await open('mode=manual&w=16&dist=18&min=1.25&max=1.60&view=front', { dismissOnboarding: false });
-    const linkedStartsInScene = await evaluate(`!document.getElementById('onboardingDialog').open && document.querySelector('[data-cam="front"]').getAttribute('aria-pressed') === 'true'`);
-    check('shared projection opens in the front view without intercepting the visitor', linkedStartsInScene && linked.projection === 'undershoot', linked);
+    const linkedStage = await evaluate(`({
+      dialog: document.getElementById('onboardingDialog').open,
+      plan: !document.getElementById('stageFallback').hidden,
+      front: document.querySelector('[data-cam="front"]').getAttribute('aria-pressed') === 'true'
+    })`);
+    const expectedView = noWebgl ? linkedStage.plan && !linkedStage.front : linkedStage.front && !linkedStage.plan;
+    check('shared projection opens in the available view without intercepting the visitor',
+      !linkedStage.dialog && expectedView && linked.projection === 'undershoot', { linked, linkedStage });
     await open('mode=manual&w=16&dist=18&min=1.25&max=1.60&view=front&onboarding=1', { dismissOnboarding: false });
     check('explicit Quick Start still opens for shared projections', await evaluate("document.getElementById('onboardingDialog').open"));
 
