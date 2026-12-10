@@ -324,6 +324,20 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .illustration .skew-accent {fill:#a1e6f9}
 .illustration .skew-muted {fill:#bed2e0}
 /* Diagnostic instrument shared by the reader and Signal Lab. */
+.illustration .audioLabel {font:12px monospace;fill:#eef8ff}
+.illustration .audio-accent {fill:#a3e6fa}
+.illustration .audio-muted {fill:#c2d3df}
+.illustration .audio-warn {fill:#ffb29c}
+.audioScope {margin-top:12px;color:var(--sdi-text);font:12px var(--mono)}
+.audioScope svg {display:block;width:100%;height:auto;background:#071119;border:1px solid #486371;border-radius:5px}
+.audioScope text {font:8px var(--mono);letter-spacing:.1em;fill:#c2d3df}
+.audioGrid {fill:none;stroke:#344d5d;vector-effect:non-scaling-stroke}
+.audioSignal {fill:none;stroke:#80e8d2;stroke-width:2;vector-effect:non-scaling-stroke}
+.audioScope[data-clipped="true"] [data-signal="recorder"] {stroke:#ffb29c}
+.audioReadout {margin:6px 0;color:var(--sdi-muted)}
+.audioStatus {font-size:14px;color:var(--sdi-text);margin:8px 0}
+.audioMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+
 .illustration .pfLabel {font:12px monospace;fill:#eef8ff}
 .illustration .pf-accent {fill:#a3e6fa}
 .illustration .pf-muted {fill:#c2d3df}
@@ -722,6 +736,26 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <script id="archive-data" type="application/json">
 [
   {
+    "id": 49,
+    "date": "2026-12-10",
+    "track": "Audio",
+    "trackShort": "Audio",
+    "title": "Clean mix, clipped recording",
+    "fact": "A clean line-level feed can overload a recorder set to mic input. The distortion starts at the recorder input.",
+    "why": "The board can sound clean while the recording sounds crunchy. The recorder clips the peaks because its mic input expects a much weaker signal.",
+    "takeaway": "Check the recorder’s input mode and listen at the recorder during the loudest passage. For a mixer’s line output, select Line and check input headroom.",
+    "sourceLabel": "Shure, What’s the Difference Between Line and Mic Levels? (Dec. 13, 2016), “Matching Levels”",
+    "sourceUrl": "https://www.shure.com/en-US/insights/whats-the-difference-between-line-and-mic-levels",
+    "basis": "Shure identifies +4 dBu as a professional nominal line level and describes distortion from sending line level into a mic input. The interactive and card use illustrative input limits of −20 dBu for mic and +20 dBu for line. Check the specific device and gain setting for its actual limit.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 400",
+      "interactive": "audio-input-level",
+      "body": "<rect x=\"0\" y=\"0\" width=\"240\" height=\"280\" rx=\"8\" fill=\"#091820\"/><text class=\"audioLabel audio-accent\" x=\"16\" y=\"25\" text-anchor=\"start\">MIXER OUT · +4 dBu</text><text class=\"audioLabel audio-muted\" x=\"16\" y=\"44\" text-anchor=\"start\">Same signal in both cases</text><rect x=\"8\" y=\"55\" width=\"224\" height=\"94\" rx=\"6\" fill=\"#142632\" stroke=\"#486371\"/><text class=\"audioLabel audio-ink\" x=\"19\" y=\"74\" text-anchor=\"start\">MIC INPUT</text><text class=\"audioLabel audio-warn\" x=\"221\" y=\"74\" text-anchor=\"end\">CLIPPED</text><path d=\"M20 105 H219\" stroke=\"#486371\" stroke-dasharray=\"4 4\"/><path d=\"M20.0,105.0 L22.0,97.5 L24.0,90.5 L26.0,88.4 L28.0,88.4 L30.0,88.4 L32.0,88.4 L34.0,88.4 L36.0,88.4 L38.0,88.4 L40.0,88.4 L42.0,88.4 L44.0,95.1 L46.0,102.5 L48.0,110.0 L50.0,117.2 L52.0,121.6 L54.0,121.6 L56.0,121.6 L58.0,121.6 L60.0,121.6 L62.0,121.6 L64.0,121.6 L66.0,121.6 L68.0,121.6 L70.0,117.2 L72.0,110.0 L74.0,102.5 L76.0,95.1 L78.0,88.4 L80.0,88.4 L82.0,88.4 L84.0,88.4 L86.0,88.4 L88.0,88.4 L90.0,88.4 L92.0,88.4 L94.0,88.4 L96.0,90.5 L98.0,97.5 L100.0,105.0 L102.0,112.5 L104.0,119.5 L106.0,121.6 L108.0,121.6 L110.0,121.6 L112.0,121.6 L114.0,121.6 L116.0,121.6 L118.0,121.6 L120.0,121.6 L122.0,121.6 L124.0,114.9 L126.0,107.5 L128.0,100.0 L130.0,92.8 L132.0,88.4 L134.0,88.4 L136.0,88.4 L138.0,88.4 L140.0,88.4 L142.0,88.4 L144.0,88.4 L146.0,88.4 L148.0,88.4 L150.0,92.8 L152.0,100.0 L154.0,107.5 L156.0,114.9 L158.0,121.6 L160.0,121.6 L162.0,121.6 L164.0,121.6 L166.0,121.6 L168.0,121.6 L170.0,121.6 L172.0,121.6 L174.0,121.6 L176.0,119.5 L178.0,112.5 L180.0,105.0\" stroke=\"#ffb29c\" stroke-width=\"2.2\" fill=\"none\"/><text class=\"audioLabel audio-muted\" x=\"19\" y=\"137\" text-anchor=\"start\">24 dB over input limit</text><rect x=\"8\" y=\"157\" width=\"224\" height=\"94\" rx=\"6\" fill=\"#142632\" stroke=\"#486371\"/><text class=\"audioLabel audio-ink\" x=\"19\" y=\"176\" text-anchor=\"start\">LINE INPUT</text><text class=\"audioLabel audio-accent\" x=\"221\" y=\"176\" text-anchor=\"end\">CLEAN</text><path d=\"M20 207 H219\" stroke=\"#486371\" stroke-dasharray=\"4 4\"/><path d=\"M20.0,207.0 L22.0,203.3 L24.0,199.7 L26.0,196.6 L28.0,194.1 L30.0,192.2 L32.0,191.2 L34.0,191.0 L36.0,191.8 L38.0,193.4 L40.0,195.7 L42.0,198.6 L44.0,202.1 L46.0,205.7 L48.0,209.5 L50.0,213.1 L52.0,216.4 L54.0,219.2 L56.0,221.3 L58.0,222.6 L60.0,223.0 L62.0,222.6 L64.0,221.3 L66.0,219.2 L68.0,216.4 L70.0,213.1 L72.0,209.5 L74.0,205.7 L76.0,202.1 L78.0,198.6 L80.0,195.7 L82.0,193.4 L84.0,191.8 L86.0,191.0 L88.0,191.2 L90.0,192.2 L92.0,194.1 L94.0,196.6 L96.0,199.7 L98.0,203.3 L100.0,207.0 L102.0,210.7 L104.0,214.3 L106.0,217.4 L108.0,219.9 L110.0,221.8 L112.0,222.8 L114.0,223.0 L116.0,222.2 L118.0,220.6 L120.0,218.3 L122.0,215.4 L124.0,211.9 L126.0,208.3 L128.0,204.5 L130.0,200.9 L132.0,197.6 L134.0,194.8 L136.0,192.7 L138.0,191.4 L140.0,191.0 L142.0,191.4 L144.0,192.7 L146.0,194.8 L148.0,197.6 L150.0,200.9 L152.0,204.5 L154.0,208.3 L156.0,211.9 L158.0,215.4 L160.0,218.3 L162.0,220.6 L164.0,222.2 L166.0,223.0 L168.0,222.8 L170.0,221.8 L172.0,219.9 L174.0,217.4 L176.0,214.3 L178.0,210.7 L180.0,207.0\" stroke=\"#80e8d2\" stroke-width=\"2.2\" fill=\"none\"/><text class=\"audioLabel audio-muted\" x=\"19\" y=\"239\" text-anchor=\"start\">16 dB of input headroom</text><text class=\"audioLabel audio-muted\" x=\"16\" y=\"273\" text-anchor=\"start\">ILLUSTRATIVE INPUT LIMITS</text>",
+      "caption": "At the same mixer level, mic mode can clip while line mode has headroom. Check the recorder’s mode and listen at its input."
+    }
+  },
+  {
     "id": 48,
     "date": "2026-12-09",
     "track": "Power",
@@ -733,7 +767,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "Schneider Electric, VA vs watts: What’s the difference anyway? (Feb. 20, 2015), “What is VA?” and “How are watts and VA used in electronics?”",
     "sourceUrl": "https://blog.se.com/infrastructure-and-grid/power-management-metering-monitoring-power-quality/2015/02/20/watts-vs-va-whats-difference-anyway/",
     "basis": "Schneider Electric defines apparent power as volts times amps and power factor as watts divided by volt-amperes. The two cases compare steady-state RMS values and illustrate a planning calculation.",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 400",
       "interactive": "power-factor",
@@ -1689,8 +1723,8 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 </script>
 <script>
 "use strict";
-    const tracks = ["SDI, HDMI, DisplayPort, and signal transport","Resolution, frame rates, bandwidth, and compression","Color spaces, chroma subsampling, bit depth, and HDR","Genlock, timecode, synchronization, and latency","Cameras, switchers, scalers, and capture systems","LED walls, projection, EDID, and HDCP","Fiber, video over IP, NDI, and SMPTE ST 2110","Signal troubleshooting and system design","Lighting","Network","Power"];
-    const trackNames = ["Transport", "Bandwidth", "Color & HDR", "Sync", "Cameras & processing", "Displays", "IP & fiber", "Troubleshooting","Lighting","Network","Power"];
+    const tracks = ["SDI, HDMI, DisplayPort, and signal transport","Resolution, frame rates, bandwidth, and compression","Color spaces, chroma subsampling, bit depth, and HDR","Genlock, timecode, synchronization, and latency","Cameras, switchers, scalers, and capture systems","LED walls, projection, EDID, and HDCP","Fiber, video over IP, NDI, and SMPTE ST 2110","Signal troubleshooting and system design","Lighting","Network","Power","Audio"];
+    const trackNames = ["Transport", "Bandwidth", "Color & HDR", "Sync", "Cameras & processing", "Displays", "IP & fiber", "Troubleshooting","Lighting","Network","Power","Audio"];
     const nonempty = (value) => typeof value === "string" && value.trim().length > 0;
     const validDate = (date) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
     const validUrl = (value) => { try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; } };
@@ -2315,6 +2349,70 @@ function mountPowerFactor(figure, caption) {
   render();
 }
 
+// dBu conversion matches the Field Kit analog level reference.
+function mountAudioInput(figure, caption) {
+  const host = document.createElement("div");
+  host.className = "sdiMonitor audioMonitor";
+  host.innerHTML = `<header><div><span class="sdiEyebrow">SIMULATED MIXER AND RECORDER</span><h3>Recorder input overload</h3></div></header>
+    <div class="dmxInputs"><label>Mixer output (dBu)<input type="number" min="-40" max="24" step="1" value="4"></label>
+    <label>Recorder input mode<select><option value="mic">Mic</option><option value="line">Line</option></select></label></div>
+    <div class="audioScope">
+      <svg viewBox="0 0 320 107" role="img" aria-label="Mixer and recorder waveforms">
+        <path class="audioGrid" d="M0 26H320 M0 80H320 M80 0V107 M160 0V107 M240 0V107"/>
+        <text x="7" y="12">MIXER OUTPUT</text><text x="7" y="66">RECORDER INPUT</text>
+        <path class="audioSignal" data-signal="mixer"/><path class="audioSignal" data-signal="recorder"/>
+      </svg>
+      <div class="audioReadout"></div>
+    </div>
+    <p class="audioStatus" role="status"></p>
+    <footer><button type="button">Reset example</button><a href="https://avbydave.com/field-kit/references/#levels">Open the audio level reference</a></footer>`;
+  const level = host.querySelector("input");
+  const mode = host.querySelector("select");
+  const scope = host.querySelector(".audioScope");
+  const status = host.querySelector("[role=status]");
+  const readout = host.querySelector(".audioReadout");
+  const mixerTrace = host.querySelector('[data-signal="mixer"]');
+  const recorderTrace = host.querySelector('[data-signal="recorder"]');
+  const voltage = db => .775 * 10 ** (db / 20);
+  const trace = (center, amplitude, limit) => Array.from({length:161}, (_, x) => {
+    const signal = amplitude * Math.sin(x * Math.PI * 6 / 160);
+    const shown = Math.max(-limit, Math.min(limit, signal));
+    return (x === 0 ? "M" : "L") + (x * 2) + " " + (center - shown).toFixed(2);
+  }).join(" ");
+  function render() {
+    const db = level.valueAsNumber;
+    const valid = level.validity.valid && Number.isFinite(db);
+    scope.hidden = !valid;
+    if (!valid) {
+      status.textContent = "Enter a mixer output from −40 to +24 dBu.";
+      return;
+    }
+    const limit = mode.value === "mic" ? -20 : 20;
+    const margin = limit - db;
+    const clipped = margin < 0;
+    scope.dataset.clipped = String(clipped);
+    mixerTrace.setAttribute("d", trace(31, 5 + (db + 40) * 0.17, 19));
+    const displayGain = clipped ? 32 : 5 + 14 * voltage(db) / voltage(limit);
+    recorderTrace.setAttribute("d", trace(85, displayGain, 19));
+    readout.textContent = Number(voltage(db).toPrecision(4)) + " V RMS at mixer out · illustrative input limit " +
+      (limit > 0 ? "+" : "−") + Math.abs(limit) + " dBu";
+    const inputName = mode.value === "mic" ? "Mic" : "Line";
+    status.textContent = clipped
+      ? inputName + " input clips · " + Math.abs(margin) + " dB over its limit. Mixer output stays clean."
+      : inputName + " input is clean · " + margin + " dB of headroom. Mixer output stays the same.";
+    scope.querySelector("svg").setAttribute("aria-label","Clean mixer waveform, " + (clipped ? "flattened recorder peaks" : "clean recorder waveform"));
+  }
+  level.addEventListener("input", render);
+  mode.addEventListener("change", render);
+  host.querySelector("button").addEventListener("click", () => {
+    level.value = 4;
+    mode.value = "mic";
+    render();
+  });
+  figure.insertBefore(host,caption);
+  render();
+}
+
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
@@ -2362,6 +2460,10 @@ function mountPowerFactor(figure, caption) {
         figure.dataset.monitor = "true";
       } else if (drawing?.interactive === "power-factor") {
         mountPowerFactor(figure,caption);
+        svg.setAttribute("hidden", "");
+        figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "audio-input-level") {
+        mountAudioInput(figure,caption);
         svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
       } else if (alternate) {

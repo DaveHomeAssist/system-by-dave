@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="title desc">
+<title id="title">Clean mix, clipped recording</title><desc id="desc">At the same mixer level, mic mode can clip while line mode has headroom. Check the recorder’s mode and listen at its input.</desc>
+<style>:root {
+  --ground:#111111; --surface:#191919; --surface-raised:#242424; --raised:#303030;
+  --line:#3c3c3c; --ink:#eeeeee; --muted:#b6b6b6; --faint:#a0a0a0;
+  --blue:#a8bed9; --cyan:#becbd9; --amber:#d0c0a0; --red:#e6a8a8;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+} text {font-family:system-ui,sans-serif;fill:var(--ink)} .eyebrow{fill:var(--cyan);letter-spacing:3px}.story-title{font-weight:750}.story-caption{fill:var(--ink)}.story-source{fill:var(--muted)}    .illustration text { fill: var(--ink); font: 16px var(--sans); }
+    .illustration .node { fill: var(--surface); stroke: var(--cyan); stroke-width: 2; }
+    .illustration .wire { fill: none; stroke: var(--blue); stroke-width: 3; }
+    .illustration .alternate { stroke: var(--amber); }
+    .illustration .note { fill: var(--amber); }
+    .illustration .canvas { fill: var(--surface); }
+    .illustration .panel { fill: var(--surface-raised); stroke: var(--line); stroke-width: 1; }
+    .illustration .diagram-index { fill: var(--cyan); font-family: var(--mono); font-weight: 700; }
+    .illustration .diagram-heading { font-weight: 700; }
+    .illustration .rule { fill: none; stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-label { fill: var(--blue); }
+    .illustration .good-label { fill: var(--cyan); }
+    .illustration .fault { fill: var(--red); font-weight: 700; }
+    .illustration .result { fill: var(--ground); stroke: var(--cyan); stroke-width: 1; }
+    .illustration .limit { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .packet, .illustration .picture { fill: var(--ground); stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-packet { fill: var(--ground); stroke: var(--blue); stroke-width: 1; }
+    .illustration .amber-packet { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .missing { fill: var(--ground); stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; }
+    .illustration .packet-label { font-family: var(--mono); }
+    .illustration .reference { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 4; }
+.illustration [fill][font-size]{fill:inherit; font-size:15px}.illustration text[fill="#eff8fa"]{fill:#eff8fa}.illustration text[fill="#8be9f6"]{fill:#8be9f6}.illustration text[fill="#9bf6cb"]{fill:#9bf6cb}.illustration text[fill="#ffbf78"]{fill:#ffbf78}.illustration text[fill="#b8cbd4"]{fill:#b8cbd4}
+.illustration text[fill="#e9f6fa"]{fill:#e9f6fa;font-size:15px}.editionDiagramToggle{min-height:44px;margin:4px auto 0;padding:4px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.illustration .skewLabel {font:12px monospace;fill:#eaf5ff}
+.illustration .skew-alarm {fill:#ffc384}
+.illustration .skew-ok {fill:#9fedc7}
+.illustration .skew-accent {fill:#a1e6f9}
+.illustration .skew-muted {fill:#bed2e0}
+.illustration .audioLabel {font:12px monospace;fill:#eef8ff}
+.illustration .audio-accent {fill:#a3e6fa}
+.illustration .audio-muted {fill:#c2d3df}
+.illustration .audio-warn {fill:#ffb29c}
+
+.illustration .pfLabel {font:12px monospace;fill:#eef8ff}
+.illustration .pf-accent {fill:#a3e6fa}
+.illustration .pf-muted {fill:#c2d3df}
+.illustration .pf-amber {fill:#ffb682}
+
+.illustration .poeLabel {font:12px monospace;fill:#eef8ff}
+.illustration .poe-accent {fill:#a3e6fa}
+.illustration .poe-muted {fill:#c2d3df}
+.illustration .poe-fault {fill:#ffb682}
+.illustration .poe-ok {fill:#a5efd1}
+
+.illustration .patchLabel {font:12px monospace;fill:#f0f7ff}
+.illustration .patch-accent {fill:#a3e6fa}
+.illustration .patch-muted {fill:#c3d4df}
+.illustration .patch-fault {fill:#ffc384}
+.illustration .patch-fit {fill:#9fedc7}.story-title,.story-caption{fill:#eef8ff}.story-source{fill:#c2d3df}.eyebrow{color:#a3e6fa}</style>
+<rect width="1080" height="1920" fill="#071119"/>
+<text x="108" y="148" font-size="28" class="eyebrow">VIDEO ENGINEERING DAILY · 049</text>
+<text x="108" y="228" font-size="54" class="story-title">Clean mix, clipped recording</text>
+<g class="illustration" transform="translate(108 334) scale(3.6)"><rect x="0" y="0" width="240" height="280" rx="8" fill="#091820"/><text class="audioLabel audio-accent" x="16" y="25" text-anchor="start">MIXER OUT · +4 dBu</text><text class="audioLabel audio-muted" x="16" y="44" text-anchor="start">Same signal in both cases</text><rect x="8" y="55" width="224" height="94" rx="6" fill="#142632" stroke="#486371"/><text class="audioLabel audio-ink" x="19" y="74" text-anchor="start">MIC INPUT</text><text class="audioLabel audio-warn" x="221" y="74" text-anchor="end">CLIPPED</text><path d="M20 105 H219" stroke="#486371" stroke-dasharray="4 4"/><path d="M20.0,105.0 L22.0,97.5 L24.0,90.5 L26.0,88.4 L28.0,88.4 L30.0,88.4 L32.0,88.4 L34.0,88.4 L36.0,88.4 L38.0,88.4 L40.0,88.4 L42.0,88.4 L44.0,95.1 L46.0,102.5 L48.0,110.0 L50.0,117.2 L52.0,121.6 L54.0,121.6 L56.0,121.6 L58.0,121.6 L60.0,121.6 L62.0,121.6 L64.0,121.6 L66.0,121.6 L68.0,121.6 L70.0,117.2 L72.0,110.0 L74.0,102.5 L76.0,95.1 L78.0,88.4 L80.0,88.4 L82.0,88.4 L84.0,88.4 L86.0,88.4 L88.0,88.4 L90.0,88.4 L92.0,88.4 L94.0,88.4 L96.0,90.5 L98.0,97.5 L100.0,105.0 L102.0,112.5 L104.0,119.5 L106.0,121.6 L108.0,121.6 L110.0,121.6 L112.0,121.6 L114.0,121.6 L116.0,121.6 L118.0,121.6 L120.0,121.6 L122.0,121.6 L124.0,114.9 L126.0,107.5 L128.0,100.0 L130.0,92.8 L132.0,88.4 L134.0,88.4 L136.0,88.4 L138.0,88.4 L140.0,88.4 L142.0,88.4 L144.0,88.4 L146.0,88.4 L148.0,88.4 L150.0,92.8 L152.0,100.0 L154.0,107.5 L156.0,114.9 L158.0,121.6 L160.0,121.6 L162.0,121.6 L164.0,121.6 L166.0,121.6 L168.0,121.6 L170.0,121.6 L172.0,121.6 L174.0,121.6 L176.0,119.5 L178.0,112.5 L180.0,105.0" stroke="#ffb29c" stroke-width="2.2" fill="none"/><text class="audioLabel audio-muted" x="19" y="137" text-anchor="start">24 dB over input limit</text><rect x="8" y="157" width="224" height="94" rx="6" fill="#142632" stroke="#486371"/><text class="audioLabel audio-ink" x="19" y="176" text-anchor="start">LINE INPUT</text><text class="audioLabel audio-accent" x="221" y="176" text-anchor="end">CLEAN</text><path d="M20 207 H219" stroke="#486371" stroke-dasharray="4 4"/><path d="M20.0,207.0 L22.0,203.3 L24.0,199.7 L26.0,196.6 L28.0,194.1 L30.0,192.2 L32.0,191.2 L34.0,191.0 L36.0,191.8 L38.0,193.4 L40.0,195.7 L42.0,198.6 L44.0,202.1 L46.0,205.7 L48.0,209.5 L50.0,213.1 L52.0,216.4 L54.0,219.2 L56.0,221.3 L58.0,222.6 L60.0,223.0 L62.0,222.6 L64.0,221.3 L66.0,219.2 L68.0,216.4 L70.0,213.1 L72.0,209.5 L74.0,205.7 L76.0,202.1 L78.0,198.6 L80.0,195.7 L82.0,193.4 L84.0,191.8 L86.0,191.0 L88.0,191.2 L90.0,192.2 L92.0,194.1 L94.0,196.6 L96.0,199.7 L98.0,203.3 L100.0,207.0 L102.0,210.7 L104.0,214.3 L106.0,217.4 L108.0,219.9 L110.0,221.8 L112.0,222.8 L114.0,223.0 L116.0,222.2 L118.0,220.6 L120.0,218.3 L122.0,215.4 L124.0,211.9 L126.0,208.3 L128.0,204.5 L130.0,200.9 L132.0,197.6 L134.0,194.8 L136.0,192.7 L138.0,191.4 L140.0,191.0 L142.0,191.4 L144.0,192.7 L146.0,194.8 L148.0,197.6 L150.0,200.9 L152.0,204.5 L154.0,208.3 L156.0,211.9 L158.0,215.4 L160.0,218.3 L162.0,220.6 L164.0,222.2 L166.0,223.0 L168.0,222.8 L170.0,221.8 L172.0,219.9 L174.0,217.4 L176.0,214.3 L178.0,210.7 L180.0,207.0" stroke="#80e8d2" stroke-width="2.2" fill="none"/><text class="audioLabel audio-muted" x="19" y="239" text-anchor="start">16 dB of input headroom</text><text class="audioLabel audio-muted" x="16" y="273" text-anchor="start">ILLUSTRATIVE INPUT LIMITS</text></g>
+<path d="M108 1460H972" stroke="#486371"/>
+<text x="108" y="1506" font-size="40" class="story-caption">At the same mixer level, mic mode</text>
+<text x="108" y="1558" font-size="40" class="story-caption">can clip while line mode has</text>
+<text x="108" y="1610" font-size="40" class="story-caption">headroom. Check the recorder’s mode</text>
+<text x="108" y="1662" font-size="40" class="story-caption">and listen at its input.</text>
+<a href="https://www.shure.com/en-US/insights/whats-the-difference-between-line-and-mic-levels"><text x="108" y="1808" font-size="28" class="story-source">Shure, What’s the Difference Between Line and Mic</text>
+<text x="108" y="1842" font-size="28" class="story-source">Levels? (Dec. 13, 2016), “Matching Levels”</text></a>
+</svg>

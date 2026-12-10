@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "55aee3c1d4a6a69dc9376de2e20ed71f0524946fc7481365791ce5b29c8e8bc3",
-  "publicSha256": "482dcc39cb4ae611007362080cdbe9e376c8bd68dceb6e1d7220f74400358f28",
-  "editions": 48,
+  "sourceSha256": "b74bd856322a1184a0fd8aefe03dce33482f501a909a087ea2a324e7e0577388",
+  "publicSha256": "eea5ce05e724bef94ab8a1b26d42b2696f63c5309117f259aa4a67495ae56101",
+  "editions": 49,
   "files": [
+    {
+      "name": "Edition 049.svg",
+      "id": 49,
+      "date": "2026-12-10",
+      "title": "Clean mix, clipped recording",
+      "sha256": "7a36215447c3a7e20f2c35ab93e8194546a6c5726bb4e5b8318530a12e7d019c"
+    },
+    {
+      "name": "Edition 049.png",
+      "id": 49,
+      "date": "2026-12-10",
+      "title": "Clean mix, clipped recording",
+      "sha256": "eee883ad7a5a8b73f0957467a009318021eab46071c538e5537c8006bbe06c19"
+    },
     {
       "name": "Edition 048.svg",
       "id": 48,
