@@ -12,6 +12,9 @@ const fps = Number(arg('fps', '24'));
 const out = resolve(arg('out', `frames/${crop}`));
 const html = arg('html', 'stage.html');
 const captions = process.argv.includes('--captions') ? '1' : '0';
+// Motion blur / DOF accumulation is on by default; --no-blur renders single pinhole frames.
+const blur = !process.argv.includes('--no-blur');
+const stats = [];
 const root = __dirname;
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.glb': 'model/gltf-binary' };
 const server = createServer(async (req, res) => {
@@ -42,16 +45,20 @@ const server = createServer(async (req, res) => {
       Array.from({ length: Number(arg('to', total)) - Number(arg('from', 0)) }, (_, i) => i + Number(arg('from', 0)));
     const t0 = Date.now();
     for (const [n, frame] of list.entries()) {
-      const data = await page.evaluate(time => {
-        window.filmFrame(time);
+      const data = await page.evaluate(([time, fps, blur]) => {
+        const info = blur && window.filmFrameBlurred ? window.filmFrameBlurred(time, fps) : (window.filmFrame(time), null);
+        if (info) window.lastBlur = info;
         const url = document.querySelector('#film').toDataURL('image/png');
         return url.slice(url.indexOf(',') + 1);
-      }, frame / fps);
+      }, [frame / fps, fps, blur]);
+      if (blur) stats.push(await page.evaluate(() => window.lastBlur));
       await writeFile(resolve(out, `frame-${String(frame).padStart(4, '0')}.png`), Buffer.from(data, 'base64'));
+      if (process.env.BLUR_LOG && stats.length) console.log(JSON.stringify(stats[stats.length - 1]));
       if (n % 60 === 0) console.log(`${crop} ${n + 1}/${list.length} ${((Date.now() - t0) / (n + 1)).toFixed(0)} ms/frame`);
     }
     if (errors.length) throw new Error(errors.join('\n'));
-    await writeFile(resolve(out, 'render.json'), JSON.stringify({ info, crop, scale, fps, frames: list.length }, null, 2));
+    await writeFile(resolve(out, `render-${list[0]}.json`), JSON.stringify({ info, crop, scale, fps, blur, frames: list.length, samples: stats }, null, 2));
+    await writeFile(resolve(out, 'render.json'), JSON.stringify({ info, crop, scale, fps, blur, frames: list.length }, null, 2));
     console.log(`Rendered ${list.length} ${crop} frames, no browser errors`);
   } finally { await browser?.close(); server.closeAllConnections(); server.close(); }
 })().catch(e => { console.error(e.stack || e); process.exitCode = 1; });

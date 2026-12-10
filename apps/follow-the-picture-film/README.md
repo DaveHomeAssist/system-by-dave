@@ -34,6 +34,18 @@ This directory is application source; `apps/**` is not published to Pages.
   folded velour upstage and WST house drapes, overhead truss with fixtures and haze
   beams, key/rim spots with shadows, PBR room materials and wood planks at WST, studio
   environment reflections on the ATEM and Barco, and a light bloom pass.
+- `arena-upgrade.mjs` — the December 9 FMP amphitheatre rebuild: instanced seats (cushion
+  and frame meshes on the venue's seat placements, with colour variation), aisle handrails,
+  step lights and nosings, roof girders and downlights raycast onto the pavilion roof, a
+  stage truss with fixtures and haze, IMAG screens showing the programme feed, and PBR
+  materials in place of the simulator's Lambert ones.
+- Motion blur and depth of field (`window.filmFrameBlurred(t, fps)` in `stage.mjs`): a
+  180° shutter integrated by averaging sub-frames in linear light. Block matching between
+  the two shutter ends measures on-screen motion and sets the sub-frame count (spacing
+  ≤ 3.5 px, 2–12 samples); during the opening push-in (`pushAt`) the PTZ lens is sampled
+  across a 0.18 m entrance pupil with focus on the presenter. `render.cjs --no-blur`
+  renders single pinhole frames for quick checks. While the feed only plays in a small
+  window (1.75–8.4 s) it renders at half resolution.
 - `vendor/meshopt-simplifier.mjs` (meshoptimizer 1.3, MIT) and `vendor/wst-visibility.mjs`.
 
 ## Render the homepage cuts
@@ -44,15 +56,16 @@ sh apps/follow-the-picture-film/prepare.sh
 cd apps/follow-the-picture-film
 # On a shared box, hold the browser lock only while rendering.
 flock -w 1200 /tmp/mixmash-browser-ci.lock sh -c '
-  node render.cjs --crop desktop --scale 2 --fps 30 --out frames/desktop &
-  node render.cjs --crop phone   --scale 2 --fps 30 --out frames/phone; wait'
+  node render.cjs --crop desktop --scale 1.5 --fps 30 --out frames/desktop &
+  node render.cjs --crop phone   --scale 1.5 --fps 30 --out frames/phone; wait'
 sh encode.sh frames/desktop frames/phone out
 cp out/* ../../av-home/
 ```
 
 Then bump the `?v=` on the `#heroFilm` poster, `data-src` and `data-compact-src`
 in `av-home/index.html`. Quick checks: `node render.cjs --crop desktop --times 2,6.25,13`
-renders just those instants. The 2× desktop render takes about 2.7 s per frame on
-SwiftShader.
+renders just those instants (add `--no-blur` for speed). With motion blur, the 1.5×
+desktop render averages about 12 s per frame on SwiftShader (about 30 s during the
+full-frame push-in, 3–5 s on still frames).
 
 Current delivery (desktop CRF 26, phone CRF 26): desktop 1440×1500, phone 1080×994 (both rendered with `--scale 1.5`), 30 fps, 540 frames, 18.000 s, H.264 High Level 4.2.
