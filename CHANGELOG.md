@@ -1,5 +1,9 @@
 # Changelog
 
+## December 10, 2026. Throwline study entry
+
+Open either set mark from the AV by Dave Tools comparison to see it live in Throwline’s front view. Shared projections open directly to the scene. Quick Start remains available from the header and still opens on the first visit to a new workspace.
+
 ## December 8, 2026. Follow the Picture, performer pass
 
 The presenter in the AV by Dave homepage film walks and reads more naturally. Footfalls are now planted on the floor along the same path and timing: each step lands on the heel, rolls through and pushes off the toe, with leg IK, so the feet no longer slide. Steps lengthen with walking speed, ten gait cycles fit the 18-second loop exactly so it still loops seamlessly, and the walk adds pelvis rotation, drop and sway, counter-rotating shoulders, arms swinging opposite the legs with the forearm trailing, a bob that is lowest at heel strike, a slight forward lean, a steadied head, breathing and a swinging shirt hem. The figure has a sculpted head with brow ridge, eye sockets, nose, cheekbones, lips and chin, eyes with irises and lids, eyebrows, ears and a shaped hairline, plus curled fingers, a collar stand and collar points, double sleeve rolls, an open brass buckle with belt loops, a headset cable to a beltpack, welted shoes on shaped soles, and woven and twill cloth roughness. Desktop 1440 × 1500 and phone 1080 × 994, 30 fps, H.264 High Level 4.2, same delivery as the scene upgrade.

@@ -159,7 +159,7 @@ async function main() {
       if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
       return result.result.value;
     }
-    async function open(query) {
+    async function open(query, { dismissOnboarding = true } = {}) {
       await cdp('Page.navigate', { url: stageUrl(query) });
       let ready = false;
       for (let attempt = 0; attempt < 160 && !ready; attempt += 1) {
@@ -171,7 +171,7 @@ async function main() {
         if (!ready) await delay(125);
       }
       if (!ready) throw new Error(`Stage 3D never became ready at ${stageUrl(query)}: ${await evaluate('JSON.stringify({ href: location.href, title: document.title, readyState: document.readyState })')}`);
-      await evaluate(`(() => { const dialog=document.getElementById('onboardingDialog'); if(dialog?.open)dialog.close(); })()`);
+      if (dismissOnboarding) await evaluate(`(() => { const dialog=document.getElementById('onboardingDialog'); if(dialog?.open)dialog.close(); })()`);
       await delay(150);
       return readout();
     }
@@ -183,6 +183,12 @@ async function main() {
     const readout = () => evaluate(READOUT);
     const click = async (id) => { await evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await delay(120); return readout(); };
     const setInput = async (id, value, eventName = 'input') => { await evaluate(`(() => { const input = document.getElementById(${JSON.stringify(id)}); input.value = ${JSON.stringify(String(value))}; input.dispatchEvent(new Event(${JSON.stringify(eventName)}, { bubbles: true })); })()`); await delay(120); return readout(); };
+
+    const linked = await open('mode=manual&w=16&dist=18&min=1.25&max=1.60&view=front', { dismissOnboarding: false });
+    const linkedStartsInScene = await evaluate(`!document.getElementById('onboardingDialog').open && document.querySelector('[data-cam="front"]').getAttribute('aria-pressed') === 'true'`);
+    check('shared projection opens in the front view without intercepting the visitor', linkedStartsInScene && linked.projection === 'undershoot', linked);
+    await open('mode=manual&w=16&dist=18&min=1.25&max=1.60&view=front&onboarding=1', { dismissOnboarding: false });
+    check('explicit Quick Start still opens for shared projections', await evaluate("document.getElementById('onboardingDialog').open"));
 
     // 1. The exact audited production link, interpreted in feet.
     const audit = await open(AUDIT_QUERY);
