@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { buildPerformer, createGait } from './performer-hd.mjs';
 import { createWallArt, deckTextures, velourGeometry, velour, hazeBeam, fixture, truss, roomEnvironment, wallEnvironment, upgradeRoom, worldPlanks, createBloom } from './scene-upgrade.mjs';
+import { upgradeArena } from './arena-upgrade.mjs';
 import { MeshoptSimplifier } from './vendor/meshopt-simplifier.mjs';
 import { createRoomLayers } from './vendor/wst-visibility.mjs';
 import { GLTFLoader } from './vendor/addons/loaders/GLTFLoader.js';
@@ -37,6 +38,10 @@ const studioEnv = roomEnvironment(renderer);
 
 const feedAspect = 1.6;
 const feedTarget = new T.WebGLRenderTarget(feedWidth, feedHeight, { samples: 2, depthBuffer: true });
+// While the programme feed only plays in a small window (FMP monitor, multiview), it is
+// rendered at half resolution and upscaled into the plate; it is still oversampled there.
+const feedLow = new T.WebGLRenderTarget(Math.round(feedWidth / 2), Math.round(feedHeight / 2), { samples: 2, depthBuffer: true });
+const lowFeedAt = (time) => time > 1.75 && time < 8.4;
 const feedPlate = document.createElement('canvas');
 feedPlate.width = feedWidth;
 feedPlate.height = feedHeight;
@@ -99,16 +104,20 @@ function textureFor(canvas) {
 }
 
 const fmpStage = scene('#101625', .0075);
-light(fmpStage, ['#c9dfef', '#282f45', .70], [
-  ['#a1bcff', 1.22, -10, 20, -16],
-  ['#c6e6ff', 1.25, 10, 14, 20],
-  ['#ffad69', .65, 5, 6, -14],
+light(fmpStage, ['#c9dfef', '#282f45', .95], [
+  ['#a1bcff', 1.55, -10, 20, -16],
+  ['#c6e6ff', 1.55, 10, 14, 20],
+  ['#ffad69', .85, 5, 6, -14],
 ]);
 fmpStage.add(fmp.root, p240.root);
 fmpStage.environment = studioEnv;
 fmpStage.environmentIntensity = .12;
 // Use the source venue as the set and replace its default color-bar show package for this film.
 fmp.root.getObjectByName('show-package').visible = false;
+// Amphitheatre rebuild: modelled seats, PBR tiers, aisles, roof girders, stage rig, IMAG feed.
+const feedTexture = new T.CanvasTexture(feedPlate);
+feedTexture.colorSpace = T.SRGBColorSpace;
+const arenaInfo = upgradeArena(fmp.root, { feedTexture });
 for (const [color, power, offset] of [
   ['#bddeff', 1.4, vec(-.48, .10, -.34)],
   ['#ffc28c', .82, vec(.26, .25, .30)],
@@ -228,9 +237,42 @@ function followPerformer(time) {
     gait,
   });
   footShadow.position.set(x, .006, z);
-  return vec(x + .40 * Math.cos(phase), 1.08, z);
+  const push = pushAt(time);
+  return vec(x + mix(.40, .10, push) * Math.cos(phase), mix(1.08, 1.33, push), z);
 }
 
+// Push-in: the PTZ eases from its full-figure framing to a medium close-up around the loop
+// seam (as the feed returns at 17.1 s), holds while the feed is full frame, then eases back
+// out while it shrinks into the FMP monitor. Smoothstep ends keep the seam continuous.
+function pushAt(time) {
+  const u = time >= 16 ? time - duration : time;
+  return cue(u, -.9, .2) * (1 - cue(u, 1.0, 2.6));
+}
+// Lens model for depth of field: a broadcast box lens, so a ~0.18 m entrance pupil at full
+// push. Sub-frames sample the aperture disk; focus stays on the presenter's chest.
+let lensSample = [0, 0];
+const ptzRight = new T.Vector3();
+const ptzUp = new T.Vector3();
+function aimPtz(time, aim) {
+  const push = pushAt(time);
+  ptz.fov = 4.55 * Math.pow(1.8 / 4.55, push);
+  ptz.updateProjectionMatrix();
+  look(ptz, { position, target: aim });
+  const radius = .09 * push;
+  if (radius > 0) {
+    const focus = aim.distanceTo(position);
+    ptzRight.setFromMatrixColumn(ptz.matrixWorld, 0);
+    ptzUp.setFromMatrixColumn(ptz.matrixWorld, 1);
+    const dx = lensSample[0] * radius;
+    const dy = lensSample[1] * radius;
+    ptz.position.addScaledVector(ptzRight, dx).addScaledVector(ptzUp, dy);
+    ptz.updateMatrixWorld();
+    const e = ptz.projectionMatrix.elements;
+    e[8] = -e[0] * dx / focus;
+    e[9] = -e[5] * dy / focus;
+    ptz.projectionMatrixInverse.copy(ptz.projectionMatrix).invert();
+  }
+}
 const ptz = cam(12, feedAspect);
 const fmpView = cam(39);
 const widePlate = document.createElement('canvas');
@@ -250,6 +292,8 @@ function copyFeed(context) {
 const feedQuad = new T.Scene();
 feedQuad.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: feedTarget.texture })));
 
+const freezeAt = 9.78;
+let lastFeedTime = -1;
 function renderCameraFeed(time) {
   if (!off.has('wall')) wallArt.draw(time, duration);
   wallTexture.needsUpdate = true;
@@ -260,18 +304,27 @@ function renderCameraFeed(time) {
     angle(Math.atan2(direction.y, Math.hypot(direction.x, direction.z))),
     venue.geometry.mountOrientation,
   );
-  ptz.fov = 4.55;
-  ptz.updateProjectionMatrix();
-  look(ptz, { position, target: aim });
   p240.root.visible = false;
   renderer.setRenderTarget(feedTarget);
   if (!wideReady) {
     // Capture the cached wide shot at a fixed film time so partial renders and spot
     // checks reproduce the matching frames of a full render, whatever frame comes first.
-    followPerformer(0);
+    const aim0 = followPerformer(0);
     wallArt.draw(0, duration);
     wallTexture.needsUpdate = true;
+    // Put the t=0 programme feed on the IMAG screens before the wide shot is cached.
+    const saved = lensSample;
+    lensSample = [0, 0];
+    aimPtz(0, aim0);
+    renderer.render(trackingStage, ptz);
+    renderer.setRenderTarget(null);
+    copyFeed(plateContext);
+    feedTexture.needsUpdate = true;
+    lensSample = saved;
+    lastFeedTime = -1;
+    renderer.setRenderTarget(feedTarget);
     const wide = cam(29, feedAspect);
+    wide.layers.enable(arenaInfo.roofLayer);
     look(wide, { position, target: vec(0, .88, -5) });
     fmpStage.add(board, performer.root);
     renderer.render(fmpStage, wide);
@@ -284,12 +337,32 @@ function renderCameraFeed(time) {
     if (!off.has('wall')) wallArt.draw(time, duration);
     wallTexture.needsUpdate = true;
   }
-  renderer.render(trackingStage, ptz);
+  // The programme feed is frozen on the WST screen between 9.78 s and the return. The frozen
+  // picture is always the 9.78 s feed, so chunked or resumed renders match a full pass.
+  let feedAt = time;
+  if (time > freezeAt && time < returnStart) feedAt = lastFeedTime === freezeAt ? null : freezeAt;
+  if (feedAt !== null) {
+    if (feedAt !== time) {
+      aim = followPerformer(feedAt);
+      if (!off.has('wall')) wallArt.draw(feedAt, duration);
+      wallTexture.needsUpdate = true;
+    }
+    const saved = lensSample;
+    if (feedAt !== time) lensSample = [0, 0];
+    const target = lowFeedAt(feedAt) ? feedLow : feedTarget;
+    renderer.setRenderTarget(target);
+    aimPtz(feedAt, aim);
+    renderer.render(trackingStage, ptz);
+    renderer.setRenderTarget(null);
+    feedQuad.children[0].material.map = target.texture;
+    copyFeed(plateContext);
+    feedTexture.needsUpdate = true;
+    lensSample = saved;
+    lastFeedTime = feedAt;
+    if (feedAt !== time) followPerformer(time);
+  }
   renderer.setRenderTarget(null);
   p240.root.visible = true;
-  if (time <= 9.78 || time >= returnStart) {
-    copyFeed(plateContext);
-  }
 }
 
 function prepareModel(source, span) {
@@ -608,6 +681,7 @@ function frameFmp(time) {
   const pull = cue(time, .91, 2.18);
   const drift = cue(time, .6, 4.8);
   fmpView.layers.enable(2);
+  fmpView.layers.enable(arenaInfo.roofLayer);
   fmpView.setViewOffset(width, height, (.5 - (phone ? .25 : .28)) * width,
     (.5 - (phone ? .42 : .46)) * height, width, height);
   look(fmpView, {
@@ -687,7 +761,7 @@ frozenFmp.height = film.height;
 const frozenContext = frozenFmp.getContext('2d');
 frozenContext.scale(film.width / width, film.height / height);
 
-function frameAt(inputTime) {
+function frameAt(inputTime, finish = true) {
   const time = ((inputTime % duration) + duration) % duration;
   renderCameraFeed(time);
   let target;
@@ -730,11 +804,135 @@ function frameAt(inputTime) {
     }
     target = all;
   }
-  if (!off.has('bloom')) bloom(grade, film, width, height, .22);
+  if (finish && !off.has('bloom')) bloom(grade, film, width, height, .22);
   return { time, crop: phone ? 'phone' : 'desktop', target };
 }
 
+// ---- Motion blur and depth of field: true sub-frame accumulation -------------------------
+// A 180-degree shutter integrates film time over half a frame. Sub-frames are averaged in
+// linear light; N adapts to the measured on-screen motion (block matching between the two
+// shutter ends) so sub-frame spacing stays under ~3.5 px, and the push-in DOF section takes
+// enough samples to fill the aperture disk. Capped at 12 sub-frames to bound render time.
+const toLinear = new Float32Array(256).map((_, i) => { const c = i / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
+const toSrgb = new Uint8ClampedArray(4097).map((_, i) => { const l = i / 4096; return Math.round(255 * (l <= .0031308 ? 12.92 * l : 1.055 * l ** (1 / 2.4) - .055)); });
+function grab() { return grade.getImageData(0, 0, film.width, film.height); }
+function luma(data, w, h, f) {
+  const W = Math.floor(w / f);
+  const H = Math.floor(h / f);
+  const out = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      let s = 0;
+      for (let j = 0; j < f; j++) {
+        let i = ((y * f + j) * w + x * f) * 4;
+        for (let k = 0; k < f; k++, i += 4) s += data[i] * .3 + data[i + 1] * .59 + data[i + 2] * .11;
+      }
+      out[y * W + x] = s / (f * f);
+    }
+  }
+  return { a: out, W, H };
+}
+function sad(A, B, W, x, y, dx, dy, n, best) {
+  let s = 0;
+  for (let j = 0; j < n; j++) {
+    const ra = (y + j) * W + x;
+    const rb = (y + j + dy) * W + x + dx;
+    for (let i = 0; i < n; i++) s += Math.abs(A[ra + i] - B[rb + i]);
+    if (s >= best) return s;
+  }
+  return s;
+}
+function motionPixels(a, b) {
+  // Coarse search at 1/4 resolution (+/-10 px there), refined at 1/2; returns the 97th
+  // percentile block displacement in output pixels.
+  const w = film.width;
+  const h = film.height;
+  const A4 = luma(a.data, w, h, 4);
+  const B4 = luma(b.data, w, h, 4);
+  const A2 = luma(a.data, w, h, 2);
+  const B2 = luma(b.data, w, h, 2);
+  const n = 12;
+  const R = 10;
+  const found = [];
+  for (let y = R; y + n + R < A4.H; y += 10) {
+    for (let x = R; x + n + R < A4.W; x += 10) {
+      let mean = 0;
+      let vari = 0;
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) mean += A4.a[(y + j) * A4.W + x + i];
+      mean /= n * n;
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) vari += (A4.a[(y + j) * A4.W + x + i] - mean) ** 2;
+      if (vari / (n * n) < 12) continue;
+      const still = sad(A4.a, B4.a, A4.W, x, y, 0, 0, n, Infinity);
+      if (still < n * n * .6) { found.push(0); continue; }
+      let best = still;
+      let bx = 0;
+      let by = 0;
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        const v = sad(A4.a, B4.a, A4.W, x, y, dx, dy, n, best);
+        if (v < best) { best = v; bx = dx; by = dy; }
+      }
+      // Refine at 1/2 resolution around the coarse match.
+      const x2 = x * 2;
+      const y2 = y * 2;
+      let best2 = Infinity;
+      let fx = bx * 2;
+      let fy = by * 2;
+      for (let dy = by * 2 - 2; dy <= by * 2 + 2; dy++) for (let dx = bx * 2 - 2; dx <= bx * 2 + 2; dx++) {
+        if (y2 + dy < 0 || x2 + dx < 0 || y2 + dy + 2 * n >= A2.H || x2 + dx + 2 * n >= A2.W) continue;
+        const v = sad(A2.a, B2.a, A2.W, x2, y2, dx, dy, 2 * n, best2);
+        if (v < best2) { best2 = v; fx = dx; fy = dy; }
+      }
+      found.push(Math.hypot(fx, fy) * 2);
+    }
+  }
+  if (!found.length) return 0;
+  found.sort((p, q) => p - q);
+  return found[Math.min(found.length - 1, Math.floor(found.length * .97))];
+}
+const disk = (i, n) => {
+  const r = Math.sqrt((i + .5) / n);
+  const a = i * 2.399963;
+  return [r * Math.cos(a), r * Math.sin(a)];
+};
+function frameBlurred(inputTime, fps = 30, maxSamples = 12) {
+  const time = ((inputTime % duration) + duration) % duration;
+  const span = .5 / fps;
+  const t0 = time - span / 2;
+  const dofSamples = Math.ceil(10 * Math.min(1, pushAt(time) * 1.4));
+  lensSample = [.7, 0];
+  frameAt(t0, false);
+  const first = grab();
+  lensSample = [-.7, 0];
+  frameAt(t0 + span, false);
+  const last = grab();
+  const motion = motionPixels(first, last);
+  const n = Math.min(maxSamples, Math.max(2, Math.ceil(motion / 3.5) + 1, dofSamples));
+  const sum = new Float32Array(first.data.length);
+  const add = d => { for (let i = 0; i < d.length; i++) sum[i] += toLinear[d[i]]; };
+  add(first.data);
+  add(last.data);
+  for (let k = 1; k < n - 1; k++) {
+    lensSample = disk(k, n);
+    frameAt(t0 + span * k / (n - 1), false);
+    add(grab().data);
+  }
+  lensSample = [0, 0];
+  const out = first;
+  const scale = 4096 / n;
+  for (let i = 0; i < sum.length; i += 4) {
+    out.data[i] = toSrgb[Math.min(4096, Math.round(sum[i] * scale))];
+    out.data[i + 1] = toSrgb[Math.min(4096, Math.round(sum[i + 1] * scale))];
+    out.data[i + 2] = toSrgb[Math.min(4096, Math.round(sum[i + 2] * scale))];
+    out.data[i + 3] = 255;
+  }
+  grade.putImageData(out, 0, 0);
+  if (!off.has('bloom')) bloom(grade, film, width, height, .22);
+  return { time, samples: n, motion, dof: dofSamples > 0 };
+}
+window.filmFrameBlurred = frameBlurred;
+
 window.filmInfo = {
+  arena: arenaInfo,
   gaitCycles: gait.cycles,
   width: film.width, height: film.height, scale: S, captions, duration, revision: T.REVISION, antialias: renderer.getContext().getContextAttributes().antialias, feed: [feedWidth, feedHeight], samples: feedTarget.samples,
   mount: position.toArray(), drapes: drapeInfo,
