@@ -73,7 +73,8 @@ marked `data-public-scroll` taking the remaining height (the Console Guide table
 and spec lists). An element marked `data-public-persistent` (the viewing
 calculators' units bar) stays above every subject. Content a page script appends
 to a subject later is moved into that subject's pages, so it stays inside the
-reader frame.
+reader frame. Wheel, swipe and keys over a region that scrolls on its own
+scroll that region and do not turn the subject.
 
 System marketing preferences use `sbd-theme` and default light. AV uses its
 existing `av-theme-mode.v1` owner and the approved Stage Slate first-use choice.

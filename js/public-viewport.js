@@ -177,6 +177,18 @@
     records[target].page = delta > 0 ? 0 : Infinity;
     activate(target, true);
   }
+  // Fit subjects and their long lists scroll inside their own region. Wheel,
+  // swipe and keys over such a region scroll it and never turn the subject.
+  function scroller(node, delta) {
+    for (var el = node && node.nodeType === 1 ? node : node && node.parentElement; el && el !== shell; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 1) continue;
+      var overflow = getComputedStyle(el).overflowY;
+      if (overflow !== 'auto' && overflow !== 'scroll') continue;
+      if (!delta) return el;
+      if (delta > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return el;
+    }
+    return null;
+  }
   // Wheel and trackpad anywhere in the reader: one gesture turns one page.
   // Events closer together than 180 ms belong to the same gesture, including
   // trackpad momentum. Sideways scrolling over the tab rail scrolls the rail.
@@ -190,6 +202,7 @@
     if (now - wheelLast > 180) { wheelSum = 0; wheelDone = false; }
     wheelLast = now;
     if (wheelDone || !delta) return;
+    if (!sideways && scroller(event.target, delta)) { wheelDone = true; return; }
     wheelSum += event.deltaMode ? delta * 40 : delta;
     if (Math.abs(wheelSum) < 40) return;
     wheelDone = true;
@@ -198,7 +211,7 @@
   // Touch: a swipe up or left turns forward, down or right turns back.
   var touchStart = null;
   stage.addEventListener('touchstart', function (event) {
-    touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    touchStart = event.touches.length === 1 && !scroller(event.target, 0) ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
   }, { passive: true });
   stage.addEventListener('touchend', function (event) {
     if (!touchStart || !event.changedTouches.length) return;
@@ -218,6 +231,7 @@
     if (target.closest && target.closest('[role="tablist"], input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
     var delta = forwardKeys[event.key] ? 1 : backKeys[event.key] ? -1 : 0;
     if (!delta) return;
+    if (scroller(target, 0)) return;
     event.preventDefault();
     step(delta);
   });
