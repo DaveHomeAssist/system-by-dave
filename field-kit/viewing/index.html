@@ -18,18 +18,23 @@
 <script type="module" src="viewing.mjs"></script>
 <link rel="stylesheet" href="../../css/av-glossary.css">
 <script type="module" src="../../js/av-glossary.mjs"></script>
+<link rel="stylesheet" href="../../css/public-viewport.css"><link rel="stylesheet" href="../../css/av-reader.css">
+<script src="../../js/av-theme-toggle.js" defer></script><script src="../../js/public-viewport.js" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to calculators</a>
-<header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
+<header data-public-header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
 <main id="main">
+<div class="units-bar" data-public-persistent><label class="setting" for="units">Distance units<select id="units"><option value="m">Metres</option><option value="ft">Decimal feet</option><option value="ftin">Feet and inches</option></select></label>
+<p id="units-help">Feet and inches accepts entries such as 12′ 6½″ written as 12' 6 1/2". A plain number means feet.</p>
+<p id="unit-error" role="status"></p></div>
+
+<section id="led-pitch" aria-labelledby="pitch-title" data-public-panel="LED pitch" data-public-fit>
 <h1>Viewing and camera calculators</h1>
 <nav aria-label="Calculators"><a href="#led-pitch">LED pitch</a><a href="#back-row">Back-row legibility</a><a href="#camera-width">Camera shot width</a></nav>
 <noscript><p>Enable JavaScript to calculate with your measurements. Worked examples and source references are available below.</p></noscript>
-<label class="setting" for="units">Distance units<select id="units"><option value="m">Metres</option><option value="ft">Decimal feet</option><option value="ftin">Feet and inches</option></select></label>
-<p id="units-help">Feet and inches accepts entries such as 12′ 6½″ written as 12' 6 1/2". A plain number means feet.</p>
-<p id="unit-error" role="status"></p>
-<section id="led-pitch" aria-labelledby="pitch-title"><h2 id="pitch-title">LED pitch picker</h2>
+
+<h2 id="pitch-title">LED pitch picker</h2>
 <div class="inputs">
 <label>Nearest viewer <span data-unit></span><input id="nearest" type="text" data-metres="10" value="10" aria-describedby="units-help"></label>
 <label>Budget priority<select id="budget"><option value="economy">Economy</option><option value="balanced" selected>Balanced</option><option value="detail">Finest available detail</option></select></label>
@@ -40,7 +45,7 @@
 <p><a href="../../led-wall-calculator.html">Open the LED cabinet planner</a> · <a href="https://www.planar.com/media/439462/understanding-viewing-distance.pdf">Planar viewing-distance method</a> · <a href="https://77snszqv.media.zestyio.com/Sony-CLED-WhitePaper.pdf#page=9">Sony camera tests</a></p>
 <div data-av-terms="pitch" hidden></div>
 </section>
-<section id="back-row" aria-labelledby="screen-title"><h2 id="screen-title">Back-row legibility</h2>
+<section id="back-row" aria-labelledby="screen-title" data-public-panel="Back row" data-public-fit><h2 id="screen-title">Back-row legibility</h2>
 <div class="inputs">
 <label>Farthest viewer <span data-unit></span><input id="back" type="text" data-metres="18.288" value="18.288" aria-describedby="units-help"></label>
 <label>Active image height <span data-unit></span><input id="image" type="text" data-metres="3.048" value="3.048" aria-describedby="units-help"></label>
@@ -51,7 +56,7 @@
 <p><a href="https://www.avixa.org/resources/display-image-size-calculators/learn-more-about-display-size">AVIXA viewing-ratio table</a> · <a href="https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations">AVIXA DISCAS calculators</a></p>
 <div data-av-terms="throw" hidden></div>
 </section>
-<section id="camera-width" aria-labelledby="camera-title"><h2 id="camera-title">Camera shot width</h2>
+<section id="camera-width" aria-labelledby="camera-title" data-public-panel="Shot width" data-public-fit><h2 id="camera-title">Camera shot width</h2>
 <div class="inputs">
 <label>Active sensor width (mm)<input id="sensor" type="number" min=".01" step="any" value="36"></label>
 <label>Lens focal length (mm)<input id="focal" type="number" min=".01" step="any" value="50"></label>

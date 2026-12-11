@@ -15,10 +15,13 @@
 <script src="../js/av-theme-mode.js"></script>
 <script type="module" src="search.mjs"></script>
 <link rel="stylesheet" href="search.css">
+<link rel="stylesheet" href="../css/public-viewport.css"><link rel="stylesheet" href="../css/av-reader.css">
+<script src="../js/av-theme-toggle.js" defer></script><script src="../js/public-viewport.js" defer></script>
 </head>
-<body><a href="#main" class="skip">Skip to search</a><header><a href="/">AV by Dave</a><a href="../av/">Console</a><a href="../field-kit/">Field Kit</a></header>
-<main id="main"><h1>Search AV by Dave</h1>
+<body><a href="#main" class="skip">Skip to search</a><header data-public-header><a href="/">AV by Dave</a><a href="../av/">Console</a><a href="../field-kit/">Field Kit</a></header>
+<main id="main">
+<section id="search" data-public-panel="Search" data-public-fit><h1>Search AV by Dave</h1>
 <div class="inputs"><label>Search<input type="search" id="query" placeholder="Tool, model, lesson or topic"></label>
 <label>Show<select id="category" aria-label="Show"><option value="">Everything</option><option>Tool</option><option>Guide</option><option>Equipment</option><option>Daily</option><option>Page</option></select></label></div>
-<p id="match-count" role="status">Loading search…</p><ul id="results" aria-label="Search results"></ul>
+<p id="match-count" role="status">Loading search…</p><ul id="results" aria-label="Search results" data-public-scroll tabindex="0"></ul></section>
 <noscript><p>Browse the <a href="../av/">console</a>, <a href="../field-kit/">Field Kit</a> or <a href="https://avbydave.com/blog/">Daily archive</a>.</p></noscript></main></body></html>

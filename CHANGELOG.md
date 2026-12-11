@@ -1,5 +1,9 @@
 # Changelog
 
+## December 11, 2026. Field Kit, Console Guide, AV Search and Show Timer fit the screen
+
+The remaining AV by Dave pages that scrolled now fit one screen at desktop, phone, landscape phone and 32:9 ultrawide. The eight Field Kit pages, the three Console Guide pages and AV Search open as tabbed readers, one subject per tab, with a light/dark button in the header; the dark palette now has its own link colour so links pass contrast. Calculators keep inputs and results on one screen, and the console table, desk specs, protocol matrix and search results scroll inside their own region. Show Timer keeps the transport on top and moves setup, adjustments and shortcuts into tabs. On a landscape phone the homepage console section drops its intro line so it fits.
+
 ## December 11, 2026. AV by Dave homepage fits the screen
 
 The avbydave.com homepage no longer scrolls inside any view at desktop, phone, landscape phone or 32:9 ultrawide. Selected tools splits into three tabs (Throwline, PixelForge and Rehearsal Capture, More), with arrow-key navigation, so each tool fits one screen; on phones the search and directory links move into More. The hero film and the console walkthrough now size to the available height, so the ultrawide hero no longer pushes the headline off screen. Short screens hide secondary Throwline copy, and print shows every view. The homepage adds ProfessionalService structured data. Copy cleanup: the 34 retired sheet stubs read "is now in AV by Dave", OnTrack, Teleprompter and the Epson sheet drop em dashes, and the AV Calculator no-script fallback loses a broken link.

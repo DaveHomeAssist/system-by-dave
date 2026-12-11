@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-av-theme="dark" data-av-theme-lock="dark" data-av-tool="field-kit-thanks">
+<html lang="en" data-av-theme="dark" data-av-tool="field-kit-thanks">
   <head>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -56,10 +56,12 @@
       /* Links inside running text keep the line height but have a 44 by 44 target. */
       main p a:not([class]), main li a:not([class]) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -11px; }
     </style>
-  </head>
+  <link rel="stylesheet" href="../../css/public-viewport.css"><link rel="stylesheet" href="../../css/av-reader.css">
+<script src="../../js/av-theme-toggle.js" defer></script><script src="../../js/public-viewport.js" defer></script>
+</head>
   <body>
     <a class="sbd-skip-link" href="#thanks">Skip to your download</a>
-    <nav class="sbd-site-return" aria-label="Breadcrumb">
+    <nav class="sbd-site-return" data-public-header aria-label="Breadcrumb">
       <a href="https://systembydave.com/">System by Dave</a>
       <span class="sbd-site-return__separator" aria-hidden="true">/</span>
       <a href="/">AV by Dave</a>
@@ -67,6 +69,7 @@
       <span class="sbd-site-return__current" aria-current="page">Field Kit download</span>
     </nav>
     <main id="thanks" tabindex="-1">
+<section id="download" data-public-panel="Download" data-public-fit>
       <h1 id="ty-title">Your Field Kit download</h1>
       <p class="ty-lede" id="ty-paid" hidden>Your payment went through and Stripe has emailed you a receipt.</p>
 
@@ -107,10 +110,12 @@
         <p>Email <a href="mailto:avbydave@gmail.com?subject=Field%20Kit%20link">avbydave@gmail.com</a> with your receipt number and I'll resend it. The refund and licence terms are on the <a href="../">Field Kit page</a>.</p>
         <p class="ty-small" id="ty-ref-line" hidden>Order reference: <span class="ty-ref" id="ty-ref"></span></p>
       </section>
-    </main>
     <footer>
       <a href="/">AV by Dave tools</a><a href="https://systembydave.com/privacy-policy.html">Privacy</a>
     </footer>
+</section>
+    </main>
+
     <script src="../../js/sbd-launch-config.js"></script>
     <script src="thanks.js"></script>
   </body>

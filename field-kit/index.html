@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-av-theme="dark" data-av-theme-lock="dark" data-av-tool="field-kit">
+<html lang="en" data-av-theme="dark" data-av-tool="field-kit">
   <head>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -89,10 +89,12 @@
       .bandwidth-results { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
       .bandwidth-results dd { margin: 0; font-variant-numeric: tabular-nums; }
     </style>
-  </head>
+  <link rel="stylesheet" href="../css/public-viewport.css"><link rel="stylesheet" href="../css/av-reader.css">
+<script src="../js/av-theme-toggle.js" defer></script><script src="../js/public-viewport.js" defer></script>
+</head>
   <body>
     <a class="sbd-skip-link" href="#kit">Skip to the Field Kit details</a>
-    <nav class="sbd-site-return" aria-label="Breadcrumb">
+    <nav class="sbd-site-return" data-public-header aria-label="Breadcrumb">
       <a href="https://systembydave.com/">System by Dave</a>
       <span class="sbd-site-return__separator" aria-hidden="true">/</span>
       <a href="/">AV by Dave</a>
@@ -100,6 +102,7 @@
       <span class="sbd-site-return__current" aria-current="page">Field Kit</span>
     </nav>
     <main id="kit" tabindex="-1">
+<section id="overview" data-public-panel="The kit" data-public-fit>
       <p class="kit-draft" id="kit-status" hidden>Checkout opens soon</p>
       <h1>Sync &amp; Signal Field Kit</h1>
       <p class="kit-lede">Four quick references for the moment a picture tears, drops or won't handshake, from a working AV tech. Printable, and sized to read on a phone at the rack.</p>
@@ -112,6 +115,8 @@
       </div>
 
       <nav class="kit-reference-links" aria-label="Free signal references"><a href="#field-notes">Field Notes</a><a href="learn/">Live AV practice</a><a href="power-lighting/">Power and lighting planners</a><a href="troubleshooting/">Troubleshooting practice</a><a href="references/">AV field references</a><a href="network/">Network, PoE and fiber checks</a><a href="viewing/">Viewing and camera calculators</a><a href="#bandwidth-fit">Video bandwidth fit</a><a href="#timecode-math">Timecode calculator</a><a href="#frame-rates">Frame rate field card</a><a href="#three-clocks">Three clocks demo</a><a href="#connector-capabilities">Connector capability sheet</a><a href="#extender-check">HDMI extender check</a><a href="#sdi-reach">SDI cable reach</a></nav>
+</section>
+<section id="inside" data-public-panel="What's inside" data-public-fit>
       <ul class="kit-grid" aria-label="What's in the kit">
         <li><img src="img/troubleshooting-card-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the tearing troubleshooting card: the symptom table and the first checks" /><h2>Tearing troubleshooting card</h2><p>The checks in order, from "is it the source or the display?" to frame rate, vsync/frame lock and reference. One printable page, one phone-sized version.</p></li>
         <li id="edid-hdcp-tree"><img src="img/edid-hdcp-tree-preview.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Page 1 of the EDID/HDCP decision tree: the opening yes/no questions" /><h2>EDID/HDCP decision tree</h2><p>No picture, wrong resolution, or a black screen that flickers back: a yes/no path through the handshake, with what to swap or reset at each branch.</p></li>
@@ -135,14 +140,15 @@
         </section>
       </div>
 
-      <section class="kit-notes" aria-labelledby="kit-notes-title">
+      </section>
+<section class="kit-notes" aria-labelledby="kit-notes-title" id="good-to-know" data-public-panel="Good to know" data-public-fit>
         <h2 id="kit-notes-title">Good to know</h2>
         <ul>
           <li>General troubleshooting guidance, not a manufacturer procedure. Follow your gear's manual and your venue's rules.</li>
           <li>The free <a href="https://systembydave.com/demos/frame-sync.html?utm_source=avbydave&amp;utm_medium=referral&amp;utm_campaign=field-kit&amp;utm_content=kit-page">frame sync demo</a> covers the basics; the kit is the field reference.</li>
         </ul>
       </section>
-      <section id="field-notes" class="kit-reference" aria-labelledby="field-notes-title">
+      <section id="field-notes" class="kit-reference" aria-labelledby="field-notes-title" data-public-panel="Field notes" data-public-fit>
         <h2 id="field-notes-title">Field Notes</h2>
         <article><h3>The cue ran, but the projector stayed dark</h3>
           <p>The controller could close a projector shutter. When the operator ran the stored open cue, the projector still reported <strong>Closed</strong>. Sending that same stored message directly produced no reply.</p>
@@ -155,7 +161,7 @@
         </article>
         <p>Have a field fix? Include the symptom, the check that isolated it, and what confirmed recovery. Leave out people, shows, sites and network addresses. <a href="mailto:avbydave@gmail.com?subject=Field%20Notes%20tip">Email a tip to avbydave@gmail.com</a>.</p>
       </section>
-      <section id="extender-check" class="kit-reference" aria-labelledby="extender-title">
+      <section id="extender-check" class="kit-reference" aria-labelledby="extender-title" data-public-panel="Extenders" data-public-fit>
         <h2 id="extender-title">HDMI and HDBaseT extender check</h2>
         <p>Use a test source during a changeover. First connect it directly to the destination with a short HDMI cable you have already tested. Pick the input and a timing both devices accept.</p>
         <details><summary>No picture on the direct connection</summary>
@@ -177,7 +183,7 @@
         </details>
         <p>Manufacturer guidance comes from <a href="https://support.atlona.com/hc/en-us/articles/360023869994-KB01591-Troubleshooting-HDBaseT-Extenders">Atlona extender diagnostics</a> and <a href="https://support.atlona.com/hc/en-us/articles/360017079173-KB01554-No-4K-Video-with-UHD-EX-HDBaseT-Extenders">UHD-EX format limits and EDID</a>.</p>
       </section>
-      <section id="bandwidth-fit" class="kit-reference" aria-labelledby="bandwidth-title">
+      <section id="bandwidth-fit" class="kit-reference" aria-labelledby="bandwidth-title" data-public-panel="Bandwidth" data-public-fit>
         <h2 id="bandwidth-title">Video bandwidth fit</h2>
         <p>Compare one progressive video signal with the narrowest link in its path. Use the clock rate shown by the source. These presets use whole frame rates. <a href="https://systembydave.com/demos/engineering-daily/#view=reader&amp;edition=43&amp;section=fact&amp;month=2026-11">See 59.94 and 60 fps conversion frame by frame</a>.</p>
         <div id="bw-interactive" hidden>
@@ -207,7 +213,7 @@
           <p>For active samples use 3 components per pixel for 4:4:4, 2 for 4:2:2 and 1.5 for 4:2:0. Link rates use decimal bits per second. <a href="https://www.rfc-editor.org/rfc/rfc4175.html">RFC 4175 sampling and packing</a> · <a href="https://www.hdmi.org/spec/premiumcable">HDMI cable certification</a>.</p>
         </details>
       </section>
-      <section id="timecode-math" class="kit-reference" aria-labelledby="tc-title">
+      <section id="timecode-math" class="kit-reference" aria-labelledby="tc-title" data-public-panel="Timecode" data-public-fit>
         <h2 id="tc-title">Timecode and frame-count calculator</h2>
         <p>Start with a timecode address. Add or subtract a whole-frame count or a timecode interval measured from zero. The frame rate and numbering apply to both entries.</p>
         <div id="tc-interactive" hidden>
@@ -225,7 +231,7 @@
           <p>At 29.97 DF, one frame after 00:00:59;29 is 00:01:00;02. Both addresses represent consecutive pictures. For elapsed time, multiply the frame count by 1,000 and divide by the exact frame rate. At 30000/1001 fps, 30 frames take 1,001 ms. A result crossing midnight shows its day offset.</p>
         </details>
       </section>
-      <section id="frame-rates" class="kit-reference" aria-labelledby="rate-title">
+      <section id="frame-rates" class="kit-reference" aria-labelledby="rate-title" data-public-panel="Frame rates" data-public-fit>
         <h2 id="rate-title">Frame rate, pulldown and drop-frame</h2>
         <details><summary>Read the rate before counting frames</summary>
           <p>60p carries 60 complete pictures per second. 59.94p uses 60000/1001 pictures per second. A 59.94i signal carries 60000/1001 interlaced fields per second, two fields per frame. Record progressive or interlaced alongside the displayed rate. The other fractional presets use 24000/1001 and 30000/1001.</p>
@@ -239,7 +245,7 @@
         </details>
         <p><a href="https://systembydave.com/demos/engineering-daily/#view=reader&amp;edition=43&amp;section=fact&amp;month=2026-11">Step through a repeated or skipped picture in the conversion demo</a>.</p>
       </section>
-      <section id="three-clocks" class="kit-reference" aria-labelledby="clock-title">
+      <section id="three-clocks" class="kit-reference" aria-labelledby="clock-title" data-public-panel="Clocks" data-public-fit>
         <h2 id="clock-title">Three clocks demo</h2>
         <p>A camera and recorder show matching timecode. The camera’s frame edge arrives early, and the audio recorder gains samples. Change one source at a time to see which reading moves.</p>
         <div id="clock-interactive" hidden>
@@ -258,7 +264,7 @@
           <p><a href="https://www.aja.com/products/gen10">AJA video reference formats</a> · <a href="https://pub.smpte.org/latest/st12-1/st0012-1-2014.pdf">SMPTE timecode addresses</a> · <a href="https://support.focusrite.com/hc/en-gb/articles/207542265-How-can-I-synchronise-my-Rednet-3-with-external-digital-devices">Focusrite word-clock routing</a>.</p>
         </details>
       </section>
-      <section id="connector-capabilities" class="kit-reference" aria-labelledby="connector-title">
+      <section id="connector-capabilities" class="kit-reference" aria-labelledby="connector-title" data-public-panel="Connectors" data-public-fit>
         <h2 id="connector-title">Connector capability sheet</h2>
         <p>Read the exact output and input model, including the port number. For a dock or adapter, record its input mode and output limit. Then check the cable marking against the signal you intend to send.</p>
         <details><summary>HDMI</summary>
@@ -278,7 +284,7 @@
           <p><strong>Cable.</strong> Check the Thunderbolt certification and generation for the actual cable length. Test the intended displays while any high-bandwidth storage or capture devices are active. <a href="https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html">Intel Thunderbolt generation comparison</a>.</p>
         </details>
       </section>
-      <section id="sdi-reach" class="kit-reference" aria-labelledby="sdi-title">
+      <section id="sdi-reach" class="kit-reference" aria-labelledby="sdi-title" data-public-panel="SDI reach" data-public-fit>
         <h2 id="sdi-title">SDI cable reach</h2>
         <p>Read the part number on the jacket and the signal format at the source. These are Belden’s single-coax recommendations for three cable models. Distances in each cell are metres and feet.</p>
         <table>
@@ -300,11 +306,11 @@
           <p>One manufacturer example is the 75 Ω Belden 4694RBUHD1 B50 12 GHz BNC. Check the cable and connector assembly instructions for your exact part numbers.</p>
         </details>
         <p>Sources checked December 6, 2026. The SD and HD rows use Belden’s ST 259/292/424 table. The UHD rows use its separate 6 and 12 Gb/s per-link columns. <a href="https://www.belden.com/products/cable/broadcast-cable/sdi-video-coax-cable?tab=2">Belden distance charts and assumptions</a> · <a href="https://catalog.belden.com/techdata/EN/4694RBUHD1B50_techdata.pdf">BNC data sheet</a>.</p>
-      </section>
-    </main>
-    <footer>
+      <footer>
       <a href="/">AV by Dave tools</a><a href="https://systembydave.com/demos/?utm_source=avbydave&amp;utm_medium=referral&amp;utm_campaign=field-kit&amp;utm_content=footer">Demos</a><a href="https://systembydave.com/privacy-policy.html">Privacy</a>
-    </footer>
+    </footer></section>
+    </main>
+
     <script src="../js/sbd-events.js"></script>
     <script src="../js/sbd-launch-config.js"></script>
     <script src="../js/sbd-checkout.js"></script>

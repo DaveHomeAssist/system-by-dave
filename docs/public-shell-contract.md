@@ -63,6 +63,19 @@ subject; stepping back from its first page opens the previous subject at its las
 page. Every step is a history entry. Tab-list arrows, Home and End still choose
 subjects.
 
+AV by Dave reader pages (the Field Kit pages, the three Console Guide pages
+and AV Search) add `css/av-reader.css`, which maps the reader to AV tokens, and
+`js/av-theme-toggle.js`, which mounts a light/dark button into the element marked
+`data-public-header` (Show Timer uses the same button with its own tabbed side
+panel). A subject marked `data-public-fit` is a calculator or long list: it does
+not page in columns, and only its own content region scrolls, with the element
+marked `data-public-scroll` taking the remaining height (the Console Guide table
+and spec lists). An element marked `data-public-persistent` (the viewing
+calculators' units bar) stays above every subject. Content a page script appends
+to a subject later is moved into that subject's pages, so it stays inside the
+reader frame. Wheel, swipe and keys over a region that scrolls on its own
+scroll that region and do not turn the subject.
+
 System marketing preferences use `sbd-theme` and default light. AV uses its
 existing `av-theme-mode.v1` owner and the approved Stage Slate first-use choice.
 The visible controls remain authoritative; layout must not reset either choice.

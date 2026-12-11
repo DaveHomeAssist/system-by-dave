@@ -15,13 +15,17 @@
 <script src="../../js/av-theme-mode.js"></script>
 <script type="module" src="desks.mjs"></script>
 <link rel="stylesheet" href="../../field-kit/references/references.css">
+<link rel="stylesheet" href="../../css/public-viewport.css"><link rel="stylesheet" href="../../css/av-reader.css">
+<script src="../../js/av-theme-toggle.js" defer></script><script src="../../js/public-viewport.js" defer></script>
 </head>
-<body><a href="#main" class="skip">Skip to field checks</a><header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Lighting Console Spec Guide</a></header>
-<main id="main"><h1>Switcher and audio desk specs</h1>
+<body><a href="#main" class="skip">Skip to field checks</a><header data-public-header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Lighting Console Spec Guide</a></header>
+<main id="main">
+<section id="matrix" data-public-panel="Desk specs" data-public-fit><h1>Switcher and audio desk specs</h1>
 <p>Use the exact model name to distinguish local connectors, processing channels and return paths. Each entry names the manufacturer document or hardware variant checked.</p>
 <div class="inputs"><label>Search models or features<input id="search" type="search" placeholder="Model, manufacturer or connector"></label>
 <label>Department<select id="department"><option value="">All desks</option><option value="video">Video switchers</option><option value="audio">Audio consoles</option></select></label></div>
 <p id="count" role="status"></p>
+<div class="public-scroll-list" data-public-scroll tabindex="0" aria-label="Desk specs">
 <section data-department="video" id="hd8"><h2>Blackmagic ATEM Television Studio HD8 ISO 2TB</h2><dl><dt>Sources</dt><dd>Eight SDI video inputs. The HD8 family supports 1.5G and 3G SDI. Confirm the actual production video standard.</dd><dt>Recording</dt><dd>The ISO 2TB version records the eight inputs separately and includes 2 TB internal storage. Confirm the chosen storage destination and sustained recording before the call.</dd></dl>
 <p><a href="https://www.blackmagicdesign.com/products/atemtelevisionstudio/techspecs">Blackmagic Design HD8 ISO 2TB technical specifications, checked December 6, 2026</a></p></section>
 <section data-department="video" id="v8hd"><h2>Roland V-8HD</h2><dl><dt>Sources</dt><dd>Eight HDMI Type A inputs. Inputs 7 and 8 support multiformat input. Match the timing of sources on the remaining inputs to the supported settings in the manual.</dd><dt>Outputs</dt><dd>Three HDMI Type A outputs. Confirm the output assignment and connect the intended program monitor and recorder.</dd></dl>
@@ -30,4 +34,6 @@
 <p><a href="https://www.allen-heath.com/content/uploads/2023/05/SQ_ReferenceGuide_V1_6_0_iss2.pdf#page=7">Allen &amp; Heath SQ reference guide v1.6.0 issue 2</a> · <a href="https://www.allen-heath.com/content/uploads/2026/05/SQ5_TechnicalDatasheet_Iss1.pdf#page=2">SQ-5 datasheet issue 1</a></p></section>
 <section data-department="audio" id="dm7c"><h2>Yamaha DM7 Compact</h2><dl><dt>Local I/O</dt><dd>16 analog inputs and 16 analog outputs. Dante primary and secondary connections provide network audio. Confirm the network patch separately from the physical socket list.</dd><dt>Mix engine</dt><dd>72 mono input channels, 48 mix buses, 12 matrices and two stereo buses. These figures are for the Compact hardware.</dd></dl>
 <p><a href="https://usa.yamaha.com/files/download/other_assets/3/2138343/dm7_en_om_a0.pdf#page=19">Yamaha DM7 owner’s manual A0, Compact specifications</a> · <a href="https://usa.yamaha.com/business/audio/products/mixers/dm7/specs.html">Yamaha model comparison checked December 6, 2026</a></p></section>
+</div>
+</section>
 <noscript><p>All four entries are available below the filters without JavaScript.</p></noscript></main></body></html>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { distribution, spotDiameter, fixturePatch, artAddress } from '../field-kit/power-lighting/calculations.mjs';
-import { openBrowserFixture } from './av-family-probe.mjs';
+import { openBrowserFixture, showPanel } from './av-family-probe.mjs';
 
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, actual + ' ≠ ' + expected);
 test('single, balanced and imbalanced running demand keeps two independent generator ratings', () => {
@@ -59,12 +59,14 @@ test('operator changes phase balance, distance units and Art-Net mapping on a ph
   assert.match(await page.locator('#load-result').innerText(),/deviation from mean phase current 50%/);
   for (const id of ['a','b','c']) await page.locator('#'+id).fill('720');
   assert.match(await page.locator('#load-result').innerText(),/deviation from mean phase current 0%/);
+  await showPanel(page,'units');
   await page.locator('#units').selectOption('m');
   assert.match(await page.locator('#beam-result').innerText(),/5.36 m/);
   await page.locator('#units').selectOption('ftin');
   await page.locator('#throw').fill('10\' 6 1/2"');
   await page.locator('#angle').fill('90');
   assert.match(await page.locator('#beam-result').innerText(),/21' 1"/);
+  await showPanel(page,'protocol');
   await page.locator('#protocol').selectOption('art');
   await page.locator('#universe').fill('255');
   assert.match(await page.locator('#patch-result').innerText(),/255\/499–508 \(Art-Net 0:15:15\).*256\/11–20 \(Art-Net 1:0:0\).*4/);

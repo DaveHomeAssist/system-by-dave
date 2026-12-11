@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { openBrowserFixture } from './av-family-probe.mjs';
+import { openBrowserFixture, showPanel } from './av-family-probe.mjs';
 import { readLength, showLength, pitchChoice, screenDetail, frameWidth } from '../field-kit/viewing/geometry.mjs';
 
 test('maker geometry, published seating bands and selectable catalog pitch', () => {
@@ -41,13 +41,17 @@ test('a crew member can open the tool, change units, fix an invalid field and re
     const output = page.locator('#pitch-result');
     await output.filter({hasText:'Shortlist'}).waitFor();
     await page.getByLabel('Distance units').selectOption('m');
+    await showPanel(page,'camera-result');
     assert.match(await page.locator('#camera-result').innerText(), /7.2 m subject width/);
+    await showPanel(page,'screen-result');
     assert.match(await page.locator('#screen-result').innerText(), /33 px.*falls below/);
     await page.locator('#element').fill('33');
     assert.match(await page.locator('#screen-result').innerText(), /meets this band/);
+    await showPanel(page,'pitch-result');
     await page.getByLabel('Nearest viewer').fill('1');
     assert.match(await output.innerText(), /no pitch fine enough/);
     await page.getByLabel('Distance units').selectOption('ftin');
+    await showPanel(page,'subject');
     await page.getByLabel('Lens to subject plane').fill("10' 6 1/2\"");
     await page.getByLabel('Distance units').selectOption('m');
     assert.equal(await page.locator('#subject').inputValue(), '3.2131');

@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { openBrowserFixture } from './av-family-probe.mjs';
+import { openBrowserFixture, showPanel } from './av-family-probe.mjs';
 
 test('site search reaches public guides, equipment and Daily, with categories and empty results',async t=>{
   const {site,browser}=await openBrowserFixture(t);
   const page=await browser.newPage({viewport:{width:390,height:844}});
   page.setDefaultTimeout(7000);
   await page.goto(site.base+'/av-home/#tools');
+  const more=page.getByRole('tab',{name:'More'});
+  if(await more.isVisible())await more.click();
   await page.getByRole('link',{name:'Search AV by Dave'}).click();
   const query=page.getByRole('searchbox'),results=page.locator('#results');
   await query.fill('P01');
