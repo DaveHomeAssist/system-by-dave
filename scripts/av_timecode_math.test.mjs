@@ -64,12 +64,12 @@ test('phone and landscape inputs announce corrections and retain keyboard field-
     await page.getByLabel('Operation').selectOption('subtract');
     assert.equal(await page.locator('#tc-result').textContent(), '23:59:59:24 (-1 day)');
     assert.match(await page.locator('#tc-detail').textContent(), /40 ms/);
-    await page.getByRole('link', { name: 'Frame rate field card', exact: true }).click();
+    await page.getByRole('tab', { name: 'Frame rates', exact: true }).click();
     const fold = page.locator('#frame-rates summary').filter({ hasText: 'pulldown distributes' });
     await fold.focus();
     await page.keyboard.press('Enter');
     assert.ok(await page.getByText(/ten 59.94i output fields/).isVisible());
-    await page.getByRole('link', { name: 'Three clocks demo', exact: true }).click();
+    await page.getByRole('tab', { name: 'Clocks', exact: true }).click();
     const clock = id => page.locator('#clock-' + id);
     const labels = await clock('labels').textContent();
     assert.match(labels, /01:00:10:00 · camera 01:00:10:00/);

@@ -5,7 +5,7 @@
   var panels = Array.from(document.querySelectorAll('[data-public-panel]'));
   if (!panels.length) return;
   var site = document.body.dataset.publicSite;
-  var header = document.querySelector('.sbd-site-header, .site-header');
+  var header = document.querySelector('[data-public-header], .sbd-site-header, .site-header');
   var shell = document.createElement('div');
   shell.className = 'public-shell';
   var sectionLabel = site === 'profile' ? 'Profile sections' : 'Page sections';
@@ -43,6 +43,12 @@
     var pages = document.createElement('div'); pages.className = 'public-pages';
     while (panel.firstChild) pages.appendChild(panel.firstChild);
     frame.appendChild(pages); panel.appendChild(frame);
+    // Content a page script appends to the panel later joins the paged flow.
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(function (node) { if (node !== frame) pages.appendChild(node); });
+      });
+    }).observe(panel, { childList: true });
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', button.id);
     panel.tabIndex = 0;
@@ -65,7 +71,13 @@
     });
     return { panel: panel, button: button, frame: frame, pages: pages, page: 0, count: 1 };
   });
-  shell.append(header, sectionNav, stage, pager);
+  if (header) shell.append(header);
+  else shell.classList.add('public-shell--headless');
+  shell.append(sectionNav);
+  // Controls every subject shares (such as distance units) stay above the tabs' content.
+  var persistent = document.querySelector('[data-public-persistent]');
+  if (persistent) { persistent.classList.add('public-persistent'); shell.append(persistent); }
+  shell.append(stage, pager);
   document.body.appendChild(shell);
   // Empty legacy wrappers must not participate in layout after enhancement.
   Array.from(document.body.children).forEach(function (node) {

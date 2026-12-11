@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { packs, handshakes } from '../field-kit/troubleshooting/cases.mjs';
-import { openBrowserFixture } from './av-family-probe.mjs';
+import { openBrowserFixture, showPanel } from './av-family-probe.mjs';
 
 test('each free handshake reaches the existing Field Kit preview and identifies the observed failure', async t => {
   const { site, browser } = await openBrowserFixture(t);
@@ -50,6 +50,7 @@ test('game packs require diagnostic observations and separate wrong guesses from
     }
   }
   for (const [id, clauses] of [['audio',['phantom power','mute group','output patch','preamp gain','transformer-isolated']],['wall',['shutter exposure','local self-test','first missing']]]) {
+    await showPanel(page,id);
     const branches = page.locator('#'+id+' details');
     assert.equal(await branches.count(),clauses.length);
     for (const [i, clause] of clauses.entries()) {

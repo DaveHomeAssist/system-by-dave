@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-av-theme="dark" data-av-theme-lock="dark" data-av-tool="console-guide">
+<html lang="en" data-av-theme="dark" data-av-tool="console-guide">
   <head>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -92,10 +92,12 @@
       footer { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; color: var(--av-muted); font-size: 13px; border-top: 1px solid var(--av-line); }
       footer a { color: var(--av-text-2); display: inline-flex; min-height: 44px; align-items: center; margin-right: 14px; }
     </style>
-  </head>
+  <link rel="stylesheet" href="../css/public-viewport.css"><link rel="stylesheet" href="../css/av-reader.css">
+<script src="../js/av-theme-toggle.js" defer></script><script src="../js/public-viewport.js" defer></script>
+</head>
   <body>
     <a class="sbd-skip-link" href="#cg-results">Skip to the console list</a>
-    <nav class="sbd-site-return" aria-label="Breadcrumb">
+    <nav class="sbd-site-return" data-public-header aria-label="Breadcrumb">
       <a href="https://systembydave.com/">System by Dave</a>
       <span class="sbd-site-return__separator" aria-hidden="true">/</span>
       <a href="/">AV by Dave</a>
@@ -103,6 +105,7 @@
       <span class="sbd-site-return__current" aria-current="page">Console Spec Guide</span>
     </nav>
     <main id="cg" tabindex="-1">
+<section id="consoles" data-public-panel="Consoles" data-public-fit>
       <p class="cg-badge">Free reference</p>
       <h1>Lighting Console Spec Guide</h1>
       <p class="cg-lede">Will it fit the FOH riser, the case or the truck? Sizes, weights, case weights, universes and DMX ports for consoles from ETC Eos, Hog, grandMA, Avolites, ChamSys and Obsidian Onyx. Every number comes from the manufacturer's own page, linked on each row. If a maker doesn't publish a value, it says so.</p>
@@ -140,7 +143,7 @@
       <p class="cg-status" id="cg-status" role="status" aria-live="polite">Loading the console list…</p>
       <noscript><style>#cg-results.cg-loading { min-height: 0; }</style><p class="cg-empty">The search needs JavaScript. The full list is in <a href="consoles.json">consoles.json</a>.</p></noscript>
 
-      <div id="cg-results" class="cg-loading" tabindex="-1">
+      <div id="cg-results" class="cg-loading" tabindex="-1" data-public-scroll aria-label="Console list">
         <p class="cg-meta cg-key">Width × depth × height as each maker publishes them. "Not published" means the maker's page doesn't list it.</p>
         <table class="cg-table" id="cg-table" hidden>
           <thead>
@@ -151,6 +154,8 @@
         <p class="cg-empty" id="cg-empty" hidden>No console matches. <button type="button" class="cg-reset" id="cg-empty-reset">Clear the filters</button></p>
       </div>
 
+</section>
+<section id="about-list" data-public-panel="About the list">
       <aside class="cg-cta" aria-labelledby="cg-cta-title">
         <h2 id="cg-cta-title">Picture tearing on the LED wall or projectors?</h2>
         <p>The Sync &amp; Signal Field Kit is four quick references for when video tears, drops or won't handshake: a tearing troubleshooting card, an EDID/HDCP decision tree, a genlock checklist and a browser tear-test page. Printable and phone-sized. $12.</p>
@@ -167,11 +172,13 @@
           <li>Spotted a wrong number? Email <a href="mailto:avbydave@gmail.com?subject=Console%20Spec%20Guide">avbydave@gmail.com</a> with the maker's link.</li>
         </ul>
       </section>
-    </main>
     <footer>
       <a href="/">AV by Dave tools</a><a href="consoles.json">Data (JSON)</a><a href="https://systembydave.com/privacy-policy.html">Privacy</a>
       <p>Product names are trademarks of their owners. AV by Dave is not affiliated with any manufacturer listed.</p>
     </footer>
+</section>
+    </main>
+
     <script src="console-guide.js"></script>
   </body>
 </html>

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { firstGig, roles, studyCards } from '../field-kit/learn/content.mjs';
 import { empty, KEY } from '../show-ops/model.mjs';
-import { openBrowserFixture } from './av-family-probe.mjs';
+import { openBrowserFixture, showPanel } from './av-family-probe.mjs';
 
 async function downloadText(page, button) {
   const pending = page.waitForEvent('download');
@@ -46,6 +46,7 @@ test('keynote starts five first-gig exercises and eight original CTS cards with 
   assert.deepEqual(firstGig.map(card => card.topic), ['Signal flow', 'Power', 'Audio', 'Video', 'Safety']);
   await finishPractice(page, '#first-exercise', firstGig);
   assert.deepEqual(studyCards.map(card => card.topic[0]), [...'AABBCCDD']);
+  await showPanel(page, 'cts-exercise');
   await finishPractice(page, '#cts-exercise', studyCards);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), KEY), saved);
 });

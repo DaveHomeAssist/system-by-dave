@@ -17,18 +17,20 @@
 <link rel="stylesheet" href="../learn/learn.css">
 <link rel="stylesheet" href="../../css/av-glossary.css">
 <script type="module" src="../../js/av-glossary.mjs"></script>
+<link rel="stylesheet" href="../../css/public-viewport.css"><link rel="stylesheet" href="../../css/av-reader.css">
+<script src="../../js/av-theme-toggle.js" defer></script><script src="../../js/public-viewport.js" defer></script>
 </head>
-<body><a href="#main" class="skip">Skip to field checks</a><header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
-<main id="main"><h1>Troubleshooting practice</h1>
+<body><a href="#main" class="skip">Skip to field checks</a><header data-public-header><a href="/">AV by Dave</a><a href="../../av/">Console</a><a href="../">Field Kit</a></header>
+<main id="main"><section id="handshake" data-public-panel="HDMI handshake" data-public-fit><h1>Troubleshooting practice</h1>
 <nav aria-label="Troubleshooting guides"><a href="#handshake">HDMI handshake</a><a href="#audio">Audio</a><a href="#wall">LED wall</a><a href="#game">Fault-finding game</a></nav>
-<section id="handshake"><h2>Follow an HDMI handshake</h2>
+<h2>Follow an HDMI handshake</h2>
 <p>Use a test window to compare an unprotected reference pattern with the intended authorized program on the same route. The stages below show the observations available at the source, repeater and display.</p>
 <label>Example path<select id="path"><option value="normal">Working signal path</option><option value="mode">Wrong advertised format</option><option value="protection">Protected program goes blank</option></select></label>
 <ol id="trace"></ol><p id="trace-status" role="status"></p><button type="button" id="step">Observe next stage</button> <button type="button" id="restart">Restart walkthrough</button>
 <p id="tree-link" hidden><a href="../#edid-hdcp-tree">Open the Field Kit EDID/HDCP decision tree preview</a>. The complete printable tree is part of the existing Field Kit.</p>
 <p><a href="https://media.extron.com/public/download/files/userman/dtp2_t_203_68-3117-01_E.pdf#page=26">Extron EDID, hot-plug and HDCP behavior</a></p><div data-av-terms="edid hdcp" hidden></div>
 </section>
-<section id="audio"><h2>No audio, hum or buzz</h2>
+<section id="audio" data-public-panel="Audio" data-public-fit><h2>No audio, hum or buzz</h2>
 <p>Identify the affected source and destination. Keep a known-good reference and monitor at a controlled level. Follow the observation that matches the failing path.</p>
 <details><summary>No signal on the input meter or pre-fader listen</summary><p>Check the source, connector and assigned input. Verify the expected mic or line level with the operator, then compare speech or a reference tone at the intended input. If the microphone requires phantom power, confirm the model, connected equipment and channel before applying the manufacturer’s specified supply with the destination muted. Recheck the preamp meter and listen for clean level.</p></details>
 <details><summary>Pre-fader listen is clear, but the channel contributes nothing</summary><p>Check the channel mute, mute group, fader and bus assignment. In a test window, change one confirmed setting and watch the selected output bus meter with the same input. An input meter alone cannot prove that a destination receives audio.</p></details>
@@ -37,14 +39,14 @@
 <details><summary>A buzz follows one connected audio branch</summary><p>Mute the destination before changing an audio patch. Compare a known-good balanced source and cable at the same input. Restore one signal connection at a time. If a particular interconnection reproduces the hum, test a suitable transformer-isolated audio interface or DI in that signal path. Preserve all protective earth connections. A buzz that persists with the source branch disconnected points the next check downstream.</p></details>
 <p><a href="https://service.shure.com/articles/en_US/Knowledge/what-is-phantom-power">Shure phantom power guidance</a> · <a href="https://www.ranecommercial.com/legacy/pdf/ranenotes/Sound_System_Interconnection.pdf">Rane audio interconnection guidance</a></p><div data-av-terms="headroom" hidden></div>
 </section>
-<section id="wall"><h2>Identify an LED wall artifact</h2>
+<section id="wall" data-public-panel="LED wall" data-public-fit><h2>Identify an LED wall artifact</h2>
 <p>Compare the physical wall, the processor preview and a recorded camera image of the same known content. Coordinate patterns, blackouts and substitutions with the show lead.</p>
 <details><summary>The wall looks steady, but the camera records rolling bars or fine lines</summary><p>Compare a second recording and note camera frame rate, shutter, processor refresh and reference lock. Moving bars call for checking common frame timing. Thin stationary lines can depend on shutter exposure versus panel PWM. Change one supported setting in rehearsal and compare the saved clips at full size. Pixel pitch and moiré need a separate distance or framing check.</p></details>
 <details><summary>One cabinet is dark while its neighbors and downstream cabinets work</summary><p>Check the topology and identify the affected cabinet. Compare its reported power/link status, mapping and brightness with an adjacent working cabinet. In an agreed window, compare the processor’s pattern with the cabinet’s supported local self-test. A working local pattern narrows the check toward the incoming data or configuration. A dark local test sends the fault to qualified cabinet service.</p></details>
 <details><summary>A contiguous set of cabinets drops out together</summary><p>Follow the actual data map through the last good cabinet and the first missing one. Inspect their link state and any shared branch power indication. Coordinate a known-good substitute data hop in the test window and confirm the downstream cabinets return in topology and reproduce the pattern. For redundant paths, check both input routes against the configured topology.</p></details>
 <p><a href="https://www.bromptontech.com/recreating-reality-eliminating-artefacts/">Brompton on camera artifacts</a> · <a href="https://www.bromptontech.com/wp-content/uploads/2025/07/Tessera-User-Manual-V3.5-Rev-C.pdf#page=164">Tessera test pattern controls</a></p><div data-av-terms="genlock pitch" hidden></div>
 </section>
-<section id="game"><h2>Fault-finding scenario packs</h2>
+<section id="game" data-public-panel="Scenarios" data-public-fit><h2>Fault-finding scenario packs</h2>
 <div class="inputs"><label>Pack<select id="pack"><option value="audio">Audio chain</option><option value="network">AV network</option><option value="led">LED wall</option></select></label>
 <label>Practice case<select id="case"></select></label></div>
 <h3 id="case-title"></h3><p id="symptom"></p><fieldset><legend>Make an observation</legend><div id="checks"></div></fieldset>

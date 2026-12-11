@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { openBrowserFixture } from './av-family-probe.mjs';
+import { openBrowserFixture, showPanel } from './av-family-probe.mjs';
 
 test('field references reproduce known color, voltage and RF examples through the public route', async t => {
   const { site,browser } = await openBrowserFixture(t);
@@ -13,12 +13,14 @@ test('field references reproduce known color, voltage and RF examples through th
     await page.locator('#sampling').selectOption(value);
     assert.ok((await page.locator('#samples').innerText()).includes(n+' Cb and '+n+' Cr'));
   }
+  await showPanel(page,'voltage');
   assert.match(await page.locator('#voltage').innerText(),/1.228 V RMS.*1.79 dBV/);
   await page.locator('#reference').selectOption('dBV');
   await page.locator('#level').fill('-10');
   assert.match(await page.locator('#voltage').innerText(),/0.3162 V RMS.*-7.79 dBu/);
   await page.locator('#level').fill('');
   assert.match(await page.locator('#voltage').innerText(),/finite/);
+  await showPanel(page,'rf-lab');
   const candidate = letter => page.locator('#rf-lab').getByRole('checkbox',{name:letter,exact:true});
   await candidate('A').check();
   assert.match(await page.locator('#rf-result').innerText(),/occupied/);
@@ -32,6 +34,7 @@ test('field references reproduce known color, voltage and RF examples through th
   await page.getByText('United Kingdom',{exact:true}).click();
   assert.ok(await page.getByRole('link',{name:'Ofcom PMSE licence information'}).isVisible());
   assert.ok(await page.getByRole('link',{name:/Current US rule/}).isVisible());
+  await showPanel(page,'connectors');
   const diagrams = page.locator('#connectors svg');
   assert.equal(await diagrams.count(),6);
   for (const diagram of await diagrams.all()) {
@@ -41,12 +44,14 @@ test('field references reproduce known color, voltage and RF examples through th
   }
   assert.match(await page.locator('#connectors').innerText(),/15 A, 125 V/);
   assert.match(await page.locator('#connectors').innerText(),/16 A in Europe and 20 A in the US/);
+  await showPanel(page,'comms');
   assert.equal(await page.locator('#comms dt').count(),5);
   assert.match(await page.locator('#comms').innerText(),/actual IFB receiver/);
+  await showPanel(page,'rigging');
   assert.match(await page.locator('#rigging').innerText(),/unreadable identification tag/);
   for (const id of ['color','levels','connectors','rf','comms','rigging']) {
-    await page.locator('nav a[href="#'+id+'"]').click();
+    await page.locator('.public-tabs [aria-controls="'+id+'"]').evaluate(tab=>tab.click());
     assert.ok(page.url().endsWith('#'+id));
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight));
   }
 });

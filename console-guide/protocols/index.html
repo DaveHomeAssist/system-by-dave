@@ -15,11 +15,14 @@
 <script src="../../js/av-theme-mode.js"></script>
 <script type="module" src="protocols.mjs"></script>
 <link rel="stylesheet" href="protocols.css">
+<link rel="stylesheet" href="../../css/public-viewport.css"><link rel="stylesheet" href="../../css/av-reader.css">
+<script src="../../js/av-theme-toggle.js" defer></script><script src="../../js/public-viewport.js" defer></script>
 </head>
 
 <body><a class="skip" href="#main">Skip to protocol matrix</a>
-<header><a href="/">AV by Dave</a><a href="../">Console Spec Guide</a></header>
-<main id="main"><h1>Console control protocol matrix</h1>
+<header data-public-header><a href="/">AV by Dave</a><a href="../">Console Spec Guide</a></header>
+<main id="main">
+<section id="matrix" data-public-panel="Protocol matrix" data-public-fit><h1>Console control protocol matrix</h1>
 <p>The linked manufacturer manuals document these signal paths. Verification on physical desks is pending for all 32 entries.</p>
 <p>Read the direction from the desk. <strong>In</strong> means the desk receives the signal, <strong>Out</strong> means it sends, and <strong>Both</strong> means the manual documents both directions. A single direction confirms only the path described. Some ports must switch modes.</p>
 <form class="inputs" id="filters" hidden><label>Console<select id="desk"><option value="">All consoles</option>
@@ -37,6 +40,7 @@
 <option value="artnet">Art-Net</option>
 <option value="dmx">DMX</option>
 </select></label></form><p id="count" role="status"></p>
+<div class="public-scroll-list" data-public-scroll tabindex="0" aria-label="Protocol matrix">
 <section id="gio" data-desk><h2>ETC Gio</h2><p>Eos family software. Later Gio hardware can require a class-compliant USB MIDI interface for local MIDI.</p>
 <table><caption>ETC Gio signal directions</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Documented direction</th><th scope="col">Port and setup notes</th></tr></thead><tbody>
 <tr data-protocol="msc"><th scope="row">MSC<small>Cue commands</small></th><td>Both</td><td>Local MIDI or a show control gateway. <a href="https://support.etcconnect.com/ETC/Consoles/Eos_Family/Software_and_Programming/Eos_Family_Show_Control_Capabilities" aria-label="[1] Gio show control and hardware revisions for MSC on ETC Gio">[1]</a></td></tr>
@@ -109,4 +113,6 @@
 <li><a href="https://chamsyslighting.com/product/magicq-mq250m-stadium-console/">MQ250M outputs</a></li>
 <li><a href="https://docs.chamsys.co.uk/magicq/_exports/magicq.pdf#page=594">DMX I/O input universes</a></li>
 </ol></details></section>
+</div>
+</section>
 </main></body></html>

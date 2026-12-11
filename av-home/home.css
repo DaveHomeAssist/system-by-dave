@@ -322,6 +322,9 @@ h1, h2 { margin: 0; font: 800 clamp(40px, min(5.2vw, 11vh), 112px)/.93 var(--hom
   .throw-actions { margin-top: 8px; }
   .editorial .section-copy > .text-link { display: none; }
   .editorial .lede { margin: 8px 0 10px; }
+  #console .lede { display: none; }
+  .editorial .actions { gap: 6px; }
+  .editorial .actions .button { min-height: 44px; }
   .masthead { padding-block: 2px; }
 }
 @media print {

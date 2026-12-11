@@ -126,3 +126,14 @@ export async function probeFamily(pack, baseOverride) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   for (const pack of Object.keys(FAMILIES)) await probeFamily(pack);
 }
+
+// Reader pages (js/public-viewport.js) show one subject at a time. Open the tab
+// whose panel holds the given element id, as an operator would.
+export async function showPanel(page, id) {
+  await page.evaluate(target => {
+    const el = document.getElementById(target);
+    const panel = el && el.closest('[data-public-panel]');
+    const tab = panel && document.querySelector('.public-tabs [aria-controls="' + panel.id + '"]');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+  }, id);
+}
