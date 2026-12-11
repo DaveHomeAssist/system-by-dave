@@ -1,5 +1,9 @@
 # Changelog
 
+## December 11, 2026. AV by Dave homepage fits the screen
+
+The avbydave.com homepage no longer scrolls inside any view at desktop, phone, landscape phone or 32:9 ultrawide. Selected tools splits into three tabs (Throwline, PixelForge and Rehearsal Capture, More), with arrow-key navigation, so each tool fits one screen; on phones the search and directory links move into More. The hero film and the console walkthrough now size to the available height, so the ultrawide hero no longer pushes the headline off screen. Short screens hide secondary Throwline copy, and print shows every view. The homepage adds ProfessionalService structured data. Copy cleanup: the 34 retired sheet stubs read "is now in AV by Dave", OnTrack, Teleprompter and the Epson sheet drop em dashes, and the AV Calculator no-script fallback loses a broken link.
+
 ## December 10, 2026. Throwline study entry
 
 Open either set mark from the AV by Dave Tools comparison to see it live in Throwline’s front view. Shared projections open directly to the scene. Quick Start remains available from the header and still opens on the first visit to a new workspace.
