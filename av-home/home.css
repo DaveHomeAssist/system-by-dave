@@ -91,6 +91,7 @@ h1, h2 { margin: 0; font: 800 clamp(40px, min(5.2vw, 11vh), 112px)/.93 var(--hom
 }
 .showcase-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
 .showcase-head h2 { font-size: clamp(38px, min(5vw, 8.5vh), 92px); }
+.tool-tabs[hidden] { display: none; }
 .tool-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .tool-tabs [role="tab"] {
   min-height: 44px; padding: 0 16px; border: 1px solid var(--home-line); border-radius: 999px;

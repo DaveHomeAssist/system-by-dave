@@ -121,6 +121,11 @@
     });
     if (moveFocus) tab.focus();
   }
+  if (toolTabs.length) {
+    // Without this script every tool panel stays visible; tabs are an enhancement.
+    toolTabs[0].parentElement.hidden = false;
+    showToolPanel(toolTabs.find(tab => tab.getAttribute('aria-selected') === 'true') || toolTabs[0], false);
+  }
   toolTabs.forEach((tab, index) => {
     tab.addEventListener('click', () => showToolPanel(tab, false));
     tab.addEventListener('keydown', event => {
