@@ -28,10 +28,10 @@
       "lede": "The badge on the chassis rarely matches what you will search for. All three names are the same hardware.",
       "rows": [
         ["Badge on unit", "EX39"],
-        ["US model name", "PowerLite X39 — V11H855020"],
-        ["International", "EB-X39 — V11H855041 and regional variants"],
+        ["US model name", "PowerLite X39, V11H855020"],
+        ["International", "EB-X39, V11H855041 and regional variants"],
         ["Chassis code", "H855A"],
-        ["Series", "S39 / W39 / X39 family — one shared user's guide"],
+        ["Series", "S39 / W39 / X39 family, one shared user's guide"],
         ["Released", "December 2017"],
         ["Status", "Discontinued May 2021 · original MSRP $449 USD"],
         ["Form factor", "Compact portable, white chassis"],
@@ -55,7 +55,7 @@
       "figure": {
         "src": "data/gear/figures/x39-chassis.svg",
         "alt": "Front three-quarter schematic of the Epson PowerLite X39 with callouts for the mute slide, exhaust, keystone slider, receiver, lens, control panel, lamp cover, air filter, and adjustable foot.",
-        "caption": "Figure 1 — Front three-quarter, schematic. Drawn from Epson's part callouts. This is a line drawing, not a photograph: body proportions match Epson's dimensions, but exact feature placement should be confirmed against the unit. The zoom ring is present on the X39 and W39 only."
+        "caption": "Figure 1: Front three-quarter, schematic. Drawn from Epson's part callouts. This is a line drawing, not a photograph: body proportions match Epson's dimensions, but exact feature placement should be confirmed against the unit. The zoom ring is present on the X39 and W39 only."
       },
       "subheading": "Control panel buttons, in labeled order",
       "paragraphs": [
@@ -73,8 +73,8 @@
         ["Native resolution", "XGA 1024 × 768"],
         ["Native aspect ratio", "4:3"],
         ["Max input signal", "Accepts up to 1080p, scaled to XGA"],
-        ["Brightness — Normal", "3,500 lumens white and color light output (ISO 21118)"],
-        ["Brightness — ECO", "2,230 lumens (about 64% of Normal)"],
+        ["Brightness, Normal", "3,500 lumens white and color light output (ISO 21118)"],
+        ["Brightness, ECO", "2,230 lumens (about 64% of Normal)"],
         ["Contrast ratio", "15,000:1 dynamic, Auto Iris enabled"],
         ["Color depth", "Up to 1.07 billion colors · 10-bit processing"],
         ["Image size", "30–300 in diagonal"],
@@ -116,7 +116,7 @@
           "text": "No lens shift. Plan the table height instead of correcting placement with keystone."
         }
       ],
-      "caption": "Official projection distances, 4:3 — Epson PowerLite S39/W39/X39 User's Guide",
+      "caption": "Official projection distances, 4:3, Epson PowerLite S39/W39/X39 User's Guide",
       "columns": ["Screen size", "Distance (wide → tele)", "In feet", "Lens offset"],
       "rows": [
         ["50 in", "59–71 in (150–180 cm)", "4.9–5.9 ft", "−3.3 in (−8 cm)"],
@@ -140,8 +140,8 @@
       "rows": [
         ["Type", "210 W UHE"],
         ["Part number", "ELPLP96 / V13H010L96"],
-        ["Life — Normal", "Up to 6,000 hours"],
-        ["Life — ECO", "Up to 12,000 hours"],
+        ["Life, Normal", "Up to 6,000 hours"],
+        ["Life, ECO", "Up to 12,000 hours"],
         ["Access", "Lamp cover on top of the chassis"],
         ["Street price", "$70–$130", "estimate"]
       ],
@@ -204,7 +204,7 @@
       "figure": {
         "src": "data/gear/figures/x39-io.svg",
         "alt": "Rear connector panel schematic with fifteen numbered callouts for power, control, video, audio, network, and USB connections.",
-        "caption": "Figure 2 — Rear connector panel, schematic. Connector sequence and shapes follow Epson's callouts; spacing and row arrangement on the physical chassis may differ. Callouts 16 and 17 in Epson's diagram are not connectors.",
+        "caption": "Figure 2: Rear connector panel, schematic. Connector sequence and shapes follow Epson's callouts; spacing and row arrangement on the physical chassis may differ. Callouts 16 and 17 in Epson's diagram are not connectors.",
         "minWidth": 720
       },
       "columns": ["#", "Port", "Notes"],
@@ -328,13 +328,13 @@
     {
       "item": "Rear connector list",
       "status": "confirmed",
-      "detail": "All fifteen connectors and their order match Projector Parts — Rear.",
+      "detail": "All fifteen connectors and their order match Projector Parts, Rear.",
       "sourceRefs": ["epson-users-guide"]
     },
     {
       "item": "Front and top part names",
       "status": "confirmed",
-      "detail": "Names match Projector Parts — Front/Top; the guide identifies the zoom ring as X39/W39 only.",
+      "detail": "Names match Projector Parts: Front/Top; the guide identifies the zoom ring as X39/W39 only.",
       "sourceRefs": ["epson-users-guide"]
     },
     {

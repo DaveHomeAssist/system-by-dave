@@ -27,6 +27,7 @@
 <meta name="twitter:title" content="AV by Dave | Live event video, projection and show tools">
 <meta name="twitter:description" content="Live video engineering, projection and show control in the Philadelphia region.">
 <meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AV by Dave","url":"https://avbydave.com/","image":"https://avbydave.com/img/av-by-dave-og.png","description":"Live video engineering, projection and show control in the Philadelphia region.","founder":{"@type":"Person","name":"Dave Robertson","jobTitle":"Live event video engineer","memberOf":{"@type":"Organization","name":"IATSE Local 8"}},"email":"avbydave@gmail.com","telephone":"+1-267-665-3324","address":{"@type":"PostalAddress","addressLocality":"Oaklyn","addressRegion":"NJ","addressCountry":"US"},"areaServed":"Philadelphia region"}</script>
 <link rel="stylesheet" href="../css/av-theme.css">
 <link rel="stylesheet" href="../av-home/home.css">
 <script defer src="../js/vendor/gsap.min.js"></script>
@@ -71,49 +72,61 @@
         <a class="text-link" href="/av-search/">Search AV by Dave</a>
         <a class="text-link" href="https://systembydave.com/tools.html#av" rel="noopener noreferrer">Full AV directory ↗</a>
       </div>
-      <article class="throw-feature" aria-labelledby="throw-title">
-        <div class="throw-copy">
-          <p class="throw-kicker">Projection planning</p>
-          <h3 id="throw-title">Throwline</h3>
-          <p>Same lens, same screen. Move the projector four feet back and see the picture reach the edges.</p>
-          <dl class="throw-specs">
-            <div><dt>Screen</dt><dd>16 × 9 ft</dd></div>
-            <div><dt>Lens range</dt><dd>1.25–1.60:1</dd></div>
-          </dl>
-          <div class="throw-actions">
-            <a class="button throw-primary" href="../ProjectorThrow/Stage3D.html?mode=manual&amp;u=ft&amp;w=16&amp;bottom=3&amp;lh=7.5&amp;ar=1.77777778&amp;min=1.25&amp;max=1.6&amp;su=20&amp;sd=20&amp;sl=15&amp;sr=15&amp;dist=22">Open this study <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="../ProjectorThrow/index.html?workspace=planner">Calculator <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <figure class="throw-stage">
-          <img src="../av-home/throwline-three-22.webp" width="1138" height="634" alt="Throwline Stage 3D spatial view of the projector, its beam, the screen and the room grid" loading="lazy">
-          <figcaption>Stage 3D <span>Manual estimate</span></figcaption>
-        </figure>
-        <div class="throw-comparison" aria-label="Front view at two set marks">
-          <a class="throw-shot undershoot" href="../ProjectorThrow/Stage3D.html?mode=manual&amp;u=ft&amp;w=16&amp;bottom=3&amp;lh=7.5&amp;ar=1.77777778&amp;min=1.25&amp;max=1.6&amp;su=20&amp;sd=20&amp;sl=15&amp;sr=15&amp;dist=18&amp;view=front">
-            <img src="../av-home/throwline-front-18.webp" width="368" height="216" alt="" loading="lazy">
-            <span class="throw-shot-label"><strong>18 ft</strong><span>Too close to fill</span><span class="throw-shot-arrow" aria-hidden="true">↗</span></span>
-          </a>
-          <a class="throw-shot fit" href="../ProjectorThrow/Stage3D.html?mode=manual&amp;u=ft&amp;w=16&amp;bottom=3&amp;lh=7.5&amp;ar=1.77777778&amp;min=1.25&amp;max=1.6&amp;su=20&amp;sd=20&amp;sl=15&amp;sr=15&amp;dist=22&amp;view=front">
-            <img src="../av-home/throwline-front-22.webp" width="368" height="216" alt="" loading="lazy">
-            <span class="throw-shot-label"><strong>22 ft</strong><span>Fills the screen</span><span class="throw-shot-arrow" aria-hidden="true">↗</span></span>
-          </a>
-        </div>
-      </article>
-      <div class="showcase-grid">
-        <a class="showcase-card" href="../pixelforge/">
-          <img src="../img/pixelforge-640.webp" alt="PixelForge graphics workspace" width="640" height="400" loading="lazy">
-          <div><h3>PixelForge <span aria-hidden="true">↗</span></h3><p>Build graphics and test patterns at the show raster.</p></div>
-        </a>
-        <a class="showcase-card" href="../rehearsal-capture/">
-          <img src="../img/rehearsal-review-example.webp" alt="Two frames from a cue with its revision note" width="1440" height="900" loading="lazy">
-          <div><h3>Rehearsal Capture <span aria-hidden="true">↗</span></h3><p>Review what fired, compare frames and turn cue notes into revisions.</p></div>
-        </a>
+      <div class="tool-tabs" role="tablist" aria-label="Selected tools" hidden>
+        <button type="button" role="tab" id="toolTabThrow" aria-controls="toolPanelThrow" aria-selected="true">Throwline</button>
+        <button type="button" role="tab" id="toolTabApps" aria-controls="toolPanelApps" aria-selected="false" tabindex="-1">PixelForge <span aria-hidden="true">·</span> Rehearsal</button>
+        <button type="button" role="tab" id="toolTabMore" aria-controls="toolPanelMore" aria-selected="false" tabindex="-1">More</button>
       </div>
-      <p class="showcase-console"><a href="../av/">Open AV by Dave Console ↗</a><span>19 browser tools in one workspace</span></p>
-      <div class="showcase-more">
-        <a class="more-card" href="#switcher"><span class="more-label">Live demo</span><strong>M/E 1 switcher</strong><span>Preset Preview, then CUT to Program. Runs in the page.</span></a>
-        <a class="more-card" href="../field-kit/"><span class="more-label">$12 download</span><strong>Sync &amp; Signal Field Kit</strong><span>Tearing card, EDID/HDCP tree and genlock checklist.</span></a>
+      <div class="tool-panel" role="tabpanel" id="toolPanelThrow" aria-labelledby="toolTabThrow">
+        <article class="throw-feature" aria-labelledby="throw-title">
+          <div class="throw-copy">
+            <p class="throw-kicker">Projection planning</p>
+            <h3 id="throw-title">Throwline</h3>
+            <p>Same lens, same screen. Move the projector four feet back and see the picture reach the edges.</p>
+            <dl class="throw-specs">
+              <div><dt>Screen</dt><dd>16 × 9 ft</dd></div>
+              <div><dt>Lens range</dt><dd>1.25–1.60:1</dd></div>
+            </dl>
+            <div class="throw-actions">
+              <a class="button throw-primary" href="../ProjectorThrow/Stage3D.html?mode=manual&amp;u=ft&amp;w=16&amp;bottom=3&amp;lh=7.5&amp;ar=1.77777778&amp;min=1.25&amp;max=1.6&amp;su=20&amp;sd=20&amp;sl=15&amp;sr=15&amp;dist=22">Open this study <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="../ProjectorThrow/index.html?workspace=planner">Calculator <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="throw-stage">
+            <img src="../av-home/throwline-three-22.webp" width="1138" height="634" alt="Throwline Stage 3D spatial view of the projector, its beam, the screen and the room grid" loading="lazy">
+            <figcaption>Stage 3D <span>Manual estimate</span></figcaption>
+          </figure>
+          <div class="throw-comparison" aria-label="Front view at two set marks">
+            <a class="throw-shot undershoot" href="../ProjectorThrow/Stage3D.html?mode=manual&amp;u=ft&amp;w=16&amp;bottom=3&amp;lh=7.5&amp;ar=1.77777778&amp;min=1.25&amp;max=1.6&amp;su=20&amp;sd=20&amp;sl=15&amp;sr=15&amp;dist=18&amp;view=front">
+              <img src="../av-home/throwline-front-18.webp" width="368" height="216" alt="" loading="lazy">
+              <span class="throw-shot-label"><strong>18 ft</strong><span>Too close to fill</span><span class="throw-shot-arrow" aria-hidden="true">↗</span></span>
+            </a>
+            <a class="throw-shot fit" href="../ProjectorThrow/Stage3D.html?mode=manual&amp;u=ft&amp;w=16&amp;bottom=3&amp;lh=7.5&amp;ar=1.77777778&amp;min=1.25&amp;max=1.6&amp;su=20&amp;sd=20&amp;sl=15&amp;sr=15&amp;dist=22&amp;view=front">
+              <img src="../av-home/throwline-front-22.webp" width="368" height="216" alt="" loading="lazy">
+              <span class="throw-shot-label"><strong>22 ft</strong><span>Fills the screen</span><span class="throw-shot-arrow" aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+        </article>
+      </div>
+      <div class="tool-panel" role="tabpanel" id="toolPanelApps" aria-labelledby="toolTabApps">
+        <div class="showcase-grid">
+          <a class="showcase-card" href="../pixelforge/">
+            <img src="../img/pixelforge-640.webp" alt="PixelForge graphics workspace" width="640" height="400" loading="lazy">
+            <div><h3>PixelForge <span aria-hidden="true">↗</span></h3><p>Build graphics and test patterns at the show raster.</p></div>
+          </a>
+          <a class="showcase-card" href="../rehearsal-capture/">
+            <img src="../img/rehearsal-review-example.webp" alt="Two frames from a cue with its revision note" width="1440" height="900" loading="lazy">
+            <div><h3>Rehearsal Capture <span aria-hidden="true">↗</span></h3><p>Review what fired, compare frames and turn cue notes into revisions.</p></div>
+          </a>
+        </div>
+      </div>
+      <div class="tool-panel tool-panel-more" role="tabpanel" id="toolPanelMore" aria-labelledby="toolTabMore">
+        <p class="showcase-console"><a href="../av/">Open AV by Dave Console ↗</a><span>19 browser tools in one workspace</span></p>
+        <p class="showcase-links"><a class="text-link" href="/av-search/">Search AV by Dave</a><a class="text-link" href="https://systembydave.com/tools.html#av" rel="noopener noreferrer">Full AV directory ↗</a></p>
+        <div class="showcase-more">
+          <a class="more-card" href="#switcher"><span class="more-label">Live demo</span><strong>M/E 1 switcher</strong><span>Preset Preview, then CUT to Program. Runs in the page.</span></a>
+          <a class="more-card" href="../field-kit/"><span class="more-label">$12 download</span><strong>Sync &amp; Signal Field Kit</strong><span>Tearing card, EDID/HDCP tree and genlock checklist.</span></a>
+        </div>
       </div>
     </section>
     <section class="home-view editorial" id="console" aria-labelledby="console-title">
