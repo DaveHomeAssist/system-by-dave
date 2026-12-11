@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "b74bd856322a1184a0fd8aefe03dce33482f501a909a087ea2a324e7e0577388",
-  "publicSha256": "eea5ce05e724bef94ab8a1b26d42b2696f63c5309117f259aa4a67495ae56101",
-  "editions": 49,
+  "sourceSha256": "de5c1eae421aeae183d9d81f473268acfc4bd87d39cefb93d4b5c2ac14c9bcd3",
+  "publicSha256": "bdec1a1728eba2819fad37ce79ed1b1d91e14c72db3f954fc05f1fcf8334333b",
+  "editions": 50,
   "files": [
+    {
+      "name": "Edition 050.svg",
+      "id": 50,
+      "date": "2026-12-11",
+      "title": "Double the width, quarter the brightness",
+      "sha256": "43ec14a8a2f5e9000a3e6f2202fcafb4e3f589d23901bf3b5b586c8fad7ed36d"
+    },
+    {
+      "name": "Edition 050.png",
+      "id": 50,
+      "date": "2026-12-11",
+      "title": "Double the width, quarter the brightness",
+      "sha256": "ebd5d45135e75a688271d32fe000bf799d116711dbd0f73df643005da2f5f8e8"
+    },
     {
       "name": "Edition 049.svg",
       "id": 49,

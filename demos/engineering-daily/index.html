@@ -324,6 +324,19 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .illustration .skew-accent {fill:#a1e6f9}
 .illustration .skew-muted {fill:#bed2e0}
 /* Diagnostic instrument shared by the reader and Signal Lab. */
+.illustration .brightLabel {font:12px monospace;fill:#eef8ff}
+.illustration .bright-accent {fill:#a3e6fa}
+.illustration .bright-muted {fill:#c2d3df}
+.illustration .bright-warn {fill:#ffb682}
+.brightnessDisplay {margin-top:12px;color:var(--sdi-text);font:12px var(--mono)}
+.brightnessDisplay svg {display:block;width:100%;height:auto;background:#071119;border:1px solid #486371;border-radius:5px}
+.brightnessDisplay text {font:8px var(--mono);letter-spacing:.07em;fill:#d1e4f0;text-anchor:middle}
+.brightnessDisplay [data-screen] {fill:color-mix(in srgb,#85e4fc var(--screen-level),#071119);stroke:#5696aa;vector-effect:non-scaling-stroke}
+.brightnessDivider {stroke:#344d5d;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.brightnessReadout {margin:6px 0;color:var(--sdi-muted)}
+.brightnessStatus {font-size:14px;color:var(--sdi-text);margin:8px 0}
+.brightnessMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+
 .illustration .audioLabel {font:12px monospace;fill:#eef8ff}
 .illustration .audio-accent {fill:#a3e6fa}
 .illustration .audio-muted {fill:#c2d3df}
@@ -736,6 +749,26 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <script id="archive-data" type="application/json">
 [
   {
+    "id": 50,
+    "date": "2026-12-11",
+    "track": "LED walls, projection, EDID, and HDCP",
+    "trackShort": "Projection",
+    "title": "Double the width, quarter the brightness",
+    "fact": "At the same aspect ratio, screen gain, and usable light output, doubling projected image width leaves one quarter of the estimated screen luminance.",
+    "why": "A 32 × 18 ft picture covers four times the area of a 16 × 9 ft picture. At 5,760 usable lumens and 1.0 gain, the estimate drops from 40 to 10 foot-lamberts.",
+    "takeaway": "When a show moves to a larger screen, recalculate with usable lumens for the planned lens and projector mode. Check actual brightness with the show lighting in place.",
+    "sourceLabel": "Da-Lite, Angles of Reflection, “Gain Again,” Figure 1 (September 2009)",
+    "sourceUrl": "https://www.legrandav.com/-/media/images/dalite/angles_papers/dl-0313_anglesofreflection_eo.ashx#page=36",
+    "basis": "The Da-Lite formula multiplies light output by screen gain and divides by projected image area. The example holds usable lumens, gain, and aspect ratio constant. The screen fills illustrate the comparison. They are not calibrated luminance values.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 400",
+      "interactive": "projection-brightness",
+      "body": "<rect x=\"0\" y=\"0\" width=\"240\" height=\"280\" rx=\"8\" fill=\"#091820\"/><text class=\"brightLabel bright-muted\" x=\"14\" y=\"23\" text-anchor=\"start\">5,760 USABLE LM · GAIN 1.0</text><text class=\"brightLabel bright-ink\" x=\"19\" y=\"48\" text-anchor=\"start\">16 × 9 FT</text><text class=\"brightLabel bright-accent\" x=\"222\" y=\"48\" text-anchor=\"end\">40 fL EST.</text><rect x=\"77.00\" y=\"55\" width=\"86\" height=\"51\" rx=\"2\" fill=\"#0a151e\" stroke=\"#426274\"/><rect x=\"80.00\" y=\"58\" width=\"80\" height=\"45\" fill=\"#84e4fd\"/><path d=\"M100.00 58v45 M120.00 58v45 M140.00 58v45 M80.00 73h80 M80.00 88h80\" stroke=\"#418ca0\" stroke-width=\"0.65\"/><text class=\"brightLabel bright-muted\" x=\"120\" y=\"123\" text-anchor=\"middle\">144 SQ FT</text><text class=\"brightLabel bright-ink\" x=\"19\" y=\"151\" text-anchor=\"start\">32 × 18 FT</text><text class=\"brightLabel bright-warn\" x=\"222\" y=\"151\" text-anchor=\"end\">10 fL EST.</text><rect x=\"37.00\" y=\"158\" width=\"166\" height=\"96\" rx=\"2\" fill=\"#0a151e\" stroke=\"#426274\"/><rect x=\"40.00\" y=\"161\" width=\"160\" height=\"90\" fill=\"#214956\"/><path d=\"M60.00 161v90 M80.00 161v90 M100.00 161v90 M120.00 161v90 M140.00 161v90 M160.00 161v90 M180.00 161v90 M40.00 176h160 M40.00 191h160 M40.00 206h160 M40.00 221h160 M40.00 236h160\" stroke=\"#316173\" stroke-width=\"0.65\"/><text class=\"brightLabel bright-muted\" x=\"120\" y=\"273\" text-anchor=\"middle\">576 SQ FT</text>",
+      "caption": "Twice the width and height means four times the area. Verify brightness on the larger screen with show lighting on."
+    }
+  },
+  {
     "id": 49,
     "date": "2026-12-10",
     "track": "Audio",
@@ -747,7 +780,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "Shure, What’s the Difference Between Line and Mic Levels? (Dec. 13, 2016), “Matching Levels”",
     "sourceUrl": "https://www.shure.com/en-US/insights/whats-the-difference-between-line-and-mic-levels",
     "basis": "Shure identifies +4 dBu as a professional nominal line level and describes distortion from sending line level into a mic input. The interactive and card use illustrative input limits of −20 dBu for mic and +20 dBu for line. Check the specific device and gain setting for its actual limit.",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 400",
       "interactive": "audio-input-level",
@@ -2413,6 +2446,81 @@ function mountAudioInput(figure, caption) {
   render();
 }
 
+// Screen area and foot-lamberts follow the AV Calculator projection estimate.
+function mountProjectionBrightness(figure, caption) {
+  const aspect = 16 / 9;
+  const referenceWidth = 16;
+  const host = document.createElement("div");
+  host.className = "sdiMonitor brightnessMonitor";
+  host.innerHTML = `<header><div><span class="sdiEyebrow">PLANNING ESTIMATE · 16:9 · GAIN 1.0</span><h3>Screen brightness</h3></div></header>
+    <div class="dmxInputs"><label>Screen width (ft)<input type="number" min="2" max="80" step="1" value="32"></label>
+    <label>Usable light (lm)<input type="number" min="100" max="200000" step="1" value="5760"></label></div>
+    <div class="brightnessDisplay">
+      <svg viewBox="0 0 320 121" role="img" aria-label="Reference and selected screen areas at the same scale">
+        <path class="brightnessDivider" d="M160 8V101"/>
+        <rect data-screen="reference" rx="2"/><rect data-screen="selected" rx="2"/>
+        <text x="80" y="111">16 FT REFERENCE</text><text x="240" y="111" data-screen-label></text>
+      </svg>
+      <p class="brightnessReadout"></p>
+    </div>
+    <p class="brightnessStatus" role="status"></p>
+    <footer><button type="button">Reset example</button><a href="https://avbydave.com/av-calculator.html#projectionCard">Open projection calculation</a></footer>`;
+  const [widthInput, lightInput] = host.querySelectorAll("input");
+  const displays = host.querySelector(".brightnessDisplay");
+  const status = host.querySelector("[role=status]");
+  const [referenceScreen, selectedScreen] = host.querySelectorAll("[data-screen]");
+  const readout = host.querySelector(".brightnessReadout");
+  const label = host.querySelector("[data-screen-label]");
+  const link = host.querySelector("a");
+  const initialLink = link.href;
+  const area = width => width * (width / aspect);
+  function draw(screen, center, pixelWidth) {
+    const pixelHeight = pixelWidth / aspect;
+    screen.setAttribute("x", center - pixelWidth / 2);
+    screen.setAttribute("y", 49 - pixelHeight / 2);
+    screen.setAttribute("width", pixelWidth);
+    screen.setAttribute("height", pixelHeight);
+  }
+  function render() {
+    const width = widthInput.valueAsNumber;
+    const usableLumens = lightInput.valueAsNumber;
+    const valid = [widthInput, lightInput].every(input => input.validity.valid && Number.isFinite(input.valueAsNumber));
+    displays.hidden = !valid;
+    if (!valid) {
+      status.textContent = "Enter a width from 2 to 80 ft and usable light from 100 to 200,000 lm.";
+      link.href = initialLink;
+      return;
+    }
+    const referenceArea = area(referenceWidth);
+    const selectedArea = area(width);
+    const referenceFl = usableLumens / referenceArea;
+    const selectedFl = usableLumens / selectedArea;
+    const scale = 128 / Math.max(referenceWidth, width);
+    draw(referenceScreen, 80, referenceWidth * scale);
+    draw(selectedScreen, 240, width * scale);
+    const peak = Math.max(referenceFl, selectedFl);
+    referenceScreen.style.setProperty("--screen-level",(referenceFl / peak * 80 + 20) + "%");
+    selectedScreen.style.setProperty("--screen-level",(selectedFl / peak * 80 + 20) + "%");
+    label.textContent = width + " FT SELECTED";
+    readout.textContent = "Reference " + referenceFl.toFixed(1) + " fL · Selected " + selectedFl.toFixed(1) + " fL";
+    status.textContent = selectedArea.toFixed(0) + " sq ft gets " +
+      Number((selectedFl / referenceFl * 100).toFixed(1)) + "% of the reference screen’s estimated brightness.";
+    link.href = "https://avbydave.com/av-search/result/#" + new URLSearchParams({
+      panel:"projectionCard",unit:"ft",screenWidth:width,aspectRatio:"1.7777777778",throwRatio:1.5,
+      throwDistance:width * 1.5,projectorLumens:usableLumens,screenGain:1,usableLightPct:100,
+      targetFl:40,screenBlackNits:0,contrastGoal:1
+    });
+  }
+  host.addEventListener("input", render);
+  host.querySelector("button").addEventListener("click", () => {
+    widthInput.value = 32;
+    lightInput.value = 5760;
+    render();
+  });
+  figure.insertBefore(host,caption);
+  render();
+}
+
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
@@ -2464,6 +2572,10 @@ function mountAudioInput(figure, caption) {
         figure.dataset.monitor = "true";
       } else if (drawing?.interactive === "audio-input-level") {
         mountAudioInput(figure,caption);
+        svg.setAttribute("hidden", "");
+        figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "projection-brightness") {
+        mountProjectionBrightness(figure,caption);
         svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
       } else if (alternate) {

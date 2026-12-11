@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="title desc">
+<title id="title">Double the width, quarter the brightness</title><desc id="desc">Twice the width and height means four times the area. Verify brightness on the larger screen with show lighting on.</desc>
+<style>:root {
+  --ground:#111111; --surface:#191919; --surface-raised:#242424; --raised:#303030;
+  --line:#3c3c3c; --ink:#eeeeee; --muted:#b6b6b6; --faint:#a0a0a0;
+  --blue:#a8bed9; --cyan:#becbd9; --amber:#d0c0a0; --red:#e6a8a8;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+} text {font-family:system-ui,sans-serif;fill:var(--ink)} .eyebrow{fill:var(--cyan);letter-spacing:3px}.story-title{font-weight:750}.story-caption{fill:var(--ink)}.story-source{fill:var(--muted)}    .illustration text { fill: var(--ink); font: 16px var(--sans); }
+    .illustration .node { fill: var(--surface); stroke: var(--cyan); stroke-width: 2; }
+    .illustration .wire { fill: none; stroke: var(--blue); stroke-width: 3; }
+    .illustration .alternate { stroke: var(--amber); }
+    .illustration .note { fill: var(--amber); }
+    .illustration .canvas { fill: var(--surface); }
+    .illustration .panel { fill: var(--surface-raised); stroke: var(--line); stroke-width: 1; }
+    .illustration .diagram-index { fill: var(--cyan); font-family: var(--mono); font-weight: 700; }
+    .illustration .diagram-heading { font-weight: 700; }
+    .illustration .rule { fill: none; stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-label { fill: var(--blue); }
+    .illustration .good-label { fill: var(--cyan); }
+    .illustration .fault { fill: var(--red); font-weight: 700; }
+    .illustration .result { fill: var(--ground); stroke: var(--cyan); stroke-width: 1; }
+    .illustration .limit { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .packet, .illustration .picture { fill: var(--ground); stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-packet { fill: var(--ground); stroke: var(--blue); stroke-width: 1; }
+    .illustration .amber-packet { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .missing { fill: var(--ground); stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; }
+    .illustration .packet-label { font-family: var(--mono); }
+    .illustration .reference { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 4; }
+.illustration [fill][font-size]{fill:inherit; font-size:15px}.illustration text[fill="#eff8fa"]{fill:#eff8fa}.illustration text[fill="#8be9f6"]{fill:#8be9f6}.illustration text[fill="#9bf6cb"]{fill:#9bf6cb}.illustration text[fill="#ffbf78"]{fill:#ffbf78}.illustration text[fill="#b8cbd4"]{fill:#b8cbd4}
+.illustration text[fill="#e9f6fa"]{fill:#e9f6fa;font-size:15px}.editionDiagramToggle{min-height:44px;margin:4px auto 0;padding:4px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.illustration .skewLabel {font:12px monospace;fill:#eaf5ff}
+.illustration .skew-alarm {fill:#ffc384}
+.illustration .skew-ok {fill:#9fedc7}
+.illustration .skew-accent {fill:#a1e6f9}
+.illustration .skew-muted {fill:#bed2e0}
+.illustration .brightLabel {font:12px monospace;fill:#eef8ff}
+.illustration .bright-accent {fill:#a3e6fa}
+.illustration .bright-muted {fill:#c2d3df}
+.illustration .bright-warn {fill:#ffb682}
+
+.illustration .audioLabel {font:12px monospace;fill:#eef8ff}
+.illustration .audio-accent {fill:#a3e6fa}
+.illustration .audio-muted {fill:#c2d3df}
+.illustration .audio-warn {fill:#ffb29c}
+
+.illustration .pfLabel {font:12px monospace;fill:#eef8ff}
+.illustration .pf-accent {fill:#a3e6fa}
+.illustration .pf-muted {fill:#c2d3df}
+.illustration .pf-amber {fill:#ffb682}
+
+.illustration .poeLabel {font:12px monospace;fill:#eef8ff}
+.illustration .poe-accent {fill:#a3e6fa}
+.illustration .poe-muted {fill:#c2d3df}
+.illustration .poe-fault {fill:#ffb682}
+.illustration .poe-ok {fill:#a5efd1}
+
+.illustration .patchLabel {font:12px monospace;fill:#f0f7ff}
+.illustration .patch-accent {fill:#a3e6fa}
+.illustration .patch-muted {fill:#c3d4df}
+.illustration .patch-fault {fill:#ffc384}
+.illustration .patch-fit {fill:#9fedc7}.story-title,.story-caption{fill:#eef8ff}.story-source{fill:#c2d3df}.eyebrow{fill:#a3e6fa}</style>
+<rect width="1080" height="1920" fill="#071119"/>
+<text x="108" y="148" font-size="28" class="eyebrow">VIDEO ENGINEERING DAILY · 050</text>
+<text x="108" y="228" font-size="54" class="story-title">Double the width, quarter the</text>
+<text x="108" y="304" font-size="54" class="story-title">brightness</text>
+<g class="illustration" transform="translate(108 334) scale(3.6)"><rect x="0" y="0" width="240" height="280" rx="8" fill="#091820"/><text class="brightLabel bright-muted" x="14" y="23" text-anchor="start">5,760 USABLE LM · GAIN 1.0</text><text class="brightLabel bright-ink" x="19" y="48" text-anchor="start">16 × 9 FT</text><text class="brightLabel bright-accent" x="222" y="48" text-anchor="end">40 fL EST.</text><rect x="77.00" y="55" width="86" height="51" rx="2" fill="#0a151e" stroke="#426274"/><rect x="80.00" y="58" width="80" height="45" fill="#84e4fd"/><path d="M100.00 58v45 M120.00 58v45 M140.00 58v45 M80.00 73h80 M80.00 88h80" stroke="#418ca0" stroke-width="0.65"/><text class="brightLabel bright-muted" x="120" y="123" text-anchor="middle">144 SQ FT</text><text class="brightLabel bright-ink" x="19" y="151" text-anchor="start">32 × 18 FT</text><text class="brightLabel bright-warn" x="222" y="151" text-anchor="end">10 fL EST.</text><rect x="37.00" y="158" width="166" height="96" rx="2" fill="#0a151e" stroke="#426274"/><rect x="40.00" y="161" width="160" height="90" fill="#214956"/><path d="M60.00 161v90 M80.00 161v90 M100.00 161v90 M120.00 161v90 M140.00 161v90 M160.00 161v90 M180.00 161v90 M40.00 176h160 M40.00 191h160 M40.00 206h160 M40.00 221h160 M40.00 236h160" stroke="#316173" stroke-width="0.65"/><text class="brightLabel bright-muted" x="120" y="273" text-anchor="middle">576 SQ FT</text></g>
+<path d="M108 1460H972" stroke="#486371"/>
+<text x="108" y="1506" font-size="40" class="story-caption">Twice the width and height means</text>
+<text x="108" y="1558" font-size="40" class="story-caption">four times the area. Verify</text>
+<text x="108" y="1610" font-size="40" class="story-caption">brightness on the larger screen with</text>
+<text x="108" y="1662" font-size="40" class="story-caption">show lighting on.</text>
+<a href="https://www.legrandav.com/-/media/images/dalite/angles_papers/dl-0313_anglesofreflection_eo.ashx#page=36"><text x="108" y="1808" font-size="28" class="story-source">Da-Lite, Angles of Reflection, “Gain Again,” Figure 1</text>
+<text x="108" y="1842" font-size="28" class="story-source">(September 2009)</text></a>
+</svg>
