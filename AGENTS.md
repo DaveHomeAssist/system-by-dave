@@ -70,6 +70,9 @@ to make stale documentation true.
 
 ## Source-of-truth map
 
+- **Video Engineering Daily:** read [the publishing guide](docs/engineering-daily.md)
+  before drafting new editions. Its [story card review](docs/engineering-daily.md#story-card-art-direction)
+  applies to scheduled releases and manual edits to edition visuals.
 - **AV tool inventory:** `js/sbd-registry.js` owns tool names, routes,
   departments, phases, storage keys, recommendations, aliases, and offline
   assets. Consumers must not maintain competing inventories.
