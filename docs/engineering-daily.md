@@ -32,6 +32,37 @@ The edition reader presents the initial condition, interactive diagram, field ch
 
 The reader selects up to four glossary terms from the title, fact, context and field check for the current edition. The Field Kit and both published archives use the same definitions. The exporter attaches the glossary without changing lesson data or story cards.
 
+### Story card art direction
+
+Before designing a card, compare the last three published cards at phone size.
+Write one sentence that names the field symptom, the single change, and the
+visible result. Compose around the image that best tells that story. A torn
+frame, a trace crossing a limit, or a recognizable piece of gear can carry
+the opening. Let the mechanism determine the layout. If two boxed states could
+be reused for an unrelated fact by changing the labels, sketch a new composition.
+
+Use existing Equipment Lab, Signal Lab, Field Kit, or other AV by Dave visuals
+when they show the mechanism. Check any recognizable hardware against a
+manufacturer photo, drawing, or real model before committing to an angle.
+Check mating size, alignment, orientation, and seating for both halves of a
+connector. If the fit is hard to verify from that angle, reframe or use a clearly
+labeled schematic. Set labels, readings, units, plots, and arrows from the
+verified lesson data, especially when using generated equipment artwork.
+For an interactive reader, show the initial fault on load and let the user
+change the relevant setting to see the visual and readout respond.
+
+Open the exported PNG at a width of 320 CSS pixels and read it without the
+article. The symptom, change, and result should be clear in that order. The
+card and its caption should give the viewer one field check they can repeat.
+Save a phone-width preview and the reference used for any critical hardware
+fit with the existing release evidence. Revise a confusing composition,
+ambiguous measurement, or incorrect fit before publication, even when the
+archive, PNG dimensions, and browser checks pass.
+
+[Edition 051's story card](https://avbydave.com/blog/Story%20Cards/Edition%20051.png)
+uses a seated LC assembly and a single power scale to explain receiver
+overload. Its composition follows that lesson's mechanism.
+
 ### Edition 042 Quad Link Lab
 
 The lesson needs a format diagnosis that responds to the four actual inputs in the model. It opens with one connected input at a different frame rate. Each input can use 50p, 59.94p, or 60p, can use either pixel mapping, and can be disconnected. A shared frame timing display and receiver readout identify the differences. The reader and Signal Lab share the input settings and elapsed time through the existing archive route. Existing lab links and playback remain compatible.
