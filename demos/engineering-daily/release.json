@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "de5c1eae421aeae183d9d81f473268acfc4bd87d39cefb93d4b5c2ac14c9bcd3",
-  "publicSha256": "bdec1a1728eba2819fad37ce79ed1b1d91e14c72db3f954fc05f1fcf8334333b",
-  "editions": 50,
+  "sourceSha256": "a0b08c8042d8005671bee18dbe6a3ddf0fcb2ed4d0dbc6422434d37a4b6d39fe",
+  "publicSha256": "995731916ff350d2dc45709bf61f033281df4332f2d5d38651d86a8dc1448592",
+  "editions": 51,
   "files": [
+    {
+      "name": "Edition 051.svg",
+      "id": 51,
+      "date": "2026-12-12",
+      "title": "A short fiber can overload the receiver",
+      "sha256": "f4b74d49e07607f253830237af2b407c7f709067567fc57816ca9dc1175fada9"
+    },
+    {
+      "name": "Edition 051.png",
+      "id": 51,
+      "date": "2026-12-12",
+      "title": "A short fiber can overload the receiver",
+      "sha256": "5d1ee61c34bfad0c296ede3621596534196d4105db0fa28b736f5066cc028b0e"
+    },
     {
       "name": "Edition 050.svg",
       "id": 50,

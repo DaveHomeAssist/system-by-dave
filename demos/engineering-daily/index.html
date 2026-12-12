@@ -324,6 +324,22 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .illustration .skew-accent {fill:#a1e6f9}
 .illustration .skew-muted {fill:#bed2e0}
 /* Diagnostic instrument shared by the reader and Signal Lab. */
+.illustration .fiberLabel {font:12px monospace;fill:#eef8ff}
+.illustration .fiber-accent {fill:#9ce6ed}
+.illustration .fiber-muted {fill:#c2d3df}
+.illustration .fiber-alert {fill:#ffb682}
+.fiberScope {margin-top:12px;color:var(--sdi-text);font:12px var(--mono)}
+.fiberScope svg {display:block;width:100%;height:auto;background:#071119;border:1px solid #486371;border-radius:5px}
+.fiberScope text {font:9px var(--mono);fill:#c2d3df}
+.fiberRail {fill:#233846}
+.fiberWindow {fill:#20505a}
+.fiberLimits {stroke:#89a8b9;stroke-dasharray:2 2}
+.fiberScope [data-fiber-range] {stroke:#8deddb;stroke-width:2.5;fill:none;vector-effect:non-scaling-stroke}
+.fiberScope[data-outside="true"] [data-fiber-range] {stroke:#ffb682}
+.fiberReadout {margin:6px 0;color:var(--sdi-muted)}
+.fiberStatus {font-size:14px;color:var(--sdi-text);margin:8px 0}
+.fiberMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+
 .illustration .brightLabel {font:12px monospace;fill:#eef8ff}
 .illustration .bright-accent {fill:#a3e6fa}
 .illustration .bright-muted {fill:#c2d3df}
@@ -749,6 +765,26 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 <script id="archive-data" type="application/json">
 [
   {
+    "id": 51,
+    "date": "2026-12-12",
+    "track": "Fiber, video over IP, NDI, and SMPTE ST 2110",
+    "trackShort": "IP & fiber",
+    "title": "A short fiber can overload the receiver",
+    "fact": "Cisco specifies a 10 dB receive-side optical attenuator at each end of a 1000BASE-ZX link when the fiber span loses less than 8 dB.",
+    "why": "On an illustrative 2 dB span, the strongest specified transmitter could deliver +3 dBm to a receiver rated for up to −3 dBm. A 10 dB pad brings that estimate to −7 dBm.",
+    "takeaway": "Check the exact module data sheet and measured span loss. For this ZX case, fit the specified pad at each receiver and check received power in both directions.",
+    "sourceLabel": "Cisco, SFP Modules for Gigabit Ethernet Applications Data Sheet, 1000BASE-ZX and Table 3 (Oct. 9, 2026)",
+    "sourceUrl": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html",
+    "basis": "Cisco specifies 0 to +5 dBm transmit power and −23 to −3 dBm receive power for 1000BASE-ZX. This comparison assumes the same stated loss at either end of the transmit power range in one link direction. Actual optical levels and all module channel specifications still need field verification.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 400",
+      "interactive": "fiber-overload",
+      "body": "<rect x=\"0\" y=\"0\" width=\"240\" height=\"280\" rx=\"8\" fill=\"#091820\"/><text class=\"fiberLabel fiber-muted\" x=\"14\" y=\"24\" text-anchor=\"start\">CISCO ZX · 2 dB SPAN LOSS</text><text class=\"fiberLabel fiber-accent\" x=\"14\" y=\"44\" text-anchor=\"start\">RECEIVER POWER ESTIMATES</text><rect x=\"8\" y=\"57\" width=\"224\" height=\"100\" rx=\"6\" fill=\"#142632\" stroke=\"#486371\"/><text class=\"fiberLabel fiber-ink\" x=\"18\" y=\"77\" text-anchor=\"start\">NO PAD</text><text class=\"fiberLabel fiber-alert\" x=\"222\" y=\"77\" text-anchor=\"end\">OVERLOAD</text><rect x=\"20\" y=\"87\" width=\"200\" height=\"22\" rx=\"4\" fill=\"#233846\"/><rect x=\"38.75\" y=\"87\" width=\"125\" height=\"22\" fill=\"#204d57\"/><path d=\"M38.75 86v24 M163.75 86v24\" fill=\"none\" stroke=\"#6d98a4\" stroke-width=\"1.2\"/><path d=\"M170.0 98 H201.25 M170.0 94v8 M201.25 94v8\" fill=\"none\" stroke=\"#ffb682\" stroke-width=\"2.8\"/><text class=\"fiberLabel fiber-muted\" x=\"38.75\" y=\"129\" text-anchor=\"middle\">−23</text><text class=\"fiberLabel fiber-muted\" x=\"163.75\" y=\"129\" text-anchor=\"middle\">−3</text><text class=\"fiberLabel fiber-alert\" x=\"18\" y=\"148\" text-anchor=\"start\">RX −2 TO +3 dBm</text><rect x=\"8\" y=\"169\" width=\"224\" height=\"100\" rx=\"6\" fill=\"#142632\" stroke=\"#486371\"/><text class=\"fiberLabel fiber-ink\" x=\"18\" y=\"189\" text-anchor=\"start\">10 dB RX PAD</text><text class=\"fiberLabel fiber-accent\" x=\"222\" y=\"189\" text-anchor=\"end\">IN RANGE</text><rect x=\"20\" y=\"199\" width=\"200\" height=\"22\" rx=\"4\" fill=\"#233846\"/><rect x=\"38.75\" y=\"199\" width=\"125\" height=\"22\" fill=\"#204d57\"/><path d=\"M38.75 198v24 M163.75 198v24\" fill=\"none\" stroke=\"#6d98a4\" stroke-width=\"1.2\"/><path d=\"M107.5 210 H138.75 M107.5 206v8 M138.75 206v8\" fill=\"none\" stroke=\"#8deddb\" stroke-width=\"2.8\"/><text class=\"fiberLabel fiber-muted\" x=\"38.75\" y=\"241\" text-anchor=\"middle\">−23</text><text class=\"fiberLabel fiber-muted\" x=\"163.75\" y=\"241\" text-anchor=\"middle\">−3</text><text class=\"fiberLabel fiber-accent\" x=\"18\" y=\"260\" text-anchor=\"start\">RX −12 TO −7 dBm</text>",
+      "caption": "The 10 dB pad moves the estimated receive range down by 10 dB. Check optical receive power at both ends."
+    }
+  },
+  {
     "id": 50,
     "date": "2026-12-11",
     "track": "LED walls, projection, EDID, and HDCP",
@@ -760,7 +796,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "Da-Lite, Angles of Reflection, “Gain Again,” Figure 1 (September 2009)",
     "sourceUrl": "https://www.legrandav.com/-/media/images/dalite/angles_papers/dl-0313_anglesofreflection_eo.ashx#page=36",
     "basis": "The Da-Lite formula multiplies light output by screen gain and divides by projected image area. The example holds usable lumens, gain, and aspect ratio constant. The screen fills illustrate the comparison. They are not calibrated luminance values.",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 400",
       "interactive": "projection-brightness",
@@ -2521,6 +2557,74 @@ function mountProjectionBrightness(figure, caption) {
   render();
 }
 
+// The Field Kit fiber budget uses minimum path loss to check receiver overload.
+function mountFiberOverload(figure, caption) {
+  const txMin = 0, txMax = 5, sensitivity = -23, receiverMax = -3;
+  const host = document.createElement("div");
+  host.className = "sdiMonitor fiberMonitor";
+  host.innerHTML = `<header><div><span class="sdiEyebrow">CISCO 1000BASE-ZX · ONE DIRECTION</span><h3>Optical receive power</h3></div></header>
+    <div class="dmxInputs"><label>Measured span loss (dB)<input type="number" min="0" max="25" step="0.1" value="2"></label>
+    <label>Receive pad (dB)<input type="number" min="0" max="25" step="1" value="0"></label></div>
+    <div class="fiberScope">
+      <svg viewBox="0 0 320 90" role="img" aria-label="Estimated input range and rated receiver window">
+        <text x="205" y="15" text-anchor="middle">RATED RX WINDOW</text>
+        <rect class="fiberRail" x="20" y="26" width="280" height="28" rx="4"/>
+        <rect class="fiberWindow" x="155" y="26" width="100" height="28"/>
+        <path class="fiberLimits" d="M155 24v32 M255 24v32"/>
+        <path data-fiber-range/>
+        <text x="155" y="72" text-anchor="middle">−23 dBm</text>
+        <text x="255" y="72" text-anchor="middle">−3 dBm</text>
+      </svg>
+      <p class="fiberReadout"></p>
+    </div>
+    <p class="fiberStatus" role="status"></p>
+    <footer><button type="button">Reset example</button><a href="https://avbydave.com/field-kit/network/#fiber">Open fiber budget</a></footer>`;
+  const [span,pad] = host.querySelectorAll("input");
+  const scope = host.querySelector(".fiberScope");
+  const range = scope.querySelector("[data-fiber-range]");
+  const readout = scope.querySelector(".fiberReadout");
+  const status = host.querySelector("[role=status]");
+  const link = host.querySelector("a");
+  const baseLink = link.href;
+  const scale = power => 20 + (power + 50) * 5;
+  const dbm = value => (value < 0 ? "−" : value > 0 ? "+" : "") + Number(Math.abs(value).toFixed(1));
+  function render() {
+    const valid = [span,pad].every(input => input.validity.valid && Number.isFinite(input.valueAsNumber));
+    scope.hidden = !valid;
+    if (!valid) {
+      status.textContent = "Enter span and pad losses from 0 to 25 dB.";
+      link.href = baseLink;
+      return;
+    }
+    const loss = Number((span.valueAsNumber + pad.valueAsNumber).toFixed(1));
+    const low = txMin - loss;
+    const high = txMax - loss;
+    const headroom = Number((receiverMax - high).toFixed(1));
+    const weakMargin = Number((low - sensitivity).toFixed(1));
+    const left = scale(low), right = scale(high);
+    range.setAttribute("d","M" + left + " 40H" + right + " M" + left + " 34v12 M" + right + " 34v12");
+    scope.dataset.outside = String(headroom < 0 || weakMargin < 0);
+    readout.textContent = "Estimated Rx " + dbm(low) + " to " + dbm(high) + " dBm · " + loss + " dB total loss";
+    status.textContent = headroom < 0 ? "Receiver can overload by " + (-headroom) + " dB."
+      : weakMargin < 0 ? "Weakest signal falls " + (-weakMargin) + " dB below sensitivity."
+      : loss > 21 ? "Receive power is in range. Total loss exceeds the 21 dB channel rating in Table 3."
+      : "Receive power is in range. " + headroom + " dB below the overload limit at the strongest signal.";
+    const params = new URLSearchParams({calc:"fiber",unit:"m"});
+    const inputs = {txMin,sensitivity,length:0,lossKm:0,pairs:0,perPair:0,splices:0,perSplice:0,
+      extraLoss:loss,fiberReserve:0,txMax,receiverMax,minimumLoss:loss};
+    for (const [key,value] of Object.entries(inputs)) params.set("in." + key,value);
+    link.href = "https://avbydave.com/field-kit/network/?" + params + "#fiber";
+  }
+  host.addEventListener("input", render);
+  host.querySelector("button").addEventListener("click", () => {
+    span.value = 2;
+    pad.value = 0;
+    render();
+  });
+  figure.insertBefore(host,caption);
+  render();
+}
+
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
@@ -2576,6 +2680,10 @@ function mountProjectionBrightness(figure, caption) {
         figure.dataset.monitor = "true";
       } else if (drawing?.interactive === "projection-brightness") {
         mountProjectionBrightness(figure,caption);
+        svg.setAttribute("hidden", "");
+        figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "fiber-overload") {
+        mountFiberOverload(figure,caption);
         svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
       } else if (alternate) {
