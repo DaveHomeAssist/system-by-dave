@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="title desc">
+<title id="title">A short fiber can overload the receiver</title><desc id="desc">The 10 dB pad moves the estimated receive range down by 10 dB. Check optical receive power at both ends.</desc>
+<style>:root {
+  --ground:#111111; --surface:#191919; --surface-raised:#242424; --raised:#303030;
+  --line:#3c3c3c; --ink:#eeeeee; --muted:#b6b6b6; --faint:#a0a0a0;
+  --blue:#a8bed9; --cyan:#becbd9; --amber:#d0c0a0; --red:#e6a8a8;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+} text {font-family:system-ui,sans-serif;fill:var(--ink)} .eyebrow{fill:var(--cyan);letter-spacing:3px}.story-title{font-weight:750}.story-caption{fill:var(--ink)}.story-source{fill:var(--muted)}    .illustration text { fill: var(--ink); font: 16px var(--sans); }
+    .illustration .node { fill: var(--surface); stroke: var(--cyan); stroke-width: 2; }
+    .illustration .wire { fill: none; stroke: var(--blue); stroke-width: 3; }
+    .illustration .alternate { stroke: var(--amber); }
+    .illustration .note { fill: var(--amber); }
+    .illustration .canvas { fill: var(--surface); }
+    .illustration .panel { fill: var(--surface-raised); stroke: var(--line); stroke-width: 1; }
+    .illustration .diagram-index { fill: var(--cyan); font-family: var(--mono); font-weight: 700; }
+    .illustration .diagram-heading { font-weight: 700; }
+    .illustration .rule { fill: none; stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-label { fill: var(--blue); }
+    .illustration .good-label { fill: var(--cyan); }
+    .illustration .fault { fill: var(--red); font-weight: 700; }
+    .illustration .result { fill: var(--ground); stroke: var(--cyan); stroke-width: 1; }
+    .illustration .limit { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .packet, .illustration .picture { fill: var(--ground); stroke: var(--line); stroke-width: 1; }
+    .illustration .blue-packet { fill: var(--ground); stroke: var(--blue); stroke-width: 1; }
+    .illustration .amber-packet { fill: var(--ground); stroke: var(--amber); stroke-width: 1; }
+    .illustration .missing { fill: var(--ground); stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; }
+    .illustration .packet-label { font-family: var(--mono); }
+    .illustration .reference { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 4; }
+.illustration [fill][font-size]{fill:inherit; font-size:15px}.illustration text[fill="#eff8fa"]{fill:#eff8fa}.illustration text[fill="#8be9f6"]{fill:#8be9f6}.illustration text[fill="#9bf6cb"]{fill:#9bf6cb}.illustration text[fill="#ffbf78"]{fill:#ffbf78}.illustration text[fill="#b8cbd4"]{fill:#b8cbd4}
+.illustration text[fill="#e9f6fa"]{fill:#e9f6fa;font-size:15px}.editionDiagramToggle{min-height:44px;margin:4px auto 0;padding:4px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.illustration .skewLabel {font:12px monospace;fill:#eaf5ff}
+.illustration .skew-alarm {fill:#ffc384}
+.illustration .skew-ok {fill:#9fedc7}
+.illustration .skew-accent {fill:#a1e6f9}
+.illustration .skew-muted {fill:#bed2e0}
+.illustration .fiberLabel {font:12px monospace;fill:#eef8ff}
+.illustration .fiber-accent {fill:#9ce6ed}
+.illustration .fiber-muted {fill:#c2d3df}
+.illustration .fiber-alert {fill:#ffb682}
+
+.illustration .brightLabel {font:12px monospace;fill:#eef8ff}
+.illustration .bright-accent {fill:#a3e6fa}
+.illustration .bright-muted {fill:#c2d3df}
+.illustration .bright-warn {fill:#ffb682}
+
+.illustration .audioLabel {font:12px monospace;fill:#eef8ff}
+.illustration .audio-accent {fill:#a3e6fa}
+.illustration .audio-muted {fill:#c2d3df}
+.illustration .audio-warn {fill:#ffb29c}
+
+.illustration .pfLabel {font:12px monospace;fill:#eef8ff}
+.illustration .pf-accent {fill:#a3e6fa}
+.illustration .pf-muted {fill:#c2d3df}
+.illustration .pf-amber {fill:#ffb682}
+
+.illustration .poeLabel {font:12px monospace;fill:#eef8ff}
+.illustration .poe-accent {fill:#a3e6fa}
+.illustration .poe-muted {fill:#c2d3df}
+.illustration .poe-fault {fill:#ffb682}
+.illustration .poe-ok {fill:#a5efd1}
+
+.illustration .patchLabel {font:12px monospace;fill:#f0f7ff}
+.illustration .patch-accent {fill:#a3e6fa}
+.illustration .patch-muted {fill:#c3d4df}
+.illustration .patch-fault {fill:#ffc384}
+.illustration .patch-fit {fill:#9fedc7}.story-title,.story-caption{fill:#eef8ff}.story-source{fill:#c2d3df}.eyebrow{fill:#a3e6fa}</style>
+<rect width="1080" height="1920" fill="#071119"/>
+<text x="108" y="148" font-size="28" class="eyebrow">VIDEO ENGINEERING DAILY · 051</text>
+<text x="108" y="228" font-size="54" class="story-title">A short fiber can overload the</text>
+<text x="108" y="304" font-size="54" class="story-title">receiver</text>
+<g class="illustration" transform="translate(108 334) scale(3.6)"><rect x="0" y="0" width="240" height="280" rx="8" fill="#091820"/><text class="fiberLabel fiber-muted" x="14" y="24" text-anchor="start">CISCO ZX · 2 dB SPAN LOSS</text><text class="fiberLabel fiber-accent" x="14" y="44" text-anchor="start">RECEIVER POWER ESTIMATES</text><rect x="8" y="57" width="224" height="100" rx="6" fill="#142632" stroke="#486371"/><text class="fiberLabel fiber-ink" x="18" y="77" text-anchor="start">NO PAD</text><text class="fiberLabel fiber-alert" x="222" y="77" text-anchor="end">OVERLOAD</text><rect x="20" y="87" width="200" height="22" rx="4" fill="#233846"/><rect x="38.75" y="87" width="125" height="22" fill="#204d57"/><path d="M38.75 86v24 M163.75 86v24" fill="none" stroke="#6d98a4" stroke-width="1.2"/><path d="M170.0 98 H201.25 M170.0 94v8 M201.25 94v8" fill="none" stroke="#ffb682" stroke-width="2.8"/><text class="fiberLabel fiber-muted" x="38.75" y="129" text-anchor="middle">−23</text><text class="fiberLabel fiber-muted" x="163.75" y="129" text-anchor="middle">−3</text><text class="fiberLabel fiber-alert" x="18" y="148" text-anchor="start">RX −2 TO +3 dBm</text><rect x="8" y="169" width="224" height="100" rx="6" fill="#142632" stroke="#486371"/><text class="fiberLabel fiber-ink" x="18" y="189" text-anchor="start">10 dB RX PAD</text><text class="fiberLabel fiber-accent" x="222" y="189" text-anchor="end">IN RANGE</text><rect x="20" y="199" width="200" height="22" rx="4" fill="#233846"/><rect x="38.75" y="199" width="125" height="22" fill="#204d57"/><path d="M38.75 198v24 M163.75 198v24" fill="none" stroke="#6d98a4" stroke-width="1.2"/><path d="M107.5 210 H138.75 M107.5 206v8 M138.75 206v8" fill="none" stroke="#8deddb" stroke-width="2.8"/><text class="fiberLabel fiber-muted" x="38.75" y="241" text-anchor="middle">−23</text><text class="fiberLabel fiber-muted" x="163.75" y="241" text-anchor="middle">−3</text><text class="fiberLabel fiber-accent" x="18" y="260" text-anchor="start">RX −12 TO −7 dBm</text></g>
+<path d="M108 1460H972" stroke="#486371"/>
+<text x="108" y="1506" font-size="40" class="story-caption">The 10 dB pad moves the estimated</text>
+<text x="108" y="1558" font-size="40" class="story-caption">receive range down by 10 dB. Check</text>
+<text x="108" y="1610" font-size="40" class="story-caption">optical receive power at both ends.</text>
+<a href="https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html"><text x="108" y="1808" font-size="28" class="story-source">Cisco, SFP Modules for Gigabit Ethernet Applications</text>
+<text x="108" y="1842" font-size="28" class="story-source">Data Sheet, 1000BASE-ZX and Table 3 (Oct. 9, 2026)</text></a>
+</svg>

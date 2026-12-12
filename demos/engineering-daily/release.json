@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "de5c1eae421aeae183d9d81f473268acfc4bd87d39cefb93d4b5c2ac14c9bcd3",
-  "publicSha256": "bdec1a1728eba2819fad37ce79ed1b1d91e14c72db3f954fc05f1fcf8334333b",
-  "editions": 50,
+  "sourceSha256": "72e57ceb51d67f092aa9e6f303504b616e514920928d1d95189577a5d4bd0378",
+  "publicSha256": "8303aad965aae870851db200e57d4825977bfa1496f8526415452a54fe7de403",
+  "editions": 51,
   "files": [
+    {
+      "name": "Edition 051.svg",
+      "id": 51,
+      "date": "2026-12-12",
+      "title": "Too much light",
+      "sha256": "f4b74d49e07607f253830237af2b407c7f709067567fc57816ca9dc1175fada9"
+    },
+    {
+      "name": "Edition 051.png",
+      "id": 51,
+      "date": "2026-12-12",
+      "title": "Too much light",
+      "sha256": "5d1ee61c34bfad0c296ede3621596534196d4105db0fa28b736f5066cc028b0e"
+    },
     {
       "name": "Edition 050.svg",
       "id": 50,
