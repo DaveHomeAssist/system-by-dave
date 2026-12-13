@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "72e57ceb51d67f092aa9e6f303504b616e514920928d1d95189577a5d4bd0378",
-  "publicSha256": "8303aad965aae870851db200e57d4825977bfa1496f8526415452a54fe7de403",
-  "editions": 51,
+  "sourceSha256": "329063c4f89f5c0294d737212ee71428fd0431684f2901db40d6ea07d957ab61",
+  "publicSha256": "a7dce7b9c58d012a7184f0e37f41eb3c74132d6120dd12ec1e037695d1bf1fdf",
+  "editions": 52,
   "files": [
+    {
+      "name": "Edition 052.svg",
+      "id": 52,
+      "date": "2026-12-13",
+      "title": "Two live meters, silent mono",
+      "sha256": "e5bf7f5c5d1b70631f707e30a1e17d76a7c6620d7a13a6f25606c77257ece8ba"
+    },
+    {
+      "name": "Edition 052.png",
+      "id": 52,
+      "date": "2026-12-13",
+      "title": "Two live meters, silent mono",
+      "sha256": "7e90c911e43ca937065db03d6a801e85953d963c58da7a8113929f29deea4155"
+    },
     {
       "name": "Edition 051.svg",
       "id": 51,
