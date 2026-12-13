@@ -372,9 +372,18 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .audioGrid {fill:none;stroke:#344d5d;vector-effect:non-scaling-stroke}
 .audioSignal {fill:none;stroke:#80e8d2;stroke-width:2;vector-effect:non-scaling-stroke}
 .audioScope[data-clipped="true"] [data-signal="recorder"] {stroke:#ffb29c}
+.monoScope [data-trace-a] {stroke:#9caeff}
+.monoScope [data-trace-b] {stroke:#ffb1db}
+.monoScope [data-sum-trace] {stroke:#a4f4d1;stroke-width:2.4}
+.monoScope[data-cancelled="true"] [data-sum-trace] {stroke:#ffb1db}
+.sumStatus {margin:10px 0 12px;font-weight:650}
+.sumReadout {margin:10px 0;color:var(--sdi-text)}
+.sumReadout strong {color:#a4f4d1}
+
 .audioReadout {margin:6px 0;color:var(--sdi-muted)}
 .audioStatus {font-size:14px;color:var(--sdi-text);margin:8px 0}
-.audioMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+.audioMonitor a, .sumMonitor a {display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+.sumMonitor a:focus-visible {outline:2px solid var(--sdi-accent);outline-offset:2px}
 
 .illustration .pfLabel {font:12px monospace;fill:#eef8ff}
 .illustration .pf-accent {fill:#a3e6fa}
@@ -771,8 +780,27 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     <p class="sdiNote">Move one slot at a time. When the same picture fills two slots, the marker holds still. Try Frame Rate Off to see a new picture in every slot.</p>
   </div>
 </template>
-<script id="archive-data" type="application/json">
-[
+<script id="archive-data" type="application/json">[
+  {
+    "id": 52,
+    "date": "2026-12-13",
+    "track": "Audio",
+    "trackShort": "Audio",
+    "title": "Two live meters, silent mono",
+    "fact": "Two identical, time-aligned audio feeds cancel when summed at equal level with one feed’s polarity reversed.",
+    "why": "Both inputs can show signal while the mono mix goes quiet. Each positive sample in one feed meets an equally negative sample in the other.",
+    "takeaway": "Solo each feed, then listen to the mono sum. If the same source vanishes when both feeds are up, check the duplicate path’s polarity and timing.",
+    "sourceLabel": "Shure, Microphone Techniques for Live Sound Reinforcement, pp. 16–17, Polarity reversal",
+    "sourceUrl": "https://www.shure.com/damfiles/default/global/documents/publications/en/performance-production/microphone_techniques_for_live_sound_reinforcement_english.pdf-3df433145fca686a736beeb5da588efa.pdf#page=17",
+    "basis": "The example adds two identical aligned waveforms sample by sample. Channel A stays fixed. Channel B has an adjustable level and an optional polarity reversal. Actual microphones and signal paths can differ in level and timing, so cancellation can be partial.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 270",
+      "body": "<rect width=\"240\" height=\"270\" rx=\"8\" fill=\"#151b32\"/><text x=\"16\" y=\"28\" fill=\"#dce9f5\" font-size=\"11\" text-anchor=\"start\" font-weight=\"600\" class=\"\">TWO COPIES OF ONE SIGNAL</text><text x=\"16\" y=\"63\" fill=\"#9caeff\" font-size=\"12\" text-anchor=\"start\" font-weight=\"600\" class=\"\">A</text><text x=\"224\" y=\"63\" fill=\"#ffb1db\" font-size=\"11\" text-anchor=\"end\" font-weight=\"600\" class=\"\">B · REVERSED</text><path d=\"M17 88H108 M132 88H223\" fill=\"none\" stroke=\"#4a556e\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M17.00 88.00 L17.95 86.43 L18.90 84.89 L19.84 83.41 L20.79 82.00 L21.74 80.69 L22.69 79.51 L23.64 78.48 L24.58 77.61 L25.53 76.91 L26.48 76.41 L27.43 76.10 L28.38 76.00 L29.32 76.10 L30.27 76.41 L31.22 76.91 L32.17 77.61 L33.11 78.48 L34.06 79.51 L35.01 80.69 L35.96 82.00 L36.91 83.41 L37.85 84.89 L38.80 86.43 L39.75 88.00 L40.70 89.57 L41.65 91.11 L42.59 92.59 L43.54 94.00 L44.49 95.31 L45.44 96.49 L46.39 97.52 L47.33 98.39 L48.28 99.09 L49.23 99.59 L50.18 99.90 L51.12 100.00 L52.07 99.90 L53.02 99.59 L53.97 99.09 L54.92 98.39 L55.86 97.52 L56.81 96.49 L57.76 95.31 L58.71 94.00 L59.66 92.59 L60.60 91.11 L61.55 89.57 L62.50 88.00 L63.45 86.43 L64.40 84.89 L65.34 83.41 L66.29 82.00 L67.24 80.69 L68.19 79.51 L69.14 78.48 L70.08 77.61 L71.03 76.91 L71.98 76.41 L72.93 76.10 L73.88 76.00 L74.82 76.10 L75.77 76.41 L76.72 76.91 L77.67 77.61 L78.61 78.48 L79.56 79.51 L80.51 80.69 L81.46 82.00 L82.41 83.41 L83.35 84.89 L84.30 86.43 L85.25 88.00 L86.20 89.57 L87.15 91.11 L88.09 92.59 L89.04 94.00 L89.99 95.31 L90.94 96.49 L91.89 97.52 L92.83 98.39 L93.78 99.09 L94.73 99.59 L95.68 99.90 L96.62 100.00 L97.57 99.90 L98.52 99.59 L99.47 99.09 L100.42 98.39 L101.36 97.52 L102.31 96.49 L103.26 95.31 L104.21 94.00 L105.16 92.59 L106.10 91.11 L107.05 89.57 L108.00 88.00\" fill=\"none\" stroke=\"#9caeff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M132.00 88.00 L132.95 89.57 L133.90 91.11 L134.84 92.59 L135.79 94.00 L136.74 95.31 L137.69 96.49 L138.64 97.52 L139.58 98.39 L140.53 99.09 L141.48 99.59 L142.43 99.90 L143.38 100.00 L144.32 99.90 L145.27 99.59 L146.22 99.09 L147.17 98.39 L148.11 97.52 L149.06 96.49 L150.01 95.31 L150.96 94.00 L151.91 92.59 L152.85 91.11 L153.80 89.57 L154.75 88.00 L155.70 86.43 L156.65 84.89 L157.59 83.41 L158.54 82.00 L159.49 80.69 L160.44 79.51 L161.39 78.48 L162.33 77.61 L163.28 76.91 L164.23 76.41 L165.18 76.10 L166.12 76.00 L167.07 76.10 L168.02 76.41 L168.97 76.91 L169.92 77.61 L170.86 78.48 L171.81 79.51 L172.76 80.69 L173.71 82.00 L174.66 83.41 L175.60 84.89 L176.55 86.43 L177.50 88.00 L178.45 89.57 L179.40 91.11 L180.34 92.59 L181.29 94.00 L182.24 95.31 L183.19 96.49 L184.14 97.52 L185.08 98.39 L186.03 99.09 L186.98 99.59 L187.93 99.90 L188.88 100.00 L189.82 99.90 L190.77 99.59 L191.72 99.09 L192.67 98.39 L193.61 97.52 L194.56 96.49 L195.51 95.31 L196.46 94.00 L197.41 92.59 L198.35 91.11 L199.30 89.57 L200.25 88.00 L201.20 86.43 L202.15 84.89 L203.09 83.41 L204.04 82.00 L204.99 80.69 L205.94 79.51 L206.89 78.48 L207.83 77.61 L208.78 76.91 L209.73 76.41 L210.68 76.10 L211.62 76.00 L212.57 76.10 L213.52 76.41 L214.47 76.91 L215.42 77.61 L216.36 78.48 L217.31 79.51 L218.26 80.69 L219.21 82.00 L220.16 83.41 L221.10 84.89 L222.05 86.43 L223.00 88.00\" fill=\"none\" stroke=\"#ffb1db\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M65 111V125H118 M178 111V125H122 M120 125V148\" fill=\"none\" stroke=\"#7b88a7\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"120\" cy=\"149\" r=\"11\" fill=\"#282d4c\" stroke=\"#a6b2ce\"/><text x=\"120\" y=\"153\" fill=\"#dce9f5\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\" class=\"\">+</text><text x=\"16\" y=\"191\" fill=\"#dce9f5\" font-size=\"11\" text-anchor=\"start\" font-weight=\"600\" class=\"\">MONO SUM</text><text x=\"224\" y=\"191\" fill=\"#ffb1db\" font-size=\"11\" text-anchor=\"end\" font-weight=\"600\" class=\"\">SILENT</text><path d=\"M16 211H224\" fill=\"none\" stroke=\"#ffb1db\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"16\" y=\"247\" fill=\"#a4f4d1\" font-size=\"11\" text-anchor=\"start\" font-weight=\"600\" class=\"\">Match polarity to restore the mix.</text>",
+      "interactive": "mono-polarity",
+      "caption": "One reversed copy cancels its twin at equal level. Solo each input, then listen in mono and check polarity."
+    }
+  },
   {
     "id": 51,
     "date": "2026-12-12",
@@ -785,7 +813,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "Cisco, SFP Modules for Gigabit Ethernet Applications Data Sheet, 1000BASE-ZX and Table 3 (Oct. 9, 2026)",
     "sourceUrl": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html",
     "basis": "Cisco specifies 0 to +5 dBm transmit power and −23 to −3 dBm receive power for 1000BASE-ZX. This comparison assumes the same stated loss at either end of the transmit power range in one link direction. Actual optical levels and all module channel specifications still need field verification.",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 400",
       "interactive": "fiber-overload",
@@ -2427,6 +2455,12 @@ function mountPowerFactor(figure, caption) {
   render();
 }
 
+const audioTrace = (center, amplitude, limit) => Array.from({length:161}, (_, x) => {
+    const signal = amplitude * Math.sin(x * Math.PI * 6 / 160);
+    const shown = Math.max(-limit, Math.min(limit, signal));
+    return (x === 0 ? "M" : "L") + (x * 2) + " " + (center - shown).toFixed(2);
+  }).join(" ");
+
 // dBu conversion matches the Field Kit analog level reference.
 function mountAudioInput(figure, caption) {
   const host = document.createElement("div");
@@ -2452,11 +2486,6 @@ function mountAudioInput(figure, caption) {
   const mixerTrace = host.querySelector('[data-signal="mixer"]');
   const recorderTrace = host.querySelector('[data-signal="recorder"]');
   const voltage = db => .775 * 10 ** (db / 20);
-  const trace = (center, amplitude, limit) => Array.from({length:161}, (_, x) => {
-    const signal = amplitude * Math.sin(x * Math.PI * 6 / 160);
-    const shown = Math.max(-limit, Math.min(limit, signal));
-    return (x === 0 ? "M" : "L") + (x * 2) + " " + (center - shown).toFixed(2);
-  }).join(" ");
   function render() {
     const db = level.valueAsNumber;
     const valid = level.validity.valid && Number.isFinite(db);
@@ -2469,9 +2498,9 @@ function mountAudioInput(figure, caption) {
     const margin = limit - db;
     const clipped = margin < 0;
     scope.dataset.clipped = String(clipped);
-    mixerTrace.setAttribute("d", trace(31, 5 + (db + 40) * 0.17, 19));
+    mixerTrace.setAttribute("d", audioTrace(31, 5 + (db + 40) * 0.17, 19));
     const displayGain = clipped ? 32 : 5 + 14 * voltage(db) / voltage(limit);
-    recorderTrace.setAttribute("d", trace(85, displayGain, 19));
+    recorderTrace.setAttribute("d", audioTrace(85, displayGain, 19));
     readout.textContent = Number(voltage(db).toPrecision(4)) + " V RMS at mixer out · illustrative input limit " +
       (limit > 0 ? "+" : "−") + Math.abs(limit) + " dBu";
     const inputName = mode.value === "mic" ? "Mic" : "Line";
@@ -2488,6 +2517,66 @@ function mountAudioInput(figure, caption) {
     render();
   });
   figure.insertBefore(host,caption);
+  render();
+}
+
+function mountMonoPolarity(figure, caption) {
+  const host = document.createElement("div");
+  host.className = "sdiMonitor sumMonitor";
+  host.innerHTML = `<header><div><span class="sdiEyebrow">ALIGNED COPIES · SIMULATION</span><h3>Mono mixer</h3></div></header>
+    <div class="audioScope monoScope">
+      <svg viewBox="0 0 320 160" role="img" aria-label="Channel A, channel B and their mono sum">
+        <path class="audioGrid" d="M0 32H320 M0 82H320 M0 132H320 M80 0V160 M160 0V160 M240 0V160"/>
+        <text x="8" y="14">CHANNEL A · FIXED</text>
+        <text x="8" y="64">CHANNEL B</text>
+        <text x="8" y="111">MONO SUM</text>
+        <path class="audioSignal" data-trace-a/><path class="audioSignal" data-trace-b/><path class="audioSignal" data-sum-trace/>
+      </svg>
+    </div>
+    <p class="sumStatus" role="status"></p>
+    <div class="dmxInputs">
+      <label>Channel B polarity<select><option value="normal">Normal</option><option value="reverse" selected>Reversed</option></select></label>
+      <label>Channel B level (%)<input type="number" min="0" max="100" step="1" value="100"></label>
+    </div>
+    <p class="sumReadout">Mono peak <strong data-sum-peak></strong> the peak of channel A</p>
+    <footer><button type="button">Reset example</button><a href="https://avbydave.com/field-kit/references/#levels">Audio level reference</a></footer>`;
+  const scope = host.querySelector(".monoScope");
+  const mode = host.querySelector("select");
+  const level = host.querySelector("input");
+  const peak = host.querySelector("[data-sum-peak]");
+  const status = host.querySelector("[role=status]");
+  const inputTrace = host.querySelector("[data-trace-b]");
+  const sumTrace = host.querySelector("[data-sum-trace]");
+  host.querySelector("[data-trace-a]").setAttribute("d", audioTrace(32, 11, 22));
+  function render() {
+    const valid = level.validity.valid && Number.isFinite(level.valueAsNumber);
+    scope.hidden = !valid;
+    peak.parentElement.hidden = !valid;
+    if (!valid) {
+      status.textContent = "Enter a channel B level from 0 to 100%.";
+      return;
+    }
+    const gain = level.valueAsNumber / 100;
+    const reversed = mode.value === "reverse";
+    const channelB = reversed ? -gain : gain;
+    const sum = 1 + channelB;
+    inputTrace.setAttribute("d", audioTrace(82, 11 * channelB, 22));
+    sumTrace.setAttribute("d", audioTrace(132, 11 * sum, 22));
+    scope.dataset.cancelled = String(sum === 0);
+    peak.textContent = sum.toFixed(2) + "×";
+    status.textContent = sum === 0 ? "The two inputs cancel completely. The mono bus is silent."
+      : gain === 0 ? "Only channel A reaches the mono bus."
+      : reversed ? "The levels differ, so part of the signal remains."
+      : "Matching polarity makes the two copies add.";
+  }
+  mode.addEventListener("change", render);
+  level.addEventListener("input", render);
+  host.querySelector("button").addEventListener("click", () => {
+    mode.value = "reverse";
+    level.value = 100;
+    render();
+  });
+  figure.insertBefore(host, caption);
   render();
 }
 
@@ -2696,6 +2785,10 @@ function mountFiberOverload(figure, caption) {
         figure.dataset.monitor = "true";
       } else if (drawing?.interactive === "audio-input-level") {
         mountAudioInput(figure,caption);
+        svg.setAttribute("hidden", "");
+        figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "mono-polarity") {
+        mountMonoPolarity(figure,caption);
         svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
       } else if (drawing?.interactive === "projection-brightness") {
@@ -7550,7 +7643,7 @@ void main() {
 <script id="daily-gsap">/* daily-gsap *//*!
  * GSAP 3.15.0
  * https://gsap.com
- * 
+ *
  * @license Copyright 2026, GreenSock. All rights reserved.
  * Subject to the terms at https://gsap.com/standard-license.
  * @author: Jack Doyle, jack@greensock.com
