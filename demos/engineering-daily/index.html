@@ -382,7 +382,8 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 
 .audioReadout {margin:6px 0;color:var(--sdi-muted)}
 .audioStatus {font-size:14px;color:var(--sdi-text);margin:8px 0}
-.audioMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+.audioMonitor a, .sumMonitor a {display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--sdi-text);text-decoration:underline}
+.sumMonitor a:focus-visible {outline:2px solid var(--sdi-accent);outline-offset:2px}
 
 .illustration .pfLabel {font:12px monospace;fill:#eef8ff}
 .illustration .pf-accent {fill:#a3e6fa}
