@@ -1,9 +1,23 @@
 {
   "schema": 1,
-  "sourceSha256": "2cd4340db083b7c30616569d8c4d6e5367bc02baeecf0f54b1fb1a731710885e",
-  "publicSha256": "6fc7f6226fb946ed210cd3153bd7c87363c6daf9048d91725ff0169f3bbd98eb",
-  "editions": 52,
+  "sourceSha256": "067876348d42822e3adf3a9d1cd87eb35dcc6c0a59c2801f442ffbd204ade62a",
+  "publicSha256": "950b430e1af1b0e8c8b8ff32dc171d4f3127d749809a4d8d14de3d67476af3dc",
+  "editions": 53,
   "files": [
+    {
+      "name": "Edition 053.svg",
+      "id": 53,
+      "date": "2026-12-14",
+      "title": "Why failover missed packet 42",
+      "sha256": "c1145510605426aed47b5e8361d54461d63f2e250418b4823046488215cc5f36"
+    },
+    {
+      "name": "Edition 053.png",
+      "id": 53,
+      "date": "2026-12-14",
+      "title": "Why failover missed packet 42",
+      "sha256": "b7be0da49de70e6316e3d8e86df624a71910b0229aa32fd17552610ada56e39d"
+    },
     {
       "name": "Edition 052.svg",
       "id": 52,

@@ -433,6 +433,18 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .dmxMonitor[data-ready="true"] .dmxReadout {color:#9fedc7}
 .dmxMonitor a {display:inline-flex;align-items:center;min-height:44px;color:var(--sdi-text);text-decoration:underline}
 
+.rtpScope {display:grid; gap:6px; margin:12px 0; padding:12px 8px; background:var(--sdi-well); border-radius:5px}
+.rtpLane {display:grid; grid-template-columns:2.4em repeat(5,minmax(0,1fr)); align-items:center; gap:4px; font:600 clamp(12px,4cqi,17px)/1.25 var(--mono); color:var(--sdi-text)}
+.rtpLane:last-child {border-top:1px solid var(--sdi-edge); padding-top:8px; margin-top:2px}
+.rtpLane span {padding:8px 0; background:#213745; text-align:center; border-radius:3px}
+.rtpLane [data-state="present"] {background:#91dcf3; color:#081d28}
+.rtpLane [data-state="gap"] {background:#401e1b; outline:1px dashed #ff937c; outline-offset:-1px; color:#ffb49a}
+.rtpLane [data-state="repair"] {background:var(--sdi-ok); color:#08201d}
+.rtpMonitor footer {padding:3px}
+.rtpMonitor :is(button,select) {min-width:44px; min-height:44px}
+.rtpMonitor .dmxInputs label {min-width:0}
+.rtpMonitor .dmxInputs select {font-size:13px}
+
 .sdiMonitor {
   --sdi-bg:#101a22; --sdi-well:#091119; --sdi-edge:#344958;
   --sdi-text:#eef7fc; --sdi-muted:#b3c8d7; --sdi-accent:#91dcf3;
@@ -499,24 +511,24 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .sdiMonitor :is(button,input,select):focus-visible {outline:2px solid var(--sdi-accent); outline-offset:2px}
 .sdiMonitor .sdiOpen {border-color:var(--sdi-accent); color:var(--sdi-accent)}
 .sdiMonitor .sdiNote {display:block; color:var(--sdi-muted); font-size:12px; line-height:1.45; margin:10px 0 0}
-.sdiMonitor [hidden], #labSdiMonitor[hidden], #labCadenceMonitor[hidden], #readerSdiMonitor[hidden] {display:none!important}
+.sdiMonitor [hidden], #labSdiMonitor[hidden], #labCadenceMonitor[hidden], #labRepairMonitor[hidden], #readerSdiMonitor[hidden] {display:none!important}
 .app .reader #editionIllustration[data-monitor="true"] .sdiMonitor {width:100%; margin:0}
 .app .reader #editionIllustration[data-monitor="true"] {padding:0; border:0; background:transparent}
 .app .reader #editionIllustration[data-monitor="true"] > svg[hidden],
 .app .reader #editionIllustration[data-monitor="true"] > figcaption[hidden] {display:none!important}
-#labSdiMonitor, #labCadenceMonitor {min-width:0; width:100%}
+#labSdiMonitor, #labCadenceMonitor, #labRepairMonitor {min-width:0; width:100%}
 #labSdiControls[hidden] {display:none}
-.labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labControls {
+.labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) .labControls {
   height:100%; max-width:none; min-height:0; align-self:stretch; align-content:start;
   grid-template-columns:minmax(0,1fr); grid-template-rows:none; overflow:auto; overscroll-behavior:contain;
 }
-.labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labControlPager {display:none}
-.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls {display:grid}
-.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls .controlStep {display:grid; grid-row:auto; margin:0}
-.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls .buttonRow {display:flex}
-.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls label {grid-template-columns:minmax(0,1fr)}
-.labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labCameraControls :is(button,input) {min-height:44px}
-.labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto auto}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) .labControlPager {display:none}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) #labCameraControls {display:grid}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) #labCameraControls .controlStep {display:grid; grid-row:auto; margin:0}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) #labCameraControls .buttonRow {display:flex}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) #labCameraControls label {grid-template-columns:minmax(0,1fr)}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) #labCameraControls :is(button,input) {min-height:44px}
+.labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto auto}
 @media(max-width:480px) {
   .sdiMonitor {padding:9px}
   .sdiScope {padding:7px}
@@ -524,20 +536,20 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
   .app .sdiMonitor .sdiTrace svg {height:21px}
   .sdiInput {padding:4px; column-gap:3px}
   .sdiMonitor select {padding-inline:3px}
-  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labTransport {gap:4px}
-  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labPlay {min-width:44px}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) .labTransport {gap:4px}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) #labPlay {min-width:44px}
 }
 @media(min-width:1100px) and (min-height:650px) {
-  .labShell:is([data-mode="sdi"],[data-mode="cadence"])[data-page="view"] .labBody {grid-template-columns:minmax(0,1fr) minmax(350px,430px)}
-  .labShell:is([data-mode="sdi"],[data-mode="cadence"])[data-page="view"] .labControls {
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"])[data-page="view"] .labBody {grid-template-columns:minmax(0,1fr) minmax(350px,430px)}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"])[data-page="view"] .labControls {
     display:grid; grid-column:2; grid-row:1; border-inline-start:1px solid var(--line); padding:12px;
   }
-  .labShell:is([data-mode="sdi"],[data-mode="cadence"])[data-page="view"] .labGuide,
-  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labTransport #labSdiControls {display:none}
-  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"])[data-page="view"] .labGuide,
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) .labTransport #labSdiControls {display:none}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) .labTransport:has(#labSdiControls:not([hidden])) {grid-template-columns:auto minmax(0,1fr) auto}
 }
 @media(max-height:330px) {
-  .labShell:is([data-mode="sdi"],[data-mode="cadence"]) #labLegend {display:none}
+  .labShell:is([data-mode="sdi"],[data-mode="cadence"],[data-mode="repair"]) #labLegend {display:none}
 }
 @media print {
   #readerSdiMonitor {display:none}
@@ -709,7 +721,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     </article>
     <aside class="archive" aria-label="Edition archive"><div class="panelHead"><h2>Edition archive</h2><span id="filterCount" class="count"></span></div><div class="searchRow"><input id="search" type="search" placeholder="Search title, topic or date" aria-label="Search archive"></div><div id="selectionContext" class="selectionContext" hidden><span id="selectionContextText" role="status"></span><button id="revealSelection" type="button">Reveal selected edition</button></div><div class="tableViewport"><table><caption>All editions and story card links</caption><thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Title</th><th scope="col">Card</th></tr></thead><tbody id="list"></tbody></table><p id="emptySearch" class="empty" hidden>No matching editions.</p></div><div class="archiveFooter"><span class="mono" id="tableRange"></span><div class="pagination"><button id="tablePrev" type="button" aria-label="Previous archive page">←</button><span id="tablePage"></span><button id="tableNext" type="button" aria-label="Next archive page">→</button></div></div></aside>
     <section id="signalLab" class="labShell" data-page="view" data-mode="sync" aria-label="Interactive 3D signal lab">
-      <div class="labBar"><select id="labMode" aria-label="Choose engineering model"><option value="sync">Frame synchronization</option><option value="redundancy">Redundant packet paths</option><option value="sdi">Quad-link SDI</option><option value="cadence">59.94p and 60p cadence</option></select><nav class="labTabs" aria-label="Signal lab panels"><button type="button" data-lab-page="view" aria-pressed="true">3D view</button><button type="button" data-lab-page="controls" aria-pressed="false">Controls</button><button type="button" data-lab-page="guide" aria-pressed="false">Guide</button></nav><!-- daily-lab-link --><button type="button" id="labBackToEdition">Today's edition</button><!-- end-daily-lab-link --></div>
+      <div class="labBar"><select id="labMode" aria-label="Choose engineering model"><option value="sync">Frame synchronization</option><option value="redundancy">Redundant packet paths</option><option value="repair">RTP packet recovery</option><option value="sdi">Quad-link SDI</option><option value="cadence">59.94p and 60p cadence</option></select><nav class="labTabs" aria-label="Signal lab panels"><button type="button" data-lab-page="view" aria-pressed="true">3D view</button><button type="button" data-lab-page="controls" aria-pressed="false">Controls</button><button type="button" data-lab-page="guide" aria-pressed="false">Guide</button></nav><!-- daily-lab-link --><button type="button" id="labBackToEdition">Today's edition</button><!-- end-daily-lab-link --></div>
       <div class="labBody">
         <section class="labView" aria-label="3D model and playback">
           <div class="labReadout"><strong id="labReadout"></strong><span class="labBadge">Interactive engineering model</span><span id="labLegend"></span></div>
@@ -723,6 +735,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
           <div class="labControlFeedback"><strong id="labControlCondition"></strong><p id="labControlOutcome"></p></div>
           <div id="labSdiMonitor" hidden></div>
           <div id="labCadenceMonitor" hidden></div>
+          <div id="labRepairMonitor" hidden></div>
           <fieldset id="labSignalModel"><legend>Signal model</legend><label id="labPhaseControl">Input phase <span id="labPhaseValue">45%</span><input id="labPhase" type="range" min="0" max="100" value="45" aria-label="Input phase in the illustrative reference interval"></label><div id="labFailureControl" hidden><button id="labFailure" type="button" aria-pressed="false">Interrupt Path A</button></div><button id="labReset" type="button">Reset sequence</button><p id="labMotionNote">Slowed illustration. Distances and timing are not to scale.</p></fieldset>
           <fieldset id="labCameraControls"><legend>Camera</legend><div class="buttonRow"><button id="labOrbitLeft" type="button" aria-label="Orbit left">Orbit ←</button><button id="labOrbitRight" type="button" aria-label="Orbit right">Orbit →</button></div><label>Zoom<input id="labZoom" type="range" min="10" max="23" value="15" aria-label="Camera distance"></label><button id="labCameraReset" type="button">Reset camera</button><p>Full horizontal orbit. No device settings are changed.</p></fieldset>
         </section>
@@ -782,6 +795,26 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
 </template>
 <script id="archive-data" type="application/json">[
   {
+    "id": 53,
+    "date": "2026-12-14",
+    "track": "Signal troubleshooting and system design",
+    "trackShort": "Troubleshooting",
+    "title": "Why failover missed packet 42",
+    "fact": "On an AWS Elemental MediaConnect RTP flow with A set as primary, Failover switches to B after 500 ms without data from A. Merge can replace one missing packet with B’s matching copy if it arrives in time.",
+    "why": "A drops packet 42, then 43 arrives right away. Failover stays on A. B has 42, but the output still jumps from 41 to 43.",
+    "takeaway": "In rehearsal, check the flow mode and compare RTP sequence numbers on both inputs and the output. For Merge, verify both paths carry identical, sequence-aligned copies from one encoder.",
+    "sourceLabel": "AWS Elemental MediaConnect User Guide, Source failover on a MediaConnect flow, Merge and Failover modes",
+    "sourceUrl": "https://docs.aws.amazon.com/mediaconnect/latest/ug/source-failover.html",
+    "basis": "Illustrative RTP transport stream with two simultaneous ST 2022-7 copies from one encoder. Packet 43 follows in less than 500 ms. Any surviving copy arrives within the recovery window. Packet numbers are illustrative. The 500 ms rule is specific to MediaConnect Failover.",
+    "current": true,
+    "illustration": {
+      "viewBox": "0 0 240 270",
+      "body": "<rect width=\"240\" height=\"270\" rx=\"7\" fill=\"#101c25\"/><text x=\"120\" y=\"25\" font-size=\"13\" font-weight=\"650\" fill=\"#95dffc\" text-anchor=\"middle\">RTP PACKET SEQUENCE</text><text x=\"12\" y=\"59\" font-size=\"12\" font-weight=\"650\" fill=\"#e4eff5\" text-anchor=\"start\">A</text><rect x=\"84\" y=\"39\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#283947\"/><text x=\"104\" y=\"59\" font-size=\"13\" font-weight=\"650\" fill=\"#f1faf9\" text-anchor=\"middle\">41</text><rect x=\"131\" y=\"39\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#ff9b76\"/><text x=\"151\" y=\"59\" font-size=\"13\" font-weight=\"650\" fill=\"#08141e\" text-anchor=\"middle\">×</text><rect x=\"178\" y=\"39\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#283947\"/><text x=\"198\" y=\"59\" font-size=\"13\" font-weight=\"650\" fill=\"#f1faf9\" text-anchor=\"middle\">43</text><text x=\"12\" y=\"99\" font-size=\"12\" font-weight=\"650\" fill=\"#e4eff5\" text-anchor=\"start\">B</text><rect x=\"84\" y=\"79\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#283947\"/><text x=\"104\" y=\"99\" font-size=\"13\" font-weight=\"650\" fill=\"#f1faf9\" text-anchor=\"middle\">41</text><rect x=\"131\" y=\"79\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#9fdbff\"/><text x=\"151\" y=\"99\" font-size=\"13\" font-weight=\"650\" fill=\"#08141e\" text-anchor=\"middle\">42</text><rect x=\"178\" y=\"79\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#283947\"/><text x=\"198\" y=\"99\" font-size=\"13\" font-weight=\"650\" fill=\"#f1faf9\" text-anchor=\"middle\">43</text><path d=\"M12 125H228\" stroke=\"#aac0c8\"/><text x=\"120\" y=\"147\" font-size=\"12\" font-weight=\"650\" fill=\"#95dffc\" text-anchor=\"middle\">OUTPUT BY MODE</text><text x=\"12\" y=\"179\" font-size=\"12\" font-weight=\"650\" fill=\"#e4eff5\" text-anchor=\"start\">Failover</text><rect x=\"84\" y=\"159\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#283947\"/><text x=\"104\" y=\"179\" font-size=\"13\" font-weight=\"650\" fill=\"#f1faf9\" text-anchor=\"middle\">41</text><rect x=\"131\" y=\"159\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#ff9b76\"/><text x=\"151\" y=\"179\" font-size=\"13\" font-weight=\"650\" fill=\"#08141e\" text-anchor=\"middle\">×</text><rect x=\"178\" y=\"159\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#283947\"/><text x=\"198\" y=\"179\" font-size=\"13\" font-weight=\"650\" fill=\"#f1faf9\" text-anchor=\"middle\">43</text><text x=\"12\" y=\"219\" font-size=\"12\" font-weight=\"650\" fill=\"#e4eff5\" text-anchor=\"start\">Merge</text><rect x=\"84\" y=\"199\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#283947\"/><text x=\"104\" y=\"219\" font-size=\"13\" font-weight=\"650\" fill=\"#f1faf9\" text-anchor=\"middle\">41</text><rect x=\"131\" y=\"199\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#92efbf\"/><text x=\"151\" y=\"219\" font-size=\"13\" font-weight=\"650\" fill=\"#08141e\" text-anchor=\"middle\">42</text><rect x=\"178\" y=\"199\" rx=\"3\" width=\"40\" height=\"30\" fill=\"#283947\"/><text x=\"198\" y=\"219\" font-size=\"13\" font-weight=\"650\" fill=\"#f1faf9\" text-anchor=\"middle\">43</text><text x=\"120\" y=\"255\" font-size=\"12\" font-weight=\"650\" fill=\"#d7f7ed\" text-anchor=\"middle\">B supplies the missing 42.</text>",
+      "interactive": "packet-repair",
+      "caption": "A skips 42. B has it. Switch from Failover to Merge and watch 42 return. Check sequence numbers on both inputs and the output."
+    }
+  },
+  {
     "id": 52,
     "date": "2026-12-13",
     "track": "Audio",
@@ -793,7 +826,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "Shure, Microphone Techniques for Live Sound Reinforcement, pp. 16–17, Polarity reversal",
     "sourceUrl": "https://www.shure.com/damfiles/default/global/documents/publications/en/performance-production/microphone_techniques_for_live_sound_reinforcement_english.pdf-3df433145fca686a736beeb5da588efa.pdf#page=17",
     "basis": "The example adds two identical aligned waveforms sample by sample. Channel A stays fixed. Channel B has an adjustable level and an optional polarity reversal. Actual microphones and signal paths can differ in level and timing, so cancellation can be partial.",
-    "current": true,
+    "current": false,
     "illustration": {
       "viewBox": "0 0 240 270",
       "body": "<rect width=\"240\" height=\"270\" rx=\"8\" fill=\"#151b32\"/><text x=\"16\" y=\"28\" fill=\"#dce9f5\" font-size=\"11\" text-anchor=\"start\" font-weight=\"600\" class=\"\">TWO COPIES OF ONE SIGNAL</text><text x=\"16\" y=\"63\" fill=\"#9caeff\" font-size=\"12\" text-anchor=\"start\" font-weight=\"600\" class=\"\">A</text><text x=\"224\" y=\"63\" fill=\"#ffb1db\" font-size=\"11\" text-anchor=\"end\" font-weight=\"600\" class=\"\">B · REVERSED</text><path d=\"M17 88H108 M132 88H223\" fill=\"none\" stroke=\"#4a556e\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M17.00 88.00 L17.95 86.43 L18.90 84.89 L19.84 83.41 L20.79 82.00 L21.74 80.69 L22.69 79.51 L23.64 78.48 L24.58 77.61 L25.53 76.91 L26.48 76.41 L27.43 76.10 L28.38 76.00 L29.32 76.10 L30.27 76.41 L31.22 76.91 L32.17 77.61 L33.11 78.48 L34.06 79.51 L35.01 80.69 L35.96 82.00 L36.91 83.41 L37.85 84.89 L38.80 86.43 L39.75 88.00 L40.70 89.57 L41.65 91.11 L42.59 92.59 L43.54 94.00 L44.49 95.31 L45.44 96.49 L46.39 97.52 L47.33 98.39 L48.28 99.09 L49.23 99.59 L50.18 99.90 L51.12 100.00 L52.07 99.90 L53.02 99.59 L53.97 99.09 L54.92 98.39 L55.86 97.52 L56.81 96.49 L57.76 95.31 L58.71 94.00 L59.66 92.59 L60.60 91.11 L61.55 89.57 L62.50 88.00 L63.45 86.43 L64.40 84.89 L65.34 83.41 L66.29 82.00 L67.24 80.69 L68.19 79.51 L69.14 78.48 L70.08 77.61 L71.03 76.91 L71.98 76.41 L72.93 76.10 L73.88 76.00 L74.82 76.10 L75.77 76.41 L76.72 76.91 L77.67 77.61 L78.61 78.48 L79.56 79.51 L80.51 80.69 L81.46 82.00 L82.41 83.41 L83.35 84.89 L84.30 86.43 L85.25 88.00 L86.20 89.57 L87.15 91.11 L88.09 92.59 L89.04 94.00 L89.99 95.31 L90.94 96.49 L91.89 97.52 L92.83 98.39 L93.78 99.09 L94.73 99.59 L95.68 99.90 L96.62 100.00 L97.57 99.90 L98.52 99.59 L99.47 99.09 L100.42 98.39 L101.36 97.52 L102.31 96.49 L103.26 95.31 L104.21 94.00 L105.16 92.59 L106.10 91.11 L107.05 89.57 L108.00 88.00\" fill=\"none\" stroke=\"#9caeff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M132.00 88.00 L132.95 89.57 L133.90 91.11 L134.84 92.59 L135.79 94.00 L136.74 95.31 L137.69 96.49 L138.64 97.52 L139.58 98.39 L140.53 99.09 L141.48 99.59 L142.43 99.90 L143.38 100.00 L144.32 99.90 L145.27 99.59 L146.22 99.09 L147.17 98.39 L148.11 97.52 L149.06 96.49 L150.01 95.31 L150.96 94.00 L151.91 92.59 L152.85 91.11 L153.80 89.57 L154.75 88.00 L155.70 86.43 L156.65 84.89 L157.59 83.41 L158.54 82.00 L159.49 80.69 L160.44 79.51 L161.39 78.48 L162.33 77.61 L163.28 76.91 L164.23 76.41 L165.18 76.10 L166.12 76.00 L167.07 76.10 L168.02 76.41 L168.97 76.91 L169.92 77.61 L170.86 78.48 L171.81 79.51 L172.76 80.69 L173.71 82.00 L174.66 83.41 L175.60 84.89 L176.55 86.43 L177.50 88.00 L178.45 89.57 L179.40 91.11 L180.34 92.59 L181.29 94.00 L182.24 95.31 L183.19 96.49 L184.14 97.52 L185.08 98.39 L186.03 99.09 L186.98 99.59 L187.93 99.90 L188.88 100.00 L189.82 99.90 L190.77 99.59 L191.72 99.09 L192.67 98.39 L193.61 97.52 L194.56 96.49 L195.51 95.31 L196.46 94.00 L197.41 92.59 L198.35 91.11 L199.30 89.57 L200.25 88.00 L201.20 86.43 L202.15 84.89 L203.09 83.41 L204.04 82.00 L204.99 80.69 L205.94 79.51 L206.89 78.48 L207.83 77.61 L208.78 76.91 L209.73 76.41 L210.68 76.10 L211.62 76.00 L212.57 76.10 L213.52 76.41 L214.47 76.91 L215.42 77.61 L216.36 78.48 L217.31 79.51 L218.26 80.69 L219.21 82.00 L220.16 83.41 L221.10 84.89 L222.05 86.43 L223.00 88.00\" fill=\"none\" stroke=\"#ffb1db\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M65 111V125H118 M178 111V125H122 M120 125V148\" fill=\"none\" stroke=\"#7b88a7\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"120\" cy=\"149\" r=\"11\" fill=\"#282d4c\" stroke=\"#a6b2ce\"/><text x=\"120\" y=\"153\" fill=\"#dce9f5\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\" class=\"\">+</text><text x=\"16\" y=\"191\" fill=\"#dce9f5\" font-size=\"11\" text-anchor=\"start\" font-weight=\"600\" class=\"\">MONO SUM</text><text x=\"224\" y=\"191\" fill=\"#ffb1db\" font-size=\"11\" text-anchor=\"end\" font-weight=\"600\" class=\"\">SILENT</text><path d=\"M16 211H224\" fill=\"none\" stroke=\"#ffb1db\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"16\" y=\"247\" fill=\"#a4f4d1\" font-size=\"11\" text-anchor=\"start\" font-weight=\"600\" class=\"\">Match polarity to restore the mix.</text>",
@@ -2122,6 +2155,81 @@ function openModelEdition(scenario) {
   showWorkspace("reader");
   document.getElementById("title").focus({preventScroll:true});
 }
+// One missing RTP packet on an otherwise continuous MediaConnect flow.
+// The original redundant paths scene supplies geometry, playback and camera.
+const packetRepair = (() => {
+  let mode = "failover", loss = "a";
+  const views = new Set();
+  function snapshot() {
+    const a = loss !== "both" && loss !== "a";
+    const b = loss !== "both" && loss !== "b";
+    const recovered = !a && b && mode === "merge";
+    const output = a || recovered;
+    const headline = recovered ? "42 recovered from B" : a ? "42 available on A" : "42 missing at output";
+    const reason = !a && !b ? "Neither path delivered 42. There is no copy to use."
+      : recovered ? "Merge takes B’s matching packet in time. The output runs 41, 42, 43."
+      : !a ? "A resumes before 500 ms. Failover stays on A and skips 42, even though B has it."
+      : !b ? "A still has 42. Losing only B’s copy leaves the output intact."
+      : "Both copies arrive. Only one copy of 42 goes out.";
+    return {a,b,recovered,output,headline,reason};
+  }
+  function paint() {
+    const s = snapshot();
+    for (const host of views) {
+      host.querySelector("[data-policy]").value = mode;
+      host.querySelector("[data-loss]").value = loss;
+      host.dataset.ready = String(s.output);
+      for (const lane of ["a","b","output"]) {
+        const cell = host.querySelector('[data-packet="' + lane + '"]');
+        cell.dataset.state = !s[lane] ? "gap" : lane === "output" && s.recovered ? "repair" : "present";
+        cell.textContent = s[lane] ? "42" : "×";
+        cell.setAttribute("aria-label",s[lane] ? "42 present" : "42 missing");
+      }
+      host.querySelector(".sdiReceiver strong").textContent = s.headline;
+      host.querySelector(".sdiReceiver p").textContent = s.reason;
+    }
+  }
+  function save(route) {
+    if (mode !== "failover") route.set("rtpMode",mode);
+    if (loss !== "a") route.set("rtpLoss",loss);
+  }
+  function restore(route) {
+    mode = route.get("rtpMode") === "merge" ? "merge" : "failover";
+    const missing = route.get("rtpLoss");
+    loss = ["a","b","both","none"].includes(missing) ? missing : "a";
+    paint();
+  }
+  function mount(host,action,open) {
+    const lane = (id,label) => `<div class="rtpLane"><b>${label}</b><span>40</span><span>41</span><span data-packet="${id}"></span><span>43</span><span>44</span></div>`;
+    host.className = "sdiMonitor rtpMonitor";
+    host.innerHTML = `<header><div><span class="sdiEyebrow">MEDIACONNECT · RTP SIMULATION</span><h3>Follow packet 42</h3></div></header>
+      <div class="rtpScope">
+        ${lane("a","A") }${lane("b","B") }${lane("output","OUT")}
+      </div>
+      <div class="dmxInputs">
+        <label>Flow mode<select data-policy><option value="failover">Failover</option><option value="merge">Merge</option></select></label>
+        <label>42 missing on<select data-loss><option value="a">A only</option><option value="b">B only</option><option value="both">Both</option><option value="none">Neither</option></select></label>
+      </div>
+      <div class="sdiReceiver" role="status" aria-atomic="true"><strong></strong><p></p></div>
+      <footer><button type="button" data-reset>Reset example</button><button type="button" class="sdiOpen"></button></footer>
+      <small class="sdiNote">A is primary in Failover. Both paths carry identical packets from one encoder. Any surviving copy arrives in time.</small>`;
+    const apply = () => {
+      paint();
+      window.signalLab?.updateRepair();
+      queueNavigation();
+    };
+    host.querySelector("[data-policy]").onchange = e => { mode = e.target.value; apply(); };
+    host.querySelector("[data-loss]").onchange = e => { loss = e.target.value; apply(); };
+    host.querySelector("[data-reset]").onclick = () => { mode = "failover"; loss = "a"; apply(); };
+    const button = host.querySelector(".sdiOpen");
+    button.textContent = action;
+    button.onclick = open;
+    views.add(host);
+    paint();
+  }
+  return {snapshot,save,restore,mount,unmount:host => views.delete(host)};
+})();
+
 const frameCadence = (() => {
   const firstSlot = 997;
   const lastSlot = 1005;
@@ -2739,6 +2847,7 @@ function mountFiberOverload(figure, caption) {
       stopIllustrationMotion();
       quadSdi.unmount(figure.querySelector("#readerSdiMonitor"));
       frameCadence.unmount(figure.querySelector("#readerCadenceMonitor"));
+      packetRepair.unmount(figure.querySelector("#readerRepairMonitor"));
       delete figure.dataset.monitor;
       const content = parseIllustration(fact.illustration);
       const drawing = content ? fact.illustration : null;
@@ -2770,6 +2879,13 @@ function mountFiberOverload(figure, caption) {
         else frameCadence.mount(host, "Open 3D Signal Lab", () => openLabModel("cadence"));
         svg.setAttribute("hidden", "");
         caption.hidden = true;
+        figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "packet-repair") {
+        const host = document.createElement("div");
+        host.id = "readerRepairMonitor";
+        figure.insertBefore(host,caption);
+        packetRepair.mount(host,"Open 3D Signal Lab",() => openLabModel("repair"));
+        svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
       } else if (drawing?.interactive === "fixture-patch") {
         mountFixturePatch(figure,caption);
@@ -2864,6 +2980,7 @@ function navigationHash() {
   if(controlPage)state.set("controlpage",String(controlPage));
   quadSdi.save(state);
   frameCadence.save(state);
+  packetRepair.save(state);
   if(window.signalLab) {
     state.set("model",document.getElementById("labMode").value);
     state.set("panel",document.getElementById("signalLab").dataset.page);
@@ -2898,6 +3015,7 @@ function restoreNavigation() {
   quadSdi.restore(route);
   frameCadence.useEdition(fact);
   frameCadence.restore(route);
+  packetRepair.restore(route);
   calendarPage=Math.max(0,Math.min(30,Number.parseInt(route.get("daypage"),10)||0));calendarPageMonth=calendarMonth;calendarPageSelection=route.has('daypage')?(fact?.date||''):'';
   filter=tracks.includes(route.get("category"))?route.get("category"):"all";
   search=(route.get("search")||"").slice(0,300).toLowerCase().trim();
@@ -2910,7 +3028,7 @@ function restoreNavigation() {
   renderList();
   setReaderTab(["fact","why","takeaway","diagram","source"].includes(route.get("section"))?route.get("section"):"fact");
   if(window.signalLab) {
-    const mode=["sync","redundancy","sdi","cadence"].includes(route.get("model")) ? route.get("model") : "sync";
+    const mode=["sync","redundancy","sdi","cadence","repair"].includes(route.get("model")) ? route.get("model") : "sync";
     const select=document.getElementById("labMode");
     if(select.value!==mode) {select.value=mode;select.dispatchEvent(new Event("change"));}
     signalLab.restoreScenario(route);
@@ -7279,6 +7397,12 @@ void main() {
       ["Change the input phase","In Controls, move Input phase and scrub the model. Later arrival shortens the illustrated waiting interval. This is not a device latency calculation."],
       ["Read the actual specification","Buffering, format and processing mode can add delay. Frame synchronization alone does not establish a fixed number of frames. The edition source contains the product-specific example."]
     ],
+    repair:[
+      ["Watch packet 42","The two paths carry identical copies. A loses 42 but sends 43 right away. The red marker shows where one packet is lost."],
+      ["Check Failover","In this MediaConnect flow, A is primary. A gap shorter than 500 ms does not trigger a switch. Scrub past the selector and look for the missing output."],
+      ["Try Merge","Set Flow mode to Merge. B’s matching copy arrives in time, so one packet leaves the selector. The two paths share a sequence number."],
+      ["Lose both copies","Set 42 missing on to Both. Neither path can fill the gap. In rehearsal compare input and output packet numbers and check the recovery window."]
+    ],
     redundancy:[
       ["Send matching packet copies","A and B carry copies of RTP packet 42 along distinct conceptual routes. They are not two halves of one picture."],
       ["Remove one route","In Controls, interrupt Path A. Its copy disappears, while the matching B copy can still reach the receiver."],
@@ -7306,7 +7430,7 @@ void main() {
   };
   let guideIndex=0,guidePart=0,guideParts=[], scene, camera, renderer, model, packetA, packetB, outputPacket, reference, labels=[];
   let timeline=null, ready=false, error="", drawn=0;
-  const modelTitles = {sync:"Frame synchronization", redundancy:"Redundant packet paths", sdi:"Quad-link SDI", cadence:"59.94p and 60p cadence"};
+  const modelTitles = {sync:"Frame synchronization", redundancy:"Redundant packet paths", repair:"RTP packet recovery", sdi:"Quad-link SDI", cadence:"59.94p and 60p cadence"};
   const modelTitle = () => modelTitles[state.mode];
   const frameStoreModel = () => state.mode === "sync" || state.mode === "cadence";
   function instrumentProgress() {
@@ -7333,7 +7457,8 @@ void main() {
     guidePart=Math.min(guidePart,guideParts.length-1);node.textContent=guideParts[guidePart];
     $("labGuideCount").textContent=(guideIndex+1)+" / 4"+(guideParts.length>1?' · '+(guidePart+1)+'/'+guideParts.length:'');
     $("labGuidePrev").disabled=guideIndex===0&&guidePart===0;$("labGuideNext").disabled=guideIndex===3&&guidePart===guideParts.length-1;
-    const f = state.mode === "sdi"
+    const f = state.mode === "repair" ? facts.find(edition => edition.illustration?.interactive === "packet-repair")
+      : state.mode === "sdi"
       ? (selected?.illustration?.interactive === "quad-sdi" ? selected : facts.find(edition => edition.id === 42))
       : facts.find(edition => state.mode === "cadence"
         ? edition.illustration?.interactive === "frame-cadence"
@@ -7356,6 +7481,10 @@ void main() {
       text = diagnostic.title;
       $("labLegend").textContent = diagnostic.timing ? "MINT: IN TOLERANCE · AMBER: LINK SPREAD EXCEEDS LIMIT"
         : "MINT: MATCH · AMBER: MISMATCH · GRAY: NO SIGNAL";
+    } else if (state.mode === "repair") {
+      const s = packetRepair.snapshot();
+      text = s.headline;
+      $("labLegend").textContent = s.output ? "WHITE: OUTPUT 42" : "RED: LOST COPY · NO OUTPUT 42";
     } else {
       text=state.t<.7?(state.failed?"A interrupted · B copy available":"Packet 42: matching A/B copies"):state.t<.96?"Packet 42: one selected output":"Packet 42: output complete";
       $("labLegend").textContent="BLUE: PATH A · AMBER: PATH B · WHITE: SELECTED COPY";
@@ -7450,7 +7579,11 @@ void main() {
       pathB=route([point(-4.5,1,0),point(-2.5,.65,2),point(2.5,.65,2),point(4.5,1,0)],amber);
       pathOut=route([point(4.5,1,0),point(5.8,1.4,0),point(6.7,1.4,0)],white);
       label("A",0,.75,-2.4,.7);label("B",0,.75,2.4,.7);
-      if(state.failed){const fault=mesh(new THREE.OctahedronGeometry(.22),0xd27373,0,.67,-2);fault.name="path-a-fault";}
+      if (state.mode === "repair") {
+        const s = packetRepair.snapshot();
+        if (!s.a) mesh(new THREE.OctahedronGeometry(.25),0xfb6254,0,.67,-2);
+        if (!s.b) mesh(new THREE.OctahedronGeometry(.25),0xfb6254,0,.67,2);
+      } else if(state.failed){const fault=mesh(new THREE.OctahedronGeometry(.22),0xd27373,0,.67,-2);fault.name="path-a-fault";}
       reference=null;
     }
     packetA=tile(blue);packetB=tile(amber);outputPacket=tile(white);
@@ -7501,11 +7634,20 @@ void main() {
       pathOut.line.material.color.setHex(diagnostic.eligible ? 0x91ebc4 : sdiColors.missing);
       outputPacket.position.copy(pathOut.curve.getPoint((t*1.5)%1));
     }else{
-      packetA.visible=t<.72&&!(state.failed&&t>=.3);packetB.visible=t<.72;outputPacket.visible=t>=.72;
+      const repair = state.mode === "repair" ? packetRepair.snapshot() : null;
+      const lostA = repair ? !repair.a : state.failed;
+      const lostB = repair && !repair.b;
+      packetA.visible = t < .72 && !(lostA && t >= (repair ? .36 : .3));
+      packetB.visible = t < .72 && !(lostB && t >= .36);
+      outputPacket.visible = t >= .72 && (!repair || repair.output);
+      if (repair) {
+        pathB.line.material.color.setHex(lostB ? 0x7c6060 : 0xc5a16b);
+        pathOut.line.material.color.setHex(repair.output ? 0xdde7f1 : 0x7c6060);
+      }
       packetA.position.copy(pathA.curve.getPoint(Math.min(1,t/.72)));
       packetB.position.copy(pathB.curve.getPoint(Math.min(1,t/.72)));
       outputPacket.position.copy(pathOut.curve.getPoint(Math.max(0,Math.min(1,(t-.72)/.24))));
-      pathA.line.material.color.setHex(state.failed?0x7c6060:0x6c9ac6);
+      pathA.line.material.color.setHex(lostA?0x7c6060:0x6c9ac6);
     }
     labels.forEach(sprite=>{const pixels=(state.mode==="sdi" || state.mode==="cadence") ? Math.min(28,Math.max(10,h*.1)) : stage.clientWidth<500?24:28;const worldHeight=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.distanceTo(sprite.position)*pixels/h;sprite.scale.set(worldHeight*sprite.userData.aspect,worldHeight,1);});
     renderer.render(scene,camera);drawn++;
@@ -7541,7 +7683,7 @@ void main() {
   $("labSdiControls").onclick = () => {
     setPage("controls");
     queueNavigation();
-    const monitor = state.mode === "cadence" ? "labCadenceMonitor" : "labSdiMonitor";
+    const monitor = state.mode === "repair" ? "labRepairMonitor" : state.mode === "cadence" ? "labCadenceMonitor" : "labSdiMonitor";
     $(monitor).querySelector("select").focus({preventScroll:true});
   };
   $("labPlay").onclick=play;
@@ -7552,16 +7694,18 @@ void main() {
     panel.dataset.mode = state.mode;
     const sdi = state.mode === "sdi";
     const cadence = state.mode === "cadence";
-    state.t = instrumentProgress() ?? 0;
+    const repair = state.mode === "repair";
+    state.t = instrumentProgress() ?? (repair ? .87 : 0);
     timeline?.progress(state.t,true);
     guideIndex=0;guidePart=0;
     $("labPhaseControl").hidden=state.mode!=="sync";
     $("labFailureControl").hidden=state.mode!=="redundancy";
-    $("labSignalModel").hidden = $("labControlCondition").parentElement.hidden = sdi || cadence;
+    $("labSignalModel").hidden = $("labControlCondition").parentElement.hidden = sdi || cadence || repair;
+    $("labRepairMonitor").hidden = !repair;
     $("labSdiMonitor").hidden = !sdi;
     $("labCadenceMonitor").hidden = !cadence;
-    $("labSdiControls").hidden = !(sdi || cadence);
-    $("labSdiControls").textContent = cadence ? "Adjust rates" : "Adjust inputs";
+    $("labSdiControls").hidden = !(sdi || cadence || repair);
+    $("labSdiControls").textContent = repair ? "Set loss" : cadence ? "Adjust rates" : "Adjust inputs";
     $("labProgress").step = cadence ? "125" : "1";
     $("labProgress").setAttribute("aria-label",cadence ? "Scrub output frame slot"
       : sdi ? "Scrub SDI elapsed time" : "Scrub illustrated sequence");
@@ -7603,7 +7747,7 @@ void main() {
     state.phase=number("phase",.45,0,1);state.failed=route.get("failed")==="true";
     state.angle=number("angle",.65,-100000,100000);state.elevation=number("elevation",.58,.12,1.25);state.radius=number("radius",15,10,23);
     guideIndex=Math.floor(number("guide",0,0,3));
-    const progress=instrumentProgress() ?? number("progress",0,0,1);
+    const progress=instrumentProgress() ?? number("progress",state.mode === "repair" ? .87 : 0,0,1);
     if(timeline)timeline.progress(progress);state.t=progress;
     $("labPhase").value=String(state.phase*100);$("labPhaseValue").textContent=Math.round(state.phase*100)+"%";$("labZoom").value=String(state.radius);
     $("labFailure").setAttribute("aria-pressed",String(state.failed));$("labFailure").textContent=state.failed?"Restore Path A":"Interrupt Path A";
@@ -7625,10 +7769,19 @@ void main() {
     timeline?.progress(state.t,true);
     render();
   }
+  function updateRepair() {
+    if (state.mode !== "repair") return;
+    stop();
+    state.t = .87;
+    timeline?.progress(state.t,true);
+    build();
+    readout();
+  }
+  packetRepair.mount($("labRepairMonitor"),"Read Edition 053",()=>openModelEdition("packet-repair"));
   quadSdi.mount($("labSdiMonitor"),"Read Edition 042",()=>openModelEdition("quad-sdi"));
   frameCadence.mount($("labCadenceMonitor"),"Read Edition 043",()=>openModelEdition("frame-cadence"));
   $("labSdiMonitor").querySelector(".sdiOpen").hidden = !facts.some(edition => edition.illustration?.interactive === "quad-sdi");
-  window.signalLab={state,stop,render,setPage,restoreScenario,updateSdi,updateCadence,snapshot:()=>({ready,error,drawn,playing:!!timeline&&!timeline.paused(),mode:state.mode,progress:state.t,phase:state.phase,failed:state.failed,angle:state.angle,elevation:state.elevation,radius:state.radius,guide:guideIndex,guidePart,packets:renderer?{a:packetA.visible,b:packetB.visible,output:outputPacket.visible}:null})};
+  window.signalLab={state,stop,render,setPage,restoreScenario,updateSdi,updateCadence,updateRepair,snapshot:()=>({ready,error,drawn,playing:!!timeline&&!timeline.paused(),mode:state.mode,progress:state.t,phase:state.phase,failed:state.failed,angle:state.angle,elevation:state.elevation,radius:state.radius,guide:guideIndex,guidePart,packets:renderer?{a:packetA.visible,b:packetB.visible,output:outputPacket.visible}:null})};
   init();window.initializeNavigation();
   new ResizeObserver(()=>{if(panel.dataset.page==='guide')updateGuide();}).observe(document.querySelector('.labBody'));
   document.querySelectorAll("[data-lab-page]").forEach(button=>button.addEventListener("click",queueNavigation));
