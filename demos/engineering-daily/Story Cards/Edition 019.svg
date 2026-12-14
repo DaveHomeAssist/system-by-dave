@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="title desc">
-<title id="title">SDI reclocking rate coverage</title><desc id="desc">Conceptual AJA 3GDA paths: 1.485 Gbps is reclocked; other rates within its passband bypass reclocking. This is not a physical wiring diagram.</desc>
+<title id="title">SDI reclocking rate coverage</title><desc id="desc">Conceptual AJA 3GDA paths: 270 Mb/s, 1.485 Gb/s and 2.97 Gb/s are reclocked; other rates within its passband bypass reclocking. This is not a physical wiring diagram.</desc>
 <style>:root {
   --ground:#111111; --surface:#191919; --surface-raised:#242424; --raised:#303030;
   --line:#3c3c3c; --ink:#eeeeee; --muted:#b6b6b6; --faint:#a0a0a0;
@@ -30,12 +30,12 @@
 <rect width="1080" height="1920" fill="var(--surface)"/>
 <text x="108" y="148" font-size="28" class="eyebrow">VIDEO ENGINEERING DAILY · 019</text>
 <text x="108" y="228" font-size="54" class="story-title">SDI reclocking rate coverage</text>
-<g class="illustration" transform="translate(216 342) scale(2.7)"><rect width="240" height="400" rx="6" class="canvas"/><text x="12" y="26" class="diagram-index">19</text><text x="48" y="26" class="diagram-heading">RECLOCK / BYPASS</text><path d="M12 40H228" class="rule"/><rect x="12" y="54" width="216" height="144" rx="6" class="panel"/><text x="24" y="78" class="blue-label">1.485 Gbps input</text><path d="M24 100H82m-6-5l6 5l-6 5" class="wire"/><rect x="84" y="88" width="128" height="36" rx="4" class="node"/><text x="148" y="112" text-anchor="middle">Reclocker</text><path d="M148 124V150H30m6-5l-6 5l6 5" class="wire"/><text x="24" y="178" class="good-label">Reclocked output</text><rect x="12" y="214" width="216" height="144" rx="6" class="panel"/><text x="24" y="238" class="note">Other input rate*</text><rect x="84" y="248" width="128" height="36" rx="4" class="limit"/><text x="148" y="272" text-anchor="middle" class="note">Reclocker</text><path d="M24 260H62V306H210m-6-5l6 5l-6 5" class="reference"/><text x="24" y="338" class="note">Not reclocked</text><text x="12" y="382" class="note">*Within passband</text></g>
+<g class="illustration" transform="translate(216 342) scale(2.7)"><rect width="240" height="400" rx="6" class="canvas"/><text x="12" y="26" class="diagram-index">19</text><text x="48" y="26" class="diagram-heading">RECLOCK / BYPASS</text><path d="M12 40H228" class="rule"/><rect x="12" y="54" width="216" height="144" rx="6" class="panel"/><text x="24" y="78" class="blue-label" transform="translate(24 78) scale(.9375) translate(-24 -78)">270 Mb/s, 1.485 or 2.97 Gb/s</text><path d="M24 100H82m-6-5l6 5l-6 5" class="wire"/><rect x="84" y="88" width="128" height="36" rx="4" class="node"/><text x="148" y="112" text-anchor="middle">Reclocker</text><path d="M148 124V150H30m6-5l-6 5l6 5" class="wire"/><text x="24" y="178" class="good-label">Reclocked output</text><rect x="12" y="214" width="216" height="144" rx="6" class="panel"/><text x="24" y="238" class="note">Other input rate*</text><rect x="84" y="248" width="128" height="36" rx="4" class="limit"/><text x="148" y="272" text-anchor="middle" class="note">Reclocker</text><path d="M24 260H62V306H210m-6-5l6 5l-6 5" class="reference"/><text x="24" y="338" class="note">Not reclocked</text><text x="12" y="382" class="note">*Within passband</text></g>
 <path d="M108 1460H972" stroke="var(--line)"/>
-<text x="108" y="1506" font-size="40" class="story-caption">Conceptual AJA 3GDA paths: 1.485</text>
-<text x="108" y="1558" font-size="40" class="story-caption">Gbps is reclocked; other rates</text>
-<text x="108" y="1610" font-size="40" class="story-caption">within its passband bypass</text>
-<text x="108" y="1662" font-size="40" class="story-caption">reclocking. This is not a physical</text>
-<text x="108" y="1714" font-size="40" class="story-caption">wiring diagram.</text>
+<text x="108" y="1506" font-size="40" class="story-caption">Conceptual AJA 3GDA paths: 270 Mb/s,</text>
+<text x="108" y="1558" font-size="40" class="story-caption">1.485 Gb/s and 2.97 Gb/s are</text>
+<text x="108" y="1610" font-size="40" class="story-caption">reclocked; other rates within its</text>
+<text x="108" y="1662" font-size="40" class="story-caption">passband bypass reclocking. This is</text>
+<text x="108" y="1714" font-size="40" class="story-caption">not a physical wiring diagram.</text>
 <a href="https://www.aja.com/products/3gda"><text x="108" y="1808" font-size="28" class="story-source">AJA 3GDA technical specifications, Reclocking</text></a>
 </svg>

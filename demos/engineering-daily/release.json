@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceSha256": "067876348d42822e3adf3a9d1cd87eb35dcc6c0a59c2801f442ffbd204ade62a",
-  "publicSha256": "950b430e1af1b0e8c8b8ff32dc171d4f3127d749809a4d8d14de3d67476af3dc",
+  "sourceSha256": "ff91a735a7812827a289bea511386a17a378e912255da119258058bc8e7dcb7f",
+  "publicSha256": "704037e870c90c6432fb2b0ec4cb251698a54aaa334f5994a6712808087c2f8d",
   "editions": 53,
   "files": [
     {
@@ -65,14 +65,14 @@
       "id": 49,
       "date": "2026-12-10",
       "title": "Clean mix, clipped recording",
-      "sha256": "7a36215447c3a7e20f2c35ab93e8194546a6c5726bb4e5b8318530a12e7d019c"
+      "sha256": "6dd1c9dbd88e2355bf7e936ce27aee402a29ec9f5ea9ac8cf44584f6759e0225"
     },
     {
       "name": "Edition 049.png",
       "id": 49,
       "date": "2026-12-10",
       "title": "Clean mix, clipped recording",
-      "sha256": "eee883ad7a5a8b73f0957467a009318021eab46071c538e5537c8006bbe06c19"
+      "sha256": "4af86a955c7c98144c305daa4eca6983d4408ee956a74852d21fd1dd3571c935"
     },
     {
       "name": "Edition 048.svg",
@@ -107,28 +107,28 @@
       "id": 46,
       "date": "2026-12-07",
       "title": "A 16-slot fixture fits at 497",
-      "sha256": "1ffa2b1542d9d0505da6ad1c97153685361f64a9140a387c997713e58332e00e"
+      "sha256": "f70500ead22a699697ffe4a877fd6f1a14e3e98fb6ef2b0961483c2fc2043bd0"
     },
     {
       "name": "Edition 046.png",
       "id": 46,
       "date": "2026-12-07",
       "title": "A 16-slot fixture fits at 497",
-      "sha256": "4f513558f772554e6e6e7bd9a60b18c0592b049cd382edffd802d3ff6fa8415d"
+      "sha256": "f71a410b124f41ca116f9f4c27227f522ae263f0a5fbbdaeb9fb04e6f342f110"
     },
     {
       "name": "Edition 045.svg",
       "id": 45,
       "date": "2026-12-06",
       "title": "Quad Link timing is a spread",
-      "sha256": "1e158e676e5ac570c93b4d206dc62b071e47566b0101fad197216e1f76279d28"
+      "sha256": "23f4846ebfe682d0f5b6f6c3e2edcfbdd6b742550c34cf25f0660111aa95a7eb"
     },
     {
       "name": "Edition 045.png",
       "id": 45,
       "date": "2026-12-06",
       "title": "Quad Link timing is a spread",
-      "sha256": "0d973e183ebe6ca3b03d5197f7d7016ddc6954d4ea0b73f2d84beca5c3497f20"
+      "sha256": "aea1089c2ed883b0b13a08a7c22d1dc9b7864c792b06e91554c4ffba9dbd4a63"
     },
     {
       "name": "Edition 044.svg",
@@ -485,14 +485,14 @@
       "id": 19,
       "date": "2026-10-26",
       "title": "SDI reclocking rate coverage",
-      "sha256": "3d0605e43d7227622984cc04466a5e610c40feba323ac375fa26508a5aa2196e"
+      "sha256": "520fe90026706774bd626412f9fec97c48490641ad84e70af78c33dfadb416ec"
     },
     {
       "name": "Edition 019.png",
       "id": 19,
       "date": "2026-10-26",
       "title": "SDI reclocking rate coverage",
-      "sha256": "8824420cdd7ad8dea6e9af723988f9a9c07cd2785fe2a7745e668259f3ff348f"
+      "sha256": "fe747aad163cf4ceef046dfcecd5f96e791cbdbaa9e11323d14ee58725831d30"
     },
     {
       "name": "Edition 018.svg",
@@ -597,14 +597,14 @@
       "id": 11,
       "date": "2026-10-18",
       "title": "12G-SDI interface and image mapping",
-      "sha256": "fa2cb9ae6b59a6e3113324719f8a7b71e8789e242d38db2c9b00f3f9453698cc"
+      "sha256": "ec7e717667d2ef8399c436ced5faf65119a6752f2fa1f81c58c291596529d253"
     },
     {
       "name": "Edition 011.png",
       "id": 11,
       "date": "2026-10-18",
       "title": "12G-SDI interface and image mapping",
-      "sha256": "2f4998f3db1af6dbb0b6c41ad7b3cbe61f8628c54faecf647d40dba102a3a0d5"
+      "sha256": "cbe1d97fbe9673ea9c5427891171303f9bf107dcf4a9e6fd56300b9825a0856b"
     },
     {
       "name": "Edition 010.svg",
