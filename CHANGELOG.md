@@ -1,5 +1,9 @@
 # Changelog
 
+## December 14, 2026. Umami analytics restored on the AV by Dave demos
+
+The AV by Dave demos (systembydave.com/demos/, frame-sync.html and fault-finding.html) allow `https://cloud.umami.is` again in their content security policy, in both `script-src` and `connect-src`, as they did before October 30, 2026. `connect-src` also allows `https://gateway.umami.is`, because the current Umami Cloud script sends visit data there. The privacy policy's "Cookies and Analytics" section now says the site uses Umami, a web analytics service hosted by Umami Cloud at cloud.umami.is, for site visit stats, and no longer says the site does not send link click counts to an analytics service. The Umami website ID in `demos/config.js` stays empty because no systembydave.com website ID was ever committed, so the demos load the Umami script only once an ID is added.
+
 ## December 14, 2026. AV by Dave Field Notes
 
 Retired the first 53 editions and their 106 direct card downloads from both sites and AV search. Field Notes opens with a concert title at two color sampling settings. Change the output, ink, stroke width or position and compare the letters against a white control. The calendar and standalone Signal Lab stay available. Both publishing paths check that the card folder exactly matches the new collection.
