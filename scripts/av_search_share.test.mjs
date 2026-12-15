@@ -15,8 +15,11 @@ test('site search reaches public guides, equipment and Daily, with categories an
   assert.equal(await results.getByRole('link',{name:/Barco UDM-4K22/}).getAttribute('href'),'/equipment-lab/?equipment=P01');
   await query.fill('EDID');
   await page.getByLabel('Show',{exact:true}).selectOption('Daily');
-  const first=results.getByRole('link',{name:/EDID changes/i});
-  assert.match(await first.getAttribute('href'),/^\/blog\/#view=reader&edition=8&/);
+  assert.equal(await results.getByRole('link',{name:/EDID changes/i}).count(),0);
+  await query.fill('red type');
+  const first=results.getByRole('link',{name:/Why does red type bleed/i});
+  assert.match(await first.getAttribute('href'),/^\/blog\/#view=reader&edition=54&/);
+  await query.fill('EDID');
   await page.getByLabel('Show',{exact:true}).selectOption('Guide');
   assert.ok(await results.getByRole('link').count()>0);
   await query.fill('private fixture that has no match');

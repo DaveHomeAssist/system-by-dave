@@ -66,3 +66,22 @@ test('the exporter rejects yesterday’s archive before touching the release dir
   assert.equal(fs.readFileSync(path.join(release,'index.html'),'utf8'),index);
   assert.equal(fs.readFileSync(path.join(release,'release.json'),'utf8'),receipt);
 });
+
+test('Field Notes cannot reintroduce retired IDs, dates or orphaned assets',t=>{
+  const {verifyFieldNotes,verifyFieldRelease}=require('./engineering_daily_history.cjs');
+  const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+  const dir=path.resolve(__dirname,'../demos/engineering-daily');
+  const rows=JSON.parse(fs.readFileSync(path.join(dir,'index.html'),'utf8').split('<script id="archive-data" type="application/json">')[1].split('</script>')[0]);
+  verifyFieldRelease(dir);
+  const last=rows.at(-1);
+  assert.equal(last.id,54);
+  assert.throws(()=>verifyFieldNotes([...rows,{...last,id:20}]),/Retired/);
+  assert.throws(()=>verifyFieldNotes([{...last,current:true,date:'2026-10-27'}]),/chronology/);
+  assert.throws(()=>verifyFieldNotes([{...last,current:false}]),/current/);
+  assert.throws(()=>verifyFieldNotes([{...last,current:true,title:''}]),/Incomplete/);
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'notes-release-'));
+  t.after(()=>fs.rmSync(temp,{recursive:true,force:true}));
+  fs.cpSync(dir,temp,{recursive:true});
+  fs.writeFileSync(path.join(temp,'Story Cards','Edition 020.png'),'orphan');
+  assert.throws(()=>verifyFieldRelease(temp),/Unlisted/);
+});

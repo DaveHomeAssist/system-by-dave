@@ -1,5 +1,9 @@
 # Changelog
 
+## December 14, 2026. AV by Dave Field Notes
+
+Retired the first 53 editions and their 106 direct card downloads from both sites and AV search. Field Notes opens with a concert title at two color sampling settings. Change the output, ink, stroke width or position and compare the letters against a white control. The calendar and standalone Signal Lab stay available. Both publishing paths check that the card folder exactly matches the new collection.
+
 ## December 11, 2026. Field Kit, Console Guide, AV Search and Show Timer fit the screen
 
 The remaining AV by Dave pages that scrolled now fit one screen at desktop, phone, landscape phone and 32:9 ultrawide. The eight Field Kit pages, the three Console Guide pages and AV Search open as tabbed readers, one subject per tab, with a light/dark button in the header; the dark palette now has its own link colour so links pass contrast. Calculators keep inputs and results on one screen, and the console table, desk specs, protocol matrix and search results scroll inside their own region. Show Timer keeps the transport on top and moves setup, adjustments and shortcuts into tabs. On a landscape phone the homepage console section drops its intro line so it fits.
