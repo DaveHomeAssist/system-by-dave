@@ -136,6 +136,7 @@ containment before release. No new dependencies, hardware control or redesign.
 
 - `https://avbydave.com/av/` opens one console. The Rail lists Search, Workspace, Featured, Departments, Show tools, Reference and Learn, then All apps and Customize. Use the [section controls](av-rail-sections.md) to fold individual groups or Customize to collapse or expand them all. Saved `sbd.rail.v1` pins stay compatible. Selecting a department
   recalls its views in the same workspace and never renders a second console.
+- The default Rail, All apps and panel chooser list Show Control, Audio, Video, Lighting, Power, Network & Cable, Show Ops, Front Office and The Shop in that order. Saved Rail pins take precedence on the Rail. Video retains the console ID `av-video` and pack ID `video`.
 - The panel chooser opens with a Featured row and department tiles that show panel counts. Show tools is the specialist group. Gear 3D models sit in Equipment Lab; Ion 3D and the second SmartFade stay registered for saved layouts and stay off the public list. Since October 29 it works in two steps: pick a
   department or Show tools, then pick a panel from that
   group's list, which replaces the tiles (see the October 29 section below). Search also reaches guide pages.
@@ -335,7 +336,7 @@ Clients of its five).
 - Picking a tile replaces the tiles with **Back**, the group name, every panel
   in that group and the placement preview. Back or Escape returns to the tiles.
 - The chooser may use the height below where it opened, and only the panel
-  list scrolls, so every panel of the longest group (AV Video, ten) stays
+  list scrolls, so every panel of the longest group (Video, ten) stays
   reachable without the chooser or the page scrolling.
 - The engine is shared, so the retained family hosts (`npm run
   test:av-retained-browser`) get the same two steps over their Common,
@@ -387,7 +388,7 @@ Dave asked for three things after using the console on a show plan.
   the map read as a button that did nothing. Back (an arrow), the name, search
   and Close now share one bar. The map is gone; the dashed outline on the
   workspace already shows where the panel lands. Choices sit in two columns,
-  and the chooser rises from where it opened until they fit: all ten AV Video
+  and the chooser rises from where it opened until they fit: all ten Video
   panels show at 1024 by 580.
 
 Panel types, views, layouts and saved documents are unchanged.

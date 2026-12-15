@@ -24,7 +24,7 @@
      tool writes (used by saved-data scan + show-package export/import). */
   var TOOLS=[
     {id:'equipment-lab',name:'Equipment Lab',href:'equipment-lab/',dept:'Reference',phases:['prep','loadin'],tag:'Application',desc:'Shared equipment library, native model inspection, practice and source references.',storageKeys:[]},
-    {id:'av-video',name:'AV Video',href:'av-video/',dept:'Video',phases:['advance','prep','loadin','show'],tag:'Application',desc:'Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules.',storageKeys:[{key:'sbd.avVideo.v1',label:'AV Video plan'},{key:'sbd.avVideo.draft.v1',label:'AV Video unsaved draft'},{key:'sbd.avVideo.layout.v1',label:'AV Video panel layout'}]},
+    {id:'av-video',name:'Video',href:'av-video/',dept:'Video',phases:['advance','prep','loadin','show'],tag:'Application',desc:'Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules.',storageKeys:[{key:'sbd.avVideo.v1',label:'Video plan'},{key:'sbd.avVideo.draft.v1',label:'Video unsaved draft'},{key:'sbd.avVideo.layout.v1',label:'Video panel layout'}]},
     {id:'av-audio',name:'Audio',href:'av-audio/',dept:'Audio',phases:['advance','prep','loadin','show'],tag:'Application',desc:'Inputs, patch, line checks and speaker zones in one saved Audio plan.',storageKeys:[{key:'sbd.avAudio.v1',label:'Audio plan'}]},
     {id:'show-control',name:'Show Control',href:'show-control/',dept:'Show Flow',phases:['prep','show'],tag:'Application',desc:'Configurable calling, rundown, notes and log panels; CueForge remains the executable show-control product.',storageKeys:[{key:'sbd.showControl.v1',label:'Show Control run'},{key:'sbd.showControl.draft.v1',label:'Show Control recovery draft'},{key:'sbd.showControl.layout.v1',label:'Show Control device layout'}]},
     {id:'show-ops',name:'Show Ops',href:'show-ops/',dept:'Rooms',phases:['advance','prep','loadin','show','closeout'],tag:'Application',desc:'Room readiness, crew calls, tasks and show handoff in one saved workspace.',storageKeys:[{key:'sbd.showOps.document.v1',label:'Show Ops document'},{key:'sbd.showOps.draft.v1',label:'Show Ops unsaved draft'},{key:'sbd.showOps.layout.v1',label:'Show Ops device layout'}]},
@@ -397,31 +397,20 @@
      means that the published primary application can be opened from the Rail;
      it does not imply physical-device or operator acceptance. */
   var CONSOLES=[
-    {id:'av-video',prototypeId:'video',label:'AV Video',availability:'available',toolId:'av-video',panelGroup:'Common',draftKey:'sbd.avVideo.draft.v1',layoutKey:'sbd.avVideo.layout.v1',icon:['m16 9 5-3v12l-5-3z','M3 6h13v12H3z']},
-    {id:'audio',prototypeId:'audio',label:'Audio',availability:'available',toolId:'av-audio',panelGroup:'Common',icon:['M4 10v4','M8 6v12','M12 3v18','M16 7v10','M20 10v4']},
     {id:'show-control',prototypeId:'showcontrol',label:'Show Control',availability:'available',toolId:'show-control',panelGroup:'Common',icon:['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','M10 8.5v7l5.5-3.5z']},
+    {id:'audio',prototypeId:'audio',label:'Audio',availability:'available',toolId:'av-audio',panelGroup:'Common',icon:['M4 10v4','M8 6v12','M12 3v18','M16 7v10','M20 10v4']},
+    {id:'av-video',prototypeId:'video',label:'Video',availability:'available',toolId:'av-video',panelGroup:'Common',draftKey:'sbd.avVideo.draft.v1',layoutKey:'sbd.avVideo.layout.v1',icon:['m16 9 5-3v12l-5-3z','M3 6h13v12H3z']},
+    {id:'lighting',prototypeId:'lighting',label:'Lighting',availability:'available',toolId:'av-lighting',panelGroup:'Utilities',draftKey:'sbd.avLighting.draft.v1',layoutKey:'sbd.avLighting.layout.v1',icon:['M9 18h6','M10 21h4','M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z']},
+    {id:'infrastructure',prototypeId:'infra',label:'Power, Network & Cable',availability:'available',toolId:'infrastructure',panelGroup:'Planning',draftKey:'sbd.infrastructure.draft.v1',layoutKey:'sbd.infrastructure.layout.v1',icon:['M13 2 4 14h7l-1 8 9-12h-7z']},
     {id:'show-ops',prototypeId:'showops',label:'Show Ops',availability:'available',toolId:'show-ops',panelGroup:'Common',draftKey:'sbd.showOps.draft.v1',layoutKey:'sbd.showOps.layout.v1',icon:['M3 5h18v16H3z','M3 10h18','M8 3v4','M16 3v4','M7 14h5','M10 17h7']},
     {id:'front-office',prototypeId:'office',label:'Front Office',availability:'available',toolId:'front-office',panelGroup:'Planning',draftKey:'sbd.frontOffice.draft.v1',layoutKey:'sbd.frontOffice.layout.v1',icon:['M5 4h14v17H5z','M9 4V2h6v2','m9 13 2 2 4-4']},
     {id:'shop',prototypeId:'shop',label:'The Shop',availability:'available',toolId:'the-shop',panelGroup:'Planning',draftKey:'sbd.shop.draft.v1',layoutKey:'sbd.shop.layout.v1',icon:['M4 4h16v13H4z','M4 9h16','M10 12h4','M8 18.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z','M16 18.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z']},
-    {id:'infrastructure',prototypeId:'infra',label:'Power, Network & Cable',availability:'available',toolId:'infrastructure',panelGroup:'Planning',draftKey:'sbd.infrastructure.draft.v1',layoutKey:'sbd.infrastructure.layout.v1',icon:['M13 2 4 14h7l-1 8 9-12h-7z']},
-    {id:'lighting',prototypeId:'lighting',label:'Lighting',availability:'available',toolId:'av-lighting',panelGroup:'Utilities',draftKey:'sbd.avLighting.draft.v1',layoutKey:'sbd.avLighting.layout.v1',icon:['M9 18h6','M10 21h4','M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z']},
     {id:'equipment-lab',prototypeId:'equipmentlab',label:'Equipment Lab',availability:'available',toolId:'equipment-lab',panelGroup:'Utilities',icon:['M3 7l9-5 9 5v10l-9 5-9-5z','M3 7l9 5 9-5','M12 12v10']},
     {id:'av-calculator',prototypeId:'calc',label:'AV Calculator',availability:'available',toolId:'av-calculator',panelGroup:'Utilities',icon:['M5 3h14v18H5z','M8 7h8v3H8z','M8 14h2','M11 14h2','M14 14h2','M8 17.5h2','M11 17.5h2','M14 17.5h2']}
   ];
 
   var RAIL={
-    defaultPinned:[
-      'console:av-video',
-      'console:audio',
-      'console:show-control',
-      'console:show-ops',
-      'console:front-office',
-      'console:shop',
-      'console:infrastructure',
-      'console:lighting',
-      'console:equipment-lab',
-      'console:av-calculator'
-    ]
+    defaultPinned:CONSOLES.map(function(item){return 'console:'+item.id;})
   };
 
   /* External product identities never enter the tool inventory. A handoff has
@@ -494,7 +483,7 @@
   var FEATURED=[
     {kind:'tool',id:'throwline',blurb:'Projector throw & 3D room'},
     {kind:'tool',id:'led-wall-calculator',blurb:'Cabinets, raster, ports, power'},
-    {kind:'panel',type:'video:flow',label:'Signal Flow',blurb:'AV Video · routes & export',icon:'flow'},
+    {kind:'panel',type:'video:flow',label:'Signal Flow',blurb:'Video · routes & export',icon:'flow'},
     {kind:'guide',id:'console-spec',blurb:'~50 lighting desks, free'},
     {kind:'console',id:'av-calculator',blurb:'Delay, storage, power, SPL'}
   ];
@@ -503,7 +492,7 @@
   /* Fixed menu sections. Department ids are console ids. Saved rail pins stay
      in sbd.rail.v1 and are not rewritten by this list. */
   var MENU={
-    departments:['av-video','audio','lighting','show-control','show-ops','infrastructure','shop','front-office'],
+    departments:CONSOLES.filter(function(item){return item.id!=='equipment-lab'&&item.id!=='av-calculator';}).map(function(item){return item.id;}),
     /* Plain ids are tools; a namespaced ref (external:...) is an own-app handoff. */
     showTools:['teleprompter','show-timer','cue-sheet','pixelforge','stageplotter','external:rehearsal-capture'],
     reference:[
@@ -558,7 +547,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261215-rail-sections',
+    version:'v20261215-department-order',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,

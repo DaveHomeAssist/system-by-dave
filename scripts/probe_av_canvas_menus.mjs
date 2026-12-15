@@ -116,9 +116,9 @@ try {
  // A short screen: the chooser rises from where it opened so the largest group still shows every option.
  await page.setViewportSize({width:1024,height:580});
  await options.click(); await page.getByRole('menuitem',{name:'Change panel…',exact:true}).click();
- await chooser.getByRole('button',{name:'AV Video',exact:true}).click();
+ await chooser.getByRole('button',{name:'Video',exact:true}).click();
  assert.equal(await chooser.locator('.console-choices button').count(),10);
- assert.ok(await chooser.locator('.console-choices button').evaluateAll(inView),'all ten AV Video panels are in view at 1024 by 580');
+ assert.ok(await chooser.locator('.console-choices button').evaluateAll(inView),'all ten Video panels are in view at 1024 by 580');
  assert.ok(await chooser.evaluate(dialog=>{const box=dialog.getBoundingClientRect();return box.top>=0&&box.bottom<=innerHeight&&box.right<=innerWidth;}),'the chooser stays inside the screen');
  await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
  assert.equal(await page.locator('dialog[open]').count(),0);

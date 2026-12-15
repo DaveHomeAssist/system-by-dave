@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
 export const FAMILIES = {
-  video: { route: 'av-video', label: 'AV Video', key: 'sbd.avVideo.v1', document: 'Project', field: 'Plan name' },
+  video: { route: 'av-video', label: 'Video', key: 'sbd.avVideo.v1', document: 'Project', field: 'Plan name' },
   audio: { route: 'av-audio', label: 'Audio', key: 'sbd.avAudio.v1', document: 'Project', field: 'Plan title' },
   'show-control': { route: 'show-control', label: 'Show Control', key: 'sbd.showControl.v1', document: 'Project', field: 'Run title' },
   'show-ops': { route: 'show-ops', label: 'Show Ops', key: 'sbd.showOps.document.v1', document: 'Project', field: 'Show name' },
