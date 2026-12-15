@@ -12,6 +12,14 @@ Each Rail and All apps heading now opens and closes its own group. Matching grou
 
 Added avbydave.com/stickers/: twelve AV by Dave die-cut stickers in the layout of erosynmusic.com/stickers/, each with its name, print size and PNG and SVG downloads, plus a zip of the whole pack. The four QR stickers open avbydave.com. The page is indexable and listed in the avbydave.com sitemap, and a quiet Stickers link sits beside Search AV by Dave on the home page's Tools section. systembydave.com/stickers/ redirects to avbydave.com/stickers/.
 
+## December 14, 2026. Umami analytics on every systembydave.com page
+
+Dave asked for Umami on every systembydave.com page, not only the demos. When the site is staged for GitHub Pages, `scripts/stamp_umami.mjs` now adds the shared loader `/js/sbd-umami.js` to all 65 public systembydave.com pages and allows `https://cloud.umami.is` in their `script-src` and `https://cloud.umami.is` and `https://gateway.umami.is` in their `connect-src`. Pages staged for avbydave.com, housevideo.app and the other domain mirrors, redirect stubs, and the noindex Projctl console are not changed. The Umami website ID is set in one place, `js/sbd-umami.js`; it stays empty until Dave supplies the systembydave.com ID, and while it is empty no Umami script is added. The demos use the same loader instead of loading Umami from `demos/config.js`. The privacy policy now says Umami is used across systembydave.com for site visit stats.
+
+## December 14, 2026. Umami analytics restored on the AV by Dave demos
+
+The AV by Dave demos (systembydave.com/demos/, frame-sync.html and fault-finding.html) allow `https://cloud.umami.is` again in their content security policy, in both `script-src` and `connect-src`, as they did before October 30, 2026. `connect-src` also allows `https://gateway.umami.is`, because the current Umami Cloud script sends visit data there. The privacy policy's "Cookies and Analytics" section now says the site uses Umami, a web analytics service hosted by Umami Cloud at cloud.umami.is, for site visit stats, and no longer says the site does not send link click counts to an analytics service. The Umami website ID in `demos/config.js` stays empty because no systembydave.com website ID was ever committed, so the demos load the Umami script only once an ID is added.
+
 ## December 14, 2026. AV by Dave Field Notes
 
 Retired the first 53 editions and their 106 direct card downloads from both sites and AV search. Field Notes opens with a concert title at two color sampling settings. Change the output, ink, stroke width or position and compare the letters against a white control. The calendar and standalone Signal Lab stay available. Both publishing paths check that the card folder exactly matches the new collection.

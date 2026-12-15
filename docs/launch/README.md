@@ -32,7 +32,7 @@ home. Since 2026-11-01 `frame-sync/` is only a short-link redirect to that demo
 | Where | Key | Today |
 |---|---|---|
 | `demos/config.js` | `emailSubscribeUrl` | `[DAVE: beehiiv subscribe URL]` placeholder: no signup link yet. Set → UTM-tagged button to beehiiv's hosted page (`email.md`) |
-| `demos/config.js` | `umamiWebsiteId`, `emailFormAction`, `checklistUrl` | No analytics (demo CSP currently has no `cloud.umami.is`), no email form; `checklistUrl` is the absolute, UTM-tagged Field Kit link on avbydave.com (see `demos/README.md`) |
+| `demos/config.js` | `umamiWebsiteId`, `emailFormAction`, `checklistUrl` | Umami website ID not set yet (demo CSP allows `cloud.umami.is`), no email form; `checklistUrl` is the absolute, UTM-tagged Field Kit link on avbydave.com (see `demos/README.md`) |
 | `js/sbd-launch-config.js` | `analytics.provider` | `null`: **OFF by decision (2026-10-18)**, no-op dispatcher (`analytics.md`) |
 | `js/sbd-launch-config.js` | `fieldKit.checkoutOpen` | `true`: the one line that opens checkout. The committed page shows that Buy link for no-JS visits. `false` puts "Checkout opens soon" back, does not leave the Buy button pointed at the Payment Link, and leaves the published page noindex |
 | `js/sbd-launch-config.js` | `fieldKit.checkout` | `provider: 'stripe'`, `url: 'https://buy.stripe.com/cNifZg4N98oy776fKgdEs00'`: while `checkoutOpen` is true, the Buy button opens that Payment Link. After payment, Stripe redirects to the noindex `field-kit/thanks/` page. See `checkout.md`. A `data-dave-placeholder` block would close it again |

@@ -23,13 +23,18 @@
     if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data);
     else queue.push([name, data]);
   };
-  if (!capture && cfg.umamiWebsiteId) {
-    const s = document.createElement('script');
-    s.defer = true; s.src = cfg.umamiScript || 'https://cloud.umami.is/script.js';
-    s.setAttribute('data-website-id', cfg.umamiWebsiteId);
-    s.setAttribute('data-exclude-search', 'false');   // keep utm_* so campaigns can be told apart
-    s.addEventListener('load', () => { while (queue.length) { const [n, d] = queue.shift(); window.sbdTrack(n, d); } });
-    document.head.appendChild(s);
+  // The Umami script itself is loaded by the shared site loader (/js/sbd-umami.js, website ID
+  // in that one file), which the publish step adds to every systembydave.com page.
+  // Once it has loaded, send the events queued before then.
+  if (!capture) {
+    const flush = () => { while (queue.length) { const [n, d] = queue.shift(); window.sbdTrack(n, d); } };
+    const watch = () => {
+      const s = document.querySelector('script[data-website-id]');
+      if (window.umami) flush();
+      else if (s) s.addEventListener('load', flush);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+    else watch();
   }
   if (!capture) {
     const utm = {};
