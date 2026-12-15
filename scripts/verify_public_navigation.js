@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { originFor, legacyRedirectPages } = require('./domain_sites_lib');
+const { originFor } = require('./domain_sites_lib');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', '_hat-in-ring-src']);
@@ -144,10 +144,7 @@ function walk(dir, out = []) {
     if (SKIP_DIRS.has(entry.name)) continue;
     const abs = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(abs, out);
-    else if (entry.isFile() && entry.name.endsWith('.html')) {
-      const rel = path.relative(ROOT, abs);
-      if (!legacyRedirectPages().has(rel.split(path.sep).join('/'))) out.push(rel);
-    }
+    else if (entry.isFile() && entry.name.endsWith('.html')) out.push(path.relative(ROOT, abs));
   }
   return out;
 }
@@ -312,11 +309,9 @@ function verifyNavigationContract() {
     if (!/class="[^"]*\bsbd-section-nav\b[^"]*"/.test(source)) fail(`${file} is missing Notion section navigation.`);
   });
   STANDALONE_RETURNS.forEach((file) => {
-    if (legacyRedirectPages().has(file)) return; // kept only as a redirect stub
     if (!/class="sbd-site-return"/.test(read(file))) fail(`${file} is missing a static site-return breadcrumb.`);
   });
   REQUIRED_SKIP_LINKS.forEach((target, file) => {
-    if (legacyRedirectPages().has(file)) return; // kept only as a redirect stub
     const source = read(file);
     const bodyFirst = new RegExp(`<body[^>]*>\\s*<a class="sbd-skip-link" href="#${escapeRegex(target)}">`, 'i');
     if (!bodyFirst.test(source)) fail(`${file} does not place its skip link first in the body.`);
@@ -325,7 +320,6 @@ function verifyNavigationContract() {
     else if (!/\btabindex=(?:["']-1["']|-1)(?:\s|>)/i.test(targetTag)) fail(`${file} skip target #${target} is not programmatically focusable.`);
   });
   CUSTOM_SHELLS.forEach((snippets, file) => {
-    if (legacyRedirectPages().has(file)) return; // kept only as a redirect stub
     const source = read(file);
     snippets.forEach((snippet) => {
       if (!source.includes(snippet)) fail(`${file} is missing custom shell marker ${snippet}.`);

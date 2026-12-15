@@ -46,9 +46,5 @@ function writeIndex(check=false) {
   if(check){if(fs.readFileSync(dest,'utf8')!==bytes)throw Error('AV search index needs regeneration');}
   else fs.writeFileSync(dest,bytes);
 }
-if(require.main===module){
-  const moved=JSON.parse(fs.readFileSync(path.join(root,'scripts/domain-sites.json'),'utf8')).sites.some(site=>site.id==='avbydave'&&site.redirectOnly);
-  if(moved)console.log('AV search index moved to the avbydave repository; nothing to check here.');
-  else writeIndex(process.argv.includes('--check'));
-}
+if(require.main===module)writeIndex(process.argv.includes('--check'));
 module.exports={writeIndex};

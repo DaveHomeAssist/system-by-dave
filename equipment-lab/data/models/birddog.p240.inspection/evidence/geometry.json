@@ -1,0 +1,130 @@
+{
+  "losslessSizePass": {
+    "geometriesBefore": 78,
+    "geometriesAfter": 47,
+    "texturesBefore": 15,
+    "texturesAfter": 15,
+    "verticesBefore": 16301,
+    "verticesAfter": 10507
+  },
+  "excludedFromExport": {
+    "hiddenInDefaultView": 10,
+    "invisibleHitAreas": 0
+  },
+  "triangles": 10502,
+  "meshes": 78,
+  "bodyMeshes": 18,
+  "components": {
+    "p240.chassis": {
+      "meshes": 8,
+      "triangles": 752
+    },
+    "p240.oled": {
+      "meshes": 1,
+      "triangles": 2
+    },
+    "p240.mount": {
+      "meshes": 2,
+      "triangles": 108
+    },
+    "p240.pan-axis": {
+      "meshes": 2,
+      "triangles": 512
+    },
+    "p240.tilt-axis": {
+      "meshes": 2,
+      "triangles": 4144
+    },
+    "p240.lens": {
+      "meshes": 4,
+      "triangles": 736
+    },
+    "p240.ir": {
+      "meshes": 1,
+      "triangles": 80
+    },
+    "p240.tally.mohawk": {
+      "meshes": 2,
+      "triangles": 208
+    },
+    "p240.camera-id": {
+      "meshes": 2,
+      "triangles": 26
+    },
+    "p240.io.usb": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "p240.io.format": {
+      "meshes": 3,
+      "triangles": 172
+    },
+    "p240.io.remote-id": {
+      "meshes": 3,
+      "triangles": 172
+    },
+    "p240.io.audio-in": {
+      "meshes": 2,
+      "triangles": 160
+    },
+    "p240.io.audio-out": {
+      "meshes": 2,
+      "triangles": 160
+    },
+    "p240.io.audio-mode": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "p240.io.balanced-audio": {
+      "meshes": 2,
+      "triangles": 160
+    },
+    "p240.io.dc": {
+      "meshes": 3,
+      "triangles": 200
+    },
+    "p240.io.rs232": {
+      "meshes": 4,
+      "triangles": 48
+    },
+    "p240.io.rs422": {
+      "meshes": 4,
+      "triangles": 48
+    },
+    "p240.io.ethernet": {
+      "meshes": 4,
+      "triangles": 48
+    },
+    "p240.io.hdmi": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "p240.io.sdi": {
+      "meshes": 3,
+      "triangles": 264
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.0836,
+      0,
+      -0.0939
+    ],
+    "max": [
+      0.0836,
+      0.222,
+      0.0939
+    ],
+    "size": [
+      0.1672,
+      0.222,
+      0.1878
+    ]
+  },
+  "offset": [
+    0,
+    -0.009,
+    -0.0047
+  ],
+  "extraIdsNotInCatalog": []
+}

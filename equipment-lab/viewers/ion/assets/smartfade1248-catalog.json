@@ -1,0 +1,6240 @@
+{
+  "definition": {
+    "schema": "avbydave.equipment.v1",
+    "revision": "0.1",
+    "equipmentId": "etc-smartfade-1248",
+    "manufacturer": "ETC",
+    "model": "SmartFade 1248",
+    "compatibility": "ECP-1.0",
+    "units": "mm",
+    "sceneUnits": "m",
+    "scale": 0.001,
+    "axes": {
+      "up": "+Y",
+      "operator": "+Z",
+      "right": "+X"
+    },
+    "origin": "center of nominal top outline",
+    "nominalDimensions": {
+      "width": 447,
+      "depth": 261,
+      "height": 61,
+      "source": "S1",
+      "status": "manufacturerNominal"
+    },
+    "envelopeConvention": "Prototype overall visible height is 61 mm including raised controls; whether ETC includes feet and controls is unresolved. Side profile and face angle are approximate.",
+    "practice": {
+      "enabled": false,
+      "reason": "Inspection and physical movement only; matching, bumps, masters and store/recall semantics require a separate validated increment."
+    },
+    "sources": {
+      "S1": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737460134",
+      "S2": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "S3": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737461050",
+      "S4": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737462815",
+      "S8": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/General_Functions_in_SmartFade",
+      "P1": "User supplied Photo 1, Photo 2 and Photo 3, 19 October 2026"
+    },
+    "rights": "Original authored geometry and explanatory text. Manufacturer documents linked, not bundled. Rental labels and wear excluded. No ETC endorsement.",
+    "unresolved": [
+      "exact-model rear layout",
+      "measured fader travel",
+      "feet and height measurement convention",
+      "side profile and face angle",
+      "historical Ion browser data",
+      "physical-device and authenticated embedding acceptance"
+    ]
+  },
+  "components": [
+    {
+      "component_id": "sf1248.fader.01",
+      "physicalId": "sf1248.fader.01",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 1",
+      "legend": "Fader 1",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 1",
+        "Fader 1",
+        "channel 1",
+        "slider 1"
+      ],
+      "related_controls": [
+        "sf1248.bump.01"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.01"
+      ],
+      "camera_target_mm": [
+        -194,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 1,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.01",
+      "physicalId": "sf1248.bump.01",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 1",
+      "legend": "1",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 1",
+        "1"
+      ],
+      "related_controls": [
+        "sf1248.fader.01",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.01"
+      ],
+      "camera_target_mm": [
+        -194,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.02",
+      "physicalId": "sf1248.fader.02",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 2",
+      "legend": "Fader 2",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 2",
+        "Fader 2",
+        "channel 2",
+        "slider 2"
+      ],
+      "related_controls": [
+        "sf1248.bump.02"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.02"
+      ],
+      "camera_target_mm": [
+        -171.9,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 2,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.02",
+      "physicalId": "sf1248.bump.02",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 2",
+      "legend": "2",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 2",
+        "2"
+      ],
+      "related_controls": [
+        "sf1248.fader.02",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.02"
+      ],
+      "camera_target_mm": [
+        -171.9,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.03",
+      "physicalId": "sf1248.fader.03",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 3",
+      "legend": "Fader 3",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 3",
+        "Fader 3",
+        "channel 3",
+        "slider 3"
+      ],
+      "related_controls": [
+        "sf1248.bump.03"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.03"
+      ],
+      "camera_target_mm": [
+        -149.8,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 3,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.03",
+      "physicalId": "sf1248.bump.03",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 3",
+      "legend": "3",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 3",
+        "3"
+      ],
+      "related_controls": [
+        "sf1248.fader.03",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.03"
+      ],
+      "camera_target_mm": [
+        -149.8,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.04",
+      "physicalId": "sf1248.fader.04",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 4",
+      "legend": "Fader 4",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 4",
+        "Fader 4",
+        "channel 4",
+        "slider 4"
+      ],
+      "related_controls": [
+        "sf1248.bump.04"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.04"
+      ],
+      "camera_target_mm": [
+        -127.69999999999999,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 4,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.04",
+      "physicalId": "sf1248.bump.04",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 4",
+      "legend": "4",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 4",
+        "4"
+      ],
+      "related_controls": [
+        "sf1248.fader.04",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.04"
+      ],
+      "camera_target_mm": [
+        -127.69999999999999,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.05",
+      "physicalId": "sf1248.fader.05",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 5",
+      "legend": "Fader 5",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 5",
+        "Fader 5",
+        "channel 5",
+        "slider 5"
+      ],
+      "related_controls": [
+        "sf1248.bump.05"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.05"
+      ],
+      "camera_target_mm": [
+        -105.6,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 5,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.05",
+      "physicalId": "sf1248.bump.05",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 5",
+      "legend": "5",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 5",
+        "5"
+      ],
+      "related_controls": [
+        "sf1248.fader.05",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.05"
+      ],
+      "camera_target_mm": [
+        -105.6,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.06",
+      "physicalId": "sf1248.fader.06",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 6",
+      "legend": "Fader 6",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 6",
+        "Fader 6",
+        "channel 6",
+        "slider 6"
+      ],
+      "related_controls": [
+        "sf1248.bump.06"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.06"
+      ],
+      "camera_target_mm": [
+        -83.5,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 6,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.06",
+      "physicalId": "sf1248.bump.06",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 6",
+      "legend": "6",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 6",
+        "6"
+      ],
+      "related_controls": [
+        "sf1248.fader.06",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.06"
+      ],
+      "camera_target_mm": [
+        -83.5,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.07",
+      "physicalId": "sf1248.fader.07",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 7",
+      "legend": "Fader 7",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 7",
+        "Fader 7",
+        "channel 7",
+        "slider 7"
+      ],
+      "related_controls": [
+        "sf1248.bump.07"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.07"
+      ],
+      "camera_target_mm": [
+        -61.39999999999998,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 7,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.07",
+      "physicalId": "sf1248.bump.07",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 7",
+      "legend": "7",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 7",
+        "7"
+      ],
+      "related_controls": [
+        "sf1248.fader.07",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.07"
+      ],
+      "camera_target_mm": [
+        -61.39999999999998,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.08",
+      "physicalId": "sf1248.fader.08",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 8",
+      "legend": "Fader 8",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 8",
+        "Fader 8",
+        "channel 8",
+        "slider 8"
+      ],
+      "related_controls": [
+        "sf1248.bump.08"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.08"
+      ],
+      "camera_target_mm": [
+        -39.29999999999998,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 8,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.08",
+      "physicalId": "sf1248.bump.08",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 8",
+      "legend": "8",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 8",
+        "8"
+      ],
+      "related_controls": [
+        "sf1248.fader.08",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.08"
+      ],
+      "camera_target_mm": [
+        -39.29999999999998,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.09",
+      "physicalId": "sf1248.fader.09",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 9",
+      "legend": "Fader 9",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 9",
+        "Fader 9",
+        "channel 9",
+        "slider 9"
+      ],
+      "related_controls": [
+        "sf1248.bump.09"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.09"
+      ],
+      "camera_target_mm": [
+        -17.19999999999999,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 9,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.09",
+      "physicalId": "sf1248.bump.09",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 9",
+      "legend": "9",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 9",
+        "9"
+      ],
+      "related_controls": [
+        "sf1248.fader.09",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.09"
+      ],
+      "camera_target_mm": [
+        -17.19999999999999,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.10",
+      "physicalId": "sf1248.fader.10",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 10",
+      "legend": "Fader 10",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 10",
+        "Fader 10",
+        "channel 10",
+        "slider 10"
+      ],
+      "related_controls": [
+        "sf1248.bump.10"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.10"
+      ],
+      "camera_target_mm": [
+        4.900000000000006,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 10,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.10",
+      "physicalId": "sf1248.bump.10",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 10",
+      "legend": "10",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 10",
+        "10"
+      ],
+      "related_controls": [
+        "sf1248.fader.10",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.10"
+      ],
+      "camera_target_mm": [
+        4.900000000000006,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.11",
+      "physicalId": "sf1248.fader.11",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 11",
+      "legend": "Fader 11",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 11",
+        "Fader 11",
+        "channel 11",
+        "slider 11"
+      ],
+      "related_controls": [
+        "sf1248.bump.11"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.11"
+      ],
+      "camera_target_mm": [
+        27,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 11,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.11",
+      "physicalId": "sf1248.bump.11",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 11",
+      "legend": "11",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 11",
+        "11"
+      ],
+      "related_controls": [
+        "sf1248.fader.11",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.11"
+      ],
+      "camera_target_mm": [
+        27,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.12",
+      "physicalId": "sf1248.fader.12",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 12",
+      "legend": "Fader 12",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 12",
+        "Fader 12",
+        "channel 12",
+        "slider 12"
+      ],
+      "related_controls": [
+        "sf1248.bump.12"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.12"
+      ],
+      "camera_target_mm": [
+        49.10000000000002,
+        0,
+        -53
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 12,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": -24,
+        "top": -82,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.12",
+      "physicalId": "sf1248.bump.12",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 12",
+      "legend": "12",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 12",
+        "12"
+      ],
+      "related_controls": [
+        "sf1248.fader.12",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.12"
+      ],
+      "camera_target_mm": [
+        49.10000000000002,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.13",
+      "physicalId": "sf1248.fader.13",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 13",
+      "legend": "Fader 13",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 13",
+        "Fader 13",
+        "channel 13",
+        "slider 13"
+      ],
+      "related_controls": [
+        "sf1248.bump.13"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.13"
+      ],
+      "camera_target_mm": [
+        -194,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 13,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.13",
+      "physicalId": "sf1248.bump.13",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 13",
+      "legend": "13",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 13",
+        "13"
+      ],
+      "related_controls": [
+        "sf1248.fader.13",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.13"
+      ],
+      "camera_target_mm": [
+        -194,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.14",
+      "physicalId": "sf1248.fader.14",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 14",
+      "legend": "Fader 14",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 14",
+        "Fader 14",
+        "channel 14",
+        "slider 14"
+      ],
+      "related_controls": [
+        "sf1248.bump.14"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.14"
+      ],
+      "camera_target_mm": [
+        -171.9,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 14,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.14",
+      "physicalId": "sf1248.bump.14",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 14",
+      "legend": "14",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 14",
+        "14"
+      ],
+      "related_controls": [
+        "sf1248.fader.14",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.14"
+      ],
+      "camera_target_mm": [
+        -171.9,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.15",
+      "physicalId": "sf1248.fader.15",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 15",
+      "legend": "Fader 15",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 15",
+        "Fader 15",
+        "channel 15",
+        "slider 15"
+      ],
+      "related_controls": [
+        "sf1248.bump.15"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.15"
+      ],
+      "camera_target_mm": [
+        -149.8,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 15,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.15",
+      "physicalId": "sf1248.bump.15",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 15",
+      "legend": "15",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 15",
+        "15"
+      ],
+      "related_controls": [
+        "sf1248.fader.15",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.15"
+      ],
+      "camera_target_mm": [
+        -149.8,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.16",
+      "physicalId": "sf1248.fader.16",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 16",
+      "legend": "Fader 16",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 16",
+        "Fader 16",
+        "channel 16",
+        "slider 16"
+      ],
+      "related_controls": [
+        "sf1248.bump.16"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.16"
+      ],
+      "camera_target_mm": [
+        -127.69999999999999,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 16,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.16",
+      "physicalId": "sf1248.bump.16",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 16",
+      "legend": "16",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 16",
+        "16"
+      ],
+      "related_controls": [
+        "sf1248.fader.16",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.16"
+      ],
+      "camera_target_mm": [
+        -127.69999999999999,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.17",
+      "physicalId": "sf1248.fader.17",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 17",
+      "legend": "Fader 17",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 17",
+        "Fader 17",
+        "channel 17",
+        "slider 17"
+      ],
+      "related_controls": [
+        "sf1248.bump.17"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.17"
+      ],
+      "camera_target_mm": [
+        -105.6,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 17,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.17",
+      "physicalId": "sf1248.bump.17",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 17",
+      "legend": "17",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 17",
+        "17"
+      ],
+      "related_controls": [
+        "sf1248.fader.17",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.17"
+      ],
+      "camera_target_mm": [
+        -105.6,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.18",
+      "physicalId": "sf1248.fader.18",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 18",
+      "legend": "Fader 18",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 18",
+        "Fader 18",
+        "channel 18",
+        "slider 18"
+      ],
+      "related_controls": [
+        "sf1248.bump.18"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.18"
+      ],
+      "camera_target_mm": [
+        -83.5,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 18,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.18",
+      "physicalId": "sf1248.bump.18",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 18",
+      "legend": "18",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 18",
+        "18"
+      ],
+      "related_controls": [
+        "sf1248.fader.18",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.18"
+      ],
+      "camera_target_mm": [
+        -83.5,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.19",
+      "physicalId": "sf1248.fader.19",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 19",
+      "legend": "Fader 19",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 19",
+        "Fader 19",
+        "channel 19",
+        "slider 19"
+      ],
+      "related_controls": [
+        "sf1248.bump.19"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.19"
+      ],
+      "camera_target_mm": [
+        -61.39999999999998,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 19,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.19",
+      "physicalId": "sf1248.bump.19",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 19",
+      "legend": "19",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 19",
+        "19"
+      ],
+      "related_controls": [
+        "sf1248.fader.19",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.19"
+      ],
+      "camera_target_mm": [
+        -61.39999999999998,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.20",
+      "physicalId": "sf1248.fader.20",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 20",
+      "legend": "Fader 20",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 20",
+        "Fader 20",
+        "channel 20",
+        "slider 20"
+      ],
+      "related_controls": [
+        "sf1248.bump.20"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.20"
+      ],
+      "camera_target_mm": [
+        -39.29999999999998,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 20,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.20",
+      "physicalId": "sf1248.bump.20",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 20",
+      "legend": "20",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 20",
+        "20"
+      ],
+      "related_controls": [
+        "sf1248.fader.20",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.20"
+      ],
+      "camera_target_mm": [
+        -39.29999999999998,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.21",
+      "physicalId": "sf1248.fader.21",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 21",
+      "legend": "Fader 21",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 21",
+        "Fader 21",
+        "channel 21",
+        "slider 21"
+      ],
+      "related_controls": [
+        "sf1248.bump.21"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.21"
+      ],
+      "camera_target_mm": [
+        -17.19999999999999,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 21,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.21",
+      "physicalId": "sf1248.bump.21",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 21",
+      "legend": "21",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 21",
+        "21"
+      ],
+      "related_controls": [
+        "sf1248.fader.21",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.21"
+      ],
+      "camera_target_mm": [
+        -17.19999999999999,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.22",
+      "physicalId": "sf1248.fader.22",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 22",
+      "legend": "Fader 22",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 22",
+        "Fader 22",
+        "channel 22",
+        "slider 22"
+      ],
+      "related_controls": [
+        "sf1248.bump.22"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.22"
+      ],
+      "camera_target_mm": [
+        4.900000000000006,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 22,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.22",
+      "physicalId": "sf1248.bump.22",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 22",
+      "legend": "22",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 22",
+        "22"
+      ],
+      "related_controls": [
+        "sf1248.fader.22",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.22"
+      ],
+      "camera_target_mm": [
+        4.900000000000006,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.23",
+      "physicalId": "sf1248.fader.23",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 23",
+      "legend": "Fader 23",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 23",
+        "Fader 23",
+        "channel 23",
+        "slider 23"
+      ],
+      "related_controls": [
+        "sf1248.bump.23"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.23"
+      ],
+      "camera_target_mm": [
+        27,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 23,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.23",
+      "physicalId": "sf1248.bump.23",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 23",
+      "legend": "23",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 23",
+        "23"
+      ],
+      "related_controls": [
+        "sf1248.fader.23",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.23"
+      ],
+      "camera_target_mm": [
+        27,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.fader.24",
+      "physicalId": "sf1248.fader.24",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Fader 24",
+      "legend": "Fader 24",
+      "kind": "Fader",
+      "purpose": "A physical slider assigned by the active channel or memory bank.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "This prototype moves the physical cap only. Bank matching and simulated intensity output are not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Fader 24",
+        "Fader 24",
+        "channel 24",
+        "slider 24"
+      ],
+      "related_controls": [
+        "sf1248.bump.24"
+      ],
+      "rendered_nodes": [
+        "sf1248.fader.24"
+      ],
+      "camera_target_mm": [
+        49.10000000000002,
+        0,
+        48
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "physical_slot": 24,
+      "training_assignment": "Not assigned — inspection only",
+      "travel": {
+        "axis": "z",
+        "bottom": 77,
+        "top": 19,
+        "units": "mm",
+        "status": "approximate",
+        "note": "58 mm prototype travel; not sourced or measured. Not copied from Ion wing."
+      }
+    },
+    {
+      "component_id": "sf1248.bump.24",
+      "physicalId": "sf1248.bump.24",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Bump 24",
+      "legend": "24",
+      "kind": "Button",
+      "purpose": "Momentarily plays the content assigned to its corresponding physical fader; behavior depends on Bumps master and Solo.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Bump activation is not simulated. Selecting the key is inert.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Bump 24",
+        "24"
+      ],
+      "related_controls": [
+        "sf1248.fader.24",
+        "sf1248.bumps.master",
+        "sf1248.key.solo"
+      ],
+      "rendered_nodes": [
+        "sf1248.bump.24"
+      ],
+      "camera_target_mm": [
+        49.10000000000002,
+        0,
+        97
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.crossfade.a",
+      "physicalId": "sf1248.crossfade.a",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Crossfader A",
+      "legend": "Crossfader A",
+      "kind": "Fader",
+      "purpose": "Physical Live/Next crossfader. Mapping depends on operating mode and playback direction.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Physical position only. No output, crossfade or independent/master semantics are simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/General_Functions_in_SmartFade",
+      "aliases": [
+        "Crossfader A",
+        "Crossfader A"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.crossfade.a"
+      ],
+      "camera_target_mm": [
+        95,
+        0,
+        47
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "travel": {
+        "axis": "z",
+        "bottom": 85,
+        "top": 9,
+        "units": "mm",
+        "status": "approximate",
+        "note": "76 mm prototype auxiliary travel; not a measured dimension."
+      },
+      "invertedScale": true
+    },
+    {
+      "component_id": "sf1248.crossfade.b",
+      "physicalId": "sf1248.crossfade.b",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Crossfader B",
+      "legend": "Crossfader B",
+      "kind": "Fader",
+      "purpose": "Physical Live/Next crossfader. Mapping depends on operating mode and playback direction.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Physical position only. No output, crossfade or independent/master semantics are simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/General_Functions_in_SmartFade",
+      "aliases": [
+        "Crossfader B",
+        "Crossfader B"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.crossfade.b"
+      ],
+      "camera_target_mm": [
+        122,
+        0,
+        47
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "travel": {
+        "axis": "z",
+        "bottom": 85,
+        "top": 9,
+        "units": "mm",
+        "status": "approximate",
+        "note": "76 mm prototype auxiliary travel; not a measured dimension."
+      },
+      "invertedScale": false
+    },
+    {
+      "component_id": "sf1248.bumps.master",
+      "physicalId": "sf1248.bumps.master",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Bumps master",
+      "legend": "Bumps master",
+      "kind": "Fader",
+      "purpose": "Sets the level used by bump playback.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Physical position only. No output, crossfade or independent/master semantics are simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/General_Functions_in_SmartFade",
+      "aliases": [
+        "Bumps master",
+        "Bumps master"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.bumps.master"
+      ],
+      "camera_target_mm": [
+        181,
+        0,
+        47
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "travel": {
+        "axis": "z",
+        "bottom": 85,
+        "top": 9,
+        "units": "mm",
+        "status": "approximate",
+        "note": "76 mm prototype auxiliary travel; not a measured dimension."
+      },
+      "invertedScale": false
+    },
+    {
+      "component_id": "sf1248.grand.master",
+      "physicalId": "sf1248.grand.master",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Grand Master",
+      "legend": "Grand Master",
+      "kind": "Fader",
+      "purpose": "Masters affected intensity outputs; independent outputs can have a separate GM configuration.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Physical position only. No output, crossfade or independent/master semantics are simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/General_Functions_in_SmartFade",
+      "aliases": [
+        "Grand Master",
+        "Grand Master"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.grand.master"
+      ],
+      "camera_target_mm": [
+        207,
+        0,
+        47
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "physicalPositionOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "approximate",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: approximate. No firmware emulation.",
+      "travel": {
+        "axis": "z",
+        "bottom": 85,
+        "top": 9,
+        "units": "mm",
+        "status": "approximate",
+        "note": "76 mm prototype auxiliary travel; not a measured dimension."
+      },
+      "invertedScale": false
+    },
+    {
+      "component_id": "sf1248.key.preview",
+      "physicalId": "sf1248.key.preview",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Preview",
+      "legend": "PRE\nVIEW",
+      "kind": "Button",
+      "purpose": "Inspect recorded content using the LCD preview workflow.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Preview",
+        "PRE\nVIEW"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.preview"
+      ],
+      "camera_target_mm": [
+        68,
+        0,
+        -94
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.undo",
+      "physicalId": "sf1248.key.undo",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Undo",
+      "legend": "UNDO",
+      "kind": "Button",
+      "purpose": "Reverses the last supported operation; the console has one undo level.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Undo",
+        "UNDO"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.undo"
+      ],
+      "camera_target_mm": [
+        68,
+        0,
+        -49
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.exit",
+      "physicalId": "sf1248.key.exit",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Menu exit",
+      "legend": "<<",
+      "kind": "Button",
+      "purpose": "Exits the menu system.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Menu exit",
+        "<<"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.exit"
+      ],
+      "camera_target_mm": [
+        96,
+        0,
+        -49
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.back",
+      "physicalId": "sf1248.key.back",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Menu back",
+      "legend": "<",
+      "kind": "Button",
+      "purpose": "Returns to the previous menu level.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Menu back",
+        "<"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.back"
+      ],
+      "camera_target_mm": [
+        124,
+        0,
+        -49
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.menu",
+      "physicalId": "sf1248.key.menu",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Menu / confirm",
+      "legend": "✓",
+      "kind": "Button",
+      "purpose": "Opens menus and confirms the displayed choice.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Menu   confirm",
+        "✓"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.menu"
+      ],
+      "camera_target_mm": [
+        180,
+        0,
+        -49
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.power",
+      "physicalId": "sf1248.key.power",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Power / mode",
+      "legend": "⏻",
+      "kind": "Button",
+      "purpose": "Uses the documented power and operating-mode procedure.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Power   mode",
+        "⏻"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.power"
+      ],
+      "camera_target_mm": [
+        207,
+        0,
+        -94
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.mems",
+      "physicalId": "sf1248.key.mems",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "MEMS",
+      "legend": "MEMS",
+      "kind": "Button",
+      "purpose": "Assigns memory/sequence playback to the main faders.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "MEMS",
+        "MEMS"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.mems"
+      ],
+      "camera_target_mm": [
+        68,
+        0,
+        -18
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.bank25",
+      "physicalId": "sf1248.key.bank25",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Channels 25–48",
+      "legend": "25–48",
+      "kind": "Button",
+      "purpose": "Selects the upper intensity-channel bank on the same 24 physical faders.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Channels 25–48",
+        "25–48"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.bank25"
+      ],
+      "camera_target_mm": [
+        68,
+        0,
+        8
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.bank1",
+      "physicalId": "sf1248.key.bank1",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "faders",
+      "label": "Channels 1–24",
+      "legend": "1–24",
+      "kind": "Button",
+      "purpose": "Selects the lower intensity-channel bank on the same 24 physical faders.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Channels 1–24",
+        "1–24"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.bank1"
+      ],
+      "camera_target_mm": [
+        68,
+        0,
+        34
+      ],
+      "view_ids": [
+        "faders"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.next",
+      "physicalId": "sf1248.key.next",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Next",
+      "legend": "NEXT",
+      "kind": "Button",
+      "purpose": "Stages intensities blind in Next for the crossfader workflow.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Next",
+        "NEXT"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.next"
+      ],
+      "camera_target_mm": [
+        68,
+        0,
+        60
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.stack",
+      "physicalId": "sf1248.key.stack",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Stack",
+      "legend": "STACK",
+      "kind": "Button",
+      "purpose": "Selects stack playback for the crossfader.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Stack",
+        "STACK"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.stack"
+      ],
+      "camera_target_mm": [
+        68,
+        0,
+        93
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.clear",
+      "physicalId": "sf1248.key.clear",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Clear",
+      "legend": "CLEAR",
+      "kind": "Button",
+      "purpose": "Clears current intensity/playback levels in the documented sequence; it does not delete stored memories.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Clear",
+        "CLEAR"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.clear"
+      ],
+      "camera_target_mm": [
+        68,
+        0,
+        119
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.rate",
+      "physicalId": "sf1248.key.rate",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Rate",
+      "legend": "RATE",
+      "kind": "Button",
+      "purpose": "Selects the rate-related editing context.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Rate",
+        "RATE"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.rate"
+      ],
+      "camera_target_mm": [
+        124,
+        0,
+        -18
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.copy",
+      "physicalId": "sf1248.key.copy",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Copy",
+      "legend": "COPY",
+      "kind": "Button",
+      "purpose": "Copies selected recorded content through the documented workflow.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "On hardware this workflow can alter recorded content. This inspection model never records or overwrites.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Copy",
+        "COPY"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.copy"
+      ],
+      "camera_target_mm": [
+        153,
+        0,
+        -4
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.recSeq",
+      "physicalId": "sf1248.key.recSeq",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Record sequence",
+      "legend": "REC\nSEQ",
+      "kind": "Button",
+      "purpose": "Records sequence steps.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "On hardware this workflow can alter recorded content. This inspection model never records or overwrites.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Record sequence",
+        "REC\nSEQ"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.recSeq"
+      ],
+      "camera_target_mm": [
+        153,
+        0,
+        21
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.magic",
+      "physicalId": "sf1248.key.magic",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Magic",
+      "legend": "MAGIC",
+      "kind": "Button",
+      "purpose": "Accesses the documented Magic sequence functions.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Magic",
+        "MAGIC"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.magic"
+      ],
+      "camera_target_mm": [
+        153,
+        0,
+        46
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.recMem",
+      "physicalId": "sf1248.key.recMem",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Record memory",
+      "legend": "REC\nMEM",
+      "kind": "Button",
+      "purpose": "Records intensity data into a memory target.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "On hardware this workflow can alter recorded content. This inspection model never records or overwrites.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Record memory",
+        "REC\nMEM"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.recMem"
+      ],
+      "camera_target_mm": [
+        153,
+        0,
+        71
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.editMem",
+      "physicalId": "sf1248.key.editMem",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Edit memory",
+      "legend": "EDIT\nMEM",
+      "kind": "Button",
+      "purpose": "Edits recorded memory contents.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "On hardware this workflow can alter recorded content. This inspection model never records or overwrites.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Edit memory",
+        "EDIT\nMEM"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.editMem"
+      ],
+      "camera_target_mm": [
+        153,
+        0,
+        96
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.snapshot",
+      "physicalId": "sf1248.key.snapshot",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Snapshot",
+      "legend": "SNAP\nSHOT",
+      "kind": "Button",
+      "purpose": "Captures a snapshot through the documented workflow.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "On hardware this workflow can alter recorded content. This inspection model never records or overwrites.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Snapshot",
+        "SNAP\nSHOT"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.snapshot"
+      ],
+      "camera_target_mm": [
+        153,
+        0,
+        119
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.solo",
+      "physicalId": "sf1248.key.solo",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Solo",
+      "legend": "SOLO",
+      "kind": "Button",
+      "purpose": "Toggles Solo versus pile-on bump playback; both use Bumps master.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Solo",
+        "SOLO"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.solo"
+      ],
+      "camera_target_mm": [
+        181,
+        0,
+        -18
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.blackout",
+      "physicalId": "sf1248.key.blackout",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Blackout",
+      "legend": "BLACK\nOUT",
+      "kind": "Button",
+      "purpose": "Suppresses intensities through the documented master path; independent settings require separate attention.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Blackout",
+        "BLACK\nOUT"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.blackout"
+      ],
+      "camera_target_mm": [
+        207,
+        0,
+        -18
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.go",
+      "physicalId": "sf1248.key.go",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Go",
+      "legend": "▶ ▸▸",
+      "kind": "Button",
+      "purpose": "Runs the crossfade transport in its current playback mode.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Go",
+        "▶ ▸▸"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.go"
+      ],
+      "camera_target_mm": [
+        95,
+        0,
+        119
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.pause",
+      "physicalId": "sf1248.key.pause",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Pause",
+      "legend": "Ⅱ",
+      "kind": "Button",
+      "purpose": "Pauses the crossfade transport.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Pause",
+        "Ⅱ"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.pause"
+      ],
+      "camera_target_mm": [
+        122,
+        0,
+        119
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.ind1",
+      "physicalId": "sf1248.key.ind1",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Independent 1",
+      "legend": "IND\n1",
+      "kind": "Button",
+      "purpose": "A separate button-controlled independent output, configured as toggle or bump.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Independent 1",
+        "IND\n1"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.ind1"
+      ],
+      "camera_target_mm": [
+        181,
+        0,
+        111
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.key.ind2",
+      "physicalId": "sf1248.key.ind2",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "playback",
+      "label": "Independent 2",
+      "legend": "IND\n2",
+      "kind": "Button",
+      "purpose": "A separate button-controlled independent output, configured as toggle or bump.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Selection is inert. Console behavior is not simulated.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Independent 2",
+        "IND\n2"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.key.ind2"
+      ],
+      "camera_target_mm": [
+        207,
+        0,
+        111
+      ],
+      "view_ids": [
+        "playback"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.lcd",
+      "physicalId": "sf1248.lcd",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "LCD",
+      "legend": "LCD",
+      "kind": "Display",
+      "purpose": "Displays menu and programming context; this model shows an identified inspection state.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "No live output. Practice for this control is not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "LCD",
+        "LCD"
+      ],
+      "related_controls": [
+        "sf1248.wheel.dataRate",
+        "sf1248.key.menu"
+      ],
+      "rendered_nodes": [
+        "sf1248.lcd"
+      ],
+      "camera_target_mm": [
+        139,
+        0,
+        -94
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.wheel.dataRate",
+      "physicalId": "sf1248.wheel.dataRate",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "Data / Rate wheel",
+      "legend": "Data / Rate wheel",
+      "kind": "Wheel",
+      "purpose": "Changes the parameter or choice identified by the LCD menu context.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "No live output. Practice for this control is not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Data   Rate wheel",
+        "Data / Rate wheel"
+      ],
+      "related_controls": [
+        "sf1248.lcd",
+        "sf1248.key.rate"
+      ],
+      "rendered_nodes": [
+        "sf1248.wheel.dataRate"
+      ],
+      "camera_target_mm": [
+        153,
+        0,
+        -44
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.slot.sd",
+      "physicalId": "sf1248.slot.sd",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "programming",
+      "label": "SD card opening",
+      "legend": "SD card opening",
+      "kind": "Port",
+      "purpose": "Top-surface opening for supported SD-card workflows. It is not a touchscreen or USB connector.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "No live output. Practice for this control is not implemented.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "SD card opening",
+        "SD card opening"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.slot.sd"
+      ],
+      "camera_target_mm": [
+        207,
+        0,
+        -62
+      ],
+      "view_ids": [
+        "programming"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "P1",
+            "S2"
+          ]
+        },
+        "location": {
+          "status": "photoDerived",
+          "sources": [
+            "P1"
+          ]
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: photoDerived. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.rear",
+      "physicalId": "sf1248.rear",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "rear",
+      "label": "Rear shell — provisional",
+      "legend": "Rear shell — provisional",
+      "kind": "Panel",
+      "purpose": "Rear connector layout is unresolved. This shell deliberately shows no guessed sockets.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Exact-model rear photograph or drawing required before socket placement and rear reference acceptance.",
+      "source": "https://support.etcconnect.com/ETC/Consoles/SmartFade/Smartfade_Manual/Frontpanel_Functionality_in_SmartFade",
+      "aliases": [
+        "Rear shell — provisional",
+        "Rear shell — provisional"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [
+        "sf1248.rear"
+      ],
+      "camera_target_mm": [
+        0,
+        0,
+        -130
+      ],
+      "view": "rear",
+      "view_ids": [
+        "rear"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "S1"
+          ]
+        },
+        "location": {
+          "status": "approximate",
+          "sources": []
+        },
+        "dimensions": {
+          "status": "approximate",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: approximate. Dimensions: approximate. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.port.dmx.in",
+      "physicalId": "sf1248.port.dmx.in",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "rear",
+      "label": "DMX input",
+      "legend": "DMX input",
+      "kind": "Port",
+      "purpose": "Documented connection family. Position, connector details and orientation are unresolved.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Text catalog only. No socket geometry is asserted; obtain an exact-model rear reference.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737460134",
+      "aliases": [
+        "DMX input",
+        "DMX input"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [],
+      "camera_target_mm": [
+        0,
+        0,
+        -130
+      ],
+      "view": "rear",
+      "view_ids": [
+        "rear"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "S1"
+          ]
+        },
+        "location": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "dimensions": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: unresolved. Dimensions: unresolved. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.port.dmx.out",
+      "physicalId": "sf1248.port.dmx.out",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "rear",
+      "label": "DMX output",
+      "legend": "DMX output",
+      "kind": "Port",
+      "purpose": "Documented connection family. Position, connector details and orientation are unresolved.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Text catalog only. No socket geometry is asserted; obtain an exact-model rear reference.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737460134",
+      "aliases": [
+        "DMX output",
+        "DMX output"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [],
+      "camera_target_mm": [
+        0,
+        0,
+        -130
+      ],
+      "view": "rear",
+      "view_ids": [
+        "rear"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "S1"
+          ]
+        },
+        "location": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "dimensions": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: unresolved. Dimensions: unresolved. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.port.usb",
+      "physicalId": "sf1248.port.usb",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "rear",
+      "label": "USB",
+      "legend": "USB",
+      "kind": "Port",
+      "purpose": "Documented connection family. Position, connector details and orientation are unresolved.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Text catalog only. No socket geometry is asserted; obtain an exact-model rear reference.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737460134",
+      "aliases": [
+        "USB",
+        "USB"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [],
+      "camera_target_mm": [
+        0,
+        0,
+        -130
+      ],
+      "view": "rear",
+      "view_ids": [
+        "rear"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "S1"
+          ]
+        },
+        "location": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "dimensions": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: unresolved. Dimensions: unresolved. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.port.midi.in",
+      "physicalId": "sf1248.port.midi.in",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "rear",
+      "label": "MIDI input",
+      "legend": "MIDI input",
+      "kind": "Port",
+      "purpose": "Documented connection family. Position, connector details and orientation are unresolved.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Text catalog only. No socket geometry is asserted; obtain an exact-model rear reference.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737460134",
+      "aliases": [
+        "MIDI input",
+        "MIDI input"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [],
+      "camera_target_mm": [
+        0,
+        0,
+        -130
+      ],
+      "view": "rear",
+      "view_ids": [
+        "rear"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "S1"
+          ]
+        },
+        "location": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "dimensions": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: unresolved. Dimensions: unresolved. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.port.midi.out",
+      "physicalId": "sf1248.port.midi.out",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "rear",
+      "label": "MIDI output",
+      "legend": "MIDI output",
+      "kind": "Port",
+      "purpose": "Documented connection family. Position, connector details and orientation are unresolved.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Text catalog only. No socket geometry is asserted; obtain an exact-model rear reference.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737460134",
+      "aliases": [
+        "MIDI output",
+        "MIDI output"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [],
+      "camera_target_mm": [
+        0,
+        0,
+        -130
+      ],
+      "view": "rear",
+      "view_ids": [
+        "rear"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "S1"
+          ]
+        },
+        "location": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "dimensions": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: unresolved. Dimensions: unresolved. Motion: unresolved. No firmware emulation."
+    },
+    {
+      "component_id": "sf1248.port.power",
+      "physicalId": "sf1248.port.power",
+      "equipmentId": "etc-smartfade-1248",
+      "parent_id": "etc-smartfade-1248",
+      "assembly": "rear",
+      "label": "External power connection",
+      "legend": "External power connection",
+      "kind": "Port",
+      "purpose": "Documented connection family. Position, connector details and orientation are unresolved.",
+      "action": "Select and inspect this physical control. Operation is not simulated.",
+      "expected_result": "Inspection changes no output or stored memories.",
+      "failure_check": "Check the selected physical ID and the applicable operating mode in the manual.",
+      "warning": "Text catalog only. No socket geometry is asserted; obtain an exact-model rear reference.",
+      "source": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737460134",
+      "aliases": [
+        "External power connection",
+        "External power connection"
+      ],
+      "related_controls": [],
+      "rendered_nodes": [],
+      "camera_target_mm": [
+        0,
+        0,
+        -130
+      ],
+      "view": "rear",
+      "view_ids": [
+        "rear"
+      ],
+      "action_capability": "inspectOnly",
+      "practice_supported": false,
+      "evidence_fields": {
+        "identity": {
+          "status": "verified",
+          "sources": [
+            "S1"
+          ]
+        },
+        "location": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "dimensions": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "motion": {
+          "status": "unresolved",
+          "sources": []
+        },
+        "function": {
+          "status": "verified",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      "geometry_status": "approximate",
+      "evidence": "Identity and legends: P1/S2. Placement: unresolved. Dimensions: unresolved. Motion: unresolved. No firmware emulation."
+    }
+  ]
+}

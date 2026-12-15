@@ -1034,7 +1034,7 @@ function deployMarker(staged, options) {
 // except a site whose own repository builds and deploys it ("publishedBy").
 // Writes the systembydave.com redirect stubs for a site that is now published
 // from its own repository (redirectOnly). Same stub pages the cutover wrote.
-function applyLegacyRedirects(siteRoot, site, options) {
+function applyLegacyRedirects(siteRoot, site, options, removed = []) {
   const origin = options.siteOrigins[site.id] || `https://${site.domain}`;
   let written = 0;
   for (const file of site.redirectPages) {
@@ -1045,6 +1045,18 @@ function applyLegacyRedirects(siteRoot, site, options) {
     written += 1;
   }
   if (site.registry) writeFile(siteRoot, RETIRED_WORKER, RETIRE_WORKER);
+  // Moved non-HTML files stay in this repository (builds and checks read them)
+  // but systembydave.com stopped serving them at cutover; keep them off.
+  for (const file of site.removedMovedFiles || []) {
+    if (/\.html?$/i.test(file) || file.startsWith('/') || file.includes('..')) {
+      throw new Error(`${site.id} removedMovedFiles entry ${file} is not a relative non-HTML file.`);
+    }
+    const target = path.join(siteRoot, file);
+    if (fs.existsSync(target)) {
+      fs.rmSync(target, { force: true });
+      removed.add(file);
+    }
+  }
   return written;
 }
 
@@ -1153,7 +1165,7 @@ function main() {
     }
     for (const site of config.sites) {
       if (!site.redirectOnly) continue;
-      const written = applyLegacyRedirects(siteRoot, site, options);
+      const written = applyLegacyRedirects(siteRoot, site, options, removed);
       console.log(`${site.id}: systembydave.com keeps ${written} redirect stubs to ${site.domain} (published from its own repository)`);
     }
     applyManagedSiteMirrors(siteRoot, { includeStartupRedirect: true });

@@ -189,13 +189,7 @@ function verifyRenderer(registry) {
 
 const registry = verifyRegistry();
 const index = verifyData();
-// gear-reference.html is kept on systembydave.com only as a redirect stub to avbydave.com.
-if (require('./domain_sites_lib').legacyRedirectPages().has('gear-reference.html')) {
-  const toolCount = registry.tools.filter((tool) => !tool.retired).length;
-  if (!read('index.html').includes(`console brings ${toolCount} tools into a shared workspace`) || !read('tools.html').includes(`hosts ${toolCount} applications and tools`)) {
-    fail(`Public AV tool count does not match the registry's ${toolCount} browser tools.`);
-  }
-} else verifyRenderer(registry);
+verifyRenderer(registry);
 
 if (failures.length) {
   console.error('Gear Reference verification failed:');

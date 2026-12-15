@@ -1,0 +1,26 @@
+{
+  "idsFound": 138,
+  "missing": [],
+  "textures": 33,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.215,
+      0,
+      -0.19665
+    ],
+    "max": [
+      0.215,
+      0.1447,
+      0.19665
+    ],
+    "size": [
+      0.43,
+      0.1447,
+      0.3933
+    ]
+  },
+  "triangles": 25644,
+  "rootName": "ccu4root",
+  "nonFinite": 0
+}

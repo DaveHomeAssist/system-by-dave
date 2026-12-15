@@ -778,7 +778,7 @@ try {
         const response = await fetch(source + route);
         if (response.status !== 200) { broken.push(`${route} status ${response.status}`); continue; }
         const html = await response.text();
-        const target = file.startsWith('av-workbook') ? 'https://avbydave.com/av/' : avOrigin + route;
+        const target = file.startsWith('av-workbook') ? avOrigin + '/av/' : avOrigin + route;
         if (!html.includes(target)) broken.push(`${route} does not point at ${target}`);
         if (!/noindex/.test(html)) broken.push(`${route} is not noindex`);
       }

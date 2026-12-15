@@ -68,10 +68,8 @@ function assertSourceChecks(registry) {
   });
 
   const offlineAssets = registry.offlineAssets ? registry.offlineAssets() : [];
-  // AV by Dave moved to its own repository; its offline assets left with it.
-  const avMoved = JSON.parse(read('scripts/domain-sites.json')).sites.some((site) => site.id === 'avbydave' && site.redirectOnly);
   offlineAssets.forEach((asset) => {
-    if (!avMoved && !exists(asset)) fail(`Offline asset missing on disk: ${asset}`);
+    if (!exists(asset)) fail(`Offline asset missing on disk: ${asset}`);
   });
   notes.push(`registry=${registry.version}`);
   notes.push(`tools=${registry.tools.length}`);
@@ -221,8 +219,6 @@ function assertRailRegistryContracts(registry) {
   retiredTools.forEach((tool) => {
     if (!['video', 'audio', 'show-control', 'show-ops', 'front-office', 'shop', 'infrastructure', 'lighting'].includes(tool.retired)) fail(`Retired tool ${tool.id} names an unknown pack ${tool.retired}.`);
     if (registry.offlineAssets().includes(`./${tool.href}`)) fail(`Retired route ${tool.href} must not be an offline asset.`);
-    // After the split these routes are systembydave.com redirect stubs to avbydave.com.
-    if (require('./domain_sites_lib').legacyRedirectPages().has(tool.href)) return;
     const stub = read(tool.href);
     if (!/<meta name="robots" content="noindex,follow">/.test(stub) || !stub.includes(`location.replace('/av/?app=${tool.retired}')`) || !/rel="canonical" href="https:\/\/avbydave\.com\/"/.test(stub)) fail(`Retired route ${tool.href} is not a noindex redirect stub into /av/?app=${tool.retired}.`);
   });
@@ -477,13 +473,8 @@ async function assertRemoteChecks(registry) {
   const registry = loadRegistry();
   assertSourceChecks(registry);
   assertRailRegistryContracts(registry);
-  // Page contracts read AV by Dave pages, which are redirect stubs here after the split.
-  const avMoved = JSON.parse(read('scripts/domain-sites.json')).sites.some((site) => site.id === 'avbydave' && site.redirectOnly);
-  if (avMoved) notes.push('avbydave pages moved to their own repository; page contracts skipped');
-  else {
-    assertPageContracts(registry);
-    await assertRemoteChecks(registry);
-  }
+  assertPageContracts(registry);
+  await assertRemoteChecks(registry);
 
   if (failures.length) {
     console.error('AV Suite verification failed:');

@@ -1,0 +1,1055 @@
+{
+  "schema": "equipment.lab.release.v1",
+  "revision": "1.2.0",
+  "catalog": "catalog.json",
+  "files": {
+    "catalog.json": {
+      "bytes": 45382,
+      "sha256": "5236f2b952dc5a4d0061c67af4c27fcfc8a7289a63f6c2aad37327c9c64fb4d0"
+    },
+    "models/barco.udm4k22.inspection/README.md": {
+      "bytes": 4207,
+      "sha256": "97fa6265cade72e2c1e267a83e8584c08f7b44a1d0979e9c12038ec92883bf56"
+    },
+    "models/barco.udm4k22.inspection/barco.udm4k22.definition.json": {
+      "bytes": 168138,
+      "sha256": "f1548421076bb5412a6d75157ef8bd367540e511eddcffe21a152e3ad90077b7"
+    },
+    "models/barco.udm4k22.inspection/barco.udm4k22.inspection.glb": {
+      "bytes": 1239440,
+      "sha256": "9583dc58786b7dd54442822b1b34b269aa5b2224dcb23ce1fa5b558b712744ba"
+    },
+    "models/barco.udm4k22.inspection/barco.udm4k22.manifest.json": {
+      "bytes": 2530,
+      "sha256": "df58d5efa596ff95e09605bc32d9114dfa74f7e86620f8f8283837e7e98f14a7"
+    },
+    "models/barco.udm4k22.inspection/evidence/front-light.png": {
+      "bytes": 86160,
+      "sha256": "23034131dda8a586c9da934560fdd796ba33ac5b423043e6c38869ac5d588264"
+    },
+    "models/barco.udm4k22.inspection/evidence/geometry.json": {
+      "bytes": 1114,
+      "sha256": "7aa3d1a5030c838322e6f1125fa3316f763fe7be9c2f13da07428eeb4f000d3d"
+    },
+    "models/barco.udm4k22.inspection/evidence/gltf-validation.json": {
+      "bytes": 5145,
+      "sha256": "59abfe001fd0ac1e12ce5c272b069709d0f4798105e01b9081ad3be99a7172a2"
+    },
+    "models/barco.udm4k22.inspection/evidence/io-dark.png": {
+      "bytes": 179963,
+      "sha256": "403124f28b649285b1062ecf983d8668b67309e4b0bc6ea5ef69693cb5d20f91"
+    },
+    "models/barco.udm4k22.inspection/evidence/io-light.png": {
+      "bytes": 182237,
+      "sha256": "a8e92f04e6cf47f92b807454ec96fe24639a8e0a8f3d1cf6cf09e16c85b7adce"
+    },
+    "models/barco.udm4k22.inspection/evidence/left-light.png": {
+      "bytes": 118650,
+      "sha256": "92d2ad00cd1f3f553a5599b4c7a62db3dc18a1511e5c3fa072783f6011301fc1"
+    },
+    "models/barco.udm4k22.inspection/evidence/overview-dark.png": {
+      "bytes": 258833,
+      "sha256": "476ac44349d88d9b4058f492b3212535f1270198698cc4d10ef7e89abf8e8824"
+    },
+    "models/barco.udm4k22.inspection/evidence/overview-light.png": {
+      "bytes": 262106,
+      "sha256": "d318c52227ba4d7cc6db6dbeae1a808c75dc2fd5df01a5578e61699b07ace967"
+    },
+    "models/barco.udm4k22.inspection/evidence/rear-light.png": {
+      "bytes": 204220,
+      "sha256": "29424a34e81129d3eac71af4ff33fb8b191f6018b56c70de79a800214fb6cad9"
+    },
+    "models/barco.udm4k22.inspection/evidence/roundtrip.json": {
+      "bytes": 608,
+      "sha256": "ee379a190f14b6dc4c0f023b1345d44463cc8900a6ca34430f99a2f8ed1857f6"
+    },
+    "models/barco.udm4k22.inspection/evidence/top-light.png": {
+      "bytes": 55255,
+      "sha256": "126665bdc33f4d66cd246beb3bfb751ac999b19b90ebb6b7316698b87b6678b3"
+    },
+    "models/barco.udm4k22.inspection/preview.jpg": {
+      "bytes": 21772,
+      "sha256": "77ddd7ac81079214b9dd0bf957bc8ad0ece5815062dc8b7b446247d72f8677d1"
+    },
+    "models/birddog.p240.inspection/birddog.p240.definition.json": {
+      "bytes": 77096,
+      "sha256": "86f3c08746f7e0da1c9b308f17023dfd845bd2c3c561e35cbf47d6213af289c8"
+    },
+    "models/birddog.p240.inspection/birddog.p240.inspection.glb": {
+      "bytes": 525300,
+      "sha256": "97b2c56070b5b45b6c9436babf38da9a23bd00324fc101f0730fafeac5f96f25"
+    },
+    "models/birddog.p240.inspection/birddog.p240.manifest.json": {
+      "bytes": 3638,
+      "sha256": "878e6595e8ba64cf7d948dae8176367df5dddc9a587a0e21467cdb4e5489a5af"
+    },
+    "models/birddog.p240.inspection/evidence/front.png": {
+      "bytes": 70420,
+      "sha256": "6b398ae594295c269551ff84cbda842c1d912cb52228bf77cde889098fbcc6c5"
+    },
+    "models/birddog.p240.inspection/evidence/geometry.json": {
+      "bytes": 2224,
+      "sha256": "a65a5fcdeb5adf594b2e7b78b98499442f8da448869b1502e1cca5697d1848fc"
+    },
+    "models/birddog.p240.inspection/evidence/gltf-validation.json": {
+      "bytes": 20056,
+      "sha256": "16a5ab67631de9310c17055845f1d2462e29248e271f6144e44595d68b36d996"
+    },
+    "models/birddog.p240.inspection/evidence/overview-dark.png": {
+      "bytes": 95272,
+      "sha256": "74fc12d855ed348abd72ec7b125aaa539a84361e48acade233eccf50a45896e0"
+    },
+    "models/birddog.p240.inspection/evidence/rear.png": {
+      "bytes": 80541,
+      "sha256": "9aff8ed1861fec7c28243d29529ae4bff82d24676d9eb3fcb773db9ff5497c17"
+    },
+    "models/birddog.p240.inspection/evidence/roundtrip.json": {
+      "bytes": 346,
+      "sha256": "54f7abd344d343781ed6d72bd063014633810f4007d756053be4306adca9b07a"
+    },
+    "models/birddog.p240.inspection/evidence/top.png": {
+      "bytes": 56934,
+      "sha256": "111e6bc8c9bc869dd5812065b415524db05c01cbbcf297f4543d010c52ad2166"
+    },
+    "models/birddog.p240.inspection/preview.jpg": {
+      "bytes": 13759,
+      "sha256": "4317f85d730ad52e27e0c57d5c6a7f984ce6765d6fce95dd9068093ce2cd9696"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.definition.json": {
+      "bytes": 496394,
+      "sha256": "abb3fcd9cf4f1d7770c0b6491918987a906e0e516e48ad1ff0416c61e38bbecd"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.inspection.glb": {
+      "bytes": 835560,
+      "sha256": "b0dfd79fd3ca9b1e1b8dcf07088153c8b83f49090d56cb227b59f514c7687afa"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/blackmagic.atemcameracontrolpanel.manifest.json": {
+      "bytes": 3681,
+      "sha256": "f879684cf337486d71ab5bf5359f07dcbbf154d2ec711798138ce0444ac8b367"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/evidence/front.png": {
+      "bytes": 99145,
+      "sha256": "f1fbdcc79b6b2b62b6e65a1f1e04d901a9f2d31530aed573525df385f3eb486f"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/evidence/geometry.json": {
+      "bytes": 10764,
+      "sha256": "46f87821752daa12baf652b0ee869468a5c902ed6ea851c7375783e87bc8e9ac"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/evidence/gltf-validation.json": {
+      "bytes": 102083,
+      "sha256": "fa2affc836d8a0bd86a6b7017d6c2b106ab1ab7f930c907aba9b9eadf9213250"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/evidence/overview-dark.png": {
+      "bytes": 210668,
+      "sha256": "c68c60f92ca416b4af1d6df74a3e49fce0ccec054014fb6281244cdf47250286"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/evidence/rear.png": {
+      "bytes": 38679,
+      "sha256": "3c6e11f019b65bf50ad4802399b4359b1350cdb3864d9b11a91be6212194a4bd"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/evidence/roundtrip.json": {
+      "bytes": 347,
+      "sha256": "fb7c8c19d7801832cfa3f9523ed3bbfeb7bc39b575affe32e3564afd79f23a79"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/evidence/top.png": {
+      "bytes": 114313,
+      "sha256": "e81eee3f0c9184e36276f79a2207a196ecd47263a6ac581a8fd4c8f502e4e476"
+    },
+    "models/blackmagic.atemcameracontrolpanel.inspection/preview.jpg": {
+      "bytes": 24683,
+      "sha256": "849beabe0aa9c03d27bb919126482ff3ea770228a67c51a7e23b4d270f45e55e"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.definition.json": {
+      "bytes": 987710,
+      "sha256": "da41b38e39c6a60189d6b0dc53906187915ba97a8f8f18b2b6435dc09011c548"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.inspection.glb": {
+      "bytes": 2961912,
+      "sha256": "ac8ac081b3e2dcb112e1e4f3697fadebbfb44e9d1d1d6f3b3c06c333eb2a0dec"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/blackmagic.atemtvshd8iso.manifest.json": {
+      "bytes": 3564,
+      "sha256": "9332d6c8048327cd4b1dd82ee2845da38ce4bbb362e6ab7de933bab34e292787"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/evidence/front.png": {
+      "bytes": 89504,
+      "sha256": "266ffe0f8cf53dc425642b7594938f1e88d4fc44520b7cfcf5d40f644d68935c"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/evidence/geometry.json": {
+      "bytes": 17874,
+      "sha256": "33714188a8c8798c350b00f83132baccd97ecc834bb15b9d5d62c9b19f6a66e2"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/evidence/gltf-validation.json": {
+      "bytes": 95125,
+      "sha256": "ed3691a9068114f4fddc1faa58a0e5e6ec59cecae6288a329d6cf9aae65f53b9"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/evidence/overview-dark.png": {
+      "bytes": 183087,
+      "sha256": "913525197b34ec45a2fe9cef36813a5577c15701e1f1fbe9be9d061d002e2582"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/evidence/rear.png": {
+      "bytes": 77689,
+      "sha256": "b3eecab9661f66f34d3aa36ed71853dfae91462207b59542aea182ad62cc89ab"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/evidence/roundtrip.json": {
+      "bytes": 353,
+      "sha256": "4cb57c26f811925250996001b6dad350f1023a9dad8f61e55b79872363e4041c"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/evidence/top.png": {
+      "bytes": 87165,
+      "sha256": "35441dfe827b67ee8d63aa8305dd2e6695ea76ed364853f5aa6aa8268c5e4eda"
+    },
+    "models/blackmagic.atemtvshd8iso.inspection/preview.jpg": {
+      "bytes": 22837,
+      "sha256": "1111f288653d628fe193a7fc413b67f97d3d37218f74af3ff8e66c1a345ef7cf"
+    },
+    "models/cartoni.maxima30.reference/README.md": {
+      "bytes": 3599,
+      "sha256": "abbc34426e404cca4546d04ae813c3d18d67750e11e07ebd1db516efa0416df3"
+    },
+    "models/cartoni.maxima30.reference/cartoni.maxima30.acceptance.json": {
+      "bytes": 50690,
+      "sha256": "acdd89607324eba64d84e8491d5f67de5500457f4eae92b8fc154d482b4c0207"
+    },
+    "models/cartoni.maxima30.reference/cartoni.maxima30.definition.json": {
+      "bytes": 120125,
+      "sha256": "6cd239d58fc330627f7c3a2ac00be82169fb1a43b2cd6282cf683332e6d91e41"
+    },
+    "models/cartoni.maxima30.reference/cartoni.maxima30.inspection.glb": {
+      "bytes": 3075048,
+      "sha256": "6dae6e4981686c37dcd7e9de1649bce1bfb9f730e2c726a9e461969e8f0962eb"
+    },
+    "models/cartoni.maxima30.reference/cartoni.maxima30.manifest.json": {
+      "bytes": 2553,
+      "sha256": "40e5272e6d1c8b5902aa612c8e6fbfa4001a2d1e39fa2e1f6fd5449c1f6bb1fb"
+    },
+    "models/cartoni.maxima30.reference/checklist.csv": {
+      "bytes": 22634,
+      "sha256": "c6fb4f4b638547ad662091b9328d93b4f3d5f2218ee80a805cebda6cfa7292af"
+    },
+    "models/cartoni.maxima30.reference/checklist.html": {
+      "bytes": 28027,
+      "sha256": "eb097b52b998b7e4bc6a8e4a4ea90c5a8de75772ef64cd3e3f3ded6d444cd7ac"
+    },
+    "models/cartoni.maxima30.reference/checklist.md": {
+      "bytes": 19124,
+      "sha256": "d3111db32c2a6c95f81a6a777f08fdd2a16c4c78526e31800d4bd2e52ac659ee"
+    },
+    "models/cartoni.maxima30.reference/evidence/assembled-rig.png": {
+      "bytes": 218482,
+      "sha256": "203c3368f6cd1fb982ec83148734f4bcd0dbd51a67453b8d8a065e402dac02e4"
+    },
+    "models/cartoni.maxima30.reference/evidence/baseline.json": {
+      "bytes": 421,
+      "sha256": "caee2d00c3d96d9b67b87e39154722d08262fd3cdc76ab65f00dee0b9d3d114c"
+    },
+    "models/cartoni.maxima30.reference/evidence/budgets.json": {
+      "bytes": 413,
+      "sha256": "fcdab8ec716366c593efc9d0c42f9a13de9417363a76e06a72b2e035d7f5e4c9"
+    },
+    "models/cartoni.maxima30.reference/evidence/consumer-profile.json": {
+      "bytes": 927,
+      "sha256": "2b987aef427c0d82b94021073dec25de62d98d94d0edf5742a3cf080198f3ccd"
+    },
+    "models/cartoni.maxima30.reference/evidence/failure-cases.json": {
+      "bytes": 2052,
+      "sha256": "68bf26f948572be563397f60a66297154ad0ed7677966743cacbad4b5f94fc01"
+    },
+    "models/cartoni.maxima30.reference/evidence/fallback.json": {
+      "bytes": 74,
+      "sha256": "4c1ed01a8b5790bbf22faf6bdf7aa39d57c3706e3a71f142da1b8b362035ad43"
+    },
+    "models/cartoni.maxima30.reference/evidence/geometry-roundtrip.json": {
+      "bytes": 742248,
+      "sha256": "b566810a27602c69c5a71ab9cef913553a04e4925255ca69ea9ea4afdbf0719d"
+    },
+    "models/cartoni.maxima30.reference/evidence/gltf-validation.json": {
+      "bytes": 34593,
+      "sha256": "476b288b2bf15459d9d21745dfff61265f9a7375930a0a4f4b26abc3089bf4fc"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-1440x900-dark.png": {
+      "bytes": 204431,
+      "sha256": "9a65cb512cf8ccb2c03493c535878df9ea36386cdaa81af0c76e28da48f0902c"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-1440x900-light.png": {
+      "bytes": 199719,
+      "sha256": "65e5fa9ed7d1b877159de67558c2912b1e0fd340b7d25f06b56fa61aab2b64a4"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-320x256-dark.png": {
+      "bytes": 18458,
+      "sha256": "728fcf2195d8918b5c60aa5609ddb0f506c74525ab9976207ae6937ddf4ad66a"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-320x256-light.png": {
+      "bytes": 18360,
+      "sha256": "0e811ae304a9bc60f12d3b8f3101cb50089c78b1ee6715db7a4b21517c33058f"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-375x812-dark.png": {
+      "bytes": 69109,
+      "sha256": "75a4c039482a9e445aa8bfd1236feebf81870d3be433f8f3e8b78e2cd5f376c1"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-375x812-light.png": {
+      "bytes": 67619,
+      "sha256": "22841338a3c9cd4a5d641c1ffb75904ddf8149d1622dbca23b0a3a96cbca070c"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-3840x1080-dark.png": {
+      "bytes": 242988,
+      "sha256": "1f7a7fcb237949955f0a9c34c809e608254190873d887c90afaa0a6409edb0c8"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-3840x1080-light.png": {
+      "bytes": 241506,
+      "sha256": "9c04489f3269030b3681ad1a8f21aa79269b072037918fb10c2ba3c3b75b5cc4"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-844x390-dark.png": {
+      "bytes": 67496,
+      "sha256": "213a64bd88ff1dd792d0e3823afe88c296fdee570ce31042e3cbc805f0bcce61"
+    },
+    "models/cartoni.maxima30.reference/evidence/head-844x390-light.png": {
+      "bytes": 66273,
+      "sha256": "1f087caf1607ccaa59e8673e29deff30e7bd7506371243de55af2a1308a67d27"
+    },
+    "models/cartoni.maxima30.reference/evidence/head.png": {
+      "bytes": 214295,
+      "sha256": "215f135e42a7d0477ec6c7f5675164eb76d4a59a373a51a17f37e6790321a38d"
+    },
+    "models/cartoni.maxima30.reference/evidence/headFront.png": {
+      "bytes": 204431,
+      "sha256": "9a65cb512cf8ccb2c03493c535878df9ea36386cdaa81af0c76e28da48f0902c"
+    },
+    "models/cartoni.maxima30.reference/evidence/headFrontRight.png": {
+      "bytes": 214082,
+      "sha256": "3a1f3ec53af823ebc1cc855b136c21675c6267d7e5ed05826929609e255caecb"
+    },
+    "models/cartoni.maxima30.reference/evidence/headRear.png": {
+      "bytes": 194779,
+      "sha256": "0aff8c16ec8131b6011d574553e077a6e1d754cf4bdff828523189f27fbd4b63"
+    },
+    "models/cartoni.maxima30.reference/evidence/headSide.png": {
+      "bytes": 208953,
+      "sha256": "b90706e0935dde8bc55578b90271afa16978f8f0dbc5e0f854849eb6785de459"
+    },
+    "models/cartoni.maxima30.reference/evidence/interactions.json": {
+      "bytes": 2825,
+      "sha256": "349381a08b47635dbff342805457872f32f8451b7be3e2d6fc5bb2d25ac12e2d"
+    },
+    "models/cartoni.maxima30.reference/evidence/keyboard.json": {
+      "bytes": 61,
+      "sha256": "7c7e09796a493d0dc5d7dc574b4e9b5712b5ac9a79ccd6fc8e0fdc2af261444e"
+    },
+    "models/cartoni.maxima30.reference/evidence/lifecycle.json": {
+      "bytes": 673,
+      "sha256": "7a14997e293193a38d4ebdf59827202d5a44f36c629af68389957339403fc151"
+    },
+    "models/cartoni.maxima30.reference/evidence/no-webgl.png": {
+      "bytes": 53441,
+      "sha256": "9c52d1e0ac71e1537319e271e0692046d2f7848d16603522b37b8eb7fda71f4d"
+    },
+    "models/cartoni.maxima30.reference/evidence/page-errors.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "models/cartoni.maxima30.reference/evidence/pointer-picking.json": {
+      "bytes": 948,
+      "sha256": "7d257debde990e4610bf84ea96614041f5deedab5616839fea8f40eb836c63c9"
+    },
+    "models/cartoni.maxima30.reference/evidence/practice-reset.json": {
+      "bytes": 293,
+      "sha256": "37bca679f7a6393c5c0dd7a34b87e15ec15aff81a6efaba225f849a71b792cd5"
+    },
+    "models/cartoni.maxima30.reference/evidence/top.png": {
+      "bytes": 130907,
+      "sha256": "61082f824f6c8bebb8fb3f51a2c70ece3f3efb5a58decfda9745ee462511e825"
+    },
+    "models/cartoni.maxima30.reference/evidence/unknown-selection.json": {
+      "bytes": 783,
+      "sha256": "924a4c558f2c7580bfbb680129039265ac31ab5dcdc3b77c1b6de071e1b5af4f"
+    },
+    "models/cartoni.maxima30.reference/evidence/verification-summary.json": {
+      "bytes": 301,
+      "sha256": "ead240e49f7ff5cda0fc7e1f922032fd160e81bad7509ba5e9f0b326c0c1a102"
+    },
+    "models/cartoni.maxima30.reference/evidence/viewports.json": {
+      "bytes": 15011,
+      "sha256": "0f7e3d8d927cd2def67bbe07faf46dcc06ca70f037847c23c80e888150a1f62d"
+    },
+    "models/cartoni.maxima30.reference/evidence/visual-review.json": {
+      "bytes": 1446,
+      "sha256": "9684c276bbaba282beacc40fc778723151586f7ada71fb946f4b9bc636eff007"
+    },
+    "models/cartoni.panbars.inspection/cartoni.panbars.definition.json": {
+      "bytes": 60382,
+      "sha256": "5e4422076b75a7444943652b3e03ecb1aed4479e037088298acf0ef6055d81a4"
+    },
+    "models/cartoni.panbars.inspection/cartoni.panbars.inspection.glb": {
+      "bytes": 290728,
+      "sha256": "9fee2784ba6694df8c38dd77cbe31f39d865146920b5b44aed5e04ee4e2760d3"
+    },
+    "models/cartoni.panbars.inspection/cartoni.panbars.manifest.json": {
+      "bytes": 2669,
+      "sha256": "2160cbc8c3cceb4d70f493211daddf6337af140e3d337dc6838cb2fc97f6e5ab"
+    },
+    "models/cartoni.panbars.inspection/evidence/front.png": {
+      "bytes": 43327,
+      "sha256": "22ab25d6bc4a3f2ae480f700b56597a60c34847f0f15a55e31c9f7c2db207138"
+    },
+    "models/cartoni.panbars.inspection/evidence/geometry.json": {
+      "bytes": 812,
+      "sha256": "a3848c5404d789b89982afa397bfe8fd8f8edd0705672f6b4f7dc642eb9447a6"
+    },
+    "models/cartoni.panbars.inspection/evidence/gltf-validation.json": {
+      "bytes": 15760,
+      "sha256": "a3760ce34419d4d80d77500b86355fde22d3eb9890763ab849d692b105d61a8f"
+    },
+    "models/cartoni.panbars.inspection/evidence/overview-dark.png": {
+      "bytes": 78052,
+      "sha256": "66e1ef31331f173ce1263d9e9853aa68deae9aca5e046ad1739305c7d3f387f6"
+    },
+    "models/cartoni.panbars.inspection/evidence/roundtrip.json": {
+      "bytes": 508,
+      "sha256": "160c9986c2c6bf1238f01dcbca598da7adca4c6c4388d677499845eb861e064d"
+    },
+    "models/cartoni.panbars.inspection/evidence/side.png": {
+      "bytes": 61475,
+      "sha256": "5c20d5379aa00126c58c7630a67d873be7fe072e73390282719e77fd5dfa09e9"
+    },
+    "models/cartoni.panbars.inspection/preview.jpg": {
+      "bytes": 9563,
+      "sha256": "c185b8b713d2de825c67689dd8740a4cbb89589db0295957e4b8fb8d2be35106"
+    },
+    "models/etc.fadewing2x20.inspection/etc.fadewing2x20.definition.json": {
+      "bytes": 486556,
+      "sha256": "c5ed6dc0f5c39521dd12ecc2ae50a6525c4bec76e5c2d2a8228a6236e168fb20"
+    },
+    "models/etc.fadewing2x20.inspection/etc.fadewing2x20.inspection.glb": {
+      "bytes": 575408,
+      "sha256": "2ad54c7b667393bc78e64596e4103683f9b914a273c7eb26b7742d0a5efe3ab3"
+    },
+    "models/etc.fadewing2x20.inspection/etc.fadewing2x20.manifest.json": {
+      "bytes": 3233,
+      "sha256": "5eb544818acaaa9402174e90b90dc8c70b8d091b159e59c9073f30ed9732b2b3"
+    },
+    "models/etc.fadewing2x20.inspection/evidence/front.png": {
+      "bytes": 55797,
+      "sha256": "fe159e727e462ec2e48d60a9b3399550f40016388130744fd0bcfbe80fe27717"
+    },
+    "models/etc.fadewing2x20.inspection/evidence/geometry.json": {
+      "bytes": 10359,
+      "sha256": "a1a90063637240abfa4989d89b81f6070401baaf66f25ff6db0b98dbff0b4f77"
+    },
+    "models/etc.fadewing2x20.inspection/evidence/gltf-validation.json": {
+      "bytes": 95125,
+      "sha256": "3e30befe8a29c2a2709e7f5b7444344e82802307bbeb83301a7cbb30cfdcd712"
+    },
+    "models/etc.fadewing2x20.inspection/evidence/overview-dark.png": {
+      "bytes": 166149,
+      "sha256": "9ead87d6c9ac4d494c1e25da6f80a368b65f5b3e9c72117189bb2e474ca36c5c"
+    },
+    "models/etc.fadewing2x20.inspection/evidence/rear.png": {
+      "bytes": 60800,
+      "sha256": "66ce744133eb0018ea29ce2f5d2d9d82e51401b9edc37ca8bee49b72cff98093"
+    },
+    "models/etc.fadewing2x20.inspection/evidence/roundtrip.json": {
+      "bytes": 351,
+      "sha256": "005dcc56867d98ba32f97bcf195c16e30c81d08bfb4ccef2dc17d3f7fc979640"
+    },
+    "models/etc.fadewing2x20.inspection/evidence/top.png": {
+      "bytes": 73169,
+      "sha256": "494c837e6136fc8685b5278caefdfd493f3b6475a0dde522b1b645cb08ebb225"
+    },
+    "models/etc.fadewing2x20.inspection/preview.jpg": {
+      "bytes": 23775,
+      "sha256": "c796e37fbcf135bfc7a52033c6e70b194bd08c83a6a3d8f69bad09c1feaf7562"
+    },
+    "models/etc.ion.inspection/etc.ion.definition.json": {
+      "bytes": 401128,
+      "sha256": "012187b8b1d06aaa29befc1737fdab7b2ef83c4942b19aa1bb1e9bece594afd0"
+    },
+    "models/etc.ion.inspection/etc.ion.inspection.glb": {
+      "bytes": 1505880,
+      "sha256": "8f94c6e5be23b9d1d1319af856a8e692b5a296faea0b809a3558607a615ec327"
+    },
+    "models/etc.ion.inspection/etc.ion.manifest.json": {
+      "bytes": 3215,
+      "sha256": "35f19f6b84ed8557c98ff3326ee7e8f0466d94ffdf861821b06ff78d2a9a8b9f"
+    },
+    "models/etc.ion.inspection/evidence/front.png": {
+      "bytes": 63315,
+      "sha256": "4f573934e9bd7ecaf897c623913f8d5967eed2a5ecc936e67951c4fb6f295685"
+    },
+    "models/etc.ion.inspection/evidence/geometry.json": {
+      "bytes": 8785,
+      "sha256": "06c5e2b8cb406fa8e2279d909c503f2748d2705cd46b9f497a63dd8c95eb3ece"
+    },
+    "models/etc.ion.inspection/evidence/gltf-validation.json": {
+      "bytes": 98216,
+      "sha256": "818f0e04f9057a420a62b33788687c9736b78f7218696247e5e8a63c0d68473c"
+    },
+    "models/etc.ion.inspection/evidence/overview-dark.png": {
+      "bytes": 152299,
+      "sha256": "d98835447058e2ecffe37738e56c35e1ad18c9dfd03a1b79307046a624c9f8e0"
+    },
+    "models/etc.ion.inspection/evidence/rear.png": {
+      "bytes": 57781,
+      "sha256": "cca2896e5b2ad70e42e19050d3286a67475e3c73f8563ebdd881f95fe0c84791"
+    },
+    "models/etc.ion.inspection/evidence/roundtrip.json": {
+      "bytes": 351,
+      "sha256": "2b90be393fd4d9ea7c9a8471464c5f40ef608db99ca63e0e56e6877c7909264e"
+    },
+    "models/etc.ion.inspection/evidence/top.png": {
+      "bytes": 81868,
+      "sha256": "b4a3de53b891768ee78b2910c783c9977f86f30b77ffb23661cdf5ea6a2aa972"
+    },
+    "models/etc.ion.inspection/preview.jpg": {
+      "bytes": 19043,
+      "sha256": "880410dafbad7cf508e5f3e7f9abf4b177e01ec65b721ec7e16ab42513fe4476"
+    },
+    "models/etc.smartfade1248.inspection/etc.smartfade1248.definition.json": {
+      "bytes": 835688,
+      "sha256": "cb90cac68e2c04bd5d0dd49593d55f1b0ddb4721e13d2258c957f2565b9f435b"
+    },
+    "models/etc.smartfade1248.inspection/etc.smartfade1248.inspection.glb": {
+      "bytes": 2451596,
+      "sha256": "75919b2561f713fc124371ff02777cd706666bd386f52262a2370dd6e8862a2f"
+    },
+    "models/etc.smartfade1248.inspection/etc.smartfade1248.manifest.json": {
+      "bytes": 3267,
+      "sha256": "116fda0d498b3a5ea75eafceda13ba82c0f428670eeceb060a81a8d7e00f29eb"
+    },
+    "models/etc.smartfade1248.inspection/evidence/front.png": {
+      "bytes": 66568,
+      "sha256": "28061e0b7134040402f9fb3fb07c6defd00a42d0ec930a22be26e05bd2a32d69"
+    },
+    "models/etc.smartfade1248.inspection/evidence/geometry.json": {
+      "bytes": 6644,
+      "sha256": "5ea44d301b9af9df663c95222eccd1ccb7e0428b38d9dce24bf9caa5f2dc5540"
+    },
+    "models/etc.smartfade1248.inspection/evidence/gltf-validation.json": {
+      "bytes": 95165,
+      "sha256": "6100685ae5372a195dc7b7015bc47b3d54898145d3e276cec2fa264540b05c9e"
+    },
+    "models/etc.smartfade1248.inspection/evidence/overview-dark.png": {
+      "bytes": 184795,
+      "sha256": "7a9f99b67699c8b306e87e6fcfbf907ac93faafc0f9651aaa1e754977aaae619"
+    },
+    "models/etc.smartfade1248.inspection/evidence/rear.png": {
+      "bytes": 82598,
+      "sha256": "9fbe04e3653cfc68f4ba9207ab64adc37d027bbf2776b15b3ad024d2136a41d0"
+    },
+    "models/etc.smartfade1248.inspection/evidence/roundtrip.json": {
+      "bytes": 349,
+      "sha256": "c303601f98c954af00fd23cb16cf1dff15db273f6244a5f73cf6f77747b581f0"
+    },
+    "models/etc.smartfade1248.inspection/evidence/top.png": {
+      "bytes": 76091,
+      "sha256": "f9b68ca1df282537610f049661ff9ea0ec864c732529e26d0b09d4ea4840f2ec"
+    },
+    "models/etc.smartfade1248.inspection/preview.jpg": {
+      "bytes": 24181,
+      "sha256": "59cac94bbccc64c8e45545a134be6e1cc0ac612d703b7d1be71191bfc423c484"
+    },
+    "models/fmp.camerarig.inspection/evidence/front.png": {
+      "bytes": 83424,
+      "sha256": "57cbf611f9f9fe393e1b97f31e53b41876c39b05b4e6f20e3250aef161cbe417"
+    },
+    "models/fmp.camerarig.inspection/evidence/geometry.json": {
+      "bytes": 14247,
+      "sha256": "132f1dad478b5673340c25e4b8cfae0a8be06b91cf05d346f8128c977360d782"
+    },
+    "models/fmp.camerarig.inspection/evidence/gltf-validation.json": {
+      "bytes": 95166,
+      "sha256": "9695a35601b891e9414e15c0f5db7a613a9a641b20859a1c32a1b856f84aeb26"
+    },
+    "models/fmp.camerarig.inspection/evidence/overview-dark.png": {
+      "bytes": 154784,
+      "sha256": "226b64ebc29294e1e066d755592dac046ba3145411c763c0c17b013ea68e9458"
+    },
+    "models/fmp.camerarig.inspection/evidence/rear.png": {
+      "bytes": 101897,
+      "sha256": "ad10879d5de690171564d8b7768f3dddf584884128977f46fcb2a160a26befb4"
+    },
+    "models/fmp.camerarig.inspection/evidence/roundtrip.json": {
+      "bytes": 354,
+      "sha256": "a0d8023aa2116c73ceb469eac9c398d77129ab949e857ac764cb9bf9ac738f2a"
+    },
+    "models/fmp.camerarig.inspection/evidence/side.png": {
+      "bytes": 92437,
+      "sha256": "c398bae41dad1d29924ec75a861b27294b9c53d93f71874a287822063ea05253"
+    },
+    "models/fmp.camerarig.inspection/evidence/top.png": {
+      "bytes": 48195,
+      "sha256": "90c13899576a927bbe312d838d9f61afed99431cf95748d4096234296d5f3b8a"
+    },
+    "models/fmp.camerarig.inspection/fmp.camerarig.definition.json": {
+      "bytes": 1244763,
+      "sha256": "e4b3dc73873e704abac679a42aa19b330321dff8a34b9739e8290ccc532850af"
+    },
+    "models/fmp.camerarig.inspection/fmp.camerarig.inspection.glb": {
+      "bytes": 11634836,
+      "sha256": "0fd925a440181e93ed347a39068704468579b5fc4826438930d3fd225ef4914f"
+    },
+    "models/fmp.camerarig.inspection/fmp.camerarig.manifest.json": {
+      "bytes": 3519,
+      "sha256": "44fa3d852f9c0a4cd83cb7a86565f0529e585226be138ababf271c981f253b49"
+    },
+    "models/fmp.camerarig.inspection/preview.jpg": {
+      "bytes": 13193,
+      "sha256": "4a758339b8c4d34776b652d514efff06b493f500bbdc16c537cbc145e030587b"
+    },
+    "models/fmp.camerarig.inspection/previews/R01.jpg": {
+      "bytes": 24830,
+      "sha256": "d60b1256667b8e79385db9b32692483b9abfaae443d0e62668516a7989f407fd"
+    },
+    "models/fmp.camerarig.inspection/previews/R02.jpg": {
+      "bytes": 25296,
+      "sha256": "81e07a566da495c53904db36766dcea987d80a83331caf8375789ae5c5138481"
+    },
+    "models/fmp.camerarig.inspection/previews/R03.jpg": {
+      "bytes": 19895,
+      "sha256": "833019d03278eb1a07558356ec6fbd99632a96bfa5d8735082bb24ef44ba2314"
+    },
+    "models/fmp.camerarig.inspection/previews/R04.jpg": {
+      "bytes": 27795,
+      "sha256": "82453bcd74b7b404a114bb323799960dc332fd3ce56452e194a0ad0c56a97988"
+    },
+    "models/fmp.camerarig.inspection/previews/R05.jpg": {
+      "bytes": 13991,
+      "sha256": "d5d41567167bd445ed7cbb3256d6955ec21d5f7d1c5aefdd01039835a3e88202"
+    },
+    "models/fmp.camerarig.inspection/previews/R06.jpg": {
+      "bytes": 31772,
+      "sha256": "34b6775cdff4e6e0594cb9cd28e86c626bb6bd0fc70ac46bc01fdecd78135e70"
+    },
+    "models/fmp.camerarig.inspection/previews/R07.jpg": {
+      "bytes": 16185,
+      "sha256": "6b85061e88bdb52ec1799933cf6eb9d38fc801a4cd154bba461583beed00547b"
+    },
+    "models/fmp.camerarig.inspection/previews/R08.jpg": {
+      "bytes": 33003,
+      "sha256": "0f32e509aa661293149f692823517aa1ff95fa254c9e358e7d048eca85638484"
+    },
+    "models/fmp.camerarig.inspection/previews/R09.jpg": {
+      "bytes": 34705,
+      "sha256": "b90667eefb2fb3d30373e9d38bbcd71a5ea7ec140086add6d372f8617ced1538"
+    },
+    "models/fmp.camerarig.inspection/previews/R10.jpg": {
+      "bytes": 26883,
+      "sha256": "e130a3e0de49b86abcf3af3d269322e283264a34c7f3a4de54e87664858aba3c"
+    },
+    "models/fmp.camerarig.inspection/previews/R11.jpg": {
+      "bytes": 30295,
+      "sha256": "9ba9d105dbe6af01accc63f968e8066408dbcfdfdfdb339bdd77bd37a364c4da"
+    },
+    "models/fmp.camerarig.inspection/previews/R12.jpg": {
+      "bytes": 32199,
+      "sha256": "1a1823d2f32b23ba830acaee0afc29fd30b5967ab9f9a5e25f7b5ea31aa6289a"
+    },
+    "models/fmp.camerarig.inspection/previews/R13.jpg": {
+      "bytes": 14080,
+      "sha256": "0b821117f77b52b00005303740117f055da1194bce43bd005f4a4e2f9bc74cb3"
+    },
+    "models/fujinon.xa66.inspection/evidence/front.png": {
+      "bytes": 73006,
+      "sha256": "d60813b347fb6a4f01cda116ef87aaed9ce87eb665d482eac1776dfac30032c9"
+    },
+    "models/fujinon.xa66.inspection/evidence/geometry.json": {
+      "bytes": 3731,
+      "sha256": "84638dc71a74a610344b3f6d0eb2211637e25d4fec471c4aba78b00d16da40de"
+    },
+    "models/fujinon.xa66.inspection/evidence/gltf-validation.json": {
+      "bytes": 24192,
+      "sha256": "8bef1b83e3bf1ab7d06d3cc4c6f7d2835369d90c39f9c43b025ef4698360fd14"
+    },
+    "models/fujinon.xa66.inspection/evidence/overview-dark.png": {
+      "bytes": 135235,
+      "sha256": "03086e0f57a3bc136428c28d1473049973b46cfde8ef6a0ddc29ad933ec241f1"
+    },
+    "models/fujinon.xa66.inspection/evidence/roundtrip.json": {
+      "bytes": 622,
+      "sha256": "90696e6d060bd7c85c2d09c31813897e2504ef78c0871aecdf1f9b449cc7974f"
+    },
+    "models/fujinon.xa66.inspection/evidence/side.png": {
+      "bytes": 74477,
+      "sha256": "492e5f289f8fb7354728f6aef67dd128383fe5fe9e36d0d23ed1413c3779e2ae"
+    },
+    "models/fujinon.xa66.inspection/fujinon.xa66.definition.json": {
+      "bytes": 86743,
+      "sha256": "15cca261090f6be52a9e7e49ef8c30a58be5f821b84b74bbffafb51ba4bd5761"
+    },
+    "models/fujinon.xa66.inspection/fujinon.xa66.inspection.glb": {
+      "bytes": 2361520,
+      "sha256": "7641d24dfaa91843a6fcfabba1b4ce6adb117a7da5d92d030fb9555b6d4839ba"
+    },
+    "models/fujinon.xa66.inspection/fujinon.xa66.manifest.json": {
+      "bytes": 2664,
+      "sha256": "bdb7ec094658be77f100581a3356338ea717714d1a03d15c011f2830b0521d0e"
+    },
+    "models/fujinon.xa66.inspection/preview.jpg": {
+      "bytes": 13944,
+      "sha256": "2a9d904c5f6d96256b81a353ac2553e440a445d0ba5e94b0e7238434dbb7714c"
+    },
+    "models/generic.camerabody.inspection/evidence/front.png": {
+      "bytes": 30300,
+      "sha256": "0277f085d9a735d3734fb287de7208643364f0c05f447959b3bdfe64e039ee8a"
+    },
+    "models/generic.camerabody.inspection/evidence/geometry.json": {
+      "bytes": 788,
+      "sha256": "c1ef1bc1ff0f12552aad1437a8a67fb93ea9108303ecbb7a559e99e5922ae2fd"
+    },
+    "models/generic.camerabody.inspection/evidence/gltf-validation.json": {
+      "bytes": 9070,
+      "sha256": "6bcfb7b96199b4082b33b03ea2ad508ae119c88988cd89b725dda9989498cd5c"
+    },
+    "models/generic.camerabody.inspection/evidence/overview-dark.png": {
+      "bytes": 73291,
+      "sha256": "382ac05fb17b4525ccb58cc18fda7236eafebc4a843c719a3d62451c738d3b37"
+    },
+    "models/generic.camerabody.inspection/evidence/roundtrip.json": {
+      "bytes": 485,
+      "sha256": "62bb6a4e6d7701e672ea8ea010a572b618e257313d4d3033b471d2280e780b13"
+    },
+    "models/generic.camerabody.inspection/evidence/side.png": {
+      "bytes": 43843,
+      "sha256": "ffb2c4a0c4008903fc3bf5c22eeec5ce1456363801344c460b49ac430011f61c"
+    },
+    "models/generic.camerabody.inspection/generic.camerabody.definition.json": {
+      "bytes": 31399,
+      "sha256": "962fd923117d1e79bb32f5767361d6e7c340994eae992ed08df9085badb41e8d"
+    },
+    "models/generic.camerabody.inspection/generic.camerabody.inspection.glb": {
+      "bytes": 193080,
+      "sha256": "d20c6f233c304b04ce995beed6de41bb165dc176bae595b449e761d5e7d27218"
+    },
+    "models/generic.camerabody.inspection/generic.camerabody.manifest.json": {
+      "bytes": 2675,
+      "sha256": "ae225e620f3aaec705e4e45cbe0c7612333609c0ffbcea5bc0d0e7bf9670f320"
+    },
+    "models/generic.camerabody.inspection/preview.jpg": {
+      "bytes": 11915,
+      "sha256": "9e0b18a1aaac5cf7266f3438baff7d4acc92cc7da691ede8747f1143db9eb0c0"
+    },
+    "models/generic.lenscradle.inspection/evidence/front.png": {
+      "bytes": 42553,
+      "sha256": "869b42beb8fda6a118087ee13b62a8969e57c75bd00801642e8a97dabfad7e01"
+    },
+    "models/generic.lenscradle.inspection/evidence/geometry.json": {
+      "bytes": 781,
+      "sha256": "0fe9ecb55cababa2f413daec87bda8498bcf103889ec34c3a604d70b5a51bf53"
+    },
+    "models/generic.lenscradle.inspection/evidence/gltf-validation.json": {
+      "bytes": 1962,
+      "sha256": "603b89e48ca5931407095f298a022c19b9bea6ccbcd9cc17c4e8b191a4aabb85"
+    },
+    "models/generic.lenscradle.inspection/evidence/overview-dark.png": {
+      "bytes": 68472,
+      "sha256": "53a895d1b7ccb2d6c82a19254eb16d0420da76514ec83aaa7402c480cb3b7a42"
+    },
+    "models/generic.lenscradle.inspection/evidence/roundtrip.json": {
+      "bytes": 484,
+      "sha256": "3a7a2672a671174a15e320cba8fef96b4b71116946695b290c8285cf535076f5"
+    },
+    "models/generic.lenscradle.inspection/evidence/side.png": {
+      "bytes": 37108,
+      "sha256": "7fe29fcfff5fbc32658ed60569173853f0a8fa60873ffc006b352330bcbb9df3"
+    },
+    "models/generic.lenscradle.inspection/generic.lenscradle.definition.json": {
+      "bytes": 10168,
+      "sha256": "cc8402df52bae42d1014a802e4a4522a138957acddfd766bb0738a86312e5320"
+    },
+    "models/generic.lenscradle.inspection/generic.lenscradle.inspection.glb": {
+      "bytes": 60696,
+      "sha256": "2051b233003c1acdc2bae820fc6873e6f2e7ca553e9f75ce4d2fe3ca8532cea8"
+    },
+    "models/generic.lenscradle.inspection/generic.lenscradle.manifest.json": {
+      "bytes": 2674,
+      "sha256": "87b481aaf7e62f4cbd2091f498b96bb6eeb7f13f49bffaf33b2f732593356162"
+    },
+    "models/generic.lenscradle.inspection/preview.jpg": {
+      "bytes": 7586,
+      "sha256": "9c3d17df67efd9f5add59dd87d8912296f7acde64187a5b5cd67e771110c5386"
+    },
+    "models/generic.studiofinder.inspection/evidence/front.png": {
+      "bytes": 30635,
+      "sha256": "5aeac194afcf2c70d6c183a1a9a1a017c92c59ac21063beb09c33ea2684ddeca"
+    },
+    "models/generic.studiofinder.inspection/evidence/geometry.json": {
+      "bytes": 787,
+      "sha256": "de33a32e926af9ed9ba6a413f1f8496f5d5e6a93fbea6f4bccbcc16dcc365cd9"
+    },
+    "models/generic.studiofinder.inspection/evidence/gltf-validation.json": {
+      "bytes": 2990,
+      "sha256": "d9356bd3e0e663edb8017415892c6dcd98a8b25767aa65f27cf32544dae2fbcb"
+    },
+    "models/generic.studiofinder.inspection/evidence/overview-dark.png": {
+      "bytes": 54754,
+      "sha256": "669f26913986dd0c24bec945ab395a850d4732557bdce212f5932757a9644304"
+    },
+    "models/generic.studiofinder.inspection/evidence/roundtrip.json": {
+      "bytes": 506,
+      "sha256": "5bf79f7030e7c35d8cb61337149244cb29dab953d0daf87be63526f81f434f1d"
+    },
+    "models/generic.studiofinder.inspection/evidence/side.png": {
+      "bytes": 26684,
+      "sha256": "40098fda4e8799d5643089fdd5019c692effd1530988833864dcf973f3f6bd84"
+    },
+    "models/generic.studiofinder.inspection/generic.studiofinder.definition.json": {
+      "bytes": 11783,
+      "sha256": "e46f480ae225453ff5cc8f6402733a58831aa0af328a165e0501f449755aa755"
+    },
+    "models/generic.studiofinder.inspection/generic.studiofinder.inspection.glb": {
+      "bytes": 84908,
+      "sha256": "eb7b65e84cc4160998fd05ce83754e7e26963dd9ba3da2bcff2d4d706e0286e4"
+    },
+    "models/generic.studiofinder.inspection/generic.studiofinder.manifest.json": {
+      "bytes": 2678,
+      "sha256": "fba10d670be97dfdb802ae0382e5c70af6645ff7dcab3338371344ec0a7816b8"
+    },
+    "models/generic.studiofinder.inspection/preview.jpg": {
+      "bytes": 9556,
+      "sha256": "6ffaa796df7e38dbcfac0621a0bd4b528a22c6f9b2fa164be6ee20d6a4fe24cc"
+    },
+    "models/generic.tripod.inspection/evidence/front.png": {
+      "bytes": 80998,
+      "sha256": "959d302ea70eebcd21c46a6cb4d7963ab94599fc9ac3be4edaee6ade5864d6e5"
+    },
+    "models/generic.tripod.inspection/evidence/geometry.json": {
+      "bytes": 795,
+      "sha256": "49b67e5b307c9cc2994d336cf6880f6af3716a3ba0e0aa02f4152215b290694e"
+    },
+    "models/generic.tripod.inspection/evidence/gltf-validation.json": {
+      "bytes": 6121,
+      "sha256": "3ac25a14dd58633a292fb52f50043bc7a18fcdf0b5bdcd686d076d9a6b1fb106"
+    },
+    "models/generic.tripod.inspection/evidence/overview-dark.png": {
+      "bytes": 115405,
+      "sha256": "95664efd3b0b14c343157fc6208678f1eedef3e59abb69275f6924b5d7c29de4"
+    },
+    "models/generic.tripod.inspection/evidence/roundtrip.json": {
+      "bytes": 487,
+      "sha256": "f8cefccde91f3b71ff63082b8a557827c43d35e8dc5cb2eafac9f55410419dd4"
+    },
+    "models/generic.tripod.inspection/evidence/side.png": {
+      "bytes": 77101,
+      "sha256": "f6d1bd717e792e0dba786c367bab5a12ba781819c7e0943c5ee9ddf7232ae7e7"
+    },
+    "models/generic.tripod.inspection/generic.tripod.definition.json": {
+      "bytes": 25439,
+      "sha256": "ccfbfe50eb6523911bfe2ecb36989a511e16fdff224649e7815848768c838085"
+    },
+    "models/generic.tripod.inspection/generic.tripod.inspection.glb": {
+      "bytes": 284364,
+      "sha256": "ec9360e18a2adc17d558bb64b22ad2a261fcc1e45f355674d614bff1c2f54e86"
+    },
+    "models/generic.tripod.inspection/generic.tripod.manifest.json": {
+      "bytes": 2667,
+      "sha256": "c2c9b9c1f8fd7c81eb0e3545aea60020e51de9d0d4f018d0af5bbcdf4392ae1e"
+    },
+    "models/generic.tripod.inspection/preview.jpg": {
+      "bytes": 10599,
+      "sha256": "b43946608702885d9794152308d72c3f767ca1142289aac1b8b0d86b0f854825"
+    },
+    "models/panasonic.ptdw830.inspection/README.md": {
+      "bytes": 6723,
+      "sha256": "03888ca3d74b9d0382bd9b30fd2aa9a8556e13da090974a0af666b7d2dc19f4f"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/bottom-light.png": {
+      "bytes": 68972,
+      "sha256": "ef5944c863ccb3defd311b9e1e3e743600d0d21628419c241a8ff5ef85b5af15"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/front-light.png": {
+      "bytes": 96863,
+      "sha256": "cbb89ef2b1590328135e4f2f6cc80ae941b20ceadeaca136280de6fce0db057b"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/geometry.json": {
+      "bytes": 2198,
+      "sha256": "136838764ed08644a4337800e9419ab05179fc73d6326dbc60396a8671a47528"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/gltf-validation.json": {
+      "bytes": 13917,
+      "sha256": "0366601855f212387b13148ee2e9c1299e10beca1d48e8f440066c836e460bbd"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/io-dark.png": {
+      "bytes": 138182,
+      "sha256": "c147683978d32308c2316b76fbbd4bb852cb83778e8fcfd3f39a1f044d0f3856"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/io-light.png": {
+      "bytes": 139851,
+      "sha256": "84b1af73f82b14b7027d6f24eee0fe4f881130b56db9c9659ea52bc4cd7f6293"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/lampBay-light.png": {
+      "bytes": 315118,
+      "sha256": "452a238d667d2049a3a864839396437ddf3a1e3dd1a48e85cf0c51b264b2b2e3"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/left-light.png": {
+      "bytes": 127907,
+      "sha256": "3c30db2847edcd88aff599af3b8f3a0f51b60a5c5ed928c1d8f835d131d9da2f"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/overview-dark.png": {
+      "bytes": 208951,
+      "sha256": "e6271d5cef918468d6627a0955db6077480e591d39d7bee1a959a4b244167531"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/overview-light.png": {
+      "bytes": 210709,
+      "sha256": "524cbfee27113c70b0326047cedfcbb543a8b6948e2991edfdb220e82a1a86a4"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/rear-light.png": {
+      "bytes": 270362,
+      "sha256": "634712d4b03139c23af31a3e2e8722e8a66cc40bcac7f1c0d1f36001cf9677e8"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/roundtrip.json": {
+      "bytes": 865,
+      "sha256": "9f33d864a6042a6aa561510d67b013c0c0ecee0a0341b4c425f74df8434c8d52"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/state-coveropen.png": {
+      "bytes": 218169,
+      "sha256": "97c3b0533eeb784108552dfcaf40f6e9f85a40a86f9196f4309b9edaf46de5d5"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/state-filtercaseout.png": {
+      "bytes": 248401,
+      "sha256": "3e31aa78f20228ffb76c40b5814bb029ef3baf3b145019b2877e24bd1ef25853"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/state-lampunit1out.png": {
+      "bytes": 214133,
+      "sha256": "8f217e32ad2a5f34765267b63afc003f11c6c0723df7f05a1b9103e93726c396"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/state-lampunit2out.png": {
+      "bytes": 217641,
+      "sha256": "a5b4dc1f91a573aac68a5acf01d3a11ea8868bd032247a168b5a133382810934"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/states.json": {
+      "bytes": 2770,
+      "sha256": "217c5de7822ae8d3194adccec58f42f30c51e6a20e185a44e42fb38566e1bc0f"
+    },
+    "models/panasonic.ptdw830.inspection/evidence/top-light.png": {
+      "bytes": 75808,
+      "sha256": "c883d6035d19ca3dd7849a399211f7d99903fc50fda27a5341fd188600830b2e"
+    },
+    "models/panasonic.ptdw830.inspection/panasonic.ptdw830.definition.json": {
+      "bytes": 283539,
+      "sha256": "d89f80a3ab7daaaa7994989f90ca2022fc518f934b7d2b609a5bd2586f5fb0ea"
+    },
+    "models/panasonic.ptdw830.inspection/panasonic.ptdw830.inspection.glb": {
+      "bytes": 1757124,
+      "sha256": "b555022fc2ba289d341668605a6d99760dfe13552db31058c91b602d128caaba"
+    },
+    "models/panasonic.ptdw830.inspection/panasonic.ptdw830.manifest.json": {
+      "bytes": 2685,
+      "sha256": "83e11ef2f9486633124e25eaf64898b3a638726ec4497af1f2cbe71a932a9b7b"
+    },
+    "models/panasonic.ptdw830.inspection/preview.jpg": {
+      "bytes": 20306,
+      "sha256": "dbcd16d15f639b9f387dec1fc0c1887e423857f975ce702cb429c63ac3b4960d"
+    },
+    "models/panasonic.ptrz970.inspection/README.md": {
+      "bytes": 4361,
+      "sha256": "cd0e67036ff32863814ec923a959595acb08d4bcb165bcd3c587a6e909c7a595"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/bottom-light.png": {
+      "bytes": 60439,
+      "sha256": "88f195d66afaebe559415b34a2b54dd82678f723dbcc7d6f37d091c4986837ef"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/front-light.png": {
+      "bytes": 96307,
+      "sha256": "acb46deafb18b8836c3e3a82492e45dc35e49df95f86682813e66b2c476afe70"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/geometry.json": {
+      "bytes": 1819,
+      "sha256": "f1ce4a1e20e3fbba67a5a0fd396a1c12226584a260d65d293fdb0fb7ebf5ff64"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/gltf-validation.json": {
+      "bytes": 12405,
+      "sha256": "acde54d91fc369e2a56d5dbc664498411c4a84799106a2809647dc5abc57d7d1"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/io-dark.png": {
+      "bytes": 135109,
+      "sha256": "333c49ce63aad5dd38aef21b539a052c1c9169132902bf9146208a27adb8ff11"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/io-light.png": {
+      "bytes": 136676,
+      "sha256": "6f533367718b41d9d46cfa03dc5809bb1326c8f86a7958885d9e915a9c615b40"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/left-light.png": {
+      "bytes": 192510,
+      "sha256": "99a0bda0fc1cf869042669c62441df396be35d1ebf0dc68ae18c888cbbe1f22e"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/overview-dark.png": {
+      "bytes": 204476,
+      "sha256": "51353bd12d9ef9fdd3d4f834fc8c22b667456de35ad8323331b7e1cecaab5ed5"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/overview-light.png": {
+      "bytes": 205882,
+      "sha256": "acc21ae66e6c7ea9ad8feb4801b0b2b41b49dfeb1a188e0f200455b2fd75c061"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/rear-light.png": {
+      "bytes": 211854,
+      "sha256": "e868ac8fd3c8be33ebf554754cfec89c5c7c89923aa9976959b8896f543c8152"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/roundtrip.json": {
+      "bytes": 691,
+      "sha256": "7ae9e8a619663d94eddc164940a5046a728c6b5594c9661371f019ffe2b9b3fe"
+    },
+    "models/panasonic.ptrz970.inspection/evidence/top-light.png": {
+      "bytes": 75811,
+      "sha256": "3fee01e8a5d45411954319ea88c54bb956892aeb8d114caf3aec2a974ed9df8d"
+    },
+    "models/panasonic.ptrz970.inspection/panasonic.ptrz970.definition.json": {
+      "bytes": 170131,
+      "sha256": "24e31db2c4adb30f122da1c41156c15e677ad5c47062c8a7b19901b2b678b8ba"
+    },
+    "models/panasonic.ptrz970.inspection/panasonic.ptrz970.inspection.glb": {
+      "bytes": 1245480,
+      "sha256": "0c139dd9d72c73f55f86631b188e2e9c513d73423df7d7d1a053cc030d4a8006"
+    },
+    "models/panasonic.ptrz970.inspection/panasonic.ptrz970.manifest.json": {
+      "bytes": 2685,
+      "sha256": "f487c8a37794f4948077ea450e7868165419a7146167085cdbcda9167e69740a"
+    },
+    "models/panasonic.ptrz970.inspection/preview.jpg": {
+      "bytes": 20076,
+      "sha256": "d3f02e97b3cb05b4ec8fe6a8f7ed7e6daef69f5cae3ef4642ca53c8007291a9c"
+    },
+    "models/ptzoptics.superjoyg1.inspection/evidence/front.png": {
+      "bytes": 56135,
+      "sha256": "37c9bcee254aaca1e2d8c24a7dedf5721ea46f652d7a9c5ee248b47b1b0d3738"
+    },
+    "models/ptzoptics.superjoyg1.inspection/evidence/geometry.json": {
+      "bytes": 5302,
+      "sha256": "e7d2055fcc656b316171f6f7de98357efc27d5e91fdc0699183ab8df3f757d0b"
+    },
+    "models/ptzoptics.superjoyg1.inspection/evidence/gltf-validation.json": {
+      "bytes": 70252,
+      "sha256": "803342aba35600a501710e7170fc64b4b077c1e3dd4aa90b487407b5f516d947"
+    },
+    "models/ptzoptics.superjoyg1.inspection/evidence/overview-dark.png": {
+      "bytes": 117487,
+      "sha256": "74f26612fdc27636c4235a16cedae2b77a22d0acc20e6075e7a3f8508c82f406"
+    },
+    "models/ptzoptics.superjoyg1.inspection/evidence/rear.png": {
+      "bytes": 62810,
+      "sha256": "09f17a219ac7199e2cde3a904f3f84234c16b37de195e6781858961de39394b5"
+    },
+    "models/ptzoptics.superjoyg1.inspection/evidence/roundtrip.json": {
+      "bytes": 356,
+      "sha256": "c29ffb05564c3d773d3289608bcea3c5e061fcc24766d1cfe752d0c9da5a71af"
+    },
+    "models/ptzoptics.superjoyg1.inspection/evidence/top.png": {
+      "bytes": 57642,
+      "sha256": "246940902d88cb4890911db515cceea05a35d159e7a320fda4b024e8fbe2527a"
+    },
+    "models/ptzoptics.superjoyg1.inspection/preview.jpg": {
+      "bytes": 14266,
+      "sha256": "583c0604b0d0bc10968d8fb5541fe1b23effdcfcfb9a85c5f83eafca6557851c"
+    },
+    "models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.definition.json": {
+      "bytes": 285481,
+      "sha256": "6a5bbe9a9f58844706acb848c5f0a5a36969fdbdbd8a6999fc0bb7d3ef425766"
+    },
+    "models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.inspection.glb": {
+      "bytes": 1634580,
+      "sha256": "cd2310196794ba5b17997ec243261d91759692a73ad0d855a27c582f8a3898d2"
+    },
+    "models/ptzoptics.superjoyg1.inspection/ptzoptics.superjoyg1.manifest.json": {
+      "bytes": 3774,
+      "sha256": "328d726e9b34caa40352105cd6622389570f810f075db898a0ddbca8835dda34"
+    }
+  }
+}

@@ -1,0 +1,2964 @@
+{
+  "schema_version": "1.0",
+  "guide_id": "ion-classic-universal-2x20",
+  "revision": "0.1-prerequisites",
+  "sources": [
+    {
+      "source_id": "ion29",
+      "kind": "manufacturer_document",
+      "locator": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737500525"
+    },
+    {
+      "source_id": "ion31",
+      "kind": "manufacturer_document",
+      "locator": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737510864"
+    },
+    {
+      "source_id": "wingguide",
+      "kind": "manufacturer_document",
+      "locator": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737475818"
+    },
+    {
+      "source_id": "iondata",
+      "kind": "manufacturer_document",
+      "locator": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737481193"
+    },
+    {
+      "source_id": "wingdata",
+      "kind": "manufacturer_document",
+      "locator": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737481197"
+    },
+    {
+      "source_id": "cheat",
+      "kind": "manufacturer_document",
+      "locator": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737497092"
+    },
+    {
+      "source_id": "ioncad",
+      "kind": "manufacturer_document",
+      "locator": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737464854"
+    },
+    {
+      "source_id": "wingcad",
+      "kind": "manufacturer_document",
+      "locator": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737464950"
+    },
+    {
+      "source_id": "ion-1",
+      "kind": "manufacturer product photograph",
+      "locator": "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Consoles/Ion-1.jpg"
+    },
+    {
+      "source_id": "ion-2",
+      "kind": "manufacturer product photograph",
+      "locator": "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Consoles/Ion-2.jpg"
+    },
+    {
+      "source_id": "universal-fader-2",
+      "kind": "manufacturer product photograph",
+      "locator": "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Consoles/Universal_Fader-2.jpg"
+    },
+    {
+      "source_id": "universal-fader-3",
+      "kind": "manufacturer product photograph",
+      "locator": "https://www.etcconnect.com/uploadedImages/Main_Site/Images/Products/Consoles/Universal_Fader-3.jpg"
+    },
+    {
+      "source_id": "ion-datasheet-1",
+      "kind": "rendered manufacturer PDF page",
+      "locator": "reference-views/Ion-Datasheet-1.png"
+    },
+    {
+      "source_id": "ion-datasheet-2",
+      "kind": "rendered manufacturer PDF page",
+      "locator": "reference-views/Ion-Datasheet-2.png"
+    },
+    {
+      "source_id": "ion-datasheet-3",
+      "kind": "rendered manufacturer PDF page",
+      "locator": "reference-views/Ion-Datasheet-3.png"
+    },
+    {
+      "source_id": "ion-dimensions-pdf4",
+      "kind": "rendered manufacturer PDF page",
+      "locator": "reference-views/Ion-Dimensions-PDF4.png"
+    },
+    {
+      "source_id": "ion-geography-pdf24",
+      "kind": "rendered manufacturer PDF page",
+      "locator": "reference-views/Ion-Geography-PDF24.png"
+    },
+    {
+      "source_id": "wing-connections-6",
+      "kind": "rendered manufacturer PDF page",
+      "locator": "reference-views/Wing-Connections-6.png"
+    },
+    {
+      "source_id": "wing-datasheet-1",
+      "kind": "rendered manufacturer PDF page",
+      "locator": "reference-views/Wing-Datasheet-1.png"
+    },
+    {
+      "source_id": "wing-datasheet-2",
+      "kind": "rendered manufacturer PDF page",
+      "locator": "reference-views/Wing-Datasheet-2.png"
+    }
+  ],
+  "components": [
+    {
+      "component_id": "ion-console",
+      "label": "Ion classic console",
+      "kind": "assembly",
+      "parent_id": null,
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29",
+        "iondata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "wing-2x20",
+      "label": "Universal 2x20 wing",
+      "kind": "assembly",
+      "parent_id": null,
+      "confidence": "Documented",
+      "source_ids": [
+        "wingguide",
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Working model identity; confirm installed wing before modeling."
+    },
+    {
+      "component_id": "ion-about",
+      "label": "About",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-record",
+      "label": "Record",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-sub",
+      "label": "Sub",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-fader-control",
+      "label": "Fader Control",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-live",
+      "label": "Live",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-blind",
+      "label": "Blind",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-clear",
+      "label": "Clear",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-sneak",
+      "label": "Sneak",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-enter",
+      "label": "Enter",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-level-wheel",
+      "label": "Level wheel",
+      "kind": "wheel",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-grandmaster",
+      "label": "Grandmaster",
+      "kind": "fader",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-blackout",
+      "label": "Blackout",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-lcd",
+      "label": "Onboard LCD",
+      "kind": "display",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-master-load",
+      "label": "Master playback Load",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-master-go",
+      "label": "Master playback Go",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-master-stop-back",
+      "label": "Master playback Stop/Back",
+      "kind": "key",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "ion-encoder-01",
+      "label": "Encoder 1",
+      "kind": "encoder",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Numbered physical controls; parameter assignment depends on selected encoder page."
+    },
+    {
+      "component_id": "ion-encoder-02",
+      "label": "Encoder 2",
+      "kind": "encoder",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Numbered physical controls; parameter assignment depends on selected encoder page."
+    },
+    {
+      "component_id": "ion-encoder-03",
+      "label": "Encoder 3",
+      "kind": "encoder",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Numbered physical controls; parameter assignment depends on selected encoder page."
+    },
+    {
+      "component_id": "ion-encoder-04",
+      "label": "Encoder 4",
+      "kind": "encoder",
+      "parent_id": "ion-console",
+      "confidence": "Documented",
+      "source_ids": [
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "ion-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Numbered physical controls; parameter assignment depends on selected encoder page."
+    },
+    {
+      "component_id": "wing-upper-01-fader",
+      "label": "Upper row fader 1",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-01-button-upper",
+      "label": "Upper row slot 1: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-01-button-lower",
+      "label": "Upper row slot 1: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-02-fader",
+      "label": "Upper row fader 2",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-02-button-upper",
+      "label": "Upper row slot 2: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-02-button-lower",
+      "label": "Upper row slot 2: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-03-fader",
+      "label": "Upper row fader 3",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-03-button-upper",
+      "label": "Upper row slot 3: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-03-button-lower",
+      "label": "Upper row slot 3: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-04-fader",
+      "label": "Upper row fader 4",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-04-button-upper",
+      "label": "Upper row slot 4: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-04-button-lower",
+      "label": "Upper row slot 4: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-05-fader",
+      "label": "Upper row fader 5",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-05-button-upper",
+      "label": "Upper row slot 5: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-05-button-lower",
+      "label": "Upper row slot 5: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-06-fader",
+      "label": "Upper row fader 6",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-06-button-upper",
+      "label": "Upper row slot 6: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-06-button-lower",
+      "label": "Upper row slot 6: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-07-fader",
+      "label": "Upper row fader 7",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-07-button-upper",
+      "label": "Upper row slot 7: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-07-button-lower",
+      "label": "Upper row slot 7: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-08-fader",
+      "label": "Upper row fader 8",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-08-button-upper",
+      "label": "Upper row slot 8: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-08-button-lower",
+      "label": "Upper row slot 8: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-09-fader",
+      "label": "Upper row fader 9",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-09-button-upper",
+      "label": "Upper row slot 9: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-09-button-lower",
+      "label": "Upper row slot 9: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-10-fader",
+      "label": "Upper row fader 10",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-10-button-upper",
+      "label": "Upper row slot 10: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-10-button-lower",
+      "label": "Upper row slot 10: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-11-fader",
+      "label": "Upper row fader 11",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-11-button-upper",
+      "label": "Upper row slot 11: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-11-button-lower",
+      "label": "Upper row slot 11: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-12-fader",
+      "label": "Upper row fader 12",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-12-button-upper",
+      "label": "Upper row slot 12: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-12-button-lower",
+      "label": "Upper row slot 12: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-13-fader",
+      "label": "Upper row fader 13",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-13-button-upper",
+      "label": "Upper row slot 13: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-13-button-lower",
+      "label": "Upper row slot 13: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-14-fader",
+      "label": "Upper row fader 14",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-14-button-upper",
+      "label": "Upper row slot 14: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-14-button-lower",
+      "label": "Upper row slot 14: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-15-fader",
+      "label": "Upper row fader 15",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-15-button-upper",
+      "label": "Upper row slot 15: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-15-button-lower",
+      "label": "Upper row slot 15: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-16-fader",
+      "label": "Upper row fader 16",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-16-button-upper",
+      "label": "Upper row slot 16: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-16-button-lower",
+      "label": "Upper row slot 16: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-17-fader",
+      "label": "Upper row fader 17",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-17-button-upper",
+      "label": "Upper row slot 17: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-17-button-lower",
+      "label": "Upper row slot 17: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-18-fader",
+      "label": "Upper row fader 18",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-18-button-upper",
+      "label": "Upper row slot 18: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-18-button-lower",
+      "label": "Upper row slot 18: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-19-fader",
+      "label": "Upper row fader 19",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-19-button-upper",
+      "label": "Upper row slot 19: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-19-button-lower",
+      "label": "Upper row slot 19: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-20-fader",
+      "label": "Upper row fader 20",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-upper-20-button-upper",
+      "label": "Upper row slot 20: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-upper-20-button-lower",
+      "label": "Upper row slot 20: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-01-fader",
+      "label": "Lower row fader 1",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-01-button-upper",
+      "label": "Lower row slot 1: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-01-button-lower",
+      "label": "Lower row slot 1: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-02-fader",
+      "label": "Lower row fader 2",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-02-button-upper",
+      "label": "Lower row slot 2: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-02-button-lower",
+      "label": "Lower row slot 2: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-03-fader",
+      "label": "Lower row fader 3",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-03-button-upper",
+      "label": "Lower row slot 3: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-03-button-lower",
+      "label": "Lower row slot 3: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-04-fader",
+      "label": "Lower row fader 4",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-04-button-upper",
+      "label": "Lower row slot 4: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-04-button-lower",
+      "label": "Lower row slot 4: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-05-fader",
+      "label": "Lower row fader 5",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-05-button-upper",
+      "label": "Lower row slot 5: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-05-button-lower",
+      "label": "Lower row slot 5: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-06-fader",
+      "label": "Lower row fader 6",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-06-button-upper",
+      "label": "Lower row slot 6: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-06-button-lower",
+      "label": "Lower row slot 6: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-07-fader",
+      "label": "Lower row fader 7",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-07-button-upper",
+      "label": "Lower row slot 7: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-07-button-lower",
+      "label": "Lower row slot 7: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-08-fader",
+      "label": "Lower row fader 8",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-08-button-upper",
+      "label": "Lower row slot 8: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-08-button-lower",
+      "label": "Lower row slot 8: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-09-fader",
+      "label": "Lower row fader 9",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-09-button-upper",
+      "label": "Lower row slot 9: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-09-button-lower",
+      "label": "Lower row slot 9: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-10-fader",
+      "label": "Lower row fader 10",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-10-button-upper",
+      "label": "Lower row slot 10: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-10-button-lower",
+      "label": "Lower row slot 10: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-11-fader",
+      "label": "Lower row fader 11",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-11-button-upper",
+      "label": "Lower row slot 11: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-11-button-lower",
+      "label": "Lower row slot 11: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-12-fader",
+      "label": "Lower row fader 12",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-12-button-upper",
+      "label": "Lower row slot 12: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-12-button-lower",
+      "label": "Lower row slot 12: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-13-fader",
+      "label": "Lower row fader 13",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-13-button-upper",
+      "label": "Lower row slot 13: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-13-button-lower",
+      "label": "Lower row slot 13: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-14-fader",
+      "label": "Lower row fader 14",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-14-button-upper",
+      "label": "Lower row slot 14: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-14-button-lower",
+      "label": "Lower row slot 14: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-15-fader",
+      "label": "Lower row fader 15",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-15-button-upper",
+      "label": "Lower row slot 15: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-15-button-lower",
+      "label": "Lower row slot 15: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-16-fader",
+      "label": "Lower row fader 16",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-16-button-upper",
+      "label": "Lower row slot 16: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-16-button-lower",
+      "label": "Lower row slot 16: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-17-fader",
+      "label": "Lower row fader 17",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-17-button-upper",
+      "label": "Lower row slot 17: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-17-button-lower",
+      "label": "Lower row slot 17: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-18-fader",
+      "label": "Lower row fader 18",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-18-button-upper",
+      "label": "Lower row slot 18: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-18-button-lower",
+      "label": "Lower row slot 18: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-19-fader",
+      "label": "Lower row fader 19",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-19-button-upper",
+      "label": "Lower row slot 19: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-19-button-lower",
+      "label": "Lower row slot 19: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-20-fader",
+      "label": "Lower row fader 20",
+      "kind": "fader",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical slot only; current mapped target unknown. Manufacturer specifies 45 mm travel."
+    },
+    {
+      "component_id": "wing-lower-20-button-upper",
+      "label": "Lower row slot 20: upper button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-lower-20-button-lower",
+      "label": "Lower row slot 20: lower button",
+      "kind": "key",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingdata",
+        "ion29"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-top"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Physical identity only; functions depend on mapping. Ion manual PDF 27 documents pressing both as Load."
+    },
+    {
+      "component_id": "wing-usb",
+      "label": "USB connection",
+      "kind": "connector",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingguide"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-rear"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "wing-power",
+      "label": "External power connection",
+      "kind": "connector",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingguide"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-rear"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    },
+    {
+      "component_id": "wing-attachment",
+      "label": "Side attachment interface",
+      "kind": "connector",
+      "parent_id": "wing-2x20",
+      "confidence": "Documented",
+      "source_ids": [
+        "wingguide"
+      ],
+      "geometry_status": "unknown",
+      "view_ids": [
+        "wing-rear"
+      ],
+      "purpose": "",
+      "action": "",
+      "expected_result": "",
+      "limits": "Exact placement and installed revision require matching photographs."
+    }
+  ],
+  "views": [
+    {
+      "view_id": "ion-top",
+      "component_ids": [
+        "ion-console",
+        "ion-about",
+        "ion-record",
+        "ion-sub",
+        "ion-fader-control",
+        "ion-live",
+        "ion-blind",
+        "ion-clear",
+        "ion-sneak",
+        "ion-enter",
+        "ion-level-wheel",
+        "ion-grandmaster",
+        "ion-blackout",
+        "ion-lcd",
+        "ion-master-load",
+        "ion-master-go",
+        "ion-master-stop-back",
+        "ion-encoder-01",
+        "ion-encoder-02",
+        "ion-encoder-03",
+        "ion-encoder-04"
+      ]
+    },
+    {
+      "view_id": "wing-top",
+      "component_ids": [
+        "wing-2x20",
+        "wing-upper-01-fader",
+        "wing-upper-01-button-upper",
+        "wing-upper-01-button-lower",
+        "wing-upper-02-fader",
+        "wing-upper-02-button-upper",
+        "wing-upper-02-button-lower",
+        "wing-upper-03-fader",
+        "wing-upper-03-button-upper",
+        "wing-upper-03-button-lower",
+        "wing-upper-04-fader",
+        "wing-upper-04-button-upper",
+        "wing-upper-04-button-lower",
+        "wing-upper-05-fader",
+        "wing-upper-05-button-upper",
+        "wing-upper-05-button-lower",
+        "wing-upper-06-fader",
+        "wing-upper-06-button-upper",
+        "wing-upper-06-button-lower",
+        "wing-upper-07-fader",
+        "wing-upper-07-button-upper",
+        "wing-upper-07-button-lower",
+        "wing-upper-08-fader",
+        "wing-upper-08-button-upper",
+        "wing-upper-08-button-lower",
+        "wing-upper-09-fader",
+        "wing-upper-09-button-upper",
+        "wing-upper-09-button-lower",
+        "wing-upper-10-fader",
+        "wing-upper-10-button-upper",
+        "wing-upper-10-button-lower",
+        "wing-upper-11-fader",
+        "wing-upper-11-button-upper",
+        "wing-upper-11-button-lower",
+        "wing-upper-12-fader",
+        "wing-upper-12-button-upper",
+        "wing-upper-12-button-lower",
+        "wing-upper-13-fader",
+        "wing-upper-13-button-upper",
+        "wing-upper-13-button-lower",
+        "wing-upper-14-fader",
+        "wing-upper-14-button-upper",
+        "wing-upper-14-button-lower",
+        "wing-upper-15-fader",
+        "wing-upper-15-button-upper",
+        "wing-upper-15-button-lower",
+        "wing-upper-16-fader",
+        "wing-upper-16-button-upper",
+        "wing-upper-16-button-lower",
+        "wing-upper-17-fader",
+        "wing-upper-17-button-upper",
+        "wing-upper-17-button-lower",
+        "wing-upper-18-fader",
+        "wing-upper-18-button-upper",
+        "wing-upper-18-button-lower",
+        "wing-upper-19-fader",
+        "wing-upper-19-button-upper",
+        "wing-upper-19-button-lower",
+        "wing-upper-20-fader",
+        "wing-upper-20-button-upper",
+        "wing-upper-20-button-lower",
+        "wing-lower-01-fader",
+        "wing-lower-01-button-upper",
+        "wing-lower-01-button-lower",
+        "wing-lower-02-fader",
+        "wing-lower-02-button-upper",
+        "wing-lower-02-button-lower",
+        "wing-lower-03-fader",
+        "wing-lower-03-button-upper",
+        "wing-lower-03-button-lower",
+        "wing-lower-04-fader",
+        "wing-lower-04-button-upper",
+        "wing-lower-04-button-lower",
+        "wing-lower-05-fader",
+        "wing-lower-05-button-upper",
+        "wing-lower-05-button-lower",
+        "wing-lower-06-fader",
+        "wing-lower-06-button-upper",
+        "wing-lower-06-button-lower",
+        "wing-lower-07-fader",
+        "wing-lower-07-button-upper",
+        "wing-lower-07-button-lower",
+        "wing-lower-08-fader",
+        "wing-lower-08-button-upper",
+        "wing-lower-08-button-lower",
+        "wing-lower-09-fader",
+        "wing-lower-09-button-upper",
+        "wing-lower-09-button-lower",
+        "wing-lower-10-fader",
+        "wing-lower-10-button-upper",
+        "wing-lower-10-button-lower",
+        "wing-lower-11-fader",
+        "wing-lower-11-button-upper",
+        "wing-lower-11-button-lower",
+        "wing-lower-12-fader",
+        "wing-lower-12-button-upper",
+        "wing-lower-12-button-lower",
+        "wing-lower-13-fader",
+        "wing-lower-13-button-upper",
+        "wing-lower-13-button-lower",
+        "wing-lower-14-fader",
+        "wing-lower-14-button-upper",
+        "wing-lower-14-button-lower",
+        "wing-lower-15-fader",
+        "wing-lower-15-button-upper",
+        "wing-lower-15-button-lower",
+        "wing-lower-16-fader",
+        "wing-lower-16-button-upper",
+        "wing-lower-16-button-lower",
+        "wing-lower-17-fader",
+        "wing-lower-17-button-upper",
+        "wing-lower-17-button-lower",
+        "wing-lower-18-fader",
+        "wing-lower-18-button-upper",
+        "wing-lower-18-button-lower",
+        "wing-lower-19-fader",
+        "wing-lower-19-button-upper",
+        "wing-lower-19-button-lower",
+        "wing-lower-20-fader",
+        "wing-lower-20-button-upper",
+        "wing-lower-20-button-lower"
+      ]
+    },
+    {
+      "view_id": "wing-rear",
+      "component_ids": [
+        "wing-usb",
+        "wing-power",
+        "wing-attachment"
+      ]
+    }
+  ],
+  "lessons": []
+}

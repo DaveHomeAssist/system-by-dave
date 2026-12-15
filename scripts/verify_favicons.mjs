@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 // Fails when a public HTML page is missing the shared favicon links, or when
 // the root icon files derived from av-home/favicon.svg are absent.
-import { createRequire } from 'node:module';
-const legacyRedirectPages = createRequire(import.meta.url)('./domain_sites_lib.js').legacyRedirectPages;
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -35,7 +33,6 @@ for (const name of FAVICON_FILES) {
 }
 
 for (const rel of publicHtmlFiles()) {
-  if (legacyRedirectPages().has(rel)) continue; // kept only as a redirect stub
   const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   if (!hasFaviconLinks(html)) fail(`${rel} is missing the favicon links`);
 }

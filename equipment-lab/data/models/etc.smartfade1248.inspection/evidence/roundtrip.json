@@ -1,0 +1,26 @@
+{
+  "idsFound": 81,
+  "missing": [],
+  "textures": 92,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.2235,
+      0,
+      -0.1305
+    ],
+    "max": [
+      0.2235,
+      0.0605,
+      0.1305
+    ],
+    "size": [
+      0.447,
+      0.0605,
+      0.261
+    ]
+  },
+  "triangles": 162546,
+  "rootName": "sf1248root",
+  "nonFinite": 0
+}

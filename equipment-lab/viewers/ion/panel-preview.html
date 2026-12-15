@@ -1,36 +1,15 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>AV by Dave has moved to avbydave.com</title>
-<meta name="description" content="AV by Dave now lives at avbydave.com.">
-<link rel="canonical" href="https://avbydave.com/equipment-lab/viewers/ion/panel-preview.html">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Gear panel preview · Ion Workbench</title><meta name="description" content="Test Ion and Universal 2×20 as independent workspace panels."><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#FFFFFF">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="System by Dave">
-<meta property="og:title" content="AV by Dave has moved to avbydave.com">
-<meta property="og:description" content="AV by Dave now lives at avbydave.com.">
-<meta property="og:url" content="https://avbydave.com/equipment-lab/viewers/ion/panel-preview.html">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AV by Dave has moved to avbydave.com">
-<meta name="twitter:description" content="AV by Dave now lives at avbydave.com.">
-<link rel="stylesheet" href="/css/domain-move.css">
-<noscript><meta http-equiv="refresh" content="0; url=https://avbydave.com/equipment-lab/viewers/ion/panel-preview.html"></noscript>
-<script src="/js/domain-move-sites.js"></script>
-<script src="/js/domain-storage.js"></script>
-<script src="/js/domain-move.js" data-site="avbydave"></script>
-</head>
-<body>
-<a class="sbd-move-skip" href="#move">Skip to move details</a>
-<main id="move" class="sbd-move" tabindex="-1">
-<h1>AV by Dave has moved</h1>
-<p>This page now lives at <a id="moveTarget" href="https://avbydave.com/equipment-lab/viewers/ion/panel-preview.html">avbydave.com/equipment-lab/viewers/ion/panel-preview.html</a>.</p>
-<p id="moveStatus" class="sbd-move-status" role="status" aria-live="polite"></p>
-<section id="movePanel" class="sbd-move-panel" hidden></section>
-<p class="sbd-move-links"><a href="https://systembydave.com/">System by Dave home</a></p>
-</main>
-</body>
-</html>
+<meta name="theme-color" content="#f3f1e9">
+<link rel="canonical" href="https://avbydave.com/equipment-lab/viewers/ion/panel-preview.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="panel-host.css"><link rel="stylesheet" href="panel-preview.css"></head>
+<body><a class="skip-link" href="#panels">Skip to panels</a><header><a class="site-home" href="/">Home</a><a class="site-home site-parent" href="/equipment-lab/">Equipment Lab</a><div><span class="eyebrow">ION WORKBENCH / INTEGRATION PREVIEW</span><h1>Gear in your workspace.</h1></div><a href="./">Full workbench ↗</a></header>
+<div class="toolbar"><button id="addIon">+ Ion</button><button id="addIO">+ Ion I/O</button><button id="addSmartFade">+ SmartFade 1248</button><button id="addWing">+ 40 fader wing</button><label>Layout <select id="layout"><option value="split">Side by side</option><option value="stack">Stacked</option><option value="narrow">Narrow panel</option></select></label><label>Palette <select id="palette"><option value="dark">Dark</option><option value="light">Light</option><option value="black">Black</option><option value="white">White</option></select></label><button id="save">Save view</button><button id="restore">Restore saved view</button></div>
+<p class="preview-note">Panel integration preview. AVByDave production is unchanged. Arrange models, select controls, save a view, then reload to test restoration.</p>
+<main id="panels" tabindex="-1" data-layout="split" aria-label="Gear workspace"></main><p id="status" role="status">Add equipment to begin.</p>
+<template id="panelTemplate"><section class="gear-card"><div class="panel-title"><h2></h2><div><button data-action="maximize" aria-label="Maximize panel">Maximize</button><button data-action="close" aria-label="Close panel">×</button></div></div><div class="gear-panel-mount"></div></section></template>
+<script type="module" src="panel-preview.js"></script></body></html>

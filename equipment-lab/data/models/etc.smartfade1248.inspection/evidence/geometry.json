@@ -1,0 +1,361 @@
+{
+  "losslessSizePass": {
+    "geometriesBefore": 1027,
+    "geometriesAfter": 37,
+    "texturesBefore": 392,
+    "texturesAfter": 92,
+    "verticesBefore": 478485,
+    "verticesAfter": 13335
+  },
+  "triangles": 162546,
+  "meshes": 1027,
+  "bodyMeshes": 28,
+  "components": {
+    "sf1248.lcd": {
+      "meshes": 4,
+      "triangles": 38
+    },
+    "sf1248.wheel.dataRate": {
+      "meshes": 3,
+      "triangles": 1794
+    },
+    "sf1248.slot.sd": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "sf1248.key.preview": {
+      "meshes": 5,
+      "triangles": 1336
+    },
+    "sf1248.key.undo": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.exit": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.back": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.menu": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.power": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.mems": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.bank25": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.bank1": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.next": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.stack": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.clear": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.rate": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.copy": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.recSeq": {
+      "meshes": 5,
+      "triangles": 1336
+    },
+    "sf1248.key.magic": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.recMem": {
+      "meshes": 5,
+      "triangles": 1336
+    },
+    "sf1248.key.editMem": {
+      "meshes": 5,
+      "triangles": 1336
+    },
+    "sf1248.key.snapshot": {
+      "meshes": 5,
+      "triangles": 1336
+    },
+    "sf1248.key.solo": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.blackout": {
+      "meshes": 5,
+      "triangles": 1336
+    },
+    "sf1248.key.go": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.pause": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.key.ind1": {
+      "meshes": 5,
+      "triangles": 1336
+    },
+    "sf1248.key.ind2": {
+      "meshes": 5,
+      "triangles": 1336
+    },
+    "sf1248.fader.01": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.01": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.02": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.02": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.03": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.03": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.04": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.04": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.05": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.05": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.06": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.06": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.07": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.07": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.08": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.08": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.09": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.09": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.10": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.10": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.11": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.11": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.12": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.12": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.13": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.13": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.14": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.14": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.15": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.15": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.16": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.16": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.17": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.17": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.18": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.18": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.19": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.19": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.20": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.20": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.21": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.21": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.22": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.22": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.23": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.23": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.fader.24": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bump.24": {
+      "meshes": 4,
+      "triangles": 1334
+    },
+    "sf1248.crossfade.a": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.crossfade.b": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.bumps.master": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.grand.master": {
+      "meshes": 28,
+      "triangles": 3354
+    },
+    "sf1248.rear": {
+      "meshes": 2,
+      "triangles": 14
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.2235,
+      0,
+      -0.1305
+    ],
+    "max": [
+      0.2235,
+      0.0605,
+      0.1305
+    ],
+    "size": [
+      0.447,
+      0.0605,
+      0.261
+    ]
+  },
+  "offset": [
+    0,
+    -0.046400000005960465,
+    0
+  ]
+}

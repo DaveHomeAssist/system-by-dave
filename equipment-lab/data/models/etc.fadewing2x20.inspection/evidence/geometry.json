@@ -1,0 +1,517 @@
+{
+  "losslessSizePass": {
+    "geometriesBefore": 616,
+    "geometriesAfter": 14,
+    "texturesBefore": 45,
+    "texturesAfter": 22,
+    "verticesBefore": 25012,
+    "verticesAfter": 457
+  },
+  "triangles": 13646,
+  "meshes": 616,
+  "bodyMeshes": 376,
+  "components": {
+    "wing-upper-01-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-01-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-01-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-02-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-02-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-02-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-03-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-03-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-03-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-04-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-04-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-04-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-05-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-05-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-05-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-06-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-06-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-06-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-07-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-07-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-07-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-08-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-08-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-08-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-09-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-09-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-09-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-10-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-10-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-10-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-11-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-11-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-11-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-12-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-12-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-12-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-13-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-13-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-13-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-14-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-14-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-14-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-15-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-15-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-15-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-16-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-16-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-16-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-17-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-17-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-17-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-18-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-18-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-18-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-19-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-19-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-19-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-20-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-upper-20-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-upper-20-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-01-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-01-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-01-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-02-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-02-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-02-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-03-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-03-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-03-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-04-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-04-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-04-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-05-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-05-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-05-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-06-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-06-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-06-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-07-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-07-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-07-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-08-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-08-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-08-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-09-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-09-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-09-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-10-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-10-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-10-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-11-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-11-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-11-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-12-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-12-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-12-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-13-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-13-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-13-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-14-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-14-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-14-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-15-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-15-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-15-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-16-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-16-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-16-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-17-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-17-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-17-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-18-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-18-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-18-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-19-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-19-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-19-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-20-fader": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "wing-lower-20-button-upper": {
+      "meshes": 2,
+      "triangles": 56
+    },
+    "wing-lower-20-button-lower": {
+      "meshes": 2,
+      "triangles": 56
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.227,
+      0,
+      -0.20429
+    ],
+    "max": [
+      0.227,
+      0.11882,
+      0.20429
+    ],
+    "size": [
+      0.454,
+      0.11882,
+      0.40859
+    ]
+  },
+  "offset": [
+    0.246,
+    -0.08063607402570325,
+    -0.0034253414436900553
+  ]
+}

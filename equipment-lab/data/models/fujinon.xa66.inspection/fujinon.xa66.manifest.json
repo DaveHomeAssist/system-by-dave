@@ -1,0 +1,63 @@
+{
+  "schema": "equipment.reference.manifest.v1",
+  "revision": "1.0.0",
+  "assetId": "C01",
+  "representation": "inspection",
+  "owner": "Equipment Lab",
+  "generator": "sources/ion/dist/camera/model.js (unchanged) via gen-C/harness.mjs extract()",
+  "adapter": "none; exported in the portable frame",
+  "consumer": "none qualified",
+  "runtime": "Three.js r184",
+  "validator": "Khronos glTF-Validator 2.0.0-dev.3.10",
+  "browser": "Chromium 149.0.7827.55 with SwiftShader",
+  "files": {
+    "model": {
+      "name": "fujinon.xa66.inspection.glb",
+      "bytes": 2361520,
+      "sha256": "7641d24dfaa91843a6fcfabba1b4ce6adb117a7da5d92d030fb9555b6d4839ba"
+    },
+    "definition": {
+      "name": "fujinon.xa66.definition.json",
+      "bytes": 86743,
+      "sha256": "15cca261090f6be52a9e7e49ef8c30a58be5f821b84b74bbffafb51ba4bd5761"
+    }
+  },
+  "sourceHashes": {
+    "sources/ion/dist/camera/model.js": "72149f1c437c0c1dd0b0a1c084ec76c734c448ce0710fdeca19b5c531a44fa59",
+    "sources/ion/dist/camera/catalog.json": "f01757262bec99e3a10808dae1ee2a128dfd027ed31e846cc424a7fa46e3446b",
+    "sources/ion/dist/camera/cartoni-contract.js": "7d405651459c0e5fe3ec77a36b730eae5a091401ee4952d96875757ab95a5085",
+    "gen-C/entries.mjs": "2de7200b562718be75a0a0754bcbe7b0e339291f10f4250920fe5950bfba703c",
+    "gen-C/facts.mjs": "45b849cc706440e2560e66e733e2acdec069cbc1ae94d08877552fddc02862e8",
+    "gen-C/harness.mjs": "928fdd6b6c9cc17a3e47469871f743b1c3781a9524e53df068d96b394c3da978",
+    "gen-C/harness.html": "cdeb43c67c8efbb3743d66c9ac36c6574b9f04730d4be266bd732b39ea5cb48a",
+    "gen-C/build.mjs": "02cfa090b13c159abce0067ccee454cd41ffda7fab09ba4838e4585d27be7659",
+    "three@0.184.0/build/three.module.js": "61134198639a10885daf893fb29669ca26386e2a4cde76e8399f51e329f741f2",
+    "three@0.184.0/build/three.core.js": "368dc78835287709a48939e8eb9a7a61d0732098bdf916e56840d458aae9ccf3",
+    "three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "380af42ac1b503c43e0430dd56ade34e3e76317b1b1cc702f452b87d6fece404",
+    "three@0.184.0/examples/jsm/loaders/GLTFLoader.js": "97642d720f16cc9a0c9844934198e4d0c023bea8e89576d0f7545d03b2d103d2"
+  },
+  "included": [
+    "C01"
+  ],
+  "excluded": [
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C02",
+    "lights",
+    "floor",
+    "helpers"
+  ],
+  "export": {
+    "binary": true,
+    "trs": true,
+    "onlyVisible": false,
+    "maxTextureSize": "unbounded; retain generated texture dimensions",
+    "animations": [],
+    "includeCustomExtensions": false,
+    "compression": "none"
+  },
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned Ion factory; no physical comparison."
+}

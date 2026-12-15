@@ -21,10 +21,8 @@ const viewerReaders = [
 const archiveBase = 'equipment-lab/data/';
 const archiveHash = 'ba915bf2fb05f1a4e5499657a12a44b61e9edfe4eae53a88c287bc429881cea2';
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-// The Equipment Lab package moved to the avbydave repository; without it no file is an archive copy.
-let archive = null;
-try { archive = fs.readFileSync(new URL('../equipment-lab/data/manifest.json', import.meta.url)); } catch {}
-const archiveFiles = archive && sha256(archive) === archiveHash ? JSON.parse(archive).files : {};
+const archive = fs.readFileSync(new URL('../equipment-lab/data/manifest.json', import.meta.url));
+const archiveFiles = sha256(archive) === archiveHash ? JSON.parse(archive).files : {};
 function exactArchiveFile(relative, bytes) {
   if (!relative.startsWith(archiveBase)) return false;
   const key = relative.slice(archiveBase.length);

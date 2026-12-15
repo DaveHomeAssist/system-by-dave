@@ -1,0 +1,26 @@
+{
+  "idsFound": 227,
+  "missing": [],
+  "textures": 149,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.2926,
+      0,
+      -0.1681
+    ],
+    "max": [
+      0.2926,
+      0.14261,
+      0.1681
+    ],
+    "size": [
+      0.5852,
+      0.14261,
+      0.33621
+    ]
+  },
+  "triangles": 51122,
+  "rootName": "atemroot",
+  "nonFinite": 0
+}

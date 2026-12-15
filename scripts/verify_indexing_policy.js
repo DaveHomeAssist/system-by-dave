@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { SBD_REGISTRY } = require('../js/sbd-registry.js');
-const { originFor, siteSitemap, cutoverSites, legacyRedirectPages } = require('./domain_sites_lib');
+const { originFor, siteSitemap, cutoverSites } = require('./domain_sites_lib');
 const { hasNoIndex, canonical, indexingPolicy, otherDomainOrigins } = require('./indexing_policy');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -61,7 +61,6 @@ for (const site of cutoverSites()) {
   for (const match of siteSitemap(site.id).matchAll(new RegExp(`<loc>${origin}([^<]*)</loc>`, 'g'))) sitemapRoutes.add(match[1] || '/');
 }
 const files = walk(ROOT);
-const legacy = legacyRedirectPages();
 const unlisted = files.filter((file) => !sitemapRoutes.has(routeFor(file)));
 const robots = read('robots.txt');
 
@@ -121,16 +120,12 @@ const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // A shared calculation is selected by its URL fragment. The empty result shell stays unlisted.
 if (sitemapRoutes.has('/av-search/result/') || !/content="noindex,follow"/.test(read('av-search/result/index.html'))) fail('The shared result shell must remain noindex.');
 // The Follow the Picture film render stage adds one noindex source page (apps/follow-the-picture-film/stage.html, 2026-12-08).
-// AV by Dave moved to its own repository: its sitemap is no longer generated here, so
-// the routes that sitemap listed and that systembydave.com keeps as redirect stubs
-// are now unlisted (noindex stubs), and the film stage source page left with it.
-const expectedUnlisted = fieldKitListed ? 279 : 280;
+const expectedUnlisted = fieldKitListed ? 241 : 242;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;
   const source = read(tool.href.endsWith('/') ? `${tool.href}index.html` : tool.href);
   const consoleRedirect = source.includes('content="0;url=/av/?app=') && hasNoIndex(source) && canonical(source) === 'https://avbydave.com/';
-  if (legacy.has(tool.href.endsWith('/') ? `${tool.href}index.html` : tool.href)) return;
   if (!sitemapRoutes.has(route) && !consoleRedirect) {
     fail(`Registered application ${route} is absent from the public sitemap; inspect its noindex and domain metadata.`);
   }
@@ -181,7 +176,7 @@ hatFiles.forEach((file) => {
   'pixelforge/logo.html',
   'pixelforge/onboarding.html',
   'pixelforge/templates.html'
-].filter((file) => !legacyRedirectPages().has(file)).forEach((file) => {
+].forEach((file) => {
   const source = read(file);
   if (!hasNoIndex(source)) fail(`${file} is missing noindex.`);
   if (canonical(source) !== `${originFor('pixelforge/')}/pixelforge/`) {
@@ -195,7 +190,7 @@ hatFiles.forEach((file) => {
   ['plotforge.html', 'https://plotforge-landing.vercel.app/'],
   ['marsscape/index.html', 'https://mixmash.games/mars/'],
   ['command53/index.html', 'https://systembydave.com/command53/']
-].filter(([file]) => !legacyRedirectPages().has(file)).forEach(([file, expectedCanonical]) => {
+].forEach(([file, expectedCanonical]) => {
   const source = read(file);
   if (!hasNoIndex(source)) fail(`${file} is missing noindex.`);
   if (canonical(source) !== expectedCanonical) fail(`${file} has the wrong canonical target.`);

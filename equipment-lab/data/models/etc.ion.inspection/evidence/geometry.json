@@ -1,0 +1,513 @@
+{
+  "losslessSizePass": {
+    "geometriesBefore": 453,
+    "geometriesAfter": 67,
+    "texturesBefore": 100,
+    "texturesAfter": 100,
+    "verticesBefore": 28185,
+    "verticesAfter": 4763
+  },
+  "triangles": 16276,
+  "meshes": 453,
+  "bodyMeshes": 57,
+  "components": {
+    "ion-rear-panel": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ion-rear-power-switch": {
+      "meshes": 3,
+      "triangles": 26
+    },
+    "ion-rear-iec": {
+      "meshes": 5,
+      "triangles": 60
+    },
+    "ion-rear-usb-a": {
+      "meshes": 6,
+      "triangles": 72
+    },
+    "ion-rear-usb-b": {
+      "meshes": 6,
+      "triangles": 72
+    },
+    "ion-rear-usb-c": {
+      "meshes": 6,
+      "triangles": 72
+    },
+    "ion-rear-ethernet-a": {
+      "meshes": 11,
+      "triangles": 132
+    },
+    "ion-rear-ethernet-b": {
+      "meshes": 11,
+      "triangles": 132
+    },
+    "ion-rear-esata": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "ion-rear-displayport": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "ion-rear-dvi-upper": {
+      "meshes": 2,
+      "triangles": 40
+    },
+    "ion-rear-dvi-lower": {
+      "meshes": 2,
+      "triangles": 40
+    },
+    "ion-rear-audio": {
+      "meshes": 6,
+      "triangles": 768
+    },
+    "ion-rear-midi-out": {
+      "meshes": 8,
+      "triangles": 898
+    },
+    "ion-rear-midi-in": {
+      "meshes": 8,
+      "triangles": 898
+    },
+    "ion-rear-dmx-1": {
+      "meshes": 9,
+      "triangles": 910
+    },
+    "ion-rear-dmx-2": {
+      "meshes": 9,
+      "triangles": 910
+    },
+    "ion-rear-remote-trigger": {
+      "meshes": 2,
+      "triangles": 40
+    },
+    "ion-rear-lock": {
+      "meshes": 2,
+      "triangles": 24
+    },
+    "ion-encoder-01": {
+      "meshes": 2,
+      "triangles": 768
+    },
+    "ion-encoder-02": {
+      "meshes": 2,
+      "triangles": 768
+    },
+    "ion-encoder-03": {
+      "meshes": 2,
+      "triangles": 768
+    },
+    "ion-encoder-04": {
+      "meshes": 2,
+      "triangles": 768
+    },
+    "ion-lcd": {
+      "meshes": 1,
+      "triangles": 12
+    },
+    "ion-master-load": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-fader-control": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-s1": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-s2": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-s3": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-s4": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-s5": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-s6": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-more-sk": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-macro": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-learn": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-label": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-about": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-copy-to": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-recall-from": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-park": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-last": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-delete": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-help": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-effect": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-go-to-cue": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-block": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-undo": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-capture": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-next": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-part": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-cue": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-record": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-+": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-thru": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-−": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-/": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-sneak": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-int-palette": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-focus-palette": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-record-only": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-7": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-8": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-9": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-rem-dim": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-home": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-color-palette": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-beam-palette": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-update": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-4": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-5": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-6": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-out": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-select-last": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-preset": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-sub": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-group": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-1": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-2": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-3": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-full": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-q-only-track": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-shift": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-delay": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-time": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-clear": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-0": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-.": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-at": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-enter": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-focus": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-color": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-custom": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-form": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-image": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-shutter": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-live": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-blind": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-displays": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-format": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-expand": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-data": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-tab": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-flexi": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-scroll-lock": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-escape": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-page-↑": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-select": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-page-←": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-page-↓": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-page-→": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-blackout": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-grandmaster": {
+      "meshes": 5,
+      "triangles": 60
+    },
+    "ion-playback-fader-1": {
+      "meshes": 5,
+      "triangles": 60
+    },
+    "ion-playback-fader-2": {
+      "meshes": 5,
+      "triangles": 60
+    },
+    "ion-master-stop-back": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-master-go": {
+      "meshes": 3,
+      "triangles": 58
+    },
+    "ion-level-wheel": {
+      "meshes": 2,
+      "triangles": 204
+    },
+    "ion-power-button": {
+      "meshes": 1,
+      "triangles": 128
+    },
+    "ion-front-usb": {
+      "meshes": 1,
+      "triangles": 12
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.2275,
+      0,
+      -0.2361
+    ],
+    "max": [
+      0.2275,
+      0.16406,
+      0.2361
+    ],
+    "size": [
+      0.455,
+      0.16406,
+      0.47221
+    ]
+  },
+  "offset": [
+    -0.246,
+    -0.08517664380684313,
+    -0.0070990144131513055
+  ]
+}

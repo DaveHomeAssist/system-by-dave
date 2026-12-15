@@ -1,0 +1,36 @@
+{
+  "ids": [
+    "lens.extender",
+    "lens.ff.adjust",
+    "lens.ff.lock",
+    "lens.front",
+    "lens.handle",
+    "lens.housing",
+    "lens.indicator",
+    "lens.mount"
+  ],
+  "missing": [],
+  "textures": 9,
+  "texturesDecoded": true,
+  "bounds": {
+    "min": [
+      -0.1765000000183936,
+      0,
+      -0.3440499999863095
+    ],
+    "max": [
+      0.1765000000183936,
+      0.3242563242763281,
+      0.3440499999863096
+    ],
+    "size": [
+      0.3530000000367872,
+      0.3242563242763281,
+      0.6880999999726191
+    ]
+  },
+  "triangles": 24178,
+  "sceneChildren": 1,
+  "rootName": "xa66root",
+  "nonFinite": 0
+}
