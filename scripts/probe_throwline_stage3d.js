@@ -28,6 +28,9 @@ const args = process.argv.slice(2);
 const baseArg = args.find((arg) => arg.startsWith('--base='));
 const chromeArg = args.find((arg) => arg.startsWith('--chrome='));
 const root = path.resolve(__dirname, '..');
+// Offline readiness comes from the AV Suite cache (av-suite-worker.js precaches the AV by Dave
+// console). That console moved to avbydave.com with its source, so its offline checks run there.
+const AV_SUITE_OFFLINE = fs.existsSync(path.join(root, 'av/index.html'));
 const chromeCandidates = [
   chromeArg ? chromeArg.slice('--chrome='.length) : '',
   process.env.CHROME_BIN || '',
@@ -456,6 +459,7 @@ async function main() {
     check('390px planner keeps Home, AV Suite, Stage 3D, and Field Verify in its two-row rail', plannerNav.ids.every(Boolean) && plannerNav.links.length === 4 && plannerNav.links.every(item => item.left >= plannerNav.rail.left - 0.5 && item.right <= plannerNav.rail.right + 0.5 && item.top >= plannerNav.rail.top - 0.5 && item.bottom <= plannerNav.rail.bottom + 0.5 && item.height >= 44) && plannerNav.scrollWidth <= plannerNav.clientWidth + 1, plannerNav);
     await cdp('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
+    if (AV_SUITE_OFFLINE) {
     // 15. The service worker must earn the Offline ready label and serve a cold-network reload.
     await open(AUDIT_QUERY);
     let offlineStatus = null;
@@ -483,6 +487,7 @@ async function main() {
       await cdp('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     }
     check('Stage 3D reloads with calculated facts while the network is offline', offlineReload.ratio === '0.366:1' && offlineReloadStatus?.state === 'ready' && offlineReloadStatus?.controlled === true, { readout: offlineReload, offline: offlineReloadStatus });
+    } else console.log('SKIP offline ready and offline reload (the AV Suite offline cache moved to avbydave.com)');
 
     // 15b. Crew job sheet: plain-language placement, the verdict, and a QR link that reopens the same scene.
     await open('mode=verified_image_width&projector=PRJ-001&lens=LNS-004&profile=OPT-002&w=20&bottom=4&ar=1.8962963&basisW=20&rasterAr=1.8962963&lh=6&dist=50&clr=1');
@@ -564,6 +569,7 @@ async function main() {
         hudTop:hud.getBoundingClientRect().top,before,set:document.getElementById('hDist').textContent};
     })()`);
     check('bounded controls page without moving the set mark or scrolling the workflow', Number(paged.pages)>1&&paged.page==='2'&&paged.scroll===0&&paged.hudTop===paged.before&&paged.set.length>0,paged);
+    if (AV_SUITE_OFFLINE) {
     let offlineCompact = null;
     for (let attempt = 0; attempt < 160; attempt += 1) {
       offlineCompact = await evaluate(`(() => { const detail=document.getElementById('offlineStatusDetail'); return { state:document.documentElement.dataset.offline||'', detailDisplay:getComputedStyle(detail).display, title:document.getElementById('offlineStatusTitle').textContent.trim() }; })()`);
@@ -571,6 +577,7 @@ async function main() {
       await delay(125);
     }
     check('confirmed offline readiness collapses the explanation to a compact status row', offlineCompact?.state === 'ready' && offlineCompact.detailDisplay === 'none' && /^Offline ready/.test(offlineCompact.title), offlineCompact);
+    } else console.log('SKIP compact offline status row (the AV Suite offline cache moved to avbydave.com)');
 
     // 13. Multi-projector geometry, explicit demo history, dimension callouts, and keyboard manipulation.
     await click('addUnit');

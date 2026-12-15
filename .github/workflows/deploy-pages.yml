@@ -77,7 +77,6 @@ jobs:
           npm run verify:av
           npm run verify:davai
           npm run verify:gear-reference
-          npm run verify:kb
           npm run verify:indexing
           npm run verify:portfolio-schemas
           npm run verify:public-navigation
@@ -125,7 +124,7 @@ jobs:
       - name: Install verification dependencies
         run: npm ci
 
-      - name: Verify AV themes and LED configurator
+      - name: Verify Engineering Daily pages
         run: |
           export CHROME_BIN="$(command -v google-chrome)"
           test -n "$CHROME_BIN"
@@ -133,23 +132,17 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
-            if curl --silent --fail http://127.0.0.1:8000/av/ >/dev/null; then break; fi
+            if curl --silent --fail http://127.0.0.1:8000/demos/engineering-daily/ >/dev/null; then break; fi
             sleep 1
           done
-          curl --silent --fail http://127.0.0.1:8000/av/ >/dev/null
-          node scripts/probe_av_themes.js
-          node scripts/probe_led_wall_configurator.js
+          curl --silent --fail http://127.0.0.1:8000/demos/engineering-daily/ >/dev/null
           node --test scripts/engineering_daily_history.test.cjs
           node scripts/probe_engineering_daily.cjs
           node scripts/probe_engineering_entry.cjs
 
-      - name: Verify AV bounded workspaces
+      - name: Verify the Throwline bounded workspace
         run: npm run test:av-workspace
 
-      - name: Verify the teleprompter phone remote
-        run: |
-          npx playwright install --only-shell chromium
-          npm run probe:teleprompter-remote -- --no-sandbox
 
   site-runtimes:
     name: Throwline and Shader practice in a browser
@@ -209,278 +202,6 @@ jobs:
           CHROME_CHANNEL: chrome
         run: npm run test:noteforge-shell-browser
 
-      - name: Verify Learn pages
-        env:
-          CHROME_CHANNEL: chrome
-        run: npm run test:learn-browser
-
-  av-video:
-    name: AV Video and the console shell
-    if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      # Actions pinned by SHA per GitHub's security-hardening guide.
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # gen_sitemap.py --lastmod reads each page's last commit date
-
-      - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install verification dependencies
-        run: npm ci
-
-      - name: Verify AV Video
-        env:
-          CHROME_CHANNEL: chrome
-        run: |
-          npm run typecheck:av-video
-          npm run test:av-video
-          npm run build:av-video
-          npm run test:av-video-browser
-
-      - name: Verify AV Suite shell
-        env:
-          CHROME_CHANNEL: chrome
-        run: |
-          npm run typecheck:av-suite
-          npm run build:av-suite
-          git diff --exit-code -- av
-          npm run test:av-suite-browser
-          node --test scripts/av_gig_templates.test.mjs scripts/av_tech_rider.test.mjs scripts/av_viewing_geometry.test.mjs scripts/av_network_budgets.test.mjs scripts/av_training_paths.test.mjs scripts/av_power_lighting.test.mjs scripts/av_troubleshooting.test.mjs scripts/av_field_references.test.mjs scripts/av_gear_expansion.test.mjs
-          node scripts/sync_av_search.cjs --check
-          node --test scripts/av_show_site.test.mjs scripts/av_glossary.test.mjs scripts/av_search_share.test.mjs
-          npm run test:av-canvas-menus-browser
-
-      - name: Committed builds match their source
-        run: |
-          git diff --exit-code -- av av-video
-          test -z "$(git status --porcelain -- av av-video)"
-
-  equipment-lab:
-    name: Equipment Lab
-    if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      # Actions pinned by SHA per GitHub's security-hardening guide.
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # gen_sitemap.py --lastmod reads each page's last commit date
-
-      - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install verification dependencies
-        run: npm ci
-
-      - name: Verify Equipment Lab
-        env:
-          CHROME_CHANNEL: chrome
-        run: |
-          npm run verify:equipment-lab
-          npm run typecheck:equipment-lab
-          npm run build:equipment-lab
-          npm run test:equipment-lab-browser
-
-      - name: Committed builds match their source
-        run: |
-          git diff --exit-code -- equipment-lab
-          test -z "$(git status --porcelain -- equipment-lab)"
-
-  panels:
-    name: Department panels
-    if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      # Actions pinned by SHA per GitHub's security-hardening guide.
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # gen_sitemap.py --lastmod reads each page's last commit date
-
-      - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install verification dependencies
-        run: npm ci
-
-      - name: Verify AV Audio
-        run: |
-          npm run typecheck:av-audio
-          npm run test:av-audio
-          npm run build:av-audio
-
-      - name: Verify Show Ops console
-        env:
-          CHROME_CHANNEL: chrome
-        run: |
-          npm run typecheck:show-ops
-          npm run test:show-ops
-          npm run build:show-ops
-          npm run test:show-ops-browser
-
-      - name: Verify Show Control panels
-        env:
-          CHROME_CHANNEL: chrome
-        run: |
-          npm run typecheck:show-control
-          npm run test:show-control
-          npm run build:show-control
-          npm run test:show-control-browser
-
-      - name: Verify Front Office panels
-        env:
-          CHROME_CHANNEL: chrome
-        run: |
-          npm run typecheck:front-office
-          npm run test:front-office
-          npm run build:front-office
-          npm run test:front-office-browser
-
-      - name: Verify Lighting panels
-        env:
-          CHROME_CHANNEL: chrome
-        run: |
-          npm run typecheck:av-lighting
-          npm run test:av-lighting
-          npm run build:av-lighting
-          npm run test:av-lighting-browser
-
-      - name: Verify Calculator panels
-        env:
-          CHROME_CHANNEL: chrome
-        run: |
-          npm run typecheck:av-calculator
-          npm run test:av-calculator
-          npm run build:av-calculator
-          npm run test:av-calculator-browser
-
-      - name: Committed builds match their source
-        run: |
-          git diff --exit-code -- av-audio show-ops show-control front-office av-lighting av-calculator
-          test -z "$(git status --porcelain -- av-audio show-ops show-control front-office av-lighting av-calculator)"
-
-  retained:
-    name: Infrastructure, Shop and retained fixtures
-    if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      # Actions pinned by SHA per GitHub's security-hardening guide.
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # gen_sitemap.py --lastmod reads each page's last commit date
-
-      - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install verification dependencies
-        run: npm ci
-
-      - name: Build the family fixtures the retained suite serves
-        run: |
-          npm run build:av-video
-          npm run build:av-audio
-          npm run build:show-ops
-          npm run build:show-control
-          npm run build:front-office
-          npm run build:av-lighting
-
-      # Runs the first slice of the retained probes, up to the audio connector;
-      # the retained-consoles legs run the rest of scripts/probe_av_retained.mjs.
-      - name: Verify Infrastructure and Shop panels
-        env:
-          CHROME_CHANNEL: chrome
-          AV_RETAINED_UNTIL: probe_av_audio_connector
-        run: |
-          npm run typecheck:infrastructure
-          npm run test:infrastructure
-          npm run build:infrastructure
-          npm run test:infrastructure-browser
-          npm run typecheck:the-shop
-          npm run test:the-shop
-          npm run build:the-shop
-          npm run test:av-retained-browser
-          npm run test:av-routes-browser
-          npm run test:the-shop-browser
-
-      - name: Committed builds match their source
-        run: |
-          git diff --exit-code -- the-shop infrastructure av-video av-audio show-ops show-control front-office av-lighting
-          test -z "$(git status --porcelain -- the-shop infrastructure av-video av-audio show-ops show-control front-office av-lighting)"
-
-  retained-consoles:
-    name: Retained fixture consoles (${{ matrix.slice }})
-    if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - slice: audio to Front Office
-            from: probe_av_audio_connector
-            until: probe_the_shop_console
-          - slice: Shop to Lighting
-            from: probe_the_shop_console
-            until: ''
-    steps:
-      # Actions pinned by SHA per GitHub's security-hardening guide.
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # gen_sitemap.py --lastmod reads each page's last commit date
-
-      - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install verification dependencies
-        run: npm ci
-
-      - name: Build the family fixtures the retained suite serves
-        run: |
-          npm run build:av-video
-          npm run build:av-audio
-          npm run build:show-ops
-          npm run build:show-control
-          npm run build:front-office
-          npm run build:av-lighting
-          npm run build:infrastructure
-          npm run build:the-shop
-
-      # Later slices of scripts/probe_av_retained.mjs; an empty until runs to the end.
-      - name: Verify retained fixture consoles
-        env:
-          CHROME_CHANNEL: chrome
-          AV_RETAINED_FROM: ${{ matrix.from }}
-          AV_RETAINED_UNTIL: ${{ matrix.until }}
-        run: npm run test:av-retained-browser
-
-      - name: Committed builds match their source
-        run: |
-          git diff --exit-code -- the-shop infrastructure av-video av-audio show-ops show-control front-office av-lighting
-          test -z "$(git status --porcelain -- the-shop infrastructure av-video av-audio show-ops show-control front-office av-lighting)"
 
   simulator:
     name: Workbook and Camera Simulator
@@ -527,7 +248,7 @@ jobs:
           test -z "$(git status --porcelain -- av-workbook camera-sim)"
 
   deploy:
-    needs: [domain-cutover, contracts, site-browser, site-runtimes, site-guides, av-video, equipment-lab, panels, retained, retained-consoles, simulator]
+    needs: [domain-cutover, contracts, site-browser, site-runtimes, site-guides, simulator]
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -668,5 +389,6 @@ jobs:
         run: scripts/publish_domain_site.sh housevideo _sites/housevideo DaveHomeAssist/housevideo "$GITHUB_SHA"
 
       # avbydave.com is no longer published from here: since 2026-12-15 it builds
-      # and deploys from its own source in DaveHomeAssist/avbydave. Its pages are
-      # still staged above only so systembydave.com keeps its redirect stubs.
+      # and deploys from its own source in DaveHomeAssist/avbydave, and its source
+      # and AV checks left this repository. systembydave.com keeps the redirect
+      # pages listed in scripts/domain-sites.json (redirectPages).

@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Fails when a public HTML page is missing the shared favicon links, or when
-// the root icon files derived from av-home/favicon.svg are absent.
+// the root icon files are absent or favicon.svg no longer matches the pinned
+// artwork (formerly av-home/favicon.svg, which moved with avbydave.com).
+import { createRequire } from 'node:module';
+const legacyRedirectPages = createRequire(import.meta.url)('./domain_sites_lib.js').legacyRedirectPages;
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,13 +21,14 @@ import {
 const failures = [];
 const fail = (message) => failures.push(message);
 
-const sourceSvg = fs.readFileSync(path.join(ROOT, 'av-home/favicon.svg'));
+import crypto from 'node:crypto';
+const FAVICON_SVG_SHA256 = 'deb23813972ebe44f4b886fa842c74836dcd8bed7c49c3585288164b0fd4378c';
 for (const name of FAVICON_FILES) {
   const file = path.join(ROOT, name);
   if (!fs.existsSync(file) || fs.statSync(file).size < 32) fail(`missing root icon ${name}`);
 }
 const rootSvg = fs.existsSync(path.join(ROOT, 'favicon.svg')) ? fs.readFileSync(path.join(ROOT, 'favicon.svg')) : Buffer.alloc(0);
-if (!rootSvg.equals(sourceSvg)) fail('favicon.svg must be the existing av-home/favicon.svg artwork');
+if (crypto.createHash('sha256').update(rootSvg).digest('hex') !== FAVICON_SVG_SHA256) fail('favicon.svg must be the existing favicon artwork');
 
 const domain = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/domain-sites.json'), 'utf8'));
 const av = domain.sites.find((site) => site.id === 'avbydave');
@@ -33,6 +37,7 @@ for (const name of FAVICON_FILES) {
 }
 
 for (const rel of publicHtmlFiles()) {
+  if (legacyRedirectPages().has(rel)) continue; // kept only as a redirect stub
   const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   if (!hasFaviconLinks(html)) fail(`${rel} is missing the favicon links`);
 }
@@ -49,7 +54,8 @@ for (const rel of managedSamples) {
 const lockedRel = 'equipment-lab/data/models/cartoni.maxima30.reference/checklist.html';
 const lockedTarget = path.join(stampDir, lockedRel);
 fs.mkdirSync(path.dirname(lockedTarget), { recursive: true });
-const lockedBytes = fs.readFileSync(path.join(ROOT, lockedRel));
+// Equipment Lab moved to avbydave.com; a fixture stands in for a hashed checklist.
+const lockedBytes = Buffer.from('<!doctype html><html><head><title>Checklist</title></head><body></body></html>\n');
 fs.writeFileSync(lockedTarget, lockedBytes);
 stampFavicons(stampDir);
 for (const rel of managedSamples) {

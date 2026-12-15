@@ -22,7 +22,6 @@ on:
       - 'wst/**'
       - 'js/sbd-registry.js'
       - 'av-suite-worker.js'
-      - 'av-suite.html'
       - 'ProjectorThrow/Stage3D.html'
       - 'package*.json'
       - '.github/workflows/domain-cutover.yml'

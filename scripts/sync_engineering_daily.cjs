@@ -103,4 +103,5 @@ fs.writeFileSync(releasePath,JSON.stringify({schema:1,collection:'field-notes',s
 verifyFieldRelease(root);
 console.log(JSON.stringify({editions:records.length,files:files.length,publicSha256:sha(html)}));
 
-require('./sync_av_search.cjs').writeIndex();
+// The AV search index moved to avbydave.com with its source; refresh it only where it still exists.
+if(fs.existsSync(path.join(__dirname,'..','av-search')))require('./sync_av_search.cjs').writeIndex();

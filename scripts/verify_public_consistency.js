@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { spawnSync } = require('node:child_process');
-const { siteSitemap, cutoverSites } = require('./domain_sites_lib');
+const { siteSitemap, cutoverSites, legacyRedirectPages } = require('./domain_sites_lib');
 
 const ROOT = path.resolve(__dirname, '..');
 const failures = [];
@@ -62,10 +62,11 @@ function verifyNavigation() {
 function sitemapEntries() {
   const sitemaps = [['systembydave\\.com', read('sitemap.xml')]]
     .concat(cutoverSites().map((site) => [site.domain.replace(/\./g, '\\.'), siteSitemap(site.id)]));
+  const legacy = legacyRedirectPages();
   return sitemaps.flatMap(([host, xml]) => [...xml.matchAll(new RegExp(`<loc>(https://${host}[^<]*)</loc>`, 'g'))].map((match) => ({
     url: match[1],
     file: routeFile(match[1])
-  })));
+  }))).filter((entry) => !legacy.has(entry.file));
 }
 
 function verifyMetadata(entries) {
@@ -127,10 +128,11 @@ function verifyCounts() {
     ['README.md', [`contains **${count} browser tools**`]],
     ['av-home/index.html', [`${count} browser tools`]]
   ]);
-  if (read('av-home/index.html').includes('avd-tab__count')) {
+  if (!legacyRedirectPages().has('av-home/index.html') && read('av-home/index.html').includes('avd-tab__count')) {
     fail('av-home/index.html shows a tools-tab count that is not the registry count.');
   }
   contracts.forEach((snippets, file) => {
+    if (legacyRedirectPages().has(file)) return; // kept only as a redirect stub
     const source = read(file);
     snippets.forEach((snippet) => {
       if (!source.includes(snippet)) fail(`${file} is missing canonical AV count marker: ${snippet}.`);

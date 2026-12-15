@@ -98,14 +98,13 @@ test('the Pages publish keeps public pages and drops internal files', () => {
     for (const rel of [
       'index.html', 'tools.html', 'privacy-policy.html', 'project-registry.html', 'robots.txt',
       'sitemap.xml', 'CNAME', '.nojekyll', 'manifest.json', 'command53/index.html',
-      'field-kit/index.html', 'av-home/index.html', 'demos/index.html',
+      'demos/index.html',
       'apps/projctl/public/index.html',
-      'equipment-lab/data/models/cartoni.maxima30.reference/checklist.md',
       'systembydave/assets/img/08_storyboard_scripts.md'
     ]) {
       assert.equal(exists(nextDir, rel), true, `public file missing from the publish: ${rel}`);
     }
-    for (const rel of ['career-market.html', 'AGENTS.md', 'CLAUDE.md', 'docs/launch/checkout.md', 'scripts/verify_private_exposure.js', 'remote-desktop-spec-v2-2026-07-11.md', 'apps/av-audio/index.html']) {
+    for (const rel of ['career-market.html', 'AGENTS.md', 'CLAUDE.md', 'docs/launch/checkout.md', 'scripts/verify_private_exposure.js', 'remote-desktop-spec-v2-2026-07-11.md', 'apps/av-workbook/index.html']) {
       assert.equal(published.has(rel), false, `internal file still published: ${rel}`);
     }
 
@@ -117,6 +116,7 @@ test('the Pages publish keeps public pages and drops internal files', () => {
     const domain = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/domain-sites.json'), 'utf8'));
     const domainMissing = [];
     for (const site of domain.sites) {
+      if (site.redirectOnly) continue; // published from its own repository now
       for (const entry of [...(site.pages || []), ...(site.assets || []), site.landingPage].filter(Boolean)) {
         if (!exists(nextDir, entry)) domainMissing.push(`${site.id}:${entry}`);
       }
@@ -127,14 +127,20 @@ test('the Pages publish keeps public pages and drops internal files', () => {
     vm.createContext(context);
     vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/sbd-registry.js'), 'utf8'), context, { filename: 'js/sbd-registry.js' });
     const registry = context.self.SBD_REGISTRY;
-    const registryMissing = [...registry.tools.map((tool) => tool.href).filter((href) => !exists(nextDir, href))];
+    // AV by Dave tools moved to avbydave.com; systembydave.com keeps redirect pages for them.
+    const avLegacy = new Set((JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/domain-sites.json'), 'utf8')).sites.find((site) => site.id === 'avbydave')?.redirectPages) || []);
+    const registryMissing = [...registry.tools.map((tool) => tool.href).filter((href) => !avLegacy.has(href.endsWith('/') ? `${href}index.html` : href) && !exists(nextDir, href))];
     assert.deepEqual(registryMissing, [], `registry tools missing: ${registryMissing.slice(0, 8).join(', ')}`);
-    const offlineMissing = [...registry.offlineAssets().map((asset) => asset.replace(/^\.\//, '')).filter((asset) => !exists(nextDir, asset))];
+    // The AV Suite offline assets moved with avbydave.com; its service worker on
+    // systembydave.com is the retired one written at staging.
+    const avGone = domain.sites.some((site) => site.id === 'avbydave' && site.redirectOnly);
+    const offlineMissing = avGone ? [] : [...registry.offlineAssets().map((asset) => asset.replace(/^\.\//, '')).filter((asset) => !exists(nextDir, asset))];
     assert.deepEqual(offlineMissing, [], `offline assets missing: ${offlineMissing.slice(0, 8).join(', ')}`);
 
     const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
     const advertised = [...robots.matchAll(/^Disallow:\s*(\S+)/gm)].map((match) => match[1].replace(/^\//, ''));
-    const absentDisallow = advertised.filter((rel) => rel && !exists(nextDir, rel));
+    // Disallowed AV by Dave paths are served on systembydave.com as redirect pages (domain-sites.json).
+    const absentDisallow = advertised.filter((rel) => rel && !avLegacy.has(rel) && !avLegacy.has(rel + 'index.html') && !exists(nextDir, rel));
     assert.deepEqual(absentDisallow, [], `robots.txt advertises a path the publish does not ship: ${absentDisallow.join(', ')}`);
 
     const broken = [];
