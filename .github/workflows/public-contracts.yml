@@ -1,6 +1,8 @@
 name: Public site contracts
 
 on:
+  push:
+    branches: ['verify/**']
   pull_request:
 
 permissions:
