@@ -1,5 +1,11 @@
 # Changelog
 
+## December 15, 2026. AV by Dave source removed from system-by-dave
+
+AV by Dave now builds and publishes avbydave.com from its own repository, DaveHomeAssist/avbydave. In system-by-dave, #741 froze the 115 systembydave.com pages that forward to avbydave.com, so they no longer depend on the AV by Dave source. #742 then removed that source: 956 files of AV by Dave pages, assets, console apps and the scripts and tests that only checked them, plus the AV-only deploy jobs (av-video, equipment-lab, panels, retained and retained-consoles), four AV-only workflows and 68 npm scripts. The staged systembydave.com, housevideo.app and walk outputs did not change, and the 115 forwarding pages are byte-identical to before.
+
+This follow-up removes the Rehearsal Capture copies that were held until AV by Dave had its own: apps/rehearsal-capture/, scripts/build_rehearsal_capture.mjs, rehearsal-capture/index.html, run-review/index.html, av-home/rehearsal-example.zip and scripts/rehearsal_saved_data.test.mjs, with the rehearsal build and saved-data checks that only covered them. systembydave.com/rehearsal-capture/ and systembydave.com/run-review/ still forward to avbydave.com. The engineering-daily blog source, its generator and history checks, and the AV search sync script stay for now, so the Field Notes publisher can still publish here until it moves to the avbydave repository. ProjectorThrow stays because Projctl and WST read its source.
+
 ## December 15, 2026. Field Note 055
 
 The AV by Dave calendar now opens a rolling shutter demonstration for December 15. Change the shutter, light pulse rate or sensor scan time and watch the bands across a dancer and the wall behind her. The story card compares half a light cycle with a full cycle at 120 Hz.

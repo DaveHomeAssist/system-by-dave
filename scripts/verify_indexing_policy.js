@@ -126,7 +126,9 @@ if (sitemapRoutes.has('/av-search/result/') || (fs.existsSync(path.join(ROOT, 'a
 // are now unlisted (noindex stubs), and the film stage source page left with it.
 // The AV by Dave source pages left this repository on 2026-12-15 (79 unlisted routes,
 // all deleted files); Field Kit went with them, so there is one count.
-const expectedUnlisted = 162;
+// Rehearsal Capture left this repository on 2026-12-15 (run-review/ and the pinned
+// upstream viewer, 2 unlisted routes); its systembydave.com URLs stay redirect stubs.
+const expectedUnlisted = 160;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;
