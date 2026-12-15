@@ -44,6 +44,9 @@ function routeFile(url) {
     return site ? site.landingPage : 'index.html';
   }
   if (route.endsWith('/')) return `${route.slice(1)}index.html`;
+  // avbydave.com/privacy-policy.html is staged from AV by Dave's own source; the repo's
+  // privacy-policy.html is System by Dave's policy (scripts/stage_domain_sites.mjs).
+  if (parsed.hostname === 'avbydave.com' && route === '/privacy-policy.html') return 'docs/avbydave/privacy-policy.src';
   return route.slice(1);
 }
 

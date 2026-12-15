@@ -256,6 +256,10 @@ def main():
             continue
         if not path or is_indexable(path):
             entries.append((path, when(path), freq, prio))
+    # avbydave.com/privacy-policy.html is staged from docs/avbydave/privacy-policy.src
+    # (scripts/stage_domain_sites.mjs); /privacy/ is a noindex alias and stays out.
+    if site and site.get('id') == 'avbydave' and os.path.exists(os.path.join(ROOT, 'docs', 'avbydave', 'privacy-policy.src')):
+        entries.append(('privacy-policy.html', when('docs/avbydave/privacy-policy.src'), 'yearly', '0.3'))
     listed = {path for path, _, _, _ in entries}
     for href in registry_tool_pages():
         if href in listed or href in REDIRECT_ONLY or not belongs(href):
