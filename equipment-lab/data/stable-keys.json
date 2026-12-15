@@ -1,0 +1,356 @@
+{
+  "schema": "equipment.lab.stable-keys.v1",
+  "note": "Stable keys for Equipment Lab collections, disciplines and entry ids, so saved or shared filters keep working. Keys never change. If a name or id is renamed, keep the old value in that item's aliases and point a retired id's alias at its replacement. Checked by scripts/equipment_lab_stable_keys.mjs.",
+  "catalogRevision": "1.2.0",
+  "collections": [
+    {
+      "key": "nnc",
+      "name": "NNC",
+      "aliases": []
+    },
+    {
+      "key": "video-study",
+      "name": "Video study",
+      "aliases": []
+    },
+    {
+      "key": "camera-rig-and-fiber",
+      "name": "Camera rig and fiber",
+      "aliases": []
+    },
+    {
+      "key": "ion-workbench",
+      "name": "Ion Workbench",
+      "aliases": []
+    },
+    {
+      "key": "fujinon-and-cartoni-rig",
+      "name": "Fujinon and Cartoni rig",
+      "aliases": []
+    },
+    {
+      "key": "projection",
+      "name": "Projection",
+      "aliases": []
+    }
+  ],
+  "disciplines": [
+    {
+      "key": "audio",
+      "name": "Audio",
+      "aliases": []
+    },
+    {
+      "key": "dj",
+      "name": "DJ",
+      "aliases": []
+    },
+    {
+      "key": "lighting",
+      "name": "Lighting & effects",
+      "aliases": []
+    },
+    {
+      "key": "video",
+      "name": "Video and projection",
+      "aliases": []
+    },
+    {
+      "key": "camera",
+      "name": "Camera & support",
+      "aliases": []
+    }
+  ],
+  "projectionTag": {
+    "key": "projection",
+    "label": "Projection",
+    "rule": "An entry carries the Projection tag when its collection key is projection."
+  },
+  "entries": [
+    {
+      "id": "N01",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "audio"
+    },
+    {
+      "id": "N02",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "audio"
+    },
+    {
+      "id": "N03",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "audio"
+    },
+    {
+      "id": "N04",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "audio"
+    },
+    {
+      "id": "N05",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "dj"
+    },
+    {
+      "id": "N06",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "dj"
+    },
+    {
+      "id": "N07",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "dj"
+    },
+    {
+      "id": "N08",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "dj"
+    },
+    {
+      "id": "N09",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "audio"
+    },
+    {
+      "id": "N10",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "audio"
+    },
+    {
+      "id": "N11",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "lighting"
+    },
+    {
+      "id": "N12",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "lighting"
+    },
+    {
+      "id": "N13",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "lighting"
+    },
+    {
+      "id": "N14",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "lighting"
+    },
+    {
+      "id": "N15",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "lighting"
+    },
+    {
+      "id": "N16",
+      "aliases": [],
+      "collection": "nnc",
+      "discipline": "audio"
+    },
+    {
+      "id": "F01",
+      "aliases": [],
+      "collection": "video-study",
+      "discipline": "video"
+    },
+    {
+      "id": "F02",
+      "aliases": [],
+      "collection": "video-study",
+      "discipline": "video"
+    },
+    {
+      "id": "F03",
+      "aliases": [],
+      "collection": "video-study",
+      "discipline": "video"
+    },
+    {
+      "id": "F04",
+      "aliases": [],
+      "collection": "video-study",
+      "discipline": "video"
+    },
+    {
+      "id": "R01",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R02",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R03",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R04",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R05",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R06",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R07",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R08",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R09",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R10",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R11",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R12",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "R13",
+      "aliases": [],
+      "collection": "camera-rig-and-fiber",
+      "discipline": "camera"
+    },
+    {
+      "id": "I01",
+      "aliases": [],
+      "collection": "ion-workbench",
+      "discipline": "lighting"
+    },
+    {
+      "id": "I02",
+      "aliases": [],
+      "collection": "ion-workbench",
+      "discipline": "lighting"
+    },
+    {
+      "id": "I03",
+      "aliases": [],
+      "collection": "ion-workbench",
+      "discipline": "lighting"
+    },
+    {
+      "id": "C01",
+      "aliases": [],
+      "collection": "fujinon-and-cartoni-rig",
+      "discipline": "camera"
+    },
+    {
+      "id": "C02",
+      "aliases": [],
+      "collection": "fujinon-and-cartoni-rig",
+      "discipline": "camera"
+    },
+    {
+      "id": "C03",
+      "aliases": [],
+      "collection": "fujinon-and-cartoni-rig",
+      "discipline": "camera"
+    },
+    {
+      "id": "C04",
+      "aliases": [],
+      "collection": "fujinon-and-cartoni-rig",
+      "discipline": "camera"
+    },
+    {
+      "id": "C05",
+      "aliases": [],
+      "collection": "fujinon-and-cartoni-rig",
+      "discipline": "camera"
+    },
+    {
+      "id": "C06",
+      "aliases": [],
+      "collection": "fujinon-and-cartoni-rig",
+      "discipline": "camera"
+    },
+    {
+      "id": "C07",
+      "aliases": [],
+      "collection": "fujinon-and-cartoni-rig",
+      "discipline": "camera"
+    },
+    {
+      "id": "P01",
+      "aliases": [],
+      "collection": "projection",
+      "discipline": "video",
+      "tags": [
+        "Projection"
+      ]
+    },
+    {
+      "id": "P02",
+      "aliases": [],
+      "collection": "projection",
+      "discipline": "video",
+      "tags": [
+        "Projection"
+      ]
+    },
+    {
+      "id": "P03",
+      "aliases": [],
+      "collection": "projection",
+      "discipline": "video",
+      "tags": [
+        "Projection"
+      ]
+    }
+  ]
+}
