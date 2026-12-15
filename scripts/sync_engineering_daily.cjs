@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {applyPolish,applyEditorialTracks}=require('./engineering_daily_polish.cjs');
-const {verifyEditionHistory}=require('./engineering_daily_history.cjs');
+const {verifyEditionHistory,verifyFieldNotes,verifyFieldRelease}=require('./engineering_daily_history.cjs');
 const prepareTracks=process.argv[2]==='--prepare-tracks';
 const input=process.argv[prepareTracks?3:2];
 if(!input)throw Error('Pass the canonical archive HTML path');
@@ -12,7 +12,11 @@ function readRecords(html){
 }
 const source=fs.readFileSync(input,'utf8'),records=readRecords(source);
 const root=path.resolve(__dirname,'../demos/engineering-daily');
-if(!records.length||new Set(records.map(r=>r.id)).size!==records.length)throw Error('Invalid edition IDs');
+if(!records.length && fs.existsSync(path.join(root,'index.html'))){
+ const previous=readRecords(fs.readFileSync(path.join(root,'index.html'),'utf8'));
+ verifyEditionHistory(previous,records,[],[]);
+}
+verifyFieldNotes(records);
 if(prepareTracks){
  const output=process.argv[4];
  if(!output)throw Error('Pass the authored HTML and a new candidate HTML path.');
@@ -36,6 +40,7 @@ const metadata=`<meta name="description" content="A practical video engineering 
 <meta name="twitter:description" content="Practical lessons, sourced diagrams and interactive signal models.">
 <meta name="twitter:image" content="https://systembydave.com/demos/og/hub.png">`;
 let html=source.replace('<title>Video Engineering / Reference</title>','<title>Video Engineering Daily | System by Dave</title>\n'+metadata);
+html=html.replace('<head>\n','<head>\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n');
 html=html.replace('</style>\n<style>','\n');
 html=html.replace('<body>','<body>\n<a class="dailySkip" href="#daily-main">Skip to Video Engineering</a>\n<noscript>Video Engineering Daily requires JavaScript for its calendar and models. <a href="/demos/">Return to AV demos</a>.</noscript>');
 html=html.replace('<main class="workbench">','<main class="workbench" id="daily-main" tabindex="-1">');
@@ -74,7 +79,8 @@ for(const record of records){
  for(const ext of ['svg','png']){
   const name='Edition '+String(record.id).padStart(3,'0')+'.'+ext;
   const bytes=fs.readFileSync(path.join(path.dirname(input),'Story Cards',name));
-  if(ext==='png'&&(!bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||bytes.readUInt32BE(16)!==1080||bytes.readUInt32BE(20)!==1920))throw Error('Invalid PNG '+name);
+  if(ext==='svg'&&!/^<svg\b(?=[^>]*\bwidth="1080")(?=[^>]*\bheight="1920")(?=[^>]*\bviewBox="0 0 1080 1920")/.test(bytes.toString().trimStart()))throw Error('Invalid SVG '+name);
+ if(ext==='png'&&(!bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||bytes.readUInt32BE(16)!==1080||bytes.readUInt32BE(20)!==1920))throw Error('Invalid PNG '+name);
   preparedCards.push({name,bytes});
   files.push({name,id:record.id,date:record.date,title:record.title,sha256:sha(bytes)});
  }
@@ -86,11 +92,15 @@ if(fs.existsSync(indexPath)||fs.existsSync(releasePath)){
  if(receipt.editions!==published.length)throw Error('Published archive and release disagree on edition count');
  verifyEditionHistory(published,readRecords(html),receipt.files,files);
 }
+const allowedNames=new Set(files.map(file=>file.name));
+const cardRoot=path.join(root,'Story Cards');
+if(fs.existsSync(cardRoot)&&fs.readdirSync(cardRoot).some(n=>!allowedNames.has(n))) throw Error('Unlisted cards in release directory');
 // An incomplete candidate must leave the existing archive, cards and receipt together.
 fs.mkdirSync(path.join(root,'Story Cards'),{recursive:true});
 for(const {name,bytes} of preparedCards)fs.writeFileSync(path.join(root,'Story Cards',name),bytes);
 fs.writeFileSync(indexPath,html);
-fs.writeFileSync(releasePath,JSON.stringify({schema:1,sourceSha256:sha(source),publicSha256:sha(html),editions:records.length,files},null,2)+'\n');
+fs.writeFileSync(releasePath,JSON.stringify({schema:1,collection:'field-notes',sourceSha256:sha(source),publicSha256:sha(html),editions:records.length,files},null,2)+'\n');
+verifyFieldRelease(root);
 console.log(JSON.stringify({editions:records.length,files:files.length,publicSha256:sha(html)}));
 
 require('./sync_av_search.cjs').writeIndex();

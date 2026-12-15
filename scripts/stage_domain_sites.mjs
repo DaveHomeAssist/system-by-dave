@@ -18,6 +18,7 @@
 // stubs and the transfer handshake at local servers given by --source-origin and
 // --site-origin <id>=<origin>. Stale canonical links are warnings in simulation.
 import fs from 'node:fs';
+import fieldNotes from './engineering_daily_history.cjs';
 import os from 'node:os';
 import { publicNameProblems } from './av_public_names.mjs';
 import path from 'node:path';
@@ -478,6 +479,7 @@ const AV_NOT_FOUND_STYLE = '@font-face{font-family:"DM Sans";font-weight:100 100
 // Publish the verified daily snapshot at the blog route on each Pages release.
 function stageEngineeringBlog(dir, origin) {
   const archive = 'demos/engineering-daily';
+  fieldNotes.verifyFieldRelease(abs(archive));
   const receipt = JSON.parse(read(archive + '/release.json'));
   const html = read(archive + '/index.html');
   if (sha256(html) !== receipt.publicSha256 || receipt.files.length !== receipt.editions * 2) {
