@@ -394,9 +394,10 @@ test('a short window keeps Show tools, Reference and Learn expanded', () => {
   const sections = elementsByClass(rendered.shell, 'sbd-rail__section');
   assert.ok(sections.every((section) => section.tagName === 'SECTION'), 'short height does not collapse groups into details');
   for (const title of ['Show tools', 'Reference', 'Learn']) {
-    const section = sections.find((item) => item.children[0] && item.children[0].textContent === title);
+    const section = sections.find((item) => elementsByClass(item, 'sbd-rail__heading')[0].textContent === title);
     assert.ok(section, title);
-    assert.ok(section.children.length > 1, `${title} keeps its entries`);
+    assert.equal(section.children[1].hidden, false);
+    assert.ok(section.children[1].children.length > 0, `${title} keeps its entries`);
   }
 });
 
@@ -511,4 +512,27 @@ test('default rail gives every entry its own icon and puts badges in the tooltip
   assert.equal(frameSync.getAttribute('title'), 'Frame-sync demo');
   const calculator = entries.find((entry) => entry.getAttribute('data-rail-ref') === 'console:av-calculator');
   assert.equal(iconPaths(calculator), registry.consoles.find((item) => item.id === 'av-calculator').icon.join('|'));
+});
+
+test('section choices survive a new render without touching pins or show data', () => {
+  const { rail, registry } = loadRuntime();
+  const key = 'sbd.rail.sections.v1';
+  const storage = new MemoryStorage({ [key]: '{bad', 'sbd.rail.v1': 'keep', 'sbd.showControl.v1': 'show' });
+  const document = new FakeDocument();
+  const render = sections => elementsByClass(rail.render(new FakeElement('div', document), { registry, sections }).shell, 'sbd-rail__toggle');
+  const buttons = render(rail.createSections(storage));
+  assert.ok(buttons.every(button => button.getAttribute('aria-expanded') === 'true'));
+  assert.equal(storage.setCalls.length, 0);
+  buttons[0].dispatch('click');
+  buttons[2].dispatch('click');
+  buttons[0].dispatch('click');
+  assert.deepEqual(storage.data, { [key]: '["tools"]', 'sbd.rail.v1': 'keep', 'sbd.showControl.v1': 'show' });
+  const restored = render(rail.createSections(storage));
+  assert.equal(restored[2].getAttribute('aria-expanded'), 'false');
+  assert.equal(restored[0].getAttribute('aria-expanded'), 'true');
+  const blocked = rail.createSections(new MemoryStorage({}, { throwOnGet: true, throwOnSet: true }));
+  render(blocked)[1].dispatch('click');
+  assert.equal(render(blocked)[1].getAttribute('aria-expanded'), 'false');
+  assert.equal(blocked.setAll(false), false);
+  assert.ok(render(blocked).every(button => button.getAttribute('aria-expanded') === 'true'));
 });

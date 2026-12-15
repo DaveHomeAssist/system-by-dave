@@ -39,6 +39,7 @@
     var storage=Object.prototype.hasOwnProperty.call(options,'storage')?options.storage:safeStorage();
     var eventTarget=options.eventTarget||root;
     var store=rail.createPreferenceStore({registry:registry,storage:storage});
+    var sections=rail.createSections(storage);
     var rendered=null;
     var controller=null;
 
@@ -111,6 +112,7 @@
       rendered=rail.render(host,{
         registry:registry,
         preferenceStore:store,
+        sections:sections,
         state:state,
         currentRef:currentRef,
         toolboxHref:(function(){var result=route('toolbox');return result.ok?result.href:'/av-suite.html?entry=toolbox';}()),
@@ -126,6 +128,7 @@
         onAllApps:function(event){controller.openAllApps(eventTrigger(event));},
         onCustomize:function(event){controller.openCustomize(eventTrigger(event));},
         onResetPreferences:function(){
+          sections.setAll(false);
           var result=store.reset();
           renderRail(result.state);
           if(rendered&&rendered.rail&&typeof rendered.rail.focus==='function') rendered.rail.focus();
@@ -153,6 +156,7 @@
         container:dialogHost,
         registry:registry,
         preferenceStore:store,
+        sections:sections,
         draftStorage:storage,
         eventTarget:eventTarget,
         currentRef:currentRef,

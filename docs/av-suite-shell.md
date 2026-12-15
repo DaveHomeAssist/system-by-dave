@@ -134,7 +134,7 @@ Verify native mixed Calculator, Audio, Video and Lighting panels, replace/add,
 shared state, view save/reload, legacy layouts, export and palette/viewport
 containment before release. No new dependencies, hardware control or redesign.
 
-- `https://avbydave.com/av/` opens one console. The Rail lists Search, Workspace, Featured, Departments, Show tools, Reference and Learn, then All apps and Customize. Saved `sbd.rail.v1` pins stay compatible. Selecting a department
+- `https://avbydave.com/av/` opens one console. The Rail lists Search, Workspace, Featured, Departments, Show tools, Reference and Learn, then All apps and Customize. Use the [section controls](av-rail-sections.md) to fold individual groups or Customize to collapse or expand them all. Saved `sbd.rail.v1` pins stay compatible. Selecting a department
   recalls its views in the same workspace and never renders a second console.
 - The panel chooser opens with a Featured row and department tiles that show panel counts. Show tools is the specialist group. Gear 3D models sit in Equipment Lab; Ion 3D and the second SmartFade stay registered for saved layouts and stay off the public list. Since October 29 it works in two steps: pick a
   department or Show tools, then pick a panel from that

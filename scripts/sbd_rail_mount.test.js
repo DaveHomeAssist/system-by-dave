@@ -70,7 +70,9 @@ test('production mount wires typed routes, dialogs, explicit reset, and focus-sa
   };
   const renderOptions = [];
   const railNodes = [];
+  const sections = { setAll(value) { assert.equal(value, false); } };
   const rail = {
+    createSections(source) { assert.equal(source, storage); return sections; },
     createPreferenceStore(options) {
       assert.equal(options.registry, registry);
       assert.equal(options.storage, storage);
@@ -146,6 +148,8 @@ test('production mount wires typed routes, dialogs, explicit reset, and focus-sa
   assert.equal(host.getAttribute('data-rail-state'), 'ready');
   assert.equal(dialogOptions.currentRef, 'console:av-video');
   assert.equal(dialogOptions.draftStorage, storage);
+  assert.equal(dialogOptions.sections, sections);
+  assert.equal(renderOptions[0].sections, sections);
   assert.equal(renderOptions[0].toolboxHref, 'https://avbydave.com/toolbox');
   assert.equal(renderOptions[0].resolveHref({ ref: 'console:av-video', href: 'fallback' }), 'https://avbydave.com/console:av-video');
   assert.equal(typeof renderOptions[0].onNavigate, 'function');

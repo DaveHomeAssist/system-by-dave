@@ -1,5 +1,9 @@
 # Changelog
 
+## December 15, 2026. Collapsible AV console sections
+
+Each Rail and All apps heading now opens and closes its own group. Matching groups share a preference in this browser. Customize can expand or collapse all groups. The current group stays marked when closed.
+
 ## December 14, 2026. AV by Dave stickers
 
 Added avbydave.com/stickers/: twelve AV by Dave die-cut stickers in the layout of erosynmusic.com/stickers/, each with its name, print size and PNG and SVG downloads, plus a zip of the whole pack. The four QR stickers open avbydave.com. The page is indexable and listed in the avbydave.com sitemap, and a quiet Stickers link sits beside Search AV by Dave on the home page's Tools section. systembydave.com/stickers/ redirects to avbydave.com/stickers/.

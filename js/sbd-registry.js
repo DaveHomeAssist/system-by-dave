@@ -558,7 +558,7 @@
 
   root.SBD_REGISTRY={
     /* Bump on any registry/tool asset change — rolls the service-worker cache. */
-    version:'v20261210-throwline-entry',
+    version:'v20261215-rail-sections',
     phases:PHASES,
     tools:TOOLS,
     recommended:RECOMMENDED,
