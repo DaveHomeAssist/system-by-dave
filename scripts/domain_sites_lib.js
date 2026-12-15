@@ -98,4 +98,12 @@ function publishedText(text) {
   return out;
 }
 
-module.exports = { SOURCE_ORIGIN, siteFor, originFor, sitemapFor, siteSitemap, cutoverSites, publishedText };
+// Pages that systembydave.com keeps only as redirect stubs after a site moved to
+// its own repository (redirectOnly in scripts/domain-sites.json). Gates skip them.
+function legacyRedirectPages() {
+  const pages = new Set();
+  for (const site of config.sites) if (site.redirectOnly) for (const file of site.redirectPages || []) pages.add(file);
+  return pages;
+}
+
+module.exports = { legacyRedirectPages, SOURCE_ORIGIN, siteFor, originFor, sitemapFor, siteSitemap, cutoverSites, publishedText };
