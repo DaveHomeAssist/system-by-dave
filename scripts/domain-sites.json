@@ -191,7 +191,10 @@
           "av-theme-mode.v1",
           "sbd.handoff.v1",
           "system-by-dave.av-workbook.active.v1",
-          "system-by-dave.av-workbook.fallback.v1"
+          "system-by-dave.av-workbook.fallback.v1",
+          "av.showSite.v1",
+          "sbd.rail.v1",
+          "sbd.rail.sections.v1"
         ],
         "prefixes": [
           "sbd.avLighting.v1.recovery.",

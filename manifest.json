@@ -32,7 +32,7 @@
     {
       "name": "Workspace",
       "short_name": "Workspace",
-      "description": "Open the console on an empty workspace.",
+      "description": "Open the console on your last workspace.",
       "url": "./av/"
     }
   ]
