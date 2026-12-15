@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { publicNameProblems } from './av_public_names.mjs';
@@ -57,7 +57,7 @@ test('retired preview names fail staging even when the image is binary', t=>{
   assert.equal(publicNameProblems(root).length,1);
 });
 
-test('an archive exception follows the pinned path and bytes, including binary model assets', t=>{
+test('an archive exception follows the pinned path and bytes, including binary model assets', { skip: !existsSync(new URL('../equipment-lab/data/catalog.json', import.meta.url)) && 'Equipment Lab moved to the avbydave repository' }, t=>{
   const root=mkdtempSync(join(tmpdir(),'av-archive-names-'));
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const data=join(root,'equipment-lab/data');
