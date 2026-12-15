@@ -1,5 +1,9 @@
 # Changelog
 
+## December 15, 2026. AV by Dave 404 theme, data transfer keys and console description
+
+The avbydave.com not-found page now follows the theme saved on the home page: white or light shows light, black or dark shows dark, and system follows the device setting. Its theme button's aria-pressed now reads true while the light appearance is on. The avbydave.com data transfer now carries the show-site preference (av.showSite.v1) and the Rail preferences (sbd.rail.v1 and sbd.rail.sections.v1). The AV console description now says bare /av/ reopens your last workspace, which is what it does; the behaviour is unchanged.
+
 ## December 15, 2026. Console department order
 
 Show Control now leads the default Rail, All apps and panel chooser. Video replaces AV Video. Saved pins, routes and show documents keep their existing identities.
