@@ -32,5 +32,23 @@ export function mergeLegacy(plan,preview){
   validPlan(plan);
   return validPlan({...plan, records:[...plan.records,...preview.records], legacySources:[...plan.legacySources,preview.original]});
 }
-export function issueFor(row){ const capacity=Number(row.capacity ?? row.sourceRecord?.capacity); const draw=Number(row.draw ?? row.sourceRecord?.draw); if(row.type==='power' && capacity>0 && draw>capacity) return `Draw ${draw} A exceeds ${capacity} A capacity`; return row.issue?.trim() || (row.status==='issue' ? 'Marked issue' : ''); }
-export function counts(records){return {total:records.length, issues:records.filter(issueFor).length, ready:records.filter(row => ['ready','online','tested'].includes(row.status)).length};}
+const value = (row, field) => String(row[field] ?? row.sourceRecord?.[field] ?? '').trim();
+const vlanOf = row => value(row, 'vlan').toLowerCase().replace(/^vlan\s*/, '');
+// Pass the whole record list to also check one record against the others (duplicate IPs).
+export function issueFor(row, records = []){
+  const capacity=Number(row.capacity ?? row.sourceRecord?.capacity); const draw=Number(row.draw ?? row.sourceRecord?.draw);
+  if(row.type==='power' && capacity>0 && draw>capacity) return `Draw ${draw} A exceeds ${capacity} A capacity`;
+  const typed = row.issue?.trim() || (row.status==='issue' ? 'Marked issue' : '');
+  if (typed) return typed;
+  if (row.type==='network' && value(row,'ip')) {
+    const twin = records.find(other => other !== row && other.type==='network' && value(other,'ip') === value(row,'ip') && vlanOf(other) === vlanOf(row));
+    if (twin) return `IP ${value(row,'ip')} duplicates ${twin.name || 'another device'}${vlanOf(row) ? ` on VLAN ${vlanOf(row)}` : ''}`;
+  }
+  if (row.type==='cable' && ['pulled','tested'].includes(row.status)) {
+    const missing = ['source','destination'].filter(field => !value(row, field));
+    if (missing.length) return `${row.status === 'tested' ? 'Tested' : 'Pulled'} cable has no ${missing.join(' or ')}`;
+  }
+  return '';
+}
+// A record is counted once: an issue outranks a ready status.
+export function counts(records){ const issues = records.filter(row => issueFor(row, records)); return {total:records.length, issues:issues.length, ready:records.filter(row => ['ready','online','tested'].includes(row.status) && !issues.includes(row)).length}; }

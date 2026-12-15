@@ -55,6 +55,12 @@ describe("Cameras and Playback compatibility", () => {
     expect(shotGaps({ ...first, routeId: "deleted" }, [])).toContain("Linked route was removed");
     expect(playbackGaps({ ...newPlayback(), status: "issue" }, [])).toContain("Reported issue");
   });
+  it("counts a ready playback cue with a file and destination but no route as needing attention", () => {
+    const cue = { ...newPlayback(), cue: "PB 1", file: "open.mov", destination: "PGM", status: "ready" };
+    expect(playbackGaps(cue, [])).toEqual(["Ready with no route assigned"]);
+    expect(playbackGaps({ ...cue, status: "pending" }, [])).toEqual([]);
+    expect(playbackGaps({ ...cue, routeId: "r1" }, [{ id: "r1" } as never])).toEqual([]);
+  });
   it("exports every field and preserves duration text while neutralizing spreadsheet formulas", () => {
     for (const duration of ["2m30s", "01:02:03:04", "TBD", "45 min", ""]) {
       const csv = sequenceCsv([{ ...newPlayback(), duration, file: '=HYPERLINK("x")', notes: 'line1\nline2, "quoted"' }], playbackFields);
