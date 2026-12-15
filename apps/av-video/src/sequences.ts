@@ -25,7 +25,9 @@ export function shotGaps(row: CameraShot, routes: Route[]): string[] {
   return [...(!row.camera.trim() ? ["Camera missing"] : []), ...(!row.subject.trim() ? ["Subject missing"] : []), ...(row.status === "problem" ? ["Reported problem"] : []), ...linkGaps(row, routes)];
 }
 export function playbackGaps(row: PlaybackCue, routes: Route[]): string[] {
-  return [...(!row.file.trim() ? ["File missing"] : []), ...(!row.destination.trim() ? ["Destination missing"] : []), ...(row.status === "issue" ? ["Reported issue"] : []), ...linkGaps(row, routes)];
+  // A cue marked ready must name the signal route it plays out on.
+  const unrouted = row.status === "ready" && !row.routeId ? ["Ready with no route assigned"] : [];
+  return [...(!row.file.trim() ? ["File missing"] : []), ...(!row.destination.trim() ? ["Destination missing"] : []), ...(row.status === "issue" ? ["Reported issue"] : []), ...unrouted, ...linkGaps(row, routes)];
 }
 export function moveSequence<T extends SequenceRecord>(rows: T[], id: string, direction: -1 | 1): T[] {
   const from = rows.findIndex(row => row.id === id), to = from + direction;

@@ -21,6 +21,7 @@
     list:['M8 6h13','M8 12h13','M8 18h13','M3 6h.01','M3 12h.01','M3 18h.01'],
     pixelforge:['M3 3h7v7H3z','M14 3h7v7h-7z','M3 14h7v7H3z','M17 14v7','M14 17h7'],
     floorplan:['M3 3h18v18H3z','M3 9h18','M9 9v12'],
+    learn:['M22 10 12 5 2 10l10 5 10-5z','M6 12v5c3 3 9 3 12 0v-5','M22 10v6'],
     bookOpen:['M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z','M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'],
     sync:['M3 12a9 9 0 0 1 15.5-6.4L21 8','M21 3v5h-5','M21 12a9 9 0 0 1-15.5 6.4L3 16','M8 16H3v5'],
     search:['M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z','m21 21-4.3-4.3'],
@@ -279,7 +280,10 @@
   function labelSpan(documentRef,label){
     var span=documentRef.createElement('span');
     span.className='sbd-rail__label';
-    span.textContent=label;
+    var title=documentRef.createElement('span');
+    title.className='sbd-rail__title';
+    title.textContent=label;
+    span.appendChild(title);
     return span;
   }
 
@@ -332,11 +336,49 @@
     return element;
   }
 
-  function sectionHeading(documentRef,label){
-    var heading=documentRef.createElement('h2');
-    heading.className='sbd-rail__heading';
-    heading.textContent=label;
-    return heading;
+  // The pin writer replaces its entire payload. Keep section choices independent.
+  function createSections(storage){
+    var key='sbd.rail.sections.v1';
+    var ids=['featured','departments','tools','reference','learn','pinned','other','recent'];
+    var closed=[];
+    var controls={};
+    try{
+      var saved=JSON.parse(storage.getItem(key));
+      if(Array.isArray(saved)) closed=ids.filter(function(id){return saved.indexOf(id)!==-1;});
+    }catch(error){/* Blocked storage or invalid JSON starts expanded. */}
+
+    function refresh(){
+      Object.keys(controls).forEach(function(name){
+        var control=controls[name];
+        var hidden=closed.indexOf(control.id)!==-1;
+        control.body.hidden=hidden;
+        control.button.setAttribute('aria-expanded',String(!hidden));
+        var current=hidden&&control.body.querySelector&&control.body.querySelector('[aria-current="page"]');
+        var label=control.label+(current?' (current: '+current.getAttribute('title')+')':'');
+        control.button.setAttribute('aria-label',label);
+        control.button.setAttribute('title',label);
+        control.button.setAttribute('data-current',current?'true':'false');
+      });
+    }
+
+    function save(next){
+      closed=next;
+      refresh();
+      try{storage.setItem(key,JSON.stringify(closed));return true;}
+      catch(error){return false;}
+    }
+
+    function bind(id,label,button,body){
+      var name=body.getAttribute('id');
+      controls[name]={id:id,label:label,button:button,body:body};
+      button.type='button';
+      button.setAttribute('aria-controls',name);
+      button.addEventListener('click',function(){
+        var next=closed.indexOf(id)===-1?closed.concat(id):closed.filter(function(item){return item!==id;});
+        save(next);
+      });
+    }
+    return {bind:bind,refresh:refresh,setAll:function(collapse){return save(collapse?ids.slice():[]);}};
   }
 
   function entryBlurb(documentRef,element,blurb,badge){
@@ -368,6 +410,7 @@
     button.className='sbd-rail__entry sbd-rail__entry--featured';
     button.setAttribute('data-rail-ref','panel:'+item.type);
     button.setAttribute('data-label',item.label);
+    button.setAttribute('title',item.label);
     button.appendChild(svgIcon(documentRef,iconPaths(item.icon,STATIC_ICONS.tool)));
     button.appendChild(labelSpan(documentRef,item.label));
     entryBlurb(documentRef,button,item.blurb,'');
@@ -496,22 +539,30 @@
       if(placed(reference)) return byRef[reference];
       return addEntry(parent,resolveRef(reference,registry),extra);
     }
-    function section(title,collapsed){
-      var block=documentRef.createElement(collapsed?'details':'section');
+    var sections=options.sections||createSections(null);
+    function section(id,title,shortLabel){
+      var block=documentRef.createElement('section');
       block.className='sbd-rail__section';
-      if(collapsed){
-        var summary=documentRef.createElement('summary');
-        summary.className='sbd-rail__heading';
-        summary.textContent=title;
-        block.appendChild(summary);
-      }else block.appendChild(sectionHeading(documentRef,title));
+      var heading=documentRef.createElement('h2');
+      heading.className='sbd-rail__section-title';
+      var button=documentRef.createElement('button');
+      button.className='sbd-rail__toggle';
+      button.setAttribute('data-short',shortLabel);
+      var label=documentRef.createElement('span');
+      label.className='sbd-rail__heading';
+      label.textContent=title;
+      button.appendChild(label);
+      heading.appendChild(button);
+      block.appendChild(heading);
+      var body=documentRef.createElement('div');
+      body.className='sbd-rail__items';
+      body.setAttribute('id','sbdRail-'+id);
+      sections.bind(id,title,button,body);
+      block.appendChild(body);
       nav.appendChild(block);
-      return block;
+      return body;
     }
-    /* Show tools, Reference and Learn stay expanded at every height. Collapsing
-       them under 800px made <details> whose summaries are display:none below
-       1440px, so the groups became unclickable slivers. The rail scrolls. */
-    var featuredBlock=section('Featured',false);
+    var featuredBlock=section('featured','Featured','Top');
     (registry.featured||[]).forEach(function(item){
       if(item.kind==='panel'){
         var button=panelButton(documentRef,{type:item.type,label:item.label,blurb:item.blurb,icon:item.icon},options.onOpenPanel);
@@ -529,21 +580,21 @@
       addResolved(featuredBlock,reference,{blurb:item.blurb,featured:true});
     });
 
-    var departments=section('Departments',false);
+    var departments=section('departments','Departments','Depts');
     var departmentIds=customized?pinned.filter(function(reference){return reference.indexOf('console:')===0;}).map(function(reference){return reference.slice(8);}):(menu.departments||[]);
     if(!customized) departmentIds=(menu.departments||[]).slice();
     else departmentIds=departmentIds.filter(function(id){return (menu.departments||[]).indexOf(id)!==-1;});
     departmentIds.forEach(function(id){addResolved(departments,'console:'+id);});
 
-    var showTools=section('Show tools',false);
+    var showTools=section('tools','Show tools','Tools');
     (menu.showTools||[]).forEach(function(id){addResolved(showTools,id.indexOf(':')===-1?'tool:'+id:id);});
 
-    var reference=section('Reference',false);
+    var reference=section('reference','Reference','Ref');
     (menu.reference||[]).forEach(function(item){
       addResolved(reference,(item.kind==='tool'?'tool:':'console:')+item.id,{blurb:item.blurb||''});
     });
 
-    var learn=section('Learn',false);
+    var learn=section('learn','Learn','Learn');
     (menu.learn||[]).forEach(function(id){
       var guide=registry.guideById?registry.guideById(id):null;
       if(!guide) return;
@@ -552,10 +603,11 @@
 
     var extras=pinned.filter(function(reference){return !placed(reference);});
     if(extras.length){
-      var pinnedBlock=section('Pinned',false);
+      var pinnedBlock=section('pinned','Pinned','Pins');
       extras.forEach(function(reference){addResolved(pinnedBlock,reference);});
     }
 
+    sections.refresh();
     var renderedEntries=[];
     pinned.forEach(function(reference){if(byRef[reference]) renderedEntries.push(byRef[reference]);});
 
@@ -568,6 +620,7 @@
         row.type='button';
         row.className='sbd-rail__search-hit';
         row.textContent=hit.label+(hit.blurb?' — '+hit.blurb:'');
+        row.setAttribute('title',row.textContent);
         row.addEventListener('click',function(){
           searchList.hidden=true;
           searchInput.value='';
@@ -645,6 +698,7 @@
     parsePreferences:parsePreferences,
     resolveRef:resolveRef,
     createPreferenceStore:createPreferenceStore,
+    createSections:createSections,
     searchHits:searchHits,
     readRecent:readRecent,
     rememberRecent:rememberRecent,

@@ -1,5 +1,79 @@
 # Changelog
 
+## December 15, 2026. Field Note 055
+
+The AV by Dave calendar now opens a rolling shutter demonstration for December 15. Change the shutter, light pulse rate or sensor scan time and watch the bands across a dancer and the wall behind her. The story card compares half a light cycle with a full cycle at 120 Hz.
+
+## December 15, 2026. AV by Dave 404 theme, data transfer keys and console description
+
+The avbydave.com not-found page now follows the theme saved on the home page: white or light shows light, black or dark shows dark, and system follows the device setting. Its theme button's aria-pressed now reads true while the light appearance is on. The avbydave.com data transfer now carries the show-site preference (av.showSite.v1) and the Rail preferences (sbd.rail.v1 and sbd.rail.sections.v1). The AV console description now says bare /av/ reopens your last workspace, which is what it does; the behaviour is unchanged.
+
+## December 15, 2026. Console department order
+
+Show Control now leads the default Rail, All apps and panel chooser. Video replaces AV Video. Saved pins, routes and show documents keep their existing identities.
+
+## December 15, 2026. Collapsible AV console sections
+
+Each Rail and All apps heading now opens and closes its own group. Matching groups share a preference in this browser. Customize can expand or collapse all groups. The current group stays marked when closed.
+
+## December 14, 2026. AV by Dave stickers
+
+Added avbydave.com/stickers/: twelve AV by Dave die-cut stickers in the layout of erosynmusic.com/stickers/, each with its name, print size and PNG and SVG downloads, plus a zip of the whole pack. The four QR stickers open avbydave.com. The page is indexable and listed in the avbydave.com sitemap, and a quiet Stickers link sits beside Search AV by Dave on the home page's Tools section. systembydave.com/stickers/ redirects to avbydave.com/stickers/.
+
+## December 14, 2026. Umami analytics on every systembydave.com page
+
+Dave asked for Umami on every systembydave.com page, not only the demos. When the site is staged for GitHub Pages, `scripts/stamp_umami.mjs` now adds the shared loader `/js/sbd-umami.js` to all 65 public systembydave.com pages and allows `https://cloud.umami.is` in their `script-src` and `https://cloud.umami.is` and `https://gateway.umami.is` in their `connect-src`. Pages staged for avbydave.com, housevideo.app and the other domain mirrors, redirect stubs, and the noindex Projctl console are not changed. The Umami website ID is set in one place, `js/sbd-umami.js`; it stays empty until Dave supplies the systembydave.com ID, and while it is empty no Umami script is added. The demos use the same loader instead of loading Umami from `demos/config.js`. The privacy policy now says Umami is used across systembydave.com for site visit stats.
+
+## December 14, 2026. Umami analytics restored on the AV by Dave demos
+
+The AV by Dave demos (systembydave.com/demos/, frame-sync.html and fault-finding.html) allow `https://cloud.umami.is` again in their content security policy, in both `script-src` and `connect-src`, as they did before October 30, 2026. `connect-src` also allows `https://gateway.umami.is`, because the current Umami Cloud script sends visit data there. The privacy policy's "Cookies and Analytics" section now says the site uses Umami, a web analytics service hosted by Umami Cloud at cloud.umami.is, for site visit stats, and no longer says the site does not send link click counts to an analytics service. The Umami website ID in `demos/config.js` stays empty because no systembydave.com website ID was ever committed, so the demos load the Umami script only once an ID is added.
+
+## December 14, 2026. AV by Dave Field Notes
+
+Retired the first 53 editions and their 106 direct card downloads from both sites and AV search. Field Notes opens with a concert title at two color sampling settings. Change the output, ink, stroke width or position and compare the letters against a white control. The calendar and standalone Signal Lab stay available. Both publishing paths check that the card folder exactly matches the new collection.
+
+## December 11, 2026. Field Kit, Console Guide, AV Search and Show Timer fit the screen
+
+The remaining AV by Dave pages that scrolled now fit one screen at desktop, phone, landscape phone and 32:9 ultrawide. The eight Field Kit pages, the three Console Guide pages and AV Search open as tabbed readers, one subject per tab, with a light/dark button in the header; the dark palette now has its own link colour so links pass contrast. Calculators keep inputs and results on one screen, and the console table, desk specs, protocol matrix and search results scroll inside their own region. Show Timer keeps the transport on top and moves setup, adjustments and shortcuts into tabs. On a landscape phone the homepage console section drops its intro line so it fits.
+
+## December 11, 2026. AV by Dave homepage fits the screen
+
+The avbydave.com homepage no longer scrolls inside any view at desktop, phone, landscape phone or 32:9 ultrawide. Selected tools splits into three tabs (Throwline, PixelForge and Rehearsal Capture, More), with arrow-key navigation, so each tool fits one screen; on phones the search and directory links move into More. The hero film and the console walkthrough now size to the available height, so the ultrawide hero no longer pushes the headline off screen. Short screens hide secondary Throwline copy, and print shows every view. The homepage adds ProfessionalService structured data. Copy cleanup: the 34 retired sheet stubs read "is now in AV by Dave", OnTrack, Teleprompter and the Epson sheet drop em dashes, and the AV Calculator no-script fallback loses a broken link.
+
+## December 10, 2026. Throwline study entry
+
+Open either set mark from the AV by Dave Tools comparison to see it live in Throwline’s front view. Shared projections open directly to the scene. Quick Start remains available from the header and still opens on the first visit to a new workspace.
+
+## December 9, 2026. Follow the Picture, polish pass
+
+Three upgrades to the AV by Dave homepage film. Every frame now has real motion blur: several sub-frame renders across a 180° shutter are averaged in linear light, with the sample count set per frame from the measured on-screen motion (2 for still frames, up to 12 for fast camera moves and the walking presenter). The film opens on a push-in: the PTZ eases from the full figure to a medium close-up of the presenter around the loop seam, holds while the feed is full frame, then eases back out to the original path by 2.6 s, so the loop is still seamless. During the push the lens has physically based depth of field, sampled across the aperture and focused on the presenter, so the LED wall behind falls into soft bokeh. The rest of the film stays sharp. The FMP amphitheatre in the P240 and arena shots is rebuilt to match the theatre: 6,134 instanced upholstered seats with frames and arms, stepped tiers with aisles, handrails, step lights and nosings, roof girders with downlights, a lighting truss with fixtures and haze, IMAG screens carrying the programme feed, and PBR materials throughout. The frozen programme picture on the WST screen is now always the 9.78 s frame, so partial renders match a full pass. Desktop 1440 × 1500 and phone 1080 × 994, 30 fps, H.264 High Level 4.2, same delivery as before.
+
+## December 8, 2026. Follow the Picture, performer pass
+
+The presenter in the AV by Dave homepage film walks and reads more naturally. Footfalls are now planted on the floor along the same path and timing: each step lands on the heel, rolls through and pushes off the toe, with leg IK, so the feet no longer slide. Steps lengthen with walking speed, ten gait cycles fit the 18-second loop exactly so it still loops seamlessly, and the walk adds pelvis rotation, drop and sway, counter-rotating shoulders, arms swinging opposite the legs with the forearm trailing, a bob that is lowest at heel strike, a slight forward lean, a steadied head, breathing and a swinging shirt hem. The figure has a sculpted head with brow ridge, eye sockets, nose, cheekbones, lips and chin, eyes with irises and lids, eyebrows, ears and a shaped hairline, plus curled fingers, a collar stand and collar points, double sleeve rolls, an open brass buckle with belt loops, a headset cable to a beltpack, welted shoes on shaped soles, and woven and twill cloth roughness. Desktop 1440 × 1500 and phone 1080 × 994, 30 fps, H.264 High Level 4.2, same delivery as the scene upgrade.
+
+## December 8, 2026. Follow the Picture, scene upgrade
+
+Upgraded the modelling of the AV by Dave homepage film, not just its resolution. The presenter is now a jointed figure with a face, hair, headset, collared shirt, belt, trousers and shoes. The LED wall animates with cabinet seams, a pixel lattice and light spill onto a glossy black deck that reflects it. The upstage is folded black velour, with overhead truss, fixtures, haze beams and key and rim spots that cast shadows. The WST theatre gains red house drapes, wood-plank staging and PBR room materials, and the ATEM and Barco pick up studio reflections, with a light bloom over the whole frame. Timing, framing and the 18-second loop are unchanged. Desktop is now 1440 × 1500 (5.6 MB) and phone 1080 × 994 (2.8 MB), both 30 fps, H.264 High Level 4.2 (desktop uses 4 reference frames to fit the level's decoder buffer). Source is `apps/follow-the-picture-film/`; before and after frames are in `evidence/scene-before-after.png` of the working notes.
+
+## December 8, 2026. Follow the Picture, 1920-wide re-render
+
+Re-rendered the AV by Dave homepage film from its three.js source, now kept in `apps/follow-the-picture-film/`. The desktop cut is 1920 × 2000 and the phone cut is 1080 × 994 (rendered at 1440 × 1324 and downsampled), both at 30 fps over the same captions-clean 18-second loop, with a sharper LED wall texture and debanded gradients. Desktop 3.6 to 6.0 MB, phone 2.0 to 2.4 MB. The poster is the same multiview still at full resolution.
+
+## December 8, 2026. Follow the Picture, cleaner encode
+
+Re-encoded the homepage film's desktop and phone cuts from the live render with a gentler denoise, debanding, light sharpening and a slower H.264 pass. Same 18 seconds, frames and framing, with less blocking in the dark gradients and about 30% smaller files (desktop 5.1 to 3.6 MB, phone 2.9 to 2.0 MB). The poster is the same still frame, re-cut from the new encode.
+
+## December 8, 2026. Learn, eleven more articles
+
+Learn adds eleven sourced articles: reading SDI cable reach, an extender with no picture, the fiber camera chain, LED processors compared, projector throw and brightness, USB DMX interfaces, opto splitter and RDM faults, advancing a show, Video Assist menus, a SoundSwitch quick reference and SmartFade menus. Each is in the console's Learn group and available offline.
+
+## December 7, 2026. Throwline showcase
+
+The AV by Dave Tools page leads with a Stage 3D projection study. Front views
+show what changes between an 18 ft set mark and a 22 ft set mark for the same
+16 × 9 ft screen. Open the manual example in Stage 3D or go to the calculator.
+
 ## December 6, 2026. House Video front door and fmp.housevideo.app (branch, not released)
 
 - housevideo.app becomes the House Video front door for venues; the CTA is email only (avbydave@gmail.com).
@@ -8,13 +82,164 @@
   simulator move to fmp.housevideo.app with the same paths. The old addresses keep noindex stubs that forward with
   query and hash and offer to transfer saved data; `/walk/` redirects to walk.housevideo.app.
 
+## December 6, 2026. AV search
+
+The homepage links to a searchable directory of public tools, equipment models, field guides and Daily editions. Search results open the matching page, model or lesson. Thirteen Field Kit calculators can share their numeric and enumerated inputs. Opening a result link preserves the recipient’s saved unit preference.
+
+## December 6, 2026. Learn
+
+avbydave.com/learn/ is a free library of sourced AV articles: HDMI to SDI conversion, connecting a PTZ camera, unicast and multicast on a lighting network, and guest laptops on a show network. Each article shows its sources and an accuracy log, links the console tools and Field Kit references it explains, and is searchable from the console. The console's Learn group opens it first. Pages are generated from `data/kb/` and gated by `npm run verify:kb` (`docs/kb-contract.md`).
+
+## December 6, 2026. Equipment release provenance
+
+The Equipment Lab receipt identifies the original owner manifest and the revision that actually supplied the expanded catalog. Four generated gear sheets now name their neutral producer.
+
+## December 6, 2026. AV glossary
+
+Tap or focus a term in a Field Kit tool or the Daily reader to see its definition. The Daily selects terms from the current edition, and closing a definition preserves reading position.
+
+## December 6, 2026. Show-site mode
+
+The console menu now offers a low-light, large-type display and a count of saved offline files. Crews can recheck missing files before leaving a connection. An interrupted update retains the previous generation when it contains an affected tool.
+
+## December 6, 2026. Equipment catalog expansion
+
+Throwline adds two Epson zoom lenses with three verified picture shapes each. The LED cabinet planner adds four ROE Carbon variants. The Lighting Console Spec Guide now links to searchable audio desk and video switcher specifications.
+
+## December 6, 2026. AV field references
+
+Six Field Kit references cover HDR and chroma, gain structure, connector identification, wireless coordination, intercom and rigging terminology. The reference page includes six original connector diagrams and a US/UK scan and coordination exercise.
+
+## December 6, 2026. Signal troubleshooting
+
+The cable-swap game links to six new audio, network and LED cases. Field Kit practice includes three HDMI handshakes, a signal-tracing guide for audio and an LED wall artifact tree.
+
+## December 6, 2026. Distro and lighting planning
+
+The Field Kit compares single-phase and three-phase wye demand and generator running capacity. Beam diameter uses the shared distance preference. The fixture counter assigns complete footprints and displays DMX, sACN and Art-Net addresses.
+
+## December 6, 2026. Crew practice and CTS cards
+
+- The Ballroom keynote template opens a five-part first-gig exercise. Seven crew roles lead to a working tool and a downloadable practice handoff. Eight original study cards map to the four AVIXA CTS duties.
+
+## December 6, 2026. Network and optical budgets
+
+- The Field Kit now budgets Dante, AES67 and NDI traffic on one uplink, tests per-port and switch-wide PoE limits, and checks fiber loss, reserve and receiver overload. The AV-over-IP guide separates discovery, forwarding and clock symptoms.
+
+## December 6, 2026. Rehearsal notes and field fixes
+
+- Rehearsal Capture can record photos, observations and review marks without MIDI, reopen a saved run and export a portable copy. The Field Kit adds two anonymized field notes with a reader tip address.
+
+## December 6, 2026. Audience viewing and camera geometry
+
+- Compare catalog LED pitches with the nearest viewer, estimate the detail a back-row viewer can read, and calculate camera shot width. The tools accept metric, decimal feet, and fractional feet and inches.
+
+## December 6, 2026. One-page tech rider
+
+- Show Ops can print selected audio inputs, a StagePlotter layout and production needs together. The preview checks that the selections fit on one US Letter page at actual size.
+
+## December 6, 2026. Broadcast sample and gig checklists
+
+- Show Ops now includes a studio broadcast alongside the esports final. Build a phase checklist for any of the six gig types, track its tasks in the existing show, and open a printable copy of the selected phase. Generate and download advance questions by gig and topic.
+
+## December 6, 2026. Timecode and frame counting
+
+- Add or subtract a frame count or timecode interval, check a signed frame index and convert the interval to milliseconds. The field card explains fractional rates, drop-frame labels and 2:3 pulldown. The Three Clocks demo lets operators change genlock, LTC and audio word clock independently.
+
+## December 6, 2026. Video bandwidth fit
+
+- Compare active-picture bandwidth with HDMI TMDS, single-link SDI, ST 2110-20 and NDI transport profiles. Each result gives its assumptions and source. SDI results link to the cable reach table. The connector capability sheet covers HDMI, DisplayPort, USB-C and Thunderbolt ports, cables, and optional features. The console and bandwidth checker link directly to the existing frame-rate conversion demo in Daily edition 043.
+
+## December 6, 2026. Projection brightness and 3D handoff
+
+- Quick Throw calculates projected fL and nits, source lumens for a brightness or measured-contrast target, and a manual-geometry link to Throwline. The operator summary includes the estimate. Older calculator field sets can still be imported and recalled.
+
+## December 6, 2026. Signal field references
+
+- The Field Kit page and console guide search now link to a free HDMI/HDBaseT extender diagnostic and Belden SDI reach table. The diagnostic separates direct HDMI, local loop-out, transport, and format failures. The table gives maker values in metres and feet and marks missing ratings.
+
+## December 6, 2026. Equipment class field guide
+
+- Browse PTZ cameras, 1U video switchers, audio stageboxes, LED cabinets and laser projectors in the standalone or console Equipment Lab. Each class has field checks. Verified catalog examples open through the existing equipment links.
+- Cue Sheet uses a matched surface and text color for its page counters.
+
+## December 6, 2026. Gig picker measurement units
+
+- Choose metres, decimal feet or feet and inches from the show template picker or detailed Throwline planner. Stage 3D uses the same choice and retains its earlier saved preference. Linked and saved Throwline jobs keep their own units.
+- Fresh Audio Delay and LED closest-viewer fields use the selected system. Existing calculator values and older field sets retain their original units.
+
+## December 6, 2026. Accessible AV controls
+
+- Navigation, Console Guide sources and Teleprompter controls expose their visible wording to voice and screen reader users. The calculator separates its controls button from the workspace tabs. The video patch list accepts keyboard focus for scrolling.
+- Run `npm run test:av-accessibility` for the public tool registry and five additional entries in portrait, landscape and desktop Chromium. The check covers initial views under reduced motion. Manual assistive technology and interaction checks are tracked separately.
+
+## December 6, 2026. Fictional show files by gig type
+
+- The homepage and the console Project menu open the Show Ops template picker. Each of five gigs includes rooms, crew, tasks and three starter tools. Download a JSON file or review it using the existing Show Ops import confirmation. Save remains explicit.
+- The console offline generation is `v20261206-gig-templates`.
+
+## December 6, 2026. Public Rehearsal Capture appearance and saved settings
+
+- The AV by Dave viewer uses neutral theme controls and carries the earlier photo layout and review theme forward. Saved cue notes retain their session keys. A browser regression uses two fictional runs with an overlapping cue ID.
+- AV by Dave domain staging checks published filenames and text for named venues and employers, and checks the viewer for retired production identifiers outside its compatibility readers.
+
+## December 6, 2026. Console rail titles stay on one line
+
+- On the `/av/` console rail, item titles are 12px on the labeled desktop rail and stay on one line. A title that still does not fit uses an ellipsis, with the full name in the tooltip and the accessible name. Descriptions stay on the line under the title. The rail stays 224px wide, up to 260px.
+- In the phone All apps sheet, card titles stay 14px on one line, with the same ellipsis fallback. Tap targets stay at least 44px. Label wording is unchanged.
+
+## December 6, 2026. Three-panel views on a phone held sideways
+
+- Decision PHONE-LANDSCAPE-1 is settled as option C (Dave, 2026-12-06). In the `/av/` console, on a screen under 500px tall and 720px to 1099px wide, a view of one or two panels stays side by side and a view of three or more shows one panel with the switcher under it. At 844 × 390 that panel's body is 780 × 167. It was 385 × 79 in the three-panel views that seven of the ten applications open on. The Shop, Lighting and Equipment Lab open on two panels and are unchanged at 385 × 212.
+- Wherever the console shows one panel at a time, the switcher now also lists the panels in the view that the application's own list leaves out, named with their department (`Audio: Inputs`). A mixed view on a phone had Add panel as its only way to the other panels, and the blank Workspace showed an empty bar.
+- Add panel is reachable again on short screens. With the first-visit card dismissed the header shares the strip's row, where the strip keeps 96px clear and the header's controls took 124px to 243px, so the palette toggle or Export show lay over Add panel on every screen under 500px tall and under 1100px wide. That row now holds the Menu button only. The palette, Export and Install are in the Menu on those screens.
+- `scripts/probe_av_suite_shell.mjs` checks all three as a returning visitor at 844 × 390, 740 × 360 and 1024 × 480, the unchanged grid at 844 × 500, a three-department Workspace, and the top row at 667 × 375 and 320 × 256. Probes wait for the presentation through `shellMode` in `scripts/av-menu-journey.mjs`. The offline cache generation is `v20261206-landscape-switcher`.
+- Sizes are emulated in Chromium. This is not checked on a physical phone.
+## December 6, 2026. NoteForge audit follow-ups
+
+- The NoteForge page fills the visible screen on phones: the shell integration style now uses `100dvh` (with a `100vh` fallback), so the bottom tab bar no longer sits under a collapsing browser toolbar. Re-synced from NoteForge 3990526; only `noteforge/index.html` and its provenance changed.
+- The Tools card describes NoteForge with the same line the app uses: private, offline Markdown notes with linked pages, no account.
+- The privacy policy has a NoteForge section: notes stay in the browser, remote images in notes load from their own servers, and the GitHub Pages copy keeps separate notes.
+
+## December 6, 2026. Gear Library preview cards on one stage
+
+- The 30 cards of entries that open in the 3D inspector are re-rendered on the inspector's stage, from the view it opens on, with the same background, lighting, tone mapping and contact shadow. Each rig card (R01 to R13) is framed on its own part and marks it, so the thirteen no longer look alike.
+- `node scripts/equipment_lab_previews.mjs [id ...]` regenerates them and rewrites `equipment-lab/previews/manifest.json`. Cards for entries that open an existing viewer are unchanged.
+
+## December 6, 2026. Gear Library inspector polish
+
+- Every Equipment Lab model now opens on one shared stage (`apps/equipment-lab/src/stage.ts`): neutral tone mapping, a small room environment for metal and plastic, a warm key and cool fill, and a soft contact shadow under the footprint. It adds one draw call per model.
+- Selecting a part no longer recolours a whole model. A selection that is the whole model is left in its own colours (C03 to C07), and one that covers most of it (a chassis) takes a soft tint.
+- The picture shows a download progress bar, a Reset view button, a one-time hint for mouse or touch, and a Retry button when the 3D view fails. Arrow keys turn the focused model, + and - zoom, 0 or Home resets.
+- The heading carries one size line per entry: the maker's published size and mass and the model's size, each labelled Confirmed, Likely or Unknown from its package definition.
+
+## December 6, 2026. PlotForge landing and FMP labels
+
+- PlotForge at `/plotforge.html` and `/plotforge/` now opens the lighting-plot landing page at plotforge-landing.vercel.app, not the beta app.
+- The homepage film caption no longer sends visitors to the FMP-branded camera simulator. It opens the M/E 1 switcher demo on this site instead.
+- Equipment Lab collection names, roles, viewer links and inspection notes no longer use FMP or venue wording. Catalog and package hashes were rebuilt; the integrity check still passes.
+
+## December 6, 2026. Site review fixes
+
+- The homepage film and its poster no longer carry the burned-in captions in the corner. The desk film, phone film and poster keep their size and encoding.
+- Throwline names its default units by lane and a generic Projector label instead of personal and show-specific names.
+- The console header on phones keeps the full AV by Dave name on one row. Install moves into Menu > Project beside Export, and Learn, Field Kit and Subscribe have 44 px targets.
+- The console footer ends the offline status with a period.
+- The homepage Tools view links to the M/E 1 switcher demo and the $12 Sync & Signal Field Kit.
+- Rehearsal Capture is indexable, has a 1200 by 630 preview image, is listed in the avbydave.com sitemap, and its tabs, breadcrumbs and toast dismiss meet the 44 px target. The blog sitemap entry carries a last-modified date.
+- Field Kit and its download page give in-text links a 44 px target.
+- `av-suite.html?entry=toolbox` opens the empty workspace in the console.
+- `avbydave.com/plotforge/`, `/signal-lab/`, `/thanks/` and `/tools.html` forward to the PlotForge handoff, the blog, the Field Kit download page and the AV tools directory.
+
 ## December 6, 2026. Equipment Lab on more phones held sideways
 
 - The model inspector puts its picture beside the item list in a narrow, short panel, such as half of a 740 x 360
   screen in the AV console. The picture there is 184 x 182 px; it was 333 x 96 px.
 - On a short screen from 480 px wide, the Equipment Lab page keeps its view strip on one row and the view tabs scroll.
   At 568 x 320 the picture is 295 x 124 px; a wrapped strip had left it 74 px.
-- The browser probe checks both layouts. Sizes are emulated; no physical phone or WebKit browser was checked.
+- The browser probe checks both layouts. Sizes are emulated; no physical phone was checked.
+- A WebKit smoke (`npm run test:equipment-lab-webkit`) opens the page and the console on emulated iPhones, upright and
+  held sideways, weekly and on demand. Its first run passed 20 of 20.
 
 ## December 6, 2026. Follow the Picture projection reveal
 

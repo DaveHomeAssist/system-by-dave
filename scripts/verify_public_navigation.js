@@ -92,7 +92,7 @@ const CUSTOM_SHELLS = new Map([
   ['ProjectorThrow/index.html', ['href="https://systembydave.com/"', 'href="../av/"', 'id="throwline-workspace"']],
   // Rehearsal Capture is a managed release (scripts/build_rehearsal_capture.mjs): home, console, current page.
   // run-review/ is its first address, kept as a forward that carries the query and hash.
-  ['rehearsal-capture/index.html', ['id="workspace-link" class="avd-crumb-home frozen-home-link" href="/"', 'href="/av/"', 'aria-current="page">Rehearsal Capture']],
+  ['rehearsal-capture/index.html', ['id="workspace-link" class="avd-crumb-home rc-home-link" href="/"', 'href="/av/"', 'aria-current="page">Rehearsal Capture']],
   ['run-review/index.html', ['href="/rehearsal-capture/"', "location.replace('/rehearsal-capture/' + location.search + location.hash)", 'href="/"']],
   ['ProjectorThrow/Stage3D.html', ['href="https://systembydave.com/"', 'href="index.html?workspace=planner"', 'href="../av/"', 'id="stage-workspace"']]
 ]);

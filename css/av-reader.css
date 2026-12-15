@@ -1,0 +1,65 @@
+/* AV by Dave reader: public-viewport.css shell on AV tokens (WEB-1, WEB-2).
+   Pages opt in with data-public-panel sections and one [data-public-header]. */
+html[data-av-theme] {
+  --reader-bg: var(--av-bg); --reader-surface: var(--av-surface); --reader-ink: var(--av-text);
+  --reader-muted: var(--av-muted); --reader-line: var(--av-line); --reader-accent: var(--av-brand-strong);
+}
+html[data-av-theme]:is([data-av-theme="dark"], [data-av-theme="black"]) { color-scheme: dark; }
+html[data-av-theme]:is([data-av-theme="light"], [data-av-theme="white"]) { color-scheme: light; }
+.public-shell { font-family: var(--av-font-ui); }
+.public-shell > .public-stage, .public-shell > [data-public-header] { width: auto; max-width: none; margin: 0; }
+.public-shell > .public-stage { padding: 16px clamp(16px, 3vw, 40px); }
+.public-shell > [data-public-header] {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0;
+  margin: 0; padding: 4px 20px; min-height: 56px; border-bottom: 1px solid var(--reader-line);
+  background: var(--reader-surface); color: var(--reader-ink);
+}
+.public-shell > [data-public-header] a { display: inline-flex; align-items: center; min-height: 44px; color: var(--reader-ink); }
+.public-shell > [data-public-header] .public-theme-toggle { margin-left: auto; }
+.public-shell--headless { grid-template-rows: auto minmax(0,1fr) auto; }
+.public-pages > section > :first-child, .public-pages > :first-child { margin-top: 0; }
+.public-pages h2 { margin-top: 0; }
+.public-pages table { break-inside: avoid-column; }
+.public-pages img { max-width: 100%; height: auto; }
+.public-pages details, .public-pages figure, .public-pages form, .public-pages fieldset { break-inside: avoid-column; }
+@media (min-width: 1100px) { [data-av-reader-columns="2"] .public-pages { column-count: 2; } }
+@media (max-width: 680px) {
+  .public-shell > [data-public-header] { padding: 2px 10px; min-height: 0; gap: 0 8px; font-size: 13px; }
+  .public-shell > [data-public-header] .public-theme-toggle { min-width: 0; padding: 4px 10px; }
+}
+@media print { .public-shell > [data-public-header] .public-theme-toggle { display: none !important; } }
+/* The tabs replace in-page jump lists; links that leave the page stay. */
+.public-pages nav:has(> a[href^="#"]):not(:has(> a:not([href^="#"]))) { display: none; }
+.public-pages :is(li, article, figure, .card, [class*="card"]) { break-inside: avoid; }
+/* A single subject needs no tab rail. */
+.public-section-nav:has(.public-tabs > :only-child) { height: 0; overflow: hidden; visibility: hidden; }
+.public-section-nav:has(.public-tabs > :only-child) .public-tabs { border: 0; padding: 0; }
+.public-pages .kit-grid img { max-height: 30vh; width: 100%; object-fit: cover; object-position: top; }
+.public-pages section.ty-card { padding: 18px; border: 1px solid var(--av-line); margin: 0 0 18px; }
+/* Fit panels: a long table or list scrolls inside its own bounded region (WEB-2). */
+.public-stage > [data-public-fit] .public-pages { column-count: auto; columns: auto; display: flex; flex-direction: column; padding-right: 0; overflow: auto; overscroll-behavior: contain; }
+.public-stage > [data-public-fit] .public-pages > * { flex: none; }
+.public-stage > [data-public-fit] [data-public-scroll] { flex: 1 1 0; min-height: min(55vh, 420px); overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; border: 1px solid var(--reader-line); border-radius: 8px; }
+.public-stage > [data-public-fit] [data-public-scroll] thead th { position: sticky; top: 0; z-index: 1; background: var(--reader-surface); }
+.public-scroll-list > section { padding: 12px 16px; margin: 0; border-bottom: 1px solid var(--reader-line); }
+@media print { .public-stage > [data-public-fit] [data-public-scroll], .public-stage > [data-public-fit] .public-pages { overflow: visible !important; display: block !important; min-height: 0 !important; } }
+.public-stage > [data-public-fit] .public-pages > .cg-badge { align-self: flex-start; }
+.public-stage > [data-public-fit] #results { margin: 0; padding: 0 12px; display: block; }
+/* A fit panel without a named scroll region scrolls as one bounded panel, so a
+   calculator's inputs and its result stay in one view instead of split pages. */
+.public-stage > [data-public-fit]:not(:has([data-public-scroll])) .public-pages { scrollbar-gutter: stable; }
+/* Shared controls row (data-public-persistent) between the tabs and the subject. */
+.public-shell:has(> .public-persistent) { grid-template-rows: auto auto auto minmax(0,1fr) auto; }
+.public-shell > .public-persistent { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; width: auto; max-width: none; margin: 0; padding: 6px clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--reader-line); background: var(--reader-surface); }
+.public-shell > .public-persistent > * { margin: 0; }
+.public-shell > .public-persistent label { display: flex; align-items: center; gap: 8px; }
+.public-shell > .public-persistent :is(p) { font-size: 13px; color: var(--reader-muted); }
+.public-shell > .public-persistent p:empty { display: none; }
+@media (max-width: 680px) {
+  .public-shell:has(> .public-persistent) { grid-template-rows: auto auto minmax(0,1fr) auto auto; }
+  .public-shell > .public-persistent { grid-row: 2; padding: 4px 12px; }
+  .public-shell:has(> .public-persistent) .public-stage { grid-row: 3; }
+  .public-shell:has(> .public-persistent) .public-pager { grid-row: 4; }
+  .public-shell:has(> .public-persistent) .public-section-nav { grid-row: 5; }
+  .public-shell > .public-persistent #units-help { display: none; }
+}

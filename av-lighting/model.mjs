@@ -14,6 +14,8 @@ export const fixture = raw => {
   const item = {id: typeof raw.id === 'string' && raw.id ? raw.id : crypto.randomUUID()};
   for (const field of FIELDS) item[field] = typeof raw[field] === 'string' ? raw[field].slice(0, field === 'notes' ? 2000 : 500) : '';
   if (typeof raw.sourceId === 'string' && raw.sourceId) item.sourceId = raw.sourceId.slice(0, 100);
+  // Optional channel count. Older plans omit it; the mode text ("16ch") is the fallback.
+  if (typeof raw.footprint === 'string' && raw.footprint.trim()) item.footprint = raw.footprint.trim().slice(0, 10);
   if (!STATUSES.includes(item.status)) item.status = 'planned';
   return item;
 };
@@ -55,11 +57,51 @@ export const fromPlotForge = source => {
   return {plan,needsWork,unknownStatuses};
 };
 
-export function conflicts(plan) { const counts = new Map(); for (const item of plan.items) { const key = addressKey(item); if (key) counts.set(key,(counts.get(key)||0)+1); } return counts; }
+export const DMX_SLOTS = 512;
+// Channels a fixture occupies: the explicit footprint, else a channel count in its mode
+// ("16ch", "16-channel", "Mode 3 (16 ch)", or a bare number). Null when unknown.
+export function footprintOf(item) {
+  const parse = text => { const value = Number(text); return Number.isInteger(value) && value >= 1 && value <= DMX_SLOTS ? value : null; };
+  if (typeof item.footprint === 'string' && item.footprint.trim()) return parse(item.footprint.trim());
+  const mode = (item.mode || '').trim();
+  const match = /^(\d{1,3})$/.exec(mode) || /(\d{1,3})\s*-?\s*(?:ch\b|chs\b|chan|channel)/i.exec(mode);
+  return match ? parse(match[1]) : null;
+}
+const label = item => [item.unit, item.fixture].filter(Boolean).join(' · ') || 'another fixture';
+// Patch problems per fixture id: occupied ranges that overlap (identical starts included)
+// and footprints that run past the universe. Unknown footprints check the start address only.
+export function conflicts(plan) {
+  const problems = new Map();
+  const note = (id, text) => { const list = problems.get(id) || []; if (!list.includes(text)) list.push(text); problems.set(id, list); };
+  const byUniverse = new Map();
+  for (const item of plan.items) {
+    const key = addressKey(item);
+    if (!key) continue;
+    const [universe, address] = key.split(':');
+    const start = Number(address);
+    if (!Number.isInteger(start) || start < 1 || start > DMX_SLOTS) { note(item.id, `Start address ${item.address.trim()} is not a DMX address (1–${DMX_SLOTS})`); continue; }
+    const end = start + (footprintOf(item) || 1) - 1;
+    if (end > DMX_SLOTS) note(item.id, `Footprint runs past channel ${DMX_SLOTS} (ends at ${end})`);
+    const rows = byUniverse.get(universe) || [];
+    rows.push({ item, start, end: Math.min(end, DMX_SLOTS) });
+    byUniverse.set(universe, rows);
+  }
+  for (const [universe, rows] of byUniverse) {
+    rows.sort((a, b) => a.start - b.start);
+    for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length && rows[j].start <= rows[i].end; j++) {
+      const a = rows[i], b = rows[j], from = b.start, to = Math.min(a.end, b.end);
+      const span = from === to ? `${from}` : `${from}–${to}`;
+      note(a.item.id, `Overlaps ${label(b.item)} on U${universe} ${span}`);
+      note(b.item.id, `Overlaps ${label(a.item)} on U${universe} ${span}`);
+    }
+  }
+  return problems;
+}
 export function addressKey(item) {
   if (item.status === 'spare') return '';
   const normalize = value => { const text=value.trim(); return /^\d+$/.test(text) ? String(BigInt(text)) : text; };
   const universe=normalize(item.universe), address=normalize(item.address);
   return universe && address ? `${universe}:${address}` : '';
 }
-export function hasConflict(item,map) { const key=addressKey(item); return !!key && map.get(key)>1; }
+export function hasConflict(item,map) { return (map.get(item.id)?.length || 0) > 0; }
+export function unknownFootprint(item) { return Boolean(addressKey(item)) && footprintOf(item) === null; }

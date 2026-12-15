@@ -254,11 +254,12 @@
 
   function collectFocusable(element,result){
     result=result||[];
-    array(element.children).forEach(function(child){
+    Array.from(element.children||[]).forEach(function(child){
+      if(child.hidden) return;
       var tag=String(child.tagName||'').toLowerCase();
       var tabindex=typeof child.getAttribute==='function'?child.getAttribute('tabindex'):null;
       var href=typeof child.getAttribute==='function'?child.getAttribute('href'):null;
-      if(!child.disabled&&tabindex!=='-1'&&(tag==='button'||(tag==='a'&&!!href)||tabindex==='0')) result.push(child);
+      if(!child.disabled&&tabindex!=='-1'&&(tag==='button'||tag==='input'||(tag==='a'&&!!href)||tabindex==='0')) result.push(child);
       collectFocusable(child,result);
     });
     return result;
@@ -386,6 +387,7 @@
     var store=options.preferenceStore||null;
     var currentRef=options.currentRef||'';
     var sections=catalog(registry);
+    var folds=options.sections||railRuntime().createSections(null);
     var prefix=options.idPrefix||'sbdRail';
     var draftTargets={};
     var allApps=dialogShell(documentRef,prefix+'AllApps','All apps');
@@ -401,6 +403,7 @@
       card.className='sbd-rail-dialog__card'+(route.ok?'':' is-status');
       card.setAttribute('data-rail-ref',entry.ref);
       card.setAttribute('data-entry-type',entryType(entry));
+      card.setAttribute('title',entry.label);
       if(route.ok){
         card.setAttribute('href',route.href);
         if(entry.namespace==='external'||entry.external){card.setAttribute('rel','noopener noreferrer');card.setAttribute('target','_blank');}
@@ -459,32 +462,34 @@
       search.className+=' sbd-rail-dialog__search--bar';
       allApps.header.replaceChildren(allApps.heading,search,allApps.closeButton);
       fragment.push(searchList);
-      if(phone){
-        var recentItems=railRuntime().readRecent?railRuntime().readRecent(options.draftStorage,registry.recentKey):[];
-        if(recentItems.length){
-          var recent=documentRef.createElement('section');
-          recent.appendChild(textElement(documentRef,'h3','sbd-rail-dialog__section-title','Recent on this device'));
-          recentItems.forEach(function(item){
-            var known=railRuntime().resolveRef(item.ref,registry);
-            var recentEntry=known?{ref:known.ref,namespace:known.namespace,id:known.id,label:known.label,href:known.href,navigable:known.navigable,pinnable:false,external:known.external,source:known.source,description:item.detail||known.description||''}:{ref:item.ref,namespace:'note',label:item.label,description:item.detail||'',navigable:false,pinnable:false};
-            recent.appendChild(allAppsCard(recentEntry));
-          });
-          fragment.push(recent);
-        }
-      }
-      sections.forEach(function(sectionData){
+      function addGroup(id,label,entries){
+        if(!entries.length) return;
         var section=documentRef.createElement('section');
         section.className='sbd-rail-dialog__section';
-        var title=textElement(documentRef,'h3','sbd-rail-dialog__section-title',sectionData.label);
-        title.setAttribute('id',prefix+sectionData.id+'Title');
-        if(section.tagName!=='DETAILS') section.setAttribute('aria-labelledby',title.getAttribute('id'));
+        var heading=documentRef.createElement('h3');
+        heading.className='sbd-rail-dialog__section-title';
+        heading.setAttribute('id',prefix+id+'Title');
+        section.setAttribute('aria-labelledby',heading.getAttribute('id'));
+        var button=textElement(documentRef,'button','sbd-rail-dialog__toggle',label);
+        heading.appendChild(button);
         var grid=documentRef.createElement('div');
         grid.className='sbd-rail-dialog__grid';
-        sectionData.entries.forEach(function(entry){grid.appendChild(allAppsCard(entry));});
-        section.appendChild(title);
+        grid.setAttribute('id',prefix+'Apps-'+id);
+        entries.forEach(function(entry){grid.appendChild(allAppsCard(entry));});
+        folds.bind(id,label,button,grid);
+        section.appendChild(heading);
         section.appendChild(grid);
         fragment.push(section);
-      });
+      }
+      if(phone){
+        var recentItems=railRuntime().readRecent(options.draftStorage,registry.recentKey);
+        addGroup('recent','Recent on this device',recentItems.map(function(item){
+          var known=railRuntime().resolveRef(item.ref,registry);
+          return known?{ref:known.ref,namespace:known.namespace,id:known.id,label:known.label,href:known.href,navigable:known.navigable,pinnable:false,external:known.external,source:known.source,description:item.detail||known.description||''}:{ref:item.ref,namespace:'note',label:item.label,description:item.detail||'',navigable:false,pinnable:false};
+        }));
+      }
+      sections.forEach(function(group){addGroup(group.id,group.label,group.entries);});
+      folds.refresh();
       var customizeFromAll=actionButton('Customize rail','customize','rail',!store,function(){
         var returnTrigger=allApps.takeTrigger();
         allApps.hide();
@@ -508,6 +513,7 @@
         for(var i=0;i<children.length;i++) visit(children[i]);
       }
       visit(allApps.body);
+      folds.refresh();
     }
 
     function pinnableEntries(){
@@ -530,6 +536,7 @@
       if(!store||typeof store[action]!=='function') return;
       var result=action==='move'?store.move(reference,index):store[action](reference);
       var state=result&&result.state?result.state:store.read();
+      if(action==='reset') folds.setAll(false);
       var statusMessage='No preference change was needed.';
       if(!result.ok){
         statusMessage=result.message||'Rail preferences could not be updated.';
@@ -608,7 +615,16 @@
 
       var reset=actionButton('Restore defaults','reset','defaults',!store,function(){runPreference('reset','defaults');});
       reset.className+=' sbd-rail-dialog__reset';
-      var content=[list,reset];
+      var bulk=documentRef.createElement('div');
+      bulk.className='sbd-rail-dialog__bulk';
+      function setAll(collapse){
+        var persisted=folds.setAll(collapse);
+        customize.status.textContent=(collapse?'All sections collapsed.':'All sections expanded.')+
+          (persisted?'':' This change is available for this session only.');
+      }
+      bulk.appendChild(actionButton('Collapse all','collapse','sections',false,function(){setAll(true);}));
+      bulk.appendChild(actionButton('Expand all','expand','sections',false,function(){setAll(false);}));
+      var content=[bulk,list,reset];
       if(state&&state.resetRequired){
         var warning=textElement(documentRef,'p','sbd-rail-dialog__warning',state.message);
         warning.setAttribute('role','alert');

@@ -14,5 +14,5 @@ export function blank(): InfrastructurePlan;
 export function validPlan(value: unknown): InfrastructurePlan;
 export function legacyPreview(value: unknown): {kind: Kind; records: RecordRow[]; original: unknown};
 export function mergeLegacy(plan: InfrastructurePlan, preview: ReturnType<typeof legacyPreview>): InfrastructurePlan;
-export function issueFor(row: RecordRow): string;
+export function issueFor(row: RecordRow, records?: RecordRow[]): string;
 export function counts(rows: RecordRow[]): {total: number; issues: number; ready: number};

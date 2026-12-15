@@ -1,7 +1,7 @@
 export type Kind = "rooms" | "crew" | "tasks";
 export type Source = { id: string; origin: "saved" | "file"; importedAt: string; identity: string; raw: string };
 export type Provenance = { sourceId: string; itemId: string; snapshot: Record<string, string> };
-export type RecordRow = { id: string; name: string; detail: string; status: string; source?: Provenance; taskSource?: Provenance; crewSource?: Provenance };
+export type RecordRow = { id: string; name: string; detail: string; status: string; blocker?: string; source?: Provenance; taskSource?: Provenance; crewSource?: Provenance };
 export type Document = { schema: string; show: string; date: string; notes: string; rooms: RecordRow[]; crew: RecordRow[]; tasks: RecordRow[]; roomCheckSources: Source[]; taskBoardSources: Source[]; crewCallSources: Source[] };
 export type CopyPreview = { raw: string; meta: { showName: string; showDate: string; venue: string; room?: string }; available: Record<string, string>[]; alreadyCopied: number; excluded?: number };
 export const SCHEMA: "system-by-dave.show-ops.v1";
@@ -18,6 +18,7 @@ export function validate(value: unknown): Document;
 export function addRecord(doc: Document, kind: Kind, name: string, detail?: string): Document;
 export function updateRecord(doc: Document, kind: Kind, id: string, field: string, value: string): Document;
 export function handoff(doc: Document): Record<Kind, RecordRow[]>;
+export function taskBlocker(row: RecordRow): string;
 export function previewRoomCheck(doc: Document, raw: string): CopyPreview;
 export function previewTaskBoard(doc: Document, raw: string): CopyPreview;
 export function previewCrewCall(doc: Document, raw: string): CopyPreview;

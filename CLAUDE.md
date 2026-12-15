@@ -162,8 +162,8 @@ Throwline's catalog is synchronized and verified through its dedicated scripts.
 - **StagePlotter** is the lightweight room-layout tool at `stage-plot.html`,
   with registry id `stageplotter` and preserved storage key `stage-plot.v1`.
 - **PlotForge** is the separate full lighting-plot application in
-  `DaveHomeAssist/plotforge`; `plotforge.html` is its noindex handoff to the
-  deployed app and must not alias StagePlotter.
+  `DaveHomeAssist/plotforge`; `plotforge.html` is its noindex handoff to https://plotforge-landing.vercel.app
+  and must not alias StagePlotter.
 - Throwline and PixelForge keep specialist product tokens and chrome while
   satisfying the shared public-shell contract.
 - `html/sbd-brand.html` is an internal, noindex design reference rather than a
@@ -199,6 +199,7 @@ Throwline's catalog is synchronized and verified through its dedicated scripts.
 - FMP release and hygiene: `docs/fmp-public-release.md` and
   `docs/fmp-hygiene-routine.md`
 - Deployment gates: `.github/workflows/deploy-pages.yml`
+- Learn articles, their boundary rules and generator: `docs/kb-contract.md`
 - Recent changes: `CHANGELOG.md`
 
 Startup sequence:
@@ -206,6 +207,4 @@ Startup sequence:
 `CLAUDE.md` → `AGENTS.md` → task-relevant contract/source/tests → implement →
 verify → update relevant documentation → merge when green → release and read back
 
-Merging is automatic: once a pull request's checks pass with no conflict and no
-review thread waiting, merge it without asking, unless Dave says otherwise
-(`AGENTS.md` golden rule 6).
+Follow the tested direct fast-forward procedure in `AGENTS.md` golden rule 6. Confirm publication authority and verify the resulting deployment.

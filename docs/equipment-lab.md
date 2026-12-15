@@ -1,7 +1,19 @@
 # Equipment Lab module brief
 
+The standalone and console libraries open a shared equipment class guide. Its five field references are maintained in the source Equipment Lab release. The consumer pins only `release/equipment-classes.v1.json` in `apps/equipment-lab/classes/source.json` so updating this guide preserves host model packages. Refresh the class file and pin together, then run `npm run verify:equipment-lab`.
+
 Decision: Option A approved by Dave on 26 October 2026.
 Contract: ECP-1.0 revision 1.0.
+
+## December 6 package provenance
+
+The deployed 262-file package can be reproduced from [the host manifest](https://github.com/DaveHomeAssist/system-by-dave/blob/5bed2e8a38723142d412f66391d544a92c2dcb9e/equipment-lab/data/manifest.json). Comparison with [the original 100-file owner manifest](https://github.com/DaveHomeAssist/equipment-lab/blob/7c81bb60335e68ff4d767093a34de32919a21601/release/manifest.json) finds 99 identical files, a changed catalog and 162 host additions. The consumer receipt records both revisions and both SHA-256 hashes. The host’s 46 inventory IDs remain the lookup keys. New upstream imports still require an explicit migration before removing a listed file.
+
+Run `npm run verify:equipment-lab` to verify every listed byte and the receipt comparison. For this exact historical host manifest, `node scripts/equipment_lab_release.mjs --reconcile-host-receipt` reproduces the receipt from the checked owner fixture. The operator catalog at `/equipment-lab/runtime/catalog.json` and the in-console download contain the same 46 records. The five public inspection packages preserve 559 component IDs, 373 texture records and all original geometry. Previously installed viewers retain access to their archived files.
+
+The staging name check permits historical Equipment Lab identifiers only when both the relative file path and the complete SHA-256 digest match the pinned 262-file host release. It also checks binary filenames. Twelve source JSON files still contain historical identifiers: the root catalog and manifest, and the definition and manifest pairs for F01–F04 and the camera rig. Duplicating, renaming or editing one of those files removes its exception. This bounds the compatibility surface while the owner source is recovered.
+
+To regenerate the five affected packages, recover the generator sources recorded in the package manifests under `gen-F/` and `gen-R/`. Compare each file to the SHA-256 recorded in its original manifest before rebuilding through Equipment Lab. Preserve the native part IDs, rig inventory lookups, texture evidence and manufacturer qualifications. Verify the owner release and host receipt, then run both catalog exports, the model inspector checks and the installed offline upgrade before retiring an archived path.
 
 ## Problem and outcome
 
@@ -290,7 +302,7 @@ On 30 November 2026 the host registered one native GLB package for the thirteen 
 - **Package.** `equipment-lab/data/models/fmp.camerarig.inspection/` has one GLB, definition, manifest, a whole-rig preview, one preview per entry, and the evidence folder (validator report, roundtrip, geometry and stills). Nothing is compressed, and every resource is embedded. The package is 208,834 triangles, 1,609 meshes and 11.63 MB. The Khronos validator reports 0 errors and 0 warnings. 112 parts belong to exactly one of the thirteen rows.
 - **Registry.** `PACKAGES` registers R01–R13 against the same package, id `R01-R13`. Only `first` differs. R01 opens on the body (45 parts), R02 on the lens barrel (12), R03 on the viewfinder (12), R04 on the camera fiber converter (10), R05 on the studio converter (15), R06 on the head (6), R07 on the tripod (1), R08 on the focus module (1), R09 on the zoom demand (1), R10 on the twist-focus grip (3), R11 on the pan bars (1), R12 on the camera plate (4) and R13 on the spreader (1). Orbit limits follow the same diagonal rule as the other packages.
 - **Highlight.** Selecting a part lights every part whose entry is that row. The body shell and its controls light together. Choosing a part from another row selects that row and keeps the loaded model.
-- **Splash.** Each card uses the preview shipped for that entry. `fmp-rig.jpg` stays on disk and is no longer the card image.
+- **Splash.** Each card uses the preview shipped for that entry. The earlier assembly preview is retained in the source snapshot.
 - **Release pin.** `scripts/equipment_lab_release.mjs --check` still accepts release 1.2.0 and the 43-entry family. A manifest may list several catalog rows when they share one package. The allowlist includes this package and its evidence. `source_provenance.json` records the new manifest hash. The shared-repository commit stays `7c81bb60335e68ff4d767093a34de32919a21601`, because these files were integrated on the host rather than imported from a newer shared release.
 - **Offline.** The manifest, definition and GLB join the offline set under cache generation `v20261201-pr663`.
 - **Every width.** The full model loads at desktop and phone widths. It was not simplified, and there is no separate phone shape.
@@ -395,7 +407,18 @@ The probe checks 568 x 360 on the page and 740 x 360 in the console. On the
 previous build both fail: the page's panel body is 508 x 114, and the
 console's picture is 333 x 96. The page check uses 360 px of height so that it
 is about the strip's row and not about the last few pixels at 320 px. Cache
-generation is `v20261206-sideways-phones`.
+generation is `v20261206-sideways-phones`. Merged as `19de797` and read back
+on avbydave.com the same day: the probe passes against the live site.
+
+WebKit: `npm run test:equipment-lab-webkit` opens the page and the console's
+inspector in Playwright's WebKit on an emulated iPhone 13 and iPhone SE
+(3rd gen), upright and held sideways, for C02 and P02. It applies the layout
+checks the Chromium probe uses (`scripts/equipment_lab_layout.mjs`). Its first
+run, on 6 December 2026 in WebKit 26.6, passed 20 of 20: the picture rendered,
+at 393 x 146 on the page and 184 x 164 in the console on a sideways iPhone 13
+(750 x 342). It runs weekly, on demand and on changes to itself
+([pull request 697](https://github.com/DaveHomeAssist/system-by-dave/pull/697)),
+and is not a pull-request gate. Emulated WebKit is not physical Safari.
 
 Limits, all measured in emulated Chromium:
 
@@ -406,7 +429,7 @@ Limits, all measured in emulated Chromium:
 - Inside the console the picture is 325 x 113 at 568 x 320 and 274 x 109 at
   480 x 320. The shell's bars and status footer leave the panel that much;
   the inspector cannot give the picture more than its panel has.
-- No physical phone or WebKit browser was checked.
+- No physical phone was checked.
 
 ## Verification record
 
@@ -518,3 +541,28 @@ checked; the WebKit run of the workspace probe is left to CI.
 [Pull request 465](https://github.com/DaveHomeAssist/system-by-dave/pull/465)
 records delivery. Publication and live read-back are separate gates, and the
 shared repository's record owns that evidence.
+
+## Inspector stage and polish (December 6, 2026)
+
+Every native package opens on the stage in `apps/equipment-lab/src/stage.ts`: neutral
+tone mapping at exposure 1, a RoomEnvironment reflection map at 0.5, a hemisphere fill,
+a warm key and a cool fill, and a canvas-texture contact shadow (one extra draw call, no
+shadow map, so the R rig keeps its phone budget). The equipment-lab repository's
+`tools/gear-add/render-preset.json` mirrors these values; change both together.
+A selection that is the whole model takes no tint; one covering over 40% of the model's
+triangles or box takes the soft tint; any other part takes the strong tint. The overlay
+in the picture's grid cell carries progress, Reset view, a one-time hint and Retry, and
+passes pointer events through. The heading's size line reads each definition's
+`dimensions` block into a published figure and a model figure with Confirmed, Likely or
+Unknown labels; a published figure without a label is Confirmed, or Likely when the
+definition records a conflict between the maker's sheets.
+
+The standalone Equipment Lab and AV console use the same generated inspection files. The camera rig is served from `equipment-lab/runtime/camera-rig/`. The ATEM Television Studio HD8 ISO, ATEM Camera Control Panel, BirdDog P240 and PTZOptics SuperJoy are served from `equipment-lab/runtime/panels/f01/` through `f04/`. Build all five packages with `node scripts/equipment_lab_rig_transport.mjs`. The generator verifies the pinned archive, manifest, definition and geometry digests. The rig retains 13 inventory entries, 112 component IDs and 105 textures. The four individual models retain 447 component IDs and 268 textures. Each GLB is byte-identical to its source. The original coordinate frames and qualification statements are preserved.
+
+A fresh offline installation saves the five public packages. During upgrades, the worker carries complete original manifest and definition pairs forward for previously installed viewers. Current and historical manifests resolve to the same geometry. A browser regression test interrupts the BirdDog definition download, upgrades twice and verifies both generations of every package through two offline reloads.
+
+An interrupted replacement keeps the previously saved generation available.
+
+The archived assembly preview is published as `broadcast-camera-assembly.jpg`. Its bytes match the retired source image from `DaveHomeAssist/fmp-suite@ab1fc0f88ade2fa2a4f6e480a7605de0bbd61212`. The installed worker resolves the old preview URL to these same bytes.
+
+The catalog exported from the standalone lab and the AV console is generated by `scripts/equipment_lab_public_catalog.mjs`. All 46 inventory IDs and operator links remain stable. Source records for the four video models and the 13 camera-rig entries point to their inventory row in the pinned host archive. That archive retains the original guide identifiers, source paths and geometry evidence. The two application bundles use the same operator fields, dimensions and camera views. The release check compares both generated files byte for byte with their source projection.

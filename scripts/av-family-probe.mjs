@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
 export const FAMILIES = {
-  video: { route: 'av-video', label: 'AV Video', key: 'sbd.avVideo.v1', document: 'Project', field: 'Plan name' },
+  video: { route: 'av-video', label: 'Video', key: 'sbd.avVideo.v1', document: 'Project', field: 'Plan name' },
   audio: { route: 'av-audio', label: 'Audio', key: 'sbd.avAudio.v1', document: 'Project', field: 'Plan title' },
   'show-control': { route: 'show-control', label: 'Show Control', key: 'sbd.showControl.v1', document: 'Project', field: 'Run title' },
   'show-ops': { route: 'show-ops', label: 'Show Ops', key: 'sbd.showOps.document.v1', document: 'Project', field: 'Show name' },
@@ -18,6 +18,20 @@ export const FAMILIES = {
 };
 const ROOT = resolve(import.meta.dirname, '..');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+
+export async function openBrowserFixture(t) {
+  const site = await serveFamilies();
+  let browser;
+  t.after(async () => {
+    try { await browser?.close(); }
+    finally { await site.close(); }
+  });
+  browser = await chromium.launch({
+    channel: process.env.CHROME_CHANNEL || undefined,
+    executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+  });
+  return { site, browser };
+}
 
 export async function serveFamilies({ retained = false } = {}) {
   const server = createServer(async (req, res) => {
@@ -33,7 +47,8 @@ export async function serveFamilies({ retained = false } = {}) {
         }
       }
       if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
-      res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(await readFile(file));
+      const bytes = await readFile(file);
+      res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(bytes);
     } catch { res.writeHead(404).end(); }
   });
   await new Promise(ready => server.listen(0, '127.0.0.1', ready));
@@ -110,4 +125,15 @@ export async function probeFamily(pack, baseOverride) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   for (const pack of Object.keys(FAMILIES)) await probeFamily(pack);
+}
+
+// Reader pages (js/public-viewport.js) show one subject at a time. Open the tab
+// whose panel holds the given element id, as an operator would.
+export async function showPanel(page, id) {
+  await page.evaluate(target => {
+    const el = document.getElementById(target);
+    const panel = el && el.closest('[data-public-panel]');
+    const tab = panel && document.querySelector('.public-tabs [aria-controls="' + panel.id + '"]');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+  }, id);
 }

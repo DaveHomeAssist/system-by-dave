@@ -288,8 +288,8 @@
       var n = here.dept.tools.length;
       var prev = here.dept.tools[(here.index - 1 + n) % n];
       var next = here.dept.tools[(here.index + 1) % n];
-      nav.appendChild(link('sbd-nav-step', withContext(prev.href), 'Previous: ' + prev.name, 'Previous in ' + here.dept.label + ': ' + prev.name));
-      nav.appendChild(link('sbd-nav-step', withContext(next.href), 'Next: ' + next.name, 'Next in ' + here.dept.label + ': ' + next.name));
+      nav.appendChild(link('sbd-nav-step', withContext(prev.href), 'Previous: ' + prev.name, 'Previous: ' + prev.name + ' (' + here.dept.label + ')'));
+      nav.appendChild(link('sbd-nav-step', withContext(next.href), 'Next: ' + next.name, 'Next: ' + next.name + ' (' + here.dept.label + ')'));
     }
 
     document.head.appendChild(style);

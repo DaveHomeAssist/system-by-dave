@@ -159,7 +159,7 @@ async function main() {
       if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
       return result.result.value;
     }
-    async function open(query) {
+    async function open(query, { dismissOnboarding = true } = {}) {
       await cdp('Page.navigate', { url: stageUrl(query) });
       let ready = false;
       for (let attempt = 0; attempt < 160 && !ready; attempt += 1) {
@@ -171,7 +171,7 @@ async function main() {
         if (!ready) await delay(125);
       }
       if (!ready) throw new Error(`Stage 3D never became ready at ${stageUrl(query)}: ${await evaluate('JSON.stringify({ href: location.href, title: document.title, readyState: document.readyState })')}`);
-      await evaluate(`(() => { const dialog=document.getElementById('onboardingDialog'); if(dialog?.open)dialog.close(); })()`);
+      if (dismissOnboarding) await evaluate(`(() => { const dialog=document.getElementById('onboardingDialog'); if(dialog?.open)dialog.close(); })()`);
       await delay(150);
       return readout();
     }
@@ -183,6 +183,18 @@ async function main() {
     const readout = () => evaluate(READOUT);
     const click = async (id) => { await evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await delay(120); return readout(); };
     const setInput = async (id, value, eventName = 'input') => { await evaluate(`(() => { const input = document.getElementById(${JSON.stringify(id)}); input.value = ${JSON.stringify(String(value))}; input.dispatchEvent(new Event(${JSON.stringify(eventName)}, { bubbles: true })); })()`); await delay(120); return readout(); };
+
+    const linked = await open('mode=manual&w=16&dist=18&min=1.25&max=1.60&view=front', { dismissOnboarding: false });
+    const linkedStage = await evaluate(`({
+      dialog: document.getElementById('onboardingDialog').open,
+      plan: !document.getElementById('stageFallback').hidden,
+      front: document.querySelector('[data-cam="front"]').getAttribute('aria-pressed') === 'true'
+    })`);
+    const expectedView = noWebgl ? linkedStage.plan && !linkedStage.front : linkedStage.front && !linkedStage.plan;
+    check('shared projection opens in the available view without intercepting the visitor',
+      !linkedStage.dialog && expectedView && linked.projection === 'undershoot', { linked, linkedStage });
+    await open('mode=manual&w=16&dist=18&min=1.25&max=1.60&view=front&onboarding=1', { dismissOnboarding: false });
+    check('explicit Quick Start still opens for shared projections', await evaluate("document.getElementById('onboardingDialog').open"));
 
     // 1. The exact audited production link, interpreted in feet.
     const audit = await open(AUDIT_QUERY);
@@ -284,12 +296,12 @@ async function main() {
     const metricLink = await open('mode=manual&u=m&w=6.096&bottom=1.2192&ar=1.777778&basisW=6.096&rasterAr=1.6&lh=1.8288&dist=6.7056&min=0.978&max=1.32');
     const measureFact = () => evaluate(`document.getElementById('fMeasure').textContent.trim()`);
     check('a link marked in metres reads as the same 20 ft / 22 ft scene', metricLink.distance === '22\' 0"' && metricLink.ratio === '1.100:1' && /link values read as metres/.test(await measureFact()), metricLink);
-    const metricView = await click('unitToggle');
+    const metricView = await setInput('unitToggle','m','change');
     check('the unit toggle shows the set mark and image in metres', metricView.distance === '6.71 m' && /^6\.10 m × 3\.81 m$/.test(metricView.image) && /^metres/.test(await measureFact()), metricView);
     await setInput('measuredDistance', 3.66); await setInput('measuredWidth', 3.05); await setInput('measuredLensHeight', 1.83); await setInput('measuredProjectorX', 0); await setInput('measuredTargetX', 0); await setInput('verifiedBy', 'Probe'); // 1.2:1 typed in metres, within the 0.01 step
     const metricStamp = await click('stampVerification');
     check('a stamp typed in metres is stored as the 1.2:1 ratio and marks 7.32 m', metricStamp.badge === 'FIELD VERIFIED' && metricStamp.wide === '7.32 m', metricStamp);
-    const backToFeet = await click('unitToggle');
+    const backToFeet = await setInput('unitToggle','ftin','change');
     check('switching back to feet keeps the same verified scene', backToFeet.wide === '24\' 0"' && backToFeet.badge === 'FIELD VERIFIED' && /^feet and inches/.test(await measureFact()), backToFeet);
 
     // 7. Room boundaries.

@@ -1,11 +1,11 @@
 'use strict';
 // Turns an exported FMP equipment catalog into a Gear Reference sheet. The catalog stays the only
-// part list: scripts/build_gear_from_fmp.js writes these sheets and fails a release when they drift.
+// part list: scripts/build_gear_reference.js writes these sheets and fails a release when they drift.
 // Equipment facts and FMP-specific facts are separated by the evidence each catalog item cites.
 // See docs/gear-reference-contract.md ("Sheets generated from FMP catalogs").
 
 const SCHEMA = 'system-by-dave.gear-reference-entry.v1';
-const GENERATOR = 'scripts/build_gear_from_fmp.js';
+const GENERATOR = 'scripts/build_gear_reference.js';
 
 // What kind of evidence each catalog source is. Every source a catalog declares must be listed, so a
 // new source cannot change what the sheet shows without a decision here.

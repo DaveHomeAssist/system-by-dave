@@ -1,0 +1,40 @@
+{
+  "schema": "equipment.lab.classes.v1",
+  "classes": [
+    {
+      "id": "ptz-camera",
+      "name": "PTZ camera",
+      "description": "A camera whose pan, tilt and zoom can be adjusted remotely.",
+      "checks": ["Identify the video output and control connection.", "Confirm which controller owns the camera before recalling a preset."],
+      "examples": ["F03"]
+    },
+    {
+      "id": "rack-switcher-1u",
+      "name": "1U video switcher",
+      "description": "A rack-mounted video switcher with a one-unit chassis.",
+      "checks": ["Identify the program output and the monitor feed.", "Confirm which input formats the switcher can accept on this show."],
+      "examples": []
+    },
+    {
+      "id": "stagebox",
+      "name": "Audio stagebox",
+      "description": "An audio input and output interface placed near the sources or destinations on stage.",
+      "checks": ["Match the stage input label to its console channel.", "Confirm the transport, clock source and output assignments."],
+      "examples": []
+    },
+    {
+      "id": "led-cabinet",
+      "name": "LED cabinet",
+      "description": "A modular section of an LED wall containing a portion of the complete display.",
+      "checks": ["Check the cabinet's native pixel dimensions and orientation.", "Match its physical location to the processor map."],
+      "examples": []
+    },
+    {
+      "id": "laser-projector",
+      "name": "Laser projector",
+      "description": "A projector that uses a laser light source.",
+      "checks": ["Identify the installed lens and its supported throw range.", "Confirm the source format, projector orientation and destination."],
+      "examples": ["P01", "P03"]
+    }
+  ]
+}

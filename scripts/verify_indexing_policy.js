@@ -106,9 +106,10 @@ const robots = read('robots.txt');
 const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // Envision and its portable layout editor are both direct-access routes.
 // The private Envision coordinator adds one tracked noindex source template.
-// Rehearsal Capture adds three noindex pages: the avbydave.com route rehearsal-capture/,
-// the run-review/ forward from its first address, and its pinned upstream viewer under
-// apps/rehearsal-capture/upstream/ (docs/rehearsal-capture.md, 2026-11-26).
+// Rehearsal Capture adds two noindex pages: the run-review/ forward from its first address
+// and its pinned upstream viewer under apps/rehearsal-capture/upstream/ (docs/rehearsal-capture.md,
+// 2026-11-26). Its avbydave.com route rehearsal-capture/ became indexable and is in the AV
+// sitemap from 2026-12-06, so it left this count.
 // The public Recipe Journal mirror is intentionally outside the sitemap.
 // The six temporary Retreat Series preview pages are direct access only.
 // Cross-Pollinate adds one direct-link playtest route at /puzzle/.
@@ -116,8 +117,11 @@ const fieldKitListed = sitemapRoutes.has('/field-kit/');
 // (workbench, camera rig, panel preview, and the Cartoni checklist).
 // The noindex reader at teleprompter/ (avbydave.com/teleprompter/) adds one.
 // It stays out of both sitemaps. The registry tool remains teleprompter.html.
+// A shared calculation is selected by its URL fragment. The empty result shell stays unlisted.
+if (sitemapRoutes.has('/av-search/result/') || !/content="noindex,follow"/.test(read('av-search/result/index.html'))) fail('The shared result shell must remain noindex.');
+// The Follow the Picture film render stage adds one noindex source page (apps/follow-the-picture-film/stage.html, 2026-12-08).
 // The House Video front door source at housevideo-home/ is noindex; it is published at housevideo.app/ (one more).
-const expectedUnlisted = fieldKitListed ? 241 : 242;
+const expectedUnlisted = fieldKitListed ? 242 : 243;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;
@@ -184,7 +188,7 @@ hatFiles.forEach((file) => {
 [
   ['av-workbook.html', 'https://avbydave.com/'],
   ['cueforge.html', 'https://systembydave.com/cueforge.html'],
-  ['plotforge.html', 'https://plotforge-beta.vercel.app/'],
+  ['plotforge.html', 'https://plotforge-landing.vercel.app/'],
   ['marsscape/index.html', 'https://mixmash.games/mars/'],
   ['command53/index.html', 'https://systembydave.com/command53/']
 ].forEach(([file, expectedCanonical]) => {

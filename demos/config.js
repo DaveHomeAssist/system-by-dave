@@ -1,8 +1,8 @@
 // AV by Dave demos: site-level configuration.
 // Fill these in and commit; nothing else needs to change.
 window.SBD_DEMOS = {
-  // Umami Cloud: the website ID from the "Tracking code" section of the Umami dashboard.
-  // Leave empty to run with no analytics (every track() call becomes a no-op).
+  // Umami Cloud: the website ID is set once for the whole site in js/sbd-umami.js
+  // (umamiWebsiteId). The two keys below are no longer read by demo-shell.js.
   umamiWebsiteId: '',
   umamiScript: 'https://cloud.umami.is/script.js',
 

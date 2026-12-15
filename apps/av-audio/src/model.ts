@@ -48,8 +48,12 @@ export function apply(doc: AudioDoc, result: Awaited<ReturnType<typeof preview>>
   if (result.restore) return result.restore;
   if (doc.imports.some(x => x.id === result.id)) throw new Error("This exact source has already been imported.");
   const channels = [...doc.channels];
+  const ambiguous: string[] = [];
   for (const incoming of result.channels) {
-    const match = channels.findIndex(current => String(current.channel).trim() && String(current.channel).trim() === String(incoming.channel).trim() && (!current.source || !incoming.source || String(current.source).trim().toLowerCase() === String(incoming.source).trim().toLowerCase()));
+    const candidates = channels.flatMap((current, index) => String(current.channel).trim() && String(current.channel).trim() === String(incoming.channel).trim() && (!current.source || !incoming.source || String(current.source).trim().toLowerCase() === String(incoming.source).trim().toLowerCase()) ? [index] : []);
+    // Two possible owners for one channel: never guess, the operator must resolve it first.
+    if (candidates.length > 1) { ambiguous.push(`channel ${String(incoming.channel).trim()} (${candidates.map(index => String(channels[index].source || "no source")).join(", ")})`); continue; }
+    const match = candidates.length ? candidates[0] : -1;
     if (match < 0) { channels.push(incoming); continue; }
     const current = channels[match];
     const merged: AudioDoc["channels"][number] = { ...current, legacy: { sources: [...(Array.isArray(current.legacy.sources) ? current.legacy.sources : [current.legacy]), incoming.legacy] } };
@@ -57,7 +61,35 @@ export function apply(doc: AudioDoc, result: Awaited<ReturnType<typeof preview>>
     if (String(incoming.lineCheckStatus || "").trim()) { merged.lineCheckStatus = incoming.lineCheckStatus; merged.status = incoming.lineCheckStatus; }
     channels[match] = merged;
   }
+  if (ambiguous.length) throw new Error(`Resolve before importing: ${ambiguous.join("; ")} could match more than one source. Add the source name to the imported rows or give each source its own channel. Nothing imported.`);
   const speakers = [...doc.speakers];
   for (const incoming of result.speakers) if (!speakers.some(row => row.id === incoming.id)) speakers.push(incoming);
   return { ...doc, channels, speakers, imports: [...doc.imports, { id: result.id, name: result.name, raw: result.raw, count: result.channels.length + result.speakers.length }] };
+}
+type Channel = AudioDoc["channels"][number];
+const PATCH_LOCATION = ["console","stagebox","input","destination"];
+const PASSED_CHECKS = ["passed","checked"];
+// Apply one field edit. Repatching a channel, or marking its patch issue or planned,
+// returns a passed line check to pending so the earlier check never stands for the new patch.
+export function editChannel(row: Channel, key: string, value: string): Channel {
+  const next: Channel = { ...row, [key]: value, ...(key === "lineCheckStatus" ? { status: value } : {}) };
+  const repatched = (PATCH_LOCATION.includes(key) && String(row[key] ?? "").trim() !== value.trim()) || (key === "patchStatus" && ["issue","planned"].includes(value) && row.patchStatus !== value);
+  if (repatched && PASSED_CHECKS.includes(String(row.lineCheckStatus ?? ""))) { next.lineCheckStatus = "pending"; next.status = "pending"; }
+  if (repatched && row.inputStatus === "checked") next.inputStatus = "patched";
+  return next;
+}
+// Statuses on one channel that contradict each other, shown in Inputs, Patch and Line Check.
+export function statusConflicts(row: Channel): string[] {
+  const input = String(row.inputStatus ?? ""), patch = String(row.patchStatus ?? ""), check = String(row.lineCheckStatus ?? "");
+  return [
+    patch === "issue" && PASSED_CHECKS.includes(check) && `Patch issue but line check ${check}`,
+    patch === "issue" && input === "checked" && "Patch issue but input checked",
+    check === "issue" && patch === "ready" && "Line check issue but patch ready",
+    input === "problem" && PASSED_CHECKS.includes(check) && `Input problem but line check ${check}`,
+  ].filter((text): text is string => Boolean(text));
+}
+// The single status a channel row shows: any reported problem outranks progress.
+export function channelStatus(row: Channel): string {
+  for (const value of [row.lineCheckStatus, row.patchStatus, row.inputStatus]) if (["issue","problem"].includes(String(value ?? ""))) return String(value);
+  return String(row.lineCheckStatus || row.patchStatus || row.inputStatus || row.status || "planned");
 }

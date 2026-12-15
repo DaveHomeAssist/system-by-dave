@@ -656,6 +656,57 @@
       scroll-behavior:auto !important;
     }
   }
+  /* WEB-2: the timer fits the screen; controls live in tabs (Setup, Adjust, Shortcuts). */
+  html,body{height:100%;overflow:hidden}
+  .app{height:100vh;height:100dvh;min-height:0}
+  main{min-height:0;padding:16px 18px;grid-template-rows:minmax(0,1fr)}
+  .timer-panel{min-height:0}
+  .side{min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
+  .control-panel{min-height:0;display:flex;flex-direction:column}
+  .control-stack{min-height:0;flex:1;display:flex;flex-direction:column;gap:12px}
+  .side-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .side-tabs[hidden]{display:none}
+  .side-tabs [role="tab"][aria-selected="true"]{border-color:var(--blue);color:var(--blue);background:var(--ready-tint,rgba(114,184,255,.14))}
+  .side-panel{min-height:0;flex:1;display:flex;flex-direction:column;gap:14px;overflow:auto;overscroll-behavior:contain}
+  main{padding-bottom:max(76px,calc(76px + env(safe-area-inset-bottom)))}
+  .side-panel[hidden]{display:none}
+  .marks-line{margin:0;color:var(--muted)}
+  .top-actions .public-theme-toggle{min-height:44px;padding:6px 12px}
+  body.stage-view main{min-height:0;height:100%}
+  body.stage-view .timer-panel{min-height:0;height:100%}
+  @media (max-width:980px){
+    main{grid-template-columns:1fr;grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr);overflow:hidden}
+    .timer-panel{min-height:0;padding:18px}
+    .timer-inner{gap:12px}
+  }
+  @media (max-width:680px){
+    .topbar{flex-direction:row;align-items:center;padding:6px 12px;flex-wrap:wrap;gap:0 8px}
+    .brand-text span{display:none}
+    .top-actions{width:auto;flex:1;justify-content:flex-end;gap:2px}
+    .brand-mark{display:none}
+    .top-actions a.top-link{display:none}
+    main{padding-bottom:max(136px,calc(136px + env(safe-area-inset-bottom)));grid-template-rows:minmax(0,.7fr) minmax(0,1.3fr)}
+    .timer-display{font-size:clamp(44px,16vw,80px)}
+    .timer-meta{display:none}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .stat{padding:4px 6px}
+    main{padding:8px 8px max(136px,calc(136px + env(safe-area-inset-bottom)));gap:8px}
+    .timer-panel{min-height:0;padding:12px}
+    .timer-label p,.progress-track{display:none}
+    .stats{gap:6px}
+    .control-panel{padding:10px}
+    .control-stack{gap:8px}
+    .panel-title{display:none}
+    .preset-grid{grid-template-columns:repeat(3,1fr)}
+    .threshold-row{grid-template-columns:1fr 1fr}
+  }
+  @media (max-height:520px){
+    .timer-label,.progress-track,.panel-title,.hint{display:none}
+    .timer-display{font-size:clamp(40px,14vh,96px)}
+    main{padding:6px;gap:6px}
+    .topbar{padding:4px 12px}
+  }
+  @media print{html,body,.app{height:auto;overflow:visible}.side-panel[hidden]{display:flex}}
 </style>
 <link rel="stylesheet" href="css/sbd-public-nav.css">
 <link rel="stylesheet" href="css/av-theme.css">
@@ -674,7 +725,7 @@
         <span>AV by Dave tools</span>
       </span>
     </a>
-    <div class="top-actions" aria-label="Related tools">
+    <div class="top-actions" aria-label="Related tools" data-public-header>
       <a class="top-link" href="teleprompter.html">Teleprompter</a>
       <a class="top-link" href="av/">AV console</a>
       <span class="top-link" id="clockReadout">--:--:--</span>
@@ -712,6 +763,19 @@
           <span id="storageStatus">Prefs ready</span>
         </div>
         <div class="control-stack">
+          <div class="transport-grid" role="group" aria-label="Transport controls">
+            <button class="primary" type="button" id="startPauseBtn">Start</button>
+            <button type="button" id="resetBtn">Reset</button>
+            <button type="button" id="lapBtn">Mark</button>
+          </div>
+
+          <div class="hint" id="hint" role="status" aria-live="polite">Space starts the timer. F opens stage view.</div>
+          <div class="side-tabs" role="tablist" aria-label="Timer controls" hidden>
+            <button type="button" role="tab" id="sideTabSetup" aria-controls="sidePanelSetup" aria-selected="true">Setup</button>
+            <button type="button" role="tab" id="sideTabAdjust" aria-controls="sidePanelAdjust" aria-selected="false" tabindex="-1">Adjust</button>
+            <button type="button" role="tab" id="sideTabKeys" aria-controls="sidePanelKeys" aria-selected="false" tabindex="-1">Shortcuts</button>
+          </div>
+          <div class="side-panel" role="tabpanel" id="sidePanelSetup" aria-labelledby="sideTabSetup">
           <div class="field-group">
             <div class="control-label">Mode</div>
             <div class="button-grid" role="group" aria-label="Timer mode">
@@ -755,12 +819,8 @@
             </div>
           </div>
 
-          <div class="transport-grid" role="group" aria-label="Transport controls">
-            <button class="primary" type="button" id="startPauseBtn">Start</button>
-            <button type="button" id="resetBtn">Reset</button>
-            <button type="button" id="lapBtn">Mark</button>
           </div>
-
+          <div class="side-panel" role="tabpanel" id="sidePanelAdjust" aria-labelledby="sideTabAdjust">
           <div class="field-group" id="adjustGroup">
             <div class="control-label">Quick adjust</div>
             <div class="adjust-grid" role="group" aria-label="Adjust timer">
@@ -776,15 +836,9 @@
             <button type="button" id="clearPrefsBtn">Clear Prefs</button>
           </div>
 
-          <div class="hint" id="hint" role="status" aria-live="polite">Space starts the timer. F opens stage view.</div>
-        </div>
-      </section>
-
-      <section class="info-panel">
-        <div class="panel-title">
-          <h2>Shortcuts</h2>
-          <span id="markReadout">No marks</span>
-        </div>
+          </div>
+          <div class="side-panel" role="tabpanel" id="sidePanelKeys" aria-labelledby="sideTabKeys">
+            <p class="marks-line">Marks: <span id="markReadout">No marks</span></p>
         <dl class="shortcut-list">
           <dt>Space</dt><dd>Start or pause</dd>
           <dt>R</dt><dd>Reset</dd>
@@ -794,7 +848,10 @@
           <dt>1 2 3</dt><dd>Countdown, count up, clock</dd>
         </dl>
         <p class="privacy-note">This page remembers the last mode, duration, and warning thresholds in this browser only.</p>
+          </div>
+        </div>
       </section>
+
     </aside>
   </main>
 </div>
@@ -1334,6 +1391,28 @@
   scheduleFrame();
 })();
 </script>
+<script>
+(function(){
+  /* Side tabs: panels stay visible until this runs. */
+  var tabs=[].slice.call(document.querySelectorAll('.side-tabs [role="tab"]'));
+  if(!tabs.length)return;
+  function show(tab,focus){
+    tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    if(focus)tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t,false);});
+    t.addEventListener('keydown',function(e){
+      var n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+      if(n===undefined)return;
+      e.preventDefault();e.stopPropagation();show(tabs[(n+tabs.length)%tabs.length],true);
+    });
+  });
+  tabs[0].parentElement.hidden=false;
+  show(tabs[0],false);
+})();
+</script>
+<script src="js/av-theme-toggle.js" defer></script>
 <script src="js/sbd-registry.js"></script>
 <script src="js/av-suite-context.js"></script>
 <script src="js/sbd-nav.js" defer></script>

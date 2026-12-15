@@ -81,6 +81,11 @@
     timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
     timeline.from(copy.children, { y: 24, opacity: 0, duration: .7, stagger: .075, clearProps: 'transform,opacity' })
       .from(visual, { clipPath: 'inset(10% 5% 10% 5% round 18px)', opacity: .3, duration: 1.05, clearProps: 'clipPath,opacity' }, 0);
+    if (section.id === 'tools') {
+      timeline.from('.throw-copy > *, .throw-stage, .throw-shot', {
+        y: 16, opacity: 0, duration: .64, stagger: .06, clearProps: 'transform,opacity'
+      }, .14);
+    }
     if (section.id === 'overview') {
       timeline.from(film, { scale: 1.15, xPercent: 4, duration: 1.65, clearProps: 'transform' }, 0)
         .from('.film figcaption, .film-toggle:not([hidden])', { opacity: 0, y: 10, duration: .45, clearProps: 'opacity,transform' }, .72);
@@ -105,6 +110,31 @@
     if (!window.gsap || reduceMotion.matches || active?.id !== 'overview' || timeline?.isActive()) return;
     gsap.to(film, { yPercent: Math.min(main.scrollTop * .035, 9), duration: .32, overwrite: 'auto', ease: 'power2.out' });
   }, { passive: true });
+
+  const toolTabs = [...document.querySelectorAll('.tool-tabs [role="tab"]')];
+  function showToolPanel(tab, moveFocus) {
+    toolTabs.forEach(item => {
+      const on = item === tab;
+      item.setAttribute('aria-selected', String(on));
+      item.tabIndex = on ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (moveFocus) tab.focus();
+  }
+  if (toolTabs.length) {
+    // Without this script every tool panel stays visible; tabs are an enhancement.
+    toolTabs[0].parentElement.hidden = false;
+    showToolPanel(toolTabs.find(tab => tab.getAttribute('aria-selected') === 'true') || toolTabs[0], false);
+  }
+  toolTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => showToolPanel(tab, false));
+    tab.addEventListener('keydown', event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: toolTabs.length - 1 - index }[event.key];
+      if (step === undefined) return;
+      event.preventDefault();
+      showToolPanel(toolTabs[(index + step + toolTabs.length) % toolTabs.length], true);
+    });
+  });
 
   const sourceNames = { ptz: 'PTZ 1', bars: 'BARS' };
   const presets = [...document.querySelectorAll('[data-preset]')];

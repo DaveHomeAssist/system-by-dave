@@ -129,6 +129,10 @@ html[data-av-focus="true"] .suite-actions>button[aria-haspopup="dialog"]{display
   .suite-header .suite-identity{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
   .suite-header .suite-actions{position:absolute;top:0;right:4px;z-index:20}
   .suite-app .console-strip{min-height:44px;padding:0 96px 0 4px}
+  /* That 96px is room for the header's Menu button alone. Anything else in the header row lies over
+     Add panel, so Install, Export and the palette are reached from the Menu on these screens. */
+  .suite-utilities,.suite-theme-toggle{display:none}
+  .topic-menu .suite-install-menu{display:inline-flex;align-items:center;min-height:44px}
   .suite-app .console-tools>button{width:44px;min-width:44px;padding:0;font-size:0}
   .suite-app .console-tools>button:after{content:'+';font-size:20px}
   .suite-app .console-grid{padding:2px}
@@ -141,6 +145,12 @@ html[data-av-focus="true"] .suite-actions>button[aria-haspopup="dialog"]{display
   .suite-app .console-strip{padding-left:180px}
 }
 
+/* A phone held sideways shows a view of three or more panels one at a time (PHONE-LANDSCAPE-1). The
+   switcher is then the bar under the workspace that an upright phone has, not a row of the strip. */
+@media(min-width:720px) and (max-width:1099px) and (max-height:500px){
+  .suite-app .mode-phone>.console-quick{order:0;flex:none;min-height:44px;padding:0 4px;border-top:1px solid var(--av-line);background:var(--av-surface)}
+}
+
 /* Keep the group tiles within the chooser on a short screen, with Close always available. */
 .suite-app .console-chooser .console-menu-scroll{min-height:0;overflow:auto;flex:1 1 auto}
 .suite-app .console-chooser .console-groups{min-height:0;overflow:visible;flex:none}
@@ -148,7 +158,7 @@ html[data-av-focus="true"] .suite-actions>button[aria-haspopup="dialog"]{display
 /* Public breadcrumb row: breadcrumb on the left, demos and Field Kit links on the right (AUD-003). */
 .shell-crumbs{display:flex;align-items:center;gap:inherit;min-width:0}
 .shell-funnel{display:flex;align-items:center;gap:12px;margin-left:auto;white-space:nowrap}
-.shell-funnel a{color:inherit;font-weight:600}
+.shell-funnel a{color:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .shell-funnel a:hover{color:var(--av-accent,#e08a4f)}
 @media(max-width:420px){
   .shell-crumbs__current{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
@@ -202,3 +212,29 @@ html[data-av-focus="true"] .suite-intro{display:none}
 .suite-blocked{display:grid;align-content:center;justify-items:start;gap:8px;height:100%;max-width:34rem;margin:0 auto;padding:24px;box-sizing:border-box;color:var(--av-text)}
 .suite-blocked h1{margin:0;font-size:22px;line-height:1.25}
 .suite-blocked p{margin:0;font-size:15px;line-height:1.5;color:var(--av-text-2,var(--av-text))}
+
+/* Phone header (390x844 and down): the identity keeps its full name and the actions stay on one row.
+   Install and Export live in Menu > Project here; the inline pair is for wider screens. */
+.suite-install-menu{display:none}
+.suite-identity{min-width:0;flex:1 1 auto}
+.suite-identity h1{white-space:nowrap}
+@media(max-width:719px){
+  .suite-utilities{display:none}
+  .suite-actions{flex:0 0 auto;gap:6px}
+  .topic-menu .suite-install-menu{display:inline-flex;align-items:center;min-height:44px}
+}
+/* Audit fixes (Dec 8): views notice, per-panel and whole-console error states. */
+.console-notice--warn{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.console-notice--warn button{min-height:44px;padding:0 14px;border:1px solid var(--av-line-strong,var(--av-line));border-radius:8px;background:var(--av-surface,transparent);color:var(--av-text);font:inherit;cursor:pointer}
+.console-notice--warn button:focus-visible,.suite-panel-error button:focus-visible,.suite-blocked button:focus-visible,.suite-blocked a:focus-visible{outline:2px solid var(--av-focus,var(--av-accent,#e08a4f));outline-offset:2px}
+.suite-panel-error{display:grid;align-content:center;justify-items:start;gap:10px;height:100%;padding:16px;box-sizing:border-box;color:var(--av-text)}
+.suite-panel-error p{margin:0;font-size:14px;line-height:1.45}
+.suite-panel-error button,.suite-blocked button{min-height:44px;padding:0 16px;border:1px solid var(--av-line-strong,var(--av-line));border-radius:8px;background:var(--av-surface-2,transparent);color:var(--av-text);font:inherit;cursor:pointer}
+.suite-blocked a{display:inline-flex;align-items:center;min-height:44px;color:var(--av-accent)}
+.suite-blocked__detail{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px!important;color:var(--av-muted,var(--av-text))!important;overflow-wrap:anywhere}
+.gear-panel-error{margin:0;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--av-text);background:var(--av-warning-soft,transparent);border-top:1px solid var(--av-warning-line,var(--av-line))}
+/* Polish (Dec 8): the console's breadcrumb link sits flat in its bar instead of
+   carrying the floating site-return chip's fill and drop shadow; the phone panel
+   switcher bar is hidden while it has no panels to switch between. */
+html[data-av-theme] .shell-nav .sbd-site-return{background:transparent;box-shadow:none;border-color:transparent}
+.console-quick:empty{display:none}

@@ -17,7 +17,7 @@
     return path === '/' || path === '/index.html';
   }
 
-  // AV by Dave and FMP pages are also served from avbydave.com and
+  // AV by Dave and House Video pages are also served from avbydave.com and
   // housevideo.app, where Home and Tools must still reach systembydave.com.
   function siteUrl(path){
     var host = window.location.hostname;

@@ -18,13 +18,18 @@
 // stubs and the transfer handshake at local servers given by --source-origin and
 // --site-origin <id>=<origin>. Stale canonical links are warnings in simulation.
 import fs from 'node:fs';
+import fieldNotes from './engineering_daily_history.cjs';
 import os from 'node:os';
+import { publicNameProblems } from './av_public_names.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { FIELD_KIT_PAGE, stagedFieldKitPage } from './field_kit_launch.mjs';
+
+// AV by Dave's own privacy policy source (docs/ is never published on systembydave.com).
+const AVBYDAVE_PRIVACY_SOURCE = 'docs/avbydave/privacy-policy.src';
 import { stampFavicons } from './favicon_links.mjs';
 import { applyManagedSiteMirrors } from './managed_site_mirrors.mjs';
 
@@ -412,16 +417,20 @@ function redirectPage(site, redirect) {
 `;
 }
 
+function redirectFile(route) {
+  return route.endsWith('/') ? `${route}index.html` : route;
+}
+
 function stageRedirects(dir, site) {
   for (const redirect of site.redirects || []) {
     const route = String(redirect.path || '');
-    if (!route.endsWith('/') || route.startsWith('/') || route.includes('..')) {
-      throw new Error(`${site.id} redirect path ${route || '(empty)'} must be a relative directory such as demos/.`);
+    if (!(route.endsWith('/') || /^[a-z0-9-]+\.html$/.test(route)) || route.startsWith('/') || route.includes('..')) {
+      throw new Error(`${site.id} redirect path ${route || '(empty)'} must be a relative directory such as demos/ or a top-level page such as tools.html.`);
     }
     let target;
     try { target = new URL(redirect.target); } catch { target = null; }
     if (!target || target.protocol !== 'https:') throw new Error(`${site.id} redirect ${route} needs an https target.`);
-    const rel = `${route}index.html`;
+    const rel = redirectFile(route);
     if (fs.existsSync(path.join(dir, rel))) throw new Error(`${site.id} redirect ${route} would replace a page the site already serves.`);
     writeFile(dir, rel, redirectPage(site, redirect));
   }
@@ -432,7 +441,7 @@ function assertRedirects(dir, site, origin) {
   const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
   for (const redirect of site.redirects || []) {
     const route = `/${redirect.path}`;
-    const page = fs.readFileSync(path.join(dir, `${redirect.path}index.html`), 'utf8');
+    const page = fs.readFileSync(path.join(dir, redirectFile(redirect.path)), 'utf8');
     if (!declaresNoindex(page)) throw new Error(`${site.id} ${route} redirect is missing noindex.`);
     if (!page.includes(`rel="canonical" href="${redirect.target}"`)) throw new Error(`${site.id} ${route} redirect canonical is not ${redirect.target}.`);
     if (!page.includes('http-equiv="refresh"') || !page.includes(`url=${redirect.target}`)) throw new Error(`${site.id} ${route} redirect is missing its meta refresh.`);
@@ -477,6 +486,7 @@ const AV_NOT_FOUND_STYLE = '@font-face{font-family:"DM Sans";font-weight:100 100
 // Publish the verified daily snapshot at the blog route on each Pages release.
 function stageEngineeringBlog(dir, origin) {
   const archive = 'demos/engineering-daily';
+  fieldNotes.verifyFieldRelease(abs(archive));
   const receipt = JSON.parse(read(archive + '/release.json'));
   const html = read(archive + '/index.html');
   if (sha256(html) !== receipt.publicSha256 || receipt.files.length !== receipt.editions * 2) {
@@ -900,6 +910,8 @@ function stageSite(site, closed, policy, options) {
   fs.mkdirSync(dir, { recursive: true });
   const rewrites = rewritesFor(site, options);
   for (const file of [...closed.files].sort()) {
+    // The source archive keeps the retired filename. The public archive uses the identical neutral preview.
+    if (site.id === 'avbydave' && file === 'equipment-lab/previews/fmp-rig.jpg') continue;
     const target = path.join(dir, file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     if (file === FIELD_KIT_PAGE) {
@@ -957,6 +969,14 @@ function stageSite(site, closed, policy, options) {
   if (site.id === 'avbydave') {
     stageEngineeringBlog(dir, origin);
   }
+  if (site.id === 'avbydave') {
+    // avbydave.com/privacy-policy.html is AV by Dave's own policy. The repo's
+    // privacy-policy.html is System by Dave's and stays on systembydave.com, so
+    // it is listed as a copied asset above and replaced here. /privacy/ is an alias.
+    const privacy = read(AVBYDAVE_PRIVACY_SOURCE);
+    writeFile(dir, 'privacy-policy.html', privacy);
+    writeFile(dir, 'privacy/index.html', privacy.replace('<meta name="robots" content="index,follow" />', '<meta name="robots" content="noindex,follow" />'));
+  }
   stageRedirects(dir, site);
   writeFile(dir, '404.html', notFoundPage(site, options));
   writeFile(dir, 'transfer.html', transferPage(site, origin));
@@ -974,7 +994,10 @@ function stageSite(site, closed, policy, options) {
     if (hasSitemap && site.id === 'avbydave') {
       const sitemap = path.join(dir, 'sitemap.xml');
       const xml = fs.readFileSync(sitemap, 'utf8');
-      fs.writeFileSync(sitemap, xml.replace('</urlset>', '  <url><loc>' + origin + '/blog/</loc></url>\n</urlset>'));
+      // The blog is built from demos/engineering-daily/, so its date is that archive's last commit (full history only).
+      const blogDate = execFileSync('git', ['log', '-1', '--format=%cs', 'HEAD', '--', 'demos/engineering-daily'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      const blogMod = /^\d{4}-\d{2}-\d{2}$/.test(blogDate) && execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8' }).trim() === 'false' ? `<lastmod>${blogDate}</lastmod>` : '';
+      fs.writeFileSync(sitemap, xml.replace('</urlset>', '  <url><loc>' + origin + '/blog/</loc>' + blogMod + '</url>\n</urlset>'));
     }
   }
   assertRedirects(dir, site, origin);
@@ -1111,11 +1134,16 @@ function deployMarker(staged, options) {
   }, null, 2)}\n`;
 }
 
-// Every configured site needs a publish step that passes its own deploy key.
+// Every configured site needs a publish step that passes its own deploy key,
+// except a site whose own repository builds and deploys it ("publishedBy").
 function checkWorkflow(config) {
   const workflow = read('.github/workflows/deploy-pages.yml');
   const problems = [];
   for (const site of config.sites) {
+    if (site.publishedBy) {
+      if (workflow.includes(`scripts/publish_domain_site.sh ${site.id} `)) problems.push(`${site.id} is published by ${site.publishedBy}; the Pages workflow must not push to it.`);
+      continue;
+    }
     if (!workflow.includes(`secrets.${site.deployKeySecret}`)) problems.push(`the Pages workflow never passes secrets.${site.deployKeySecret} for ${site.id}.`);
     if (!workflow.includes(`scripts/publish_domain_site.sh ${site.id} _sites/${site.id} ${site.repository} `)) problems.push(`the Pages workflow never publishes ${site.id} to ${site.repository}.`);
   }
@@ -1175,7 +1203,7 @@ function main() {
   }
 
   for (const { site, entries, cutover } of plans) {
-    const generatedForSite = site.id === 'avbydave' ? new Set([...generated, 'blog/index.html']) : generated;
+    const generatedForSite = site.id === 'avbydave' ? new Set([...generated, 'blog/index.html', 'privacy-policy.html', 'privacy/index.html']) : generated;
     const closed = closeSite(site, entries, generatedForSite, movedIndex, args.simulate);
     closed.problems.push(...checkOffline(site, registry, closed.files));
     closed.warnings.forEach((warning) => console.warn(`warn ${site.id}: ${warning}`));
@@ -1186,9 +1214,10 @@ function main() {
     }
     const result = stageSite(site, closed, policies[site.id], { ...options, policies, cutover });
     const crawlProblems = cutover ? crawlPolicyProblems(site, result.dir) : [];
+    if (site.id === 'avbydave') crawlProblems.push(...publicNameProblems(result.dir));
     if (crawlProblems.length) {
       failed = true;
-      crawlProblems.forEach((problem) => console.error(`FAIL ${site.id} crawl policy: ${problem}`));
+      crawlProblems.forEach((problem) => console.error(`FAIL ${site.id} publication check: ${problem}`));
       continue;
     }
     staged.push({ site, entries, cutover, result });

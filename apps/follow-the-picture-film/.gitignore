@@ -1,0 +1,8 @@
+input/
+frames/
+out/
+node_modules/
+vendor/three.module.js
+vendor/three.core.js
+vendor/THREE-LICENSE.txt
+vendor/addons/

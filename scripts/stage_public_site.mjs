@@ -6,9 +6,11 @@
 //   node scripts/stage_public_site.mjs --out _site
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import fieldNotes from './engineering_daily_history.cjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stampFavicons } from './favicon_links.mjs';
+import { stampUmami } from './stamp_umami.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PUBLISH_FILTER = path.join(ROOT, 'scripts/pages-publish.filter');
@@ -24,9 +26,13 @@ export function stagePublicSite(outDir, source = ROOT) {
   fs.rmSync(destination, { recursive: true, force: true });
   fs.mkdirSync(destination, { recursive: true });
   execFileSync('rsync', ['-a', `--filter=merge ${PUBLISH_FILTER}`, `${from}/`, `${destination}/`], { stdio: 'inherit' });
+  const daily = path.join(destination, 'demos/engineering-daily');
+  if (fs.existsSync(daily)) fieldNotes.verifyFieldRelease(daily);
   // Managed exports (fmp, NoteForge, cheesesteaks) cannot be edited in source.
   // Stamp the links onto the copy Pages actually serves.
   stampFavicons(destination, from);
+  // Umami analytics on every public systembydave.com page (served copy only).
+  stampUmami(destination);
   return destination;
 }
 

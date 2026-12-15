@@ -10,14 +10,13 @@ const CSS=`/* daily-polish */
  .app[data-workspace="calendar"] .calendarShell{grid-column:1;border-radius:12px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(0,0,0,.35)}
 }
 @media (max-width:1099px) and (min-height:501px){
- html:has(.app[data-workspace="calendar"]),body:has(.app[data-workspace="calendar"]){height:auto;overflow-y:auto;overflow-x:hidden}
- .app[data-workspace="calendar"]{height:auto;min-height:100dvh}
- .app[data-workspace="calendar"] .workbench{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
- .app[data-workspace="calendar"] .calendarShell{height:clamp(520px,calc(100dvh - 140px),760px)}
+ .app[data-workspace="calendar"] .workbench{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0}
+ .app[data-workspace="calendar"] .dailyRail{display:none}
+ .app[data-workspace="calendar"] .calendarShell{height:100%}
 }
 @media (max-width:599px) and (min-height:501px){
  .app[data-workspace="calendar"]{padding:12px 12px 8px}
- .app[data-workspace="calendar"] .calendarShell{height:clamp(520px,72dvh,680px)}
+ .app[data-workspace="calendar"] .calendarShell{height:100%}
 }
 .calendarHeader h2{letter-spacing:-.02em}
 .calendarDay{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
@@ -26,7 +25,7 @@ const CSS=`/* daily-polish */
 .dailyRail{display:none}
 .app[data-workspace="calendar"] .dailyRail{display:flex}
 .dailyRail{flex-direction:column;gap:16px;min-width:0;min-height:0;overflow:auto;padding-bottom:4px}
-@media (max-width:1099px){.app[data-workspace="calendar"] .dailyRail{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));overflow:visible;align-items:start}}
+@media (max-width:1099px){.app[data-workspace="calendar"] .dailyRail{display:none}}
 @media (max-height:500px){.app[data-workspace="calendar"] .dailyRail{display:none!important}}
 .railCard{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px;display:grid;gap:10px;min-width:0}
 .railCard h2,.railCard h3{margin:0;font-size:15px;line-height:1.3}
@@ -65,9 +64,9 @@ const RAIL=`<!-- daily-rail -->
     <aside class="dailyRail" aria-label="Edition tools">
       <section class="railCard railLabCard" aria-labelledby="railLabTitle">
         <span class="railEyebrow">Signal lab</span>
-        <h2 id="railLabTitle">See the signal, not just the text</h2>
+        <h2 id="railLabTitle">Test a signal path</h2>
         <svg class="railScope" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true"><path class="traceB" d="M0 30 Q20 12 40 30 T80 30 T120 30 T160 30 T200 30 T240 30 T280 30 T320 30"/><path class="traceA" d="M0 28 L40 28 L44 10 L48 46 L52 28 L120 28 L124 10 L128 46 L132 28 L200 28 L204 10 L208 46 L212 28 L280 28 L284 10 L288 46 L292 28 L320 28"/></svg>
-        <p>Signal Lab is the 3D bench behind each edition. It models timing, sync, redundancy and SDI formats with controls you can change and a readout that responds. Each daily edition opens its matching model.</p>
+        <p>Use the 3D bench to explore signal paths. It models timing, sync, redundancy and SDI formats with controls you can change and a readout that responds. Each daily edition opens its matching model.</p>
         <div class="railLinks"><button type="button" class="railBtn" id="railOpenLab">Open Signal Lab</button></div>
       </section>
       <section class="railCard railLatest" aria-labelledby="railLatestHead">
@@ -147,6 +146,35 @@ function block(html,start,end,content,anchorFn){
  if(re.test(html))return html.replace(re,()=>content);
  const out=anchorFn(html);if(out===html)throw Error('Polish anchor missing for '+start);return out;
 }
+function applyGlossary(html){
+ const host='<div data-av-terms data-daily-terms="edition" hidden></div>';
+ const assets='<link rel="stylesheet" href="/css/av-glossary.css">\n<script type="module" src="/js/av-glossary.mjs"></script>';
+ if(!html.includes(host)){
+  const anchor='<section class="sourcePanel" id="sourcePanel">';
+  if(!html.includes(anchor))throw Error('Daily glossary reader anchor missing');
+  html=html.replace(anchor,host+anchor);
+ }
+ if(!html.includes(assets))html=html.replace('</head>',assets+'\n</head>');
+ return html;
+}
+// The standalone reader validates editions against its track list before rendering them.
+function applyEditorialTracks(html,records){
+ const declaration=/^([ \t]*const tracks\s*=\s*)(\[[\s\S]*?\])(;\s*const trackNames\s*=\s*)(\[[\s\S]*?\]);/m;
+ const match=declaration.exec(html);
+ if(!match)throw Error('Cannot verify the Daily reader track declarations.');
+ const tracks=JSON.parse(match[2]),labels=JSON.parse(match[4]);
+ if(tracks.length!==labels.length||new Set(tracks).size!==tracks.length)throw Error('Daily reader tracks and labels disagree.');
+ const approved=['Audio','Lighting','Network','Power'];
+ const added=approved.filter(track=>!tracks.includes(track)&&records.some(record=>record.track===track));
+ const accepted=new Set([...tracks,...added]);
+ for(const record of records){
+  if(!accepted.has(record.track))throw Error('Edition '+record.id+' has an unregistered track: '+JSON.stringify(record.track));
+ }
+ if(!added.length)return html;
+ // Preserve original authoring literals, including escapes in existing category labels.
+ const append=(arrayText,names)=>arrayText.slice(0,-1)+(JSON.parse(arrayText).length?',':'')+names.map(name=>JSON.stringify(name)).join(',')+']';
+ return html.replace(declaration,()=>match[1]+append(match[2],added)+match[3]+append(match[4],added)+';');
+}
 function applyPolish(html,root=path.resolve(__dirname,'..')){
  const gsapSrc=fs.readFileSync(path.join(root,'js/vendor/gsap.min.js'),'utf8').replace(/<\/script/gi,'<\\/script');
  html=block(html,'/* daily-polish */','/* end-daily-polish */',CSS,h=>h.replace(/<\/style>(?![\s\S]*<\/style>[\s\S]*<body)/,CSS+'\n</style>'));
@@ -156,7 +184,7 @@ function applyPolish(html,root=path.resolve(__dirname,'..')){
  html=block(html,'<script id="daily-gsap">','/* end-daily-gsap */</script>',gs,h=>h.replace(/<\/body>(?![\s\S]*<\/body>)/,gs+'\n</body>'));
  const js='<script id="daily-polish">'+JS+'</script>';
  html=block(html,'<script id="daily-polish">','/* end-daily-polish-js */</script>',js,h=>h.replace(/<\/body>(?![\s\S]*<\/body>)/,js+'\n</body>'));
- return html;
+ return applyGlossary(html);
 }
-module.exports={applyPolish};
+module.exports={applyPolish,applyGlossary,applyEditorialTracks};
 if(require.main===module){const f=process.argv[2];fs.writeFileSync(f,applyPolish(fs.readFileSync(f,'utf8')));}

@@ -1,0 +1,27 @@
+{
+  "schema": "equipment.reference.manifest.v1",
+  "revision": "1.0.0",
+  "assetId": "F02",
+  "representation": "inspection",
+  "included": [
+    "F02"
+  ],
+  "files": {
+    "model": {
+      "name": "model.glb",
+      "bytes": 835560,
+      "sha256": "b0dfd79fd3ca9b1e1b8dcf07088153c8b83f49090d56cb227b59f514c7687afa"
+    },
+    "definition": {
+      "name": "definition.json",
+      "bytes": 12647,
+      "sha256": "86de40d0231f20eafa98f67e13660f02c9f959a037d5586b9c3b7773626b01d4"
+    }
+  },
+  "source": {
+    "repository": "DaveHomeAssist/system-by-dave",
+    "commit": "5bed2e8a38723142d412f66391d544a92c2dcb9e",
+    "definitionSha256": "abb3fcd9cf4f1d7770c0b6491918987a906e0e516e48ad1ff0416c61e38bbecd",
+    "qualification": "none qualified"
+  }
+}

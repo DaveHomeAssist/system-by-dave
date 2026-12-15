@@ -216,10 +216,10 @@ for (const scope of ['https://example.test/', 'https://example.test/project/']) 
 test('version reply lists optional assets missing from the cache and retries them once (AVC-19)', async () => {
   const listeners = {}, stored = new Set(['https://example.test/av/index.html']), added = [];
   const context = {
-    URL, Response, Promise, importScripts() {},
+    URL, Request, Response, Promise, importScripts() {},
     caches: { open: async () => ({
       match: async key => stored.has(key) ? new Response('ok') : undefined,
-      add: async asset => { added.push(asset); throw new Error('still offline'); }
+      add: async asset => { added.push('./'+new URL(asset.url).pathname.slice(1)); throw new Error('still offline'); }
     }) },
     fetch: async () => { throw new Error('offline'); },
     self: {

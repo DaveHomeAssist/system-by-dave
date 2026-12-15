@@ -888,8 +888,7 @@ test('formatUnitCaption uses the lane letter and names each P-number scheme', ()
   assert.match(projector.label, /Lane D/);
   const caption = Scene.formatUnitCaption(projector, Scene.SHOW_RIG_ALIAS_SCHEMES);
   assert.match(caption, /^Lane D/);
-  assert.match(caption, /P3 \(Dave\)/);
-  assert.match(caption, /P4 \(Kylee\)/);
-  assert.match(caption, /P4 \(Scaler As-Built 3\.1\)/);
+  assert.match(caption, /P4 \(Projector\)/);
+  assert.doesNotMatch(caption, /Dave|Kylee|Scaler/i);
   assert.doesNotMatch(caption, /(?<!Lane )D\/P[0-9]/);
 });

@@ -75,7 +75,7 @@ async function assertContained(width, height) {
 }
 try {
   await page.goto(url);
-  await page.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Video', exact: true }).waitFor();
   assert.equal(await page.evaluate(key => localStorage.getItem(key), key), null, 'opening the app must not write a plan');
   assert.equal(await page.locator('html').getAttribute('data-av-theme'), 'dark');
   await page.keyboard.press('Tab');
@@ -136,7 +136,7 @@ try {
   // Reject unrelated files without changing the saved plan.
   await goProject();
   await page.locator('input[type=file]').setInputFiles({ name: 'foreign.json', mimeType: 'application/json', buffer: Buffer.from('{"schema":"foreign","items":[]}') });
-  await page.getByRole('status').filter({ hasText: 'Choose an AV Video' }).waitFor();
+  await page.getByRole('status').filter({ hasText: 'Choose a Video' }).waitFor();
   assert.deepEqual(await readSaved(), exported);
   // Stale-tab writer cannot overwrite a later save.
   const second = await context.newPage(); await second.goto(url); await second.getByRole('button', { name: 'Signal flow', exact: true }).click(); await second.getByRole('button', { name: 'Edit route', exact: true }).click(); await second.getByLabel('Source', { exact: true }).fill('Later tab source');
@@ -168,13 +168,13 @@ try {
   assert.match(await bad.getByRole('status').textContent(), /blocked/);
   assert.equal(await bad.evaluate(key => localStorage.getItem(key), key), 'broken saved source');
   await broken.close();
-  // The console shell registers the suite worker; AV Video then edits and reloads offline.
+  // The console shell registers the suite worker; Video then edits and reloads offline.
   const toolbox = await browser.newContext(); const hub = await toolbox.newPage();
   await hub.goto(`${BASE}/av/`); await hub.evaluate(() => navigator.serviceWorker.ready);
-  await hub.goto(url); await hub.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
+  await hub.goto(url); await hub.getByRole('heading', { name: 'Video', exact: true }).waitFor();
   await hub.waitForFunction(() => navigator.serviceWorker.controller);
   await toolbox.setOffline(true); await hub.reload();
-  await hub.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
+  await hub.getByRole('heading', { name: 'Video', exact: true }).waitFor();
   await hub.getByRole('button', { name: 'Signal flow', exact: true }).click();
   await hub.getByRole('button', { name: 'Add route', exact: true }).click();
   await hub.getByLabel('Source', { exact: true }).fill('Offline camera');
@@ -183,7 +183,7 @@ try {
   await toolbox.setOffline(false);
   await toolbox.close();
   assert.deepEqual(errors, []);
-  console.log(`AV Video browser verification passed: shared route edits, persistence, imports, export, module scope, stale writes, corrupt storage, console-registered offline edit/reload, themes and 4 viewport sizes (${BASE}). Screenshots: ${shots}`);
+  console.log(`Video browser verification passed: shared route edits, persistence, imports, export, module scope, stale writes, corrupt storage, console-registered offline edit/reload, themes and 4 viewport sizes (${BASE}). Screenshots: ${shots}`);
 } finally {
   await context.close(); await browser.close(); await new Promise(resolve => server.close(resolve));
 }

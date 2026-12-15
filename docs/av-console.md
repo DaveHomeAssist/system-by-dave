@@ -61,6 +61,8 @@ not shared-workspace adoption or legacy tool parity.
   - Tablet (under 1100px): two panels across, in reading order.
   - Phone (under 720px): one panel, with a labelled bottom panel switcher.
   - A console may also choose the phone presentation for a short screen that is wider than that, such as a phone held sideways; Equipment Lab, the standalone Calculator and the retained family builds do so under 500px tall. The switcher stays a bar at any width. Its buttons and background at those widths belong to the console.
+  - The AV Suite shell chooses it by panel count (decision PHONE-LANDSCAPE-1, option C, 2026-12-06). Under 500px tall and 720px to 1099px wide, a view of one or two panels stays side by side, and a view of three or more shows one panel with the switcher. Two panels have a usable body in one row (385 × 212 at 844 × 390); a second row left each about 79px. The count is the view's panels, so adding a third panel moves the view to the switcher and closing one returns it to the grid.
+  - Wherever the shell shows one panel at a time, its switcher lists the application's panels and then any panel in the view that list leaves out, named with its department (`Audio: Inputs`). The blank Workspace has no application list, so its switcher is the panels in the view.
   - The desktop arrangement is never rewritten by a narrower presentation.
 
 ## Persistence
@@ -131,3 +133,12 @@ The existing AV Video, graph and Displays probes run against the panel workspace
 `npm run test:equipment-lab-browser` checks the phone presentation on a short, wide screen (844 x 390) and at 320px: the switcher is a bar, the open panel has a body and its controls can be reached. A page that does not scroll can still hide its panel, so page containment alone does not show a usable layout.
 
 Automated checks don't establish physical touch behaviour or operator acceptance.
+
+### Show Ops gig checklists
+
+Open **Project** in Show Ops to choose a fictional show or add a checklist to the current show. Each of the six gig types has tasks for Advance, Prep, Load In, Show, Strike and Closeout. Adding a phase creates ordinary Show Ops tasks. Use **Save show** to persist their status. Adding the same phase again preserves existing records. **Open printable phase checklist** opens the selected phase with its current task states. **Generate advance questions** previews power, network, rigging, access and labor questions for the selected gig. Operators can exclude a topic and download the questions as plain text.
+
+
+### Show Ops tech rider
+
+In **Project**, name the show and open **Tech rider**. Load an Audio plan or older Input List JSON, then load the StagePlotter JSON for the same show. Select the inputs and stage items the recipient needs and enter the production needs. The print preview preserves stage positions, rotations and numbered labels. If the rider is too long for US Letter, reduce the selection or shorten the text and preview again. Use the browser print dialog to save the PDF. The rider draft stays in the current Show Ops session and clears when another show replaces it. Source exports stay on the device.

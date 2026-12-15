@@ -146,12 +146,14 @@
       "domain": "avbydave.com",
       "repository": "DaveHomeAssist/avbydave",
       "deployKeySecret": "AVBYDAVE_DEPLOY_KEY",
+      "publishedBy": "DaveHomeAssist/avbydave",
       "cutover": true,
       "home": "/",
       "landingPage": "av-home/index.html",
       "registry": true,
       "pages": [
         "av-home/",
+        "av-search/",
         "av/",
         "av-suite.html",
         "av-workbook.html",
@@ -159,12 +161,22 @@
         "av-workbook/",
         "field-kit/",
         "field-kit/thanks/",
+        "field-kit/viewing/",
+        "field-kit/network/",
+        "field-kit/learn/",
+        "field-kit/power-lighting/",
+        "field-kit/troubleshooting/",
+        "field-kit/references/",
+        "learn/",
         "frame-sync/",
         "boxlens/",
         "rehearsal-capture/",
         "run-review/",
         "teleprompter/",
-        "console-guide/"
+        "console-guide/",
+        "console-guide/protocols/",
+        "console-guide/desks/",
+        "stickers/"
       ],
       "redirects": [
         {
@@ -172,6 +184,30 @@
           "target": "https://systembydave.com/demos/",
           "title": "AV demos",
           "description": "The AV demos live at systembydave.com/demos/."
+        },
+        {
+          "path": "plotforge/",
+          "target": "https://avbydave.com/plotforge.html",
+          "title": "PlotForge",
+          "description": "PlotForge opens from avbydave.com/plotforge.html."
+        },
+        {
+          "path": "signal-lab/",
+          "target": "https://avbydave.com/blog/",
+          "title": "Signal Lab",
+          "description": "Signal Lab is part of the AV by Dave blog."
+        },
+        {
+          "path": "thanks/",
+          "target": "https://avbydave.com/field-kit/thanks/",
+          "title": "Field Kit thanks",
+          "description": "The Field Kit thank-you page lives at avbydave.com/field-kit/thanks/."
+        },
+        {
+          "path": "tools.html",
+          "target": "https://systembydave.com/tools.html",
+          "title": "AV tools directory",
+          "description": "The AV tools directory lives at systembydave.com/tools.html."
         }
       ],
       "assets": [
@@ -181,6 +217,7 @@
         "img/av-by-dave-og.png",
         "img/av-by-dave-console.webp",
         "img/rehearsal-review-example.webp",
+        "img/rehearsal-capture-og.png",
         "img/throwline.webp",
         "img/pixelforge-640.webp",
         "img/ontrack-share.jpg",
@@ -194,7 +231,8 @@
       "robotsDisallow": [
         "/404.html",
         "/transfer.html",
-        "/equipment-lab/data/"
+        "/equipment-lab/data/",
+        "/equipment-lab/runtime/"
       ],
       "storage": {
         "registryKeys": true,
@@ -207,7 +245,10 @@
           "av-theme-mode.v1",
           "sbd.handoff.v1",
           "system-by-dave.av-workbook.active.v1",
-          "system-by-dave.av-workbook.fallback.v1"
+          "system-by-dave.av-workbook.fallback.v1",
+          "av.showSite.v1",
+          "sbd.rail.v1",
+          "sbd.rail.sections.v1"
         ],
         "prefixes": [
           "sbd.avLighting.v1.recovery.",

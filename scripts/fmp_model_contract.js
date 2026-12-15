@@ -56,7 +56,7 @@ function catalogContract(catalogs) {
 }
 
 // The four exported equipment catalogs, read the way their own pages read them. The release gate
-// below and the Gear Reference sheet generator (scripts/build_gear_from_fmp.js) share this one load.
+// below and the Gear Reference sheet generator (scripts/build_gear_reference.js) share this one load.
 function loadEquipmentCatalogs(site) {
   const loadCatalog = (source, globalName) => {
     const sandbox = {};

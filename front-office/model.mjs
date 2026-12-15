@@ -59,7 +59,16 @@ export function parseDocument(raw) { return validateDocument(JSON.parse(raw)); }
 export function addClient(doc, name, contact, notes) { return { ...doc, clients: [...doc.clients, { id: crypto.randomUUID(), name: nameValue(name, 'Client'), contact: contact.trim(), notes: notes.trim() }] }; }
 export function addVenue(doc, name, location, notes) { return { ...doc, venues: [...doc.venues, { id: crypto.randomUUID(), name: nameValue(name, 'Venue'), location: location.trim(), notes: notes.trim() }] }; }
 export function addJob(doc, name, clientId, venueId, nextAction) { return { ...doc, jobs: [...doc.jobs, { id: crypto.randomUUID(), name: nameValue(name, 'Job'), clientId, venueId, stage: 'Inquiry', nextAction: nextAction.trim(), updates: [] }] }; }
-export function updateJob(doc, id, stage, nextAction, note, date) { return { ...doc, jobs: doc.jobs.map(job => job.id !== id ? job : { ...job, stage, nextAction: nextAction.trim(), updates: note.trim() ? [{ id: crypto.randomUUID(), date, body: note.trim() }, ...job.updates] : job.updates }) }; }
+// Every stage or next-action change leaves a dated history entry, with or without a note.
+export function updateJob(doc, id, stage, nextAction, note, date) {
+  return { ...doc, jobs: doc.jobs.map(job => {
+    if (job.id !== id) return job;
+    const action = nextAction.trim();
+    const changes = [job.stage !== stage && `Stage ${job.stage} → ${stage}`, job.nextAction !== action && (action ? `Next action: ${action}` : 'Next action cleared')].filter(Boolean);
+    const body = [...changes, note.trim()].filter(Boolean).join(' · ').slice(0, 500);
+    return { ...job, stage, nextAction: action, updates: body ? [{ id: crypto.randomUUID(), date, body }, ...job.updates] : job.updates };
+  }) };
+}
 export function appendShowAdvance(doc, source, binding, importedAt = new Date().toISOString()) {
   validateDocument(doc);
   const candidate = parseShowAdvance(source.raw);

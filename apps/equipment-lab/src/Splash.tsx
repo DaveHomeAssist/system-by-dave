@@ -1,3 +1,4 @@
+import { EquipmentClassGuide } from './EquipmentClassGuide';
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { CARDS, DISCIPLINES, VIEWER_COUNT, disciplineLabel, matches } from './splash';
@@ -163,6 +164,7 @@ export function Splash() {
         </div>
 
         <div className="splash-results" id="splash-results" role="tabpanel" aria-labelledby={`splash-tab-${discipline}`} tabIndex={0} data-web2-scroll>
+          <EquipmentClassGuide />
           {visible.length ? <ul className="splash-grid">
             {groups.map(group => [
               group.label ? <li key={`head-${group.id}`} className="splash-group"><h3>{group.label}</h3><span className="splash-count">{group.cards.length}</span></li> : null,

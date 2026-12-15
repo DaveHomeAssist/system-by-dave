@@ -6,6 +6,12 @@
 done and pauses further per-family console conversions under the
 [October 9 rollout](av-console-rollout.md).
 
+## Show-site mode
+
+Open **Menu → Show-site mode** to enable low light and larger reading text. The setting travels across participating tools on the same origin. Disabling it restores the selected palette. Before leaving connectivity, use **Check offline files** and wait for the full count. The count covers the service worker’s AV tool manifest. Operator documents remain in their existing browser storage.
+
+If a newer install misses a file the previous generation saved, the old worker stays active. Reconnect to complete the update. Browser storage can still be cleared or evicted.
+
 ## November 21 site home
 
 Dave decided on November 21 that avbydave.com opens on a home page and the
@@ -26,7 +32,17 @@ The Add panel chooser starts with application topics; choosing one replaces
 that list with its panels and a Back action. Back or Escape inside a group returns to the group list with focus on the group just left; Escape from the list closes the chooser. Search spans the library.
 Phone panel shortcuts remain directly available below the workspace. Short
 screens combine the header and workspace controls into one row so Diagram
-tools remain reachable at 320 by 256 and 844 by 390.
+tools remain reachable at 320 by 256 and 844 by 390. That row holds the
+header's Menu button only: Install, Export and the palette are in the Menu on
+a screen under 500px tall and under 1100px wide, because anything more in the
+row lies over Add panel.
+
+A phone held sideways (under 500px tall, 720px to 1099px wide) keeps a view of
+one or two panels side by side and shows a view of three or more one panel at
+a time with the same switcher (decision PHONE-LANDSCAPE-1, option C,
+2026-12-06). The switcher lists the application's panels and any other panel
+in the view, so a mixed view and the blank Workspace can reach every panel
+they hold.
 
 Video diagram tools use the same pattern for Devices, Routes, and Arrange and
 export. The canvas fills the reclaimed toolbar space. React Flow attribution
@@ -118,8 +134,9 @@ Verify native mixed Calculator, Audio, Video and Lighting panels, replace/add,
 shared state, view save/reload, legacy layouts, export and palette/viewport
 containment before release. No new dependencies, hardware control or redesign.
 
-- `https://avbydave.com/av/` opens one console. The Rail lists Search, Workspace, Featured, Departments, Show tools, Reference and Learn, then All apps and Customize. Saved `sbd.rail.v1` pins stay compatible. Selecting a department
+- `https://avbydave.com/av/` opens one console. The Rail lists Search, Workspace, Featured, Departments, Show tools, Reference and Learn, then All apps and Customize. Use the [section controls](av-rail-sections.md) to fold individual groups or Customize to collapse or expand them all. Saved `sbd.rail.v1` pins stay compatible. Selecting a department
   recalls its views in the same workspace and never renders a second console.
+- The default Rail, All apps and panel chooser list Show Control, Audio, Video, Lighting, Power, Network & Cable, Show Ops, Front Office and The Shop in that order. Saved Rail pins take precedence on the Rail. Video retains the console ID `av-video` and pack ID `video`.
 - The panel chooser opens with a Featured row and department tiles that show panel counts. Show tools is the specialist group. Gear 3D models sit in Equipment Lab; Ion 3D and the second SmartFade stay registered for saved layouts and stay off the public list. Since October 29 it works in two steps: pick a
   department or Show tools, then pick a panel from that
   group's list, which replaces the tiles (see the October 29 section below). Search also reaches guide pages.
@@ -215,7 +232,9 @@ standalone routes still live; they redirect in C.
    with "Open full" to the standalone route. Saved layout bytes remain
    unchanged on opening.
 5. Phone (under 720px) shows one panel with the shell's panel switcher; tablet
-   shows two across; desktop the 12×8 grid. No page scrolling at 375, 680,
+   shows two across; desktop the 12×8 grid. A tablet-width screen under 500px
+   tall shows two across for a view of up to two panels and one panel with the
+   switcher for a larger view. No page scrolling at 375, 680,
    1024×690, 1100, 1440 and 3440 widths in both palettes.
 6. After slice C, every retired route answers with a redirect stub, is absent
    from Toolbox, sitemap, offline assets and public counts, and
@@ -317,7 +336,7 @@ Clients of its five).
 - Picking a tile replaces the tiles with **Back**, the group name, every panel
   in that group and the placement preview. Back or Escape returns to the tiles.
 - The chooser may use the height below where it opened, and only the panel
-  list scrolls, so every panel of the longest group (AV Video, ten) stays
+  list scrolls, so every panel of the longest group (Video, ten) stays
   reachable without the chooser or the page scrolling.
 - The engine is shared, so the retained family hosts (`npm run
   test:av-retained-browser`) get the same two steps over their Common,
@@ -369,7 +388,11 @@ Dave asked for three things after using the console on a show plan.
   the map read as a button that did nothing. Back (an arrow), the name, search
   and Close now share one bar. The map is gone; the dashed outline on the
   workspace already shows where the panel lands. Choices sit in two columns,
-  and the chooser rises from where it opened until they fit: all ten AV Video
+  and the chooser rises from where it opened until they fit: all ten Video
   panels show at 1024 by 580.
 
 Panel types, views, layouts and saved documents are unchanged.
+
+## Fictional show templates
+
+The homepage link `/av/?app=show-ops&start=gig` and Menu > Project > Pick your gig type open the Show Ops Project panel. Its five templates produce ordinary Show Ops v1 documents. Browsing and downloading leave the current show in place. Review sample for import uses the file import preview and its concurrent-edit guard. Replace current show loads the sample into working edits, and Save persists it. Starter links resolve from the AV registry and open separately so the operator retains their workspace.

@@ -1,13 +1,13 @@
 # AV Suite consolidation source inventory
 
-Generated from `js/sbd-registry.js` version `v20261206-sideways-phones`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
+Generated from `js/sbd-registry.js` version `v20261215-department-order`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
 
 The feature text and declared keys come from the registry. Export, print, and keyboard columns identify only source-code signals in the route file. “Not found” does not prove absence; “Source signal” does not prove working behavior. Offline means the route is named by the registry manifest, not that every dependency is cached. Each behavior still needs browser and field-parity verification before a legacy route can be retired.
 
 | Tool and feature | Route | Origin | Declared storage and known exceptions | Export | Print | Keyboard | Offline route |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Equipment Lab** — Shared equipment library, native model inspection, practice and source references. | `/equipment-lab/` | https://avbydave.com | None declared | Source signal | Not found | Not found | Named |
-| **AV Video**: Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules. | `/av-video/` → `/av/?app=video` (native pack source) | https://avbydave.com | sbd.avVideo.v1, sbd.avVideo.draft.v1, sbd.avVideo.layout.v1 | Source signal | Not found | Source signal | Named |
+| **Video**: Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules. | `/av-video/` → `/av/?app=video` (native pack source) | https://avbydave.com | sbd.avVideo.v1, sbd.avVideo.draft.v1, sbd.avVideo.layout.v1 | Source signal | Not found | Source signal | Named |
 | **Audio**: Inputs, patch, line checks and speaker zones in one saved Audio plan. | `/av-audio/` → `/av/?app=audio` (native pack source) | https://avbydave.com | sbd.avAudio.v1 | Source signal | Not found | Not found | Named |
 | **Show Control**: Configurable calling, rundown, notes and log panels; CueForge remains the executable show-control product. | `/show-control/` → `/av/?app=show-control` (native pack source) | https://avbydave.com | sbd.showControl.v1, sbd.showControl.draft.v1, sbd.showControl.layout.v1 | Source signal | Not found | Not found | Named |
 | **Show Ops**: Room readiness, crew calls, tasks and show handoff in one saved workspace. | `/show-ops/` → `/av/?app=show-ops` (native pack source) | https://avbydave.com | sbd.showOps.document.v1, sbd.showOps.draft.v1, sbd.showOps.layout.v1 | Source signal | Not found | Not found | Named |
@@ -16,7 +16,7 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **Infrastructure**: Working power, network, cable and issue panels with compatible imports and explicit Save. | `/infrastructure/` → `/av/?app=infrastructure` (native pack source) | https://avbydave.com | sbd.infrastructure.v1, sbd.infrastructure.draft.v1, sbd.infrastructure.layout.v1 | Source signal | Not found | Not found | Named |
 | **Lighting**: Working fixture, patch, focus and import panels; PlotForge remains the full lighting-plot product. | `/av-lighting/` → `/av/?app=lighting` (native pack source) | https://avbydave.com | sbd.avLighting.v1, sbd.avLighting.draft.v1, sbd.avLighting.layout.v1 | Source signal | Not found | Not found | Named |
 | **Teleprompter** — Script reader with formatting, saved scripts, cues, remote mode, rundown, and a compact read view. | `/teleprompter.html` | https://avbydave.com | teleprompter.v1, teleprompter.script.v1, teleprompter.preferences.v1, teleprompter.savedScripts.v1, teleprompter.savedFormats.v1, teleprompter.pacePresets.v1, teleprompter.bookmarks.v1, teleprompter.customColors.v1 | Source signal | Not found | Source signal | Named |
-| **Show Timer** — Countdown, count up, clock mode, stage view, warning states, and keyboard control. | `/show-timer.html` | https://avbydave.com | showTimer.preferences.v1 | Source signal | Not found | Source signal | Named |
+| **Show Timer** — Countdown, count up, clock mode, stage view, warning states, and keyboard control. | `/show-timer.html` | https://avbydave.com | showTimer.preferences.v1 | Source signal | Source signal | Source signal | Named |
 | **Cue Sheet** — Browser based rundown control with preview, lightweight layered playback, monitor output, capture inputs, print, JSON, and CSV. | `/cue-sheet.html` | https://avbydave.com | cueSheet.v1 | Source signal | Source signal | Source signal | Named |
 | **Playback Check** — retired 2026-10-13; redirect stub into the video panels | `/playback-check.html` → `/av/?app=video` | https://avbydave.com | playback-check.v1 (import once from the console) | — | — | — | not cached |
 | **PixelForge** — Raster, vector, text, and image-editing workspace for show graphics, signage fixes, simple overlays, and PNG export. | `/pixelforge/` | https://avbydave.com | PixelForge.prefs.v1, pf:palettes:v1 | Source signal | Not found | Not found | Named |
@@ -44,7 +44,7 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **Video Patch** — retired 2026-10-13; redirect stub into the video panels | `/video-patch.html` → `/av/?app=video` | https://avbydave.com | sbd.videoPatch.v1 (import once from the console) | — | — | — | not cached |
 | **Display Plan** — retired 2026-10-13; redirect stub into the video panels | `/display-plan.html` → `/av/?app=video` | https://avbydave.com | display-plan.v1 (import once from the console) | — | — | — | not cached |
 | **Projection Plan** — retired 2026-10-13; redirect stub into the video panels | `/projection-plan.html` → `/av/?app=video` | https://avbydave.com | sbd.projectionPlan.v1 (import once from the console) | — | — | — | not cached |
-| **Throwline** — Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff. | `/ProjectorThrow/` | https://avbydave.com | throwline:lenses:v2, throwline:jobs:v2, throwline:shift-profiles:v1, throwline:inventory:v1, throwline:show:v1, throwline:stage-scene:v1, throwline:stage-scene:v2, throwline:stage-onboarding:v1, throwline:stage-units:v1, throwline:theme:v1 | Source signal | Source signal | Source signal | Named |
+| **Throwline** — Offline projector throw, fit, field commissioning, spatial room planning, calculated multi-projector layouts, dimensioned views, and show handoff. | `/ProjectorThrow/` | https://avbydave.com | throwline:lenses:v2, throwline:jobs:v2, throwline:shift-profiles:v1, throwline:inventory:v1, throwline:show:v1, throwline:stage-scene:v1, throwline:stage-scene:v2, throwline:stage-onboarding:v1, throwline:stage-units:v1, av.units.v1, throwline:theme:v1 | Source signal | Source signal | Source signal | Named |
 | **Lighting Patch** — retired 2026-10-13; redirect stub into the lighting panels | `/lighting-patch.html` → `/av/?app=lighting` | https://avbydave.com | lighting-patch.v1 (import once from the console) | — | — | — | not cached |
 | **Cable Plan** — retired 2026-10-13; redirect stub into the infrastructure panels | `/cable-plan.html` → `/av/?app=infrastructure` | https://avbydave.com | cable-plan.v1 (import once from the console) | — | — | — | not cached |
 | **RF Coordination** — retired 2026-10-13; redirect stub into the audio panels | `/rf-coordination.html` → `/av/?app=audio` | https://avbydave.com | rf-coordination.v1 (import once from the console) | — | — | — | not cached |
@@ -60,7 +60,7 @@ The feature text and declared keys come from the registry. Export, print, and ke
 | **LED Wall Calculator** — Cabinet-aware wall geometry, native raster, content fit, processor port, viewing, and power planning. | `/led-wall-calculator.html` | https://avbydave.com | avCalculator.ledProfiles.v1; working state in avCalculator.v1 (declared under av-calculator) | Source signal | Not found | Not found | Named |
 | **OnTrack** — DJ set intelligence — rekordbox library import, planned vs played sets, tags, and per-track debrief notes. | `/ontrack.html` | https://avbydave.com | ontrack_v1 | Source signal | Source signal | Source signal | Named |
 
-**Count:** 53 registry tools (19 live, 34 retired redirect stubs); 84 declared local-storage keys.
+**Count:** 53 registry tools (19 live, 34 retired redirect stubs); 85 declared local-storage keys.
 
 ## Unresolved mapping and proof
 

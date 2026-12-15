@@ -29,11 +29,11 @@ const PUBLIC_NAV_SCRIPT = '<script src="../js/sbd-public-nav.js" defer></script>
 const SKIP_LINK = '<a class="sbd-skip-link" href="#app">Skip to NoteForge workspace</a>';
 const CANONICAL_SHELL_STYLE = `<style data-noteforge-sbd-shell>
   .sbd-site-return { box-sizing: border-box; height: 44px; }
-  .sbd-site-return ~ .app { height: calc(100vh - 44px); }
+  .sbd-site-return ~ .app { height: calc(100vh - 44px); height: calc(100dvh - 44px); }
   @media (max-width: 760px) {
     .sbd-site-return ~ .mobile-bar { top: 44px; }
     .sbd-site-return ~ .sidebar-backdrop { top: 44px; }
-    .sbd-site-return ~ .app { height: calc(100vh - 92px); }
+    .sbd-site-return ~ .app { height: calc(100vh - 92px); height: calc(100dvh - 92px); }
     .sbd-site-return ~ .app .sidebar { top: 44px; }
   }
 </style>`;

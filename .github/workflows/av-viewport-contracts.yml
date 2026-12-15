@@ -9,9 +9,11 @@ on:
       - 'apps/av-*/**'
       - 'av-video/**'
       - 'av-workbook/**'
+      - 'av-home/**'
       - 'ProjectorThrow/**'
       - 'design/**'
       - 'scripts/probe_av_*.js'
+      - 'scripts/probe_av_home_entry.mjs'
       - 'scripts/probe_calculator_viewport.cjs'
       - 'package*.json'
       - '.github/workflows/av-viewport-contracts.yml'
@@ -50,3 +52,4 @@ jobs:
           node scripts/probe_av_themes.js --base="$VIEWPORT_BASE" --width=390
           node scripts/probe_av_themes.js --base="$VIEWPORT_BASE" --width=1280
           node scripts/probe_calculator_viewport.cjs
+          node scripts/probe_av_home_entry.mjs

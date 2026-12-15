@@ -52,13 +52,19 @@ const PILOT_ARRAY_SHA256 = {
   compatibility: '97e740b4c48ea9913119256a7ea5268f2754ddf98c485daee540aaca604b4085',
   opticalProfiles: 'c8cbab5b81422d0a06a05db2d1af197e2e627fc4455e1ce7861e7a4eef602f83',
 };
+const PILOT_COUNTS = { projectors: 4, lenses: 13, compatibility: 13, opticalProfiles: 12 };
+const EXPANSION_SHA256 = {
+  lenses: 'a2841e3e6165e2a15dcdf5b98d41d2e175c004ef4cea6a256d57025b795c53d2',
+  compatibility: '152d4d9f8bc5ccc42372227c894fcab2d7538ffca35eb583b01ce9d19f15778b',
+  opticalProfiles: '09545e25155825c377bc784d6ddeee593caa8833be7ed34ee16488949a9a5488',
+};
 const MAKER_DOMAINS = {
   'MFR-001': ['panasonic.com'],
   'MFR-002': ['epson.com'],
   'MFR-003': ['sony.net', 'sony.com'],
   'MFR-004': ['barco.com'],
 };
-const CALCULATION_READY_PROFILE_IDS = ['OPT-001', 'OPT-002', 'OPT-003', 'OPT-004', 'OPT-005', 'OPT-006', 'OPT-009', 'OPT-010', 'OPT-011', 'OPT-012'];
+const CALCULATION_READY_PROFILE_IDS = ['OPT-001', 'OPT-002', 'OPT-003', 'OPT-004', 'OPT-005', 'OPT-006', 'OPT-009', 'OPT-010', 'OPT-011', 'OPT-012', 'OPT-013', 'OPT-014'];
 const CALCULATION_BLOCKED_PROFILE_IDS = ['OPT-007', 'OPT-008'];
 const APPENDIX_OVERLAP_PROJECTOR_IDS = ['PRJ-001', 'PRJ-002', 'PRJ-003', 'PRJ-004'];
 const APPENDIX_NEW_PROJECTOR_IDS = [
@@ -273,9 +279,9 @@ if (catalog) {
   const expectedCounts = {
     manufacturers: 5,
     projectors: 4,
-    lenses: 13,
-    compatibility: 13,
-    opticalProfiles: 12,
+    lenses: 15,
+    compatibility: 15,
+    opticalProfiles: 14,
     sources: 18,
     researchExceptions: 9,
   };
@@ -334,8 +340,13 @@ if (catalog) {
 
   Object.entries(PILOT_ARRAY_SHA256).forEach(([name, expectedSha256]) => {
     const rows = Array.isArray(catalog[name]) ? catalog[name] : [];
-    if (hashJson(rows) !== expectedSha256) fail(`Throwline pilot catalog ${name} changed from the frozen pilot array.`);
+    if (hashJson(rows.slice(0, PILOT_COUNTS[name])) !== expectedSha256) fail(`Throwline pilot catalog ${name} changed from the frozen pilot array.`);
   });
+
+  for (const [name, digest] of Object.entries(EXPANSION_SHA256)) {
+    const added = collectionRows[name].slice(PILOT_COUNTS[name]);
+    if (hashJson(added) !== digest) fail(`Throwline reviewed catalog expansion differs in ${name}.`);
+  }
 
   // confidence was a required field whose value nothing checked, so a typo shipped silently.
   Object.entries(CONFIDENCE_ROW_ID).forEach(([name, idField]) => {
@@ -612,7 +623,7 @@ requireMatch(stage, /SceneState\.assessInstallation\(/, 'Stage 3D headline must 
 requireMatch(stage, /bounded\(['"]tolPct['"]/, 'Stage 3D must accept the transferred planning tolerance.');
 requireMatch(stage, /SceneState\.resolveProfileRatio\(profile,\s*rasterAspect\)/, 'Stage 3D must resolve verified catalog ratios by picture shape.');
 requireMatch(stage, /id=["']roomC["']/, 'Stage 3D must expose the keep-clear margin control.');
-requireMatch(stage, /type:\s*['"]set-body['"]/, 'Stage 3D must edit projector bodies through the scene contract.');
+requireMatch(stage, /bindSceneLengths\(bodyLengths,\s*['"]set-body['"]\)/, 'Stage 3D must edit projector bodies through the scene contract.');
 requireMatch(stage, /buildProjector\(bodyDims\(/, 'Stage 3D must draw projector bodies at their scene dimensions.');
 requireMatch(main, /put\(["']bw["']/, 'The planner must transfer maker body dimensions to Stage 3D.');
 requireMatch(stage, /function\s+catalogShiftFor\s*\(/, 'Stage 3D must read maker shift limits from the catalog pair.');
@@ -685,10 +696,10 @@ requireMatch(sceneState, /const FIELD_VERIFICATION = Object\.freeze\(\{[\s\S]*?r
   if (!sceneState.includes(token)) fail(`Throwline scene-state contract is missing ${token}.`);
 });
 requireMatch(stage, /const UNITS_STORAGE_KEY = ['"]throwline:stage-units:v1['"]/, 'Stage 3D measurement units must use the registered versioned storage key.');
-requireMatch(stage, /id=["']unitToggle["']/, 'Stage 3D must expose the metres / feet-and-inches toggle.');
+requireMatch(stage, /<select[^>]+id=["']unitToggle["'][^>]*>[\s\S]*?value="ftin"[\s\S]*?value="ft"[\s\S]*?value="m"/, 'Stage 3D must expose the three shared measurement units.');
 requireMatch(stage, /id=["']fMeasure["']/, 'Stage 3D must say which units it shows and which units the link carried.');
 requireMatch(stage, /SceneState\.lengthToFeet\(params\.get\(key\),\s*linkUnit\)/, 'Stage 3D must read link lengths through the shared unit marker.');
-requireMatch(stage, /SceneState\.lengthToFeet\(els\(['"]measuredDistance['"]\)\.value,\s*typedUnit\)/, 'Stage 3D field measurements must convert from the display unit before stamping.');
+requireMatch(stage, /commissioningLengths\.map\(\(\{input,key\}\)=>\[key,fieldFeet\(input,displayUnit\)\]/, 'Stage 3D must convert every field measurement to canonical feet before stamping.');
 requireMatch(main, /put\(["']u["'],\s*["']ft["']\)/, 'The planner must mark its Stage 3D link lengths as feet.');
 requireMatch(main, /function\s+noteDrivingEdit\s*\(/, 'The planner must drop the on-site stamp on driving edits like Stage 3D.');
 requireMatch(main, /ThrowlineSceneState\?\.FIELD_VERIFICATION\?\.reason/, 'The planner must reuse the shared on-site verification reason.');

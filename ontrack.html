@@ -9,14 +9,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>OnTrack | AV by Dave</title>
 <meta name="robots" content="index,follow">
-<meta name="description" content="A DJ set intelligence tool — import your rekordbox library, plan sets, log played history, and debrief every gig with per-track notes. All data stays local.">
+<meta name="description" content="A DJ set intelligence tool. Import your rekordbox library, plan sets, log played history, and debrief every gig with per-track notes. All data stays local.">
 <link rel="canonical" href="https://avbydave.com/ontrack.html">
 <meta name="theme-color" content="#EEE8DF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1016" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AV by Dave">
 <meta property="og:title" content="OnTrack">
-<meta property="og:description" content="A DJ set intelligence tool — import your rekordbox library, plan sets, log played history, and debrief every gig with per-track notes. All data stays local.">
+<meta property="og:description" content="A DJ set intelligence tool. Import your rekordbox library, plan sets, log played history, and debrief every gig with per-track notes. All data stays local.">
 <meta property="og:url" content="https://avbydave.com/ontrack.html">
 <meta property="og:image" content="https://avbydave.com/img/ontrack-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Black vinyl on a DJ turntable in teal and amber studio light.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OnTrack">
-<meta name="twitter:description" content="A DJ set intelligence tool — import your rekordbox library, plan sets, log played history, and debrief every gig with per-track notes. All data stays local.">
+<meta name="twitter:description" content="A DJ set intelligence tool. Import your rekordbox library, plan sets, log played history, and debrief every gig with per-track notes. All data stays local.">
 <meta name="twitter:image" content="https://avbydave.com/img/ontrack-share.jpg">
 <meta name="twitter:image:alt" content="Black vinyl on a DJ turntable in teal and amber studio light.">
 <link rel="manifest" href="manifest.json">
@@ -452,7 +452,7 @@
           </details>
           <details class="dcard" name="data-card">
             <summary>Backup</summary>
-            <p>Everything — library, sets, tags, notes — exports as one JSON file. Import restores or merges it.</p>
+            <p>Everything (library, sets, tags, notes) exports as one JSON file. Import restores or merges it.</p>
             <div class="row">
               <button class="btn pri" id="btnExport">Export JSON</button>
               <button class="btn" id="btnImportJson">Import JSON</button>
@@ -460,7 +460,7 @@
           </details>
           <details class="dcard" name="data-card">
             <summary>Storage</summary>
-            <p id="storageNote">This browser saves your data locally on this machine as you work. Export a JSON backup anyway — it's your data, keep a copy.</p>
+            <p id="storageNote">This browser saves your data locally on this machine as you work. Export a JSON backup anyway; it's your data, keep a copy.</p>
           </details>
           <details class="dcard" name="data-card">
             <summary>Reset</summary>
@@ -537,7 +537,7 @@ function markStorage(){
   else{
     el.innerHTML='<span class="savedot warn"></span>NO SAVE';
     document.getElementById("storageNote").textContent=
-      "This browser is blocking local save — your work lives in this tab only. Export a JSON backup before closing.";
+      "This browser is blocking local save, so your work lives in this tab only. Export a JSON backup before closing.";
   }
 }
 
@@ -578,7 +578,7 @@ function parseXML(text){
   const doc=new DOMParser().parseFromString(text,"text/xml");
   if(doc.querySelector("parsererror"))throw new Error("Not valid XML");
   const trackEls=[...doc.querySelectorAll("COLLECTION TRACK")];
-  if(trackEls.length===0)throw new Error("No COLLECTION tracks found — is this a rekordbox collection XML?");
+  if(trackEls.length===0)throw new Error("No COLLECTION tracks found. Is this a rekordbox collection XML?");
   const byRbId={};
   let added=0;
   trackEls.forEach(el=>{
@@ -955,7 +955,7 @@ function selectSet(id){
         let badge="";
         if(st.kind==="played"&&linked)badge=planKeys.has(tid)?'<span class="badge plan">PLAN</span>':'<span class="badge add">ADDED</span>';
         return `<tr><td class="i">${String(i+1).padStart(2,"0")}</td>
-          <td>${esc(t.artist)} — ${esc(t.title)}</td>
+          <td>${esc(t.artist)} – ${esc(t.title)}</td>
           <td class="b">${esc(t.bpm)||""}</td><td class="b">${esc(t.key)||""}</td>
           <td style="text-align:right">${badge}</td></tr>`;
       }).join("")}
@@ -964,7 +964,7 @@ function selectSet(id){
       const playedSet=new Set(st.trackIds);
       const skipped=linked.trackIds.filter(t=>!playedSet.has(t));
       return skipped.length?`<div class="skipbox"><div class="lbl">Planned, not played (${skipped.length})</div>
-        ${skipped.map(tid=>{const t=S.tracks[tid];return t?`<div class="sk">${esc(t.artist)} — ${esc(t.title)}</div>`:"";}).join("")}</div>`:"";
+        ${skipped.map(tid=>{const t=S.tracks[tid];return t?`<div class="sk">${esc(t.artist)} – ${esc(t.title)}</div>`:"";}).join("")}</div>`:"";
     })():""}
   `;
   const link=document.getElementById("linkSel");
@@ -1008,7 +1008,7 @@ function renderDebrief(){
     const t=S.tracks[tid];
     return `<button type="button" class="dbrow ${i===dbIdx?"cur":""}" data-i="${i}" aria-label="Debrief ${esc(t?t.title:"track")}">
       <span class="st ${trackHasSetNote(tid,st.id)?"done":""}">${trackHasSetNote(tid,st.id)?"●":String(i+1).padStart(2,"0")}</span>
-      <span class="tn">${esc(t?t.artist+" — "+t.title:"?")}</span></button>`;}).join("")}
+      <span class="tn">${esc(t?t.artist+" – "+t.title:"?")}</span></button>`;}).join("")}
     <button type="button" class="dbrow ${dbIdx>=total?"cur":""}" data-i="${total}">
       <span class="st">${setNotesCount(st.id)&&S.notes.some(n=>n.setId===st.id&&!n.trackId)?"●":"±"}</span>
       <span class="tn">Set note</span></button></div>`;

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ADVANCE_SCHEMA, emptyDocument, parseDocument, parseShowAdvance, alreadyImportedAdvance, appendShowAdvance, validateDocument, addClient, addVenue, addJob, updateJob } from './model.mjs';
 const advance = () => ({ schema: ADVANCE_SCHEMA, meta: { showName: 'Synthetic show', client: 'Client A', venue: 'Venue B', showDate: '2026-10-08', advanceLead: 'Producer' }, items: [{ id: 'ask-1', section: 'power', ask: 'Confirm shore power', owner: 'Venue', due: 'Tomorrow', priority: 'high', status: 'requested', details: 'Synthetic fixture', notes: 'No real contact data' }] });
-test('client and venue lead to a durable job with update history', () => { let doc = addClient(emptyDocument(), 'Acme', 'Alex', ''); doc = addVenue(doc, 'Hall', 'NY', ''); doc = addJob(doc, 'Annual show', doc.clients[0].id, doc.venues[0].id, 'Confirm date'); doc = updateJob(doc, doc.jobs[0].id, 'Advance', 'Walk room', 'Date confirmed', '2026-10-07T12:00:00Z'); assert.deepEqual(parseDocument(JSON.stringify(doc)), doc); assert.equal(doc.jobs[0].updates[0].body, 'Date confirmed'); });
+test('client and venue lead to a durable job with update history', () => { let doc = addClient(emptyDocument(), 'Acme', 'Alex', ''); doc = addVenue(doc, 'Hall', 'NY', ''); doc = addJob(doc, 'Annual show', doc.clients[0].id, doc.venues[0].id, 'Confirm date'); doc = updateJob(doc, doc.jobs[0].id, 'Advance', 'Walk room', 'Date confirmed', '2026-10-07T12:00:00Z'); assert.deepEqual(parseDocument(JSON.stringify(doc)), doc); assert.equal(doc.jobs[0].updates[0].body, 'Stage Inquiry → Advance · Next action: Walk room · Date confirmed'); });
 test('invalid import cannot replace data or break references', () => { const doc = emptyDocument(); assert.throws(() => parseDocument('{bad')); assert.throws(() => validateDocument({ ...doc, version: 2 })); assert.throws(() => validateDocument({ ...doc, jobs: [{ id: 'one', name: 'Show', clientId: 'missing', venueId: 'missing', stage: 'Inquiry', nextAction: '', updates: [] }] })); assert.deepEqual(doc, emptyDocument()); });
 
 test('blank names and record limit reject without mutating the original', () => { const original = emptyDocument(); assert.throws(() => addClient(original, '   ', '', ''), /required/); assert.throws(() => addVenue(original, '  ', '', ''), /required/); assert.deepEqual(original, emptyDocument()); const full = { ...original, clients: Array.from({ length: 500 }, (_, i) => ({ id: `client-${i}`, name: `Client ${i}`, contact: '', notes: '' })) }; const extra = addClient(full, 'Extra', '', ''); assert.throws(() => validateDocument(extra), /excessive/); assert.equal(full.clients.length, 500); assert.equal(full.clients.some(row => row.name === 'Extra'), false); });
@@ -76,4 +76,15 @@ test('blank source identities need deliberate names and invalid provenance backu
   const imported = appendShowAdvance(emptyDocument(), source, { clientId: '', clientName: 'Chosen client', venueId: '', venueName: 'Chosen venue', jobName: 'Show' });
   imported.jobs[0].sourceAdvance.raw = '{bad';
   assert.throws(() => parseDocument(JSON.stringify(imported)), /could not be read/);
+});
+
+test('stage and next-action changes write a dated history entry even with an empty note', () => {
+  let doc = addClient(emptyDocument(), 'Client A', '', ''); doc = addVenue(doc, 'Room B', '', ''); doc = addJob(doc, 'General session', doc.clients[0].id, doc.venues[0].id, '');
+  const id = doc.jobs[0].id;
+  doc = updateJob(doc, id, 'Confirmed', '', '', '2026-12-14T12:00:00Z');
+  doc = updateJob(doc, id, 'Show', 'Hold recording', '', '2026-12-15T12:00:00Z');
+  const job = validateDocument(doc).jobs[0];
+  assert.deepEqual(job.updates.map(update => [update.date, update.body]), [['2026-12-15T12:00:00Z', 'Stage Confirmed → Show · Next action: Hold recording'], ['2026-12-14T12:00:00Z', 'Stage Inquiry → Confirmed']]);
+  assert.equal(updateJob(doc, id, 'Show', 'Hold recording', '  ', '2026-12-15T13:00:00Z').jobs[0].updates.length, 2);
+  assert.equal(updateJob(doc, id, 'Show', 'Hold recording', 'Client called', '2026-12-15T13:00:00Z').jobs[0].updates[0].body, 'Client called');
 });

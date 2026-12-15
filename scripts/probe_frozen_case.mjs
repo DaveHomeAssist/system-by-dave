@@ -1,6 +1,6 @@
 // Frozen case: the Frozen rig built into the AV by Dave console through its own controls, the way an operator
 // would. Every step is journalled, photographed, filmed and monitored.
-//   Stage 1  the four projection lanes in AV Video, and each projector looked up in Equipment Lab
+//   Stage 1  the four projection lanes in Video, and each projector looked up in Equipment Lab
 //   Stage 2  each lane's lens and throw in Throwline, against its plotted coverage
 // Brief, record format and findings: docs/frozen-case.md.
 //
@@ -214,8 +214,8 @@ async function stageOne() {
     return { savedKeys: Object.keys(await storage()) };
   }, { writes: ['sbd.avSuite.intro.v1'], detail: 'A first visit shows it; an operator clears it to get the room back.' });
 
-  await step('open-video', 'Choose AV Video on the Rail', async () => {
-    await rail('AV Video').click(); await page.locator('.suite-app[data-active-app="video"]').waitFor(); await pause(500);
+  await step('open-video', 'Choose Video on the Rail', async () => {
+    await rail('Video').click(); await page.locator('.suite-app[data-active-app="video"]').waitFor(); await pause(500);
     ensure(new URL(page.url()).pathname === '/av/', 'the address should stay on /av/');
     ensure(await savedRaw() === null, 'opening Video must not save a plan');
     return { heading: await page.locator('.suite-header h1').textContent(), views: await viewNames(page) };
@@ -524,7 +524,7 @@ async function stageTwo() {
   }, { writes: ['throwline:stage-onboarding:v1'], detail: 'The typed ratio must arrive as a manual estimate, never as verified.' });
 }
 
-const STAGES = [{ n: 1, title: 'Projection lanes in AV Video', run: stageOne }, { n: 2, title: 'Lens and throw in Throwline', run: stageTwo }].filter(entry => !ONLY || entry.n === ONLY);
+const STAGES = [{ n: 1, title: 'Projection lanes in Video', run: stageOne }, { n: 2, title: 'Lens and throw in Throwline', run: stageTwo }].filter(entry => !ONLY || entry.n === ONLY);
 assert.ok(STAGES.length, `no stage ${ONLY}`);
 try {
   for (const entry of STAGES) { stage = entry.n; emit({ event: 'stage_started', stage: entry.n, title: entry.title }); await entry.run(); }

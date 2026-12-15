@@ -12,7 +12,7 @@ the only place its behavior changes. This repository publishes it at
 | --- | --- |
 | `apps/rehearsal-capture/upstream/rehearsal-review.html` | The viewer build, byte for byte as committed upstream. Not published. |
 | `apps/rehearsal-capture/release.json` | Source repository, commit, path, sha256 and build time of that copy. |
-| `apps/rehearsal-capture/avbydave.css` | AV by Dave skin: maps the viewer's `--frozen-*` palette to `css/avd/tokens.css`. |
+| `apps/rehearsal-capture/avbydave.css` | AV by Dave skin: maps the public viewer's `--rc-*` palette to `css/avd/tokens.css`. |
 | `scripts/build_rehearsal_capture.mjs` | Writes `rehearsal-capture/index.html`. `--check` fails on drift; `--sync <checkout>` repins. |
 | `rehearsal-capture/index.html` | Generated page. Never hand-edit it. |
 | `run-review/index.html` | Generated forward from the page's first address. Keeps the query and hash. Never hand-edit it. |
@@ -54,19 +54,27 @@ changes. Commit the refreshed `apps/rehearsal-capture/` and `rehearsal-capture/i
   Nothing publishes a production's capture to avbydave.com. The Frozen
   evidence stays in the WST Worker's R2 bucket behind `wst.housevideo.app/run-review/`.
 - **Per-production names come from the files.** Show, session and cue names are read from
-  the archive and snapshot. No Frozen wording shows on the page; only CSS comments and internal names keep it.
+  the archive and snapshot. The public shell uses neutral CSS tokens, menu IDs and a viewer-scoped theme API. The staged-site check allows the previous preference names only in their compatibility readers.
 - **Theme.** The page shares `av-theme-mode.v1` with the console and announces changes
   as `rehearsal-capture:themechange`. White and Black read as light and dark. On read,
   `rehearsal-capture.theme.v1`, `rehearsal-capture.monitor-theme.v1` and
   `rehearsal-capture.ui.v1` are filled from the earlier `wst.frozen.*` and `projctl.*`
-  keys when the new key is empty.
+  keys when the new key is empty. The photo layout and older review theme follow the same copy-on-read policy. Older values remain available if writing a new preference fails. Session notes keep their existing per-session keys and export format.
+- **Saved-data regression.** Run `node --test scripts/rehearsal_saved_data.test.mjs` with Playwright Chromium installed. Two synthetic archives share a cue ID and carry different saved notes and marks. The test reopens both, exports JSON and exercises a refused storage write.
 
 ## Boundaries
 
 - `wst.housevideo.app/run-review/` is built by `wst/hosting/scripts/integrate-review.mjs`
   and is untouched by this release.
-- The route is noindex,follow with its canonical on avbydave.com, so it is outside the
-  sitemap and the public tool count. Listing it publicly is a separate decision.
+- The route is indexable with its canonical on avbydave.com and a 1200x630 Open Graph
+  image (`img/rehearsal-capture-og.png`, a capture of the page with the synthetic sample
+  archive open). It is listed in the avbydave.com sitemap but is not a registry tool, so the
+  public tool count is unchanged.
 - The console lists it as the `rehearsal-capture` own-app handoff in `js/sbd-registry.js`
   (`EXTERNALS`, `MENU.showTools`), not as a registry tool, so tool counts and the offline
   suite are unchanged.
+
+
+## Local notes runs
+
+**Notes run without MIDI** opens from the welcome screen or the Notes tab. Each timestamped observation can hold text, a review mark and an original JPEG, PNG or WebP photo. Runs are stored in a separate IndexedDB database on this origin. Exported notes-run JSON includes the images and can be reopened on another device. If a write fails or another tab saves a newer revision, export the current in-memory copy. Captured cue archives retain their existing reader, identities and review storage.

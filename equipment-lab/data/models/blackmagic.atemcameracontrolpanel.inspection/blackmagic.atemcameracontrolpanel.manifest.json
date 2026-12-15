@@ -18,8 +18,8 @@
     },
     "definition": {
       "name": "blackmagic.atemcameracontrolpanel.definition.json",
-      "bytes": 496442,
-      "sha256": "9fea7a33407f2e2c6e26d34f4abcd15f67fb735f8e394cc3238466b3953100c1"
+      "bytes": 496394,
+      "sha256": "abb3fcd9cf4f1d7770c0b6491918987a906e0e516e48ad1ff0416c61e38bbecd"
     }
   },
   "sourceHashes": {
@@ -63,5 +63,5 @@
     "includeCustomExtensions": false,
     "compression": "none"
   },
-  "qualification": "Not qualified. Approximate inspection geometry from the pinned FMP source; no physical comparison."
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned source; no physical comparison."
 }

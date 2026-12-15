@@ -1,0 +1,23 @@
+.equipment-class-guide {
+  grid-column: 1 / -1;
+  align-self: start;
+  box-sizing: border-box;
+  margin: 0 0 .5rem;
+  border: 1px solid var(--av-line, currentColor);
+  border-radius: .5rem;
+  color: inherit;
+  background: var(--av-surface, transparent);
+}
+.equipment-class-guide > summary {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .65rem .8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.equipment-class-guide > div { padding: 0 .8rem .8rem; }
+.equipment-class-guide label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.equipment-class-guide select { color: inherit; background: var(--av-surface, Canvas); min-height: 44px; max-width: 100%; font: inherit; }
+.equipment-class-guide nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.equipment-class-guide nav a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-decoration: underline; }
+.equipment-class-guide :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }

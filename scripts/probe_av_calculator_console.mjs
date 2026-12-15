@@ -39,7 +39,7 @@ try {
   await mkdir(output, { recursive: true }); browser = await chromium.launch({ headless: true, ...launch, args: ['--no-sandbox'] });
   const primary = await fresh(); page = primary.page;
   assert.equal(await page.locator('html').getAttribute('data-av-theme'), 'dark');
-  assert.equal(await page.locator('[data-key]').count(), 26); assert.equal(await read(page, viewsKey), null);
+  assert.equal(await page.locator('[data-key]').count(), 32); assert.equal(await read(page, viewsKey), null);
   await fill(page, '#delayDistance', '100'); assert.match(await page.locator('#delayMs').textContent(), /88\.8/);
   await fill(page, '#screenWidth', '20'); assert.match(await page.locator('#idealThrow').textContent(), /30/);
   await fill(page, '#bitrate', '100'); assert.match(await page.locator('#baseStorage').textContent(), /270/);
@@ -54,14 +54,14 @@ try {
 
   await activate(page, 'audioCard'); await button(page, 'Audio Delay options').click(); await page.getByRole('menuitem', { name: 'Close panel', exact: true }).click(); assert.equal(await page.locator('.console-panel[data-panel=audioCard]').count(), 0); await activate(page, 'audioCard'); assert.equal(await page.locator('#delayDistance').inputValue(), '100');
   await button(page, 'Maximize Audio Delay').click(); assert.equal(await page.locator('.console-panel').count(), 1); await button(page, 'Restore Audio Delay').click();
-  await button(page, 'View options').click(); await page.getByRole('menuitem', { name: 'Store as new view', exact: true }).click(); await button(page, 'Save views *').click(); await page.waitForFunction(key => localStorage.getItem(key) !== null, viewsKey); const storedViews = await read(page, viewsKey); assert.equal(await read(page, key), before); await page.reload(); assert.equal(await read(page, viewsKey), storedViews); assert.equal(await page.locator('[data-key]').count(), 26);
+  await button(page, 'View options').click(); await page.getByRole('menuitem', { name: 'Store as new view', exact: true }).click(); await button(page, 'Save views *').click(); await page.waitForFunction(key => localStorage.getItem(key) !== null, viewsKey); const storedViews = await read(page, viewsKey); assert.equal(await read(page, key), before); await page.reload(); assert.equal(await read(page, viewsKey), storedViews); assert.equal(await page.locator('[data-key]').count(), 32);
   await page.evaluate(() => { location.hash = 'powerCard'; }); await page.locator('.console-panel[data-panel=powerCard]').waitFor(); await page.evaluate(() => { location.hash = 'audioCard'; }); await page.locator('.console-panel[data-panel=audioCard]').waitFor();
   await page.goBack(); await page.locator('.console-panel[data-panel=powerCard]').waitFor();
   pass('close/reopen, maximize, stored layouts, deep links/history and single original control instances');
 
   await fieldSets(page); await page.locator('#fieldSetName').fill('Synthetic A'); await page.locator('#fieldSetSave').click(); const sets = JSON.parse(await read(page, 'avCalculator.fieldSets.v1')); assert.equal(sets.sets.length, 1);
   const exportedEvent = page.waitForEvent('download'); await page.locator('#fieldSetExport').click(); const exported = JSON.parse(await readFile(await (await exportedEvent).path(), 'utf8')); assert.equal(exported.values.delayDistance, 100);
-  for (const bad of ['{broken', { ...exported, schema: 'future' }, { ...exported, values: { ...exported.values, delayDistance: 100.05 } }]) { await page.locator('#fieldSetImport').setInputFiles(jsonFile(bad)); await page.getByText(/Import failed:/).waitFor(); assert.equal(await read(page, key), before); }
+  for (const bad of ['{broken', { ...exported, schema: 'future' }, { ...exported, schema: 'system-by-dave.av-calculator-field-set.v1', values: { ...exported.values, delayUnit:'ft', delayDistance:100.05 } }]) { await page.locator('#fieldSetImport').setInputFiles(jsonFile(bad)); await page.getByText(/Import failed:/).waitFor(); assert.equal(await read(page, key), before); }
   await page.locator('#fieldSetImport').setInputFiles(jsonFile({ ...exported, name: 'Synthetic B', values: { ...exported.values, delayDistance: 120 } })); await page.getByText(/Ready to add/).waitFor(); assert.match(await page.locator('#fieldSetPreviewValues').textContent(), /120/); await page.locator('#fieldSetApply').click(); await page.locator('#fieldSetSelect').selectOption({ label: 'Synthetic B' }); await page.locator('#fieldSetRecall').click(); assert.equal(await page.locator('#delayDistance').inputValue(), '120');
   await page.evaluate(() => { const data = JSON.parse(localStorage.getItem('avCalculator.v1')); data.ledProductName = 'Retain LED'; localStorage.setItem('avCalculator.v1', JSON.stringify(data)); }); await fill(page, '#delayDistance', '130'); assert.equal(JSON.parse(await read(page, key)).ledProductName, 'Retain LED');
   pass('field-set save/export/review/recall, rejected imports and newer LED-field preservation');

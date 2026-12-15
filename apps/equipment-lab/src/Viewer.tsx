@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { Joint, ModelPackage } from './model';
+import { STAGE, setupStage, contactShadow } from './stage';
 const hash = async (bytes: ArrayBuffer) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), value => value.toString(16).padStart(2, '0')).join('');
 function dispose(root: THREE.Object3D) {
   const geometries = new Set<THREE.BufferGeometry>(), materials = new Set<THREE.Material>(), textures = new Set<THREE.Texture>();
@@ -28,14 +29,17 @@ export default function Viewer({ pack, base, manifest: manifestName, name, selec
   useEffect(() => { const restore = (event: PageTransitionEvent) => { if (event.persisted) setGeneration(value => value + 1); }; window.addEventListener('pageshow', restore); return () => window.removeEventListener('pageshow', restore); }, []);
   const loading = `Loading ${pack.label} model…`, list = `Use the ${pack.noun} list and reference below.`;
   const [status, setStatus] = useState(loading), [problem, setProblem] = useState(false);
+  /* The picture's own states: a progress bar while the package downloads, then a reset control and a one-time hint, or a retry. */
+  const [ready, setReady] = useState(false), [progress, setProgress] = useState(0), [hint, setHint] = useState(true);
+  const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
   selectRef.current = onSelect; selectedRef.current = selected; stateRef.current = state;
   useEffect(() => { highlight.current(selected); }, [selected]);
   useEffect(() => { pose.current(state, true); }, [state]);
   useEffect(() => {
     const container = mount.current!, ids = pack.ids;
     const owner = (node: THREE.Object3D | null): string | undefined => { while (node) { for (const id of [node.userData.componentId, node.userData.ownerId]) if (ids.includes(id)) return id; node = node.parent; } };
-    setProblem(false); setStatus(loading);
-    let disposed = false, renderer: THREE.WebGLRenderer | undefined, controls: OrbitControls | undefined, root: THREE.Object3D | undefined, frame = 0, tween = 0;
+    setProblem(false); setStatus(loading); setReady(false); setProgress(0);
+    let disposed = false, renderer: THREE.WebGLRenderer | undefined, controls: OrbitControls | undefined, root: THREE.Object3D | undefined, frame = 0, tween = 0, unstage = () => {}, shadow: ReturnType<typeof contactShadow> | undefined;
     const abort = new AbortController(); const timeout = window.setTimeout(() => abort.abort(), 20000);
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(37, 1, .005, 50);
     const fail = (message: string) => { if (!disposed) { setProblem(true); setStatus(message); } };
@@ -45,7 +49,7 @@ export default function Viewer({ pack, base, manifest: manifestName, name, selec
     const observer = new ResizeObserver(resize);
     const intersection = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) resize(); });
     const palette = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => { const theme = document.documentElement.dataset.avTheme; scene.background = new THREE.Color(theme === 'dark' || theme === 'black' || theme === 'system' && palette.matches ? '#171e24' : '#e5e1da'); request(); };
+    const applyTheme = () => { const theme = document.documentElement.dataset.avTheme; scene.background = new THREE.Color(theme === 'dark' || theme === 'black' || theme === 'system' && palette.matches ? STAGE.background.dark : STAGE.background.light); request(); };
     const themeObserver = new MutationObserver(applyTheme);
     const lost = (event: Event) => { event.preventDefault(); fail(`3D view unavailable. The ${pack.noun} list and reference remain available. Reload to restore the viewer.`); };
     let pointer = { x: 0, y: 0 }; const down = (event: PointerEvent) => { pointer = { x: event.clientX, y: event.clientY }; };
@@ -55,6 +59,18 @@ export default function Viewer({ pack, base, manifest: manifestName, name, selec
       ray.setFromCamera(new THREE.Vector2((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1), camera);
       const id = ray.intersectObject(root, true).map(hit => owner(hit.object)).find(Boolean); if (id) selectRef.current(id);
     };
+    const dismiss = () => setHint(false);
+    /* Keyboard orbit for the focused picture: arrows turn (Shift for fine steps), + and - zoom, 0 or Home resets the view. */
+    const keys = (event: KeyboardEvent) => {
+      if (!controls || !root || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === '0' || event.key === 'Home') { event.preventDefault(); preset.current(pack.firstView || pack.views[0].id); dismiss(); return; }
+      const spin = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)), turn = THREE.MathUtils.degToRad(event.shiftKey ? 5 : 15);
+      if (event.key === 'ArrowLeft') spin.theta -= turn; else if (event.key === 'ArrowRight') spin.theta += turn;
+      else if (event.key === 'ArrowUp') spin.phi = Math.max(.05, spin.phi - turn); else if (event.key === 'ArrowDown') spin.phi = Math.min(Math.PI - .05, spin.phi + turn);
+      else if (event.key === '+' || event.key === '=') spin.radius = Math.max(controls.minDistance, spin.radius * .85); else if (event.key === '-' || event.key === '_') spin.radius = Math.min(controls.maxDistance, spin.radius / .85);
+      else return;
+      event.preventDefault(); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spin)); controls.update(); request(); dismiss();
+    };
     const hide = () => { if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; } else request(); };
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -62,13 +78,20 @@ export default function Viewer({ pack, base, manifest: manifestName, name, selec
       container.append(renderer.domElement); controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = false; controls.minDistance = pack.distance[0]; controls.maxDistance = pack.distance[1];
       controls.addEventListener('change', request); renderer.domElement.addEventListener('webglcontextlost', lost); renderer.domElement.addEventListener('pointerdown', down); renderer.domElement.addEventListener('pointerup', up);
       applyTheme(); palette.addEventListener('change', applyTheme);
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x566171, 2.5)); const light = new THREE.DirectionalLight(0xffffff, 3); light.position.set(1, 2, 2); scene.add(light);
-      const fill = new THREE.DirectionalLight(0xc6d9ff, 2); fill.position.set(-2, 1, -1); scene.add(fill);
+      unstage = setupStage(renderer, scene);
+      renderer.domElement.tabIndex = 0; renderer.domElement.setAttribute('aria-roledescription', '3D model'); renderer.domElement.addEventListener('keydown', keys); renderer.domElement.addEventListener('pointerdown', dismiss);
       observer.observe(container); intersection.observe(container); themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-av-theme'] }); document.addEventListener('visibilitychange', hide);
       void (async () => {
         const response = await fetch(base + manifestName, { signal: abort.signal }); if (!response.ok) throw Error('Model manifest unavailable.'); const manifest = await response.json();
         if (manifest.schema !== 'equipment.reference.manifest.v1' || manifest.revision !== '1.0.0' || manifest.assetId !== pack.id) throw Error('Unsupported model package.');
-        async function checked(key: string) { const record = manifest.files[key]; if (!record || !/^[a-z0-9.]+$/.test(record.name) || !/^[a-f0-9]{64}$/.test(record.sha256)) throw Error('Invalid asset record.'); const response = await fetch(base + record.name, { signal: abort.signal }); if (!response.ok) throw Error('Model asset unavailable.'); const bytes = await response.arrayBuffer(); if (bytes.byteLength !== record.bytes || await hash(bytes) !== record.sha256) throw Error('Model integrity check failed.'); return bytes; }
+        /* Reads the GLB in chunks so the bar can move; a body longer or shorter than its record fails the integrity check below. */
+        async function stream(response: Response, total: number): Promise<ArrayBuffer> {
+          const reader = response.body?.getReader(); if (!reader || !(total > 0)) return response.arrayBuffer();
+          const out = new Uint8Array(total); let at = 0, shown = 0;
+          for (;;) { const { done, value } = await reader.read(); if (done) break; if (at + value.length > total) throw Error('Model integrity check failed.'); out.set(value, at); at += value.length; const percent = Math.floor(at / total * 100); if (percent >= shown + 5 && !disposed) { shown = percent; setProgress(percent); } }
+          return at === total ? out.buffer : out.slice(0, at).buffer;
+        }
+        async function checked(key: string) { const record = manifest.files[key]; if (!record || !/^[a-z0-9.]+$/.test(record.name) || !/^[a-f0-9]{64}$/.test(record.sha256)) throw Error('Invalid asset record.'); const response = await fetch(base + record.name, { signal: abort.signal }); if (!response.ok) throw Error('Model asset unavailable.'); const bytes = key === 'model' ? await stream(response, record.bytes) : await response.arrayBuffer(); if (bytes.byteLength !== record.bytes || await hash(bytes) !== record.sha256) throw Error('Model integrity check failed.'); return bytes; }
         const [bytes, rawDefinition] = await Promise.all([checked('model'), checked('definition')]);
         const definition = JSON.parse(new TextDecoder().decode(rawDefinition));
         if (definition.schema !== 'equipment.reference.v1' || definition.revision !== '1.0.0' || definition.frame.units !== 'm' || definition.frame.up !== '+Y' || definition.frame.front !== '+Z' || ids.length !== Object.keys(definition.componentMap || {}).length || !ids.every(id => definition.componentMap[id] === id)) throw Error('Unsupported model definition.');
@@ -94,15 +117,25 @@ export default function Viewer({ pack, base, manifest: manifestName, name, selec
           else item.node.position.addScaledVector(axis, value / 1000);
         } };
         scene.add(root); let bounds = new THREE.Box3().setFromObject(root), center = bounds.getCenter(new THREE.Vector3()); controls!.target.copy(center);
+        shadow = contactShadow(bounds); scene.add(shadow.mesh);
         // Framing follows the parts as they stand now, so an open cover or a withdrawn unit stays in the picture.
         const measure = () => { root!.updateMatrixWorld(true); bounds = new THREE.Box3().setFromObject(root!); center = bounds.getCenter(new THREE.Vector3()); container.dataset.extent = bounds.getSize(new THREE.Vector3()).toArray().map(value => Math.round(value * 1000)).join('x'); };
         const original = new Map<THREE.MeshStandardMaterial, THREE.Color>();
         // A shared rig names the catalog row on each part. Selecting any part of that row lights the whole row.
+        // Each mesh's share of the model's triangles, so a selection can tell how much of the picture it covers.
+        const share = new Map<THREE.Mesh, { id: string; tris: number }>(); let total = 0;
+        root.traverse(node => { if (node instanceof THREE.Mesh) { const tris = (node.geometry.index?.count ?? node.geometry.getAttribute('position')?.count ?? 0) / 3; share.set(node, { id: owner(node) || '', tris }); total += tris; } });
+        const tint = new THREE.Color(STAGE.highlight.color);
         highlight.current = id => {
           const row = pack.controls.find(control => control.id === id)?.entry;
           const lit = new Set(row ? pack.controls.filter(control => control.entry === row).map(control => control.id) : [id]);
-          root?.traverse(node => { if (node instanceof THREE.Mesh) for (const material of [node.material].flat()) if (material instanceof THREE.MeshStandardMaterial) { if (!original.has(material)) original.set(material, material.emissive.clone()); material.emissive.copy(lit.has(owner(node) || '') ? new THREE.Color('#6a3512') : original.get(material)!); } });
-          container.dataset.selected = id; container.dataset.highlight = String(lit.size); request();
+          // A selection that is the whole model is left in its own colours; one that covers most of it takes a soft tint, so its paint still reads.
+          // Coverage is the larger of its share of triangles and of the model's box, so a low-poly chassis counts as large.
+          let covered = 0; const box = new THREE.Box3(); for (const [node, item] of share) if (lit.has(item.id)) { covered += item.tris; box.expandByObject(node); } covered /= total || 1;
+          const volume = (value: THREE.Box3) => { const size = value.getSize(new THREE.Vector3()); return Math.max(size.x, 1e-3) * Math.max(size.y, 1e-3) * Math.max(size.z, 1e-3); }, spread = box.isEmpty() ? 0 : volume(box) / volume(bounds);
+          const strength = lit.size >= ids.length || covered > .97 ? 0 : Math.max(covered, spread) > .4 ? STAGE.highlight.soft : STAGE.highlight.strong, glow = tint.clone().multiplyScalar(strength);
+          for (const [node, item] of share) for (const material of [node.material].flat()) if (material instanceof THREE.MeshStandardMaterial) { if (!original.has(material)) original.set(material, material.emissive.clone()); material.emissive.copy(strength && lit.has(item.id) ? glow : original.get(material)!); }
+          container.dataset.selected = id; container.dataset.highlight = String(lit.size); container.dataset.tint = String(strength); request();
         };
         // The distance from which the box of the parts, as they stand, just fills the picture when seen from `direction`.
         const fit = (direction: THREE.Vector3) => {
@@ -138,15 +171,24 @@ export default function Viewer({ pack, base, manifest: manifestName, name, selec
         resize(); measure(); preset.current(pack.firstView || pack.views[0].id); highlight.current(selectedRef.current);
         if (shown) container.dataset.state = shown; container.dataset.joints = String(moving.length);
         pose.current(stateRef.current, false);
-        container.dataset.ready = 'true'; container.dataset.controls = String(found.size); setStatus(`Drag to orbit. Scroll to zoom. Select a ${pack.noun} on the model or in the list.`);
+        container.dataset.ready = 'true'; container.dataset.controls = String(found.size); setReady(true); setProgress(100); setStatus(`Drag to orbit. Scroll to zoom. Select a ${pack.noun} on the model or in the list.`);
       })().catch(error => fail(`${error instanceof Error ? error.message : '3D view unavailable.'} ${list}`)).finally(() => clearTimeout(timeout));
     } catch { fail(`WebGL is unavailable. ${list}`); }
-    const release = () => { if (disposed) return; disposed = true; window.removeEventListener('pagehide', release); abort.abort(); clearTimeout(timeout); cancelAnimationFrame(frame); cancelAnimationFrame(tween); observer.disconnect(); intersection.disconnect(); themeObserver.disconnect(); palette.removeEventListener('change', applyTheme); document.removeEventListener('visibilitychange', hide); controls?.dispose(); if (root) dispose(root); renderer?.domElement.removeEventListener('webglcontextlost', lost); renderer?.domElement.removeEventListener('pointerdown', down); renderer?.domElement.removeEventListener('pointerup', up); renderer?.dispose(); renderer?.forceContextLoss(); container.replaceChildren(); for (const key of ['ready','textures','controls','renderSize','renders','selected','state','joints','extent']) delete container.dataset[key]; highlight.current = () => {}; preset.current = () => {}; pose.current = () => {}; };
+    const release = () => { if (disposed) return; disposed = true; window.removeEventListener('pagehide', release); abort.abort(); clearTimeout(timeout); cancelAnimationFrame(frame); cancelAnimationFrame(tween); observer.disconnect(); intersection.disconnect(); themeObserver.disconnect(); palette.removeEventListener('change', applyTheme); document.removeEventListener('visibilitychange', hide); controls?.dispose(); if (root) dispose(root); shadow?.dispose(); unstage(); renderer?.domElement.removeEventListener('keydown', keys); renderer?.domElement.removeEventListener('pointerdown', dismiss); renderer?.domElement.removeEventListener('webglcontextlost', lost); renderer?.domElement.removeEventListener('pointerdown', down); renderer?.domElement.removeEventListener('pointerup', up); renderer?.dispose(); renderer?.forceContextLoss(); container.replaceChildren(); for (const key of ['ready','textures','controls','renderSize','renders','selected','state','joints','extent','tint']) delete container.dataset[key]; highlight.current = () => {}; preset.current = () => {}; pose.current = () => {}; };
     window.addEventListener('pagehide', release);
     return release;
   }, [generation]);
   useEffect(() => { mount.current?.querySelector('canvas')?.setAttribute('aria-label', `${name} interactive model`); }, [name]);
   useScrollMark(views); useScrollMark(states);
+  useEffect(() => { if (!ready || !hint) return; const timer = window.setTimeout(() => setHint(false), 9000); return () => clearTimeout(timer); }, [ready, hint]);
+  const reset = () => { preset.current(pack.firstView || pack.views[0].id); setHint(false); };
+  /* Shares the picture's grid cell and lets pointer events through, so only its own buttons sit over the model. */
+  const stage = <div className="lab-stage" data-phase={problem ? 'error' : ready ? 'ready' : 'loading'}>
+    {!problem && !ready && <div className="lab-progress" role="progressbar" aria-label={loading} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${Math.max(progress, 4)}%` }} /></div>}
+    {ready && !problem && <button type="button" className="lab-reset" title="Reset view (0 or Home)" onClick={reset}>Reset view</button>}
+    {ready && !problem && hint && <p className="lab-hint" aria-hidden="true">{coarse ? 'Drag to turn · pinch to zoom · tap a part' : 'Drag to turn · scroll to zoom · click a part · arrow keys turn'}</p>}
+    {problem && <button type="button" className="lab-retry" onClick={() => setGeneration(value => value + 1)}>Retry 3D view</button>}
+  </div>;
   // A browser may leave a partly hidden button where it is on focus, so each one asks to be shown.
-  return <div className="lab-viewer"><div className="lab-canvas" ref={mount} /><div className="lab-view-buttons" ref={views} aria-label="Model views">{pack.views.map(view => <button key={view.id} onFocus={event => event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })} onClick={() => preset.current(view.id)}>{view.label}</button>)}</div>{pack.states && <div className="lab-state-buttons" ref={states} role="group" aria-label="Model states">{pack.states.map(item => <button key={item.id} aria-pressed={item.id === state} onFocus={event => event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })} onClick={() => onState(item.id)}>{item.label}</button>)}</div>}<p className={problem ? 'lab-error' : 'lab-help'} role="status">{status}</p></div>;
+  return <div className="lab-viewer"><div className="lab-canvas" ref={mount} />{stage}<div className="lab-view-buttons" ref={views} aria-label="Model views">{pack.views.map(view => <button key={view.id} onFocus={event => event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })} onClick={() => preset.current(view.id)}>{view.label}</button>)}</div>{pack.states && <div className="lab-state-buttons" ref={states} role="group" aria-label="Model states">{pack.states.map(item => <button key={item.id} aria-pressed={item.id === state} onFocus={event => event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })} onClick={() => onState(item.id)}>{item.label}</button>)}</div>}<p className={problem ? 'lab-error' : 'lab-help'} role="status">{status}</p></div>;
 }

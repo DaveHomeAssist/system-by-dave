@@ -32,6 +32,9 @@ const SOURCE_REPOSITORY = 'DaveHomeAssist/frozen-rehearsal-capture';
 const SOURCE_PATH = 'viewer/dist/rehearsal-review.html';
 const ROUTE = '/rehearsal-capture/';
 const CANONICAL = `https://avbydave.com${ROUTE}`;
+// A real 1200x630 capture of the page with the synthetic sample archive open (img/rehearsal-capture-og.png).
+const OG_IMAGE = 'https://avbydave.com/img/rehearsal-capture-og.png';
+const OG_ALT = 'Rehearsal Capture reviewing a sample session: the before and after photos around cue 21 with the cue strip underneath';
 export const SKIP_TARGET = 'rehearsal-capture-workspace';
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
@@ -62,13 +65,13 @@ export function buildRehearsalCapture(upstream, skin) {
   // Metadata: AV by Dave title family, the site's canonical address.
   html = once(html, '<title>Rehearsal Review</title>', '<title>Rehearsal Capture | AV by Dave</title>', 'title');
   html = once(html, '<meta name="description" content="Review Frozen rehearsal photos, individual MIDI firings and recorded observations.">', `<meta name="description" content="${DESCRIPTION}">`, 'description');
-  html = once(html, '<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="noindex,follow">', 'robots policy');
+  html = once(html, '<meta name="robots" content="noindex,nofollow">\n', '', 'robots policy');
   html = once(html, '<meta name="theme-color" content="#edf5fa">', '<meta name="theme-color" content="#f3f2ec">', 'theme color');
   html = once(html, '<link rel="canonical" href="https://wst.housevideo.app/run-review/">', `<link rel="canonical" href="${CANONICAL}">\n${FAVICON_LINKS}\n<link rel="stylesheet" href="../css/avd/tokens.css">`, 'canonical link');
   html = once(html, '<meta property="og:title" content="Frozen Rehearsal Review">', '<meta property="og:title" content="Rehearsal Capture | AV by Dave">', 'Open Graph title');
   html = once(html, '<meta property="og:description" content="Rehearsal photos and observations, organized by session and firing.">', `<meta property="og:description" content="${DESCRIPTION}">`, 'Open Graph description');
-  html = once(html, '<meta property="og:url" content="https://wst.housevideo.app/run-review/">', `<meta property="og:url" content="${CANONICAL}">\n<meta property="og:site_name" content="AV by Dave">`, 'Open Graph address');
-  html = once(html, '<meta name="twitter:card" content="summary">', `<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="Rehearsal Capture | AV by Dave">\n<meta name="twitter:description" content="${DESCRIPTION}">`, 'Twitter card');
+  html = once(html, '<meta property="og:url" content="https://wst.housevideo.app/run-review/">', `<meta property="og:url" content="${CANONICAL}">\n<meta property="og:site_name" content="AV by Dave">\n<meta property="og:image" content="${OG_IMAGE}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${OG_ALT}">`, 'Open Graph address');
+  html = once(html, '<meta name="twitter:card" content="summary">', `<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Rehearsal Capture | AV by Dave">\n<meta name="twitter:description" content="${DESCRIPTION}">\n<meta name="twitter:image" content="${OG_IMAGE}">\n<meta name="twitter:image:alt" content="${OG_ALT}">`, 'Twitter card');
   // One theme owner per origin: avbydave.com tools share av-theme-mode.v1.
   // The console's White and Black read as light and dark here.
   html = once(html, "const KEY = 'frozen.theme.v1';", "const KEY = 'av-theme-mode.v1';", 'theme storage key');
@@ -113,6 +116,26 @@ export function buildRehearsalCapture(upstream, skin) {
   // on every visit. Hosted capture stays unwired (docs/rehearsal-capture.md).
   html = once(html, "const catalogResponse = await fetch('catalog.json', { cache: 'no-store' });", 'const catalogResponse = { status: 404, ok: false };', 'catalog probe');
   html = once(html, "const res = await fetch('source/config.json', { cache: 'no-store' });", 'const res = { status: 404, ok: false };', 'local source probe');
+  // Only presentation identifiers change across every occurrence. Storage and
+  // archive contracts use explicit, per-key mappings below.
+  html = html.replaceAll('--frozen-', '--rc-')
+    .replaceAll('frozen-theme-menu', 'rc-theme-menu')
+    .replaceAll('frozen-home-link', 'rc-home-link')
+    .replaceAll('frozen-brand', 'rc-brand')
+    .replaceAll('window.FrozenTheme', 'window.RehearsalCaptureTheme');
+  html = once(html, 'Shared Frozen surfaces.', 'Shared review surfaces.', 'surface comment');
+  html = once(html, 'Frozen review skin uses the canonical WST palette', 'Review skin uses the shared palette', 'palette comment');
+  html = once(html, "store.get('frozen-review-layout')", "readPreviousPreference('rehearsal-capture.photo-layout', 'frozen-review-layout')", 'layout read');
+  html = once(html, "store.set('frozen-review-layout',", "store.set('rehearsal-capture.photo-layout',", 'layout write');
+  html = once(html, "store.get('frozen-review-theme')", "readPreviousPreference('rehearsal-capture.review-theme', 'frozen-review-theme')", 'legacy review theme');
+  html = once(html, 'const unsavedNotes = new Map();', `function readPreviousPreference(currentKey, legacyKey) {
+    const current = store.get(currentKey);
+    if (current !== null) return current;
+    const previous = store.get(legacyKey);
+    if (previous !== null) store.set(currentKey, previous);
+    return previous;
+  }
+  const unsavedNotes = new Map();`, 'preference migration');
   return withReviewCsp(html);
 }
 

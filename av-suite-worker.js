@@ -17,10 +17,71 @@ importScripts('./js/sbd-registry.js');
 // December 4: refresh the console bundle with the Signal Flow lanes.
 // December 4: cache the console bundle with Signal Flow bulk devices.
 // December 5: cache the updated Throwline Stage 3D controls and viewport.
+// December 8: cache the console bundle with the audit fixes (saved views, error recovery, safe tool links).
+// December 10: refresh the Stage 3D shared projection entry.
+// December 15: refresh the Rail section controls and All apps dialog.
+// December 15: refresh department order and Video labels in the console and Rail.
 var CACHE_PREFIX='sbd-av-suite-';
 var CACHE_NAME=CACHE_PREFIX+self.SBD_REGISTRY.version;
 var OFFLINE_ASSETS=self.SBD_REGISTRY.offlineAssets();
 var OFFLINE_URLS=OFFLINE_ASSETS.map(function(asset){return new URL(asset,self.registration.scope).href;});
+
+// Previous viewers may still open a native manifest and expect its exact definition bytes.
+var LAB_RENAMES = [
+  {old:'./equipment-lab/data/catalog.json',asset:'./equipment-lab/runtime/catalog.json',saved:'./equipment-lab/runtime/previous-catalog'},
+  {old:'./equipment-lab/previews/fmp-rig.jpg',asset:'./equipment-lab/previews/broadcast-camera-assembly.jpg'}
+];
+var INSPECTION_MIGRATIONS = [
+  ['fmp.camerarig','camera-rig'],
+  ['blackmagic.atemtvshd8iso','panels/f01'],
+  ['blackmagic.atemcameracontrolpanel','panels/f02'],
+  ['birddog.p240','panels/f03'],
+  ['ptzoptics.superjoyg1','panels/f04']
+].map(function(pair){
+  var oldBase='./equipment-lab/data/models/'+pair[0]+'.inspection/';
+  var base='./equipment-lab/runtime/'+pair[1]+'/';
+  return ['manifest','definition','model'].map(function(key){
+    var file=key==='model'?'model.glb':key+'.json';
+    var oldName=pair[0]+(key==='model'?'.inspection.glb':'.'+file);
+    return {old:oldBase+oldName,asset:base+file,alternate:oldBase+file,saved:key==='model'?null:base+'legacy-'+key};
+  });
+});
+var LAB_MIGRATIONS=LAB_RENAMES.concat(...INSPECTION_MIGRATIONS);
+function scoped(path){return new URL(path,self.registration.scope).href;}
+var LAB_ALIASES=new Map();
+var LAB_ORIGINALS=new Map();
+for(var row of LAB_MIGRATIONS){
+  LAB_ALIASES.set(scoped(row.old),row);
+  LAB_ORIGINALS.set(row.asset,scoped(row.old));
+  // A previous viewer may receive the new manifest and join its filenames to the old base.
+  if(row.alternate)LAB_ALIASES.set(scoped(row.alternate),{asset:row.asset});
+}
+function labAlias(request){
+  if(request.method!=='GET')return null;
+  var url=new URL(request.url);
+  url.search='';url.hash='';
+  return LAB_ALIASES.get(url.href);
+}
+async function carryReceipts(previous,current,rows){
+  var saved=await Promise.all(rows.map(function(row){return previous.match(scoped(row.saved));}));
+  // Select an entire manifest/definition pair from one generation.
+  if(!saved.every(Boolean))saved=await Promise.all(rows.map(function(row){return previous.match(scoped(row.old));}));
+  if(saved.every(Boolean))await Promise.all(rows.map(function(row,i){return current.put(scoped(row.saved),saved[i]);}));
+}
+async function carryLabReceipts(previous,current){
+  await carryReceipts(previous,current,LAB_RENAMES.filter(function(row){return row.saved;}));
+  for(var model of INSPECTION_MIGRATIONS){
+    await carryReceipts(previous,current,model.filter(function(row){return row.saved;}));
+  }
+}
+async function labResponse(row){
+  var cache=await caches.open(CACHE_NAME);
+  if(row.saved){
+    var backup=await cache.match(scoped(row.saved));
+    if(backup)return backup;
+  }
+  return await cache.match(scoped(row.asset)) || fetch(scoped(row.asset));
+}
 
 function canonicalUrl(requestUrl){
   var url=new URL(requestUrl);
@@ -62,6 +123,7 @@ var CRITICAL_ASSETS=[
   './av/assets/av-suite.css',
   './js/sbd-registry.js',
   './js/av-theme-mode.js',
+  './js/av-show-site.js',
   './js/av-offline.js',
   './css/sbd-public-nav.css',
   './css/av-theme.css',
@@ -88,12 +150,21 @@ function cacheOptionalAssets(cache){
   }));
 }
 
-/* Optional assets absent from the current cache generation. Computed from the
+/* Manifest assets absent from the current cache generation. Computed from the
    cache itself so the answer survives worker restarts. */
 var retriedMissing=false;
-function missingOptionalAssets(){
+var repairInFlight=null;
+function repairAssets(cache, assets){
+  if(!repairInFlight){
+    repairInFlight=Promise.all(assets.map(function(asset){
+      return cache.add(fresh(asset)).catch(function(){});
+    })).finally(function(){repairInFlight=null;});
+  }
+  return repairInFlight;
+}
+function missingAssets(){
   return caches.open(CACHE_NAME).then(function(cache){
-    return Promise.all(OPTIONAL_ASSETS.map(function(asset){
+    return Promise.all(OFFLINE_ASSETS.map(function(asset){
       return cache.match(new URL(asset,self.registration.scope).href,{ignoreSearch:true}).then(function(found){return found?null:asset;});
     }));
   }).then(function(list){return list.filter(Boolean);});
@@ -102,7 +173,25 @@ function missingOptionalAssets(){
 self.addEventListener('install',function(event){
   event.waitUntil(caches.open(CACHE_NAME).then(function(cache){
     return cache.addAll(CRITICAL_ASSETS.map(fresh)).then(function(){
-      return cacheOptionalAssets(cache);
+      return cacheOptionalAssets(cache).then(async function(results){
+        var missing=results.filter(function(row){return !row.ok;});
+        if(!self.registration.active)return;
+        // Keep a working previous generation when a network interruption would
+        // take an already-saved tool away. Never mix releases to fill the gap.
+        var names=await caches.keys();
+        for(var name of names.filter(function(key){return key.startsWith(CACHE_PREFIX)&&key!==CACHE_NAME;})){
+          var previous=await caches.open(name);
+          await carryLabReceipts(previous,cache);
+          for(var row of missing){
+            var oldUrl=LAB_ORIGINALS.get(row.asset);
+            if(await previous.match(new URL(row.asset,self.registration.scope).href)
+              || (oldUrl && await previous.match(oldUrl))){
+              await caches.delete(CACHE_NAME);
+              throw new Error('Update interrupted while saving '+row.asset);
+            }
+          }
+        }
+      });
     });
   }).then(function(){
     return self.skipWaiting();
@@ -128,20 +217,21 @@ self.addEventListener('message',function(event){
     // by clients.claim(). The loaded page can now safely request control.
     event.waitUntil(self.clients.claim());
   }
-  if(event.data&&event.data.type==='SBD_OFFLINE_VERSION'&&event.ports&&event.ports[0]){
+  if(event.data&&['SBD_OFFLINE_VERSION','SBD_OFFLINE_REPAIR'].includes(event.data.type)&&event.ports&&event.ports[0]){
     var port=event.ports[0];
-    // Report optional assets that did not make it into the cache (AVC-19), so the
-    // page can say so instead of a silent gap. Retry them once per worker start.
-    event.waitUntil(missingOptionalAssets().then(function(missing){
-      port.postMessage({version:self.SBD_REGISTRY.version,cache:CACHE_NAME,missing:missing});
-      if(missing.length&&!retriedMissing){
+    var repair=event.data.type==='SBD_OFFLINE_REPAIR';
+    function reply(missing){
+      port.postMessage({version:self.SBD_REGISTRY.version,cache:CACHE_NAME,total:OFFLINE_ASSETS.length,missing:missing});
+    }
+    event.waitUntil(missingAssets().then(async function(missing){
+      if(!repair)reply(missing);
+      if(missing.length&&(repair||!retriedMissing)){
         retriedMissing=true;
-        return caches.open(CACHE_NAME).then(function(cache){
-          return Promise.all(missing.map(function(asset){return cache.add(asset).catch(function(){});}));
-        });
+        await repairAssets(await caches.open(CACHE_NAME),missing);
       }
+      if(repair)reply(await missingAssets());
     }).catch(function(){
-      port.postMessage({version:self.SBD_REGISTRY.version,cache:CACHE_NAME});
+      port.postMessage({version:self.SBD_REGISTRY.version,cache:CACHE_NAME,error:'Cache inventory unavailable'});
     }));
   }
 });
@@ -174,6 +264,8 @@ function savedPage(cache,request){
 
 self.addEventListener('fetch',function(event){
   var request=event.request;
+  var alias=labAlias(request);
+  if(alias){event.respondWith(labResponse(alias));return;}
   if(!isKnownRequest(request)){
     if(request.method==='GET'&&request.mode==='navigate'&&inScope(new URL(request.url))){
       event.respondWith(fetch(request).catch(offlinePage));

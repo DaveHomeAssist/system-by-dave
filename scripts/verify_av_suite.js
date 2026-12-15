@@ -84,14 +84,14 @@ function assertSourceChecks(registry) {
 
 function assertRailRegistryContracts(registry) {
   const expectedConsoles = [
-    ['av-video', 'video', 'AV Video', 'available'],
-    ['audio', 'audio', 'Audio', 'available'],
     ['show-control', 'showcontrol', 'Show Control', 'available'],
+    ['audio', 'audio', 'Audio', 'available'],
+    ['av-video', 'video', 'Video', 'available'],
+    ['lighting', 'lighting', 'Lighting', 'available'],
+    ['infrastructure', 'infra', 'Power, Network & Cable', 'available'],
     ['show-ops', 'showops', 'Show Ops', 'available'],
     ['front-office', 'office', 'Front Office', 'available'],
     ['shop', 'shop', 'The Shop', 'available'],
-    ['infrastructure', 'infra', 'Power, Network & Cable', 'available'],
-    ['lighting', 'lighting', 'Lighting', 'available'],
     ['equipment-lab', 'equipmentlab', 'Equipment Lab', 'available'],
     ['av-calculator', 'calc', 'AV Calculator', 'available']
   ];
@@ -134,11 +134,11 @@ function assertRailRegistryContracts(registry) {
 
   const avVideo = (registry.consoles || []).find((console) => console.id === 'av-video');
   if (!avVideo || avVideo.toolId !== 'av-video' || avVideo.draftKey !== 'sbd.avVideo.draft.v1' || avVideo.layoutKey !== 'sbd.avVideo.layout.v1') {
-    fail('AV Video rail identity is missing its canonical tool and storage metadata.');
+    fail('Video rail identity is missing its canonical tool and storage metadata.');
   } else {
     const avVideoToolKeys = (registry.toolById('av-video')?.storageKeys || []).map((entry) => entry.key);
     [avVideo.draftKey, avVideo.layoutKey].forEach((key) => {
-      if (!avVideoToolKeys.includes(key)) fail(`AV Video rail storage key is absent from the owning tool: ${key}.`);
+      if (!avVideoToolKeys.includes(key)) fail(`Video rail storage key is absent from the owning tool: ${key}.`);
     });
   }
 
@@ -148,7 +148,7 @@ function assertRailRegistryContracts(registry) {
       if (Object.prototype.hasOwnProperty.call(console, field)) fail(`Planned console ${console.id} fabricates ${field} metadata.`);
     });
   });
-  const expectedToolIds = ['av-video', 'av-audio', 'show-control', 'show-ops', 'front-office', 'the-shop', 'infrastructure', 'av-lighting', 'equipment-lab', 'av-calculator'];
+  const expectedToolIds = ['show-control', 'av-audio', 'av-video', 'av-lighting', 'infrastructure', 'show-ops', 'front-office', 'the-shop', 'equipment-lab', 'av-calculator'];
   const available = (registry.consoles || []).filter((console) => console.availability === 'available');
   if (JSON.stringify(available.map((console) => console.toolId)) !== JSON.stringify(expectedToolIds)) {
     fail(`Rail application tool mappings are wrong: ${available.map((console) => console.toolId || '(missing)').join(', ')}.`);
@@ -207,7 +207,7 @@ function assertRailRegistryContracts(registry) {
     if (!registry.baseAssets.includes(asset)) fail(`Rail asset is missing from baseAssets: ${asset}.`);
     if (!registry.offlineAssets().includes(asset)) fail(`Rail asset is missing from offlineAssets: ${asset}.`);
   });
-  if (registry.version !== 'v20261206-sideways-phones') fail(`AV cache generation is not current: ${registry.version}.`);
+  if (registry.version !== 'v20261215-department-order') fail(`AV cache generation is not current: ${registry.version}.`);
   if (registry.offlineAssets().some((asset) => /^https?:/i.test(asset))) fail('Offline assets include an external host.');
 
   const storageKeyCount = registry.tools.flatMap((tool) => tool.storageKeys || []).length;
@@ -222,7 +222,7 @@ function assertRailRegistryContracts(registry) {
     const stub = read(tool.href);
     if (!/<meta name="robots" content="noindex,follow">/.test(stub) || !stub.includes(`location.replace('/av/?app=${tool.retired}')`) || !/rel="canonical" href="https:\/\/avbydave\.com\/"/.test(stub)) fail(`Retired route ${tool.href} is not a noindex redirect stub into /av/?app=${tool.retired}.`);
   });
-  if (registry.tools.length !== 53 || registry.baseAssets.length !== 212 || registry.offlineAssets().length !== 231 || storageKeyCount !== 84) {
+  if (registry.tools.length !== 53 || registry.baseAssets.length !== 271 || registry.offlineAssets().length !== 290 || storageKeyCount !== 85) {
     fail(`AV application integration changed an inventory count unexpectedly (tools=${registry.tools.length}, baseAssets=${registry.baseAssets.length}, offlineAssets=${registry.offlineAssets().length}, storageKeys=${storageKeyCount}).`);
   }
   (registry.externals || []).forEach((external) => {
@@ -361,7 +361,7 @@ function assertPageContracts(registry) {
     }
   });
 
-  // The eight Video legacy sheet pages retired into AV Video on 2026-10-13; their shortcut contract left with them.
+  // The eight Video legacy sheet pages retired into Video on 2026-10-13; their shortcut contract left with them.
   const workbookStore = read('apps/av-workbook/src/store.ts');
   if (/createSampleWorkbook/.test(workbookStore)) {
     fail('AV Workbook store still seeds the sample workbook on first launch.');
@@ -436,7 +436,7 @@ function assertPageContracts(registry) {
     fail('StagePlotter does not preserve its existing storage and export contracts.');
   }
   const plotForgeBoundary = read('plotforge.html');
-  if (!/<link rel="canonical" href="https:\/\/plotforge-beta\.vercel\.app\/">/.test(plotForgeBoundary) || !/window\.location\.replace\(target\.href\)/.test(plotForgeBoundary)) {
+  if (!/<link rel="canonical" href="https:\/\/plotforge-landing\.vercel\.app\/">/.test(plotForgeBoundary) || !/window\.location\.replace\(target\.href\)/.test(plotForgeBoundary)) {
     fail('PlotForge handoff no longer points to the full deployed application.');
   }
 

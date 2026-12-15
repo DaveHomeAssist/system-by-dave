@@ -60,7 +60,7 @@ export function validate(value) {
   });
   const current = Number(value.current);
   if (!Number.isInteger(current) || current < 0 || current > cues.length) throw Error('Invalid cue position. The current run was kept.');
-  const result = { schema: SCHEMA, version: 1, title: text(value.title, 200) || 'Untitled show', cues, current, held: value.held === true, notes: text(value.notes, 5000), events: value.events.map(e => ({ at: text(e?.at, 40), action: text(e?.action, 100), cue: text(e?.cue, 100) })) };
+  const result = { schema: SCHEMA, version: 1, title: text(value.title, 200) || 'Untitled show', cues, current, held: value.held === true, notes: text(value.notes, 5000), events: value.events.map(e => { const event = { at: text(e?.at, 40), action: text(e?.action, 100), cue: text(e?.cue, 100) }; if (typeof e?.cueId === 'string' && e.cueId) event.cueId = text(e.cueId, 100); return event; }) };
   if (value.source?.product === 'CueForge') result.source = { product: 'CueForge', listId: text(value.source.listId, 100), listName: text(value.source.listName, 80), fileModifiedAt: text(value.source.fileModifiedAt, 40) };
   return result;
 }
@@ -77,13 +77,29 @@ export function fromCueSheet(raw) {
 }
 export function logEvent(run, action, at = new Date().toISOString()) {
   const copy = structuredClone(run);
-  copy.events.unshift({ at, action, cue: copy.cues[copy.current]?.number || '' });
+  const target = copy.cues[copy.current];
+  const event = { at, action, cue: target?.number || '' };
+  // Tie each call to the cue's stable id so selection can never pass as execution history.
+  if (target?.id) event.cueId = target.id;
+  copy.events.unshift(event);
   if (copy.events.length > 10000) copy.events.length = 10000;
-  if (action === 'Go' && !copy.held && copy.current < copy.cues.length) copy.current++;
+  if ((action === 'Go' || action === 'Rehearse') && !copy.held && copy.current < copy.cues.length) copy.current++;
   if (action === 'Hold') copy.held = true;
   if (action === 'Resume') copy.held = false;
   return copy;
 }
+// Execution history for one cue, derived only from the call log. Selecting a cue
+// moves the position but records nothing, so a passed cue with no call is Skipped.
+// Older events without a cue id match on a nonempty cue number.
+export function cueState(run, index) {
+  const cue = run.cues[index];
+  if (!cue) return '';
+  const mine = run.events.filter(event => event.cueId ? event.cueId === cue.id : Boolean(cue.number) && event.cue === cue.number);
+  if (mine.some(event => event.action === 'Go')) return 'Called';
+  if (mine.some(event => event.action === 'Rehearse')) return 'Rehearsed';
+  return index < run.current ? 'Skipped' : '';
+}
+export function calledCount(run) { return run.cues.reduce((total, _cue, index) => total + (cueState(run, index) === 'Called' ? 1 : 0), 0); }
 export function save(run, storage, baseline) {
   const current = storage.getItem(STORE);
   if (current !== baseline) throw Error('Another tab changed this run. Export your work, then reload before saving.');

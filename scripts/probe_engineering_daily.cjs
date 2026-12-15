@@ -2,12 +2,120 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 
+// Render unpublished candidate records in an intercepted browser response only.
+async function checkEditorialTracks(browser,url){
+ const {applyEditorialTracks}=require('./engineering_daily_polish.cjs');
+ const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+ try{
+  const response=await context.request.get(url);
+  assert.ok(response.ok(),'Daily archive is unavailable');
+  const original=await response.text();
+  const data=/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/;
+  const records=JSON.parse(original.match(data)[1]);
+  assert.equal(applyEditorialTracks(original,records),original,'published categories must already be registered');
+  const lastId=Math.max(...records.map(r=>r.id));
+  const samples=['Audio','Lighting','Network','Power'].map((track,i)=>({
+   ...records[0],id:lastId+i+1,current:false,track,trackShort:track,title:'Unpublished track check '+track
+  }));
+  const candidate=[...records,...samples];
+  const html=applyEditorialTracks(original.replace(data,()=>'<script id="archive-data" type="application/json">'+JSON.stringify(candidate)+'</script>'),candidate);
+  assert.equal(applyEditorialTracks(html,candidate),html);
+  assert.throws(()=>applyEditorialTracks(original,[{id:lastId+1,track:'Unregistered test track'}]),/unregistered track/);
+  await context.route(url,route=>route.fulfill({contentType:'text/html',body:html}));
+  const page=await context.newPage();
+  for(const sample of samples){
+   await page.goto(url+'#view=reader&edition='+sample.id+'&section=fact');
+   await page.waitForFunction(title=>document.querySelector('#title')?.textContent===title,sample.title);
+   assert.equal(await page.locator('#trackLabel').innerText(),sample.track);
+   assert.match(decodeURIComponent(await page.locator('#selectedStory').getAttribute('href')),new RegExp('Edition '+String(sample.id).padStart(3,'0')+'\\.png$'));
+   await page.locator('#calendarButton').click();
+   await page.locator('.railChip').filter({hasText:new RegExp('^'+sample.track+'$')}).click();
+   assert.equal(await page.locator('#category').inputValue(),sample.track);
+   assert.ok(await page.locator('.entry[data-edition="'+sample.id+'"]').count());
+  }
+ }finally{await context.close();}
+}
+
+// Exercise the reusable Lab integrations on synthetic records only. These never
+// go into the published HTML, search catalog, receipt or card directory.
+async function labFixture(page,url,interactive,id) {
+ const response=await page.request.get(url);
+ assert.ok(response.ok());
+ const html=(await response.text()).replace(/(<script id="archive-data" type="application\/json">)([\s\S]*?)(<\/script>)/,(_,a,json,b)=>{
+  const rows=JSON.parse(json);
+  const fixture={...rows[0],current:false,id,sourceUrl:'https://example.org/lab',samplingSource:null,
+   title:'Browser fixture '+id,illustration:{interactive,body:'<path d="M0 0H1"/>',caption:'Lab fixture'}};
+  return a+JSON.stringify([fixture,...rows]).replaceAll('<','\\u003c')+b;
+ });
+ await page.route(url,route=>route.fulfill({contentType:'text/html',body:html}));
+ await page.goto(url+'#view=reader&edition='+id+'&section=fact');
+}
+
+async function checkLiveType(browser,url,errors){
+ for(const [width,height] of [[1440,900],[680,900],[375,812],[320,568]]){
+  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(url+'#view=reader&edition=20&section=diagram&month=2026-10');
+  await page.waitForFunction(()=>window.signalLab);
+  assert.equal(await page.locator('.app').getAttribute('data-workspace'),'calendar');
+  assert.match(await page.locator('#archiveMessage').innerText(),/unavailable/);
+  assert.ok(await page.evaluate(()=>facts.every(f=>f.id>=54)));
+  await page.goto(url+'#view=reader&edition=54&section=fact&month=2026-12');
+  const panel=page.locator('.proof');
+  await panel.waitFor();
+  const status=panel.getByRole('status');
+  const select=name=>panel.locator('select[name="'+name+'"]');
+  assert.match(await status.innerText(),/red L spills right/);
+  assert.equal(await panel.locator('svg').count(),2);
+  const original=await panel.locator('svg').last().innerHTML();
+  await select('sampling').press('ArrowDown');
+  assert.equal(await select('sampling').inputValue(),'444');
+  assert.equal(await panel.locator('svg').first().innerHTML(),original);
+  await select('sampling').press('ArrowUp');
+  assert.notEqual(await panel.locator('svg').first().innerHTML(),original);
+  const cases=await panel.evaluate(host=>{
+   const results=[];
+   for(const sampling of ['422','444']) for(const ink of ['red','white','blue','green'])
+    for(const weight of ['1','2','3']) for(const origin of ['0','1']){
+     for(const [name,value] of Object.entries({sampling,ink,weight,origin})) {
+      const menu=host.querySelector('select[name="'+name+'"]');
+      menu.value=value;menu.dispatchEvent(new Event('change',{bubbles:true}));
+     }
+     const [out,ref]=host.querySelectorAll('svg');
+     const expected=sampling==='422'&&ink!=='white'&&!(weight==='2'&&origin==='0');
+     const equal=out.innerHTML===ref.innerHTML;
+     const white=out.firstElementChild.innerHTML===ref.firstElementChild.innerHTML;
+     results.push(equal!==expected && (Number(host.dataset.changed)>0)===expected && white);
+    }
+   return results;
+  });
+  assert.equal(cases.length,48);assert.ok(cases.every(Boolean));
+  await page.reload();await panel.waitFor();
+  assert.equal(await select('origin').inputValue(),'1');
+  assert.equal(await select('ink').inputValue(),'green');
+  await panel.getByRole('button',{name:'Reset',exact:true}).press('Enter');
+  assert.equal(await panel.getAttribute('data-changed'),'66');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth));
+  assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.match(await page.locator('#source a').first().getAttribute('href'),/extron.com.+vector_4k_scaling_brochure/);
+  assert.match(await page.locator('#source a').last().getAttribute('href'),/rfc4175/);
+  const [card] = await Promise.all([page.context().waitForEvent('page'),page.locator('#selectedStory').click()]);
+  await card.waitForLoadState();
+  assert.match(card.url(),/Edition%20054\.png$/);
+  assert.deepEqual(await card.locator('img').evaluate(async image=>{
+    await image.decode();return [image.naturalWidth,image.naturalHeight];
+  }),[1080,1920]);
+  await page.close();
+ }
+}
+
+
 async function checkFrameCadence(browser, url, errors) {
  for (const [width,height] of [[1440,900],[680,900],[375,812],[320,256]]) {
   const reducedMotion = width === 1440 ? 'no-preference' : 'reduce';
   const page = await browser.newPage({viewport:{width,height},reducedMotion});
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(url+'#view=reader&edition=43&section=fact&month=2026-11');
+  await labFixture(page,url,'frame-cadence',90043);
   const reader = page.locator('#readerCadenceMonitor');
   const mode = reader.getByRole('combobox',{name:'Frame Rate mode'});
   const slot = reader.getByRole('slider',{name:'Output frame slot'});
@@ -49,21 +157,11 @@ async function checkFrameCadence(browser, url, errors) {
   assert.equal(await lab.getByRole('combobox',{name:'Frame Rate mode'}).inputValue(),'fractional');
   await lab.getByRole('button',{name:'Reset example'}).click();
   assert.match(await lab.getByRole('status').textContent(),/REPEATED PICTURE.*F1000/);
-  await lab.getByRole('button',{name:'Read Edition 043'}).click();
+  await lab.getByRole('button',{name:'Read Edition 90043'}).click();
   assert.equal(await slot.inputValue(),'1002');
   assert.equal(await mode.inputValue(),'integer');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  assert.match(await page.locator('#source a').getAttribute('href'),/aja\.com.*12GM_Manual_v1\.16\.pdf/);
-  const [card] = await Promise.all([
-   page.context().waitForEvent('page'),
-   page.locator('#selectedStory').click()
-  ]);
-  await card.waitForLoadState();
-  assert.match(card.url(),/Edition%20043\.png$/);
-  assert.deepEqual(await card.locator('img').evaluate(async image => {
-   await image.decode();
-   return [image.naturalWidth,image.naturalHeight];
-  }),[1080,1920]);
+  assert.equal(await page.locator('#source a').first().getAttribute('href'),'https://example.org/lab');
   await page.close();
  }
 }
@@ -73,7 +171,7 @@ async function checkQuadSdi(browser,url,errors) {
  for(const [width,height] of matrix){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:width===1440?'no-preference':'reduce'});
   page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(url+'#view=reader&edition=42&section=fact&month=2026-11');
+  await labFixture(page,url,'quad-sdi',90042);
   const reader=page.locator('#readerSdiMonitor');
   const status=reader.getByRole('status');
   const rate=index=>reader.getByRole('combobox',{name:'SDI '+index+' frame rate'});
@@ -134,7 +232,7 @@ async function checkQuadSdi(browser,url,errors) {
   const fitted=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight);
   assert(fitted,'Quad Link Lab must keep the viewport shell contained');
   if(!await lab.isVisible()) await page.getByRole('button',{name:'Adjust inputs',exact:true}).click();
-  await lab.getByRole('button',{name:'Read Edition 042'}).click();
+  await lab.getByRole('button',{name:'Read Edition 90042'}).click();
   assert.equal(await reader.getByRole('slider').inputValue(),'9','Returning to the reader must preserve elapsed time');
   assert.equal(await rate(3).inputValue(),'59.94');
   assert.match(await status.textContent(),/ELIGIBLE/);
@@ -181,7 +279,7 @@ async function checkQuadSdi(browser,url,errors) {
    assert.equal(await page.locator('.reader [role="tab"]').count(),0);
    const complete=await page.evaluate(()=>['#readerFact','#readerWhy p','#readerCheck p'].every((selector,index)=>document.querySelector(selector).textContent===[selected.fact,selected.why,selected.takeaway][index]));
    assert(complete);
-   assert(await page.locator('#source a').isVisible());
+   assert(await page.locator('#source a').first().isVisible());
    await page.evaluate(()=>{const edition=facts.find(f=>f.illustration?.alternateBody);if(edition)display(edition);});
    const control=page.locator('.diagramModes button').last();
    if(await control.count()){
@@ -232,8 +330,10 @@ async function checkQuadSdi(browser,url,errors) {
   await page.reload();await page.waitForFunction(()=>window.signalLab);assert.equal(await page.locator('#labMode').inputValue(),'redundancy');assert.match(await page.locator('#labControlCondition').textContent(),/interrupted/);
   await page.close();
  }
+ await checkLiveType(browser,process.env.SDI_BLOG_URL||url,errors);
  await checkQuadSdi(browser,process.env.SDI_BLOG_URL||url,errors);
  await checkFrameCadence(browser,process.env.SDI_BLOG_URL||url,errors);
+ await checkEditorialTracks(browser,process.env.SDI_BLOG_URL||url);
  assert.deepEqual(errors,[]);const report={url,browser:browser.version(),views,errors};console.log(JSON.stringify(report));
  if(process.env.EVIDENCE_DIR)require('node:fs').writeFileSync(process.env.EVIDENCE_DIR+'/public-results.json',JSON.stringify(report,null,2));
  await browser.close();

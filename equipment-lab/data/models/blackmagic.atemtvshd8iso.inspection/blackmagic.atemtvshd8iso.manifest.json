@@ -18,8 +18,8 @@
     },
     "definition": {
       "name": "blackmagic.atemtvshd8iso.definition.json",
-      "bytes": 987743,
-      "sha256": "38755e37e559e053b04e8766e9e8bb4ca851025570069f8ea3cca51d0df7eb62"
+      "bytes": 987710,
+      "sha256": "da41b38e39c6a60189d6b0dc53906187915ba97a8f8f18b2b6435dc09011c548"
     }
   },
   "sourceHashes": {
@@ -62,5 +62,5 @@
     "includeCustomExtensions": false,
     "compression": "none"
   },
-  "qualification": "Not qualified. Approximate inspection geometry from the pinned FMP source; no physical comparison."
+  "qualification": "Not qualified. Approximate inspection geometry from the pinned source; no physical comparison."
 }

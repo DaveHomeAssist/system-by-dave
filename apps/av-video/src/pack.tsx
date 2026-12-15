@@ -13,7 +13,7 @@ import { createDraftSession, draftSnapshot, DRAFT_INDEX, readLayout, writeLayout
 import { download, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
 import { applyImport, emptyDocument, LEGACY, loadDocument, parseDocument, Module, newRoute, Preview, previewImport, Route, routeGaps, sampleDocument, saveDocument, STORE, uid, VideoDocument } from "./model";
 
-/* AV Video panel pack (docs/av-suite-shell.md): signal flow, patch, inspector,
+/* Video panel pack (docs/av-suite-shell.md): signal flow, patch, inspector,
    live switcher panels, displays, cameras, playback, checks and the Project
    document. Draft store (docs/av-console.md): unsaved record edits and
    unstored layout. */
@@ -172,8 +172,8 @@ export function useVideoPack(host: PackHost): Pack {
     const shortcut = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey || document.querySelector("dialog[open]")) return;
       if ((event.target as HTMLElement)?.closest("input,textarea,[contenteditable=true]")) return;
-      // In the suite shell, undo belongs to AV Video only while one of its panels is on screen.
-      if (document.querySelector("[data-app]") && !document.querySelector('[data-app="AV Video"]')) return;
+      // In the suite shell, undo belongs to Video only while one of its panels is on screen.
+      if (document.querySelector("[data-app]") && !document.querySelector('[data-app="Video"]')) return;
       const key = event.key.toLowerCase();
       if (key === "z") { event.preventDefault(); if (event.shiftKey) redoEdit(); else undoEdit(); }
       else if (key === "y") { event.preventDefault(); redoEdit(); }
@@ -250,7 +250,7 @@ export function useVideoPack(host: PackHost): Pack {
       case "patch": return { body: <section className="route-browser" aria-label="Patch routes">
           <div className="panel-heading"><div><h2>Video patch</h2><p>One route list. Every view stays in sync.</p></div>{!flowBeside && <button type="button" className="primary" onClick={add}>Add route</button>}</div>
           <div className="filters"><input aria-label="Search routes" type="search" placeholder="Search routes…" value={search} onChange={e => setSearch(e.target.value)} /><select aria-label="Filter status" value={status} onChange={e => setStatus(e.target.value)}><option value="all">All statuses</option>{Array.from(new Set([...statuses, ...doc.routes.map(r => r.status)])).map(s => <option key={s} value={s}>{s || "Unspecified"}</option>)}</select></div>
-          <div className="route-list">
+          <div className="route-list" role="region" aria-label="Filtered video routes" tabIndex={0}>
             {!doc.routes.length ? (flowBeside ? <div className="empty compact"><h3>No routes yet</h3><p>Connect devices on Signal Flow, or create a route here. Both views edit the same plan.</p></div> : <div className="empty"><span className="empty-symbol" aria-hidden="true">↗</span><h3>Build your video path</h3><p>Connect sources to destinations, assign inputs, and track checks in one plan.</p><button type="button" className="primary" onClick={add}>Create first route</button><button type="button" onClick={() => replace(sampleDocument())}>Try a sample plan</button><button type="button" onClick={() => show("project")}>Import existing sheets</button></div>) : !visible.length ? <div className="empty"><h3>No matching routes</h3><button type="button" onClick={() => { setSearch(""); setStatus("all"); }}>Clear filters</button></div> : visible.map((r, index) => <button type="button" className={`route-card ${selected === r.id ? "selected" : ""}`} key={r.id} onClick={() => choose(r.id)} aria-pressed={selected === r.id}>
               <span className="route-card-title"><span className="route-number">{String(index + 1).padStart(2, "0")}</span><strong>{r.route || r.source || "Untitled route"}</strong><span className={`status status-${r.status === "issue" ? "issue" : "normal"}`}>{r.status || "Unspecified"}</span></span>
               <span className="patch-summary"><span><small>Source</small>{r.source || "—"}</span><span><small>Input</small>{r.input || "—"}</span><span><small>Destination</small>{r.destination || "—"}</span></span>
@@ -291,11 +291,11 @@ export function useVideoPack(host: PackHost): Pack {
   </>;
   const actions = <div className="history-actions" aria-label="Edit history"><button type="button" onClick={undoEdit} disabled={!history.past.length} title="Undo (⌘/Ctrl Z)">↶ Undo</button><button type="button" onClick={redoEdit} disabled={!history.future.length} title="Redo (⌘/Ctrl Shift Z)">↷ Redo</button></div>;
   return {
-    id: "video", label: "AV Video", title: doc.title, summary: `${doc.routes.length} routes · ${doc.displays.length} destinations · ${doc.shots.length} shots · ${doc.cues.length} cues · ${dirty ? "Unsaved changes" : baseline.current ? "Saved in this browser" : "New plan"}`,
+    id: "video", label: "Video", title: doc.title, summary: `${doc.routes.length} routes · ${doc.displays.length} destinations · ${doc.shots.length} shots · ${doc.cues.length} cues · ${dirty ? "Unsaved changes" : baseline.current ? "Saved in this browser" : "New plan"}`,
     dirty, blocked: Boolean(initial.error), save, exportDoc, status: message, problem: problem || Object.values(recoveryProblems).some(Boolean), notify,
     recovery: { offer: draftOffer ? { at: draftOffer.at, baseline: draftOffer.baseline } : null, restore: restoreDraft, discard: discardDraft, errors: Object.values(recoveryProblems).filter(Boolean) },
     render: renderPanel, dialogs, actions, quick, library, views, storeViews, layout: layoutPersist,
   };
 }
 
-export const videoPack: PackDef = { id: "video", label: "AV Video", consoleId: "av-video", library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useVideoPack };
+export const videoPack: PackDef = { id: "video", label: "Video", consoleId: "av-video", library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useVideoPack };

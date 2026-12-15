@@ -1,0 +1,6 @@
+[data-av-terms]:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-block:12px}
+[data-av-terms]>strong{font-size:.875rem;margin-inline-end:4px}
+[data-av-terms] button[data-term]{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:4px 10px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:5px;cursor:pointer}
+[data-av-terms] button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.av-term-tip:not([hidden]){display:block;position:fixed;z-index:1500;box-sizing:border-box;width:max-content;max-width:min(23rem,calc(100vw - 16px));padding:10px 14px;border:1px solid #aebcca;border-radius:6px;background:#14202c;color:#fff;box-shadow:0 3px 12px #0004;font:1rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere;text-align:start}
+@media print{[data-av-terms],.av-term-tip{display:none!important}}

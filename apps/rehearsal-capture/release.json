@@ -1,8 +1,8 @@
 {
   "schema": "system-by-dave.rehearsal-capture-release.v1",
   "sourceRepository": "DaveHomeAssist/frozen-rehearsal-capture",
-  "sourceCommit": "9607a806a0099af9b191cd9e849a30ce8172fae0",
+  "sourceCommit": "456b17e43d2b2a641df84a1dc226eb026fc94762",
   "sourcePath": "viewer/dist/rehearsal-review.html",
-  "sourceSha256": "92e37ac7aae701d47152eef4a6fa167df011ef444525251a7ca04496ecc35976",
-  "viewerBuilt": "2026-11-20T08:18:09Z"
+  "sourceSha256": "0c47d9dfea4f22fe76bcca2d6b5c3495515b3898e1f68542fa7c6a4f3e344a83",
+  "viewerBuilt": "2026-12-06T14:30:55Z"
 }

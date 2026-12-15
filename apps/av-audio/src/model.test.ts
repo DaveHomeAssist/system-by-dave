@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { apply, blank, INPUT_STATUSES, LEGACY, LINE_CHECK_STATUSES, load, newRow, PATCH_STATUSES, preview, save, SPEAKER_STATUSES, STORE } from "./model";
+import { apply, blank, channelStatus, editChannel, statusConflicts, INPUT_STATUSES, LEGACY, LINE_CHECK_STATUSES, load, newRow, PATCH_STATUSES, preview, save, SPEAKER_STATUSES, STORE } from "./model";
 const raw = JSON.stringify({ schema:"input-list.v1", rows:[{id:"one",ch:7,source:"Vocal",patch:"SB-A/7",stand:"Downstage",owner:"A2",notes:"Keep"}] });
 
 describe("Speaker status choice parity",()=>{
@@ -239,5 +239,31 @@ describe("reviewed import boundaries",()=>{
     expect(loaded.raw).toBe(raw);
     expect(loaded.error).toMatch(/unreadable/);
     expect(loaded.doc.channels).toHaveLength(0);
+  });
+});
+
+describe("Channel status trust", () => {
+  it("repatching a passed channel returns its line check to pending and surfaces conflicts", () => {
+    const row = { ...newRow(), channel: "7", source: "Lav 1", input: "SB-A/7", patchStatus: "ready", inputStatus: "checked", lineCheckStatus: "passed", status: "passed" };
+    const issue = editChannel(row, "patchStatus", "issue");
+    expect(issue).toMatchObject({ lineCheckStatus: "pending", status: "pending", inputStatus: "patched", patchStatus: "issue" });
+    const moved = editChannel(row, "input", "SB-B/3");
+    expect(moved.lineCheckStatus).toBe("pending");
+    expect(editChannel(row, "patchStatus", "ready").lineCheckStatus).toBe("passed");
+    const legacy = { ...row, patchStatus: "issue" };
+    expect(statusConflicts(legacy)).toEqual(["Patch issue but line check passed", "Patch issue but input checked"]);
+    expect(channelStatus(legacy)).toBe("issue");
+    expect(channelStatus(issue)).toBe("issue");
+  });
+  it("an import that could land on two sources for one channel must be resolved, not auto-assigned", async () => {
+    const inputs = JSON.stringify({ rows: [{ id: "a", ch: 7, source: "Lav 1" }, { id: "b", ch: 7, source: "Handheld 2" }] });
+    const doc = apply(blank(), await preview(inputs, "inputs.json", LEGACY[0]));
+    expect(doc.channels).toHaveLength(2);
+    const check = JSON.stringify({ items: [{ id: "c", channel: "7", status: "passed" }] });
+    const pending = await preview(check, "check.json", LEGACY[2]);
+    expect(() => apply(doc, pending)).toThrow(/Resolve before importing: channel 7 \(Lav 1, Handheld 2\)/);
+    expect(doc.channels.map(row => row.lineCheckStatus)).toEqual(["", ""]);
+    const named = await preview(JSON.stringify({ items: [{ id: "c", channel: "7", source: "Lav 1", status: "passed" }] }), "named.json", LEGACY[2]);
+    expect(apply(doc, named).channels.map(row => row.lineCheckStatus)).toEqual(["passed", ""]);
   });
 });

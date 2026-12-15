@@ -1,8 +1,11 @@
 import { useMemo, useRef, useState } from "react";
 import type { Panel, View } from "../../shared/av-console/layout";
 import { download, errorText, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
-import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview } from "../../../show-ops/model.mjs";
+import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, taskBlocker, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview } from "../../../show-ops/model.mjs";
 import { DEFAULT_VIEWS, LIBRARY, loadDocument, parseDocument, preserveWorkspace, saveDocument, type ShowDocument } from "./model";
+import { useTechRider } from "./TechRider";
+import { GigChecklist } from "./GigChecklist";
+import { GigTemplatePicker } from "./GigTemplatePicker";
 import { useRecovery } from "./recovery";
 
 /* Show Ops panel pack (docs/av-suite-shell.md): rooms, crew, tasks, the live
@@ -39,10 +42,11 @@ function Records({ kind, rows, add, edit, remove }: { kind: Kind; rows: RecordRo
     <div className="ops-records">
       {!rows.length && <p className="ops-empty">No {kind} yet. Add the first {singular[kind]} above.</p>}
       {rows.map((row, index) => <article key={row.id} className="ops-record record" data-id={row.id}>
-        <div className="ops-record-heading"><strong>{String(index + 1).padStart(2, "0")}</strong><span>{row.status}</span></div>
+        <div className="ops-record-heading"><strong>{String(index + 1).padStart(2, "0")}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) ? " · Blocked" : ""}</span></div>
         <label>Name<input data-field="name" value={row.name} maxLength={500} onChange={e => edit(row.id, "name", e.target.value)} /></label>
         <label>Details<input data-field="detail" value={row.detail} maxLength={2000} onChange={e => edit(row.id, "detail", e.target.value)} /></label>
         <label>Status<select data-field="status" value={row.status} onChange={e => edit(row.id, "status", e.target.value)}>{statuses[kind].map(status => <option key={status}>{status}</option>)}</select></label>
+        {kind === "tasks" && <label>Unresolved blocker<input data-field="blocker" value={taskBlocker(row)} maxLength={2000} placeholder="Leave empty when resolved" onChange={e => edit(row.id, "blocker", e.target.value)} /></label>}
         <SourceDetails row={row} />
         <button type="button" className="ops-remove" aria-label={`Remove ${row.name}`} onClick={() => remove(row.id)}>Remove</button>
       </article>)}
@@ -57,6 +61,7 @@ export function useShowOpsPack(host: PackHost): Pack {
   });
   const [doc, setDoc] = useState<ShowDocument>(initial.doc);
   const [saved, setSaved] = useState(JSON.stringify(initial.doc));
+  const rider = useTechRider(doc.show, doc.date);
   const baseline = useRef(initial.raw);
   const currentDoc = useRef(doc); currentDoc.current = doc;
   const dirty = JSON.stringify(doc) !== saved;
@@ -70,7 +75,7 @@ export function useShowOpsPack(host: PackHost): Pack {
   const views = useMemo(() => doc.workspace?.views.length ? doc.workspace.views : DEFAULT_VIEWS, [doc.workspace]);
   const open = handoff(doc);
   function notify(text: string, error = false) { setMessage(text); setProblem(error); host.notify(text, error); }
-  function recoverDocument(next: ShowDocument) { setDoc(next); setCopy(null); setPending(null); host.resetLayout(); }
+  function recoverDocument(next: ShowDocument) { rider.clear(); setDoc(next); setCopy(null); setPending(null); host.resetLayout(); }
 
   async function store() {
     try {
@@ -125,7 +130,7 @@ export function useShowOpsPack(host: PackHost): Pack {
     if (!pending) return;
     try {
       if (JSON.stringify(doc) !== pending.before || localStorage.getItem(KEY) !== pending.stored) throw new Error("Show Ops changed after preview. Review the backup again before replacing edits.");
-      setDoc(pending.doc); setPending(null); setCopy(null); host.resetLayout();
+      rider.clear(); setDoc(pending.doc); setPending(null); setCopy(null); host.resetLayout();
       notify("Backup loaded as unsaved edits. Save to keep it on this device.");
     } catch (error) { setPending(null); notify(errorText(error, fallback), true); }
   }
@@ -139,13 +144,21 @@ export function useShowOpsPack(host: PackHost): Pack {
     }
     if (type === "handoff") return { body: <div className="ops-scroll" data-web2-scroll role="region" aria-label="Current show handoff" tabIndex={0}>
       <h2>{doc.show || "Untitled show"}</h2><p>{doc.date || "Date not set"}</p><p className="ops-note">{doc.notes || "No operating notes yet."}</p>
-      {(["rooms", "crew", "tasks"] as Kind[]).map(kind => <section key={kind}><h3>{kind === "rooms" ? "Rooms needing attention" : kind === "crew" ? "Crew not released" : "Tasks not done"} <span>{open[kind].length}</span></h3>{open[kind].length ? <ul>{open[kind].map(row => <li key={row.id}><strong>{row.name}</strong><span>{row.status}{row.detail && ` · ${row.detail}`}</span></li>)}</ul> : <p className="ops-empty">Clear</p>}</section>)}
+      {(["rooms", "crew", "tasks"] as Kind[]).map(kind => <section key={kind}><h3>{kind === "rooms" ? "Rooms needing attention" : kind === "crew" ? "Crew not released" : "Tasks not done or blocked"} <span>{open[kind].length}</span></h3>{open[kind].length ? <ul>{open[kind].map(row => <li key={row.id}><strong>{row.name}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) && ` · Unresolved blocker: ${taskBlocker(row)}`}{row.detail && ` · ${row.detail}`}</span></li>)}</ul> : <p className="ops-empty">Clear</p>}</section>)}
       <p className="ops-muted">Internal operating summary. Confirm client-facing output before sharing it.</p>
     </div> };
     return { context: doc.show || "Untitled show", body: <div className="ops-scroll ops-backup" data-web2-scroll role="region" aria-label="Show Ops document" tabIndex={0}>
+      <GigTemplatePicker review={file => void readFile(file)} cancelPreview={() => { reading.current++; setPending(null); }} />
+      <GigChecklist key={doc.show} doc={doc}
+        add={rows => {
+          if (doc.tasks.length + rows.length > 2000) { notify("The show can hold up to 2,000 tasks.", true); return; }
+          setDoc(current => ({ ...current, tasks: [...current.tasks, ...rows.filter(row => !current.tasks.some(task => task.id === row.id))] }));
+        }}
+        toggle={row => setDoc(current => preserveWorkspace(current, updateRecord(current, "tasks", row.id, "status", row.status === "Done" ? "Open" : "Done")))} />
+      {rider.editor}
+      <section><h2>Restore a Show Ops backup</h2>{fileInput("import", "JSON backup")}<div id="preview">{pending && <div className="ops-preview"><strong>{pending.doc.show || "Untitled show"}</strong><p>{pending.doc.date || "No date"} · {pending.doc.rooms.length} rooms · {pending.doc.crew.length} crew · {pending.doc.tasks.length} tasks</p><button id="confirm-import" className="primary" onClick={confirmRestore}>Replace current show</button><button id="cancel-import" onClick={() => { reading.current++; setPending(null); notify("Import cancelled. Nothing saved."); }}>Cancel</button></div>}</div></section>
       <section className="ops-form"><h2>Show</h2><label>Show name<input id="name" maxLength={200} value={doc.show} onChange={e => setDoc(d => ({ ...d, show: e.target.value }))} placeholder="e.g. Fall gala" /></label><label>Show date<input id="date" type="date" value={doc.date} onChange={e => setDoc(d => ({ ...d, date: e.target.value }))} /></label><label className="ops-notes">Operating notes<textarea id="notes" maxLength={10000} value={doc.notes} onChange={e => setDoc(d => ({ ...d, notes: e.target.value }))} placeholder="Venue, contacts, briefing…" /></label></section>
       <section><h2>Save and backup</h2><p>Export current edits, views and exact source text. Copies may contain crew phone numbers; keep backups private.</p><button id="saveDocBtn" className="primary" disabled={blocked} onClick={() => void store()}>Save show</button><button id="export" onClick={() => download("show-ops-backup.json", JSON.stringify(doc, null, 2))}>Export JSON</button>{initial.raw !== null && blocked && <button onClick={() => download("show-ops-original.txt", initial.raw!)}>Download original saved bytes</button>}</section>
-      <section><h2>Restore a Show Ops backup</h2>{fileInput("import", "JSON backup")}<div id="preview">{pending && <div className="ops-preview"><strong>{pending.doc.show || "Untitled show"}</strong><p>{pending.doc.date || "No date"} · {pending.doc.rooms.length} rooms · {pending.doc.crew.length} crew · {pending.doc.tasks.length} tasks</p><button id="confirm-import" className="primary" onClick={confirmRestore}>Replace current show</button><button id="cancel-import" onClick={() => { reading.current++; setPending(null); notify("Import cancelled. Nothing saved."); }}>Cancel</button></div>}</div></section>
       {(Object.keys(copies) as CopyType[]).map(type => {
         const config = copies[type], review = copy?.type === type ? copy : null;
         return <section key={type}><h2>Copy {config.label}</h2><p>Reviewed one-way copy. Originals stay unchanged. Every copy begins <strong>{config.status}</strong>; original statuses are retained, not treated as acceptance.{type === "task" && " Done, canceled and deferred tasks are excluded."}{type === "crew" && " Wrapped members are excluded. Called does not confirm attendance."}</p>

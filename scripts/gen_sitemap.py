@@ -58,12 +58,25 @@ STATIC_PAGES = [
     ("scorecard/", "monthly", "0.6"),
     ("noteforge/", "monthly", "0.7"),
     ("console-guide/", "monthly", "0.7"),
+    ("av-search/", "weekly", "0.8"),
+    ("console-guide/protocols/", "monthly", "0.7"),
+    ("console-guide/desks/", "monthly", "0.7"),
+    # avbydave.com stickers page (indexable, like erosynmusic.com/stickers/).
+    ("stickers/", "monthly", "0.5"),
     ("demos/", "weekly", "0.8"),
     ("demos/engineering-daily/", "daily", "0.7"),
     ("demos/frame-sync.html", "monthly", "0.8"),
     ("demos/fault-finding.html", "monthly", "0.8"),
     # avbydave.com's Field Kit: listed only once checkout is live (field_kit_checkout_live).
     ("field-kit/", "monthly", "0.8"),
+    ("field-kit/viewing/", "monthly", "0.7"),
+    ("field-kit/network/", "monthly", "0.7"),
+    ("field-kit/learn/", "monthly", "0.7"),
+    ("field-kit/power-lighting/", "monthly", "0.7"),
+    ("field-kit/troubleshooting/", "monthly", "0.7"),
+    ("field-kit/references/", "monthly", "0.7"),
+    # Rehearsal Capture is public-facing (linked from the avbydave.com home page and the console).
+    ("rehearsal-capture/", "monthly", "0.7"),
     # hat-in-ring/ is a noindex handoff; production lives at hatinring.com.
     # marsscape/ moved to mixmash.games/mars/ (2026-07-03); the page there is a
     # save-migration redirect and should not be indexed.
@@ -92,6 +105,17 @@ STATIC_PAGES = [
 
 TOOL_CHANGEFREQ = "weekly"
 TOOL_PRIORITY = "0.7"
+
+
+def learn_pages():
+    """Learn (avbydave.com/learn/): the library page plus every published article in data/kb/."""
+    index = json.load(io.open(os.path.join(ROOT, "data", "kb", "index.json"), encoding="utf-8"))
+    pages = [("learn/", "weekly", "0.8")]
+    for entry in index["articles"]:
+        path = "learn/%s/" % entry["id"]
+        if os.path.exists(os.path.join(ROOT, path, "index.html")):
+            pages.append((path, "monthly", "0.7"))
+    return pages
 
 
 def load_domain_sites():
@@ -227,11 +251,15 @@ def main():
     entries = []
     if site and site.get('home') == '/' and site.get('landingPage'):
         entries.append(('', when(site['landingPage']), 'weekly', '1.0'))
-    for path, freq, prio in STATIC_PAGES:
+    for path, freq, prio in STATIC_PAGES + learn_pages():
         if not belongs(path):
             continue
         if not path or is_indexable(path):
             entries.append((path, when(path), freq, prio))
+    # avbydave.com/privacy-policy.html is staged from docs/avbydave/privacy-policy.src
+    # (scripts/stage_domain_sites.mjs); /privacy/ is a noindex alias and stays out.
+    if site and site.get('id') == 'avbydave' and os.path.exists(os.path.join(ROOT, 'docs', 'avbydave', 'privacy-policy.src')):
+        entries.append(('privacy-policy.html', when('docs/avbydave/privacy-policy.src'), 'yearly', '0.3'))
     listed = {path for path, _, _, _ in entries}
     for href in registry_tool_pages():
         if href in listed or href in REDIRECT_ONLY or not belongs(href):

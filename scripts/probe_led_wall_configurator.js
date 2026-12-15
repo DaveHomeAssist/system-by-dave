@@ -200,7 +200,7 @@ async function main() {
       if (catalogCount) break;
       await delay(100);
     }
-    if (catalogCount !== 6) throw new Error(`Expected six sourced cabinet profiles, found ${catalogCount}.`);
+    if (catalogCount !== 10) throw new Error(`Expected ten sourced cabinet profiles, found ${catalogCount}.`);
     const catalogVariants = await evaluate(`(() => {
       const select = document.getElementById('ledProfileSelect');
       return Array.from(select.querySelectorAll('option[value^="catalog:"]'), option => {
@@ -260,7 +260,7 @@ async function main() {
       restoredCatalog = await evaluate(`(() => ({ selected: document.getElementById('ledProfileSelect')?.value,
         count: document.querySelectorAll('#ledProfileSelect option[value^="catalog:"]').length,
         note: document.getElementById('ledProfileEvidence')?.textContent }))()`);
-      if (restoredCatalog.count === 6 && restoredCatalog.selected === 'catalog:absen-pl1-9-plus-v2-500x500') break;
+      if (restoredCatalog.count === 10 && restoredCatalog.selected === 'catalog:absen-pl1-9-plus-v2-500x500') break;
       await delay(100);
     }
     if (!restoredCatalog.note.includes('Specification V20240914')) {
@@ -800,10 +800,10 @@ async function main() {
       const state = JSON.parse(localStorage.getItem('avCalculator.v1'));
       return { initial, changed, ledPitch: state.ledPitchMm };
     })()`);
-    if (quick.initial.delay !== '63.9 ms' || quick.initial.projection !== '24.0 ft' || quick.initial.storage !== '162.0 GB'
+    if (quick.initial.delay !== '63.9 ms' || quick.initial.projection !== "24' 0\"" || quick.initial.storage !== '162.0 GB'
       || quick.initial.watts !== '—' || quick.initial.current !== '—' || quick.initial.drop !== '2.40 V'
       || quick.initial.spl !== '75.6 dB' || quick.initial.summary.includes('LED wall:')
-      || quick.changed.delay !== '88.8 ms' || quick.changed.projection !== '30.0 ft'
+      || quick.changed.delay !== '88.8 ms' || quick.changed.projection !== "30' 0\""
       || quick.changed.storage !== '324.0 GB' || quick.changed.current !== '~27.08 A'
       || quick.changed.drop !== '4.80 V' || quick.changed.spl !== '94.0 dB' || quick.ledPitch !== ledBeforeHandoff.ledPitch) {
       throw new Error(`Quick calculator regression failed: ${JSON.stringify(quick)}.`);

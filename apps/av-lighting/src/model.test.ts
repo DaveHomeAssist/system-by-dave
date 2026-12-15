@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { blank, fixture, validate, fromPlotForge, conflicts, hasConflict, KEY, SCHEMA, MAX_MANIFEST_CHARS } from '../../../av-lighting/model.mjs';
+import { blank, fixture, validate, fromPlotForge, conflicts, hasConflict, footprintOf, unknownFootprint, KEY, SCHEMA, MAX_MANIFEST_CHARS } from '../../../av-lighting/model.mjs';
 import { DEFAULT_VIEWS, parsePlan, loadPlan, savePlan } from './model';
 
 const manifest = { kind: 'plotforge-interop-manifest', schemaVersion: 1, generatedAt: '2026-10-12T12:00:00Z', show: { name: 'Synthetic plot', metadata: { venue: 'Hall' } }, positions: [], commentPins: [{ text: 'Retained' }], fixtures: [
@@ -34,9 +34,25 @@ describe('Lighting compatibility and save boundaries', () => {
   it('rejects unsupported, duplicate, excessive and malformed PlotForge sources', () => {
     for (const invalid of [{ ...manifest, schemaVersion: 2 }, { ...manifest, fixtures: [] }, { ...manifest, fixtures: [manifest.fixtures[0], manifest.fixtures[0]] }, { ...manifest, fixtures: [{ id: 'bad', dmx: { address: 0 } }] }, { ...manifest, fixtures: [{ id: 'bad', dmx: [] }] }, { ...manifest, generatedAt: null }, { ...manifest, padding: 'x'.repeat(MAX_MANIFEST_CHARS) }]) expect(() => fromPlotForge(invalid)).toThrow();
   });
-  it('normalizes numeric duplicate starts, excludes spares and never infers footprint overlap', () => {
+  it('normalizes numeric duplicate starts, excludes spares and treats unknown footprints as their start address', () => {
     const plan = { ...blank(), items: [fixture({ id: 'a', universe: '001', address: '00101' }), fixture({ id: 'b', universe: '1', address: '101' }), fixture({ id: 'c', universe: '1', address: '102' }), fixture({ id: 'd', universe: '1', address: '101', status: 'spare' })] };
     const map = conflicts(plan); expect(plan.items.map(row => hasConflict(row, map))).toEqual([true, true, false, false]);
+  });
+  it('detects overlapping footprints and universe overruns, not only identical starts', () => {
+    const plan = validate({ ...blank(), items: [
+      { id: 'w1', unit: '1', fixture: 'Wash 1', universe: '1', address: '101', footprint: '16', status: 'patched' },
+      { id: 'w2', unit: '2', fixture: 'Wash 2', universe: '1', address: '110', mode: '16ch', status: 'patched' },
+      { id: 'w3', unit: '3', fixture: 'Wash 3', universe: '1', address: '126', mode: 'Extended 16-channel', status: 'patched' },
+      { id: 'w4', unit: '4', fixture: 'Wash 4', universe: '1', address: '505', mode: '16', status: 'patched' },
+      { id: 'w5', unit: '5', fixture: 'Wash 5', universe: '2', address: '110', mode: '16ch', status: 'patched' },
+    ] });
+    const map = conflicts(plan);
+    expect(plan.items.map(row => hasConflict(row, map))).toEqual([true, true, false, true, false]);
+    expect(map.get('w1')).toEqual(['Overlaps 2 · Wash 2 on U1 110–116']);
+    expect(map.get('w4')).toEqual(['Footprint runs past channel 512 (ends at 520)']);
+    expect(footprintOf(plan.items[2])).toBe(16);
+    expect(unknownFootprint(fixture({ universe: '1', address: '1', mode: 'Standard' }))).toBe(true);
+    expect('footprint' in fixture({ id: 'old' })).toBe(false);
   });
   it('keeps old plans unchanged and accepts only optional workspace version one', () => {
     expect(parsePlan(blank())).toEqual(blank());
