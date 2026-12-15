@@ -1030,11 +1030,16 @@ function deployMarker(staged, options) {
   }, null, 2)}\n`;
 }
 
-// Every configured site needs a publish step that passes its own deploy key.
+// Every configured site needs a publish step that passes its own deploy key,
+// except a site whose own repository builds and deploys it ("publishedBy").
 function checkWorkflow(config) {
   const workflow = read('.github/workflows/deploy-pages.yml');
   const problems = [];
   for (const site of config.sites) {
+    if (site.publishedBy) {
+      if (workflow.includes(`scripts/publish_domain_site.sh ${site.id} `)) problems.push(`${site.id} is published by ${site.publishedBy}; the Pages workflow must not push to it.`);
+      continue;
+    }
     if (!workflow.includes(`secrets.${site.deployKeySecret}`)) problems.push(`the Pages workflow never passes secrets.${site.deployKeySecret} for ${site.id}.`);
     if (!workflow.includes(`scripts/publish_domain_site.sh ${site.id} _sites/${site.id} ${site.repository} `)) problems.push(`the Pages workflow never publishes ${site.id} to ${site.repository}.`);
   }

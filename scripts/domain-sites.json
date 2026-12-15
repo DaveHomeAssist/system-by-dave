@@ -93,6 +93,7 @@
       "domain": "avbydave.com",
       "repository": "DaveHomeAssist/avbydave",
       "deployKeySecret": "AVBYDAVE_DEPLOY_KEY",
+      "publishedBy": "DaveHomeAssist/avbydave",
       "cutover": true,
       "home": "/",
       "landingPage": "av-home/index.html",

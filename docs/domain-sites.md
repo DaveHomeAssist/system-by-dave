@@ -11,6 +11,12 @@ GitHub Pages repository.
 | `housevideo-walk` | walk.housevideo.app | `DaveHomeAssist/housevideo-walk` | `/fmpwalk/` and the `/fmp-walk/` redirect | 2026-09-20; authenticated walk acceptance pending |
 | `avbydave` | avbydave.com | `DaveHomeAssist/avbydave` | Home page at `/` (from `av-home/`), AV by Dave console at `/av/`, `/av-suite-landing.html` redirect for the retired previous landing, `av-suite.html`, every registry tool and offline page (including `plotforge.html`), `av-workbook.html`, `av-tool-suite/`, and the noindex `/teleprompter/` reader | 2026-09-18 |
 
+**avbydave.com moved to its own repository on 2026-12-15.** Its source, history
+and release checks now live in DaveHomeAssist/avbydave, which builds and deploys
+the site itself; edit AV by Dave pages there. This repository no longer pushes to
+it ("publishedBy" in scripts/domain-sites.json). The avbydave entry stays only so
+the stager keeps writing the systembydave.com redirect stubs for its pages.
+
 `scripts/domain-sites.json` owns this list, each site's home route, robots rules
 and the browser storage its tools own. AV by Dave pages come from
 `js/sbd-registry.js`, so a tool added to the registry is published on

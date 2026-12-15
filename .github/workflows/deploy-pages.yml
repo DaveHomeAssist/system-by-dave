@@ -6,8 +6,9 @@ name: Deploy site to Pages
 # plans, tests, and private pages in the repository. .nojekyll and CNAME are
 # carried through, so no Jekyll processing and the custom domain is preserved.
 # The pages listed in scripts/domain-sites.json are also staged as their own
-# sites and pushed to the Pages repositories for housevideo.app and
-# avbydave.com after this deploy (see docs/domain-sites.md).
+# sites and pushed to the Pages repositories for housevideo.app after this
+# deploy (see docs/domain-sites.md). avbydave.com builds from its own
+# repository, DaveHomeAssist/avbydave, since 2026-12-15.
 on:
   push:
     branches: [main]
@@ -649,9 +650,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: scripts/publish_domain_site.sh housevideo _sites/housevideo DaveHomeAssist/housevideo "$GITHUB_SHA"
 
-      - name: Publish avbydave.com
-        if: ${{ !cancelled() && steps.pages.outputs.deployed == 'true' && github.ref == 'refs/heads/main' }}
-        env:
-          DEPLOY_KEY: ${{ secrets.AVBYDAVE_DEPLOY_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: scripts/publish_domain_site.sh avbydave _sites/avbydave DaveHomeAssist/avbydave "$GITHUB_SHA"
+      # avbydave.com is no longer published from here: since 2026-12-15 it builds
+      # and deploys from its own source in DaveHomeAssist/avbydave. Its pages are
+      # still staged above only so systembydave.com keeps its redirect stubs.
