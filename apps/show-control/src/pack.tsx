@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
-import { CUE_KEY, STORE, emptyRun, fromCueSheet, cueForgeLists, fromCueForge, logEvent, type CallingSource } from '../../../show-control/model.mjs';
+import { CUE_KEY, STORE, emptyRun, fromCueSheet, cueForgeLists, fromCueForge, logEvent, cueState, calledCount, type CallingSource } from '../../../show-control/model.mjs';
 import { DEFAULT_VIEWS, LIBRARY, loadRun, parseRun, retainWorkspace, saveRun, type CallingRun } from './model';
 import { useRecovery } from './recovery';
 
@@ -52,8 +52,8 @@ export function useShowControlPack(host: PackHost): Pack {
     if (!modal.current?.open) trigger.current = document.activeElement as HTMLElement;
     reading.current++; setPending(null); setAction(next); modal.current?.showModal();
   }
-  function call(value: 'Go' | 'Hold' | 'Resume') {
-    if (blocked || (value === 'Go' && (run.held || !cue)) || (value === 'Hold' && (!cue || run.held)) || (value === 'Resume' && !run.held)) return;
+  function call(value: 'Go' | 'Rehearse' | 'Hold' | 'Resume') {
+    if (blocked || ((value === 'Go' || value === 'Rehearse') && (run.held || !cue)) || (value === 'Hold' && (!cue || run.held)) || (value === 'Resume' && !run.held)) return;
     setRun(retainWorkspace(run, logEvent(run, value))); notify(`${value} recorded locally. Save the run; no outputs were triggered.`);
   }
   async function store() {
@@ -120,8 +120,8 @@ export function useShowControlPack(host: PackHost): Pack {
   </div>;
   function openSetup() { if (!host.show('setup')) notify('Setup needs a free slot in this view.'); }
   function render(type: string, _panel: Panel) {
-    if (type === 'deck') return { context: run.held ? 'HOLD' : `${clock} · Human call tracking`, body: <div className="call-deck"><div className="call-cue-detail" data-web2-scroll tabIndex={0} role="region" aria-label="On deck cue details"><p className="call-eyebrow">{run.held ? 'ON HOLD' : 'ON DECK'}</p><h2>{cue ? `${cue.number} · ${cue.action}` : run.cues.length ? 'End of run' : 'No cues loaded'}</h2><p>{cue ? [cue.time, cue.owner, cue.notes].filter(Boolean).join(' · ') : <button type="button" onClick={openSetup}>Open Setup to add cues</button>}</p></div><div className="call-buttons"><button className="primary" disabled={blocked || run.held || !cue} onClick={() => call('Go')}>Log Go →</button><button disabled={blocked || run.held || !cue} onClick={() => call('Hold')}>Log Hold</button><button disabled={blocked || !run.held} onClick={() => call('Resume')}>Log Resume</button></div></div> };
-    if (type === 'cues') return { context: `${run.current}/${run.cues.length} called`, body: <div className="call-list" data-web2-scroll tabIndex={0} role="region" aria-label="Cue rundown">{!run.cues.length && <p>No cues loaded. Add a cue or review a source in Setup.</p>}{run.cues.map((item, index) => <button className="call-cue" key={item.id} disabled={blocked} aria-current={index === run.current ? 'step' : undefined} aria-label={`Select cue ${item.number || index + 1}: ${item.action}`} onClick={() => { setRun(r => ({ ...r, current: index })); notify('Cue selected. Save to keep this position.'); }}><strong>{item.number} · {item.action}</strong><span>{[item.time, item.owner, item.status, index < run.current ? 'Called' : ''].filter(Boolean).join(' · ')}</span><small>{item.notes}</small></button>)}</div> };
+    if (type === 'deck') return { context: run.held ? 'HOLD' : `${clock} · Human call tracking`, body: <div className="call-deck"><div className="call-cue-detail" data-web2-scroll tabIndex={0} role="region" aria-label="On deck cue details"><p className="call-eyebrow">{run.held ? 'ON HOLD' : 'ON DECK'}</p><h2>{cue ? `${cue.number} · ${cue.action}` : run.cues.length ? 'End of run' : 'No cues loaded'}</h2><p>{cue ? [cue.time, cue.owner, cue.notes].filter(Boolean).join(' · ') : <button type="button" onClick={openSetup}>Open Setup to add cues</button>}</p></div><div className="call-buttons"><button className="primary" disabled={blocked || run.held || !cue} onClick={() => call('Go')}>Log Go →</button><button disabled={blocked || run.held || !cue} onClick={() => call('Rehearse')}>Log Rehearsal</button><button disabled={blocked || run.held || !cue} onClick={() => call('Hold')}>Log Hold</button><button disabled={blocked || !run.held} onClick={() => call('Resume')}>Log Resume</button></div></div> };
+    if (type === 'cues') return { context: `${calledCount(run)}/${run.cues.length} called`, body: <div className="call-list" data-web2-scroll tabIndex={0} role="region" aria-label="Cue rundown">{!run.cues.length && <p>No cues loaded. Add a cue or review a source in Setup.</p>}{run.cues.map((item, index) => <button className="call-cue" key={item.id} disabled={blocked} aria-current={index === run.current ? 'step' : undefined} aria-label={`Select cue ${item.number || index + 1}: ${item.action}`} onClick={() => { setRun(r => ({ ...r, current: index })); notify('Cue selected. Selecting moves the position only and is not logged as a call. Save to keep this position.'); }}><strong>{item.number} · {item.action}</strong><span>{[item.time, item.owner, item.status, cueState(run, index)].filter(Boolean).join(' · ')}</span><small>{item.notes}</small></button>)}</div> };
     if (type === 'notes') return { body: <label className="call-notes">Operator notes<textarea disabled={blocked} value={run.notes} maxLength={5000} onChange={e => setRun(r => ({ ...r, notes: e.target.value }))} /></label> };
     if (type === 'log') return { context: 'Local human calls · no triggers', body: <div className="call-list" data-web2-scroll tabIndex={0} role="region" aria-label="Call history">{!run.events.length ? <p>No calls recorded yet.</p> : run.events.map((event, i) => <article className="call-event" key={`${event.at}-${i}`}><strong>{event.action}{event.cue && ` · ${event.cue}`}</strong><time>{new Date(event.at).toLocaleString()}</time></article>)}</div> };
     const compact = window.innerHeight < 500;

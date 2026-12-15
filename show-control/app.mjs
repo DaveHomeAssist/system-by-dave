@@ -1,4 +1,4 @@
-import { STORE, CUE_KEY, emptyRun, validate, fromCueSheet, cueForgeLists, fromCueForge, logEvent, save } from './model.mjs';
+import { STORE, CUE_KEY, emptyRun, validate, fromCueSheet, cueForgeLists, fromCueForge, logEvent, save, cueState, calledCount } from './model.mjs';
 if (window.parent !== window && new URLSearchParams(location.search).get('sbdEmbed') === 'console') document.documentElement.dataset.sbdEmbed = 'console';
 const $ = id => document.getElementById(id);
 let baseline = null, run = emptyRun(), dirty = false, blocked = false, unreadableRaw = null, rawExported = false, bootProblem = '';
@@ -13,9 +13,9 @@ function render() {
   $('cue-detail').textContent = cue ? [cue.time, cue.owner, cue.notes].filter(Boolean).join(' · ') : run.cues.length ? 'Every cue has been called. Select a cue to review or repeat it.' : 'Preview a Cue Sheet in Setup, then confirm the copy.';
   $('run-status').textContent = run.held ? 'HOLD — Log Go is disabled until Log Resume' : cue ? 'Ready to record a call' : 'No cue on deck';
   buttons.go.disabled = run.held || !cue; buttons.hold.disabled = run.held || !cue; buttons.resume.disabled = !run.held;
-  $('count').textContent = `${run.current} / ${run.cues.length} called`;
+  $('count').textContent = `${calledCount(run)} / ${run.cues.length} called`;
   const list = $('cues'); list.replaceChildren();
-  run.cues.forEach((item, index) => { const b = document.createElement('button'); b.type = 'button'; b.className = `cue${index === run.current ? ' active' : ''}`; b.setAttribute('aria-label', `Select cue ${item.number || index + 1}: ${item.action}`); b.append(`${item.number || index + 1}  ${item.action || 'Untitled cue'}`); const small = document.createElement('small'); small.textContent = `${item.status || 'Cue'} · ${item.time || 'No time'} · ${item.owner || 'Unassigned'}${index < run.current ? ' · Called' : ''}`; b.append(small); b.addEventListener('click', () => { run.current = index; dirty = true; render(); message('Cue selected. Save to keep this position.'); }); list.append(b); });
+  run.cues.forEach((item, index) => { const b = document.createElement('button'); b.type = 'button'; b.className = `cue${index === run.current ? ' active' : ''}`; b.setAttribute('aria-label', `Select cue ${item.number || index + 1}: ${item.action}`); b.append(`${item.number || index + 1}  ${item.action || 'Untitled cue'}`); const small = document.createElement('small'); small.textContent = `${item.status || 'Cue'} · ${item.time || 'No time'} · ${item.owner || 'Unassigned'}${cueState(run, index) ? ` · ${cueState(run, index)}` : ''}`; b.append(small); b.addEventListener('click', () => { run.current = index; dirty = true; render(); message('Cue selected. Save to keep this position.'); }); list.append(b); });
   $('notes').value = run.notes;
   const events = $('events'); events.replaceChildren();
   if (!run.events.length) events.textContent = 'No calls recorded yet.';

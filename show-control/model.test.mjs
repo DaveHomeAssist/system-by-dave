@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STORE, emptyRun, fromCueSheet, cueForgeLists, fromCueForge, logEvent, save, validate } from './model.mjs';
+import { STORE, emptyRun, fromCueSheet, cueForgeLists, fromCueForge, logEvent, save, validate , cueState, calledCount } from './model.mjs';
 
 test('Cue Sheet copy retains every original row and advances only the private run', () => {
   const original = { title: 'General Session', rows: [{ id: 'a', number: '001', action: 'Doors', custom: { layer: 2 } }, { id: 'b', number: '002', action: 'Walk on' }] };
@@ -64,4 +64,28 @@ test('CueForge rejects ambiguous or malformed identities before offering a list'
   assert.throws(() => read({ ...source, cueLists: [{ ...source.cueLists[0], cues: [source.cueLists[0].cues[0], { ...source.cueLists[0].cues[0] }] }, source.cueLists[1]] }), /duplicate cue ID/);
   assert.throws(() => read({ ...source, cueLists: [{ ...source.cueLists[0], cues: [{ ...source.cueLists[0].cues[0], number: 1 }] }, source.cueLists[1]] }), /number is invalid/);
   assert.throws(() => read({ ...source, cueLists: [{ ...source.cueLists[0], cues: [{ ...source.cueLists[0].cues[0], id: 'x'.repeat(101) }] }, source.cueLists[1]] }), /ID is invalid or too long/);
+});
+
+test('selecting a cue is not a call: passed cues read Skipped until a Go is logged for that cue', () => {
+  const run = fromCueSheet(JSON.stringify({ rows: [{ number: '1', action: 'Doors' }, { number: '2', action: 'Walk on' }, { number: '3', action: 'Video' }] }));
+  const selected = { ...run, current: 1 };
+  assert.equal(selected.events.length, 0);
+  assert.equal(cueState(selected, 0), 'Skipped');
+  assert.equal(calledCount(selected), 0);
+  const called = logEvent(selected, 'Go', '2026-12-15T12:00:00Z');
+  assert.equal(called.events[0].cueId, run.cues[1].id);
+  assert.equal(cueState(called, 1), 'Called');
+  assert.equal(cueState(called, 0), 'Skipped');
+  const rehearsed = logEvent(called, 'Rehearse', '2026-12-15T12:01:00Z');
+  assert.equal(cueState(rehearsed, 2), 'Rehearsed');
+  assert.equal(rehearsed.current, 3);
+  assert.equal(calledCount(rehearsed), 1);
+});
+
+test('older call logs without cue ids still mark their cues Called by number', () => {
+  const run = fromCueSheet(JSON.stringify({ rows: [{ number: '1', action: 'Doors' }, { number: '2', action: 'Walk on' }] }));
+  const old = validate({ ...run, current: 1, events: [{ at: '2026-10-07T12:00:00Z', action: 'Go', cue: '1' }] });
+  assert.equal(old.events[0].cueId, undefined);
+  assert.equal(cueState(old, 0), 'Called');
+  assert.equal(cueState(old, 1), '');
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { KEY, SOURCES, emptyPlan, stageLegacy, type SourceKind } from '../../../the-shop/model.mjs';
-import { DEFAULT_VIEWS, DRAFT_KEY, filterItems, loadPlan, normalizeItemEdit, parsePlan, quantityLabel, retainWorkspace, savePlan } from './model';
+import { DEFAULT_VIEWS, DRAFT_KEY, filterItems, isDispatchReady, loadPlan, normalizeItemEdit, parsePlan, quantityLabel, readinessNote, retainWorkspace, savePlan, shopCounts } from './model';
 import { createDraftSession, draftSnapshot } from '../../shared/av-console/drafts';
 
 function storage() {
@@ -86,5 +86,29 @@ describe('Shop native workspace and persistence', () => {
     expect((await session.sync(plan, null, true, plan.name)).ok).toBe(true);
     expect(draftSnapshot(store, DRAFT_KEY, 'shop', parsePlan).draft?.doc).toEqual(plan); expect(store.getItem(KEY)).toBeNull();
     store.setItem(DRAFT_KEY, '{changed elsewhere'); expect((await session.sync(plan, null, true, plan.name)).error).toMatch(/another tab/); expect(store.getItem(DRAFT_KEY)).toBe('{changed elsewhere');
+  });
+});
+
+describe('Shop held and dispatch readiness', () => {
+  const base = { id: 'sdi', title: 'SDI jumpers', caseId: '', department: 'Video', owner: '', location: '', destination: '', notes: '', phase: 'prep', source: null, original: null };
+  const plan = () => parsePlan({ ...emptyPlan(), items: [
+    { ...base, id: 'sdi', status: 'ready', blocker: 'Two jumpers failed test', requestedQty: 4, packedQty: 2 },
+    { ...base, id: 'held', title: 'Spare kit', status: 'hold', blocker: '', requestedQty: null, packedQty: null },
+    { ...base, id: 'short', title: 'BNC barrels', status: 'ready', blocker: '', requestedQty: 10, packedQty: 8 },
+    { ...base, id: 'full', title: 'Cable ramp', status: 'ready', blocker: '', requestedQty: 2, packedQty: 2 },
+  ] });
+  it('returns every held or blocked item under the Hold filter, matching the count', () => {
+    const items = plan().items;
+    const counts = shopCounts(items);
+    expect(filterItems(items, 'all', 'hold', '').map(item => item.id)).toEqual(['sdi', 'held']);
+    expect(counts.held).toBe(filterItems(items, 'all', 'hold', '').length);
+  });
+  it('keeps marked ready separate from dispatch ready for blocked or short items', () => {
+    const items = plan().items;
+    expect(shopCounts(items)).toEqual({ working: 0, held: 2, markedReady: 3, dispatchReady: 1 });
+    expect(items.map(isDispatchReady)).toEqual([false, false, false, true]);
+    expect(readinessNote(items[0])).toBe('Marked ready, not dispatch ready · blocker open · short 2');
+    expect(readinessNote(items[2])).toBe('Marked ready, not dispatch ready · short 2');
+    expect(readinessNote(items[3])).toBe('');
   });
 });

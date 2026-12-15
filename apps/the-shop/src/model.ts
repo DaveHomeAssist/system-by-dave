@@ -49,7 +49,26 @@ export function savePlan(storage: Pick<Storage, 'getItem' | 'setItem'>, plan: Pl
 export function quantityLabel(item: ShopItem) {
   return `Requested ${item.requestedQty ?? 'unknown'} · Packed ${item.packedQty ?? 'not counted'}${item.requestedQty !== null && item.packedQty !== null ? ` / ${item.requestedQty}${item.packedQty < item.requestedQty ? ' (partial)' : ''}` : ''}`;
 }
+// Held covers the Hold status and any item with a blocker, so the Hold filter returns
+// exactly what the held / blocked count reports.
+export function isHeld(item: ShopItem) { return item.status === 'hold' || Boolean(item.blocker.trim()); }
+export function shortBy(item: ShopItem) { return item.requestedQty !== null && item.packedQty !== null ? Math.max(0, item.requestedQty - item.packedQty) : null; }
+// Marked ready is the operator's status. Dispatch ready also needs no blocker and a full,
+// counted quantity when one was requested.
+export function isDispatchReady(item: ShopItem) {
+  if (item.status !== 'ready' || isHeld(item)) return false;
+  if (item.requestedQty === null) return true;
+  return item.packedQty !== null && item.packedQty >= item.requestedQty;
+}
+export function readinessNote(item: ShopItem) {
+  if (item.status !== 'ready' || isDispatchReady(item)) return '';
+  const short = shortBy(item);
+  return ['Marked ready, not dispatch ready', item.blocker.trim() && 'blocker open', short ? `short ${short}` : item.requestedQty !== null && item.packedQty === null ? 'packed not counted' : ''].filter(Boolean).join(' · ');
+}
+export function shopCounts(items: ShopItem[]) {
+  return { working: items.filter(item => item.status === 'working').length, held: items.filter(isHeld).length, markedReady: items.filter(item => item.status === 'ready').length, dispatchReady: items.filter(isDispatchReady).length };
+}
 export function filterItems(items: ShopItem[], phase: string, status: string, search: string) {
   const query = search.trim().toLowerCase();
-  return items.filter(item => (phase === 'all' || item.phase === phase) && (status === 'all' || item.status === status) && (!query || [item.title, item.caseId, item.department, item.owner, item.location, item.destination, item.blocker].join(' ').toLowerCase().includes(query)));
+  return items.filter(item => (phase === 'all' || item.phase === phase) && (status === 'all' || (status === 'hold' ? isHeld(item) : item.status === status)) && (!query || [item.title, item.caseId, item.department, item.owner, item.location, item.destination, item.blocker].join(' ').toLowerCase().includes(query)));
 }
