@@ -110,7 +110,7 @@ async function storageSnapshot(page, keys) {
 }
 
 async function assertCurrentClient(page, expected) {
-  await page.getByRole('heading', { name: 'Video', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
   await page.waitForFunction(() => document.querySelector('[data-sbd-rail-host]')?.getAttribute('data-rail-state') === 'ready');
   assert.match(await page.locator('.header-plan').textContent(), /General session · Video/);
   assert.equal(await page.locator('.sbd-rail__entry[data-rail-ref="console:audio"]').count(), 0, 'saved Rail customization was not applied');
@@ -177,7 +177,7 @@ page.on('pageerror', error => pageErrors.push(error.message));
 
 try {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('heading', { name: 'Video', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
   await page.evaluate(async () => {
     await navigator.serviceWorker.register('/av-suite-worker.js', { scope: '/', updateViaCache: 'none' });
     await navigator.serviceWorker.ready;
