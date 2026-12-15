@@ -56,7 +56,9 @@ test('the exporter rejects yesterday’s archive before touching the release dir
   const dataBlock=/(<script id="archive-data" type="application\/json">)([\s\S]*?)(<\/script>)/;
   const rows=JSON.parse(index.match(dataBlock)[2]);
   const latest=Math.max(...rows.map(row=>row.id));
-  const stale=index.replace(dataBlock,(_,open,data,close)=>open+JSON.stringify(rows.filter(row=>row.id!==latest))+close);
+  // Reconstruct yesterday's valid current flag so the history guard sees the missing issue.
+  const earlier=rows.filter(row=>row.id!==latest).map((row,i)=>({...row,current:i===0}));
+  const stale=index.replace(dataBlock,(_,open,data,close)=>open+JSON.stringify(earlier)+close);
   const input=path.join(author,'stale.html');
   fs.writeFileSync(input,stale);
   const run=spawnSync(process.execPath,[path.join(scripts,'sync_engineering_daily.cjs'),input],{encoding:'utf8'});

@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "413cc26049ef2db874a1c7656723c91d4cee7b3a9e7da42574ddf4abed9c7ddd",
-  "publicSha256": "4f6b1b1f79b859e93fd4ed6990f3ec2e9cb4f83a0e22e48d703f97b149fde068",
-  "editions": 1,
+  "sourceSha256": "995aa546cbd90bc967850d37bcf41ba033ad2f714bf85536b06e2ad3678864c9",
+  "publicSha256": "f5195fa39f6d0a48a04a4c1de2f57962e492ef87ac1864eb1c11241d30948e55",
+  "editions": 2,
   "files": [
+    {
+      "name": "Edition 055.svg",
+      "id": 55,
+      "date": "2026-12-15",
+      "title": "Why are there bars on camera?",
+      "sha256": "21a42e59f83ecab0b0d95ac3f330b98c4612c8979ee931473636366f2eb5365c"
+    },
+    {
+      "name": "Edition 055.png",
+      "id": 55,
+      "date": "2026-12-15",
+      "title": "Why are there bars on camera?",
+      "sha256": "ba9af65907150e3e4d8b0ec1db43f8dcefd7d4372acf1967ad14c0a79334c034"
+    },
     {
       "name": "Edition 054.svg",
       "id": 54,
