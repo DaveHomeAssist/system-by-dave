@@ -98,7 +98,7 @@ The LED Wall Calculator split from AV Calculator after this historical 44-tool b
 |---|---|---|---|---|
 | LED Wall Calculator | `/led-wall-calculator.html` | Warm Paper / Stage Slate with dark planning stage | Cabinet inputs, live build map, estimates, and saved profiles | Specialist Translation |
 
-| AV Video | `/av-video/` | Shared Warm Paper / Stage Slate; visible theme selector; defaults to light. |
+| Video | `/av-video/` | Shared Warm Paper / Stage Slate; visible theme selector; defaults to light. |
 
 ## 2026-10-07 candidate application extension
 

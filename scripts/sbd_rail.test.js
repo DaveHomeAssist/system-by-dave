@@ -16,6 +16,15 @@ function loadRuntime(windowExtras = {}) {
   return { rail: context.self.SBD_RAIL, registry: context.self.SBD_REGISTRY };
 }
 
+test('the Rail, reset pins and All apps share the department order and Video identity', () => {
+  const { registry } = loadRuntime();
+  const ids = ['show-control', 'audio', 'av-video', 'lighting', 'infrastructure', 'show-ops', 'front-office', 'shop'];
+  assert.deepEqual(Array.from(registry.menu.departments), ids);
+  assert.deepEqual(Array.from(registry.rail.defaultPinned).slice(0, 8), ids.map(id => 'console:' + id));
+  assert.equal(registry.toolById('av-video').name, 'Video');
+  assert.equal(registry.consoles.find(item => item.id === 'av-video').label, 'Video');
+});
+
 class MemoryStorage {
   constructor(initial = {}, options = {}) {
     this.data = { ...initial };
@@ -286,16 +295,11 @@ test('standalone renderer exposes ten ordered application links', () => {
     assert.equal(entry.tagName, 'A');
     assert.equal(entry.hasAttribute('href'), true);
   });
-  assert.equal(rendered.entries[0].tagName, 'A');
-  assert.equal(rendered.entries[0].getAttribute('href'), 'https://avbydave.com/av-video/');
-  assert.equal(rendered.entries[0].getAttribute('aria-current'), 'page');
-  assert.equal(rendered.entries[1].getAttribute('href'), 'https://avbydave.com/av-audio/');
-  assert.equal(rendered.entries[2].getAttribute('href'), 'https://avbydave.com/show-control/');
-  assert.equal(rendered.entries[3].getAttribute('href'), 'https://avbydave.com/show-ops/');
-  assert.equal(rendered.entries[4].getAttribute('href'), 'https://avbydave.com/front-office/');
-  assert.equal(rendered.entries[5].getAttribute('href'), 'https://avbydave.com/the-shop/');
-  assert.equal(rendered.entries[6].getAttribute('href'), 'https://avbydave.com/infrastructure/');
-  assert.equal(rendered.entries[7].getAttribute('href'), 'https://avbydave.com/av-lighting/');
+  assert.equal(rendered.entries[2].tagName, 'A');
+  assert.equal(rendered.entries[2].getAttribute('aria-current'), 'page');
+  const routes = ['show-control', 'av-audio', 'av-video', 'av-lighting', 'infrastructure', 'show-ops', 'front-office', 'the-shop'];
+  assert.deepEqual(Array.from(rendered.entries).slice(0, 8).map(entry => entry.getAttribute('href')),
+    routes.map(route => `https://avbydave.com/${route}/`));
   assert.equal(rendered.entries[8].getAttribute('href'), 'https://avbydave.com/equipment-lab/');
   assert.equal(rendered.entries[9].getAttribute('href'), 'https://avbydave.com/av-calculator.html');
   assert.equal(elementsByClass(rendered.shell, 'sbd-rail__toolbox')[0].getAttribute('href'), 'https://avbydave.com/av/');
@@ -394,9 +398,10 @@ test('a short window keeps Show tools, Reference and Learn expanded', () => {
   const sections = elementsByClass(rendered.shell, 'sbd-rail__section');
   assert.ok(sections.every((section) => section.tagName === 'SECTION'), 'short height does not collapse groups into details');
   for (const title of ['Show tools', 'Reference', 'Learn']) {
-    const section = sections.find((item) => item.children[0] && item.children[0].textContent === title);
+    const section = sections.find((item) => elementsByClass(item, 'sbd-rail__heading')[0].textContent === title);
     assert.ok(section, title);
-    assert.ok(section.children.length > 1, `${title} keeps its entries`);
+    assert.equal(section.children[1].hidden, false);
+    assert.ok(section.children[1].children.length > 0, `${title} keeps its entries`);
   }
 });
 
@@ -511,4 +516,27 @@ test('default rail gives every entry its own icon and puts badges in the tooltip
   assert.equal(frameSync.getAttribute('title'), 'Frame-sync demo');
   const calculator = entries.find((entry) => entry.getAttribute('data-rail-ref') === 'console:av-calculator');
   assert.equal(iconPaths(calculator), registry.consoles.find((item) => item.id === 'av-calculator').icon.join('|'));
+});
+
+test('section choices survive a new render without touching pins or show data', () => {
+  const { rail, registry } = loadRuntime();
+  const key = 'sbd.rail.sections.v1';
+  const storage = new MemoryStorage({ [key]: '{bad', 'sbd.rail.v1': 'keep', 'sbd.showControl.v1': 'show' });
+  const document = new FakeDocument();
+  const render = sections => elementsByClass(rail.render(new FakeElement('div', document), { registry, sections }).shell, 'sbd-rail__toggle');
+  const buttons = render(rail.createSections(storage));
+  assert.ok(buttons.every(button => button.getAttribute('aria-expanded') === 'true'));
+  assert.equal(storage.setCalls.length, 0);
+  buttons[0].dispatch('click');
+  buttons[2].dispatch('click');
+  buttons[0].dispatch('click');
+  assert.deepEqual(storage.data, { [key]: '["tools"]', 'sbd.rail.v1': 'keep', 'sbd.showControl.v1': 'show' });
+  const restored = render(rail.createSections(storage));
+  assert.equal(restored[2].getAttribute('aria-expanded'), 'false');
+  assert.equal(restored[0].getAttribute('aria-expanded'), 'true');
+  const blocked = rail.createSections(new MemoryStorage({}, { throwOnGet: true, throwOnSet: true }));
+  render(blocked)[1].dispatch('click');
+  assert.equal(render(blocked)[1].getAttribute('aria-expanded'), 'false');
+  assert.equal(blocked.setAll(false), false);
+  assert.ok(render(blocked).every(button => button.getAttribute('aria-expanded') === 'true'));
 });

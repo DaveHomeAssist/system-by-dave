@@ -1,5 +1,17 @@
 # Changelog
 
+## December 15, 2026. Console department order
+
+Show Control now leads the default Rail, All apps and panel chooser. Video replaces AV Video. Saved pins, routes and show documents keep their existing identities.
+
+## December 15, 2026. Collapsible AV console sections
+
+Each Rail and All apps heading now opens and closes its own group. Matching groups share a preference in this browser. Customize can expand or collapse all groups. The current group stays marked when closed.
+
+## December 14, 2026. AV by Dave stickers
+
+Added avbydave.com/stickers/: twelve AV by Dave die-cut stickers in the layout of erosynmusic.com/stickers/, each with its name, print size and PNG and SVG downloads, plus a zip of the whole pack. The four QR stickers open avbydave.com. The page is indexable and listed in the avbydave.com sitemap, and a quiet Stickers link sits beside Search AV by Dave on the home page's Tools section. systembydave.com/stickers/ redirects to avbydave.com/stickers/.
+
 ## December 14, 2026. Umami analytics on every systembydave.com page
 
 Dave asked for Umami on every systembydave.com page, not only the demos. When the site is staged for GitHub Pages, `scripts/stamp_umami.mjs` now adds the shared loader `/js/sbd-umami.js` to all 65 public systembydave.com pages and allows `https://cloud.umami.is` in their `script-src` and `https://cloud.umami.is` and `https://gateway.umami.is` in their `connect-src`. Pages staged for avbydave.com, housevideo.app and the other domain mirrors, redirect stubs, and the noindex Projctl console are not changed. The Umami website ID is set in one place, `js/sbd-umami.js`; it stays empty until Dave supplies the systembydave.com ID, and while it is empty no Umami script is added. The demos use the same loader instead of loading Umami from `demos/config.js`. The privacy policy now says Umami is used across systembydave.com for site visit stats.

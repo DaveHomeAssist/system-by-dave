@@ -1,13 +1,13 @@
 # AV Suite consolidation source inventory
 
-Generated from `js/sbd-registry.js` version `v20261210-throwline-entry`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
+Generated from `js/sbd-registry.js` version `v20261215-department-order`. Regenerate with `node scripts/report_av_consolidation_inventory.mjs`; check drift with `--check`.
 
 The feature text and declared keys come from the registry. Export, print, and keyboard columns identify only source-code signals in the route file. “Not found” does not prove absence; “Source signal” does not prove working behavior. Offline means the route is named by the registry manifest, not that every dependency is cached. Each behavior still needs browser and field-parity verification before a legacy route can be retired.
 
 | Tool and feature | Route | Origin | Declared storage and known exceptions | Export | Print | Keyboard | Offline route |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Equipment Lab** — Shared equipment library, native model inspection, practice and source references. | `/equipment-lab/` | https://avbydave.com | None declared | Source signal | Not found | Not found | Named |
-| **AV Video**: Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules. | `/av-video/` → `/av/?app=video` (native pack source) | https://avbydave.com | sbd.avVideo.v1, sbd.avVideo.draft.v1, sbd.avVideo.layout.v1 | Source signal | Not found | Source signal | Named |
+| **Video**: Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules. | `/av-video/` → `/av/?app=video` (native pack source) | https://avbydave.com | sbd.avVideo.v1, sbd.avVideo.draft.v1, sbd.avVideo.layout.v1 | Source signal | Not found | Source signal | Named |
 | **Audio**: Inputs, patch, line checks and speaker zones in one saved Audio plan. | `/av-audio/` → `/av/?app=audio` (native pack source) | https://avbydave.com | sbd.avAudio.v1 | Source signal | Not found | Not found | Named |
 | **Show Control**: Configurable calling, rundown, notes and log panels; CueForge remains the executable show-control product. | `/show-control/` → `/av/?app=show-control` (native pack source) | https://avbydave.com | sbd.showControl.v1, sbd.showControl.draft.v1, sbd.showControl.layout.v1 | Source signal | Not found | Not found | Named |
 | **Show Ops**: Room readiness, crew calls, tasks and show handoff in one saved workspace. | `/show-ops/` → `/av/?app=show-ops` (native pack source) | https://avbydave.com | sbd.showOps.document.v1, sbd.showOps.draft.v1, sbd.showOps.layout.v1 | Source signal | Not found | Not found | Named |

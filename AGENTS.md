@@ -5,18 +5,18 @@ change, verify, document, and release this repository.
 
 ## Workspace contract
 
-Read `~/Code/ops-hub/90-governance/WORKSPACE_OPERATING_RULES.md` before project rules, including COMMS (one entry on the shared Agent Communications Page per session).
+Read `~/Code/ops-hub/90-governance/WORKSPACE_OPERATING_RULES.md` before project rules, including the triggers and destination in COMMS-1–6.
 
 ## Instruction precedence
 
 This file does not override platform instructions or an applicable parent
 workspace contract. Within this repository, use the following order:
 
-1. Platform and workspace instructions
-2. This `AGENTS.md` repository contract
-3. Explicit task requirements that do not conflict with the above
-4. `CLAUDE.md` architecture and task-specific documentation
-5. Existing implementation patterns as evidence of current behavior
+1. Platform, safety, permission and tool constraints
+2. Dave’s current explicit task and delivery instructions
+3. Binding repository instructions and applicable workspace rules under SCOPE-4/5
+4. Project architecture and task-specific documentation
+5. Existing implementation as evidence of behavior
 
 If instructions, documentation, generated data, and implementation disagree,
 investigate the discrepancy. Do not silently rewrite working behavior merely
@@ -42,13 +42,7 @@ to make stale documentation true.
    affects architecture, public behavior or claims, operator workflow,
    verification commands, or release history. Do not create documentation
    churn for implementation details already captured by code and tests.
-6. **Merge when green.** Merge a pull request you opened, or were asked to
-   drive, without waiting to be asked, once its current head is green: every
-   check has passed, there is no merge conflict, and no review thread is
-   waiting on you. Mark a draft ready, merge with a merge commit, then read
-   back the live surface. This is the default until Dave says otherwise, for
-   one pull request or in general. It never covers red, conflicted or
-   unverified work, or a skipped gate.
+6. **Deliver by tested fast-forward.** Fetch main, commit the scoped change and run the affected checks. Push a candidate branch under `verify/` to run public contracts. For affected path-specific gates, inspect the workflow triggers. If a required provider-only gate has no candidate trigger, establish a verification trigger before delivery. Dispatch each applicable verification workflow on that branch with `gh workflow run <workflow>.yml --ref <branch>`. For camera-sim, supply `-f base_sha=<fetched-main-SHA>`. The three product verifiers are `camera-sim.yml`, `shader-practice.yml` and `av-workbook.yml`; their path filters identify affected surfaces. Inspect the Actions run ID, head SHA, conclusion and applicable job results for each. Every required check must pass on the candidate commit. Fetch main again. If it advanced, rebase, repeat the checks and use a fresh branch name for an already-published candidate. Verify that main is an ancestor of the tested commit, then use a normal `git push origin HEAD:refs/heads/main` and read back `git ls-remote origin refs/heads/main`. A main update publishes via Pages and needs release authority. Verify the resulting deployment and affected live route. Dave’s delivery path uses no pull requests.
 
 ## Product boundaries
 
@@ -251,9 +245,7 @@ Pages workflow before a production claim.
 - [ ] Relevant documentation and `CHANGELOG.md` are current without duplicated
       inventories or history.
 - [ ] The diff contains no accidental edits, secrets, or unexplained churn.
-- [ ] The change is committed and pushed; required CI passes; the pull request
-      is merged when green (golden rule 6) and the deploy completes; the exact
-      live surface is read back.
+- [ ] The tested candidate fast-forwards main under golden rule 6. The remote ref, deployment and affected live surface have been verified.
 
 ## Next steps projection
 

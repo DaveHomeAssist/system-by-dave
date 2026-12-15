@@ -20,6 +20,11 @@ on:
       - 'package*.json'
       - '.github/workflows/camera-sim.yml'
   workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Main commit used for the release-entry comparison
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -46,14 +51,11 @@ jobs:
           test -z "$(git status --porcelain -- camera-sim)"
       - name: Release log and version stamp
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
         run: |
-          if [ -n "$BASE_SHA" ]; then
-            git fetch --no-tags --depth=1 origin "$BASE_SHA"
-            npm run verify:camera-sim-release -- --base "$BASE_SHA"
-          else
-            npm run verify:camera-sim-release
-          fi
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          npm run verify:camera-sim-release -- --base "$BASE_SHA"
       - name: Route gates
         run: |
           npm run verify:public-navigation

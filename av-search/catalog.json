@@ -294,7 +294,7 @@
     "keywords": "Shared equipment library, native model inspection, practice and source references. Reference"
   },
   {
-    "title": "AV Video",
+    "title": "Video",
     "href": "/av-video/",
     "category": "Tool",
     "keywords": "Signal Flow, Video Patch, Displays and Projection: connected routes, destination plans, checks, and optional modules. Video"
@@ -424,6 +424,12 @@
     "href": "/console-guide/protocols/",
     "category": "Page",
     "keywords": "Check MSC, OSC, MIDI Notes, MTC, LTC, sACN, Art-Net and DMX directions on four lighting consoles."
+  },
+  {
+    "title": "AV by Dave stickers",
+    "href": "/stickers/",
+    "category": "Page",
+    "keywords": "Twelve AV by Dave die-cut stickers, with full-resolution PNG and SVG artwork for every design."
   },
   {
     "title": "Viewing and camera calculators",

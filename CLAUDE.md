@@ -207,6 +207,4 @@ Startup sequence:
 `CLAUDE.md` → `AGENTS.md` → task-relevant contract/source/tests → implement →
 verify → update relevant documentation → merge when green → release and read back
 
-Merging is automatic: once a pull request's checks pass with no conflict and no
-review thread waiting, merge it without asking, unless Dave says otherwise
-(`AGENTS.md` golden rule 6).
+Follow the tested direct fast-forward procedure in `AGENTS.md` golden rule 6. Confirm publication authority and verify the resulting deployment.

@@ -264,7 +264,7 @@ try {
     newRevision: NEW_REVISION,
     newCache: newInfo.cache,
     origin: base,
-    protocol: ['old install and control', 'saved AV Video data', 'network-first Rail UI under the old controller plus UI customization', 'worker update and controller change', 'old-cache removal plus new Rail precache', 'offline reload'],
+    protocol: ['old install and control', 'saved Video data', 'network-first Rail UI under the old controller plus UI customization', 'worker update and controller change', 'old-cache removal plus new Rail precache', 'offline reload'],
     preserved: Object.keys(stored),
     context: Object.fromEntries(query.entries()),
     requestCounts: { old: requests.old.size, new: requests.new.size }

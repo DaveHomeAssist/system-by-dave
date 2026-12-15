@@ -107,7 +107,7 @@ async function assertFixture(width, height) {
 
 try {
   await page.goto(url);
-  await page.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Video', exact: true }).waitFor();
   assert.equal(await page.locator('[data-sbd-rail-host]').getAttribute('data-rail-state'), 'ready');
   assert.equal(await page.evaluate(key => localStorage.getItem(key), railKey), null, 'opening the Rail must not write preferences');
 
@@ -192,7 +192,7 @@ try {
   await page.waitForFunction(() => document.activeElement?.classList.contains('sbd-rail__customize'));
   assert.equal(await page.locator('.sbd-rail__customize').evaluate(element => element === document.activeElement), true);
   await page.reload();
-  await page.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Video', exact: true }).waitFor();
   assert.equal(await page.locator('.sbd-rail__entry[data-rail-ref="console:audio"]').count(), 0, 'unpin persists after reload');
   await page.locator('.sbd-rail__customize').click();
   await customizeDialog().locator('[data-rail-ref="console:audio"][data-action="pin"]').click();
@@ -204,7 +204,7 @@ try {
   const railRefs = await page.locator('.sbd-rail__entry').evaluateAll(entries => entries.map(entry => entry.getAttribute('data-rail-ref')));
   assert.deepEqual(railRefs, [
     'tool:throwline', 'tool:led-wall-calculator', 'panel:video:flow', 'guide:console-spec', 'console:av-calculator',
-    'console:av-video', 'console:audio', 'console:show-control', 'console:show-ops', 'console:front-office', 'console:shop', 'console:infrastructure', 'console:lighting',
+    'console:show-control', 'console:audio', 'console:av-video', 'console:lighting', 'console:infrastructure', 'console:show-ops', 'console:front-office', 'console:shop',
     'tool:teleprompter', 'tool:show-timer', 'tool:cue-sheet', 'tool:pixelforge', 'tool:stageplotter', 'external:rehearsal-capture',
     'console:equipment-lab', 'tool:gear-reference',
     'guide:learn', 'guide:frame-sync', 'guide:fault-finding', 'guide:field-kit'
@@ -290,13 +290,13 @@ try {
 
   await page.evaluate(key => localStorage.setItem(key, '{broken'), railKey);
   await page.reload();
-  await page.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Video', exact: true }).waitFor();
   assert.equal(await page.evaluate(key => localStorage.getItem(key), railKey), '{broken', 'invalid preferences must remain untouched');
   await page.getByRole('button', { name: 'Reset rail', exact: true }).click();
   const reset = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), railKey);
   assert.equal(reset.pinned.length, 10);
   assert.deepEqual(errors, []);
-  console.log(`AV Video Rail browser verification passed: RAIL-1B slots, RAIL-2A breakpoints, typed routing, state preservation, local customization, focus return, zoom/reduced-motion smoke checks, and ${11} viewport fixtures (${BASE}).`);
+  console.log(`Video Rail browser verification passed: RAIL-1B slots, RAIL-2A breakpoints, typed routing, state preservation, local customization, focus return, zoom/reduced-motion smoke checks, and ${11} viewport fixtures (${BASE}).`);
 } finally {
   await context.close();
   await browser.close();
