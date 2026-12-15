@@ -474,6 +474,12 @@
     "keywords": "Step through a rehearsal capture cue by cue: photos, MIDI firings and observations, with review marks and notes kept in this browser."
   },
   {
+    "title": "Privacy Policy",
+    "href": "/privacy-policy.html",
+    "category": "Page",
+    "keywords": "Privacy policy for avbydave.com: no analytics scripts, console and tool data stays in your browser, and Field Kit payments are handled by Stripe."
+  },
+  {
     "title": "Video Engineering Daily",
     "href": "/blog/",
     "category": "Page",

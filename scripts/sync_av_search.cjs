@@ -25,7 +25,8 @@ function buildIndex() {
     for(const [,href] of fs.readFileSync(file,'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
       const route=new URL(href).pathname;
       if(route==='/av-search/')continue;
-      const relative=route==='/'?'av-home/index.html':route.slice(1)+(route.endsWith('/')?'index.html':'');
+      // avbydave.com/privacy-policy.html is staged from AV by Dave's own source (scripts/stage_domain_sites.mjs).
+      const relative=route==='/'?'av-home/index.html':route==='/privacy-policy.html'?'docs/avbydave/privacy-policy.src':route.slice(1)+(route.endsWith('/')?'index.html':'');
       const html=read(relative);
       const title=unescape(html.match(/<title>([^<]+)<\/title>/i)?.[1]||'').replace(/\s*\|\s*(AV by Dave|System by Dave)$/i,'');
       const description=unescape(html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]||'');
