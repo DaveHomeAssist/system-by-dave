@@ -46,6 +46,7 @@ legend { font-size: 12px; color: var(--av-muted); }
 .row[aria-pressed="true"] { border-color: var(--av-accent); box-shadow: inset 3px 0 var(--av-accent); }
 .row span, .row small, .shop-provenance { color: var(--av-muted); font-size: 12px; }
 .row .shop-blocker, .error { color: var(--av-danger); }
+.row .shop-readiness { color: var(--av-warning); }
 .shop-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .wide { grid-column: 1 / -1; }
 #countHelp { font-size: 12px; }

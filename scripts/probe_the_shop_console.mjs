@@ -92,7 +92,7 @@ try {
   let saved = JSON.parse(await read(page)); assert.equal(saved.items[0].packedQty, 0); assert.equal(saved.items[0].status, 'ready'); assert.equal(saved.items[0].blocker, 'Check batteries');
   assert.deepEqual(saved.items[0].original, fixture.items[0].original);
   await quick(page, 'Worklist'); await page.locator('#search').fill('batteries'); assert.equal(await page.locator('.row').count(), 1);
-  await page.locator('#statusFilter').selectOption('hold'); assert.equal(await page.locator('.row').count(), 0);
+  await page.locator('#statusFilter').selectOption('hold'); assert.equal(await page.locator('.row').count(), 1); // a blocked item is held even when marked ready
   await page.locator('#statusFilter').selectOption('all'); await page.locator('#phaseFilter').selectOption('strike'); assert.equal(await page.locator('.row').count(), 0);
   await page.locator('#phaseFilter').selectOption('all'); await page.locator('#search').fill('');
   pass('working panel edits, pending form preservation, explicit Apply/Save, unknown versus zero, filters and independent blocker/status');
