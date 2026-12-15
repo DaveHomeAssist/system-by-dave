@@ -59,6 +59,7 @@
     "verify:noteforge": "node scripts/verify_noteforge_release.js",
     "test:noteforge-shell-browser": "node scripts/probe_noteforge_shell.mjs",
     "verify:portfolio-schemas": "node scripts/verify_portfolio_schemas.js",
+    "test:av-home-browser": "node scripts/probe_av_home_entry.mjs",
     "test:public-viewport": "node scripts/probe_public_viewport.mjs",
     "verify:public-navigation": "node scripts/verify_public_navigation.js && npm run verify:wst-navigation",
     "verify:wst-navigation": "node --test wst/navigation-contract.test.mjs wst/workspace.test.mjs",
