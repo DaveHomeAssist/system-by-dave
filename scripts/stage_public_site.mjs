@@ -10,6 +10,7 @@ import fieldNotes from './engineering_daily_history.cjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stampFavicons } from './favicon_links.mjs';
+import { stampUmami } from './stamp_umami.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PUBLISH_FILTER = path.join(ROOT, 'scripts/pages-publish.filter');
@@ -30,6 +31,8 @@ export function stagePublicSite(outDir, source = ROOT) {
   // Managed exports (fmp, NoteForge, cheesesteaks) cannot be edited in source.
   // Stamp the links onto the copy Pages actually serves.
   stampFavicons(destination, from);
+  // Umami analytics on every public systembydave.com page (served copy only).
+  stampUmami(destination);
   return destination;
 }
 

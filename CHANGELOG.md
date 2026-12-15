@@ -1,5 +1,9 @@
 # Changelog
 
+## December 14, 2026. Umami analytics on every systembydave.com page
+
+Dave asked for Umami on every systembydave.com page, not only the demos. When the site is staged for GitHub Pages, `scripts/stamp_umami.mjs` now adds the shared loader `/js/sbd-umami.js` to all 65 public systembydave.com pages and allows `https://cloud.umami.is` in their `script-src` and `https://cloud.umami.is` and `https://gateway.umami.is` in their `connect-src`. Pages staged for avbydave.com, housevideo.app and the other domain mirrors, redirect stubs, and the noindex Projctl console are not changed. The Umami website ID is set in one place, `js/sbd-umami.js`; it stays empty until Dave supplies the systembydave.com ID, and while it is empty no Umami script is added. The demos use the same loader instead of loading Umami from `demos/config.js`. The privacy policy now says Umami is used across systembydave.com for site visit stats.
+
 ## December 14, 2026. Umami analytics restored on the AV by Dave demos
 
 The AV by Dave demos (systembydave.com/demos/, frame-sync.html and fault-finding.html) allow `https://cloud.umami.is` again in their content security policy, in both `script-src` and `connect-src`, as they did before October 30, 2026. `connect-src` also allows `https://gateway.umami.is`, because the current Umami Cloud script sends visit data there. The privacy policy's "Cookies and Analytics" section now says the site uses Umami, a web analytics service hosted by Umami Cloud at cloud.umami.is, for site visit stats, and no longer says the site does not send link click counts to an analytics service. The Umami website ID in `demos/config.js` stays empty because no systembydave.com website ID was ever committed, so the demos load the Umami script only once an ID is added.
