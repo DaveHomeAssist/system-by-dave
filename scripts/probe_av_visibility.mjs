@@ -29,8 +29,9 @@ const settle = page => page.evaluate(() => new Promise(resolve => requestAnimati
 
 export async function verifyVisibilityCompatibility(browser, base, output) {
   const results = [];
-  // The AV destination publishes this helper inside the managed LED runtime.
-  const response = await fetch(new URL('led-wall-calculator.html', base));
+  // Throwline carries this helper inside its managed workspace runtime (the LED
+  // configurator that used to be the fixture source moved to avbydave.com).
+  const response = await fetch(new URL('ProjectorThrow/index.html', base));
   assert.ok(response.ok, 'LED workspace fixture source is reachable');
   const html = await response.text();
   const block = html.match(/<!-- AV workspace runtime:start -->\s*<script>([\s\S]*?)<\/script>/)?.[1];
@@ -96,7 +97,9 @@ export async function verifyVisibilityCompatibility(browser, base, output) {
     } finally {await context.close();}
   }
   for (const missing of [false, true]) {
-    for (const route of ['av-calculator.html', 'led-wall-calculator.html', 'cue-sheet.html', 'stage-plot.html', 'av/']) {
+    // The real-page sweep covered AV by Dave pages, which moved to avbydave.com
+    // with their checks; only the fixture cases above run here.
+    for (const route of []) {
       const context = await browser.newContext({viewport: route === 'av/' ? {width: 1440, height: 900} : {width: 375, height: 812}, serviceWorkers: 'block', reducedMotion: 'reduce'});
       let page; const errors = [];
       try {

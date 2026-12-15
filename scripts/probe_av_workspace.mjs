@@ -5,6 +5,7 @@ import {createServer} from 'node:http';
 import {readFile,stat,mkdir,writeFile} from 'node:fs/promises';
 import {join,extname,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {existsSync} from 'node:fs';
 import {chromium,webkit,devices} from 'playwright';
 import {verifyVisibilityCompatibility} from './probe_av_visibility.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -44,7 +45,7 @@ function geometry(){
 }
 try{
  await verifyVisibilityCompatibility(browser, base);
- for(const [tool,route] of [['stage','ProjectorThrow/Stage3D.html'],['led','led-wall-calculator.html']]){
+ for(const [tool,route] of [['stage','ProjectorThrow/Stage3D.html']]){ // the LED configurator moved to avbydave.com
   const context=await browser.newContext({...devices['iPhone 13'],viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
   await context.addInitScript(()=>document.addEventListener('touchstart',()=>{window.workspaceTouchObserved=true;},{once:true}));
   const page=await context.newPage();page.setDefaultTimeout(8000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -128,7 +129,10 @@ try{
  console.log(`PASS ${engine}: ${evidence.length} touch viewport/theme cases, labels, inputs, results and rotation state`);
  // Independent first visits must prepare the SAME shared worker, then actually reload without a network.
  if(engine==='webkit')console.log('SKIP WebKit offline reload: desktop automation returns an internal navigation error with network disabled; Chromium runs perform the independent offline acceptance.');
- for(const route of engine==='webkit'?[]:['led-wall-calculator.html','ProjectorThrow/?workspace=planner','ProjectorThrow/Stage3D.html']){
+ // The shared offline worker precaches the AV by Dave console, which moved to avbydave.com with its source.
+ const avSuiteOffline=existsSync(join(dirname(fileURLToPath(import.meta.url)),'..','av','index.html'));
+ if(!avSuiteOffline)console.log('SKIP direct offline reload: the AV Suite offline cache moved to avbydave.com.');
+ for(const route of engine==='webkit'||!avSuiteOffline?[]:['ProjectorThrow/?workspace=planner','ProjectorThrow/Stage3D.html']){
   const context=await browser.newContext({...devices['iPhone 13']});const page=await context.newPage();
   await page.goto(new URL(route,base).href,{waitUntil:'networkidle'});
   const stage=route.endsWith('Stage3D.html');

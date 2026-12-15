@@ -141,7 +141,8 @@ function verifyData() {
   const index = readJson('data/gear/index.json');
   if (!index || !Array.isArray(index.entries)) return fail('Gear Reference index has no entries array.');
   if (/\bfmp\b|housevideo\.app|freedom mortgage/i.test(JSON.stringify(index))) fail('Public index exposes workspace content.');
-  const page = read('gear-reference.html');
+  // gear-reference.html moved to avbydave.com with its source; the shared data stays checked here.
+  const page = exists('gear-reference.html') ? read('gear-reference.html') : '';
   if (/\bfmp\b|housevideo\.app|freedom mortgage|fmp-evidence|FMP rig|kept-with-fmp|fmpEvidence|hv-fmp/i.test(page)) {
     fail('Gear Reference page ships internal strings. Keep that check in this script.');
   }
@@ -189,7 +190,13 @@ function verifyRenderer(registry) {
 
 const registry = verifyRegistry();
 const index = verifyData();
-verifyRenderer(registry);
+// gear-reference.html is kept on systembydave.com only as a redirect stub to avbydave.com.
+if (require('./domain_sites_lib').legacyRedirectPages().has('gear-reference.html')) {
+  const toolCount = registry.tools.filter((tool) => !tool.retired).length;
+  if (!read('index.html').includes(`console brings ${toolCount} tools into a shared workspace`) || !read('tools.html').includes(`hosts ${toolCount} applications and tools`)) {
+    fail(`Public AV tool count does not match the registry's ${toolCount} browser tools.`);
+  }
+} else verifyRenderer(registry);
 
 if (failures.length) {
   console.error('Gear Reference verification failed:');
