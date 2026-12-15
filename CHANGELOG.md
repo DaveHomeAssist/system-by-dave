@@ -1,5 +1,9 @@
 # Changelog
 
+## December 14, 2026. AV by Dave stickers
+
+Added avbydave.com/stickers/: twelve AV by Dave die-cut stickers in the layout of erosynmusic.com/stickers/, each with its name, print size and PNG and SVG downloads, plus a zip of the whole pack. The four QR stickers open avbydave.com. The page is indexable and listed in the avbydave.com sitemap, and a quiet Stickers link sits beside Search AV by Dave on the home page's Tools section. systembydave.com/stickers/ redirects to avbydave.com/stickers/.
+
 ## December 14, 2026. AV by Dave Field Notes
 
 Retired the first 53 editions and their 106 direct card downloads from both sites and AV search. Field Notes opens with a concert title at two color sampling settings. Change the output, ink, stroke width or position and compare the letters against a white control. The calendar and standalone Signal Lab stay available. Both publishing paths check that the card folder exactly matches the new collection.
