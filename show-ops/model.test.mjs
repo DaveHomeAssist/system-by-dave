@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { empty, validate, addRecord, updateRecord, handoff, SCHEMA, ROOM_CHECK_SCHEMA, MAX_ROOM_CHECK_BYTES, parseRoomCheck, previewRoomCheck, copyRoomCheck, TASK_BOARD_SCHEMA, MAX_TASK_BOARD_BYTES, parseTaskBoard, previewTaskBoard, copyTaskBoard, CREW_CALL_SCHEMA, MAX_CREW_CALL_BYTES, parseCrewCall, previewCrewCall, copyCrewCall } from './model.mjs';
+import { empty, validate, addRecord, updateRecord, handoff, taskBlocker, SCHEMA, ROOM_CHECK_SCHEMA, MAX_ROOM_CHECK_BYTES, parseRoomCheck, previewRoomCheck, copyRoomCheck, TASK_BOARD_SCHEMA, MAX_TASK_BOARD_BYTES, parseTaskBoard, previewTaskBoard, copyTaskBoard, CREW_CALL_SCHEMA, MAX_CREW_CALL_BYTES, parseCrewCall, previewCrewCall, copyCrewCall } from './model.mjs';
 const roomCheck = (items = [
   { id: 'check-1', area: 'room', check: 'Sightlines', owner: 'Lead tech', due: '07:30', priority: 'high', status: 'ready', blocker: '', notes: 'Back row checked', custom: 'Keep exact original' },
   { id: 'check-2', area: 'video', check: 'DSM route', owner: 'V1', due: '08:00', priority: 'normal', status: 'issue', blocker: 'Aux missing', notes: 'Ask switcher' }
@@ -222,4 +222,24 @@ test('Crew Call provenance and source history reject tampering without mutating 
   const many = structuredClone(doc); many.crewCallSources = Array.from({ length: 21 }, () => doc.crewCallSources[0]);
   assert.throws(() => validate(many), /Crew Call source history/);
   assert.deepEqual(validate(JSON.parse(JSON.stringify(doc))), doc);
+});
+
+test('Handoff never reads Clear while a Done task still carries an unresolved blocker', () => {
+  let doc = addRecord(empty(), 'tasks', 'Opening video', 'Playback blocker: file not delivered');
+  const id = doc.tasks[0].id;
+  doc = updateRecord(doc, 'tasks', id, 'status', 'Done');
+  assert.equal(taskBlocker(doc.tasks[0]), 'file not delivered');
+  assert.equal(handoff(doc).tasks.length, 1);
+  doc = updateRecord(doc, 'tasks', id, 'blocker', 'Waiting on client file');
+  assert.equal(handoff(validate(doc)).tasks[0].blocker, 'Waiting on client file');
+  doc = updateRecord(doc, 'tasks', id, 'blocker', '');
+  assert.equal(handoff(validate(doc)).tasks.length, 0);
+});
+
+test('structured blockers are optional, task-only and keep older documents loading unchanged', () => {
+  const old = addRecord(addRecord(empty(), 'tasks', 'Strike'), 'rooms', 'Main room');
+  assert.deepEqual(validate(structuredClone(old)), old);
+  assert.equal('blocker' in validate(old).tasks[0], false);
+  assert.throws(() => validate({ ...old, rooms: [{ ...old.rooms[0], blocker: 'x' }] }), /blocker/);
+  assert.equal(updateRecord(old, 'rooms', old.rooms[0].id, 'blocker', 'x'), old);
 });

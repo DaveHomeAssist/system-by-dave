@@ -137,6 +137,11 @@ export function validate(value) {
       if (!isRecord(row) || !text(row.id, 200) || !row.id || ids.has(row.id) || !text(row.name, 500) || !text(row.detail, 2000) || !statuses[kind].includes(row.status)) throw new Error(`Invalid ${kind} record. Nothing was changed.`);
       ids.add(row.id);
       const normalized = { id: row.id, name: row.name, detail: row.detail, status: row.status };
+      // Optional structured blocker (tasks only). Older documents omit it and load unchanged.
+      if (row.blocker !== undefined) {
+        if (kind !== 'tasks' || !text(row.blocker, 2000)) throw new Error('Invalid task blocker. Nothing was changed.');
+        normalized.blocker = row.blocker;
+      }
       if (row.source !== undefined) {
         if (kind !== 'rooms' || !isRecord(row.source) || !text(row.source.sourceId, 200) || !text(row.source.itemId, 200) || !bySource.has(row.source.sourceId)) throw new Error('Invalid Room Check provenance. Nothing was changed.');
         const parsed = bySource.get(row.source.sourceId);
@@ -265,11 +270,19 @@ export function addRecord(doc, kind, name, detail = '') {
   return { ...doc, [kind]: [...doc[kind], { id: crypto.randomUUID(), name: name.trim(), detail: detail.trim(), status: statuses[kind][0] }] };
 }
 export function updateRecord(doc, kind, id, field, value) {
-  if (!kinds.includes(kind) || !['name', 'detail', 'status'].includes(field)) return doc;
+  if (!kinds.includes(kind) || !['name', 'detail', 'status', 'blocker'].includes(field)) return doc;
+  if (field === 'blocker' && (kind !== 'tasks' || typeof value !== 'string' || value.length > 2000)) return doc;
   if (field === 'status' && !statuses[kind].includes(value)) return doc;
   return { ...doc, [kind]: doc[kind].map(row => row.id === id ? { ...row, [field]: value } : row) };
 }
+// The unresolved blocker on a task. The structured field wins once set (an empty value
+// means resolved); older tasks fall back to a "Blocker:" line in their details.
+export function taskBlocker(row) {
+  if (typeof row.blocker === 'string') return row.blocker.trim();
+  const match = /\bblocker:\s*([^·]+)/i.exec(row.detail || '');
+  return match ? match[1].trim() : '';
+}
 export function handoff(doc) {
-  return { rooms: doc.rooms.filter(row => row.status !== 'Ready'), crew: doc.crew.filter(row => row.status !== 'Released'), tasks: doc.tasks.filter(row => row.status !== 'Done') };
+  return { rooms: doc.rooms.filter(row => row.status !== 'Ready'), crew: doc.crew.filter(row => row.status !== 'Released'), tasks: doc.tasks.filter(row => row.status !== 'Done' || taskBlocker(row)) };
 }
 export { statuses };

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import type { Panel, View } from "../../shared/av-console/layout";
 import { download, errorText, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
-import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview } from "../../../show-ops/model.mjs";
+import { KEY, ROOM_CHECK_KEY, TASK_BOARD_KEY, CREW_CALL_KEY, addRecord, updateRecord, handoff, taskBlocker, statuses, previewRoomCheck, copyRoomCheck, previewTaskBoard, copyTaskBoard, previewCrewCall, copyCrewCall, type Kind, type RecordRow, type CopyPreview } from "../../../show-ops/model.mjs";
 import { DEFAULT_VIEWS, LIBRARY, loadDocument, parseDocument, preserveWorkspace, saveDocument, type ShowDocument } from "./model";
 import { useTechRider } from "./TechRider";
 import { GigChecklist } from "./GigChecklist";
@@ -42,10 +42,11 @@ function Records({ kind, rows, add, edit, remove }: { kind: Kind; rows: RecordRo
     <div className="ops-records">
       {!rows.length && <p className="ops-empty">No {kind} yet. Add the first {singular[kind]} above.</p>}
       {rows.map((row, index) => <article key={row.id} className="ops-record record" data-id={row.id}>
-        <div className="ops-record-heading"><strong>{String(index + 1).padStart(2, "0")}</strong><span>{row.status}</span></div>
+        <div className="ops-record-heading"><strong>{String(index + 1).padStart(2, "0")}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) ? " · Blocked" : ""}</span></div>
         <label>Name<input data-field="name" value={row.name} maxLength={500} onChange={e => edit(row.id, "name", e.target.value)} /></label>
         <label>Details<input data-field="detail" value={row.detail} maxLength={2000} onChange={e => edit(row.id, "detail", e.target.value)} /></label>
         <label>Status<select data-field="status" value={row.status} onChange={e => edit(row.id, "status", e.target.value)}>{statuses[kind].map(status => <option key={status}>{status}</option>)}</select></label>
+        {kind === "tasks" && <label>Unresolved blocker<input data-field="blocker" value={taskBlocker(row)} maxLength={2000} placeholder="Leave empty when resolved" onChange={e => edit(row.id, "blocker", e.target.value)} /></label>}
         <SourceDetails row={row} />
         <button type="button" className="ops-remove" aria-label={`Remove ${row.name}`} onClick={() => remove(row.id)}>Remove</button>
       </article>)}
@@ -143,7 +144,7 @@ export function useShowOpsPack(host: PackHost): Pack {
     }
     if (type === "handoff") return { body: <div className="ops-scroll" data-web2-scroll role="region" aria-label="Current show handoff" tabIndex={0}>
       <h2>{doc.show || "Untitled show"}</h2><p>{doc.date || "Date not set"}</p><p className="ops-note">{doc.notes || "No operating notes yet."}</p>
-      {(["rooms", "crew", "tasks"] as Kind[]).map(kind => <section key={kind}><h3>{kind === "rooms" ? "Rooms needing attention" : kind === "crew" ? "Crew not released" : "Tasks not done"} <span>{open[kind].length}</span></h3>{open[kind].length ? <ul>{open[kind].map(row => <li key={row.id}><strong>{row.name}</strong><span>{row.status}{row.detail && ` · ${row.detail}`}</span></li>)}</ul> : <p className="ops-empty">Clear</p>}</section>)}
+      {(["rooms", "crew", "tasks"] as Kind[]).map(kind => <section key={kind}><h3>{kind === "rooms" ? "Rooms needing attention" : kind === "crew" ? "Crew not released" : "Tasks not done or blocked"} <span>{open[kind].length}</span></h3>{open[kind].length ? <ul>{open[kind].map(row => <li key={row.id}><strong>{row.name}</strong><span>{row.status}{kind === "tasks" && taskBlocker(row) && ` · Unresolved blocker: ${taskBlocker(row)}`}{row.detail && ` · ${row.detail}`}</span></li>)}</ul> : <p className="ops-empty">Clear</p>}</section>)}
       <p className="ops-muted">Internal operating summary. Confirm client-facing output before sharing it.</p>
     </div> };
     return { context: doc.show || "Untitled show", body: <div className="ops-scroll ops-backup" data-web2-scroll role="region" aria-label="Show Ops document" tabIndex={0}>
