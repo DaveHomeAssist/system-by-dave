@@ -27,6 +27,9 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { FIELD_KIT_PAGE, stagedFieldKitPage } from './field_kit_launch.mjs';
+
+// AV by Dave's own privacy policy source (docs/ is never published on systembydave.com).
+const AVBYDAVE_PRIVACY_SOURCE = 'docs/avbydave/privacy-policy.src';
 import { stampFavicons } from './favicon_links.mjs';
 import { applyManagedSiteMirrors } from './managed_site_mirrors.mjs';
 
@@ -861,6 +864,14 @@ function stageSite(site, closed, policy, options) {
   if (site.id === 'avbydave') {
     stageEngineeringBlog(dir, origin);
   }
+  if (site.id === 'avbydave') {
+    // avbydave.com/privacy-policy.html is AV by Dave's own policy. The repo's
+    // privacy-policy.html is System by Dave's and stays on systembydave.com, so
+    // it is listed as a copied asset above and replaced here. /privacy/ is an alias.
+    const privacy = read(AVBYDAVE_PRIVACY_SOURCE);
+    writeFile(dir, 'privacy-policy.html', privacy);
+    writeFile(dir, 'privacy/index.html', privacy.replace('<meta name="robots" content="index,follow" />', '<meta name="robots" content="noindex,follow" />'));
+  }
   stageRedirects(dir, site);
   writeFile(dir, '404.html', notFoundPage(site));
   writeFile(dir, 'transfer.html', transferPage(site, origin));
@@ -1074,7 +1085,7 @@ function main() {
   }
 
   for (const { site, entries, cutover } of plans) {
-    const generatedForSite = site.id === 'avbydave' ? new Set([...generated, 'blog/index.html']) : generated;
+    const generatedForSite = site.id === 'avbydave' ? new Set([...generated, 'blog/index.html', 'privacy-policy.html', 'privacy/index.html']) : generated;
     const closed = closeSite(site, entries, generatedForSite, movedIndex, args.simulate);
     closed.problems.push(...checkOffline(site, registry, closed.files));
     closed.warnings.forEach((warning) => console.warn(`warn ${site.id}: ${warning}`));
