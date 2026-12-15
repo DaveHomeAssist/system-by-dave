@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
+import { avbydaveMoved } from './avbydave_moved.mjs';
+if (avbydaveMoved()) { console.log('equipment_lab_public_catalog.mjs: Equipment Lab moved to the avbydave repository; nothing to check here.'); process.exit(0); }
 
 const lab=resolve(import.meta.dirname,'../equipment-lab');
 const read=file=>JSON.parse(readFileSync(join(lab,'data',file)));

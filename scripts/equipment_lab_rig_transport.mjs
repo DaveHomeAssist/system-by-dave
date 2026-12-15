@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
+import { avbydaveMoved } from './avbydave_moved.mjs';
+if (avbydaveMoved()) { console.log('equipment_lab_rig_transport.mjs: Equipment Lab moved to the avbydave repository; nothing to check here.'); process.exit(0); }
 
 const root=resolve(import.meta.dirname,'../equipment-lab');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');

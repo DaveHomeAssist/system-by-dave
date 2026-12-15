@@ -196,7 +196,10 @@ function main(argv) {
   if (sha256(upstream) !== release.sourceSha256) throw new Error('apps/rehearsal-capture/upstream/rehearsal-review.html does not match its pinned release. Do not edit it by hand; run --sync from a frozen-rehearsal-capture checkout.');
   const outputs = [[OUTPUT, buildRehearsalCapture(upstream.toString('utf8'), fs.readFileSync(SKIN, 'utf8'))], [LEGACY_OUTPUT, buildLegacyForward()]];
   if (argv.includes('--check')) {
-    for (const [file, body] of outputs) {
+    // Rehearsal Capture moved to the avbydave repository; systembydave.com keeps these routes as redirect stubs.
+    const moved = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/domain-sites.json'), 'utf8'))
+      .sites.some((site) => site.id === 'avbydave' && site.redirectOnly);
+    for (const [file, body] of moved ? [] : outputs) {
       const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
       if (current !== body) throw new Error(`${path.relative(ROOT, file)} is out of date or hand-edited. Run node scripts/build_rehearsal_capture.mjs and commit the result.`);
     }

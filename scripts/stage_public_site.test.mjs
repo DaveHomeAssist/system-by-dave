@@ -100,7 +100,6 @@ test('the Pages publish keeps public pages and drops internal files', () => {
       'sitemap.xml', 'CNAME', '.nojekyll', 'manifest.json', 'command53/index.html',
       'field-kit/index.html', 'av-home/index.html', 'demos/index.html',
       'apps/projctl/public/index.html',
-      'equipment-lab/data/models/cartoni.maxima30.reference/checklist.md',
       'systembydave/assets/img/08_storyboard_scripts.md'
     ]) {
       assert.equal(exists(nextDir, rel), true, `public file missing from the publish: ${rel}`);
@@ -117,6 +116,7 @@ test('the Pages publish keeps public pages and drops internal files', () => {
     const domain = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/domain-sites.json'), 'utf8'));
     const domainMissing = [];
     for (const site of domain.sites) {
+      if (site.redirectOnly) continue; // published from its own repository now
       for (const entry of [...(site.pages || []), ...(site.assets || []), site.landingPage].filter(Boolean)) {
         if (!exists(nextDir, entry)) domainMissing.push(`${site.id}:${entry}`);
       }
@@ -129,7 +129,10 @@ test('the Pages publish keeps public pages and drops internal files', () => {
     const registry = context.self.SBD_REGISTRY;
     const registryMissing = [...registry.tools.map((tool) => tool.href).filter((href) => !exists(nextDir, href))];
     assert.deepEqual(registryMissing, [], `registry tools missing: ${registryMissing.slice(0, 8).join(', ')}`);
-    const offlineMissing = [...registry.offlineAssets().map((asset) => asset.replace(/^\.\//, '')).filter((asset) => !exists(nextDir, asset))];
+    // The AV Suite offline assets moved with avbydave.com; its service worker on
+    // systembydave.com is the retired one written at staging.
+    const avGone = domain.sites.some((site) => site.id === 'avbydave' && site.redirectOnly);
+    const offlineMissing = avGone ? [] : [...registry.offlineAssets().map((asset) => asset.replace(/^\.\//, '')).filter((asset) => !exists(nextDir, asset))];
     assert.deepEqual(offlineMissing, [], `offline assets missing: ${offlineMissing.slice(0, 8).join(', ')}`);
 
     const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');

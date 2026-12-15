@@ -1032,12 +1032,28 @@ function deployMarker(staged, options) {
 
 // Every configured site needs a publish step that passes its own deploy key,
 // except a site whose own repository builds and deploys it ("publishedBy").
+// Writes the systembydave.com redirect stubs for a site that is now published
+// from its own repository (redirectOnly). Same stub pages the cutover wrote.
+function applyLegacyRedirects(siteRoot, site, options) {
+  const origin = options.siteOrigins[site.id] || `https://${site.domain}`;
+  let written = 0;
+  for (const file of site.redirectPages) {
+    if (!/\.html?$/i.test(file) || file.startsWith('/') || file.includes('..')) {
+      throw new Error(`${site.id} redirectPages entry ${file} is not a relative HTML page.`);
+    }
+    writeFile(siteRoot, file, stubPage(site, origin, file));
+    written += 1;
+  }
+  if (site.registry) writeFile(siteRoot, RETIRED_WORKER, RETIRE_WORKER);
+  return written;
+}
+
 function checkWorkflow(config) {
   const workflow = read('.github/workflows/deploy-pages.yml');
   const problems = [];
   for (const site of config.sites) {
-    if (site.publishedBy) {
-      if (workflow.includes(`scripts/publish_domain_site.sh ${site.id} `)) problems.push(`${site.id} is published by ${site.publishedBy}; the Pages workflow must not push to it.`);
+    if (site.publishedBy || site.redirectOnly) {
+      if (workflow.includes(`scripts/publish_domain_site.sh ${site.id} `)) problems.push(`${site.id} is published from its own repository; the Pages workflow must not push to it.`);
       continue;
     }
     if (!workflow.includes(`secrets.${site.deployKeySecret}`)) problems.push(`the Pages workflow never passes secrets.${site.deployKeySecret} for ${site.id}.`);
@@ -1071,6 +1087,16 @@ function main() {
   const staged = [];
 
   for (const site of config.sites) {
+    // redirectOnly: the site moved to its own source repository. This repository no
+    // longer stages or publishes it; systembydave.com only keeps the redirect stubs
+    // listed in redirectPages, plus the site's storage policy for the move script.
+    if (site.redirectOnly) {
+      for (const key of ['id', 'name', 'domain', 'home', 'storage', 'redirectPages']) {
+        if (!site[key]) throw new Error(`${CONFIG_FILE}: site ${site.id || '?'} is missing "${key}".`);
+      }
+      policies[site.id] = storagePolicy(site, registry);
+      continue;
+    }
     for (const key of ['id', 'name', 'domain', 'repository', 'deployKeySecret', 'home', 'storage']) {
       if (!site[key]) throw new Error(`${CONFIG_FILE}: site ${site.id || '?'} is missing "${key}".`);
     }
@@ -1125,9 +1151,14 @@ function main() {
       applyCutover(siteRoot, site, entries, options).forEach((file) => removed.add(file));
       console.log(`${site.id}: systembydave.com now redirects ${[...entries.pages].filter((file) => /\.html?$/i.test(file)).length} pages to ${site.domain}`);
     }
+    for (const site of config.sites) {
+      if (!site.redirectOnly) continue;
+      const written = applyLegacyRedirects(siteRoot, site, options);
+      console.log(`${site.id}: systembydave.com keeps ${written} redirect stubs to ${site.domain} (published from its own repository)`);
+    }
     applyManagedSiteMirrors(siteRoot, { includeStartupRedirect: true });
     writeFile(siteRoot, 'deploy.json', deployMarker(staged, options));
-    if (staged.some((item) => item.cutover)) {
+    if (staged.some((item) => item.cutover) || config.sites.some((site) => site.redirectOnly)) {
       writeFile(siteRoot, 'js/domain-move-sites.js', moveSitesScript(config, policies, options));
       const problems = checkRemovedAssets(siteRoot, removed);
       if (problems.length) {

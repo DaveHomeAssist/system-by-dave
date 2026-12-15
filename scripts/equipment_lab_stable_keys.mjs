@@ -5,6 +5,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { avbydaveMoved } from './avbydave_moved.mjs';
+if (avbydaveMoved()) { console.log('equipment_lab_stable_keys.mjs: Equipment Lab moved to the avbydave repository; nothing to check here.'); process.exit(0); }
 
 const root = resolve(import.meta.dirname, '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');

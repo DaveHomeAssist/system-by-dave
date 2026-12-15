@@ -3,6 +3,8 @@ import { isDeepStrictEqual } from 'node:util';
 import { resolve, dirname, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { avbydaveMoved } from './avbydave_moved.mjs';
+if (avbydaveMoved()) { console.log('equipment_lab_release.mjs: Equipment Lab moved to the avbydave repository; nothing to check here.'); process.exit(0); }
 const root = resolve(import.meta.dirname, '..'), target = resolve(root, 'equipment-lab/data');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = path => JSON.parse(readFileSync(path, 'utf8'));

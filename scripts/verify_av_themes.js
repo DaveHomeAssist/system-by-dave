@@ -64,7 +64,10 @@ themeCss.split('\n').forEach((line, index) => {
   fail(`css/av-theme.css line ${index + 1} raises a shared default's specificity with a bare :not(); wrap the exclusion in :where(:not(…)).`);
 });
 
+const legacyStubs = require('./domain_sites_lib').legacyRedirectPages();
 routes.forEach((route) => {
+  // Kept on systembydave.com only as a redirect stub to avbydave.com.
+  if (legacyStubs.has(route.file)) return;
   const html = read(route.file);
   // Family redirect stubs inherit the destination console's theme. Their exact
   // destinations and retained source packs are gated by verify_av_suite.js.
@@ -122,7 +125,7 @@ routes.forEach((route) => {
 // Show Board retired into Show Ops on 2026-10-13; its stub carries no theme of its own.
 
 const pixelForge = read('pixelforge/index.html');
-if (!pixelForge.includes('src="../js/av-theme.js"')) {
+if (!legacyStubs.has('pixelforge/index.html') && !pixelForge.includes('src="../js/av-theme.js"')) {
   fail('PixelForge does not synchronize its compiled editor preference before boot.');
 }
 

@@ -221,6 +221,13 @@ if (problems.length) {
 
 const files = expectedFiles();
 if (check) {
+  // Learn moved to the avbydave repository; systembydave.com keeps learn/ only as redirect stubs.
+  const learnMoved = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/domain-sites.json'), 'utf8'))
+    .sites.some((site) => site.id === 'avbydave' && site.redirectOnly);
+  if (learnMoved) {
+    console.log(`Learn: ${articles.length} articles verified; generated pages live in the avbydave repository.`);
+    process.exit(0);
+  }
   const stale = [];
   for (const [file, content] of files) {
     const target = path.join(ROOT, file);

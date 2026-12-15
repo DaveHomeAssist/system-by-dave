@@ -11,6 +11,8 @@ const showSite=fs.readFileSync(path.join(root,'js/av-show-site.js'),'utf8');
 const js=showSite+'\n'+units+'\n'+`window.AVWorkspaceVersion=${JSON.stringify(version)};\n`+fs.readFileSync(path.join(root,'js/av-workspace.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'js/av-offline.js'),'utf8');
 let stale=false;
 for(const file of ['ProjectorThrow/index.html','ProjectorThrow/Stage3D.html','led-wall-calculator.html']){
+ // Pages kept only as redirect stubs to avbydave.com carry no workspace block.
+ if(require('./domain_sites_lib').legacyRedirectPages().has(file))continue;
  const target=path.join(root,file);let old=fs.readFileSync(target,'utf8');let next=old;
  for(const [name,text,tag] of [['styles',css,'style'],['runtime',js,'script']]){
   const block=`<!-- AV workspace ${name}:start -->\n<${tag}>\n${text}\n</${tag}>\n<!-- AV workspace ${name}:end -->`;

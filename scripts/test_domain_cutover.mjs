@@ -79,7 +79,15 @@ try {
   const PAGE_SWEEPS = /all published pages and home links|AV offline manifest and every supported page|AV claims a destination navigation missed during activation|FMP published pages and intentional CSP/;
   const part = process.env.CUTOVER_PART;
   if (part && part !== 'pages' && part !== 'flows') throw new Error(`Unknown CUTOVER_PART ${part}`);
+  // AV by Dave is published from its own repository now (redirectOnly). The scenarios
+  // that load the staged avbydave destination move there with it; here only the
+  // systembydave.com redirect stubs are checked (see the stub sweep below).
+  const avMoved = domainSites.legacyRedirectPages().size > 0;
+  const avDestinationScenario = (name) => /^avbydave /.test(name) || /^AV /.test(name)
+    || /^Show Board real records/.test(name) || /^Withdrawn Workbook aliases/.test(name)
+    || name === 'walk transfer rejects unconfigured opener origin';
   async function test(name, fn) {
+    if (avMoved && avDestinationScenario(name)) { console.log(`SKIP ${name} (avbydave.com is published from its own repository)`); return; }
     if (process.env.CUTOVER_FILTER && !name.includes(process.env.CUTOVER_FILTER)) return;
     if (part && (part === 'pages') !== PAGE_SWEEPS.test(name)) return;
     const context = await browser.newContext({ acceptDownloads: true });
@@ -759,6 +767,29 @@ try {
     assert.deepEqual(errors, []);
     return { pages: routes.length, cspProbeBlockedAsExpected: true };
   });
+  if (avMoved && !live) {
+    await test('systembydave.com keeps every avbydave redirect stub working', async page => {
+      const config = JSON.parse(fs.readFileSync(path.join(root, 'scripts/domain-sites.json'), 'utf8'));
+      const av = config.sites.find(site => site.id === 'avbydave');
+      const avOrigin = sites.find(site => site.id === 'avbydave').origin;
+      const broken = [];
+      for (const file of av.redirectPages) {
+        const route = '/' + (file.endsWith('/index.html') ? file.slice(0, -'index.html'.length) : file);
+        const response = await fetch(source + route);
+        if (response.status !== 200) { broken.push(`${route} status ${response.status}`); continue; }
+        const html = await response.text();
+        const target = file.startsWith('av-workbook') ? 'https://avbydave.com/av/' : avOrigin + route;
+        if (!html.includes(target)) broken.push(`${route} does not point at ${target}`);
+        if (!/noindex/.test(html)) broken.push(`${route} is not noindex`);
+      }
+      // A visitor with no saved AV data is sent on to avbydave.com.
+      await page.goto(source + '/stickers/', { waitUntil: 'load' });
+      await page.waitForURL(url => url.href.startsWith(avOrigin + '/stickers/'), { timeout: 15000 }).catch(() => {});
+      if (!page.url().startsWith(avOrigin + '/stickers/')) broken.push(`/stickers/ did not forward to the avbydave origin (landed on ${page.url()})`);
+      assert.deepEqual(broken, []);
+      return { stubs: av.redirectPages.length };
+    });
+  }
 } finally {
   if (browser) await browser.close();
   await Promise.all(servers.map(server => new Promise(resolve => server.close(resolve))));
