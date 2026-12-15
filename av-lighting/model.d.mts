@@ -1,5 +1,5 @@
 export type Field = 'unit' | 'fixture' | 'position' | 'mode' | 'universe' | 'address' | 'channel' | 'dimmer' | 'color' | 'focus' | 'status' | 'notes';
-export type Fixture = Record<Field, string> & { id: string; sourceId?: string };
+export type Fixture = Record<Field, string> & { id: string; sourceId?: string; footprint?: string };
 export type LightingPlan = { schema: string; meta: { showName: string; venue: string; lead: string }; items: Fixture[]; plotforgeSource?: Record<string, unknown> };
 export const KEY: string;
 export const SCHEMA: string;
@@ -14,6 +14,9 @@ export function fixture(raw: unknown): Fixture;
 export function validate(raw: unknown): LightingPlan;
 export function plotForgeManifest(raw: unknown): Record<string, unknown>;
 export function fromPlotForge(raw: unknown): { plan: LightingPlan; needsWork: number; unknownStatuses: number };
-export function conflicts(plan: LightingPlan): Map<string, number>;
+export const DMX_SLOTS: number;
+export function footprintOf(item: Fixture): number | null;
+export function conflicts(plan: LightingPlan): Map<string, string[]>;
+export function unknownFootprint(item: Fixture): boolean;
 export function addressKey(item: Fixture): string;
-export function hasConflict(item: Fixture, map: Map<string, number>): boolean;
+export function hasConflict(item: Fixture, map: Map<string, string[]>): boolean;

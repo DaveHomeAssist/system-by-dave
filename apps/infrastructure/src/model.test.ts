@@ -43,7 +43,7 @@ describe('Infrastructure native compatibility', () => {
   });
   it('issue and readiness remain independent and whitespace produces no false warning', () => {
     const row = { ...newRecord('network'), status: 'online', issue: '  Check port 8  ' };
-    expect(counts([row])).toEqual({ total: 1, ready: 1, issues: 1 }); expect(issueFor(row)).toBe('Check port 8');
+    expect(counts([row])).toEqual({ total: 1, ready: 0, issues: 1 }); expect(issueFor(row)).toBe('Check port 8');
     expect(counts([{ ...row, issue: '   ' }]).issues).toBe(0);
     expect(issueFor({ ...row, status: 'issue', issue: '   ' })).toBe('Marked issue');
   });
@@ -84,5 +84,17 @@ describe('Infrastructure native compatibility', () => {
     expect(() => parsePlan({ ...plan, records: [{ ...plan.records[0], issue: {} }] })).toThrow();
     expect(() => parsePlan({ ...plan, records: Array.from({ length: 2001 }, () => newRecord('cable')) })).toThrow();
     expect(JSON.stringify(plan)).toBe(before);
+  });
+  it('flags duplicate IPs on one VLAN and tested cables without endpoints, counting each record once', () => {
+    const a = { id: 'p1', type: 'network' as const, name: 'Projector L', status: 'online', ip: '10.0.10.21', vlan: '10' };
+    const b = { id: 'p2', type: 'network' as const, name: 'Projector R', status: 'online', ip: '10.0.10.21', vlan: 'VLAN 10' };
+    const c = { id: 'p3', type: 'network' as const, name: 'Lobby', status: 'online', ip: '10.0.10.21', vlan: '20' };
+    const cable = { id: 'c1', type: 'cable' as const, name: 'SDI 1', status: 'tested', source: '', destination: '' };
+    const records = [a, b, c, cable] as never[];
+    expect(issueFor(a, records)).toBe('IP 10.0.10.21 duplicates Projector R on VLAN 10');
+    expect(issueFor(c, records)).toBe('');
+    expect(issueFor(cable, records)).toBe('Tested cable has no source or destination');
+    expect(issueFor({ ...cable, source: 'Rack', destination: 'Screen' }, records)).toBe('');
+    expect(counts(records)).toEqual({ total: 4, issues: 3, ready: 1 });
   });
 });

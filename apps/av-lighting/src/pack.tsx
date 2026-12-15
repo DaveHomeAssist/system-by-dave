@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Panel, View } from '../../shared/av-console/layout';
 import { download, errorText, showContext, type Pack, type PackDef, type PackHost } from '../../shared/av-console/pack';
-import { KEY, FIELDS, STATUSES, MAX_IMPORT_BYTES, PLOTFORGE_KIND, blank, fixture, fromPlotForge, conflicts, hasConflict, type Field } from '../../../av-lighting/model.mjs';
+import { KEY, FIELDS, STATUSES, MAX_IMPORT_BYTES, PLOTFORGE_KIND, blank, fixture, fromPlotForge, conflicts, hasConflict, footprintOf, unknownFootprint, type Field } from '../../../av-lighting/model.mjs';
 import { DEFAULT_VIEWS, LIBRARY, loadPlan, parsePlan, savePlan, type Plan } from './model';
 import { useRecovery } from './recovery';
 
@@ -57,9 +57,9 @@ export function useLightingPack(host: PackHost): Pack {
     notify('Fixture added as unsaved work.');
     setTimeout(() => document.querySelector<HTMLInputElement>('.lighting-fields input[name="unit"]')?.focus(), 0);
   }
-  function edit(id: string, field: Field, value: string) {
+  function edit(id: string, field: Field | 'footprint', value: string) {
     if (!editable) return;
-    setPlan(p => ({ ...p, items: p.items.map(row => row.id === id ? { ...row, [field]: value } : row) }));
+    setPlan(p => ({ ...p, items: p.items.map(row => { if (row.id !== id) return row; if (field === 'footprint' && !value.trim()) { const { footprint: _cleared, ...rest } = row; return rest; } return { ...row, [field]: value }; }) }));
   }
   function remove() {
     if (!editable || !selected || !window.confirm(`Remove ${selected.unit || selected.fixture || 'this fixture'} from the working plan? Save stays explicit.`)) return;
@@ -124,14 +124,15 @@ export function useLightingPack(host: PackHost): Pack {
   function render(type: string, _panel: Panel) {
     if (type === 'fixtures') return { context: `${plan.items.length} fixtures`, body: <div className="lighting-menu" data-web2-scroll role="region" aria-label="Fixture list" tabIndex={0}>
       <button id="addBtn" disabled={!editable} onClick={add}>Add fixture</button><label>Search fixtures<input id="search" value={query} onChange={e => setQuery(e.target.value)} /></label>
-      {plan.items.filter(row => !query.trim() || FIELDS.some(field => row[field].toLowerCase().includes(query.trim().toLowerCase()))).map(row => <button className="lighting-fixture" key={row.id} aria-pressed={selected?.id === row.id} onClick={() => { setSelection(row.id); host.show('details'); }}><strong>{row.unit || 'No unit'} · {row.fixture || 'Unnamed fixture'}</strong><span>{row.position || 'No position'} · U{row.universe || '—'} / {row.address || '—'}</span><small className={hasConflict(row, conflictMap) || row.status === 'issue' ? 'error' : ''}>{hasConflict(row, conflictMap) ? 'Duplicate start' : row.status}</small></button>)}
+      {plan.items.filter(row => !query.trim() || FIELDS.some(field => row[field].toLowerCase().includes(query.trim().toLowerCase()))).map(row => <button className="lighting-fixture" key={row.id} aria-pressed={selected?.id === row.id} onClick={() => { setSelection(row.id); host.show('details'); }}><strong>{row.unit || 'No unit'} · {row.fixture || 'Unnamed fixture'}</strong><span>{row.position || 'No position'} · U{row.universe || '—'} / {row.address || '—'}</span><small className={hasConflict(row, conflictMap) || row.status === 'issue' ? 'error' : ''}>{hasConflict(row, conflictMap) ? 'Patch conflict' : row.status}</small></button>)}
       {!plan.items.length && <p>No fixtures yet. Add one or review a Lighting Patch or PlotForge import.</p>}
     </div> };
     if (type === 'details') return { context: selected?.unit || 'Select a fixture', body: <div className="lighting-menu" data-web2-scroll role="region" aria-label="Fixture details" tabIndex={0}>{selected ? <>
       <label>Selected fixture<select value={selected.id} onChange={e => setSelection(e.target.value)}>{plan.items.map(row => <option key={row.id} value={row.id}>{row.unit || 'No unit'} · {row.fixture || 'Unnamed fixture'}</option>)}</select></label>
-      <fieldset disabled={!editable}><legend>{selected.sourceId ? 'Imported copy · source retained' : 'Fixture record'}</legend><div className="lighting-fields">{FIELDS.map(field => <label key={field}>{labels[field]}{field === 'status' ? <select name={field} value={selected[field]} onChange={e => edit(selected.id, field, e.target.value)}>{STATUSES.map(status => <option key={status}>{status}</option>)}</select> : field === 'notes' ? <textarea name={field} maxLength={2000} value={selected[field]} onChange={e => edit(selected.id, field, e.target.value)} /> : <input name={field} maxLength={500} value={selected[field]} onChange={e => edit(selected.id, field, e.target.value)} />}</label>)}</div></fieldset>
-      {hasConflict(selected, conflictMap) && <p id="fixtureWarning" className="error">Another fixture has this same universe and starting address. Review before patching.</p>}
-      <button disabled={!editable} onClick={remove}>Remove fixture</button><p>Duplicate starting addresses only; no footprint overlap detection or DMX output.</p>
+      <fieldset disabled={!editable}><legend>{selected.sourceId ? 'Imported copy · source retained' : 'Fixture record'}</legend><div className="lighting-fields"><label>Footprint (channels)<input name="footprint" inputMode="numeric" maxLength={10} placeholder={footprintOf({ ...selected, footprint: '' }) ? `${footprintOf({ ...selected, footprint: '' })} from mode` : 'e.g. 16'} value={selected.footprint ?? ''} onChange={e => edit(selected.id, 'footprint', e.target.value)} /></label>{FIELDS.map(field => <label key={field}>{labels[field]}{field === 'status' ? <select name={field} value={selected[field]} onChange={e => edit(selected.id, field, e.target.value)}>{STATUSES.map(status => <option key={status}>{status}</option>)}</select> : field === 'notes' ? <textarea name={field} maxLength={2000} value={selected[field]} onChange={e => edit(selected.id, field, e.target.value)} /> : <input name={field} maxLength={500} value={selected[field]} onChange={e => edit(selected.id, field, e.target.value)} />}</label>)}</div></fieldset>
+      {hasConflict(selected, conflictMap) && <p id="fixtureWarning" className="error">{conflictMap.get(selected.id)!.join('. ')}. Review before patching.</p>}
+      {unknownFootprint(selected) && <p className="lighting-note">Footprint unknown: only the start address is checked. Enter the channel count or a mode such as 16ch.</p>}
+      <button disabled={!editable} onClick={remove}>Remove fixture</button><p>Checks overlapping footprints and the 512-channel universe limit from each fixture's channel count. No DMX output.</p>
     </> : <p>Select or add a fixture in Fixtures.</p>}</div> };
     if (type === 'focus') return { body: <div className="lighting-menu" data-web2-scroll role="region" aria-label="Focus list" tabIndex={0}>{plan.items.map(row => <section className="lighting-focus-row" key={row.id}><button onClick={() => { setSelection(row.id); host.show('details'); }}><strong>{row.unit || 'No unit'} · {row.fixture || 'Unnamed fixture'}</strong></button><p>{row.position || 'No position'} · {row.focus || 'Focus not recorded'}</p><label>Status for {row.unit || row.fixture || 'fixture'}<select disabled={!editable} value={row.status} onChange={e => edit(row.id, 'status', e.target.value)}>{STATUSES.map(status => <option key={status}>{status}</option>)}</select></label></section>)}{!plan.items.length && <p>No fixtures to focus yet.</p>}</div> };
     return { context: plan.meta.showName, body: <div className="lighting-menu" data-web2-scroll role="region" aria-label="Lighting document" tabIndex={0}>
@@ -141,11 +142,11 @@ export function useLightingPack(host: PackHost): Pack {
     </div> };
   }
   const dialogs = <dialog ref={modal} className="lighting-dialog" aria-label="Import plan" onCancel={event => { event.preventDefault(); closeImport(); }}><header><h2>{purpose === 'backup' ? 'Restore backup' : 'Review lighting plan'}</h2><button aria-label="Close import" onClick={closeImport}>Close</button></header><div className="lighting-import-body" data-web2-scroll>{purpose === 'source' && <button onClick={readLegacy}>Read saved Lighting Patch</button>}<label>Import JSON<input id="importFile" type="file" accept=".json,application/json" onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void readFile(file); }} /></label><div id="importPreview" role="status"><p>{previewMessage}</p>{pending && <ul>{pending.plan.items.map(row => <li key={row.id}><strong>{row.unit || 'No unit'} · {row.fixture || 'Unnamed fixture'}</strong><span>{row.status}</span></li>)}</ul>}</div></div><button id="confirmImport" className="primary" disabled={!pending} onClick={confirmImport}>Apply preview</button></dialog>;
-  const ready = plan.items.filter(row => ['patched', 'focused'].includes(row.status)).length;
-  const issues = plan.items.filter(row => row.status === 'issue').length;
+  const ready = plan.items.filter(row => ['patched', 'focused'].includes(row.status) && !hasConflict(row, conflictMap)).length;
   const duplicates = plan.items.filter(row => hasConflict(row, conflictMap)).length;
+  const issues = plan.items.filter(row => row.status === 'issue' || hasConflict(row, conflictMap)).length;
   return {
-    id: 'lighting', label: 'Lighting', title: plan.meta.showName, summary: `${plan.items.length} fixtures · ${ready} ready · ${issues} issues · ${duplicates} duplicate starts`,
+    id: 'lighting', label: 'Lighting', title: plan.meta.showName, summary: `${plan.items.length} fixtures · ${ready} ready · ${issues} issues · ${duplicates} patch conflicts`,
     dirty, blocked: !editable, save: store, exportDoc: () => exportPlan(), status: message, problem, notify,
     recovery: { offer: recovery.offer, restore: recovery.restore, discard: recovery.discard, errors: recovery.errors },
     render, dialogs, quick: LIBRARY.map(p => ({ type: p.type, label: p.name })), library: LIBRARY, views,
