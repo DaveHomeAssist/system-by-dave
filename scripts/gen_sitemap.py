@@ -61,6 +61,8 @@ STATIC_PAGES = [
     ("av-search/", "weekly", "0.8"),
     ("console-guide/protocols/", "monthly", "0.7"),
     ("console-guide/desks/", "monthly", "0.7"),
+    # avbydave.com stickers page (indexable, like erosynmusic.com/stickers/).
+    ("stickers/", "monthly", "0.5"),
     ("demos/", "weekly", "0.8"),
     ("demos/engineering-daily/", "daily", "0.7"),
     ("demos/frame-sync.html", "monthly", "0.8"),
