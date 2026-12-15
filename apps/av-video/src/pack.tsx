@@ -13,7 +13,7 @@ import { createDraftSession, draftSnapshot, DRAFT_INDEX, readLayout, writeLayout
 import { download, type Pack, type PackDef, type PackHost } from "../../shared/av-console/pack";
 import { applyImport, emptyDocument, LEGACY, loadDocument, parseDocument, Module, newRoute, Preview, previewImport, Route, routeGaps, sampleDocument, saveDocument, STORE, uid, VideoDocument } from "./model";
 
-/* AV Video panel pack (docs/av-suite-shell.md): signal flow, patch, inspector,
+/* Video panel pack (docs/av-suite-shell.md): signal flow, patch, inspector,
    live switcher panels, displays, cameras, playback, checks and the Project
    document. Draft store (docs/av-console.md): unsaved record edits and
    unstored layout. */
@@ -172,8 +172,8 @@ export function useVideoPack(host: PackHost): Pack {
     const shortcut = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey || document.querySelector("dialog[open]")) return;
       if ((event.target as HTMLElement)?.closest("input,textarea,[contenteditable=true]")) return;
-      // In the suite shell, undo belongs to AV Video only while one of its panels is on screen.
-      if (document.querySelector("[data-app]") && !document.querySelector('[data-app="AV Video"]')) return;
+      // In the suite shell, undo belongs to Video only while one of its panels is on screen.
+      if (document.querySelector("[data-app]") && !document.querySelector('[data-app="Video"]')) return;
       const key = event.key.toLowerCase();
       if (key === "z") { event.preventDefault(); if (event.shiftKey) redoEdit(); else undoEdit(); }
       else if (key === "y") { event.preventDefault(); redoEdit(); }
@@ -291,11 +291,11 @@ export function useVideoPack(host: PackHost): Pack {
   </>;
   const actions = <div className="history-actions" aria-label="Edit history"><button type="button" onClick={undoEdit} disabled={!history.past.length} title="Undo (⌘/Ctrl Z)">↶ Undo</button><button type="button" onClick={redoEdit} disabled={!history.future.length} title="Redo (⌘/Ctrl Shift Z)">↷ Redo</button></div>;
   return {
-    id: "video", label: "AV Video", title: doc.title, summary: `${doc.routes.length} routes · ${doc.displays.length} destinations · ${doc.shots.length} shots · ${doc.cues.length} cues · ${dirty ? "Unsaved changes" : baseline.current ? "Saved in this browser" : "New plan"}`,
+    id: "video", label: "Video", title: doc.title, summary: `${doc.routes.length} routes · ${doc.displays.length} destinations · ${doc.shots.length} shots · ${doc.cues.length} cues · ${dirty ? "Unsaved changes" : baseline.current ? "Saved in this browser" : "New plan"}`,
     dirty, blocked: Boolean(initial.error), save, exportDoc, status: message, problem: problem || Object.values(recoveryProblems).some(Boolean), notify,
     recovery: { offer: draftOffer ? { at: draftOffer.at, baseline: draftOffer.baseline } : null, restore: restoreDraft, discard: discardDraft, errors: Object.values(recoveryProblems).filter(Boolean) },
     render: renderPanel, dialogs, actions, quick, library, views, storeViews, layout: layoutPersist,
   };
 }
 
-export const videoPack: PackDef = { id: "video", label: "AV Video", consoleId: "av-video", library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useVideoPack };
+export const videoPack: PackDef = { id: "video", label: "Video", consoleId: "av-video", library: LIBRARY, defaultViews: DEFAULT_VIEWS, use: useVideoPack };

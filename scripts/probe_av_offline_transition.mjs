@@ -110,7 +110,7 @@ async function storageSnapshot(page, keys) {
 }
 
 async function assertCurrentClient(page, expected) {
-  await page.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Video', exact: true }).waitFor();
   await page.waitForFunction(() => document.querySelector('[data-sbd-rail-host]')?.getAttribute('data-rail-state') === 'ready');
   assert.match(await page.locator('.header-plan').textContent(), /General session · Video/);
   assert.equal(await page.locator('.sbd-rail__entry[data-rail-ref="console:audio"]').count(), 0, 'saved Rail customization was not applied');
@@ -177,7 +177,7 @@ page.on('pageerror', error => pageErrors.push(error.message));
 
 try {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('heading', { name: 'AV Video', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Video', exact: true }).waitFor();
   await page.evaluate(async () => {
     await navigator.serviceWorker.register('/av-suite-worker.js', { scope: '/', updateViaCache: 'none' });
     await navigator.serviceWorker.ready;
@@ -264,7 +264,7 @@ try {
     newRevision: NEW_REVISION,
     newCache: newInfo.cache,
     origin: base,
-    protocol: ['old install and control', 'saved AV Video data', 'network-first Rail UI under the old controller plus UI customization', 'worker update and controller change', 'old-cache removal plus new Rail precache', 'offline reload'],
+    protocol: ['old install and control', 'saved Video data', 'network-first Rail UI under the old controller plus UI customization', 'worker update and controller change', 'old-cache removal plus new Rail precache', 'offline reload'],
     preserved: Object.keys(stored),
     context: Object.fromEntries(query.entries()),
     requestCounts: { old: requests.old.size, new: requests.new.size }

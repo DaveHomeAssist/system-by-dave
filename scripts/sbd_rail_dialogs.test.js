@@ -260,11 +260,11 @@ test('draft observer refreshes same-tab, cross-tab, clear, and page-restore inva
     ['console:av-video', 'present'],
     ['console:av-video', 'none'],
     ['console:av-video', 'unavailable'],
+    ['console:lighting', 'none'],
+    ['console:infrastructure', 'none'],
     ['console:show-ops', 'none'],
     ['console:front-office', 'none'],
-    ['console:shop', 'none'],
-    ['console:infrastructure', 'none'],
-    ['console:lighting', 'none']
+    ['console:shop', 'none']
   ]);
   assert.deepEqual(storage.setCalls, []);
 

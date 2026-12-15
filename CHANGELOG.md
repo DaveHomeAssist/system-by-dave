@@ -1,5 +1,9 @@
 # Changelog
 
+## December 15, 2026. Console department order
+
+Show Control now leads the default Rail, All apps and panel chooser. Video replaces AV Video. Saved pins, routes and show documents keep their existing identities.
+
 ## December 15, 2026. Collapsible AV console sections
 
 Each Rail and All apps heading now opens and closes its own group. Matching groups share a preference in this browser. Customize can expand or collapse all groups. The current group stays marked when closed.

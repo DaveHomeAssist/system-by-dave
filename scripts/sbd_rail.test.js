@@ -16,6 +16,15 @@ function loadRuntime(windowExtras = {}) {
   return { rail: context.self.SBD_RAIL, registry: context.self.SBD_REGISTRY };
 }
 
+test('the Rail, reset pins and All apps share the department order and Video identity', () => {
+  const { registry } = loadRuntime();
+  const ids = ['show-control', 'audio', 'av-video', 'lighting', 'infrastructure', 'show-ops', 'front-office', 'shop'];
+  assert.deepEqual(Array.from(registry.menu.departments), ids);
+  assert.deepEqual(Array.from(registry.rail.defaultPinned).slice(0, 8), ids.map(id => 'console:' + id));
+  assert.equal(registry.toolById('av-video').name, 'Video');
+  assert.equal(registry.consoles.find(item => item.id === 'av-video').label, 'Video');
+});
+
 class MemoryStorage {
   constructor(initial = {}, options = {}) {
     this.data = { ...initial };
@@ -286,16 +295,11 @@ test('standalone renderer exposes ten ordered application links', () => {
     assert.equal(entry.tagName, 'A');
     assert.equal(entry.hasAttribute('href'), true);
   });
-  assert.equal(rendered.entries[0].tagName, 'A');
-  assert.equal(rendered.entries[0].getAttribute('href'), 'https://avbydave.com/av-video/');
-  assert.equal(rendered.entries[0].getAttribute('aria-current'), 'page');
-  assert.equal(rendered.entries[1].getAttribute('href'), 'https://avbydave.com/av-audio/');
-  assert.equal(rendered.entries[2].getAttribute('href'), 'https://avbydave.com/show-control/');
-  assert.equal(rendered.entries[3].getAttribute('href'), 'https://avbydave.com/show-ops/');
-  assert.equal(rendered.entries[4].getAttribute('href'), 'https://avbydave.com/front-office/');
-  assert.equal(rendered.entries[5].getAttribute('href'), 'https://avbydave.com/the-shop/');
-  assert.equal(rendered.entries[6].getAttribute('href'), 'https://avbydave.com/infrastructure/');
-  assert.equal(rendered.entries[7].getAttribute('href'), 'https://avbydave.com/av-lighting/');
+  assert.equal(rendered.entries[2].tagName, 'A');
+  assert.equal(rendered.entries[2].getAttribute('aria-current'), 'page');
+  const routes = ['show-control', 'av-audio', 'av-video', 'av-lighting', 'infrastructure', 'show-ops', 'front-office', 'the-shop'];
+  assert.deepEqual(Array.from(rendered.entries).slice(0, 8).map(entry => entry.getAttribute('href')),
+    routes.map(route => `https://avbydave.com/${route}/`));
   assert.equal(rendered.entries[8].getAttribute('href'), 'https://avbydave.com/equipment-lab/');
   assert.equal(rendered.entries[9].getAttribute('href'), 'https://avbydave.com/av-calculator.html');
   assert.equal(elementsByClass(rendered.shell, 'sbd-rail__toolbox')[0].getAttribute('href'), 'https://avbydave.com/av/');

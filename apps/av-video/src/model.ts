@@ -110,7 +110,7 @@ export async function previewImport(raw: string, name: string, browserKey?: stri
   const projection = value.schema === "system-by-dave.projection-plan.v1" || (untyped && (browserKey === LEGACY["Projection Plan"] || has("screen")));
   const signal = value.schema === "system-by-dave.signal-flow.v1" || (untyped && Array.isArray(value.routes) && !Array.isArray(value.items));
   const patch = value.schema === "system-by-dave.video-patch.v1" || (untyped && Array.isArray(value.items) && !Array.isArray(value.routes) && !display && !projection && (browserKey === LEGACY["Video Patch"] || has("source")));
-  if ([display, projection, signal, patch].filter(Boolean).length !== 1) throw new Error("Choose an AV Video backup or a Signal Flow, Video Patch, Display Plan, Projection Plan, Camera Shot List or Playback Check export. Unlabelled sheets must have recognizable rows.");
+  if ([display, projection, signal, patch].filter(Boolean).length !== 1) throw new Error("Choose a Video backup or a Signal Flow, Video Patch, Display Plan, Projection Plan, Camera Shot List or Playback Check export. Unlabelled sheets must have recognizable rows.");
   if (display || projection) {
     const fields = display ? displayFields : projectionFields;
     const rows = z.array(z.record(z.string(), z.unknown())).parse(value.items);

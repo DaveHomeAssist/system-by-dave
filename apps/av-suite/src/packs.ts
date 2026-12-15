@@ -11,7 +11,7 @@ import { lightingPack } from "../../av-lighting/src/pack";
 import { calculatorPack } from "../../av-calculator/src/pack";
 
 /* All native Rail identities expose individual, in-process panels. */
-export const PACKS: PackDef[] = [videoPack, audioPack, showControlPack, showOpsPack, frontOfficePack, shopPack, infrastructurePack, lightingPack, calculatorPack, equipmentLabPack];
+export const PACKS: PackDef[] = [showControlPack, audioPack, videoPack, lightingPack, infrastructurePack, showOpsPack, frontOfficePack, shopPack, calculatorPack, equipmentLabPack];
 
 /* Standalone tools are links, never panel choices. Keep this catalog for
    recovery links in old layouts; their documents and storage stay untouched. */

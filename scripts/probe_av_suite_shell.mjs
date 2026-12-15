@@ -39,6 +39,8 @@ const rail = ref => page.locator(`.sbd-rail__entry[data-rail-ref="${ref}"]`);
 const tabs = () => page.getByRole('tab');
 const button = name => page.getByRole('button', { name, exact: true });
 const storage = key => page.evaluate(k => localStorage.getItem(k), key);
+const departmentRefs = ['show-control', 'audio', 'av-video', 'lighting', 'infrastructure', 'show-ops', 'front-office', 'shop'].map(id => 'console:' + id);
+const readDepartments = section => section.locator('[data-rail-ref]').evaluateAll(entries => entries.map(entry => entry.getAttribute('data-rail-ref')));
 const IDENTITIES = [
   ['console:audio', 'Audio', 'Channels'],
   ['console:show-control', 'Show Control', 'Calling'],
@@ -47,7 +49,7 @@ const IDENTITIES = [
   ['console:shop', 'The Shop', 'Work'],
   ['console:infrastructure', 'Power, Network & Cable', 'Systems'],
   ['console:lighting', 'Lighting', 'Patch'],
-  ['console:av-video', 'AV Video', 'Routing'],
+  ['console:av-video', 'Video', 'Routing'],
   ['console:av-calculator', 'AV Calculator', 'Audio'],
 ];
 const expectedMode = width => width < 720 ? 'phone' : width < 1100 ? 'tablet' : 'desktop';
@@ -74,6 +76,8 @@ try {
   assert.equal(new URL(await page.locator('.sbd-rail__toolbox').getAttribute('href'), BASE).pathname, '/av/');
   assert.equal(await page.locator('iframe').count(), 0, 'no application iframes on the empty view');
   assert.equal(await storage('sbd.avSuite.workspace.v1'), null, 'opening the shell writes no views');
+
+  assert.deepEqual(await readDepartments(page.locator('.sbd-rail__section').filter({ hasText: 'Departments' })), departmentRefs, 'default Rail department order');
 
   // Workspace focus is a device preference, not part of saved panel geometry.
   await suiteTopic(page, 'Appearance');
@@ -120,7 +124,7 @@ try {
     assert.equal(await page.getByRole('button', { name: /Add panel/ }).count(), 1, `${label}: one Add panel`);
     assert.equal(await page.locator('.console-panel iframe').count(), 0, `${label} panels are native`);
     assert.ok(await page.locator('.console-panel').count() >= 1, `${label} renders panels`);
-    if (label === 'AV Video') {
+    if (label === 'Video') {
       assert.equal(await page.getByRole('button', { name: 'Zoom in', exact: true }).count(), 1, 'signal flow uses an explicit magnifier zoom-in control');
       assert.equal(await page.getByRole('button', { name: 'Zoom out', exact: true }).count(), 1, 'signal flow uses an explicit magnifier zoom-out control');
     }
@@ -167,6 +171,7 @@ try {
   await page.locator('.sbd-rail__all').click();
   const allApps = page.locator('#sbdRailAllApps');
   await allApps.waitFor({ state: 'visible' });
+  assert.deepEqual(await readDepartments(allApps.locator('.sbd-rail-dialog__section').filter({ hasText: 'Departments' })), departmentRefs, 'All apps department order');
   const specialistLink = allApps.locator('[data-rail-ref="tool:throwline"]');
   assert.equal(new URL(await specialistLink.getAttribute('href'), BASE).pathname, '/ProjectorThrow/');
   await specialistLink.click();
@@ -190,7 +195,7 @@ try {
   assert.equal(await tabs().count(), 2, 'the specialist strip lists its default and the stored view');
   await closeTopics(page);
   await rail('console:av-video').click();
-  await page.waitForFunction(() => document.querySelector('.suite-header h1')?.textContent === 'AV Video');
+  await page.waitForFunction(() => document.querySelector('.suite-header h1')?.textContent === 'Video');
   await page.locator('.sbd-rail__all').click();
   await allApps.waitFor({ state: 'visible' });
   await allApps.locator('[data-rail-ref="tool:throwline"]').click();
@@ -204,19 +209,19 @@ try {
 
   // 3. A mixed view: Lighting fixtures next to Video routing, stored by the shell and restored after reload.
   await rail('console:av-video').click();
-  await page.waitForFunction(() => document.querySelector('.suite-header h1')?.textContent === 'AV Video');
+  await page.waitForFunction(() => document.querySelector('.suite-header h1')?.textContent === 'Video');
   await page.getByRole('button', { name: 'Inspector options' }).click();
   await page.getByRole('menuitem', { name: 'Change panel…' }).click();
   const chooser = page.getByRole('dialog', { name: 'Add panel' });
   const groupNames = () => chooser.getByRole('group', { name: 'Panel categories' }).locator('button').evaluateAll(buttons => buttons.map(button => button.dataset.group));
-  assert.deepEqual((await groupNames()).slice(0, 3), ['AV Video', 'Audio', 'Show Control'], 'chooser groups panels by application');
+  assert.deepEqual((await groupNames()).slice(0, 8), ['Show Control', 'Audio', 'Video', 'Lighting', 'Power, Network & Cable', 'Show Ops', 'Front Office', 'The Shop'], 'chooser groups panels by application');
   assert.equal((await groupNames()).length, 11, 'the ten departments plus Show tools; Gear 3D sits inside Equipment Lab');
   assert.equal(await chooser.getByRole('button', { name: 'Gear 3D', exact: true }).count(), 0, 'Gear 3D is no longer its own group');
   assert.equal(await chooser.getByRole('button', { name: 'Show tools', exact: true }).count(), 1, 'specialist tools are offered as Show tools');
   assert.equal(await chooser.locator('.console-featured button').count(), 6, 'the featured row lists six panels');
   // Two steps: the group tiles come first, then the picked group's panels replace them.
   assert.equal(await chooser.locator('.console-choices button').count(), 0, 'no panel choices before a group is picked');
-  assert.equal(await chooser.locator('.console-groups button[aria-current="true"]').getAttribute('data-group'), 'AV Video', 'the active application is marked');
+  assert.equal(await chooser.locator('.console-groups button[aria-current="true"]').getAttribute('data-group'), 'Video', 'the active application is marked');
   await chooser.getByRole('button', { name: 'Front Office', exact: true }).click();
   assert.equal(await chooser.getByRole('group', { name: 'Panel categories' }).count(), 0, 'the other groups leave once one is picked');
   assert.equal(await chooser.locator('.console-chooser-bar h3').textContent(), 'Front Office');
@@ -234,7 +239,7 @@ try {
   await chooser.getByRole('button', { name: 'Lighting', exact: true }).click();
   await chooser.locator('.console-choices button').filter({ hasText: 'Fixtures' }).click();
   assert.equal(await page.locator('.console-panel[data-app="Lighting"][data-panel="fixtures"]').count(), 1);
-  assert.equal(await page.locator('.console-panel[data-app="AV Video"][data-panel="flow"]').count(), 1);
+  assert.equal(await page.locator('.console-panel[data-app="Video"][data-panel="flow"]').count(), 1);
   await page.getByRole('button', { name: 'View options' }).click();
   await page.getByRole('menuitem', { name: 'Store as new view' }).click();
   const stored = JSON.parse(await storage('sbd.avSuite.workspace.v1'));
@@ -246,7 +251,7 @@ try {
   await page.reload();
   await heading().waitFor();
   await page.waitForSelector('.console-panel[data-app="Lighting"][data-panel="fixtures"]');
-  assert.equal(await page.locator('.console-panel[data-app="AV Video"][data-panel="flow"]').count(), 1, 'mixed view restored after reload');
+  assert.equal(await page.locator('.console-panel[data-app="Video"][data-panel="flow"]').count(), 1, 'mixed view restored after reload');
 
   // Any department, any view: replace Video Patch with Calculator Audio Delay.
   await page.getByRole('button', { name: 'Patch options', exact: true }).click();
@@ -264,7 +269,7 @@ try {
 
   assert.equal(await page.locator('.console-panel #delayDistance').inputValue(), '123');
   assert.equal(await page.locator('.console-panel[data-app="Lighting"]').count(), 1);
-  assert.equal(await page.locator('.console-panel[data-app="AV Video"]').count(), 1);
+  assert.equal(await page.locator('.console-panel[data-app="Video"]').count(), 1);
   if (process.env.AV_SUITE_EVIDENCE) {
     await mkdir(process.env.AV_SUITE_EVIDENCE, { recursive: true });
     await page.screenshot({ path: join(process.env.AV_SUITE_EVIDENCE, 'mixed.png') });
@@ -291,7 +296,7 @@ try {
   const videoBefore = await storage('sbd.avVideo.v1');
   await page.getByRole('button', { name: 'Project options', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Change panel…' }).click();
-  await chooser.getByRole('button', { name: 'AV Video', exact: true }).click();
+  await chooser.getByRole('button', { name: 'Video', exact: true }).click();
   assert.equal(await chooser.locator('.console-choices button').count(), 10, 'all Video panels remain in the chooser with modules disabled');
   await chooser.locator('.console-choices button').filter({ hasText: 'Cameras' }).click();
   await page.locator('.console-panel[data-panel="cameras"]').waitFor();
@@ -301,7 +306,7 @@ try {
 
   // The same Add menu builds a four-department workspace from empty space.
   await page.locator('.sbd-rail__toolbox').click();
-  for (const [group, name, splitPanel] of [['AV Calculator', 'Audio Delay'], ['Audio', 'Inputs', 'Audio Delay'], ['AV Video', 'Signal Flow'], ['Lighting', 'Fixtures', 'Signal Flow']]) {
+  for (const [group, name, splitPanel] of [['AV Calculator', 'Audio Delay'], ['Audio', 'Inputs', 'Audio Delay'], ['Video', 'Signal Flow'], ['Lighting', 'Fixtures', 'Signal Flow']]) {
     if (splitPanel) {
       await page.getByRole('button', { name: `${splitPanel} options`, exact: true }).click();
       await page.getByRole('menuitem', { name: 'Split top and bottom', exact: true }).click();
@@ -310,7 +315,7 @@ try {
     await chooser.locator('.console-choices button').filter({ hasText: name }).click();
   }
   assert.equal(await page.locator('.console-panel').count(), 4);
-  assert.deepEqual(new Set(await page.locator('.console-panel').evaluateAll(nodes => nodes.map(node => node.dataset.app))), new Set(['AV Calculator', 'Audio', 'AV Video', 'Lighting']));
+  assert.deepEqual(new Set(await page.locator('.console-panel').evaluateAll(nodes => nodes.map(node => node.dataset.app))), new Set(['AV Calculator', 'Audio', 'Video', 'Lighting']));
   assert.equal(await page.locator('iframe').count(), 0);
   await page.getByRole('button', { name: 'View options' }).click();
   await page.getByRole('menuitem', { name: 'Store as new view' }).click();
@@ -463,9 +468,9 @@ try {
       await menuPage.setViewportSize({ width, height });
       await menuPage.locator(`.console-shell.mode-${expectedMode(width)}`).waitFor();
       await openMenu();
-      await menu.getByRole('button', { name: 'AV Video', exact: true }).click();
+      await menu.getByRole('button', { name: 'Video', exact: true }).click();
       await menu.locator('.console-choices button').last().click();
-      assert.equal(await menuPage.locator('.console-panel').getAttribute('data-app'), 'AV Video', `last menu item reachable at ${width}x${height}`);
+      assert.equal(await menuPage.locator('.console-panel').getAttribute('data-app'), 'Video', `last menu item reachable at ${width}x${height}`);
       assert.equal(await menuPage.evaluate(() => document.documentElement.scrollHeight <= document.documentElement.clientHeight && document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
     }
   } finally { await menuContext.close(); }
@@ -627,7 +632,7 @@ try {
   try {
     await mixedPage.goto(`${BASE}/av/`);
     const mixedChooser = mixedPage.getByRole('dialog', { name: 'Add panel' });
-    for (const [group, name, splitPanel] of [['AV Calculator', 'Audio Delay'], ['Audio', 'Inputs', 'Audio Delay'], ['AV Video', 'Signal Flow']]) {
+    for (const [group, name, splitPanel] of [['AV Calculator', 'Audio Delay'], ['Audio', 'Inputs', 'Audio Delay'], ['Video', 'Signal Flow']]) {
       if (splitPanel) {
         await mixedPage.getByRole('button', { name: `${splitPanel} options`, exact: true }).click();
         await mixedPage.getByRole('menuitem', { name: 'Split top and bottom', exact: true }).click();
@@ -636,7 +641,7 @@ try {
       await mixedChooser.locator('.console-choices button').filter({ hasText: name }).click();
     }
     assert.equal(await mixedPage.locator('.console-panel').count(), 3, 'three departments share the blank Workspace');
-    const mixed = [['AV Calculator: Audio Delay', 'AV Calculator'], ['Audio: Inputs', 'Audio'], ['AV Video: Signal Flow', 'AV Video']];
+    const mixed = [['AV Calculator: Audio Delay', 'AV Calculator'], ['Audio: Inputs', 'Audio'], ['Video: Signal Flow', 'Video']];
     for (const [width, height] of [[844, 390], [375, 812]]) {
       await mixedPage.setViewportSize({ width, height });
       await mixedPage.locator('.console-shell.mode-phone > .console-quick').waitFor();
@@ -701,7 +706,7 @@ try {
     await refusedPage.locator('.console-panel #delayDistance').fill('88');
     await refusedPage.waitForFunction(() => /storage.*unavailable|values were not saved/i.test(document.querySelector('.suite-app > .message')?.textContent || ''));
     assert.equal(await refusedPage.locator('.suite-app > .message.error').count(), 1, 'a failed write is visible with site storage refused');
-    for (const [app, title] of [['video', 'AV Video'], ['shop', 'The Shop'], ['show-control', 'Show Control'], ['audio', 'Audio']]) {
+    for (const [app, title] of [['video', 'Video'], ['shop', 'The Shop'], ['show-control', 'Show Control'], ['audio', 'Audio']]) {
       await refusedPage.goto(`${BASE}/av/?app=${app}`);
       await refusedPage.locator('.console-panel').first().waitFor();
       assert.equal(await refusedPage.locator('.suite-header h1').textContent(), title, `${title} opens with site storage refused`);
