@@ -1,5 +1,9 @@
 # Changelog
 
+## December 18, 2026. Live smoke check reads the Umami ID from the shared loader
+
+The post-publish smoke check (`scripts/launch/smoke_live_domain.mjs`) now looks for the Umami website ID in `/js/sbd-umami.js`, where it has lived since December 14, instead of `demos/config.js`, which no longer reads it. While `analytics.umamiWebsiteId` in `scripts/launch/smoke-live.json` is null the analytics check is still skipped. Once the systembydave.com website ID exists, paste it into both files.
+
 ## December 15, 2026. AV by Dave source removed from system-by-dave
 
 AV by Dave now builds and publishes avbydave.com from its own repository, DaveHomeAssist/avbydave. In system-by-dave, #741 froze the 115 systembydave.com pages that forward to avbydave.com, so they no longer depend on the AV by Dave source. #742 then removed that source: 956 files of AV by Dave pages, assets, console apps and the scripts and tests that only checked them, plus the AV-only deploy jobs (av-video, equipment-lab, panels, retained and retained-consoles), four AV-only workflows and 68 npm scripts. The staged systembydave.com, housevideo.app and walk outputs did not change, and the 115 forwarding pages are byte-identical to before.
