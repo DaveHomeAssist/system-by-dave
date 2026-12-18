@@ -1,5 +1,9 @@
 # Changelog
 
+## December 18, 2026. Vite moved to 6.4.6 for a critical security fix
+
+A critical advisory published for Vite (GHSA-p4f5-76q4-ffq7, remote code execution through a dev server exposed on the network) covers every version below 6.4.6. The dependency audit gate failed on it, which stopped the Pages deploy for 20a31b1. Vite is a build-time dev dependency; this moves it from 6.4.5 to the patched 6.4.6 with no other changes. The audit gate, its tests, the Vite file-access check and the AV workbook build pass locally.
+
 ## December 18, 2026. Live smoke check reads the Umami ID from the shared loader
 
 The post-publish smoke check (`scripts/launch/smoke_live_domain.mjs`) now looks for the Umami website ID in `/js/sbd-umami.js`, where it has lived since December 14, instead of `demos/config.js`, which no longer reads it. While `analytics.umamiWebsiteId` in `scripts/launch/smoke-live.json` is null the analytics check is still skipped. Once the systembydave.com website ID exists, paste it into both files.
