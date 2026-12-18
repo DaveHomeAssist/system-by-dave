@@ -1,5 +1,9 @@
 # Changelog
 
+## December 18, 2026. Field Note 056
+
+Why is the logo backwards? Compare the playback feed with the view from the house. Change the projector position, Projection setting and input orientation to isolate a mirrored title.
+
 ## December 18, 2026. Vite moved to 6.4.6 for a critical security fix
 
 A critical advisory published for Vite (GHSA-p4f5-76q4-ffq7, remote code execution through a dev server exposed on the network) covers every version below 6.4.6. The dependency audit gate failed on it, which stopped the Pages deploy for 20a31b1. Vite is a build-time dev dependency; this moves it from 6.4.5 to the patched 6.4.6 with no other changes. The audit gate, its tests, the Vite file-access check and the AV workbook build pass locally.

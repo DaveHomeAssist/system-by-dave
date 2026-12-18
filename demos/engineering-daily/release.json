@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "995aa546cbd90bc967850d37bcf41ba033ad2f714bf85536b06e2ad3678864c9",
-  "publicSha256": "f5195fa39f6d0a48a04a4c1de2f57962e492ef87ac1864eb1c11241d30948e55",
-  "editions": 2,
+  "sourceSha256": "c94df784caf62f7476db071d810d98fae438a46822775f8852b52cdd33076ac2",
+  "publicSha256": "e0e2e0e9ba12635edc2832d61a556feeaf52c1a588bd72364e7db926f7ef514f",
+  "editions": 3,
   "files": [
+    {
+      "name": "Edition 056.svg",
+      "id": 56,
+      "date": "2026-12-18",
+      "title": "Why is the logo backwards?",
+      "sha256": "b41ad12087fd2ad0bd3e8a5a9c7a72f1746a21a8fd76f39c960a6cf042215791"
+    },
+    {
+      "name": "Edition 056.png",
+      "id": 56,
+      "date": "2026-12-18",
+      "title": "Why is the logo backwards?",
+      "sha256": "f82bf0a5934a40b29f72acff22b2af0baa99d8f4a6ad3c7b48388910577d44dc"
+    },
     {
       "name": "Edition 055.svg",
       "id": 55,
