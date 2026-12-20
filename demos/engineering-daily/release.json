@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "c94df784caf62f7476db071d810d98fae438a46822775f8852b52cdd33076ac2",
-  "publicSha256": "e0e2e0e9ba12635edc2832d61a556feeaf52c1a588bd72364e7db926f7ef514f",
-  "editions": 3,
+  "sourceSha256": "896248ca1a863a332ac0adc43b7c6f7681211e3f028f8f0cc382750d5609d114",
+  "publicSha256": "ab514ab3b4ef3e363158c7b0650bc2238404fcfd0ca4776c9abfb42583c9b9b2",
+  "editions": 4,
   "files": [
+    {
+      "name": "Edition 057.svg",
+      "id": 57,
+      "date": "2026-12-20",
+      "title": "Why is the forecast coming through his jacket?",
+      "sha256": "e4a3d5270bdae8fc1fd87a581465b39148c4cd09f99cc50c28a15cb329dd7c52"
+    },
+    {
+      "name": "Edition 057.png",
+      "id": 57,
+      "date": "2026-12-20",
+      "title": "Why is the forecast coming through his jacket?",
+      "sha256": "32d64ed7aa63f0e318fa14858c7949fd0649398943b1724680b8d6d317291c11"
+    },
     {
       "name": "Edition 056.svg",
       "id": 56,

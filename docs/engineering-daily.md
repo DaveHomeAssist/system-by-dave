@@ -28,6 +28,8 @@ In 055 the same stage image shows how a rolling shutter samples pulsing light. E
 
 In 056 the audience compares playback with an upright projector. The source flip, Rear mode and viewing through the back of a translucent screen each contribute a horizontal reflection. Test all eight combinations, including the apparently correct result when two errors cancel. Verify the playback reference, screen, status, reset, saved link and printed comparison.
 
+In 057 compare the camera, matte and program for a weather presenter against bright and dim green. Test all 24 combinations with Similarity at 400, 240, 160 and 80. The simulated OBS Studio 31.0.3 Chroma Key v2 uses Green and Smoothness 80. At 160 the jacket sample is opaque. The bright wall drops out but the dim wall still shows. Check unchanged camera pixels as Similarity varies, the saved link, reset and print. The model illustrates opacity and omits spill suppression and color grading.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.

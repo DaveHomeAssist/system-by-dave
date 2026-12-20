@@ -1,5 +1,9 @@
 # Changelog
 
+## December 20, 2026. Field Note 057
+
+Why is the forecast coming through his jacket? Adjust OBS Chroma Key Similarity on a simulated weather shot. Compare the camera, matte and program as the jacket returns, then try a dimmer green screen. The illustrated card shows the same shot before and after.
+
 ## December 18, 2026. Field Note 056
 
 Why is the logo backwards? Compare the playback feed with the view from the house. Change the projector position, Projection setting and input orientation to isolate a mirrored title.
