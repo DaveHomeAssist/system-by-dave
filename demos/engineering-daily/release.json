@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "896248ca1a863a332ac0adc43b7c6f7681211e3f028f8f0cc382750d5609d114",
-  "publicSha256": "ab514ab3b4ef3e363158c7b0650bc2238404fcfd0ca4776c9abfb42583c9b9b2",
-  "editions": 4,
+  "sourceSha256": "da09b21174d2cf1864307277433ce7d1f6af7efbc8f34f33efad7f3972b4b40d",
+  "publicSha256": "496da28fece9550384244b72fe4c4865a7dbfd77f1e08cb4e2d45b849d8755c5",
+  "editions": 5,
   "files": [
+    {
+      "name": "Edition 058.svg",
+      "id": 58,
+      "date": "2026-12-21",
+      "title": "Why is the moon an egg?",
+      "sha256": "2b6b9cf6f06c5ebf3073b583a18032c36a992fe43304056949b189a2b87f7a55"
+    },
+    {
+      "name": "Edition 058.png",
+      "id": 58,
+      "date": "2026-12-21",
+      "title": "Why is the moon an egg?",
+      "sha256": "8c999212118468fbd27fadf85851f236fc9501c3420f471ea5b01600d3aac50b"
+    },
     {
       "name": "Edition 057.svg",
       "id": 57,
