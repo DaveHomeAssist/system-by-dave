@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projctl control preview</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="gui.css">
+  <script src="gui.js" defer></script>
+</head>
+<body>
+  <div id="app"></div>
+  <dialog id="confirmation" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-description"></p>
+    <div class="dialog-actions"><button id="cancel-confirm">Cancel</button><button id="accept-confirm">Confirm</button></div>
+  </dialog>
+</body>
+</html>
