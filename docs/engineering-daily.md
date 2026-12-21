@@ -30,6 +30,8 @@ In 056 the audience compares playback with an upright projector. The source flip
 
 In 057 compare the camera, matte and program for a weather presenter against bright and dim green. Test all 24 combinations with Similarity at 400, 240, 160 and 80. The simulated OBS Studio 31.0.3 Chroma Key v2 uses Green and Smoothness 80. At 160 the jacket sample is opaque. The bright wall drops out but the dim wall still shows. Check unchanged camera pixels as Similarity varies, the saved link, reset and print. The model illustrates opacity and omits spill suppression and color grading.
 
+In 058 the same 16:9 loop is stored at 1440 or 1920 samples across and 1080 lines high. Try both pixel aspects with Fit, Fill and Stretch. Verify all 12 combinations. At 1440, square pixels squeeze the moon and Fit leaves side bars. With 4:3 pixels the moon is round. At 1920 use square pixels. Stretch can hide an incorrect interpretation. Check the crop, dimensions, status, reset, saved link and print comparison.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.

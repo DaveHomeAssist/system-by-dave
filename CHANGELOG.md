@@ -1,5 +1,9 @@
 # Changelog
 
+## December 21, 2026. Field Note 058
+
+Why is the moon an egg? Change the pixel aspect of a widescreen playback loop and watch the moon go round. Compare the 1440 and 1920 versions on a 16:9 monitor and see how Stretch can hide a playback error. The story card shows both shapes at the same height.
+
 ## December 20, 2026. Field Note 057
 
 Why is the forecast coming through his jacket? Adjust OBS Chroma Key Similarity on a simulated weather shot. Compare the camera, matte and program as the jacket returns, then try a dimmer green screen. The illustrated card shows the same shot before and after.
