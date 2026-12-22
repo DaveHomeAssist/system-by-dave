@@ -230,15 +230,15 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
   - `done_when:` The console.log is gone, Scorecard loads without console errors, static gates pass; merged, deployed and verified live.
   - `notes:` Done 2026-12-22 ET. Commit 13d2cec959a8d02a2ec1ca683fc9e05043fa2c97 on main removed the penDetected listener whose only body was the leftover console.log (4 lines, CRLF preserved). scorecard/index.html now has 0 console.log calls. Local gates passed: verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure; probe:import-xss SEC-003 scorecard ok; 390px probe: Scorecard loads with no console errors. Pages deploy 50979819359 succeeded; live deploy.json sourceCommit 13d2cec9; live /scorecard/ 200, no 'Pen detected', no console errors.
 
-- [ ] **Q-018** — MOB-005 / MOB-006 / UIA-005: Scorecard and NoteForge touch targets and small text.
+- [x] **Q-018** — MOB-005 / MOB-006 / UIA-005: Scorecard and NoteForge touch targets and small text.
   - What: Raise Scorecard `.sk-chip` touch targets from 21px toward 32-44px and readable small text where safe without breaking the 390px layout; raise NoteForge controls under 24px where systembydave.com owns them. Check whether `noteforge/` is synced from an upstream repo (noteforge-drift.yml / noteforge-sync.yml) before editing it.
-  - `status:` `claimed`
+  - `status:` `done`
   - `claimed_by:` `grokbot:matrix-sbd`
   - `claimed_at:` `2026-12-22T00:26:44-05:00`
   - `lease_until:` `2026-12-22T02:26:44-05:00`
-  - `branch_or_pr:` `main (direct commit)`
+  - `branch_or_pr:` `main 20424062`
   - `done_when:` 390px touch probe shows the targeted controls at least 24px (chips larger), no horizontal scroll, Scorecard/NoteForge tests and static gates pass; merged, deployed and verified live. Any part owned by an upstream sync is recorded as blocked/upstream.
-  - `notes:` Unblocked. Source: Q-015 re-check, MOB-005, MOB-006, UIA-005.
+  - `notes:` Done 2026-12-22 ET (partial for NoteForge, rest upstream). Commit 204240621246dceec6df441d67eaacc817345c19 on main. Scorecard: on touch screens (pointer: coarse) .sk-chip is at least 36x36 at 12px text and .sk-nav-back is 32px tall; 390px touch probe went from 13 controls under 24px to 0, and Scorecard text under 12px from 120/188 to 90/188; desktop (fine pointer) unchanged. NoteForge: noteforge/ is synced from DaveHomeAssist/noteforge (noteforge-sync.yml), so only the systembydave-owned shell style was changed (noteforge/index.html plus the matching CANONICAL_SHELL_STYLE in scripts/sync_noteforge_release.js, and the index.html hash in source_provenance.json): mobile bar buttons are 44x44 on touch. verify:noteforge and test:noteforge-shell-browser pass. The remaining NoteForge controls under 24px (block gutter add/handle/copy-link at 20px, todo check and tag remove at 16px, wikilinks) belong to the upstream NoteForge app and were not changed here; they need an upstream NoteForge change. UIA-005 remaining small Scorecard text (8-11px labels and table cells) left as is to avoid layout changes. Static gates passed; no horizontal scroll at 390px. Pages deploy 50981627070 succeeded; live deploy.json 20424062; live 390px probe matches local.
 
 - [ ] **Q-019** — SEC-004: Factual alignment of privacy-policy.html.
   - What: Update only factual wording in `privacy-policy.html` so it matches what the site actually loads (for example the self-hosted typefaces statement vs pages that load Google Fonts, and the beehiiv line). Per Dave's Nov 1 rule, add no new rules, constraints or promises. Park as blocked if not straightforward.
