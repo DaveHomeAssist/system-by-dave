@@ -222,11 +222,11 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
 
 - [ ] **Q-017** — CODE-010: Remove the leftover Scorecard console.log.
   - What: Remove the left-in `console.log('[BPQ] Pen detected ...')` in `scorecard/index.html` (around line 3222).
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-22T00:17:52-05:00`
+  - `lease_until:` `2026-12-22T02:17:52-05:00`
+  - `branch_or_pr:` `main (direct commit)`
   - `done_when:` The console.log is gone, Scorecard loads without console errors, static gates pass; merged, deployed and verified live.
   - `notes:` Unblocked. Source: Q-015 re-check, CODE-010.
 
