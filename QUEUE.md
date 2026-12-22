@@ -220,15 +220,15 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
   - `done_when:` No link on index.html or tools.html resolves to a moved stub; every new target returns 200; verify:domain-sites, verify:public-navigation, verify:public-consistency, verify:indexing, verify:private-exposure, stage_domain_sites --check and test:domain-cutover pass; merged, deployed and verified live.
   - `notes:` Done 2026-12-22 ET. Commit 918bcfa168352c576c8d46cf6b731776fd7e2418 on main: index.html 'Open the console' -> https://avbydave.com/av/; tools.html Throwline, OnTrack, Teleprompter, Gear Reference, Video, PixelForge and footer console link -> https://avbydave.com/..., Back Focus -> https://housevideo.app/backfocus/. 9 links changed; the 115 frozen redirect stubs untouched (live /av/, /ontrack.html, /teleprompter.html still serve the moved stub). Local gates passed: verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure, stage_domain_sites --check, gen_sitemap --check, test:domain-cutover (39/39 pass, 19 avbydave skips). Link crawl of both pages: every href 200, none a stub. Pages deploy 50978586153 succeeded; live deploy.json sourceCommit 918bcfa1; live clicks land on avbydave.com/teleprompter.html and housevideo.app/backfocus/.
 
-- [ ] **Q-017** — CODE-010: Remove the leftover Scorecard console.log.
+- [x] **Q-017** — CODE-010: Remove the leftover Scorecard console.log.
   - What: Remove the left-in `console.log('[BPQ] Pen detected ...')` in `scorecard/index.html` (around line 3222).
-  - `status:` `claimed`
+  - `status:` `done`
   - `claimed_by:` `grokbot:matrix-sbd`
   - `claimed_at:` `2026-12-22T00:17:52-05:00`
   - `lease_until:` `2026-12-22T02:17:52-05:00`
-  - `branch_or_pr:` `main (direct commit)`
+  - `branch_or_pr:` `main 13d2cec9`
   - `done_when:` The console.log is gone, Scorecard loads without console errors, static gates pass; merged, deployed and verified live.
-  - `notes:` Unblocked. Source: Q-015 re-check, CODE-010.
+  - `notes:` Done 2026-12-22 ET. Commit 13d2cec959a8d02a2ec1ca683fc9e05043fa2c97 on main removed the penDetected listener whose only body was the leftover console.log (4 lines, CRLF preserved). scorecard/index.html now has 0 console.log calls. Local gates passed: verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure; probe:import-xss SEC-003 scorecard ok; 390px probe: Scorecard loads with no console errors. Pages deploy 50979819359 succeeded; live deploy.json sourceCommit 13d2cec9; live /scorecard/ 200, no 'Pen detected', no console errors.
 
 - [ ] **Q-018** — MOB-005 / MOB-006 / UIA-005: Scorecard and NoteForge touch targets and small text.
   - What: Raise Scorecard `.sk-chip` touch targets from 21px toward 32-44px and readable small text where safe without breaking the 390px layout; raise NoteForge controls under 24px where systembydave.com owns them. Check whether `noteforge/` is synced from an upstream repo (noteforge-drift.yml / noteforge-sync.yml) before editing it.
