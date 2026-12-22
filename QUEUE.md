@@ -104,11 +104,11 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
 
 - [ ] **Q-006** — Bring matrix/housevideo-front-door up to date with main.
   - What: Merge main into the branch (no rebase, no force-push), then rerun the release gates and test:domain-cutover. The branch is 18 commits behind, including the Field Notes commits and the Vite 6.4.6 fix. Do not merge the branch into main.
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-21T23:48:47-05:00`
+  - `lease_until:` `2026-12-22T01:48:47-05:00`
+  - `branch_or_pr:` `matrix/housevideo-front-door`
   - `done_when:` The branch contains current main and the gates pass; branch pushed, not merged.
   - `notes:` Unblocked.
 
