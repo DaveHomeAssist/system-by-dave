@@ -102,15 +102,15 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
 
 ## Phase 2: housevideo.app venue front door (MS-23)
 
-- [ ] **Q-006** — Bring matrix/housevideo-front-door up to date with main.
+- [x] **Q-006** — Bring matrix/housevideo-front-door up to date with main.
   - What: Merge main into the branch (no rebase, no force-push), then rerun the release gates and test:domain-cutover. The branch is 18 commits behind, including the Field Notes commits and the Vite 6.4.6 fix. Do not merge the branch into main.
-  - `status:` `claimed`
+  - `status:` `done`
   - `claimed_by:` `grokbot:matrix-sbd`
   - `claimed_at:` `2026-12-21T23:48:47-05:00`
   - `lease_until:` `2026-12-22T01:48:47-05:00`
   - `branch_or_pr:` `matrix/housevideo-front-door`
   - `done_when:` The branch contains current main and the gates pass; branch pushed, not merged.
-  - `notes:` Unblocked.
+  - `notes:` Done 2026-12-21 ET. Merged origin/main (29419d18) into matrix/housevideo-front-door with git merge (no rebase, no force-push); one conflict in scripts/verify_indexing_policy.js (expectedUnlisted: branch 163 vs main 160 after the Rehearsal Capture removal) resolved to 161 = 160 + the noindex housevideo-home/ source. Branch head 601f56f69b5b878a3078755b808074041da9a5d5, 5 ahead / 0 behind main, pushed normally. Gates passed: verify:domain-sites, verify:indexing (unlisted=161), verify:public-navigation, verify:public-consistency, verify:private-exposure, verify:fmp, manifest:housevideo, verify:shader-practice, verify:camera-sim-release, test:fmp-hygiene, stage_domain_sites --check, test:domain-cutover (105/105, two runs). Not merged to main: still blocked on Q-007 (Genlock) and Q-008 (Dave).
 
 - [ ] **Q-007** — Genlock confirmation (waiting).
   - What: Genlock confirms the Google OAuth origin, FMP_ALLOWED_ORIGINS and exporter roots for fmp.housevideo.app. Only then set HOUSEVIDEO_FMP_AUTH_VERIFIED=true.
