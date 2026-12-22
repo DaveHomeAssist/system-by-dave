@@ -1,5 +1,9 @@
 # Changelog
 
+## December 22, 2026. systembydave.com audit fixes
+
+The home page's "Open the console" button and the Tools page cards for Throwline, OnTrack, Teleprompter, Gear Reference, Video and PixelForge, plus its footer console link, now link straight to avbydave.com, and the Back Focus card links straight to housevideo.app/backfocus/. Before, each went through a systembydave.com page that only says it has moved. Those forwarding pages are unchanged. The leftover "Pen detected" console message is gone from Ballpark Scorecard. On touch screens, Scorecard's guided-play chips are at least 36 by 36 pixels with 12 pixel labels, and its in-app back link is 32 pixels tall; NoteForge's mobile bar buttons are 44 by 44 pixels, set in the systembydave shell so the next NoteForge sync keeps them. The privacy policy no longer says every typeface is self-hosted: it now says most are, and names the pages that load Google Fonts.
+
 ## December 21, 2026. Field Note 058
 
 Why is the moon an egg? Change the pixel aspect of a widescreen playback loop and watch the moon go round. Compare the 1440 and 1920 versions on a 16:9 monitor and see how Stretch can hide a playback error. The story card shows both shapes at the same height.
