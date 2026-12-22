@@ -212,11 +212,11 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
 
 - [ ] **Q-016** — UX-005: Point systembydave.com home and tools AV links straight at their new homes.
   - What: Change the outgoing AV links on `index.html` (`/av/`) and `tools.html` (`ProjectorThrow/`, `ontrack.html`, `backfocus/`, `teleprompter.html`, `gear-reference.html`, `av-video/`, `pixelforge/`, `av/`) from moved-stub paths to absolute `https://avbydave.com/...` / `https://housevideo.app/backfocus/` URLs. Do not touch the 115 frozen redirect stubs.
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-22T00:08:19-05:00`
+  - `lease_until:` `2026-12-22T02:08:19-05:00`
+  - `branch_or_pr:` `main (direct commit)`
   - `done_when:` No link on index.html or tools.html resolves to a moved stub; every new target returns 200; verify:domain-sites, verify:public-navigation, verify:public-consistency, verify:indexing, verify:private-exposure, stage_domain_sites --check and test:domain-cutover pass; merged, deployed and verified live.
   - `notes:` Unblocked. Source: Q-015 re-check, UX-005.
 
