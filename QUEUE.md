@@ -198,10 +198,10 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
 
 - [ ] **Q-015** — systembydave.com audit findings (/workspace/sbd-audit/, source Nov 29) [Proposed].
   - What: Examples in lane: MICRO-003 resume prints blank / blank without JS, SEC-003 Scorecard game-import validation, MOB-005 Scorecard tap targets, MOB-006 NoteForge targets, MICRO-015 Tailscale "Copied" not announced. No backlog sets a priority or says these were triaged, so re-check each against current main and list the confirmed ones for Dave before scheduling fixes. avbydave findings belong to Tally.
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-21T23:57:44-05:00`
+  - `lease_until:` `2026-12-22T01:57:44-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` The re-check list exists.
   - `notes:` Unblocked. Read-only re-check; report goes to `/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md`.
