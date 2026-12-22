@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0",
+  "id": "system-by-dave",
+  "name": "System by Dave",
+  "tagline": "Dave Robertson's personal site for live production tools, Notion tools and software projects.",
+  "shortDescription": "System by Dave (systembydave.com) is the personal site of Dave Robertson, a video engineer in the Philadelphia region. It presents his products, including AV by Dave, Prompt Lab and his Notion tools, and hosts browser tools and projects such as NoteForge, Ballpark Scorecard, DepotOps and the Davai memory architecture pages. The same repository is the source and publish pipeline for housevideo.app and walk.housevideo.app.",
+  "targetAudience": "Visitors looking for Dave's live production tools, Notion agents, skills and widgets, and software projects.",
+  "status": "TBD",
+  "version": "TBD",
+  "techStack": [
+    "Static HTML",
+    "CSS (shared css/style.css)",
+    "JavaScript",
+    "React, Vite and TypeScript for app-grade surfaces",
+    "Python 3 site generators",
+    "Node.js 24 for package scripts and builds",
+    "GitHub Pages"
+  ],
+  "platforms": [
+    "Web (desktop and mobile browsers)"
+  ],
+  "testedEnvironments": [
+    "GitHub Actions Pages deploy gates on ubuntu-latest with Node.js 24",
+    "Playwright 1.63.0 browser probes in CI and locally"
+  ],
+  "pricing": {
+    "model": "TBD",
+    "price": "TBD",
+    "details": "TBD"
+  },
+  "license": "All rights reserved (not licensed for reuse, modification or redistribution)",
+  "links": {
+    "repo": "https://github.com/DaveHomeAssist/system-by-dave",
+    "docs": "TBD",
+    "download": "TBD",
+    "homepage": "https://systembydave.com/",
+    "issues": "https://github.com/DaveHomeAssist/system-by-dave/issues"
+  },
+  "features": [
+    {
+      "benefit": "Product front door",
+      "detail": "The home page introduces Dave and links to AV by Dave (avbydave.com), Prompt Lab (promptlab.tools) and the Notion tools, with sample entry points for Rehearsal Capture, Throwline and Prompt Lab."
+    },
+    {
+      "benefit": "Tools directory",
+      "detail": "tools.html lists the catalog by name or category: AV, Notion, Apps, Games, Trackers, Sports and Labs."
+    },
+    {
+      "benefit": "Notion tools",
+      "detail": "notion.html covers Notion AI agents (PromptKeeper, Daily Prophet, Formatting Wizard, Sort Inbox) and free embeddable widgets (Project Status, Quest Log, Client Approval, Workspace Map), with separate Skills, Agents and Widgets catalogs."
+    },
+    {
+      "benefit": "Prompt library",
+      "detail": "prompts/ holds reusable prompts that can be searched, filled in with variables, or exported as an image prompt."
+    },
+    {
+      "benefit": "Hosted browser apps",
+      "detail": "NoteForge (private, offline Markdown notes with linked pages), Ballpark Scorecard (installable baseball scorecard), DepotOps (local-first project shopping, inventory and tool tracking), FIFA Pitch Crew and the World Cup 2026 Bracket Predictor."
+    },
+    {
+      "benefit": "Davai memory architecture",
+      "detail": "systembydave/ documents the layered memory, routing, lifecycle and synchronization architecture behind Dave's working system."
+    },
+    {
+      "benefit": "Project registry",
+      "detail": "project-registry.html shows a snapshot of public repositories, their purpose and their technology."
+    },
+    {
+      "benefit": "Multi-domain publishing",
+      "detail": "The Pages deploy stages housevideo.app and walk.housevideo.app with scripts/stage_domain_sites.mjs and pushes each destination only when its content changed."
+    },
+    {
+      "benefit": "Release gates",
+      "detail": "Every main deploy runs checks for private exposure, indexing policy, public navigation, public consistency, domain sites and browser page checks before publishing."
+    }
+  ],
+  "media": [
+    {
+      "type": "screenshot",
+      "src": "TBD",
+      "caption": "Suggested: systembydave.com home page.",
+      "alt": "System by Dave home page"
+    },
+    {
+      "type": "screenshot",
+      "src": "TBD",
+      "caption": "Suggested: tools directory at systembydave.com/tools.html.",
+      "alt": "System by Dave tools directory"
+    }
+  ],
+  "systemRequirements": {
+    "minimum": {
+      "os": "TBD",
+      "cpu": "TBD",
+      "ram": "TBD",
+      "storage": "TBD",
+      "dependencies": "A modern web browser"
+    },
+    "recommended": {
+      "os": "TBD",
+      "cpu": "TBD",
+      "ram": "TBD",
+      "storage": "TBD",
+      "dependencies": "TBD"
+    }
+  },
+  "quickStart": [
+    {
+      "title": "Open the site",
+      "detail": "No install needed.",
+      "code": "open https://systembydave.com/",
+      "language": "bash"
+    },
+    {
+      "title": "Serve locally",
+      "detail": "Serving the committed static files needs no toolchain; any static file server works.",
+      "code": "git clone https://github.com/DaveHomeAssist/system-by-dave.git\ncd system-by-dave\npython3 -m http.server 8000",
+      "language": "bash"
+    },
+    {
+      "title": "Install for package scripts and builds",
+      "detail": "Use Node.js 24, matching CI; .nvmrc selects that major version. Python 3 is required for the site generators.",
+      "code": "nvm install && nvm use\nnpm ci",
+      "language": "bash"
+    }
+  ],
+  "roadmap": {
+    "now": [
+      {
+        "title": "TBD",
+        "status": "TBD",
+        "note": "TBD"
+      }
+    ],
+    "next": [
+      {
+        "title": "TBD",
+        "status": "TBD",
+        "note": "TBD"
+      }
+    ],
+    "later": [
+      {
+        "title": "TBD",
+        "status": "TBD",
+        "note": "TBD"
+      }
+    ]
+  },
+  "knownIssues": [
+    {
+      "summary": "TBD",
+      "workaround": "TBD",
+      "severity": "TBD"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "TBD",
+      "date": "2026-12-22",
+      "added": [
+        "TBD"
+      ],
+      "changed": [
+        "The home page's \"Open the console\" button and the Tools page cards for Throwline, OnTrack, Teleprompter, Gear Reference, Video and PixelForge link straight to avbydave.com; the Back Focus card links straight to housevideo.app/backfocus/."
+      ],
+      "fixed": [
+        "Removed the leftover \"Pen detected\" console message from Ballpark Scorecard.",
+        "On touch screens, Scorecard guided-play chips are at least 36 by 36 pixels and NoteForge mobile bar buttons are 44 by 44 pixels.",
+        "The privacy policy now says most typefaces are self-hosted and names the pages that load Google Fonts."
+      ]
+    },
+    {
+      "version": "TBD",
+      "date": "2026-12-18",
+      "added": [
+        "TBD"
+      ],
+      "changed": [
+        "Vite moved from 6.4.5 to 6.4.6 for a critical security advisory (GHSA-p4f5-76q4-ffq7)."
+      ],
+      "fixed": [
+        "TBD"
+      ]
+    },
+    {
+      "version": "TBD",
+      "date": "2026-12-15",
+      "added": [
+        "TBD"
+      ],
+      "changed": [
+        "AV by Dave source removed from system-by-dave; avbydave.com builds from DaveHomeAssist/avbydave."
+      ],
+      "fixed": [
+        "TBD"
+      ]
+    }
+  ],
+  "support": {
+    "contact": "avbydave@gmail.com",
+    "docsUrl": "TBD",
+    "issuesUrl": "https://github.com/DaveHomeAssist/system-by-dave/issues"
+  },
+  "contributing": {
+    "summary": "A personal site; AGENTS.md in the repository gives the conventions for contributors.",
+    "url": "https://github.com/DaveHomeAssist/system-by-dave/blob/main/AGENTS.md"
+  },
+  "tags": [
+    "website",
+    "static site",
+    "GitHub Pages",
+    "live production",
+    "Notion",
+    "browser tools"
+  ],
+  "updatedAt": "2026-12-22"
+}

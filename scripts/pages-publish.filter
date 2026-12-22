@@ -69,6 +69,8 @@
 - *probe.cjs
 - package.json
 - package-lock.json
+# Software catalog metadata for the master catalog; stays in the repository only.
+- /catalog.project.json
 
 # Dotfiles, except the Pages marker
 + /.nojekyll
