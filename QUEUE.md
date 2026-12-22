@@ -206,6 +206,50 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
   - `done_when:` The re-check list exists.
   - `notes:` Done 2026-12-21 ET. Report: `/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md` (box), re-checked against main 0b0a0ea0. In-lane: 40 confirmed (0 High, 13 Medium, 27 Low/Info), 15 already fixed (incl. High MICRO-003 resume and Medium SEC-003 Scorecard import XSS), 35 out-of-lane (Tally/avbydave or other lanes). Top confirmed: UX-005 home/tools links go through moved stubs, MOB-005/MOB-006 Scorecard chips and NoteForge touch targets, UIA-005 small text, SEC-004 privacy policy mismatch, SEC-005 unsafe-inline. No fixes made; list is for Dave before scheduling.
 
+## Phase 5: Safe systembydave.com audit fixes from Q-015
+
+Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: fix obvious, non-policy mistakes from the Q-015 re-check (`/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md`).
+
+- [ ] **Q-016** — UX-005: Point systembydave.com home and tools AV links straight at their new homes.
+  - What: Change the outgoing AV links on `index.html` (`/av/`) and `tools.html` (`ProjectorThrow/`, `ontrack.html`, `backfocus/`, `teleprompter.html`, `gear-reference.html`, `av-video/`, `pixelforge/`, `av/`) from moved-stub paths to absolute `https://avbydave.com/...` / `https://housevideo.app/backfocus/` URLs. Do not touch the 115 frozen redirect stubs.
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` No link on index.html or tools.html resolves to a moved stub; every new target returns 200; verify:domain-sites, verify:public-navigation, verify:public-consistency, verify:indexing, verify:private-exposure, stage_domain_sites --check and test:domain-cutover pass; merged, deployed and verified live.
+  - `notes:` Unblocked. Source: Q-015 re-check, UX-005.
+
+- [ ] **Q-017** — CODE-010: Remove the leftover Scorecard console.log.
+  - What: Remove the left-in `console.log('[BPQ] Pen detected ...')` in `scorecard/index.html` (around line 3222).
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The console.log is gone, Scorecard loads without console errors, static gates pass; merged, deployed and verified live.
+  - `notes:` Unblocked. Source: Q-015 re-check, CODE-010.
+
+- [ ] **Q-018** — MOB-005 / MOB-006 / UIA-005: Scorecard and NoteForge touch targets and small text.
+  - What: Raise Scorecard `.sk-chip` touch targets from 21px toward 32-44px and readable small text where safe without breaking the 390px layout; raise NoteForge controls under 24px where systembydave.com owns them. Check whether `noteforge/` is synced from an upstream repo (noteforge-drift.yml / noteforge-sync.yml) before editing it.
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` 390px touch probe shows the targeted controls at least 24px (chips larger), no horizontal scroll, Scorecard/NoteForge tests and static gates pass; merged, deployed and verified live. Any part owned by an upstream sync is recorded as blocked/upstream.
+  - `notes:` Unblocked. Source: Q-015 re-check, MOB-005, MOB-006, UIA-005.
+
+- [ ] **Q-019** — SEC-004: Factual alignment of privacy-policy.html.
+  - What: Update only factual wording in `privacy-policy.html` so it matches what the site actually loads (for example the self-hosted typefaces statement vs pages that load Google Fonts, and the beehiiv line). Per Dave's Nov 1 rule, add no new rules, constraints or promises. Park as blocked if not straightforward.
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Factual statements match what the site loads, no new promises added, static gates pass; merged, deployed and verified live. Or parked blocked with the reason.
+  - `notes:` Unblocked. Source: Q-015 re-check, SEC-004. Policy wording beyond factual correction stays Dave's call.
+
 ## Unresolved (not queued)
 
 - Older open items reconciled from the Matrix SBD task list: the frame-sync caption fix (hub shipped in #644; remaining page caption is in Phase 4, item 13), the Nov 30 draft PR batch (frame-sync merged in #644; the other four touched AV by Dave surfaces, now Tally's lane), and the Nov 29 security/code/UI/mobile audits under `/workspace/sbd-audit/` (reconciled; systembydave.com re-check is in Phase 4, item 15; avbydave findings belong to Tally).
