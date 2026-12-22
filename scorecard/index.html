@@ -3218,10 +3218,6 @@ document.getElementById('btn-setup').addEventListener('click', runSetup);
 document.getElementById('view-away-btn').addEventListener('click', () => setViewSide('away'));
 document.getElementById('view-home-btn').addEventListener('click', () => setViewSide('home'));
 
-document.addEventListener('penDetected', () => {
-  console.log('[BPQ] Pen detected — ink overlay ready for Phase 2');
-});
-
 window.render_game_to_text = function renderGameToText() {
   return JSON.stringify({
     title: meta.title,
