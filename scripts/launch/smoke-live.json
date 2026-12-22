@@ -11,7 +11,7 @@
   ],
   "notFoundMarker": "<title>Page not found |",
   "analytics": {
-    "comment": "Placeholder until Dave sends the Umami website ID; set it in demos/config.js (umamiWebsiteId). While null the smoke check skips the analytics check.",
+    "comment": "Placeholder until Dave sends the systembydave.com Umami website ID. Paste the same ID here and in js/sbd-umami.js (umamiWebsiteId). While null the smoke check skips the analytics check.",
     "umamiWebsiteId": null
   }
 }

@@ -127,7 +127,10 @@ if (sitemapRoutes.has('/av-search/result/') || (fs.existsSync(path.join(ROOT, 'a
 // The House Video front door source at housevideo-home/ is noindex; it is published at housevideo.app/ (one more).
 // The AV by Dave source pages left this repository on 2026-12-15 (79 unlisted routes,
 // all deleted files); Field Kit went with them, so there is one count.
-const expectedUnlisted = 163;
+// Rehearsal Capture left this repository on 2026-12-15 (run-review/ and the pinned
+// upstream viewer, 2 unlisted routes); its systembydave.com URLs stay redirect stubs.
+// 160 on main plus the one noindex housevideo-home/ front door source.
+const expectedUnlisted = 161;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;

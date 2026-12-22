@@ -1,11 +1,16 @@
 # AGENTS.md — System by Dave execution contract
 
+**Task queue:** the shared work queue is [`QUEUE.md`](QUEUE.md) (Matrix SBD 2-week queue).
+Claim tasks there per `/home/box/Dave/queues/CLAIM-PROTOCOL.md` before starting work.
+
 Read `CLAUDE.md` first for project orientation. This file defines how agents
 change, verify, document, and release this repository.
 
 ## Workspace contract
 
-Read `~/Code/ops-hub/90-governance/WORKSPACE_OPERATING_RULES.md` before project rules, including the triggers and destination in COMMS-1–6.
+Read [ops-hub WORKSPACE_OPERATING_RULES.md](https://github.com/DaveHomeAssist/ops-hub/blob/main/90-governance/WORKSPACE_OPERATING_RULES.md) before project rules, including the triggers and destination in COMMS-1–6.
+
+Delivery: push tested work straight to main when CI is green; leave no pull requests open.
 
 ## Instruction precedence
 

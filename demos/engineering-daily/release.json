@@ -1,10 +1,52 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "995aa546cbd90bc967850d37bcf41ba033ad2f714bf85536b06e2ad3678864c9",
-  "publicSha256": "f5195fa39f6d0a48a04a4c1de2f57962e492ef87ac1864eb1c11241d30948e55",
-  "editions": 2,
+  "sourceSha256": "da09b21174d2cf1864307277433ce7d1f6af7efbc8f34f33efad7f3972b4b40d",
+  "publicSha256": "496da28fece9550384244b72fe4c4865a7dbfd77f1e08cb4e2d45b849d8755c5",
+  "editions": 5,
   "files": [
+    {
+      "name": "Edition 058.svg",
+      "id": 58,
+      "date": "2026-12-21",
+      "title": "Why is the moon an egg?",
+      "sha256": "2b6b9cf6f06c5ebf3073b583a18032c36a992fe43304056949b189a2b87f7a55"
+    },
+    {
+      "name": "Edition 058.png",
+      "id": 58,
+      "date": "2026-12-21",
+      "title": "Why is the moon an egg?",
+      "sha256": "8c999212118468fbd27fadf85851f236fc9501c3420f471ea5b01600d3aac50b"
+    },
+    {
+      "name": "Edition 057.svg",
+      "id": 57,
+      "date": "2026-12-20",
+      "title": "Why is the forecast coming through his jacket?",
+      "sha256": "e4a3d5270bdae8fc1fd87a581465b39148c4cd09f99cc50c28a15cb329dd7c52"
+    },
+    {
+      "name": "Edition 057.png",
+      "id": 57,
+      "date": "2026-12-20",
+      "title": "Why is the forecast coming through his jacket?",
+      "sha256": "32d64ed7aa63f0e318fa14858c7949fd0649398943b1724680b8d6d317291c11"
+    },
+    {
+      "name": "Edition 056.svg",
+      "id": 56,
+      "date": "2026-12-18",
+      "title": "Why is the logo backwards?",
+      "sha256": "b41ad12087fd2ad0bd3e8a5a9c7a72f1746a21a8fd76f39c960a6cf042215791"
+    },
+    {
+      "name": "Edition 056.png",
+      "id": 56,
+      "date": "2026-12-18",
+      "title": "Why is the logo backwards?",
+      "sha256": "f82bf0a5934a40b29f72acff22b2af0baa99d8f4a6ad3c7b48388910577d44dc"
+    },
     {
       "name": "Edition 055.svg",
       "id": 55,

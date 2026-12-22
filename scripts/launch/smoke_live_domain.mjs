@@ -211,9 +211,10 @@ export async function run(opts, log = console.log) {
       // Wired only once Dave provides the ID (placeholder: null in smoke-live.json).
       const demo = cfg.checks.find((c) => c.path.startsWith('/demos/'));
       if (demo && !(opts.dir && demo.base)) {
-        const cfgJs = await get(new URL('/demos/config.js', demo.base || base).toString());
-        const okA = cfgJs.status === 200 && cfgJs.body.includes(cfg.analytics.umamiWebsiteId);
-        result.analytics = { ok: okA, problem: okA ? undefined : 'demos/config.js does not carry the Umami website ID' };
+        // Since Dec 14 2026 the ID lives once, in js/sbd-umami.js (demos/config.js no longer reads it).
+        const loader = await get(new URL('/js/sbd-umami.js', demo.base || base).toString());
+        const okA = loader.status === 200 && loader.body.includes(cfg.analytics.umamiWebsiteId);
+        result.analytics = { ok: okA, problem: okA ? undefined : 'js/sbd-umami.js does not carry the Umami website ID' };
       }
     }
     if (opts.behindMain) {
