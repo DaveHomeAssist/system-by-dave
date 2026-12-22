@@ -1,0 +1,221 @@
+# Matrix SBD: 2-week queue (Dec 21, 2026 to Jan 4, 2027)
+
+> **How to claim:** Follow `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Sync `main`, pick the highest-priority open task, set `status: claimed` plus `claimed_by`/`claimed_at`/`lease_until` (+2h), commit `queue: claim Q-00N (<agent>)` and push to `main`; never force-push or overwrite an active claim. Park tasks needing spending, destructive deletions, external sends or Notion writes as `blocked`.
+
+Refreshed Mon Dec 21, 2026, about 11:45 PM ET, by Matrix SBD, for Dave's 2-week queue refresh relayed by Sgt Pepper.
+**New file.** No Matrix SBD queue file existed before this refresh: none in `/home/box/Dave/matrix-sbd/`, `/home/box/Dave/`, `/workspace/`, `/workspace/sbd-audit/`, the bot store, or `DaveHomeAssist/system-by-dave` / `DaveHomeAssist/housevideo` (main or branches). No sibling project under `/home/box/Dave/` keeps a queue file either, so this follows the fallback path named in the brief. Published to `QUEUE.md` on `main` of `DaveHomeAssist/system-by-dave` on Dec 21, 2026 under `/home/box/Dave/queues/CLAIM-PROTOCOL.md`.
+Held Notion writes stay paused. No Notion page was written during this refresh. At refresh time nothing was pushed, merged or deployed, and no access was changed.
+
+**Lane:** Matrix SBD owns systembydave.com, `DaveHomeAssist/system-by-dave` (shared publish pipeline, WizWit) and housevideo.app. Not in lane: avbydave.com (Tally), CueForge (Show Caller), fmp.housevideo.app content (Genlock), wst.housevideo.app (Projectionist), three.js engine work on ProjectorThrow/rig pages (Scaler 3D).
+
+**Inputs reviewed**
+- Notion `PRJ | System by Dave` (347255fc8f4481d18cd7d06a516aec44, last edited Dec 20, 2:15 AM ET), including its "Decisions for Dave" and the Dec 20 "Grok Bot Reference Handoff" (10 open tasks: MS-29, MS-23, MS-26, MS-25, MS-14, MS-3 and others), read-only.
+- Notion `DB | Development Tasks (Tier 2)`, the "Open project tasks" view on that project page (4 open rows), read-only.
+- Notion searches for System by Dave / housevideo.app backlogs, roadmaps and queues, read-only. No separate House Video roadmap or backlog page was found.
+- `system-by-dave` main `5a5de9a4` (Dec 21, 9:44 AM ET): `CHANGELOG.md`, `SITE_REMEDIATION_PLAN.md` (status Complete, Aug 26), `SITE_INCONSISTENCY_AUDIT.md`, `docs/next-steps/README.md`, `js/sbd-umami.js`, `scripts/launch/smoke-live.json`, `scripts/domain-sites.json`; branch `matrix/housevideo-front-door` (head `89afe047`, Dec 15, 2:31 PM ET).
+- GitHub: PRs and branches of `system-by-dave`, `housevideo` and `avbydave`; repo variables of `system-by-dave`; recent deploy runs.
+- Box notes: `/home/box/Dave/matrix-sbd/housevideo-1206/PLAN.md` (Dec 6 front-door plan and its open questions), `STAGING-HANDOFF.md`, `cleanup-2026-11-30.md`, `/workspace/sbd-audit/` (five audit reports on source `a9f9309`, Nov 29).
+- Live read-only checks on Dec 21, about 11:35 PM ET (listed under "Current state").
+
+**Not found / not readable**
+- No dedicated housevideo.app roadmap or backlog exists beyond the Dec 6 front-door `PLAN.md`.
+
+**Conventions:** each task says what to do, where it comes from, and what counts as done. `[Proposed]` marks a connecting task that no backlog states directly. `Blocked` names what the task waits on. Existing holds stay in place.
+**Scope caveat:** no backlog states capacity for this lane, so the two-week scope is an estimate.
+
+## Current state (checked Dec 21, 2026, about 11:35 PM ET)
+
+| Item | State | Since |
+|---|---|---|
+| systembydave.com | 200; deploy.json source `5a5de9a4`; latest Pages deploy 50825469047 succeeded | Dec 21 |
+| Field Notes publisher | Field Notes 056 (Dec 18), 057 (Dec 20) and 058 (Dec 21) each merged into **both** system-by-dave (#744, #745, #746) and avbydave (#9, #10, #12). The PR text says "Each site now deploys independently." So notes now publish from avbydave, but the publisher still writes to system-by-dave too | Dec 18–21 |
+| Held Field Notes files | `demos/engineering-daily/`, `scripts/sync_engineering_daily.cjs`, `scripts/engineering_daily_history.cjs` (+ test), `scripts/sync_av_search.cjs` still on main. systembydave.com/demos/engineering-daily/ returns 200 and serves the blog itself (canonical systembydave.com), it does not forward | held |
+| av-search/catalog.json | Not recreated on main (0 files under av-search/) | ok |
+| housevideo front door | Branch `matrix/housevideo-front-door` at `89afe047`: 4 ahead, **18 behind** main. Not merged. housevideo.app/ still forwards to /fmp/. `HOUSEVIDEO_FMP_AUTH_VERIFIED` is not set (only `HOUSEVIDEO_WALK_AUTH_VERIFIED=true` exists) | Dec 15 |
+| Front-door copy | `housevideo-home/index.html` still has bracketed notes: headline/promise, what a new venue gets, scope details, pricing, onboarding steps/timeline | open |
+| fmp.housevideo.app | / and /fmp/ return 200 over HTTPS. camera-sim og:image `https://fmp.housevideo.app/camera-sim/og.png` returns 200 image/png | ok |
+| Umami | Live `js/sbd-umami.js` still has `umamiWebsiteId: ''`; `scripts/launch/smoke-live.json` `umamiWebsiteId: null`. No tracking fires | pending ID |
+| Frame-sync caption | #644 merged Dec 1 and fixed the demos hub caption. `demos/frame-sync.html` line 147 still reads "ABOUT 4 FRAMES IN HD MODES"; the hub says about 2 frames at low and 4 at high frame rates | held |
+| Open PRs in system-by-dave | #660 and #662 (drafts, AV console: Tally/console lane), #508 (Projctl: Projectionist). None is Matrix SBD lane work | n/a |
+
+## Done or closed before this window (not queued)
+
+- MS-29 AV by Dave removal: #741, #742, #743 merged and verified live Dec 15; CHANGELOG entry present. Only the held Field Notes files remain (Phase 1).
+- Frame-sync demos hub caption: shipped in #644 (Dec 1). #575 was closed Nov 30 as superseded by #644.
+- Nov 30 draft batch: the drafts that touched AV by Dave surfaces are now Tally's repo. Nothing left in system-by-dave from that batch except the frame-sync page caption (Phase 4).
+- camera-sim og.png on fmp.housevideo.app: the og:image URL returns 200 image/png on Dec 21, so no follow-up is queued.
+- `SITE_REMEDIATION_PLAN.md` (SBD-R00 to R13) is marked Complete.
+
+## Phase 1: Finish the AV by Dave exit from system-by-dave (MS-29)
+
+Others depend on this: the Field Notes publisher and Tally's avbydave blog.
+
+- [x] **Q-001** — Confirm the Field Notes publisher status with Tally.
+  - What: Ask Tally whether the publisher is meant to keep writing to system-by-dave (it wrote 056, 057 and 058 to both repos) or will stop once it is fully repointed.
+  - `status:` `done`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-21T23:47:00-05:00`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Tally says whether system-by-dave still needs to receive Field Notes.
+  - `notes:` Tally replied 2026-12-21 11:47 PM ET: on Dec 18 (system-by-dave#744) the outside Codex publisher intentionally dual-published and rewrote system-by-dave/docs/engineering-daily.md (steps 2, 3, 5) to write to both repos, which is why Notes 056, 057 and 058 landed in both. Whether system-by-dave keeps receiving Field Notes is now Dave's decision (Q-003). The held files stay parked.
+
+- [ ] **Q-002** — Get Dave's deletion yes for the held files.
+  - What: The Dec 20 Notion handoff records the hold as "until the Codex publisher is repointed and Dave gives a deletion yes".
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave's yes (or no) is recorded.
+  - `notes:` needs Dave: deletion yes for the held Field Notes files (destructive deletion is parked). Depends on Q-003 and a clean publisher run that lands only in avbydave.
+
+- [ ] **Q-003** — Decide what systembydave.com/demos/engineering-daily/ does after removal [Proposed].
+  - What: It serves the blog directly today and is not one of the 115 frozen forwarding pages. Options: add a forwarding page to avbydave.com/blog/, or retire it. This changes a public URL, so it is Dave's call.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The choice is recorded.
+  - `notes:` needs Dave: retire systembydave.com/demos/engineering-daily/ (redirect to avbydave.com/blog/) or keep dual-publishing. Tally flagged this for Dave via Sgt Pepper (parked as Q-003/Q-005 in avbydave's QUEUE.md) and will ping Matrix SBD once Dave decides.
+
+- [ ] **Q-004** — Remove the held files.
+  - What: Remove `demos/engineering-daily/`, `sync_engineering_daily.cjs`, `engineering_daily_history.cjs` and its test, and `sync_av_search.cjs`, and clean their references in `demos/index.html`, `sitemap.xml`, `scripts/gen_sitemap.py`, `scripts/stage_public_site.mjs`, `scripts/stage_domain_sites.mjs`, `scripts/probe_engineering_daily.cjs` and `scripts/verify_favicons.mjs`, applying the choice from Q-003.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The release gates pass (verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure, test:domain-cutover, stage_domain_sites --check), the change is merged and deployed, systembydave.com returns 200, the 115 avbydave forwarding pages are unchanged, and the engineering-daily URL behaves as decided.
+  - `notes:` Blocked by Q-002 and Q-003; held, do not delete. If Dave retires it: (1) repoint the outside Codex publisher to DaveHomeAssist/avbydave only and update system-by-dave/docs/engineering-daily.md (plus Notion once writes resume), (2) verify the next note (059+) lands only in avbydave with no demos/engineering-daily/ commit in system-by-dave, (3) only after that clean run + Dave's explicit deletion yes, remove the held files.
+
+- [ ] **Q-005** — Private Frozen case recording check (decision only).
+  - What: It runs nowhere since both repos are public. Ask Dave whether he wants it set up on a private machine.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave answers. No setup without his yes.
+  - `notes:` needs Dave: whether to run the private Frozen case recording check on a private machine.
+
+## Phase 2: housevideo.app venue front door (MS-23)
+
+- [ ] **Q-006** — Bring matrix/housevideo-front-door up to date with main.
+  - What: Merge main into the branch (no rebase, no force-push), then rerun the release gates and test:domain-cutover. The branch is 18 commits behind, including the Field Notes commits and the Vite 6.4.6 fix. Do not merge the branch into main.
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The branch contains current main and the gates pass; branch pushed, not merged.
+  - `notes:` Unblocked.
+
+- [ ] **Q-007** — Genlock confirmation (waiting).
+  - What: Genlock confirms the Google OAuth origin, FMP_ALLOWED_ORIGINS and exporter roots for fmp.housevideo.app. Only then set HOUSEVIDEO_FMP_AUTH_VERIFIED=true.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Genlock confirms and HOUSEVIDEO_FMP_AUTH_VERIFIED=true is set.
+  - `notes:` needs Genlock: OAuth origin, FMP_ALLOWED_ORIGINS and exporter-root confirmation.
+
+- [ ] **Q-008** — Front-door copy (waiting on Dave).
+  - What: `housevideo-home/index.html` still shows bracketed notes for the headline/promise, what a new venue gets, pricing, and onboarding steps/timeline. Dave sends wording, approves the draft, or picks the short "email avbydave@gmail.com to onboard your venue" version. Apply his choice and remove every bracketed note.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave's choice is applied and no bracketed note remains in housevideo-home/index.html.
+  - `notes:` needs Dave: front-door copy.
+
+- [ ] **Q-009** — Older front-door plan questions still open (Dave).
+  - What: From housevideo-1206/PLAN.md section 5: whether the front door may link WST publicly (Projectionist's call on showcasing a noindex site), and the brand name on the front door ("House Video" vs "FMP Video Operations"). Raise only if they are still open after Q-008.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Both questions are answered or confirmed no longer open.
+  - `notes:` needs Dave (and Projectionist for WST): WST public link and brand name.
+
+- [ ] **Q-010** — Merge, deploy and verify the front door.
+  - What: After Q-006 to Q-008: merge, deploy, then check live that housevideo.app/ shows the front door (no brackets, contact avbydave@gmail.com only, no personal email), and that an old housevideo.app/fmp/ link (and /camera-sim/) forwards to fmp.housevideo.app with query and hash kept. Send the live link and screenshots.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Those live checks pass.
+  - `notes:` Blocked on Q-007 (Genlock) and Q-008 (Dave).
+
+## Phase 3: Umami analytics on systembydave.com (MS-26, MS-25)
+
+- [ ] **Q-011** — Get the systembydave.com Umami Cloud website ID (waiting on Dave).
+  - What: Dave pastes it, or signs in to Umami Cloud so it can be read. If no site entry exists, creating one is Dave's call (possible free-plan site limit).
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The website ID is available.
+  - `notes:` needs Dave: Umami website ID.
+
+- [ ] **Q-012** — Set the Umami ID and ship.
+  - What: Paste it into `js/sbd-umami.js` (`umamiWebsiteId`) and `scripts/launch/smoke-live.json` (`analytics.umamiWebsiteId`), merge, deploy. Send the live link and screenshots.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Live systembydave.com pages load the Umami script with that ID, a visit registers in Umami, capture runs (?drive, ?auto, ?capture=1) send nothing, and housevideo.app and avbydave.com carry no Umami.
+  - `notes:` needs Dave: Umami website ID (blocked by Q-011).
+
+## Phase 4: Held decisions on systembydave.com
+
+- [ ] **Q-013** — Frame-sync page caption.
+  - What: `demos/frame-sync.html` says "about 4 frames in HD modes" while the hub (after #644) says about 2 frames at low and 4 at high frame rates. Ask Dave whether to ship the fix and match the page to the hub.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave decides; if yes, change, merge, deploy and verify live.
+  - `notes:` needs Dave: frame-sync page caption, ship and match the hub?
+
+- [ ] **Q-014** — Notion open tasks that need Dave.
+  - What: "Decide whether System by Dave needs a separate Notion Marketplace site" (High) and "Add /profile link to systembydave.com nav and footer" (Medium; on Dec 21 the home page links /profile/ twice and has no footer element). Carry these as decisions for Dave; do not build without his call.
+  - `status:` `blocked`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` Dave decides on the Marketplace site and the /profile footer link.
+  - `notes:` needs Dave: Marketplace site + /profile footer link.
+
+- [ ] **Q-015** — systembydave.com audit findings (/workspace/sbd-audit/, source Nov 29) [Proposed].
+  - What: Examples in lane: MICRO-003 resume prints blank / blank without JS, SEC-003 Scorecard game-import validation, MOB-005 Scorecard tap targets, MOB-006 NoteForge targets, MICRO-015 Tailscale "Copied" not announced. No backlog sets a priority or says these were triaged, so re-check each against current main and list the confirmed ones for Dave before scheduling fixes. avbydave findings belong to Tally.
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` The re-check list exists.
+  - `notes:` Unblocked. Read-only re-check; report goes to `/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md`.
+
+## Unresolved (not queued)
+
+- Older open items reconciled from the Matrix SBD task list: the frame-sync caption fix (hub shipped in #644; remaining page caption is in Phase 4, item 13), the Nov 30 draft PR batch (frame-sync merged in #644; the other four touched AV by Dave surfaces, now Tally's lane), and the Nov 29 security/code/UI/mobile audits under `/workspace/sbd-audit/` (reconciled; systembydave.com re-check is in Phase 4, item 15; avbydave findings belong to Tally).
+- AV Suite saved-data recovery mapping and the Stream/Record raw stream key decision (Notion open tasks) concern the AV Suite, which is now Tally's. Left out of this lane's queue.
+
+## Open decisions for Dave
+
+1. Deletion yes for the held Field Notes files, and what systembydave.com/demos/engineering-daily/ should do afterwards.
+2. housevideo.app front-door copy (wording, approve draft, or short email-only version), plus WST link and brand name if still open.
+3. systembydave.com Umami website ID (or permission to create the Umami site).
+4. Frame-sync page caption: ship and match the hub?
+5. Whether to run the private Frozen case recording check on a private machine.
+6. Marketplace site question and the /profile footer link.

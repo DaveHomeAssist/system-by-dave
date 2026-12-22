@@ -1,5 +1,8 @@
 # CLAUDE.md: System by Dave
 
+**Task queue:** the shared work queue is [`QUEUE.md`](QUEUE.md) (Matrix SBD 2-week queue).
+Claim tasks there per `/home/box/Dave/queues/CLAIM-PROTOCOL.md` before starting work.
+
 Project orientation for coding sessions in this repository. Read this file to
 understand the product and architecture, then read `AGENTS.md` for the execution
 contract.

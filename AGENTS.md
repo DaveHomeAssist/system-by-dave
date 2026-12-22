@@ -1,5 +1,8 @@
 # AGENTS.md — System by Dave execution contract
 
+**Task queue:** the shared work queue is [`QUEUE.md`](QUEUE.md) (Matrix SBD 2-week queue).
+Claim tasks there per `/home/box/Dave/queues/CLAIM-PROTOCOL.md` before starting work.
+
 Read `CLAUDE.md` first for project orientation. This file defines how agents
 change, verify, document, and release this repository.
 
