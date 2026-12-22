@@ -1,5 +1,9 @@
 # Changelog
 
+## December 22, 2026. Laser Live simulator guide
+
+The [Windows RC3 guide](https://avbydave.com/laser-live/rc3-guide.pdf) covers simulator startup, Orbit playback, Blackout and diagnostic reports.
+
 ## December 22, 2026. Field Note 059
 
 Did you hear the clap before the sticks touched? Step through an ATEM Mini sync check. Change the picture lag, Mic 1 delay and frame rate. The slate and waveform show when the clap lands. The story card compares the recorded frames before and after adding three frames of delay. The mirror now uses the blog’s canonical URL and share image so the two exporters produce the same release receipt. Only the canonical blog belongs in a sitemap. The mirror keeps its full metadata checks.
