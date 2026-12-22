@@ -232,11 +232,11 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
 
 - [ ] **Q-018** — MOB-005 / MOB-006 / UIA-005: Scorecard and NoteForge touch targets and small text.
   - What: Raise Scorecard `.sk-chip` touch targets from 21px toward 32-44px and readable small text where safe without breaking the 390px layout; raise NoteForge controls under 24px where systembydave.com owns them. Check whether `noteforge/` is synced from an upstream repo (noteforge-drift.yml / noteforge-sync.yml) before editing it.
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-22T00:26:44-05:00`
+  - `lease_until:` `2026-12-22T02:26:44-05:00`
+  - `branch_or_pr:` `main (direct commit)`
   - `done_when:` 390px touch probe shows the targeted controls at least 24px (chips larger), no horizontal scroll, Scorecard/NoteForge tests and static gates pass; merged, deployed and verified live. Any part owned by an upstream sync is recorded as blocked/upstream.
   - `notes:` Unblocked. Source: Q-015 re-check, MOB-005, MOB-006, UIA-005.
 
