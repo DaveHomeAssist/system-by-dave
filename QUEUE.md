@@ -240,15 +240,15 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
   - `done_when:` 390px touch probe shows the targeted controls at least 24px (chips larger), no horizontal scroll, Scorecard/NoteForge tests and static gates pass; merged, deployed and verified live. Any part owned by an upstream sync is recorded as blocked/upstream.
   - `notes:` Done 2026-12-22 ET (partial for NoteForge, rest upstream). Commit 204240621246dceec6df441d67eaacc817345c19 on main. Scorecard: on touch screens (pointer: coarse) .sk-chip is at least 36x36 at 12px text and .sk-nav-back is 32px tall; 390px touch probe went from 13 controls under 24px to 0, and Scorecard text under 12px from 120/188 to 90/188; desktop (fine pointer) unchanged. NoteForge: noteforge/ is synced from DaveHomeAssist/noteforge (noteforge-sync.yml), so only the systembydave-owned shell style was changed (noteforge/index.html plus the matching CANONICAL_SHELL_STYLE in scripts/sync_noteforge_release.js, and the index.html hash in source_provenance.json): mobile bar buttons are 44x44 on touch. verify:noteforge and test:noteforge-shell-browser pass. The remaining NoteForge controls under 24px (block gutter add/handle/copy-link at 20px, todo check and tag remove at 16px, wikilinks) belong to the upstream NoteForge app and were not changed here; they need an upstream NoteForge change. UIA-005 remaining small Scorecard text (8-11px labels and table cells) left as is to avoid layout changes. Static gates passed; no horizontal scroll at 390px. Pages deploy 50981627070 succeeded; live deploy.json 20424062; live 390px probe matches local.
 
-- [ ] **Q-019** — SEC-004: Factual alignment of privacy-policy.html.
+- [x] **Q-019** — SEC-004: Factual alignment of privacy-policy.html.
   - What: Update only factual wording in `privacy-policy.html` so it matches what the site actually loads (for example the self-hosted typefaces statement vs pages that load Google Fonts, and the beehiiv line). Per Dave's Nov 1 rule, add no new rules, constraints or promises. Park as blocked if not straightforward.
-  - `status:` `claimed`
+  - `status:` `done`
   - `claimed_by:` `grokbot:matrix-sbd`
   - `claimed_at:` `2026-12-22T00:39:44-05:00`
   - `lease_until:` `2026-12-22T02:39:44-05:00`
-  - `branch_or_pr:` `main (direct commit)`
+  - `branch_or_pr:` `main f1fdf26e`
   - `done_when:` Factual statements match what the site loads, no new promises added, static gates pass; merged, deployed and verified live. Or parked blocked with the reason.
-  - `notes:` Unblocked. Source: Q-015 re-check, SEC-004. Policy wording beyond factual correction stays Dave's call.
+  - `notes:` Done 2026-12-22 ET (fonts statement only). Commit f1fdf26e996b073fafd19b889dff2a876f1a22db on main changed privacy-policy.html:92 from 'The site's typefaces are self-hosted, so no third-party font CDN is contacted to render text.' to 'Most of the site's typefaces are self-hosted. A few pages (agent-finder, marsscape, aom-show-board.html and html/sbd-brand.html) load their typefaces from Google Fonts, so those pages contact Google's font servers (fonts.googleapis.com and fonts.gstatic.com) to render text.' Factual correction only; no new promises. Left unchanged, for Dave: the beehiiv paragraph (privacy-policy.html:89) describes an optional 'Send me the next demo' button, but demos/config.js:19 still holds the '[DAVE: beehiiv subscribe URL]' placeholder so the button does not render; whether to reword the policy or turn the button on is Dave's call. Also left: the policy's third-party list does not name cdnjs (depotops) or OpenStreetMap tiles (cheesesteaks); adding them is a disclosure wording call. Static gates passed. Same commit adds the Dec 22 CHANGELOG entry for Q-016 to Q-019. Pages deploy 50983053530 succeeded; live deploy.json sourceCommit f1fdf26e; live privacy-policy.html shows the new sentence.
 
 ## Unresolved (not queued)
 
