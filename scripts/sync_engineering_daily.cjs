@@ -28,17 +28,17 @@ const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const metadata=`<meta name="description" content="A practical video engineering lesson archive with a calendar, sourced diagrams, story cards and interactive signal models.">
 <meta name="theme-color" content="#eeeeee">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<link rel="canonical" href="https://systembydave.com/demos/engineering-daily/">
+<link rel="canonical" href="https://avbydave.com/blog/">
 <meta property="og:site_name" content="System by Dave">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Video Engineering Daily">
 <meta property="og:description" content="Practical lessons, sourced diagrams and interactive signal models.">
-<meta property="og:url" content="https://systembydave.com/demos/engineering-daily/">
-<meta property="og:image" content="https://systembydave.com/demos/og/hub.png">
+<meta property="og:url" content="https://avbydave.com/blog/">
+<meta property="og:image" content="https://avbydave.com/img/av-by-dave-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Video Engineering Daily">
 <meta name="twitter:description" content="Practical lessons, sourced diagrams and interactive signal models.">
-<meta name="twitter:image" content="https://systembydave.com/demos/og/hub.png">`;
+<meta name="twitter:image" content="https://avbydave.com/img/av-by-dave-og.png">`;
 let html=source.replace('<title>Video Engineering / Reference</title>','<title>Video Engineering Daily | System by Dave</title>\n'+metadata);
 html=html.replace('<head>\n','<head>\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n');
 html=html.replace('</style>\n<style>','\n');

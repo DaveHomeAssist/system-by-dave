@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "da09b21174d2cf1864307277433ce7d1f6af7efbc8f34f33efad7f3972b4b40d",
-  "publicSha256": "496da28fece9550384244b72fe4c4865a7dbfd77f1e08cb4e2d45b849d8755c5",
-  "editions": 5,
+  "sourceSha256": "7ab397dc07525c0e3b4800a7fc0b5f69ea9a9cdde0bd7139350e43ef880b9270",
+  "publicSha256": "fecfc1b9105ac1261ed45c95b297a02b63fae4ccc3307f34e1a3142191b044dd",
+  "editions": 6,
   "files": [
+    {
+      "name": "Edition 059.svg",
+      "id": 59,
+      "date": "2026-12-22",
+      "title": "Did you hear the clap before the sticks touched?",
+      "sha256": "c96dbf7e8a7c138d3c14accd889c71a50b7e8cb81cde6c403af76829570c9b20"
+    },
+    {
+      "name": "Edition 059.png",
+      "id": 59,
+      "date": "2026-12-22",
+      "title": "Did you hear the clap before the sticks touched?",
+      "sha256": "f925ac18830ecf4c171ee66396dd449fd0369f79d8b117359bc0b6503ae3c46c"
+    },
     {
       "name": "Edition 058.svg",
       "id": 58,

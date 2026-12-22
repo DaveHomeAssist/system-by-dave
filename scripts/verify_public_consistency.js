@@ -290,6 +290,10 @@ function verifyEnvisionDirections() {
 verifyEnvisionDirections();
 verifyNavigation();
 const entries = sitemapEntries();
+// Keep the Field Notes mirror under the same metadata checks as listed pages.
+const blog = cutoverSites().find((site) => site.id === 'avbydave');
+if (!blog) fail('Missing AV blog domain for the Field Notes mirror.');
+else entries.push({ file: 'demos/engineering-daily/index.html', url: `https://${blog.domain}/blog/` });
 verifyMetadata(entries);
 verifyCounts();
 verifyPromptLabClaims();

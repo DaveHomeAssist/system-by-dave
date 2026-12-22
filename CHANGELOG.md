@@ -1,5 +1,9 @@
 # Changelog
 
+## December 22, 2026. Field Note 059
+
+Did you hear the clap before the sticks touched? Step through an ATEM Mini sync check. Change the picture lag, Mic 1 delay and frame rate. The slate and waveform show when the clap lands. The story card compares the recorded frames before and after adding three frames of delay. The mirror now uses the blog’s canonical URL and share image so the two exporters produce the same release receipt. Only the canonical blog belongs in a sitemap. The mirror keeps its full metadata checks.
+
 ## December 22, 2026. systembydave.com audit fixes
 
 The home page's "Open the console" button and the Tools page cards for Throwline, OnTrack, Teleprompter, Gear Reference, Video and PixelForge, plus its footer console link, now link straight to avbydave.com, and the Back Focus card links straight to housevideo.app/backfocus/. Before, each went through a systembydave.com page that only says it has moved. Those forwarding pages are unchanged. The leftover "Pen detected" console message is gone from Ballpark Scorecard. On touch screens, Scorecard's guided-play chips are at least 36 by 36 pixels with 12 pixel labels, and its in-app back link is 32 pixels tall; NoteForge's mobile bar buttons are 44 by 44 pixels, set in the systembydave shell so the next NoteForge sync keeps them. The privacy policy no longer says every typeface is self-hosted: it now says most are, and names the pages that load Google Fonts.
