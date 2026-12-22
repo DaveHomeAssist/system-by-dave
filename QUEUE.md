@@ -196,15 +196,15 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
   - `done_when:` Dave decides on the Marketplace site and the /profile footer link.
   - `notes:` needs Dave: Marketplace site + /profile footer link.
 
-- [ ] **Q-015** — systembydave.com audit findings (/workspace/sbd-audit/, source Nov 29) [Proposed].
+- [x] **Q-015** — systembydave.com audit findings (/workspace/sbd-audit/, source Nov 29) [Proposed].
   - What: Examples in lane: MICRO-003 resume prints blank / blank without JS, SEC-003 Scorecard game-import validation, MOB-005 Scorecard tap targets, MOB-006 NoteForge targets, MICRO-015 Tailscale "Copied" not announced. No backlog sets a priority or says these were triaged, so re-check each against current main and list the confirmed ones for Dave before scheduling fixes. avbydave findings belong to Tally.
-  - `status:` `claimed`
+  - `status:` `done`
   - `claimed_by:` `grokbot:matrix-sbd`
   - `claimed_at:` `2026-12-21T23:57:44-05:00`
   - `lease_until:` `2026-12-22T01:57:44-05:00`
   - `branch_or_pr:` `none`
   - `done_when:` The re-check list exists.
-  - `notes:` Unblocked. Read-only re-check; report goes to `/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md`.
+  - `notes:` Done 2026-12-21 ET. Report: `/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md` (box), re-checked against main 0b0a0ea0. In-lane: 40 confirmed (0 High, 13 Medium, 27 Low/Info), 15 already fixed (incl. High MICRO-003 resume and Medium SEC-003 Scorecard import XSS), 35 out-of-lane (Tally/avbydave or other lanes). Top confirmed: UX-005 home/tools links go through moved stubs, MOB-005/MOB-006 Scorecard chips and NoteForge touch targets, UIA-005 small text, SEC-004 privacy policy mismatch, SEC-005 unsafe-inline. No fixes made; list is for Dave before scheduling.
 
 ## Unresolved (not queued)
 
