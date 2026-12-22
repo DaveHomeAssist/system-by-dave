@@ -32,7 +32,9 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
    }
    await tabs.nth(0).click();await page.waitForFunction(()=>!document.querySelector('.public-shell[data-settling]'));const prev=page.getByRole('button',{name:'← Previous',exact:true});while(await page.locator('.public-pager').isVisible()&&await prev.isEnabled())await prev.click();
    if(process.env.EVIDENCE_DIR)await page.screenshot({path:process.env.EVIDENCE_DIR+'/entry-'+width+'-'+height+'-'+theme+'.png'});
-   await page.getByRole('link',{name:'Open calendar →',exact:true}).click();await page.waitForFunction(()=>window.signalLab);
+   await page.getByRole('link',{name:'Open calendar →',exact:true}).click();
+   // The section named signalLab is a window property before the reader script runs.
+   await page.waitForFunction(()=>document.readyState!=='loading' && typeof window.signalLab?.snapshot==='function');
    assert.equal(await page.locator('.app').getAttribute('data-workspace'),'calendar');assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
    await page.locator('.appHeader a[href="/demos/"]').click();await page.waitForSelector('.public-shell');assert.equal(await page.getByRole('tab',{selected:true}).textContent(),'Daily');
   }
