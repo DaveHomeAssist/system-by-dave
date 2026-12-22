@@ -242,11 +242,11 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
 
 - [ ] **Q-019** — SEC-004: Factual alignment of privacy-policy.html.
   - What: Update only factual wording in `privacy-policy.html` so it matches what the site actually loads (for example the self-hosted typefaces statement vs pages that load Google Fonts, and the beehiiv line). Per Dave's Nov 1 rule, add no new rules, constraints or promises. Park as blocked if not straightforward.
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-22T00:39:44-05:00`
+  - `lease_until:` `2026-12-22T02:39:44-05:00`
+  - `branch_or_pr:` `main (direct commit)`
   - `done_when:` Factual statements match what the site loads, no new promises added, static gates pass; merged, deployed and verified live. Or parked blocked with the reason.
   - `notes:` Unblocked. Source: Q-015 re-check, SEC-004. Policy wording beyond factual correction stays Dave's call.
 
