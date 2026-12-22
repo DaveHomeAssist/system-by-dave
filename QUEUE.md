@@ -210,15 +210,15 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
 
 Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: fix obvious, non-policy mistakes from the Q-015 re-check (`/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md`).
 
-- [ ] **Q-016** — UX-005: Point systembydave.com home and tools AV links straight at their new homes.
+- [x] **Q-016** — UX-005: Point systembydave.com home and tools AV links straight at their new homes.
   - What: Change the outgoing AV links on `index.html` (`/av/`) and `tools.html` (`ProjectorThrow/`, `ontrack.html`, `backfocus/`, `teleprompter.html`, `gear-reference.html`, `av-video/`, `pixelforge/`, `av/`) from moved-stub paths to absolute `https://avbydave.com/...` / `https://housevideo.app/backfocus/` URLs. Do not touch the 115 frozen redirect stubs.
-  - `status:` `claimed`
+  - `status:` `done`
   - `claimed_by:` `grokbot:matrix-sbd`
   - `claimed_at:` `2026-12-22T00:08:19-05:00`
   - `lease_until:` `2026-12-22T02:08:19-05:00`
-  - `branch_or_pr:` `main (direct commit)`
+  - `branch_or_pr:` `main 918bcfa1`
   - `done_when:` No link on index.html or tools.html resolves to a moved stub; every new target returns 200; verify:domain-sites, verify:public-navigation, verify:public-consistency, verify:indexing, verify:private-exposure, stage_domain_sites --check and test:domain-cutover pass; merged, deployed and verified live.
-  - `notes:` Unblocked. Source: Q-015 re-check, UX-005.
+  - `notes:` Done 2026-12-22 ET. Commit 918bcfa168352c576c8d46cf6b731776fd7e2418 on main: index.html 'Open the console' -> https://avbydave.com/av/; tools.html Throwline, OnTrack, Teleprompter, Gear Reference, Video, PixelForge and footer console link -> https://avbydave.com/..., Back Focus -> https://housevideo.app/backfocus/. 9 links changed; the 115 frozen redirect stubs untouched (live /av/, /ontrack.html, /teleprompter.html still serve the moved stub). Local gates passed: verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure, stage_domain_sites --check, gen_sitemap --check, test:domain-cutover (39/39 pass, 19 avbydave skips). Link crawl of both pages: every href 200, none a stub. Pages deploy 50978586153 succeeded; live deploy.json sourceCommit 918bcfa1; live clicks land on avbydave.com/teleprompter.html and housevideo.app/backfocus/.
 
 - [ ] **Q-017** — CODE-010: Remove the leftover Scorecard console.log.
   - What: Remove the left-in `console.log('[BPQ] Pen detected ...')` in `scorecard/index.html` (around line 3222).
