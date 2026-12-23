@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { builtinModules } from 'node:module';
+import { isBuiltin } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -28,7 +28,7 @@ test('every import resolves inside the component or to a Node built-in', () => {
   for (const file of code) for (const name of importsOf(fs.readFileSync(file, 'utf8'))) {
     checked++;
     const where = `${path.relative(root, file)} imports ${name}`;
-    if (!name.startsWith('.')) { assert.ok(builtinModules.includes(name.replace(/^node:/, '')), `${where}, which is not a Node built-in`); continue; }
+    if (!name.startsWith('.')) { assert.ok(isBuiltin(name), `${where}, which is not a Node built-in`); continue; }
     const target = path.resolve(path.dirname(file), name);
     assert.ok(target.startsWith(root), `${where}, outside the component`);
     assert.ok(fs.existsSync(target), `${where}, which does not exist`);

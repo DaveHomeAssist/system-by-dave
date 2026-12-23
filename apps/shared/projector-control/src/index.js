@@ -1,3 +1,4 @@
+export { createProjectorEngine, targetIdentity } from './engine.js';
 export { makeDriver } from './drivers/index.js';
 export { POWER, SHUTTER, NotSupported, emptyStatus } from './drivers/base.js';
 export { PATTERNS, pictureSchema } from './drivers/panasonic.js';

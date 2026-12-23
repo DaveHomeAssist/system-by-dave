@@ -14,6 +14,7 @@ export function simulatorDriver({ name = 'SIM', inputs = ['31', '32'], model = '
     lensJog: { axes: ['h', 'v', 'focus', 'zoom'], speeds: ['slow', 'normal', 'fast'], mode: 'bounded-step', stop: true, positionReadback: true },
     lensControls: { h: true, v: true, focus: true, zoom: true },
     _state: st,
+    close() { clearTimeout(timer); },
     async getStatus() {
       if (st.flaky) throw new Error('simulated offline');
       const { power, shutter, input, lightHours, name, lens, pattern } = st;
