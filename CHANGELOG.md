@@ -1,5 +1,9 @@
 # Changelog
 
+## December 23, 2026. Field Note 060
+
+Who put a stripe on the whale? Try each projector’s edge blend in the reader, check the join on gray and switch to the grid to spot a shifted picture. The new story card shows what changes when both edges fade.
+
 ## December 22, 2026. Field Note 059
 
 Did you hear the clap before the sticks touched? Step through an ATEM Mini sync check. Change the picture lag, Mic 1 delay and frame rate. The slate and waveform show when the clap lands. The story card compares the recorded frames before and after adding three frames of delay. The mirror now uses the blog’s canonical URL and share image so the two exporters produce the same release receipt. Only the canonical blog belongs in a sitemap. The mirror keeps its full metadata checks.

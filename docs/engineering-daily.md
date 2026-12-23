@@ -34,6 +34,8 @@ In 058 the same 16:9 loop is stored at 1440 or 1920 samples across and 1080 line
 
 In 059 the slate freezes on the clap. Compare the sound onset with the first frame of contact. Start at 30 fps with three frames of picture lag and no delay on the analog Mic 1 input. The clap leads by 100 ms. Add three frames of mic delay and check that the sticks close on the clap. Try zero picture lag with that delay still applied. The clap now lands late. Test all 243 combinations of lag, delay and frame rate, plus reset, saved links and print.
 
+In 060 the same image covers two aligned projectors. In the 800 px demonstration, both cover the center 160 px. Each blend fades one inside edge in linear light. On gray, the center starts at twice the relative light of a single projector. One fade brings the midpoint to 1.5 times and leaves a gradient. Both bring it to one. Shift the right picture vertically. Gray stays even but the grid doubles until you align it again. This is a simulation with matched projectors. Actual gamma, lens falloff and black levels vary.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.

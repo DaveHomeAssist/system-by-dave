@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "7ab397dc07525c0e3b4800a7fc0b5f69ea9a9cdde0bd7139350e43ef880b9270",
-  "publicSha256": "fecfc1b9105ac1261ed45c95b297a02b63fae4ccc3307f34e1a3142191b044dd",
-  "editions": 6,
+  "sourceSha256": "ef55c0c21d7168e9eb6b184f745f9acf1997b23d0e173f3b35615751a636fbaf",
+  "publicSha256": "8809b6e0a576c4b5a1b98eee3f3b2cc6f7529a7387f12f44fe03f62882b7ab86",
+  "editions": 7,
   "files": [
+    {
+      "name": "Edition 060.svg",
+      "id": 60,
+      "date": "2026-12-23",
+      "title": "Who put a stripe on the whale?",
+      "sha256": "6620a217bbfa7b75f0299b8732605fe56c9c80f6dcdbd60224ca4e68d4dc7b6b"
+    },
+    {
+      "name": "Edition 060.png",
+      "id": 60,
+      "date": "2026-12-23",
+      "title": "Who put a stripe on the whale?",
+      "sha256": "9100b4c51b244c13903bb448b90054bdc871e9db7bcb146f678f7e56652e3d69"
+    },
     {
       "name": "Edition 059.svg",
       "id": 59,
