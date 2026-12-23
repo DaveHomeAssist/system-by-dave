@@ -128,7 +128,7 @@ that opens Thermal watch ([details controls](docs/details-controls.md)).
   no temperature, and the card says so. The relay takes one sample per projector about once a minute
   (`PROJCTL_THERMAL_SAMPLE_MS`, default 60000) and only while the unit is on, warming or cooling. It is
   never part of the 5-second status poll. Status polls, health reports and the watch share one queue per
-  projector (`server/telemetry-reader.js`), so they never query a projector at the same time, and a
+  projector (`server/control/telemetry-reader.js`), so they never query a projector at the same time, and a
   report's own reading also reaches the watch.
 - **Limits.** The health reports' limits, so the panel and the reports cannot disagree: Barco UDM 4K22
   40 C, PT-RZ970 45 C, PT-DW830 series 45 C, with per-slot overrides in the private `health-reports.json`
@@ -168,10 +168,12 @@ tile states to check execution. Malformed OSC datagrams are ignored; OSC bundles
 
 ## Layout
 
-    server/index.js        relay: HTTP, WS, polling, presets, lock, cue input
+    server/index.js        relay: HTTP, WS, rig file, health, temperature and schedules around the engine
     server/store.js        data/rig.json read and write
-    server/osc.js          OSC and TCP line parsing
-    server/drivers/        base.js (interface), pjlink.js, panasonic.js, pulse.js, simulator.js
+    server/control/        generated: engine, drivers, polling, confirmations, OSC and TCP parsing
+                           edit apps/shared/projector-control/src, then run
+                           node scripts/sync_projector_control.mjs from the repository root
+    server/drivers/, server/osc.js and the other one-line files forward to server/control/
     server/thermal.js      levels, in-memory history, CSV
     public/thermal-watch.js  Thermal watch tab
     public/                index.html, app.css, app.js
