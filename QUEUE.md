@@ -250,6 +250,20 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
   - `done_when:` Factual statements match what the site loads, no new promises added, static gates pass; merged, deployed and verified live. Or parked blocked with the reason.
   - `notes:` Done 2026-12-22 ET (fonts statement only). Commit f1fdf26e996b073fafd19b889dff2a876f1a22db on main changed privacy-policy.html:92 from 'The site's typefaces are self-hosted, so no third-party font CDN is contacted to render text.' to 'Most of the site's typefaces are self-hosted. A few pages (agent-finder, marsscape, aom-show-board.html and html/sbd-brand.html) load their typefaces from Google Fonts, so those pages contact Google's font servers (fonts.googleapis.com and fonts.gstatic.com) to render text.' Factual correction only; no new promises. Left unchanged, for Dave: the beehiiv paragraph (privacy-policy.html:89) describes an optional 'Send me the next demo' button, but demos/config.js:19 still holds the '[DAVE: beehiiv subscribe URL]' placeholder so the button does not render; whether to reword the policy or turn the button on is Dave's call. Also left: the policy's third-party list does not name cdnjs (depotops) or OpenStreetMap tiles (cheesesteaks); adding them is a disclosure wording call. Static gates passed. Same commit adds the Dec 22 CHANGELOG entry for Q-016 to Q-019. Pages deploy 50983053530 succeeded; live deploy.json sourceCommit f1fdf26e; live privacy-policy.html shows the new sentence.
 
+## Cross-lane claims
+
+Work in this repository that belongs to another lane, recorded here so agents do not collide.
+
+- [ ] **Q-020** — Projector Control: extract the Projctl core, engine and panel into `apps/shared/projector-control/` (Projectionist lane).
+  - What: Dave approved this build on Dec 23, 2026 (all six tasks, push to main when green). While it is open, do not edit `apps/projctl/server/`, `apps/projctl/public/projector-control*.js` or `apps/shared/projector-control/`. PR #508 is left alone.
+  - `status:` `claimed`
+  - `claimed_by:` `claude-code:projectionist`
+  - `claimed_at:` `2026-12-23T18:35:27-05:00`
+  - `lease_until:` `2026-12-23T20:35:27-05:00`
+  - `branch_or_pr:` `verify/projector-control-component`
+  - `done_when:` Projctl runs on the shared component with unchanged behavior, the six-projector sample runs on the simulator, public contracts pass, main is fast-forwarded and the deploy is confirmed.
+  - `notes:` Simulator only. No venue relay update and no command to a real projector.
+
 ## Unresolved (not queued)
 
 - Older open items reconciled from the Matrix SBD task list: the frame-sync caption fix (hub shipped in #644; remaining page caption is in Phase 4, item 13), the Nov 30 draft PR batch (frame-sync merged in #644; the other four touched AV by Dave surfaces, now Tally's lane), and the Nov 29 security/code/UI/mobile audits under `/workspace/sbd-audit/` (reconciled; systembydave.com re-check is in Phase 4, item 15; avbydave findings belong to Tally).
