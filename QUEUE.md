@@ -266,6 +266,15 @@ Work in this repository that belongs to another lane, recorded here so agents do
   - `done_when:` Projctl runs on the shared component with unchanged behavior, the six-projector sample runs on the simulator, public contracts pass, main is fast-forwarded and the deploy is confirmed.
   - `notes:` Done Dec 23, 2026: main fast-forwarded to f935e272, public contracts run 51469428041 passed (8 jobs), Pages deploy run 51470070377 succeeded and the live panel files match. Simulator only. No venue relay update and no command to a real projector.
 
+- [ ] **Q-021** — Projector Control: keep a valid PJLink power reading when a later detail query drops (Projectionist lane).
+  - `status:` `open`
+  - `claimed_by:` `none`
+  - `claimed_at:` `none`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `none`
+  - `done_when:` If the connection drops during the optional shutter, input, alarm, lamp or name queries, the status keeps the power value already read and marks the missing fields unavailable. Missing or invalid power, an abort and a target change still fail. Simulator tests cover each case, and the shared component and its copy in `apps/projctl/server/control/` agree.
+  - `notes:` Added 2026-12-24 (claude:cloud) from [PR #508](https://github.com/DaveHomeAssist/system-by-dave/pull/508), closed unmerged because the drivers were rewritten on Dec 23; its branch `codex/projctl-power-freshness-ready` is kept. Read in the code on `main`, not reproduced: in `apps/shared/projector-control/src/drivers/pjlink.js` the `optional` helper rethrows on a transport failure. Redo it on the new engine. Simulator only: no venue relay update and no command to a real projector.
+
 ## Unresolved (not queued)
 
 - Older open items reconciled from the Matrix SBD task list: the frame-sync caption fix (hub shipped in #644; remaining page caption is in Phase 4, item 13), the Nov 30 draft PR batch (frame-sync merged in #644; the other four touched AV by Dave surfaces, now Tally's lane), and the Nov 29 security/code/UI/mobile audits under `/workspace/sbd-audit/` (reconciled; systembydave.com re-check is in Phase 4, item 15; avbydave findings belong to Tally).
