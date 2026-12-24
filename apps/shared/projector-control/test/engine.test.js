@@ -172,6 +172,15 @@ test('the lock holds even when the host cannot save it', async t => {
   assert.deepEqual(writes(), []);
 });
 
+test('a host hook that rejects later is contained, and a lock that could not be saved is reported', async t => {
+  const reject = async () => { throw new Error('disk full'); };
+  const { engine } = await rig(t, ['P1'], { engine: { onLock: reject, onStatus: reject, onBusy: reject, onCommand: reject } });
+  assert.deepEqual(engine.setLock(true), { lock: true });
+  assert.equal((await engine.command('P1', 'shutter', 1)).result, 'OK');
+  await new Promise(resolve => setImmediate(resolve)); // an unhandled rejection would fail this test
+  assert.equal(engine.view().storageError, 'disk full');
+});
+
 test('a command is sent once and is confirmed only by the projector; readback never repeats it', async t => {
   const { engine, units, clock, writes } = await rig(t, ['P1']);
   units.P1.deaf = true; // acknowledges, then does nothing

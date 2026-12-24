@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Six projectors (simulator)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../src/panel/projector-control.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Six projectors <span>Simulator</span></h1>
+  <button type="button" id="lock" aria-pressed="false">Show Lock</button>
+  <button type="button" id="theme">Dark</button>
+</header>
+<main>
+  <div class="pc-picker" id="pick" role="group" aria-label="Zone"></div>
+  <div class="pc-grid" id="panel"></div>
+</main>
+<p class="pc-sr" id="live" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -91,7 +91,8 @@ One shared component (`projector-control.js`, `projector-control-model.js`,
 `projector-control.css`) draws a card per lane and one "All lanes" card. Each page mounts it with
 the rows it wants: `show.html` asks for power and shutter, `power.html` for power only. It takes
 the relay snapshot, a function that posts a command, and three functions for the run. It contains
-no page-specific code.
+no page-specific code. The three files are generated from `apps/shared/projector-control/src/panel`;
+the lanes, time zone, link wording and run suggestion are in `projector-control-host.js`.
 
 **Each lane card shows** power, shutter, input, test pattern and reply age, any alarm the projector
 reports, and which link carries the lane: PJLink, the control port, the Barco API or the simulator.

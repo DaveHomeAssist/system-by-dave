@@ -1,5 +1,9 @@
 # Changelog
 
+## December 23, 2026. Projector Control becomes a shared component
+
+The projector drivers, control engine and operator panel inside Projctl are now a component other venue apps can use, in `apps/shared/projector-control/`. It works with any number of zones, or none, in any time zone. A six-projector example runs on the simulator. Projctl now runs on the engine and panel, with its screens, rig files, cue addresses and API replies unchanged. Schedules, temperature, health reports and the all-four power run stay in Projctl. The relay at the venue has not been updated.
+
 ## December 23, 2026. Field Note 060
 
 Who put a stripe on the whale? Try each projector’s edge blend in the reader, check the join on gray and switch to the grid to spot a shifted picture. The new story card shows what changes when both edges fade.

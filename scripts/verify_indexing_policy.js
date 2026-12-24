@@ -130,7 +130,7 @@ if (sitemapRoutes.has('/av-search/result/') || (fs.existsSync(path.join(ROOT, 'a
 // upstream viewer, 2 unlisted routes); its systembydave.com URLs stay redirect stubs.
 // Field Notes remains readable here. Only the AV blog owns the canonical URL.
 if (sitemapRoutes.has('/demos/engineering-daily/')) fail('The Field Notes mirror must stay out of the sitemap.');
-const expectedUnlisted = 161;
+const expectedUnlisted = 162;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;

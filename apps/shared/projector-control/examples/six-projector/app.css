@@ -1,0 +1,15 @@
+/* The page around the panel: a bar, then the panel in the rest of the window, with no page scroll. */
+:root{--page:#eef2f4;--ink:#16232c;--line:#b9c6ce;--button:#ffffff;color-scheme:light}
+[data-theme="dark"]{--page:#0c1318;--ink:#e6eef2;--line:#33444f;--button:#17232b;color-scheme:dark;
+  --panel-surface:#131e25;--panel-raised:#1c2a33;--panel-ink:#e6eef2;--panel-muted:#a3b6c1;--panel-hairline:#2c3c46;--panel-control:#5d7482;--panel-accent:#8fd3e0;--panel-on-accent:#0b1a20}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--page);color:var(--ink);font-family:system-ui,sans-serif}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.bar h1{flex:1;min-width:0;margin:0;font-size:18px}
+.bar h1 span{margin-left:6px;font-size:12px;font-weight:500}
+.bar button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--button);color:inherit;font:600 14px system-ui,sans-serif;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+:focus-visible{outline:3px solid #2b7fb8;outline-offset:2px}
+main{display:flex;flex-direction:column;gap:8px;min-height:0;padding:10px}
+#panel{flex:1}

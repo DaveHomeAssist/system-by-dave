@@ -65,6 +65,9 @@ handoffs.
 - `js/sbd-nav.js`, `js/av-suite-context.js`, `js/sbd-handoff.js`: shared AV
   navigation, show context, and cross-tool handoff behavior
 - `apps/shared/av-console/`: shared panel-console workspace used by AV consoles (`docs/av-console.md`)
+- `apps/shared/projector-control/`: projector drivers, control engine and operator panel (its
+  `README.md`). `apps/projctl/` carries generated copies: edit the component, then run
+  `node scripts/sync_projector_control.mjs`
 - `apps/av-suite/`: React/TypeScript source for the AV Suite shell; `av/` is its
   generated artifact (one console; `docs/av-suite-shell.md`)
 - `apps/<family>/src/pack.tsx`: each application's panel pack (contract in

@@ -77,7 +77,8 @@ export function createProjectorEngine({
 
   // ---- Host hooks. A host error never changes what happens to a projector.
   function tell(hook, ...args) {
-    try { hook(...args); } catch (error) { console.error('[projector-control] host hook failed:', messageOf(error)); }
+    const failed = error => console.error('[projector-control] host hook failed:', messageOf(error));
+    try { hook(...args)?.then?.(null, failed); } catch (error) { failed(error); }
   }
   function storageFailed(error) { storageError = messageOf(error); return storageError; }
   // Resolves to the storage error, or null. Synchronous hosts are told in order, before anything else.
@@ -234,7 +235,7 @@ export function createProjectorEngine({
   function setLock(on) {
     lock = !!on; lockRevision++; pending.clear();
     let unsaved = null;
-    try { onLock(lock); } catch (error) { unsaved = storageFailed(error); }
+    try { onLock(lock)?.then?.(null, storageFailed); } catch (error) { unsaved = storageFailed(error); }
     record({ source: 'ui', slot: '*', command: `lock ${lock ? 'on' : 'off'}`, result: 'OK' }, false);
     return { lock, ...(unsaved ? { storageError: unsaved } : {}) };
   }
@@ -339,9 +340,9 @@ export function createProjectorEngine({
       capabilities: { lens: !!d.lensJog?.axes.length, lensJog: d.lensJog, picture: !!d.getPicture, lensRecall: !!d.recallLens } };
   }
   function zoneView() {
-    return zones.map(({ id, label }) => {
+    return zones.map(({ id, label, color }) => {
       const held = projectors().filter(p => p.lane === id);
-      return { id, label, slot: held.length === 1 ? held[0].slot : null, conflict: held.length > 1 };
+      return { id, label, ...(color ? { color } : {}), slot: held.length === 1 ? held[0].slot : null, conflict: held.length > 1 };
     });
   }
 

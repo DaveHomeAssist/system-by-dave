@@ -54,6 +54,23 @@ jobs:
           node scripts/probe_engineering_entry.cjs
 
 
+  projector-control:
+    name: Projector Control on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test --prefix apps/shared/projector-control
+      - run: node --test scripts/sync_projector_control.test.mjs
+      - run: node scripts/sync_projector_control.mjs --check
+
   projctl-contracts:
     name: Projctl relay and venue
     runs-on: ubuntu-latest
@@ -73,6 +90,7 @@ jobs:
       - run: npm test --prefix apps/projctl
       - run: npx playwright install --only-shell chromium
       - run: npm run test:venue-browser --prefix apps/projctl
+      - run: node scripts/probe_projector_control_example.cjs
 
   projctl-browser:
     name: Projctl browser shard ${{ matrix.shard }}
