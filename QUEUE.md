@@ -254,15 +254,15 @@ Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: f
 
 Work in this repository that belongs to another lane, recorded here so agents do not collide.
 
-- [ ] **Q-020** — Projector Control: extract the Projctl core, engine and panel into `apps/shared/projector-control/` (Projectionist lane).
-  - What: Dave approved this build on Dec 23, 2026 (all six tasks, push to main when green). While it is open, do not edit `apps/projctl/server/`, `apps/projctl/public/projector-control*.js` or `apps/shared/projector-control/`. PR #508 is left alone.
-  - `status:` `claimed`
+- [x] **Q-020** — Projector Control: extract the Projctl core, engine and panel into `apps/shared/projector-control/` (Projectionist lane).
+  - What: Dave approved this build on Dec 23, 2026 (all six tasks, push to main when green). While it was open, others were asked not to edit `apps/projctl/server/`, `apps/projctl/public/projector-control*.js` or `apps/shared/projector-control/`. PR #508 is left alone.
+  - `status:` `done`
   - `claimed_by:` `claude-code:projectionist`
   - `claimed_at:` `2026-12-23T18:35:27-05:00`
-  - `lease_until:` `2026-12-23T20:35:27-05:00`
+  - `lease_until:` `none`
   - `branch_or_pr:` `verify/projector-control-component`
   - `done_when:` Projctl runs on the shared component with unchanged behavior, the six-projector sample runs on the simulator, public contracts pass, main is fast-forwarded and the deploy is confirmed.
-  - `notes:` Simulator only. No venue relay update and no command to a real projector.
+  - `notes:` Done Dec 23, 2026: main fast-forwarded to f935e272, public contracts run 51469428041 passed (8 jobs), Pages deploy run 51470070377 succeeded and the live panel files match. Simulator only. No venue relay update and no command to a real projector.
 
 ## Unresolved (not queued)
 
