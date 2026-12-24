@@ -36,6 +36,8 @@ In 059 the slate freezes on the clap. Compare the sound onset with the first fra
 
 In 060 the same image covers two aligned projectors. In the 800 px demonstration, both cover the center 160 px. Each blend fades one inside edge in linear light. On gray, the center starts at twice the relative light of a single projector. One fade brings the midpoint to 1.5 times and leaves a gradient. Both bring it to one. Shift the right picture vertically. Gray stays even but the grid doubles until you align it again. This is a simulation with matched projectors. Actual gamma, lens falloff and black levels vary.
 
+In 061, compare two NDI Studio Monitor receivers using the same camera. Change Low Bandwidth on either monitor. The SpeedHQ7 example compares a 3840 × 2160 60p stream with a 640 × 360 60p proxy. The illustration averages 6 × 6 samples in a cropped region of the example frame. Check the eye, mic grille and gems at all three scales. The receivers must match when set alike. This comparison isolates detail loss and makes no throughput or hardware claim.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.

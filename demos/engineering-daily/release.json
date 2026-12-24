@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "ef55c0c21d7168e9eb6b184f745f9acf1997b23d0e173f3b35615751a636fbaf",
-  "publicSha256": "8809b6e0a576c4b5a1b98eee3f3b2cc6f7529a7387f12f44fe03f62882b7ab86",
-  "editions": 7,
+  "sourceSha256": "66262dd053dcb4a704d6807d5fbbcf0b53be779001426b849c738f45a554c414",
+  "publicSha256": "d051e9e55d062e6de9c960ac84ac21e7f6a9804f369069030211591982fe95c4",
+  "editions": 8,
   "files": [
+    {
+      "name": "Edition 061.svg",
+      "id": 61,
+      "date": "2026-12-24",
+      "title": "“Cam 2, you’re soft.” Are you sure?",
+      "sha256": "87afbdceb7660ea08ee10f6383b6b3193fe839cb5c29fe6af90715a90d7978ae"
+    },
+    {
+      "name": "Edition 061.png",
+      "id": 61,
+      "date": "2026-12-24",
+      "title": "“Cam 2, you’re soft.” Are you sure?",
+      "sha256": "18863dadac14d8f4654990babca8ec0eed222fe1a8f7998dfc31350a4eb99979"
+    },
     {
       "name": "Edition 060.svg",
       "id": 60,
