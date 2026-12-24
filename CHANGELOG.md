@@ -1,5 +1,9 @@
 # Changelog
 
+## December 24, 2026. Field Note 061
+
+“Cam 2, you’re soft.” Are you sure? Compare the same eye on two NDI monitors before asking the operator to change focus. Switch Low Bandwidth independently and check the microphone grille at the same magnification.
+
 ## December 23, 2026. Projector Control becomes a shared component
 
 The projector drivers, control engine and operator panel inside Projctl are now a component other venue apps can use, in `apps/shared/projector-control/`. It works with any number of zones, or none, in any time zone. A six-projector example runs on the simulator. Projctl now runs on the engine and panel, with its screens, rig files, cue addresses and API replies unchanged. Schedules, temperature, health reports and the all-four power run stay in Projctl. The relay at the venue has not been updated.
