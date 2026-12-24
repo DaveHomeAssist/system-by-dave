@@ -1,6 +1,6 @@
 # CLAUDE.md: System by Dave
 
-**Task queue:** the shared work queue is [`QUEUE.md`](QUEUE.md) (Matrix SBD 2-week queue).
+**Task queue:** the shared work queue is [`QUEUE.md`](QUEUE.md) (Matrix SBD 2-week queue). Each task is also a row in `DB | Agent Work Queue` in Dave's Notion, the one task list for every agent: add, claim and close the row to match, with the date, the result and a commit or PR link.
 Claim tasks there per `/home/box/Dave/queues/CLAIM-PROTOCOL.md` before starting work.
 
 Project orientation for coding sessions in this repository. Read this file to

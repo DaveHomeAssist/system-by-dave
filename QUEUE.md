@@ -1,5 +1,7 @@
 # Matrix SBD: 2-week queue (Dec 21, 2026 to Jan 4, 2027)
 
+> **One task list:** `DB | Agent Work Queue` in Dave's Notion is the task list for every agent, and its page holds the full rules. This file is this repo's claim lock and working copy of those rows. Claim here first by push, then set the matching row (Queue Key `system-by-dave/Q-001`) to agree. Every new task gets a row too. Close both in the same session, with the date, the result and a commit or PR link. If the two disagree, check git and the PR, then correct both. If you cannot write to Notion, update this file and say so in your report.
+
 > **How to claim:** Follow `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Sync `main`, pick the highest-priority open task, set `status: claimed` plus `claimed_by`/`claimed_at`/`lease_until` (+2h), commit `queue: claim Q-00N (<agent>)` and push to `main`; never force-push or overwrite an active claim. Park tasks needing spending, destructive deletions or external sends as `blocked`. Notion writes are allowed.
 
 Refreshed Mon Dec 21, 2026, about 11:45 PM ET, by Matrix SBD, for Dave's 2-week queue refresh relayed by Sgt Pepper.

@@ -1,7 +1,7 @@
 # AGENTS.md — System by Dave execution contract
 
 **Task queue:** the shared work queue is [`QUEUE.md`](QUEUE.md) (Matrix SBD 2-week queue).
-Claim tasks there per `/home/box/Dave/queues/CLAIM-PROTOCOL.md` before starting work.
+Claim tasks there per `/home/box/Dave/queues/CLAIM-PROTOCOL.md` before starting work. Each task is also a row in `DB | Agent Work Queue` in Dave's Notion, the one task list for every agent: add, claim and close the row to match, with the date, the result and a commit or PR link.
 
 Read `CLAUDE.md` first for project orientation. This file defines how agents
 change, verify, document, and release this repository.
