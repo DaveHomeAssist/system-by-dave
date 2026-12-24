@@ -1,10 +1,10 @@
 # Matrix SBD: 2-week queue (Dec 21, 2026 to Jan 4, 2027)
 
-> **How to claim:** Follow `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Sync `main`, pick the highest-priority open task, set `status: claimed` plus `claimed_by`/`claimed_at`/`lease_until` (+2h), commit `queue: claim Q-00N (<agent>)` and push to `main`; never force-push or overwrite an active claim. Park tasks needing spending, destructive deletions, external sends or Notion writes as `blocked`.
+> **How to claim:** Follow `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Sync `main`, pick the highest-priority open task, set `status: claimed` plus `claimed_by`/`claimed_at`/`lease_until` (+2h), commit `queue: claim Q-00N (<agent>)` and push to `main`; never force-push or overwrite an active claim. Park tasks needing spending, destructive deletions or external sends as `blocked`. Notion writes are allowed.
 
 Refreshed Mon Dec 21, 2026, about 11:45 PM ET, by Matrix SBD, for Dave's 2-week queue refresh relayed by Sgt Pepper.
 **New file.** No Matrix SBD queue file existed before this refresh: none in `/home/box/Dave/matrix-sbd/`, `/home/box/Dave/`, `/workspace/`, `/workspace/sbd-audit/`, the bot store, or `DaveHomeAssist/system-by-dave` / `DaveHomeAssist/housevideo` (main or branches). No sibling project under `/home/box/Dave/` keeps a queue file either, so this follows the fallback path named in the brief. Published to `QUEUE.md` on `main` of `DaveHomeAssist/system-by-dave` on Dec 21, 2026 under `/home/box/Dave/queues/CLAIM-PROTOCOL.md`.
-Held Notion writes stay paused. No Notion page was written during this refresh. At refresh time nothing was pushed, merged or deployed, and no access was changed.
+No Notion page was written during this refresh. At refresh time nothing was pushed, merged or deployed, and no access was changed.
 
 **Lane:** Matrix SBD owns systembydave.com, `DaveHomeAssist/system-by-dave` (shared publish pipeline, WizWit) and housevideo.app. Not in lane: avbydave.com (Tally), CueForge (Show Caller), fmp.housevideo.app content (Genlock), wst.housevideo.app (Projectionist), three.js engine work on ProjectorThrow/rig pages (Scaler 3D).
 
@@ -88,7 +88,7 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
   - `lease_until:` `none`
   - `branch_or_pr:` `none`
   - `done_when:` The release gates pass (verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure, test:domain-cutover, stage_domain_sites --check), the change is merged and deployed, systembydave.com returns 200, the 115 avbydave forwarding pages are unchanged, and the engineering-daily URL behaves as decided.
-  - `notes:` Blocked by Q-002 and Q-003; held, do not delete. If Dave retires it: (1) repoint the outside Codex publisher to DaveHomeAssist/avbydave only and update system-by-dave/docs/engineering-daily.md (plus Notion once writes resume), (2) verify the next note (059+) lands only in avbydave with no demos/engineering-daily/ commit in system-by-dave, (3) only after that clean run + Dave's explicit deletion yes, remove the held files.
+  - `notes:` Blocked by Q-002 and Q-003; held, do not delete. If Dave retires it: (1) repoint the outside Codex publisher to DaveHomeAssist/avbydave only and update system-by-dave/docs/engineering-daily.md (plus Notion), (2) verify the next note (059+) lands only in avbydave with no demos/engineering-daily/ commit in system-by-dave, (3) only after that clean run + Dave's explicit deletion yes, remove the held files.
 
 - [ ] **Q-005** — Private Frozen case recording check (decision only).
   - What: It runs nowhere since both repos are public. Ask Dave whether he wants it set up on a private machine.
