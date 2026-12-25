@@ -275,6 +275,17 @@ Work in this repository that belongs to another lane, recorded here so agents do
   - `done_when:` If the connection drops during the optional shutter, input, alarm, lamp or name queries, the status keeps the power value already read and marks the missing fields unavailable. Missing or invalid power, an abort and a target change still fail. Simulator tests cover each case, and the shared component and its copy in `apps/projctl/server/control/` agree.
   - `notes:` Added 2026-12-24 (claude:cloud) from [PR #508](https://github.com/DaveHomeAssist/system-by-dave/pull/508), closed unmerged because the drivers were rewritten on Dec 23; its branch `codex/projctl-power-freshness-ready` is kept. Read in the code on `main`, not reproduced: in `apps/shared/projector-control/src/drivers/pjlink.js` the `optional` helper rethrows on a transport failure. Redo it on the new engine. Simulator only: no venue relay update and no command to a real projector.
 
+## Scheduled publishing
+
+- [ ] **Q-022** (P2) Publish the December 25 Field Note on the mirror
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-25T08:03:52-05:00`
+  - `lease_until:` `2026-12-25T10:03:52-05:00`
+  - `branch_or_pr:` `verify/avbd-field-note-062`
+  - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
+  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact.
+
 ## Unresolved (not queued)
 
 - Older open items reconciled from the Matrix SBD task list: the frame-sync caption fix (hub shipped in #644; remaining page caption is in Phase 4, item 13), the Nov 30 draft PR batch (frame-sync merged in #644; the other four touched AV by Dave surfaces, now Tally's lane), and the Nov 29 security/code/UI/mobile audits under `/workspace/sbd-audit/` (reconciled; systembydave.com re-check is in Phase 4, item 15; avbydave findings belong to Tally).
