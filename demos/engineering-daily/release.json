@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "66262dd053dcb4a704d6807d5fbbcf0b53be779001426b849c738f45a554c414",
-  "publicSha256": "d051e9e55d062e6de9c960ac84ac21e7f6a9804f369069030211591982fe95c4",
-  "editions": 8,
+  "sourceSha256": "8c86d2bc86094ea8d9b3274a5a253b8930e337a821c52b05321b96c973608d25",
+  "publicSha256": "7fd14e22847c6d4e3a0d3378544a5481f386c9ccf131568cc7a03c0e0fd6c9a6",
+  "editions": 9,
   "files": [
+    {
+      "name": "Edition 062.svg",
+      "id": 62,
+      "date": "2026-12-26",
+      "title": "Who stole ten minutes?",
+      "sha256": "4cca8c341cb980078ee20c16a4058b5da83cc4a3a3253046c0ad5a5921d2ca49"
+    },
+    {
+      "name": "Edition 062.png",
+      "id": 62,
+      "date": "2026-12-26",
+      "title": "Who stole ten minutes?",
+      "sha256": "5ec1d46055980002e634f917e219b8bef797c39146fa06d647661183c4dd9aa0"
+    },
     {
       "name": "Edition 061.svg",
       "id": 61,
