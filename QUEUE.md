@@ -277,14 +277,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
-- [ ] **Q-023** (P2) Publish the December 26 Field Note on the mirror
-  - `status:` `claimed`
+- [x] **Q-023** (P2) Publish the December 26 Field Note on the mirror
+  - `status:` `done`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2026-12-26T08:06:19-05:00`
   - `lease_until:` `2026-12-26T10:06:19-05:00`
   - `branch_or_pr:` `verify/avbd-field-note-062`
   - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
-  - `notes:` December 26, 2026. Preserve all earlier editions and the December 25 gap.
+  - `notes:` 2026-12-26. Verified 062 on both sites, including the interactive countdown and all story hashes. [PR 751](https://github.com/DaveHomeAssist/system-by-dave/pull/751) merged as `76579293f6376873c2e2d8857b4ef32ffc0c496d`.
 
 - [ ] **Q-022** (P2) Publish the December 25 Field Note on the mirror
   - `status:` `claimed`
