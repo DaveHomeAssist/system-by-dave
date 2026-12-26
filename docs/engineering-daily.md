@@ -38,6 +38,8 @@ In 060 the same image covers two aligned projectors. In the 800 px demonstration
 
 In 061, compare two NDI Studio Monitor receivers using the same camera. Change Low Bandwidth on either monitor. The SpeedHQ7 example compares a 3840 × 2160 60p stream with a 640 × 360 60p proxy. The illustration averages 6 × 6 samples in a cropped region of the example frame. Check the eye, mic grille and gems at all three scales. The receivers must match when set alike. This comparison isolates detail loss and makes no throughput or hardware claim.
 
+In 062, pause on 10:00. A 5% crop per edge removes 96 source pixels at the left. The 1 ends at pixel 86 and the 0 starts at 126. Change Display Area to Full Pixel on the illustrated BRAVIA with 1080p video and Wide Mode set to Full. Check the 1 and all four marks. Cropping the feed before it reaches the TV defeats this fix. Moving the clock inward can hide the loss. Test all 36 combinations, reset, shared state and print. The crop amounts are illustrative.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.

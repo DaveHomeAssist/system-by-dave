@@ -1,5 +1,9 @@
 # Changelog
 
+## December 26, 2026. Field Note 062
+
+Who stole ten minutes? Compare the source clock with the lobby screen. Adjust the TV and the incoming feed separately to find out which one cut off the leading digit.
+
 ## December 24, 2026. Field Note 061
 
 “Cam 2, you’re soft.” Are you sure? Compare the same eye on two NDI monitors before asking the operator to change focus. Switch Low Bandwidth independently and check the microphone grille at the same magnification.
