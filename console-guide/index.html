@@ -63,6 +63,20 @@
       .cg-np { color: var(--av-muted); font-style: italic; }
       .cg-note { display: block; margin-top: 4px; color: var(--av-muted); font-size: 12px; }
       .cg-links a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 700; white-space: nowrap; }
+      .cg-modellink { color: inherit; text-decoration: none; }
+      .cg-modellink:hover, .cg-modellink:focus-visible { text-decoration: underline; }
+      .cg-detail { padding: 4px 0 16px; outline: none; }
+      .cg-detail h2 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 34px); line-height: 1.1; }
+      .cg-back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; margin: 0 0 6px; }
+      .cg-detail-tags { margin: 0 0 8px; }
+      .cg-specs { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); gap: 0; margin: 14px 0 20px; border-top: 1px solid var(--av-line); max-width: 640px; }
+      .cg-specs dt, .cg-specs dd { margin: 0; padding: 10px 6px; border-bottom: 1px solid var(--av-line); overflow-wrap: anywhere; }
+      .cg-specs dt { color: var(--av-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding-top: 12px; }
+      .cg-sources, .cg-sibs { margin: 0 0 20px; max-width: 640px; }
+      .cg-sources h3, .cg-sibs h3 { margin: 0 0 4px; font-size: 15px; }
+      .cg-sources ul, .cg-sibs ul { margin: 6px 0 0; padding-left: 20px; }
+      .cg-sources a, .cg-sibs a { display: inline-flex; align-items: center; min-height: 32px; }
+      .cg-sources a.cg-ext { font-size: 14px; font-weight: 600; }
       .cg-empty { padding: 20px; text-align: center; color: var(--av-text-2); border: 1px dashed var(--av-line-strong); border-radius: var(--av-radius-card); }
       @media (max-width: 899px) {
         .cg-table thead { display: none; }
@@ -105,7 +119,7 @@
     <main id="cg" tabindex="-1">
       <p class="cg-badge">Free reference</p>
       <h1>Lighting Console Spec Guide</h1>
-      <p class="cg-lede">Will it fit the FOH riser, the case or the truck? Sizes, weights, case weights, universes and DMX ports for consoles from ETC Eos, Hog, grandMA, Avolites, ChamSys and Obsidian Onyx. Every number comes from the manufacturer's own page, linked on each row. If a maker doesn't publish a value, it says so.</p>
+      <p class="cg-lede">Will it fit the FOH riser, the case or the truck? Sizes, weights, case weights, universes and DMX ports for consoles from ETC Eos, Hog, grandMA, Avolites, ChamSys and Obsidian Onyx. Every number comes from the manufacturer's own page, linked from each console's detail page. If a maker doesn't publish a value, it says so.</p>
 
       <form class="cg-controls" id="cg-form" role="search" aria-label="Filter consoles">
         <label class="cg-q">Search
@@ -135,6 +149,8 @@
         <label class="cg-check"><input type="checkbox" id="cg-wings" name="wings" checked /> Include wings, rack units, panels and software</label>
       </form>
 
+      <section id="cg-detail" class="cg-detail" tabindex="-1" aria-labelledby="cg-detail-title" hidden></section>
+
       <p class="cg-status" id="cg-status" role="status" aria-live="polite">Loading the console list…</p>
       <noscript><style>#cg-results.cg-loading { min-height: 0; }</style><p class="cg-empty">The search needs JavaScript. The full list is in <a href="consoles.json">consoles.json</a>.</p></noscript>
 
@@ -142,7 +158,7 @@
         <p class="cg-meta cg-key">Width × depth × height as each maker publishes them. "Not published" means the maker's page doesn't list it.</p>
         <table class="cg-table" id="cg-table" hidden>
           <thead>
-            <tr><th scope="col">Console</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Height</th><th scope="col">Weight</th><th scope="col">In case</th><th scope="col">Universes / outputs</th><th scope="col">DMX ports</th><th scope="col">Specs and photos</th></tr>
+            <tr><th scope="col">Console</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Height</th><th scope="col">Weight</th><th scope="col">In case</th><th scope="col">Universes / outputs</th><th scope="col">DMX ports</th><th scope="col">Details</th></tr>
           </thead>
           <tbody id="cg-body"></tbody>
         </table>
@@ -161,7 +177,7 @@
           <li>Specs were checked against each manufacturer's product or tech-spec page on 28 October 2026. Makers change pages; follow the link before you book a truck.</li>
           <li>ETC lists Eos capacity as outputs (DMX addresses); MA lists parameters; others list universes. Each is shown in the maker's own terms.</li>
           <li>Many makers call their sizes and weights typical. Folding consoles show each published position.</li>
-          <li>No photos are copied here. Use "Photos and specs" to see the console on the maker's site.</li>
+          <li>No photos are copied here. Each console's detail page links to the maker's own page for photos.</li>
           <li>Spotted a wrong number? Email <a href="mailto:avbydave@gmail.com?subject=Console%20Spec%20Guide">avbydave@gmail.com</a> with the maker's link.</li>
         </ul>
       </section>

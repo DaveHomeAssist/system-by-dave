@@ -113,8 +113,27 @@ try {
 
     const cta = await page.getAttribute('.cg-cta a', 'href');
     if (!/^https:\/\/avbydave\.com\/field-kit\//.test(cta || '')) fail(`${label}: Field Kit CTA href is ${cta}`);
-    const links = await page.locator('#cg-body a').evaluateAll((as) => as.map((a) => [a.href, a.target, a.rel]));
-    if (links.some(([h, t, r]) => !h.startsWith('https://') || t !== '_blank' || !/noopener/.test(r))) fail(`${label}: an outbound link is not https/_blank/noopener`);
+    // Rows stay on the site: every row link is a same-page #id link, none leave avbydave.com.
+    await page.goto(`${BASE}/console-guide/`);
+    await page.waitForSelector('#cg-body tr');
+    const rowLinks = await page.locator('#cg-body a').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.target]));
+    if (rowLinks.some(([h, t]) => !/^#[a-z0-9-]+$/.test(h || '') || t)) fail(`${label}: a row link leaves the page or opens a new tab`);
+    // Detail view: opens from the row, shows specs, outbound links are https/_blank/noopener, Back returns to the list.
+    const sample = rows.find((r) => r.fieldSources && Object.keys(r.fieldSources).length) || rows[0];
+    await page.goto(`${BASE}/console-guide/?brand=${encodeURIComponent(sample.brand)}#${sample.id}`);
+    await page.waitForSelector('#cg-detail:not([hidden])');
+    if (!(await page.locator('#cg-detail-title').textContent()).includes(sample.model)) fail(`${label}: detail title is not ${sample.model}`);
+    if (!(await page.locator('#cg-results').isHidden())) fail(`${label}: list still visible in detail view`);
+    const outbound = await page.locator('#cg-detail a.cg-ext').evaluateAll((as) => as.map((a) => [a.href, a.target, a.rel]));
+    if (!outbound.length) fail(`${label}: detail view has no manufacturer link`);
+    if (outbound.some(([h, t, r]) => !h.startsWith('https://') || t !== '_blank' || !/noopener/.test(r))) fail(`${label}: a manufacturer link is not https/_blank/noopener`);
+    await page.click('#cg-detail a.cg-back');
+    await page.waitForSelector('#cg-results:not([hidden])');
+    if (!(await page.url()).includes('brand=')) fail(`${label}: Back lost the brand filter`);
+    if (!(await page.locator('#cg-detail').isHidden())) fail(`${label}: detail still visible after Back`);
+    await page.goto(`${BASE}/console-guide/#not-a-real-console`);
+    await page.waitForSelector('#cg-body tr');
+    if (!(await page.locator('#cg-detail').isHidden())) fail(`${label}: unknown #id opened a detail view`);
     if (errors.length) fail(`${label}: console errors: ${errors.join(' | ')}`);
     if (offsite.length) fail(`${label}: off-site requests: ${[...new Set(offsite)].join(', ')}`);
     await context.close();

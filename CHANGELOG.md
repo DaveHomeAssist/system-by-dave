@@ -1,5 +1,11 @@
 # Changelog
 
+## December 4, 2026. Console Spec Guide keeps visitors on the site
+
+- Console rows no longer link out to manufacturer sites. The model name and a "Full specs →" link in each row open an on-site detail view at `/console-guide/#<id>` showing every spec, a "More from {brand}" list, and Back to the list with search, brand, size, sort and legacy filters intact.
+- Manufacturer links ("Manufacturer spec ↗", "Manufacturer product page ↗", "Also confirms …") now live only in the detail view, as secondary links that open in a new tab with `noopener noreferrer`.
+- Unknown `#id` values and the skip link fall back to the list. `scripts/probe_console_guide.mjs` now asserts that row links stay on-page and that the detail view and Back work.
+
 ## December 4, 2026. AV Resume layout, accessibility, and PDF sync
 
 - Fixed `resume/av/index.html` desktop breadcrumb stacking so the top bar spans full width above the resume card instead of squeezing mid-width viewports, and docked the theme toggle cleanly without overlapping breadcrumb text.

@@ -5,11 +5,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="David Robertson — IATSE Local 8 Video &amp; Lighting Technician. Resume and professional credits.">
 <link rel="canonical" href="https://systembydave.com/resume/av/">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f5f3ef">
+<meta name="theme-color" content="#f6f4ef">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="System by Dave">
 <meta property="og:title" content="David Robertson - AV Resume">
@@ -62,661 +62,690 @@
 <script src="../../js/sbd-shortcuts.js" defer></script>
 <style>
   @font-face {
-    font-family: 'Bebas Neue';
+    font-family: 'DM Serif Display';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('../../fonts/syne-800.woff2') format('woff2');
+    src: url('../../fonts/dm-serif-display.woff2') format('woff2');
   }
   @font-face {
-    font-family: 'Barlow';
+    font-family: 'DM Serif Display';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../fonts/dm-serif-display-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'DM Sans';
     font-style: normal;
     font-weight: 300 700;
     font-display: swap;
     src: url('../../fonts/dm-sans.woff2') format('woff2');
   }
   @font-face {
-    font-family: 'Barlow Condensed';
+    font-family: 'JetBrains Mono';
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
-    src: url('../../fonts/space-grotesk.woff2') format('woff2');
+    src: url('../../fonts/jetbrains-mono.woff2') format('woff2');
   }
-  /* Light mode (default) */
+
   :root {
-    --bg: #f5f3ef;
-    --black: #ffffff;
-    --white: #1a1a1a;
-    --cream: #444;
-    --gold: #785912;
-    --gold-dim: #5f460d;
-    --gray: #555;
-    --sidebar-bg: #e8e4dc;
-    --sidebar-border: rgba(138, 104, 24, 0.2);
-    --tag-border: rgba(138, 104, 24, 0.3);
-    --tag-bg: rgba(138, 104, 24, 0.06);
-    --tag-hl-border: rgba(138, 104, 24, 0.5);
-    --tag-hl-bg: rgba(138, 104, 24, 0.12);
-    --glow-gold: rgba(138, 104, 24, 0.06);
-    --glow-blue: rgba(58, 110, 165, 0.04);
-    --union-bg: rgba(138, 104, 24, 0.08);
-    --union-border: rgba(138, 104, 24, 0.3);
-    --rule-gradient: rgba(138, 104, 24, 0.3);
-    --job-bar: var(--gold);
-    --bullet-border: var(--gold);
-    --panel-bg: linear-gradient(180deg, rgba(138, 104, 24, 0.08) 0%, rgba(138, 104, 24, 0.03) 100%);
-    --panel-border: rgba(138, 104, 24, 0.18);
-    --panel-shadow: 0 18px 40px rgba(138, 104, 24, 0.08);
-    --action-bg: #785912;
-    --action-text: #ffffff;
-    --surface-muted: rgba(138, 104, 24, 0.04);
-    --motion-hover: 100ms;
-    --motion-press: 70ms;
-    --motion-release: 110ms;
-    --motion-feedback: 120ms;
-    --error-ink: #9a312d;
-    color-scheme: light dark;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Studio Paper (Light default — WEB-1) */
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-subtle: #ede9e0;
+    --surface-hover: #e4dfd3;
+    --ink: #141413;
+    --ink-secondary: #43413c;
+    --ink-muted: #59564f;
+    --accent: #9e4422;
+    --accent-hover: #823619;
+    --accent-soft: rgba(158, 68, 34, 0.09);
+    --accent-ink: #ffffff;
+    --rule: rgba(20, 20, 19, 0.12);
+    --rule-strong: rgba(20, 20, 19, 0.24);
+    --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.04), 0 12px 32px rgba(20, 20, 19, 0.05);
+    --error-ink: #9a2c24;
+    color-scheme: light;
   }
 
-  /* Dark mode (via toggle) */
   [data-theme="dark"] {
-    --bg: #1a1a1a;
-    --black: #0a0a0a;
-    --white: #f0ece4;
+    /* Broadcast Control Room (Dark) */
+    --bg: #0c0d0f;
+    --surface: #131519;
+    --surface-subtle: #1a1d23;
+    --surface-hover: #22262e;
+    --ink: #f2efe9;
+    --ink-secondary: #c7c2b9;
+    --ink-muted: #98938a;
+    --accent: #e08a4f;
+    --accent-hover: #ea9b65;
+    --accent-soft: rgba(224, 138, 79, 0.13);
+    --accent-ink: #120d09;
+    --rule: rgba(242, 239, 233, 0.11);
+    --rule-strong: rgba(242, 239, 233, 0.22);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px rgba(0, 0, 0, 0.35);
     --error-ink: #ff9f93;
-    --cream: #d8d2c6;
-    --gold: #d4a843;
-    --gold-dim: #c49a38;
-    --gray: #aaa;
-    --sidebar-bg: #101010;
-    --sidebar-border: rgba(212, 168, 67, 0.15);
-    --tag-border: rgba(212, 168, 67, 0.25);
-    --tag-bg: rgba(212, 168, 67, 0.06);
-    --tag-hl-border: rgba(212, 168, 67, 0.5);
-    --tag-hl-bg: rgba(212, 168, 67, 0.12);
-    --glow-gold: rgba(212, 168, 67, 0.08);
-    --glow-blue: rgba(58, 110, 165, 0.06);
-    --union-bg: rgba(212, 168, 67, 0.08);
-    --union-border: rgba(212, 168, 67, 0.25);
-    --rule-gradient: rgba(212, 168, 67, 0.3);
-    --job-bar: var(--gold);
-    --bullet-border: var(--gold);
-    --panel-bg: linear-gradient(180deg, rgba(212, 168, 67, 0.11) 0%, rgba(212, 168, 67, 0.04) 100%);
-    --panel-border: rgba(212, 168, 67, 0.2);
-    --panel-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
-    --action-bg: var(--gold);
-    --action-text: #14110a;
-    --surface-muted: rgba(212, 168, 67, 0.05);
+    color-scheme: dark;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle technical dot-grid atmosphere on canvas */
+  body {
+    background-image: radial-gradient(var(--rule) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 
   a.skip-link {
-    position: absolute;
+    position: fixed;
     left: -9999px;
-    top: 0;
-    z-index: 100;
-    padding: 8px 16px;
-    background: var(--gold);
-    color: var(--black);
-    font-weight: 600;
+    top: 8px;
+    z-index: 200;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 600 13px/1 var(--font-sans);
     text-decoration: none;
   }
   a.skip-link:focus {
-    left: 0;
+    left: 12px;
   }
 
-  body {
-    font-family: 'Barlow', sans-serif;
-    background: var(--bg);
-    color: var(--white);
+  /* ── SHELL (WEB-2: 100dvh locked, zero page scroll) ──────── */
+  .app-shell {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  /* ── TOP COMMAND BAR ─────────────────────────────────────── */
+  .top-bar {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    min-height: 100vh;
-    padding: 0 20px 40px;
-    line-height: 1.6;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 54px;
+    padding: 4px max(20px, env(safe-area-inset-right)) 4px max(20px, env(safe-area-inset-left));
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+    z-index: 30;
   }
 
-  .sbd-site-return {
-    width: calc(100% + 40px);
-    margin: 0 -20px 28px;
-    padding-right: 120px;
+  /* Override shared dark breadcrumb bar so it harmonizes with light/dark theme */
+  .top-bar .sbd-site-return {
+    position: static;
+    background: transparent;
+    border-bottom: none;
+    color: var(--ink-muted);
+    padding: 0;
+    min-height: 44px;
+    font: 500 12px/1 var(--font-mono);
+    letter-spacing: 0.02em;
+    gap: 4px;
   }
 
-  .sbd-site-return a {
+  .top-bar .sbd-site-return a {
+    color: var(--ink);
     min-height: 44px;
     min-width: 44px;
     justify-content: center;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-weight: 600;
   }
 
-  .page {
-    width: 100%;
-    max-width: 960px;
-    background: var(--black);
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    grid-template-rows: auto 1fr;
-    border-radius: 4px;
+  .top-bar .sbd-site-return a:hover {
+    background: var(--surface-subtle);
+    color: var(--accent);
   }
 
-  .page::before {
-    content: '';
-    position: absolute;
-    top: -80px;
-    right: -80px;
-    width: 350px;
-    height: 350px;
-    background: radial-gradient(circle, var(--glow-gold) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .page::after {
-    content: '';
-    position: absolute;
-    bottom: -60px;
-    left: -60px;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, var(--glow-blue) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
+  .top-bar .sbd-site-return__separator {
+    color: var(--rule-strong);
   }
 
-  /* LEFT COLUMN */
-  .name-block {
-    grid-column: 1;
-    grid-row: 1;
-    background: var(--sidebar-bg);
-    padding: 40px 28px 0;
-    border-right: 1px solid var(--sidebar-border);
-    position: relative;
-    z-index: 1;
-    margin-bottom: 0;
+  .top-bar .sbd-site-return__current {
+    color: var(--ink-muted);
+    padding: 0 6px;
   }
 
-  .sidebar {
-    grid-column: 1;
-    grid-row: 2;
-    background: var(--sidebar-bg);
-    padding: 0 28px 32px;
-    border-right: 1px solid var(--sidebar-border);
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .sidebar::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0;
-    width: 1px;
-    height: 100%;
-    background: linear-gradient(180deg, var(--gold) 0%, transparent 40%, transparent 60%, var(--gold) 100%);
-    opacity: 0.3;
-  }
-
-  .name-block h1 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    overflow-wrap: anywhere;
-    line-height: 1;
-    color: var(--white);
-  }
-
-  .name-block h1 span {
-    color: var(--gold);
-  }
-
-  .title-line {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 3.5px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-top: 6px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--tag-border);
-  }
-
-  .sidebar-section {
-    margin-top: 24px;
-  }
-
-  .sidebar-section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 16px;
-    letter-spacing: 3px;
-    color: var(--gold);
-    margin-bottom: 10px;
-    position: relative;
-    padding-left: 0;
-  }
-
-  .sidebar-section-title::after {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--gold);
-    margin-top: 4px;
-    opacity: 0.5;
-  }
-
-  .contact-list {
-    list-style: none;
-    font-size: 14px;
-    line-height: 2;
-    color: var(--cream);
-    font-weight: 400;
-  }
-
-  .contact-list li {
+  .top-actions {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 13px/1 var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 80ms ease;
+  }
+
+  .btn:hover {
+    background: var(--surface-subtle);
+    border-color: var(--accent);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--accent-ink);
+  }
+
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-secondary);
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface-subtle);
+    border-color: var(--rule);
+    color: var(--ink);
+  }
+
+  .theme-toggle {
+    min-width: 44px;
+    padding: 0 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── WORKSPACE GRID ──────────────────────────────────────── */
+  .workspace {
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 0;
+    overflow: hidden;
+  }
+
+  /* ── LEFT IDENTITY & NAVIGATION RAIL ─────────────────────── */
+  .dossier-rail {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 28px 22px;
+    background: var(--surface);
+    border-right: 1px solid var(--rule);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .identity-top {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tally-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    font: 600 11px/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .tally-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .identity-name {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 3.2vw, 48px);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .identity-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .identity-role {
+    font: 600 13px/1.3 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .identity-pitch {
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+  }
+
+  /* Crisp key-value dossier table */
+  .spec-table {
+    border-top: 1px solid var(--rule);
+    margin-top: 4px;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+  }
+
+  .spec-key {
+    font: 600 10.5px/1.2 var(--font-mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .spec-val {
+    color: var(--ink);
+    font-weight: 500;
     overflow-wrap: anywhere;
   }
 
-  .contact-list a {
+  .spec-val a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--white);
+    margin: -11px 0;
+    color: var(--accent);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-  }
-
-  .contact-list a:focus-visible {
-    border-bottom-color: var(--gold);
-  }
-
-  @media (hover: hover) {
-    .contact-list a:hover {
-      border-bottom-color: var(--gold);
-    }
-  }
-
-  .contact-list .label {
-    color: var(--gray);
-    font-weight: 500;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    min-width: 52px;
-  }
-
-  .skill-group {
-    margin-bottom: 14px;
-  }
-
-  .skill-group-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--gray);
-    margin-bottom: 6px;
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .skill-tag {
-    font-size: 12px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border: 1px solid var(--tag-border);
-    border-radius: 3px;
-    color: var(--cream);
-    background: var(--tag-bg);
-    letter-spacing: 0.3px;
-  }
-
-  .skill-tag.highlight {
-    border-color: var(--tag-hl-border);
-    background: var(--tag-hl-bg);
-    color: var(--white);
     font-weight: 600;
   }
 
-  .skills-disclosure {
-    margin-top: 0;
-    border-top: none;
-    padding-top: 0;
+  .spec-val a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .skills-disclosure summary {
-    display: none;
-  }
-
-  .skills-disclosure summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .skills-disclosure summary::before {
-    content: '+';
-    width: 18px;
-    height: 18px;
-    border: 1px solid var(--tag-border);
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    line-height: 1;
-  }
-
-  .skills-disclosure[open] summary::before {
-    content: '−';
-  }
-
-  .skills-disclosure-body {
-    margin-top: 14px;
-  }
-
-  .cert-list {
-    list-style: none;
-    font-size: 14px;
-    line-height: 2;
-    color: var(--cream);
-  }
-
-  .cert-list li::before {
-    content: '\25B8';
-    color: var(--gold);
-    margin-right: 8px;
-    font-size: 11px;
-  }
-
-  .education-item {
-    font-size: 14px;
-    color: var(--cream);
-    line-height: 1.5;
-    margin-bottom: 10px;
-  }
-
-  .education-item .school {
-    font-weight: 600;
-    color: var(--white);
-    font-size: 14px;
-  }
-
-  .education-item .detail {
-    color: var(--gray);
-    font-size: 13px;
-  }
-
-  /* RIGHT COLUMN */
-  .main {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    padding: 40px 36px 32px 32px;
-    position: relative;
-    z-index: 1;
+  /* Desktop Tab List in Left Rail */
+  .section-tabs {
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: 4px;
+    margin-top: 18px;
   }
 
-  .section {
-    margin-bottom: 28px;
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-secondary);
+    font: 600 13.5px/1 var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
   }
 
-  .hero-panel {
-    margin-bottom: 34px;
-    padding: 26px 26px 22px;
-    border: 1px solid var(--panel-border);
-    background: var(--panel-bg);
-    border-radius: 18px;
-    box-shadow: var(--panel-shadow);
-    position: relative;
+  .tab-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    color: var(--ink);
+  }
+
+  .tab-btn-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tab-idx {
+    font: 600 11px/1 var(--font-mono);
+    color: var(--ink-muted);
+  }
+
+  .tab-btn[aria-selected="true"] .tab-idx {
+    color: var(--accent);
+  }
+
+  .tab-count {
+    font: 500 11px/1 var(--font-mono);
+    color: var(--ink-muted);
+  }
+
+  .rail-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font: 500 11.5px/1.3 var(--font-mono);
+    color: var(--ink-muted);
+  }
+
+  .status-line {
+    font: 500 12px/1.3 var(--font-mono);
+    color: var(--accent);
+    min-height: 16px;
+  }
+
+  .status-line[data-status="error"] {
+    color: var(--error-ink);
+  }
+
+  /* ── RIGHT STAGE PANEL ───────────────────────────────────── */
+  .stage {
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
   }
 
-  .hero-panel::after {
-    content: '';
-    position: absolute;
-    inset: auto -60px -70px auto;
-    width: 220px;
-    height: 220px;
-    background: radial-gradient(circle, var(--glow-gold) 0%, transparent 72%);
-    pointer-events: none;
+  .stage-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 32px 40px 28px;
   }
 
-  .hero-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1.8px;
+  .panel {
+    max-width: 880px;
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .panel-eyebrow {
+    font: 600 11px/1 var(--font-mono);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
+    color: var(--accent);
+    margin-bottom: 6px;
   }
 
-  .hero-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 34px;
-    line-height: 0.98;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    color: var(--white);
-    max-width: 12ch;
-    margin-bottom: 14px;
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--ink);
   }
 
-  .hero-lede {
-    font-size: 16px;
-    line-height: 1.75;
-    color: var(--cream);
-    max-width: 60ch;
+  .panel-meta {
+    font: 500 11.5px/1 var(--font-mono);
+    color: var(--ink-muted);
+    white-space: nowrap;
   }
 
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 18px;
+  /* ── TAB 01: OVERVIEW & PROOF RAIL ───────────────────────── */
+  .lead-statement {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.2;
+    color: var(--ink);
+    max-width: 34ch;
+    margin-bottom: 16px;
   }
 
-  .cta-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: 0 18px;
-    border-radius: 999px;
-    background: var(--action-bg);
-    color: var(--action-text);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-    border: 1px solid transparent;
-  }
-
-  .cta-link.secondary {
-    background: transparent;
-    color: var(--white);
-    border: 1px solid var(--tag-border);
-    box-shadow: none;
-  }
-
-  button.cta-link {
-    font-family: inherit;
-    cursor: pointer;
-  }
-
-  .signal-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    margin-top: 18px;
-  }
-
-  .signal-pill {
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--tag-border);
-    background: var(--surface-muted);
-    color: var(--cream);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-  }
-
-  .signal-pill strong {
-    color: var(--white);
-    font-weight: 700;
-  }
-
-  .signal-pill.is-likely {
-    border-color: var(--tag-hl-border);
-    background: var(--tag-hl-bg);
-    color: var(--white);
+  .lead-body {
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--ink-secondary);
+    max-width: 66ch;
+    margin-bottom: 24px;
   }
 
   .proof-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 22px;
+    gap: 14px;
+    margin-bottom: 24px;
   }
 
   .proof-card {
-    padding: 16px 16px 15px;
-    border-radius: 14px;
-    border: 1px solid var(--tag-border);
-    background: rgba(0, 0, 0, 0.04);
-    backdrop-filter: blur(8px);
+    padding: 18px 18px 16px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .proof-kicker {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1.6px;
+    font: 600 10.5px/1 var(--font-mono);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
+    color: var(--accent);
   }
 
   .proof-value {
-    font-size: 19px;
+    font-family: var(--font-display);
+    font-size: 22px;
     line-height: 1.1;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 8px;
+    color: var(--ink);
   }
 
   .proof-copy {
     font-size: 13px;
-    line-height: 1.6;
-    color: var(--cream);
+    line-height: 1.55;
+    color: var(--ink-secondary);
   }
 
-  .section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 4px;
-    color: var(--gold);
-    margin-bottom: 14px;
+  .rail-controls {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 8px;
+    margin: -12px 0 20px;
   }
 
-  .section-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--rule-gradient), transparent);
+  .rail-controls[hidden] {
+    display: none;
   }
 
-  .summary-text {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--cream);
-    font-weight: 400;
-    max-width: 100%;
+  .rail-position {
+    font: 600 11.5px/1 var(--font-mono);
+    color: var(--ink-muted);
   }
 
-  .job {
-    margin-bottom: 24px;
+  .overview-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .mini-card {
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+
+  .mini-card h3 {
+    font: 600 11px/1 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .inline-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .inline-list li {
     position: relative;
-    padding-left: 16px;
+    padding-left: 12px;
   }
 
-  .job::before {
-    content: '';
+  .inline-list li::before {
+    content: '▪';
     position: absolute;
     left: 0;
-    top: 4px;
-    width: 3px;
-    height: calc(100% - 4px);
-    background: linear-gradient(180deg, var(--job-bar), transparent);
-    border-radius: 2px;
-    opacity: 0.4;
+    color: var(--accent);
+    font-size: 11px;
   }
 
-  .job-header {
+  /* ── TAB 02: EXPERIENCE TIMELINE ─────────────────────────── */
+  .timeline {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .job-card {
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .job-top {
+    display: flex;
     align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
     margin-bottom: 4px;
-    gap: 12px;
   }
 
   .job-title {
-    font-family: 'Barlow Condensed', sans-serif;
     font-size: 17px;
     font-weight: 700;
-    color: var(--white);
-    letter-spacing: 0.5px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
   }
 
   .job-date {
-    font-size: 13px;
-    color: var(--gold-dim);
-    font-weight: 500;
-    letter-spacing: 1px;
-    font-family: 'Barlow Condensed', sans-serif;
+    font: 600 11.5px/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--accent-soft);
     white-space: nowrap;
   }
 
   .job-company {
-    font-size: 14px;
-    color: var(--gold);
-    font-weight: 500;
-    margin-bottom: 8px;
-    letter-spacing: 0.5px;
+    font: 600 13px/1.4 var(--font-mono);
+    color: var(--ink-muted);
+    margin-bottom: 12px;
   }
 
   .job-bullets {
     list-style: none;
+    display: grid;
+    gap: 6px;
     font-size: 14px;
-    line-height: 1.7;
-    color: var(--cream);
-    font-weight: 400;
+    line-height: 1.58;
+    color: var(--ink-secondary);
   }
 
   .job-bullets li {
-    padding-left: 16px;
     position: relative;
-    margin-bottom: 4px;
+    padding-left: 16px;
   }
 
   .job-bullets li::before {
@@ -724,1292 +753,1131 @@
     position: absolute;
     left: 0;
     top: 9px;
-    width: 5px;
-    height: 5px;
-    border: 1px solid var(--bullet-border);
-    border-radius: 1px;
-    transform: rotate(45deg);
-    opacity: 0.5;
-  }
-
-  .credits-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 24px;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .credit-item {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    color: var(--cream);
-    font-weight: 400;
-    padding: 4px 0;
-    border-radius: 10px;
-  }
-
-  .credit-item .credit-name {
-    font-weight: 600;
-    color: var(--white);
-    font-size: 14px;
-  }
-
-  .credit-item .credit-role {
-    color: var(--gray);
-    font-size: 12px;
-  }
-
-  .credit-item.venue-highlight .credit-name {
-    color: var(--gold);
-  }
-
-  .mobile-action-bar {
-    display: none;
-  }
-
-  .union-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--union-bg);
-    border: 1px solid var(--union-border);
-    padding: 5px 14px;
-    border-radius: 3px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--gold);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-top: 16px;
-  }
-
-  .union-badge .dot {
     width: 6px;
-    height: 6px;
-    background: var(--gold);
-    border-radius: 50%;
-    opacity: 0.7;
+    height: 1.5px;
+    background: var(--accent);
   }
 
-  .corner { position: absolute; width: 18px; height: 18px; opacity: 0.15; z-index: 2; }
-  .corner-tl { top: 10px; left: 10px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
-  .corner-tr { top: 10px; right: 10px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
-  .corner-bl { bottom: 10px; left: 10px; border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
-  .corner-br { bottom: 10px; right: 10px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
-
-  /* ── Theme toggle ───────────────────────────────────── */
-  .theme-toggle {
-    position: fixed;
-    top: 6px;
-    right: 12px;
-    z-index: 100;
-    background: var(--black);
-    border: 1px solid var(--tag-border);
-    border-radius: 6px;
-    padding: 8px 12px;
-    min-height: 44px;
-    cursor: pointer;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  /* ── Focus visible ─────────────────────────────────── */
-  :focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-  }
-
-  .section {
-    scroll-margin-top: 24px;
-  }
-
-  .resume-control {
-    min-height: 44px;
-    padding: 6px 10px;
-    border: 1px solid var(--tag-border);
-    border-radius: 8px;
-    background: var(--black);
-    color: var(--white);
-    font: 600 13px/1.3 'Barlow', sans-serif;
-    cursor: pointer;
-  }
-
-  .credits-shortcut {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-  }
-
-  .resume-preferences:not([hidden]) {
+  /* ── TAB 03: SYSTEMS & RIGGING SPEC SHEET ────────────────── */
+  .spec-grid {
     display: grid;
-    gap: 6px;
-    margin-top: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
-  .rail-controls:not([hidden]) {
+  .spec-card {
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .spec-card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .resume-control:disabled,
-  .resume-control[aria-disabled="true"] {
-    opacity: 0.68;
-    cursor: default;
+  .spec-card h3 {
+    font: 700 12px/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
-  .suggestion-badge {
-    display: none;
-    margin-inline-start: 8px;
-    font-size: 11px;
-    color: var(--gold-dim);
+  .spec-card-tag {
+    font: 600 10.5px/1 var(--font-mono);
+    color: var(--accent);
   }
 
-  [data-suggested] .suggestion-badge { display: inline; }
-
-  :is(.cta-link, .mobile-action-link, .theme-toggle, .resume-control, .skills-disclosure summary, .sbd-public-nav a, .sbd-public-nav button) {
-    transition:
-      scale var(--motion-release) ease-out,
-      background-color var(--motion-hover) ease-out,
-      border-color var(--motion-hover) ease-out,
-      outline-color var(--motion-feedback) ease-out;
+  .spec-items {
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    font-size: 14px;
+    color: var(--ink-secondary);
   }
 
-  @media (hover: hover) {
-    :is(.cta-link, .mobile-action-link, .theme-toggle, .resume-control, .skills-disclosure summary):hover:not(:disabled, [aria-disabled="true"]) {
-      background-color: color-mix(in srgb, var(--gold) 13%, var(--black));
-      color: var(--white);
-      border-color: var(--gold);
-    }
+  .spec-items li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  :is(.cta-link, .mobile-action-link, .theme-toggle, .resume-control, .skills-disclosure summary, .sbd-public-nav a, .sbd-public-nav button):active:not(:disabled, [aria-disabled="true"]) {
-    scale: 0.98;
-    background-color: color-mix(in srgb, var(--gold) 25%, var(--black));
-    color: var(--white);
-    transition-duration: var(--motion-press);
+  .spec-items li.primary {
+    color: var(--ink);
+    font-weight: 600;
   }
 
-  .contact-list a:active,
-  .sbd-site-return a:active {
-    color: var(--gold-dim);
-    text-decoration: underline;
+  .spec-items li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--rule-strong);
+    flex-shrink: 0;
   }
 
-  :is([data-suggested], [aria-pressed="true"], [data-context-highlight]) {
-    border-color: var(--gold) !important;
-    background-color: var(--tag-hl-bg);
+  .spec-items li.primary::before {
+    background: var(--accent);
   }
 
-  .section-title { scroll-margin-top: 84px; }
-
-  .section-title[data-arrived] {
-    outline: 2px solid var(--gold);
-    outline-offset: 4px;
+  /* ── TAB 04: CREDITS & CREDENTIALS ───────────────────────── */
+  .credits-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 18px;
   }
 
-  [data-feedback-state="success"] {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-    animation: interaction-confirm var(--motion-feedback) ease-out;
+  .credits-roster {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
   }
 
-  @keyframes interaction-confirm {
-    from { outline-color: transparent; }
+  .credits-roster h3,
+  .cred-card h3 {
+    font: 700 11.5px/1 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
   }
 
-  [data-feedback-state="error"] {
-    outline: 2px solid var(--error-ink);
-    outline-offset: 2px;
-    animation: interaction-shake 140ms ease-out;
+  .credits-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
   }
 
-  @keyframes interaction-shake {
-    0%, 100% { translate: 0; }
-    25% { translate: -2px; }
-    75% { translate: 2px; }
+  .credits-list li {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .interaction-feedback {
-    color: var(--gold-dim);
+  .credits-list li.featured {
+    color: var(--accent);
+  }
+
+  .cred-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cred-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .cert-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .cert-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cert-list li::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .edu-item + .edu-item {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .edu-school {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .edu-detail {
     font-size: 13px;
-    line-height: 1.5;
+    color: var(--ink-muted);
+    margin-top: 2px;
   }
 
-  .interaction-feedback:not(:empty) { margin-top: 10px; }
-  .interaction-feedback[data-status="error"] { color: var(--error-ink); }
-
-  .theme-feedback:not(:empty) {
-    position: fixed;
-    top: 64px;
-    right: 16px;
-    z-index: 100;
-    max-width: min(250px, calc(100vw - 32px));
-    padding: 8px 10px;
-    border: 1px solid var(--tag-border);
-    border-radius: 8px;
-    background: var(--black);
+  /* ── MOBILE-ONLY CHROME (hidden on desktop) ──────────────── */
+  .mobile-identity,
+  .mobile-bottom-dock {
+    display: none;
   }
 
-  .mobile-action-bar .interaction-feedback {
-    grid-column: 1 / -1;
-    position: absolute;
-    bottom: calc(100% + 6px);
-    inset-inline: 0;
-  }
-
-  .mobile-action-bar .interaction-feedback:not(:empty) {
-    padding: 8px 10px;
-    border: 1px solid var(--tag-border);
-    border-radius: 8px;
-    background: var(--black);
-  }
-
-  .proof-grid:is([data-dragging="true"], [data-rebounding]) .proof-card {
-    translate: var(--rail-resistance, 0px);
-  }
-
-  /* ── Mobile ────────────────────────────────────────── */
-  @media screen and (max-width: 680px) {
-    * {
-      min-width: 0;
+  /* ── ULTRA-WIDE 32:9 COMMAND LAYOUT (WEB-3) ──────────────── */
+  @media screen and (min-width: 1920px) {
+    .workspace {
+      max-width: 2480px;
+      grid-template-columns: 380px minmax(0, 1.2fr) minmax(0, 1fr);
     }
 
-    html,
-    body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
-    body {
-      display: block;
-      padding: 0 0 calc(96px + env(safe-area-inset-bottom));
-    }
-
-    .sbd-site-return {
-      width: 100%;
-      margin: 0;
-      padding-right: 112px;
-    }
-
-    .page {
-      width: 100%;
-      max-width: 100%;
-      display: flex;
-      flex-direction: column;
-      overflow: visible;
-      border-radius: 0;
-      min-height: 100vh;
-    }
-
-    .page::before,
-    .page::after {
+    .section-tabs {
       display: none;
     }
 
-    .corner { display: none; }
-
-    .name-block {
-      padding: 24px 20px 16px;
-      border-right: none;
-      border-bottom: 1px solid var(--sidebar-border);
-      width: 100%;
-      max-width: 100%;
-    }
-
-    .name-block .title-line {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .main {
-      padding: 24px 20px 40px;
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-    }
-
-    .sidebar {
-      grid-row: auto;
-      border-right: none;
-      border-bottom: none;
-      border-top: 1px solid var(--sidebar-border);
-      padding: 24px 20px 32px;
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-    }
-
-    .sidebar::before { display: none; }
-
-    .title-line { font-size: 12px; }
-    .hero-panel {
-      padding: 22px 18px 18px;
-      margin-bottom: 28px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 100%;
-    }
-    .hero-eyebrow,
-    .hero-title,
-    .hero-lede,
-    .summary-text,
-    .section-title,
-    .job-title,
-    .job-bullets,
-    .contact-list,
-    .skill-tags,
-    .signal-list {
-      overflow-wrap: anywhere;
-      word-break: normal;
-    }
-    .hero-title {
-      font-size: 31px;
-      max-width: none;
-    }
-    .hero-lede,
-    .summary-text {
-      font-size: 16px;
-      line-height: 1.78;
-    }
-    .cta-row {
+    .stage {
+      grid-column: 2 / 4;
       display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .stage-scroll {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding: 32px 36px;
+    }
+
+    .panel[hidden] {
+      display: block !important;
+    }
+
+    .panel {
+      max-width: none;
+      margin-bottom: 24px;
+      animation: none;
+    }
+
+    #panel-overview { grid-column: 1; grid-row: 1; }
+    #panel-experience { grid-column: 1; grid-row: 2; }
+    #panel-systems { grid-column: 2; grid-row: 1; }
+    #panel-credits { grid-column: 2; grid-row: 2; }
+  }
+
+  /* ── TABLET & MEDIUM DESKTOP (681px–1024px) ──────────────── */
+  @media screen and (max-width: 1024px) and (min-width: 681px) {
+    .workspace {
+      grid-template-columns: 290px minmax(0, 1fr);
+    }
+    .dossier-rail {
+      padding: 20px 18px 16px;
+    }
+    .stage-scroll {
+      padding: 24px 24px 20px;
+    }
+    .proof-grid,
+    .spec-grid,
+    .credits-layout,
+    .overview-split {
       grid-template-columns: 1fr;
     }
-    .cta-link {
-      width: 100%;
-      max-width: 100%;
-      min-height: 50px;
+    .top-actions .hide-tablet {
+      display: none;
+    }
+  }
+
+  /* ── MOBILE VIEWPORT-LOCKED SHELL (<= 680px, WEB-2) ──────── */
+  @media screen and (max-width: 680px) {
+    .app-shell {
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+    }
+
+    .top-bar {
+      padding: 2px max(12px, env(safe-area-inset-right)) 2px max(12px, env(safe-area-inset-left));
+      min-height: 48px;
+      gap: 6px;
+    }
+
+    .top-bar .sbd-site-return {
+      font-size: 11px;
+      gap: 2px;
+      flex-wrap: nowrap;
       min-width: 0;
-      white-space: normal;
-      text-align: center;
-      overflow-wrap: anywhere;
+      overflow: hidden;
     }
-    .signal-list {
-      gap: 7px;
+
+    .top-bar .sbd-site-return a {
+      padding: 0 5px;
+      min-width: auto;
+      white-space: nowrap;
     }
-    .signal-pill {
-      font-size: 12px;
-      width: fit-content;
-      max-width: 100%;
-      white-space: normal;
-      overflow-wrap: anywhere;
+
+    .top-bar .sbd-site-return__current {
+      padding: 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+
+    .top-actions .desktop-only {
+      display: none;
+    }
+
+    .mobile-identity {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .mobile-identity-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .mobile-identity-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .mobile-identity-sub {
+      font: 600 10.5px/1.2 var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .mobile-union-pill {
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .workspace {
+      grid-template-columns: 1fr;
+      overflow: hidden;
+    }
+
+    .dossier-rail {
+      display: none;
+    }
+
+    .stage-scroll {
+      padding: 16px 16px 18px;
+    }
+
+    .panel-header {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .panel-meta {
+      display: none;
+    }
+
+    .panel-title {
+      font-size: 24px;
+    }
+
+    .lead-statement {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .lead-body {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* Horizontal swipeable #proof-rail on mobile (preserves touch capture contract) */
     .proof-grid {
       display: flex;
       gap: 12px;
       overflow-x: auto;
       padding-bottom: 4px;
+      margin-bottom: 14px;
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
+
+    .proof-grid::-webkit-scrollbar {
+      display: none;
+    }
+
     .proof-grid[data-enhanced] {
       touch-action: pan-y pinch-zoom;
       cursor: grab;
     }
-    .proof-grid::-webkit-scrollbar {
-      display: none;
-    }
+
     .proof-grid[data-dragging="true"],
     .proof-grid[data-snapping] {
       scroll-snap-type: none;
     }
+
     .proof-grid[data-dragging="true"] {
       cursor: grabbing;
       user-select: none;
     }
+
+    .proof-grid:is([data-dragging="true"], [data-rebounding]) .proof-card {
+      translate: var(--rail-resistance, 0px);
+    }
+
     .proof-card {
-      flex: 0 0 84%;
+      flex: 0 0 85%;
       scroll-snap-align: start;
-    }
-    .section {
-      margin-bottom: 32px;
-    }
-    .section-title {
-      font-size: 20px;
-      letter-spacing: 3px;
-      margin-bottom: 12px;
+      padding: 14px 16px;
     }
 
-    .job-header {
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .job {
-      padding-left: 14px;
-    }
-
-    .job-title {
-      font-size: 18px;
-      line-height: 1.1;
-    }
-
-    .job-date {
-      font-size: 12px;
-    }
-
-    .job-bullets {
-      font-size: 15px;
-      line-height: 1.75;
-    }
-
-    .credits-grid {
+    .overview-split,
+    .spec-grid,
+    .credits-layout,
+    .credits-list {
       grid-template-columns: 1fr;
-      gap: 6px;
     }
 
-    .contact-list li {
-      align-items: flex-start;
+    .job-card {
+      padding: 14px 16px;
     }
 
-    .skills-disclosure {
-      margin-top: 12px;
-      border-top: 1px solid var(--tag-border);
-      padding-top: 12px;
-    }
-
-    .skills-disclosure summary {
-      list-style: none;
-      cursor: pointer;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--gold);
+    /* Bottom navigation + action dock (WEB-2 mobile bottom rail) */
+    .mobile-bottom-dock {
       display: flex;
-      min-height: 44px;
+      flex-direction: column;
+      background: var(--surface);
+      border-top: 1px solid var(--rule-strong);
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 40;
+    }
+
+    .mobile-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .mobile-tab-btn {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 3px;
+      min-height: 46px;
+      padding: 6px 4px;
+      border: none;
+      border-top: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font: 600 11px/1 var(--font-sans);
+      cursor: pointer;
+    }
+
+    .mobile-tab-btn[aria-selected="true"] {
+      border-top-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mobile-tab-num {
+      font: 600 9.5px/1 var(--font-mono);
+      opacity: 0.75;
     }
 
     .mobile-action-bar {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      z-index: 90;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 10px;
-      width: auto;
-      border-radius: 18px;
-      border: 1px solid var(--panel-border);
-      background: color-mix(in srgb, var(--black) 88%, transparent);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-      max-width: calc(100vw - 24px);
-      transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 140ms ease-out;
+      gap: 8px;
+      padding: 8px 12px;
     }
 
-    .mobile-action-bar[data-hero-visible="true"] {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(16px);
+    .mobile-action-bar .btn {
+      min-height: 44px;
+      width: 100%;
+      font-size: 13px;
     }
 
     .sbd-public-nav {
       display: none !important;
     }
-
-    .mobile-action-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      background: var(--action-bg);
-      color: var(--action-text);
-      min-width: 0;
-      max-width: 100%;
-      text-align: center;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      line-height: 1.15;
-    }
-
-    button.mobile-action-link {
-      font-family: inherit;
-      border: none;
-      cursor: pointer;
-    }
-
-    .mobile-action-link.secondary {
-      background: transparent;
-      border: 1px solid var(--tag-border);
-      color: var(--white);
-    }
-
   }
 
-  /* ── Reduced motion ────────────────────────────────── */
+  /* Short landscape viewport compaction (844×390, 320×256) */
+  @media screen and (max-height: 430px) {
+    .top-bar { min-height: 44px; }
+    .mobile-identity { padding: 6px 14px; }
+    .mobile-identity-name { font-size: 20px; }
+    .mobile-tab-btn { min-height: 44px; padding: 4px; }
+    .mobile-action-bar { padding: 6px 12px; }
+    .dossier-rail { padding: 14px 18px; }
+    .identity-name { font-size: 32px; }
+    .stage-scroll { padding: 14px 20px; }
+  }
+
+  /* ── REDUCED MOTION ──────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-      transition: none !important;
       animation: none !important;
-      scale: none !important;
+      transition: none !important;
     }
   }
 
-  /* ── Print / PDF ───────────────────────────────────── */
+  /* ── PRINT / 1-PAGE LETTER PDF ───────────────────────────── */
   @page {
     size: letter portrait;
-    margin: 0.28in;
+    margin: 0.3in;
   }
 
   @media print {
     html, body {
-      background: #fff !important;
-      color: #111 !important;
-    }
-
-    body {
-      display: block;
-      min-height: auto;
-      padding: 0;
-      margin: 0;
+      height: auto !important;
+      width: auto !important;
+      overflow: visible !important;
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #141413 !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
     .skip-link,
-    .theme-toggle,
-    .mobile-action-bar,
-    .cta-row,
-    .interaction-feedback,
-    .theme-feedback,
-    .resume-preferences,
+    .top-bar,
+    .section-tabs,
+    .rail-footer,
     .rail-controls,
-    .credits-shortcut {
+    .mobile-identity,
+    .mobile-bottom-dock,
+    .overview-split,
+    .panel-header .panel-meta,
+    .sbd-public-nav {
       display: none !important;
     }
 
-    .page {
-      width: 7.94in;
-      max-width: none;
-      margin: 0;
-      border-radius: 0;
-      overflow: visible;
-      grid-template-columns: 2.24in 1fr;
-      grid-template-rows: auto 1fr;
+    .app-shell {
+      height: auto !important;
+      display: block !important;
+      overflow: visible !important;
     }
 
-    .page::before,
-    .page::after,
-    .corner {
+    .workspace {
+      max-width: none !important;
+      display: grid !important;
+      grid-template-columns: 2.25in minmax(0, 1fr) !important;
+      gap: 0.22in !important;
+      overflow: visible !important;
+    }
+
+    .dossier-rail {
+      display: flex !important;
+      overflow: visible !important;
+      padding: 0 0.16in 0 0 !important;
+      border-right: 1px solid #d8d3c8 !important;
+      background: transparent !important;
+      justify-content: flex-start !important;
+    }
+
+    .tally-badge {
+      padding: 3px 7px !important;
+      font-size: 8.5px !important;
+    }
+
+    .identity-name {
+      font-size: 27px !important;
+      line-height: 0.96 !important;
+    }
+
+    .identity-role {
+      font-size: 9.5px !important;
+    }
+
+    .identity-pitch {
+      font-size: 9.2px !important;
+      line-height: 1.4 !important;
+    }
+
+    .spec-row {
+      grid-template-columns: 62px minmax(0, 1fr) !important;
+      padding: 4.5px 0 !important;
+      font-size: 9px !important;
+    }
+
+    .spec-key {
+      font-size: 8px !important;
+    }
+
+    .spec-val a {
+      min-height: 0 !important;
+      margin: 0 !important;
+      color: #141413 !important;
+    }
+
+    .stage,
+    .stage-scroll {
+      overflow: visible !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+
+    .panel,
+    .panel[hidden] {
+      display: block !important;
+      max-width: none !important;
+      animation: none !important;
+      margin-bottom: 0.11in !important;
+    }
+
+    .panel-header {
+      padding-bottom: 3px !important;
+      margin-bottom: 6px !important;
+      border-bottom: 1px solid #c9c3b6 !important;
+    }
+
+    .panel-eyebrow {
       display: none !important;
     }
 
-    .name-block {
-      grid-column: 1;
-      grid-row: 1;
-      padding: 0.18in 0.14in 0;
+    .panel-title {
+      font-family: var(--font-mono) !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.1em !important;
+      text-transform: uppercase !important;
+      color: #9e4422 !important;
     }
 
-    .sidebar {
-      grid-column: 1;
-      grid-row: 2;
-      padding: 0 0.14in 0.1in;
-      gap: 0;
-    }
-
-    .main {
-      grid-column: 2;
-      grid-row: 1 / -1;
-      padding: 0.18in 0.16in 0.12in 0.14in;
-      gap: 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      column-gap: 0.14in;
-      row-gap: 0.08in;
-      align-content: start;
-    }
-
-    .name-block h1 {
-      font-size: 26px;
-    }
-
-    .title-line {
-      font-size: 9.8px;
-      letter-spacing: 2.4px;
-      padding-bottom: 0.09in;
-      margin-top: 4px;
-    }
-
-    .sidebar-section {
-      margin-top: 0.12in;
-    }
-
-    .sidebar-section-title {
-      font-size: 12px;
-      margin-bottom: 4px;
-      letter-spacing: 2px;
-    }
-
-    .contact-list,
-    .cert-list,
-    .education-item,
-    .job-company,
-    .summary-text,
-    .job-bullets,
-    .credits-grid,
-    .proof-copy {
-      font-size: 9.7px;
-      line-height: 1.32;
-    }
-
-    .contact-list li {
-      gap: 6px;
-      line-height: 1.42;
-    }
-
-    .contact-list a {
-      min-height: 0;
-    }
-
-    .contact-list .label {
-      min-width: 42px;
-      font-size: 9px;
-    }
-
-    .skill-group {
-      margin-bottom: 0.05in;
-    }
-
-    .skill-group-label {
-      font-size: 9px;
-      margin-bottom: 3px;
-    }
-
-    .skill-tags {
-      gap: 3px;
-    }
-
-    .skill-tag {
-      font-size: 8.6px;
-      padding: 2px 6px;
-    }
-
-    .skills-disclosure {
-      margin-top: 0.05in;
-    }
-
-    .skills-disclosure summary {
+    #panel-overview .panel-header,
+    #panel-overview .lead-statement {
       display: none !important;
     }
 
-    .skills-disclosure::details-content {
-      content-visibility: visible;
-      block-size: auto;
-    }
-
-    .skills-disclosure-body {
-      margin-top: 0;
-    }
-
-    .education-item {
-      margin-bottom: 4px;
-    }
-
-    .education-item .school {
-      font-size: 10px;
-    }
-
-    .education-item .detail {
-      font-size: 9px;
-    }
-
-    .union-badge {
-      margin-top: 0.08in;
-      padding: 3px 10px;
-      font-size: 8.8px;
-      letter-spacing: 1.5px;
-    }
-
-    .hero-panel {
-      grid-column: 1 / -1;
-      margin-bottom: 0;
-      padding: 0.12in 0.13in 0.1in;
-      border-radius: 10px;
-      box-shadow: none;
-    }
-
-    .hero-eyebrow {
-      font-size: 9px;
-      letter-spacing: 1.4px;
-      margin-bottom: 6px;
-    }
-
-    .hero-title {
-      font-size: 21px;
-      line-height: 0.96;
-      margin-bottom: 6px;
-      max-width: none;
-    }
-
-    .hero-lede {
-      font-size: 10px;
-      line-height: 1.34;
-      max-width: none;
-    }
-
-    .signal-list {
-      margin-top: 8px;
-      gap: 4px;
-    }
-
-    .signal-pill {
-      font-size: 8.3px;
-      padding: 3px 7px;
+    .lead-body {
+      font-size: 9.3px !important;
+      line-height: 1.38 !important;
+      margin-bottom: 0.08in !important;
+      max-width: none !important;
     }
 
     .proof-grid {
-      margin-top: 0.08in;
-      gap: 6px;
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+      margin-bottom: 0 !important;
+      overflow: visible !important;
     }
 
     .proof-card {
-      padding: 8px 8px 7px;
-      border-radius: 8px;
-      box-shadow: none;
+      padding: 6px 8px !important;
+      box-shadow: none !important;
+      border-radius: 4px !important;
+      gap: 3px !important;
     }
 
-    .proof-kicker {
-      font-size: 8.6px;
-      letter-spacing: 1.2px;
-      margin-bottom: 4px;
+    .proof-kicker { font-size: 7.5px !important; }
+    .proof-value { font-size: 11.5px !important; }
+    .proof-copy { font-size: 8.2px !important; line-height: 1.3 !important; }
+
+    .timeline { gap: 6px !important; }
+
+    .job-card {
+      padding: 7px 9px !important;
+      box-shadow: none !important;
+      border-radius: 4px !important;
+      break-inside: avoid;
     }
 
-    .proof-value {
-      font-size: 12px;
-      margin-bottom: 4px;
+    .job-title { font-size: 11px !important; }
+    .job-date { font-size: 8.5px !important; padding: 2px 5px !important; }
+    .job-company { font-size: 9px !important; margin-bottom: 4px !important; }
+    .job-bullets { font-size: 8.9px !important; line-height: 1.32 !important; gap: 2px !important; }
+    .job-bullets li { padding-left: 10px !important; }
+    .job-bullets li::before { top: 5.5px !important; width: 4px !important; }
+
+    .spec-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 6px !important;
     }
 
-    .section {
-      margin-bottom: 0;
+    .spec-card {
+      padding: 6px 8px !important;
+      box-shadow: none !important;
+      border-radius: 4px !important;
     }
 
-    .section-title {
-      font-size: 16px;
-      letter-spacing: 2.6px;
-      margin-bottom: 0.04in;
-      gap: 8px;
+    .spec-card-head {
+      padding-bottom: 3px !important;
+      margin-bottom: 4px !important;
     }
 
-    #experience {
-      grid-column: 1 / -1;
-      grid-row: 3;
+    .spec-card h3 { font-size: 8px !important; }
+    .spec-card-tag { display: none !important; }
+    .spec-items { font-size: 8.3px !important; line-height: 1.25 !important; gap: 2px !important; }
+    .spec-items li::before { width: 3px !important; height: 3px !important; }
+
+    .credits-layout {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+      gap: 8px !important;
     }
 
-    #profile {
-      grid-column: 1;
-      grid-row: 2;
+    .credits-roster,
+    .cred-card {
+      padding: 6px 8px !important;
+      box-shadow: none !important;
+      border-radius: 4px !important;
     }
 
-    #credits {
-      grid-column: 2;
-      grid-row: 2;
+    .credits-roster h3,
+    .cred-card h3 {
+      font-size: 8px !important;
+      padding-bottom: 3px !important;
+      margin-bottom: 5px !important;
     }
 
-    .job {
-      margin-bottom: 0.08in;
-      padding-left: 10px;
+    .credits-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 2px 10px !important;
     }
 
-    .job::before {
-      top: 3px;
-      width: 2px;
-      height: calc(100% - 3px);
+    .credits-list li {
+      font-size: 8.6px !important;
+      padding: 2px 0 !important;
     }
 
-    .job-header {
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-
-    .job-title {
-      font-size: 11.2px;
-      letter-spacing: 0.2px;
-    }
-
-    .job-date {
-      font-size: 9px;
-      letter-spacing: 0.8px;
-    }
-
-    .job-company {
-      margin-bottom: 3px;
-      letter-spacing: 0.2px;
-    }
-
-    .job-bullets li {
-      margin-bottom: 1px;
-      padding-left: 10px;
-    }
-
-    .job-bullets li::before {
-      top: 5px;
-      width: 3px;
-      height: 3px;
-    }
-
-    .credits-grid {
-      gap: 3px 10px;
-      line-height: 1.28;
-    }
-
-    .credit-item {
-      padding: 0;
-    }
-
-    .credit-item .credit-name {
-      font-size: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    .cred-stack { gap: 6px !important; }
+    .cert-list { font-size: 8.5px !important; gap: 2px !important; }
+    .edu-item + .edu-item { margin-top: 4px !important; padding-top: 4px !important; }
+    .edu-school { font-size: 8.8px !important; }
+    .edu-detail { font-size: 8px !important; }
   }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<nav class="sbd-site-return" aria-label="Breadcrumb">
-  <a href="/">System by Dave</a>
-  <span class="sbd-site-return__separator" aria-hidden="true">/</span>
-  <a href="/profile/">Dave</a>
-  <span class="sbd-site-return__separator" aria-hidden="true">/</span>
-  <span class="sbd-site-return__current" aria-current="page">AV Resume</span>
-</nav>
-<div class="page" role="document">
-  <div class="corner corner-tl" aria-hidden="true"></div>
-  <div class="corner corner-tr" aria-hidden="true"></div>
-  <div class="corner corner-bl" aria-hidden="true"></div>
-  <div class="corner corner-br" aria-hidden="true"></div>
 
-  <header class="name-block">
-    <h1>DAVID <br><span>ROBERTSON</span></h1>
-    <div class="title-line" role="doc-subtitle">Video &amp; Lighting Technician</div>
+<div class="app-shell">
+  <!-- TOP COMMAND BAR -->
+  <header class="top-bar">
+    <nav class="sbd-site-return" aria-label="Breadcrumb">
+      <a href="/">System by Dave</a>
+      <span class="sbd-site-return__separator" aria-hidden="true">/</span>
+      <a href="/profile/">Dave</a>
+      <span class="sbd-site-return__separator" aria-hidden="true">/</span>
+      <span class="sbd-site-return__current" aria-current="page">AV Resume</span>
+    </nav>
+
+    <div class="top-actions">
+      <a class="btn btn-ghost desktop-only hide-tablet" href="../">Systems Resume ↗</a>
+      <button class="btn desktop-only" type="button" data-generate-pdf title="Opens your browser print dialog to save a PDF">Download PDF</button>
+      <a class="btn btn-primary desktop-only" href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email>Email David</a>
+      <button class="btn theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-toggle-icon" aria-hidden="true">☽</span>
+        <span class="theme-toggle-label">Dark</span>
+      </button>
+    </div>
   </header>
 
-  <!-- RIGHT MAIN -->
-  <main class="main" id="main-content" tabindex="-1">
-    <section class="hero-panel" aria-labelledby="selection-title">
-      <p class="hero-eyebrow">Philadelphia, PA · IATSE Local 8 · Arena / Theatrical / Corporate / Broadcast</p>
-      <h2 class="hero-title" id="selection-title">Selected for signal-heavy live shows that need calm crew leadership.</h2>
-      <p class="hero-lede">
-        Union stage technician and crew lead with 9+ years of experience operating IMAG, LED walls, projection, switching, and signal systems under show conditions. Trusted by touring leads, house teams, and national event crews to keep video and lighting infrastructure moving cleanly.
-      </p>
-      <div class="cta-row" aria-label="Primary actions">
-        <a class="cta-link" href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email title="Opens an email draft" aria-description="Opens an email draft">Email David</a>
-        <button class="cta-link secondary" type="button" data-generate-pdf title="Opens your browser print dialog to save a PDF">Download Resume PDF<span class="suggestion-badge" aria-hidden="true">Suggested</span></button>
-        <a class="cta-link secondary" href="#experience" data-target-section="experience">View Experience</a>
-        <a class="cta-link secondary" href="../">Systems Resume · infrastructure &amp; software</a>
-      </div>
-      <p class="interaction-feedback" data-feedback role="status"></p>
-      <ul class="signal-list" aria-label="At a glance">
-        <li class="signal-pill is-likely"><strong>IATSE Local 8</strong></li>
-        <li class="signal-pill is-likely"><strong>Philadelphia Based</strong></li>
-        <li class="signal-pill is-likely"><strong>IMAG + LED Walls</strong></li>
-        <li class="signal-pill"><strong>Touring Integration</strong></li>
-        <li class="signal-pill"><strong>Broadcast + Corporate</strong></li>
-      </ul>
-      <div class="proof-grid" id="proof-rail" aria-label="Résumé highlights" data-drag-rail>
-        <article class="proof-card">
-          <p class="proof-kicker">Experience</p>
-          <p class="proof-value">9+ Years</p>
-          <p class="proof-copy">Arena, theatrical, corporate, and broadcast production across union and freelance calls.</p>
-        </article>
-        <article class="proof-card">
-          <p class="proof-kicker">Best Used For</p>
-          <p class="proof-value">Touring + House Systems</p>
-          <p class="proof-copy">Bridges visiting leads and venue infrastructure without losing pace during load-in, show call, or load-out.</p>
-        </article>
-        <article class="proof-card">
-          <p class="proof-kicker">Proof</p>
-          <p class="proof-value">Major Venue + National Event Credits</p>
-          <p class="proof-copy">The Mann Center, Wells Fargo Center, NASA / Kennedy Space Center, and nationally televised political events.</p>
-        </article>
-      </div>
-      <div class="rail-controls" hidden>
-        <button class="resume-control" type="button" data-rail-step="-1" aria-controls="proof-rail">Previous</button>
-        <span data-rail-position role="status">1 of 3</span>
-        <button class="resume-control" type="button" data-rail-step="1" aria-controls="proof-rail">Next</button>
-      </div>
-    </section>
-
-    <section class="section" id="profile">
-      <h2 class="section-title">Profile</h2>
-      <p class="summary-text">
-        Deep hands-on background in IMAG systems, LED wall deployment, production switching, projection, and video signal routing alongside full lighting operations. Proven track record of coordinating local crews and integrating touring production teams at major Philadelphia venues including The Mann Center. Freelance portfolio spans NASA/Kennedy Space Center, AT&amp;T national events, and nationally televised political productions. Known across IATSE Local 8 calls for reliable execution, calm troubleshooting, and cross-department flexibility.
-      </p>
-    </section>
-
-    <section class="section" id="experience">
-      <h2 class="section-title" tabindex="-1">Experience</h2>
-
-      <article class="job">
-        <div class="job-header">
-          <span class="job-title">Stage Electrician / Video &amp; Lighting Technician</span>
-          <span class="job-date">2018 — PRESENT</span>
-        </div>
-        <div class="job-company">IATSE Local 8</div>
-        <ul class="job-bullets">
-          <li>Operate IMAG, LED wall, and projection systems alongside lighting rigs for concerts, theater, and broadcast</li>
-          <li>Serve as liaison between touring video/lighting leads and house infrastructure at major venues</li>
-          <li>Lead and coordinate local stagehand crews across video, lighting, audio, and carpentry departments</li>
-          <li>Manage signal distribution and routing for SDI, fiber, and multi-universe lighting networks</li>
-          <li>Support load-in/load-out operations and troubleshoot signal flow under show conditions</li>
-          <li>Cross-department flexibility: assist audio, carpentry, barricade, and general venue ops as needed</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-header">
-          <span class="job-title">Owner / Video, Lighting &amp; Teleprompter Technician</span>
-          <span class="job-date">2022 — PRESENT</span>
-        </div>
-        <div class="job-company">Digital Footprints LLC</div>
-        <ul class="job-bullets">
-          <li>Provide video playback, LED integration, lighting, and teleprompter services for corporate, aerospace, and political clients</li>
-          <li>Build show files and integrated video/lighting workflows for hybrid and broadcast events</li>
-          <li>Operate production switchers and coordinate video feeds for multi-camera productions</li>
-          <li>Maintain and track professional video and teleprompter equipment inventory</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-header">
-          <span class="job-title">Head Electrician</span>
-          <span class="job-date">2025 — 2026</span>
-        </div>
-        <div class="job-company">Lansdowne Theater</div>
-        <ul class="job-bullets">
-          <li>Led all venue production operations including video, lighting, and electrical for concerts and touring acts</li>
-          <li>Managed equipment inventory, fixture maintenance, and venue technical documentation</li>
-        </ul>
-      </article>
-      <a class="credits-shortcut resume-control" href="#credits" data-target-section="credits">See notable credits</a>
-    </section>
-
-    <section class="section" id="credits">
-      <h2 class="section-title" tabindex="-1">Notable Credits</h2>
-      <div class="credits-grid">
-        <div class="credit-item venue-highlight">
-          <span class="credit-name">The Mann Center</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">NASA / Kennedy Space Center</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">AT&amp;T National Roadshow</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">National Political Events</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Metallica</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Lauryn Hill / Nas / Wu-Tang</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Lincoln Financial Field</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Wells Fargo Center</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Usher</span>
-        </div>
-        <div class="credit-item">
-          <span class="credit-name">Kimmel Center</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- LEFT SIDEBAR -->
-  <aside class="sidebar" aria-label="Contact and skills">
-    <div class="sidebar-section" id="contact">
-      <h2 class="sidebar-section-title">Contact</h2>
-      <ul class="contact-list">
-        <li><span class="label">Email</span> <a href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email title="Opens an email draft" aria-description="Opens an email draft">avbydave@gmail.com</a></li>
-        <li><span class="label">Union</span> IATSE Local 8</li>
-        <li><span class="label">Base</span> Philadelphia, PA</li>
-      </ul>
+  <!-- MOBILE IDENTITY HEADER (visible <= 680px above the fold) -->
+  <div class="mobile-identity" aria-hidden="true">
+    <div>
+      <div class="mobile-identity-name">David <em>Robertson</em></div>
+      <div class="mobile-identity-sub">Video &amp; Lighting Technician</div>
     </div>
+    <span class="mobile-union-pill">IATSE L8</span>
+  </div>
 
-    <div class="sidebar-section">
-      <h2 class="sidebar-section-title">Core Skills</h2>
+  <!-- WORKSPACE -->
+  <div class="workspace" role="document">
+    <!-- LEFT DOSSIER & NAVIGATION RAIL -->
+    <aside class="dossier-rail" aria-label="Candidate dossier and navigation">
+      <div class="identity-top">
+        <div class="tally-badge"><span class="tally-dot" aria-hidden="true"></span>IATSE Local 8 · Philadelphia</div>
+        <div>
+          <h1 class="identity-name">David<br><em>Robertson</em></h1>
+          <div class="identity-role" role="doc-subtitle">Video &amp; Lighting Technician</div>
+        </div>
+        <p class="identity-pitch">
+          Union stage technician and crew lead built for signal-heavy live shows — IMAG, LED walls, switching, and calm touring integration.
+        </p>
 
-      <div class="skill-group">
-        <div class="skill-group-label">Video / Switching</div>
-        <div class="skill-tags">
-          <span class="skill-tag highlight">ATEM Production Switchers</span>
-          <span class="skill-tag highlight">IMAG Systems</span>
-          <span class="skill-tag highlight">LED Walls</span>
-          <span class="skill-tag highlight">Pro Video Player (PVP)</span>
-          <span class="skill-tag">Projection / Mapping</span>
+        <dl class="spec-table">
+          <div class="spec-row">
+            <dt class="spec-key">Tenure</dt>
+            <dd class="spec-val">9+ Years · Live / Broadcast</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="spec-key">Focus</dt>
+            <dd class="spec-val">IMAG · LED · Switching · LX</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="spec-key">Base</dt>
+            <dd class="spec-val">Philadelphia, PA</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="spec-key">Email</dt>
+            <dd class="spec-val"><a href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email>avbydave@gmail.com</a></dd>
+          </div>
+        </dl>
+
+        <div class="section-tabs" role="tablist" aria-label="Resume sections" aria-orientation="vertical">
+          <button class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">
+            <span class="tab-btn-left"><span class="tab-idx">01</span>Overview</span>
+            <span class="tab-count">3 highlights</span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" tabindex="-1" data-tab="experience">
+            <span class="tab-btn-left"><span class="tab-idx">02</span>Experience</span>
+            <span class="tab-count">3 roles</span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-systems" aria-controls="panel-systems" aria-selected="false" tabindex="-1" data-tab="systems">
+            <span class="tab-btn-left"><span class="tab-idx">03</span>Systems &amp; Rigging</span>
+            <span class="tab-count">5 domains</span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-credits" aria-controls="panel-credits" aria-selected="false" tabindex="-1" data-tab="credits">
+            <span class="tab-btn-left"><span class="tab-idx">04</span>Credits &amp; Certs</span>
+            <span class="tab-count">10 venues</span>
+          </button>
         </div>
       </div>
 
-      <div class="skill-group">
-        <div class="skill-group-label">Signal / Networking</div>
-        <div class="skill-tags">
-          <span class="skill-tag highlight">SDI / ST Fiber / SMPTE</span>
-          <span class="skill-tag">sACN</span>
-          <span class="skill-tag">Art-Net</span>
-          <span class="skill-tag">DMX512-A</span>
-          <span class="skill-tag">Managed Switches</span>
-        </div>
+      <div class="rail-footer">
+        <span class="status-line" data-feedback role="status"></span>
+        <span>REV 2026.12</span>
       </div>
+    </aside>
 
-      <div class="skill-group">
-        <div class="skill-group-label">Leadership</div>
-        <div class="skill-tags">
-          <span class="skill-tag highlight">Crew Coordination</span>
-          <span class="skill-tag highlight">Touring Integration</span>
-          <span class="skill-tag">Equipment Inventory</span>
-          <span class="skill-tag">Teleprompter Op</span>
-        </div>
-      </div>
+    <!-- RIGHT ACTIVE STAGE -->
+    <main class="stage" id="main-content" tabindex="-1">
+      <div class="stage-scroll" data-web2-scroll tabindex="0" aria-label="Resume content">
 
-      <details class="skills-disclosure" data-mobile-collapsed open>
-        <summary>More systems, consoles, and rigging</summary>
-        <div class="skills-disclosure-body">
-          <div class="skill-group">
-            <div class="skill-group-label">Lighting Consoles</div>
-            <div class="skill-tags">
-              <span class="skill-tag">ETC Eos / Apex / Ti / Ion</span>
-              <span class="skill-tag">MA2 / MA3</span>
-              <span class="skill-tag">Hog 4</span>
+        <!-- 01: OVERVIEW -->
+        <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+          <div class="panel-header">
+            <div>
+              <p class="panel-eyebrow">01 / Profile &amp; Highlights</p>
+              <h2 class="panel-title">Overview</h2>
             </div>
+            <span class="panel-meta">ARENA · THEATRICAL · CORPORATE · BROADCAST</span>
           </div>
 
-          <div class="skill-group">
-            <div class="skill-group-label">Electrical / Rigging</div>
-            <div class="skill-tags">
-              <span class="skill-tag">Three-Phase Distro</span>
-              <span class="skill-tag">Camlock</span>
-              <span class="skill-tag">Truss &amp; Motors</span>
-              <span class="skill-tag">Fall Protection</span>
+          <p class="lead-statement">Selected for signal-heavy live shows that need calm crew leadership.</p>
+          <p class="lead-body">
+            Deep hands-on background in IMAG systems, LED wall deployment, production switching, projection, and video signal routing alongside full lighting operations. Proven track record coordinating local crews and integrating touring production teams at major Philadelphia venues including The Mann Center, with freelance work spanning NASA/Kennedy Space Center, AT&amp;T national events, and nationally televised political productions.
+          </p>
+
+          <div class="proof-grid" id="proof-rail" aria-label="Résumé highlights" data-drag-rail>
+            <article class="proof-card">
+              <p class="proof-kicker">Experience</p>
+              <p class="proof-value">9+ Years</p>
+              <p class="proof-copy">Arena, theatrical, corporate, and broadcast production across union and freelance calls.</p>
+            </article>
+            <article class="proof-card">
+              <p class="proof-kicker">Best Used For</p>
+              <p class="proof-value">Touring + House Systems</p>
+              <p class="proof-copy">Bridges visiting leads and venue infrastructure without losing pace during load-in, show call, or load-out.</p>
+            </article>
+            <article class="proof-card">
+              <p class="proof-kicker">Proof</p>
+              <p class="proof-value">Major Venue + National Credits</p>
+              <p class="proof-copy">The Mann Center, Wells Fargo Center, NASA / Kennedy Space Center, and nationally televised political events.</p>
+            </article>
+          </div>
+
+          <div class="rail-controls" hidden>
+            <button class="btn" type="button" data-rail-step="-1" aria-controls="proof-rail">Prev</button>
+            <span class="rail-position" data-rail-position role="status">1 of 3</span>
+            <button class="btn" type="button" data-rail-step="1" aria-controls="proof-rail">Next</button>
+          </div>
+
+          <div class="overview-split">
+            <div class="mini-card">
+              <h3>Primary Video &amp; Signal</h3>
+              <ul class="inline-list">
+                <li>ATEM Switchers</li>
+                <li>IMAG Systems</li>
+                <li>LED Walls</li>
+                <li>Pro Video Player (PVP)</li>
+                <li>SDI / ST Fiber / SMPTE</li>
+                <li>sACN / Art-Net / DMX512-A</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Leadership &amp; Safety</h3>
+              <ul class="inline-list">
+                <li>Crew Coordination</li>
+                <li>Touring Integration</li>
+                <li>OSHA 10 &amp; MEWP</li>
+                <li>Rigging &amp; Fall Protection (L8)</li>
+                <li>ETC Eos / MA2 / MA3</li>
+                <li>Teleprompter Op</li>
+              </ul>
             </div>
           </div>
-        </div>
-      </details>
-    </div>
+        </section>
 
-    <div class="sidebar-section">
-      <h2 class="sidebar-section-title">Education</h2>
-      <div class="education-item">
-        <div class="school">Loyola University Maryland</div>
-        <div class="detail">Computer Science Coursework</div>
+        <!-- 02: EXPERIENCE -->
+        <section class="panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+          <div class="panel-header">
+            <div>
+              <p class="panel-eyebrow">02 / Production History</p>
+              <h2 class="panel-title">Experience</h2>
+            </div>
+            <span class="panel-meta">UNION &amp; FREELANCE</span>
+          </div>
+
+          <div class="timeline">
+            <article class="job-card">
+              <div class="job-top">
+                <h3 class="job-title">Stage Electrician / Video &amp; Lighting Technician</h3>
+                <span class="job-date">2018 — PRESENT</span>
+              </div>
+              <div class="job-company">IATSE Local 8</div>
+              <ul class="job-bullets">
+                <li>Operate IMAG, LED wall, and projection systems alongside lighting rigs for concerts, theater, and broadcast</li>
+                <li>Serve as liaison between touring video/lighting leads and house infrastructure at major venues</li>
+                <li>Lead and coordinate local stagehand crews across video, lighting, audio, and carpentry departments</li>
+                <li>Manage signal distribution and routing for SDI, fiber, and multi-universe lighting networks</li>
+                <li>Support load-in/load-out operations and troubleshoot signal flow under show conditions</li>
+                <li>Cross-department flexibility: assist audio, carpentry, barricade, and general venue ops as needed</li>
+              </ul>
+            </article>
+
+            <article class="job-card">
+              <div class="job-top">
+                <h3 class="job-title">Owner / Video, Lighting &amp; Teleprompter Technician</h3>
+                <span class="job-date">2022 — PRESENT</span>
+              </div>
+              <div class="job-company">Digital Footprints LLC</div>
+              <ul class="job-bullets">
+                <li>Provide video playback, LED integration, lighting, and teleprompter services for corporate, aerospace, and political clients</li>
+                <li>Build show files and integrated video/lighting workflows for hybrid and broadcast events</li>
+                <li>Operate production switchers and coordinate video feeds for multi-camera productions</li>
+                <li>Maintain and track professional video and teleprompter equipment inventory</li>
+              </ul>
+            </article>
+
+            <article class="job-card">
+              <div class="job-top">
+                <h3 class="job-title">Head Electrician</h3>
+                <span class="job-date">2025 — 2026</span>
+              </div>
+              <div class="job-company">Lansdowne Theater</div>
+              <ul class="job-bullets">
+                <li>Led all venue production operations including video, lighting, and electrical for concerts and touring acts</li>
+                <li>Managed equipment inventory, fixture maintenance, and venue technical documentation</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- 03: SYSTEMS & RIGGING -->
+        <section class="panel" id="panel-systems" role="tabpanel" aria-labelledby="tab-systems" hidden>
+          <div class="panel-header">
+            <div>
+              <p class="panel-eyebrow">03 / Technical Spec Sheet</p>
+              <h2 class="panel-title">Systems &amp; Rigging</h2>
+            </div>
+            <span class="panel-meta">VIDEO · SIGNAL · LX · POWER</span>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-card">
+              <div class="spec-card-head">
+                <h3>Video / Switching</h3>
+                <span class="spec-card-tag">PRIMARY</span>
+              </div>
+              <ul class="spec-items">
+                <li class="primary">ATEM Production Switchers</li>
+                <li class="primary">IMAG Systems</li>
+                <li class="primary">LED Walls</li>
+                <li class="primary">Pro Video Player (PVP)</li>
+                <li>Projection / Mapping</li>
+              </ul>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-card-head">
+                <h3>Signal / Networking</h3>
+                <span class="spec-card-tag">INFRA</span>
+              </div>
+              <ul class="spec-items">
+                <li class="primary">SDI / ST Fiber / SMPTE</li>
+                <li>sACN</li>
+                <li>Art-Net</li>
+                <li>DMX512-A</li>
+                <li>Managed Switches</li>
+              </ul>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-card-head">
+                <h3>Lighting Consoles</h3>
+                <span class="spec-card-tag">CONTROL</span>
+              </div>
+              <ul class="spec-items">
+                <li>ETC Eos / Apex / Ti / Ion</li>
+                <li>MA2 / MA3</li>
+                <li>Hog 4</li>
+              </ul>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-card-head">
+                <h3>Electrical / Rigging</h3>
+                <span class="spec-card-tag">POWER</span>
+              </div>
+              <ul class="spec-items">
+                <li>Three-Phase Distro</li>
+                <li>Camlock</li>
+                <li>Truss &amp; Motors</li>
+                <li>Fall Protection</li>
+              </ul>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-card-head">
+                <h3>Leadership &amp; Ops</h3>
+                <span class="spec-card-tag">CREW</span>
+              </div>
+              <ul class="spec-items">
+                <li class="primary">Crew Coordination</li>
+                <li class="primary">Touring Integration</li>
+                <li>Equipment Inventory</li>
+                <li>Teleprompter Op</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04: CREDITS & CREDENTIALS -->
+        <section class="panel" id="panel-credits" role="tabpanel" aria-labelledby="tab-credits" hidden>
+          <div class="panel-header">
+            <div>
+              <p class="panel-eyebrow">04 / Venues &amp; Qualifications</p>
+              <h2 class="panel-title">Credits &amp; Credentials</h2>
+            </div>
+            <span class="panel-meta">VERIFIED CALLS</span>
+          </div>
+
+          <div class="credits-layout">
+            <div class="credits-roster">
+              <h3>Notable Credits</h3>
+              <ul class="credits-list">
+                <li class="featured">The Mann Center</li>
+                <li>NASA / Kennedy Space Center</li>
+                <li>AT&amp;T National Roadshow</li>
+                <li>National Political Events</li>
+                <li>Metallica</li>
+                <li>Lauryn Hill / Nas / Wu-Tang</li>
+                <li>Lincoln Financial Field</li>
+                <li>Wells Fargo Center</li>
+                <li>Usher</li>
+                <li>Kimmel Center</li>
+              </ul>
+            </div>
+
+            <div class="cred-stack">
+              <div class="cred-card">
+                <h3>Certifications</h3>
+                <ul class="cert-list">
+                  <li>OSHA 10</li>
+                  <li>MEWP Operator</li>
+                  <li>Avolites Titan Training</li>
+                  <li>Rigging &amp; Fall Protection (L8)</li>
+                </ul>
+              </div>
+
+              <div class="cred-card">
+                <h3>Education</h3>
+                <div class="edu-item">
+                  <div class="edu-school">Loyola University Maryland</div>
+                  <div class="edu-detail">Computer Science Coursework</div>
+                </div>
+                <div class="edu-item">
+                  <div class="edu-school">Bishop Eustace Preparatory</div>
+                  <div class="edu-detail">Class of 2012</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
-      <div class="education-item">
-        <div class="school">Bishop Eustace Preparatory</div>
-        <div class="detail">Class of 2012</div>
-      </div>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION & ACTION DOCK (<= 680px) -->
+  <div class="mobile-bottom-dock">
+    <div class="mobile-tabs" role="tablist" aria-label="Resume sections">
+      <button class="mobile-tab-btn" role="tab" aria-controls="panel-overview" aria-selected="true" data-tab="overview">
+        <span class="mobile-tab-num">01</span><span>Overview</span>
+      </button>
+      <button class="mobile-tab-btn" role="tab" aria-controls="panel-experience" aria-selected="false" tabindex="-1" data-tab="experience">
+        <span class="mobile-tab-num">02</span><span>Work</span>
+      </button>
+      <button class="mobile-tab-btn" role="tab" aria-controls="panel-systems" aria-selected="false" tabindex="-1" data-tab="systems">
+        <span class="mobile-tab-num">03</span><span>Systems</span>
+      </button>
+      <button class="mobile-tab-btn" role="tab" aria-controls="panel-credits" aria-selected="false" tabindex="-1" data-tab="credits">
+        <span class="mobile-tab-num">04</span><span>Credits</span>
+      </button>
     </div>
 
-    <div class="sidebar-section">
-      <h2 class="sidebar-section-title">Certifications</h2>
-      <ul class="cert-list">
-        <li>OSHA 10</li>
-        <li>MEWP Operator</li>
-        <li>Avolites Titan Training</li>
-        <li>Rigging &amp; Fall Protection (L8)</li>
-      </ul>
+    <div class="mobile-action-bar" aria-label="Quick actions">
+      <a class="btn btn-primary" href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email>Email David</a>
+      <button class="btn" type="button" data-generate-pdf title="Opens your browser print dialog to save a PDF">Download PDF</button>
     </div>
+  </div>
+</div>
 
-    <div class="union-badge" aria-label="IATSE Local 8 member"><span class="dot" aria-hidden="true"></span> IATSE LOCAL 8</div>
-    <div class="resume-preferences" hidden>
-      <button class="resume-control" type="button" data-remember aria-pressed="false">Remember résumé suggestions</button>
-      <button class="resume-control" type="button" data-clear-suggestions>Clear suggestion history</button>
-      <p class="interaction-feedback" data-preference-feedback role="status"></p>
-    </div>
-  </aside>
-</div>
-<div class="mobile-action-bar" aria-label="Quick actions">
-  <p class="interaction-feedback" data-mobile-feedback role="status"></p>
-  <a class="mobile-action-link" href="mailto:avbydave@gmail.com?subject=Production%20inquiry%20for%20David%20Robertson&amp;body=Hi%20David%2C%0D%0A%0D%0AI%27d%20like%20to%20talk%20about%20an%20upcoming%20show.%0D%0A%0D%0AProject%3A%0D%0ADates%3A%0D%0ALocation%3A%0D%0A%0D%0AThanks%2C" data-email title="Opens an email draft" aria-description="Opens an email draft">Email David</a>
-  <button class="mobile-action-link secondary" type="button" data-generate-pdf title="Opens your browser print dialog to save a PDF">Download PDF</button>
-</div>
-<button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-  <span class="theme-toggle-icon" aria-hidden="true"></span>
-  <span class="theme-toggle-label"></span>
-</button>
-<p class="interaction-feedback theme-feedback" data-theme-feedback role="status"></p>
-<span id="pdf-suggestion" hidden>Suggested based on your previous PDF requests.</span>
 <script>
   (() => {
-    const key = 'avResumeState:v2';
-    const legacyKey = 'avResumeState';
-    const retention = 30 * 24 * 60 * 60 * 1000;
     const root = document.documentElement;
     const mobile = matchMedia('(max-width: 680px)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const pdfButtons = document.querySelectorAll('[data-generate-pdf]');
-    const remember = document.querySelector('[data-remember]');
-    const clearSuggestions = document.querySelector('[data-clear-suggestions]');
-    const preferenceFeedback = document.querySelector('[data-preference-feedback]');
     const themeToggle = document.querySelector('.theme-toggle');
-    const themeFeedback = document.querySelector('[data-theme-feedback]');
-    const pageFeedback = document.querySelector('[data-feedback]');
-    const mobileFeedback = document.querySelector('[data-mobile-feedback]');
-    const skills = document.querySelector('[data-mobile-collapsed]');
-    const experience = document.querySelector('#experience');
-    const creditsShortcut = experience.querySelector('.credits-shortcut');
-    const feedbackTimers = new WeakMap();
+    const feedback = document.querySelector('[data-feedback]');
+    const stageScroll = document.querySelector('.stage-scroll');
+    const tabs = Array.from(document.querySelectorAll('[role="tab"][data-tab]'));
+    const panels = new Map(
+      Array.from(document.querySelectorAll('[role="tabpanel"]')).map(p => [p.id.replace('panel-', ''), p])
+    );
 
-    function readRecord(storageKey) {
-      try {
-        return JSON.parse(localStorage.getItem(storageKey));
-      } catch {
-        return null;
-      }
-    }
-
-    function write(storageKey, value) {
-      try {
-        localStorage.setItem(storageKey, value);
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    function recentRequests(values, now = Date.now()) {
-      if (!Array.isArray(values)) return [];
-      return values.filter(time => Number.isSafeInteger(time) && time > now - retention && time <= now)
-        .sort((a, b) => a - b).slice(-2);
-    }
-
-    const stored = readRecord(key);
-    const legacy = readRecord(legacyKey);
-    const state = {
-      skillsExpanded: (stored ?? legacy)?.skillsExpanded === true,
-      rememberSuggestions: stored?.rememberSuggestions === true,
-      pdfRequests: stored?.rememberSuggestions === true ? recentRequests(stored.pdfRequests) : [],
-    };
-
-    function persistPreferences(changes, saved = readRecord(key)) {
-      return write(key, JSON.stringify({
-        skillsExpanded: saved?.skillsExpanded === true,
-        rememberSuggestions: saved?.rememberSuggestions === true,
-        pdfRequests: saved?.rememberSuggestions === true ? recentRequests(saved.pdfRequests) : [],
-        ...changes,
-      }));
-    }
-
-    if (legacy) {
-      let themeMigrated = true;
-      try {
-        if (localStorage.getItem('theme') === null && ['light', 'dark'].includes(legacy.theme)) {
-          themeMigrated = write('theme', legacy.theme);
-        }
-        if (persistPreferences(state) && themeMigrated) localStorage.removeItem(legacyKey);
-      } catch {
-        // The page remains usable when storage is unavailable.
-      }
-    } else if (Array.isArray(stored?.pdfRequests) &&
-      (stored.pdfRequests.length !== state.pdfRequests.length ||
-        stored.pdfRequests.some((time, index) => time !== state.pdfRequests[index]))) {
-      persistPreferences({ pdfRequests: state.pdfRequests }, stored);
-    }
-
-    function showFeedback(region, message, status, trigger) {
-      clearTimeout(feedbackTimers.get(region));
-      region.dataset.status = status;
-      region.textContent = message;
-      if (trigger) {
-        clearTimeout(feedbackTimers.get(trigger));
-        trigger.dataset.feedbackState = status;
-        feedbackTimers.set(trigger, setTimeout(() => delete trigger.dataset.feedbackState, 170));
-      }
+    let feedbackTimer;
+    function showFeedback(message, status = 'success') {
+      if (!feedback) return;
+      clearTimeout(feedbackTimer);
+      feedback.dataset.status = status;
+      feedback.textContent = message;
       if (status !== 'error') {
-        feedbackTimers.set(region, setTimeout(() => {
-          region.textContent = '';
-        }, 3500));
+        feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 3000);
       }
     }
 
-    function renderSuggestions(suggested) {
-      remember.setAttribute('aria-pressed', String(state.rememberSuggestions));
-      for (const button of pdfButtons) {
-        button.toggleAttribute('data-suggested', suggested);
-        if (suggested) button.setAttribute('aria-describedby', 'pdf-suggestion');
-        else button.removeAttribute('aria-describedby');
-      }
-    }
-
-    document.querySelector('.resume-preferences').hidden = false;
-    renderSuggestions(state.pdfRequests.length === 2);
-
-    remember.addEventListener('click', () => {
-      state.rememberSuggestions = !state.rememberSuggestions;
-      if (!state.rememberSuggestions) state.pdfRequests = [];
-      const saved = persistPreferences({ rememberSuggestions: state.rememberSuggestions, pdfRequests: [] });
-      if (!saved) state.rememberSuggestions = false;
-      renderSuggestions(false);
-      showFeedback(preferenceFeedback, saved
-        ? (state.rememberSuggestions ? 'Suggestions will be remembered on this device.' : 'Remembered suggestions turned off.')
-        : 'This browser couldn’t save the suggestion setting.', saved ? 'success' : 'error', remember);
-    });
-
-    clearSuggestions.addEventListener('click', () => {
-      state.pdfRequests = [];
-      const saved = persistPreferences({ pdfRequests: [] });
-      renderSuggestions(false);
-      showFeedback(preferenceFeedback, saved ? 'Suggestion history cleared.' : 'This browser couldn’t clear the saved history.',
-        saved ? 'success' : 'error', clearSuggestions);
-    });
-
-    window.addEventListener('storage', event => {
-      if (event.key !== key && event.key !== null) return;
-      const saved = readRecord(key);
-      state.rememberSuggestions = saved?.rememberSuggestions === true;
-      state.pdfRequests = state.rememberSuggestions ? recentRequests(saved.pdfRequests) : [];
-      const wasSuggested = pdfButtons[0].hasAttribute('data-suggested');
-      renderSuggestions(wasSuggested && state.pdfRequests.length === 2);
-    });
-
-    function syncSkills() {
-      skills.open = !mobile.matches || state.skillsExpanded;
-    }
-
-    syncSkills();
-    mobile.addEventListener('change', syncSkills);
-    skills.querySelector('summary').addEventListener('click', () => {
-      if (!mobile.matches) return;
-      state.skillsExpanded = !skills.open;
-      persistPreferences({ skillsExpanded: state.skillsExpanded });
-    });
-
+    // ── Theme toggle (WEB-1) ──────────────────────────────
     function renderTheme() {
       const dark = root.dataset.theme === 'dark';
       themeToggle.querySelector('.theme-toggle-icon').textContent = dark ? '☀' : '☽';
@@ -2019,117 +1887,97 @@
 
     renderTheme();
     themeToggle.addEventListener('click', () => {
-      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      if (theme === 'dark') root.dataset.theme = 'dark';
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (next === 'dark') root.dataset.theme = 'dark';
       else delete root.dataset.theme;
       renderTheme();
-      const saved = write('theme', theme);
-      showFeedback(themeFeedback, saved ? 'Theme saved.' : 'Theme changed for this visit. Your browser couldn’t save it.',
-        saved ? 'success' : 'error', themeToggle);
+      try { localStorage.setItem('theme', next); } catch {}
+      showFeedback(next === 'dark' ? 'Dark mode saved.' : 'Light mode saved.');
     });
 
-    let reviewingExperience = location.hash === '#experience';
-    let experienceVisible = false;
-    function highlightCredits() {
-      creditsShortcut.toggleAttribute('data-context-highlight', reviewingExperience && experienceVisible);
-    }
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        experienceVisible = entry.isIntersecting;
-        highlightCredits();
-      }, { rootMargin: '-15% 0px -15% 0px' });
-      observer.observe(experience);
-
-      const mobileBar = document.querySelector('.mobile-action-bar');
-      const heroCtas = document.querySelector('.hero-panel .cta-row');
-      if (mobileBar && heroCtas) {
-        const ctaObserver = new IntersectionObserver(([entry]) => {
-          mobileBar.dataset.heroVisible = String(entry.isIntersecting);
-        }, { threshold: 0.1 });
-        ctaObserver.observe(heroCtas);
+    // ── Tab switching (roving tabindex + hash sync) ───────
+    const validTabs = ['overview', 'experience', 'systems', 'credits'];
+    function activateTab(name, updateHash = true) {
+      if (!validTabs.includes(name)) name = 'overview';
+      for (const tab of tabs) {
+        const active = tab.dataset.tab === name;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      }
+      for (const [id, panel] of panels) {
+        panel.hidden = id !== name;
+      }
+      if (stageScroll) stageScroll.scrollTop = 0;
+      if (updateHash) {
+        const hash = name === 'overview' ? '' : '#' + name;
+        if (location.hash !== hash) {
+          history.replaceState(null, '', hash || location.pathname + location.search);
+        }
       }
     }
 
+    for (const tablist of document.querySelectorAll('[role="tablist"]')) {
+      const group = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      tablist.addEventListener('click', event => {
+        const btn = event.target.closest('[role="tab"]');
+        if (btn) activateTab(btn.dataset.tab);
+      });
+      tablist.addEventListener('keydown', event => {
+        const idx = group.indexOf(document.activeElement);
+        if (idx === -1) return;
+        let next = -1;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (idx + 1) % group.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (idx - 1 + group.length) % group.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = group.length - 1;
+        if (next === -1) return;
+        event.preventDefault();
+        activateTab(group[next].dataset.tab);
+        group[next].focus();
+      });
+    }
+
+    const initialHash = location.hash.replace('#', '');
+    if (validTabs.includes(initialHash)) activateTab(initialHash, false);
     window.addEventListener('hashchange', () => {
-      reviewingExperience = location.hash === '#experience';
-      highlightCredits();
+      const h = location.hash.replace('#', '');
+      activateTab(validTabs.includes(h) ? h : 'overview', false);
     });
 
-    const arrivalTimers = new WeakMap();
-    for (const link of document.querySelectorAll('[data-target-section]')) {
-      link.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const sectionId = link.dataset.targetSection;
-        const heading = document.getElementById(sectionId)?.querySelector('h2');
-        if (!heading) return;
-        event.preventDefault();
-        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-        reviewingExperience = sectionId === 'experience';
-        highlightCredits();
-        heading.scrollIntoView({ behavior: 'instant', block: 'start' });
-        heading.focus({ preventScroll: true });
-        heading.setAttribute('data-arrived', '');
-        clearTimeout(arrivalTimers.get(heading));
-        arrivalTimers.set(heading, setTimeout(() => heading.removeAttribute('data-arrived'), 700));
+    // ── Print / PDF action ────────────────────────────────
+    const originalTitle = document.title;
+    let restoreTimer;
+    function restoreTitle() {
+      clearTimeout(restoreTimer);
+      document.title = originalTitle;
+    }
+    window.addEventListener('afterprint', restoreTitle);
+
+    for (const btn of document.querySelectorAll('[data-generate-pdf]')) {
+      btn.addEventListener('click', () => {
+        if (typeof window.print !== 'function') {
+          showFeedback('Use browser Print to save PDF.', 'error');
+          return;
+        }
+        document.title = 'David-Robertson-AV-Resume';
+        try {
+          window.print();
+          showFeedback('Print dialog opened.');
+          restoreTimer = setTimeout(restoreTitle, 1500);
+        } catch {
+          restoreTitle();
+          showFeedback('Could not open print dialog.', 'error');
+        }
       });
     }
 
     for (const link of document.querySelectorAll('[data-email]')) {
-      link.addEventListener('click', () => {
-        showFeedback(mobile.matches ? mobileFeedback : pageFeedback, 'Opening a prefilled email draft.', 'success');
-      });
+      link.addEventListener('click', () => showFeedback('Opening email draft.'));
     }
 
-    const originalTitle = document.title;
-    let openingPrint = false;
-    let restoreTitleTimer;
-
-    function restoreTitle() {
-      clearTimeout(restoreTitleTimer);
-      document.title = originalTitle;
-    }
-
-    window.addEventListener('afterprint', restoreTitle);
-
-    for (const button of pdfButtons) {
-      button.addEventListener('click', () => {
-        if (openingPrint) return;
-        const feedback = button.closest('.mobile-action-bar') ? mobileFeedback : pageFeedback;
-        const showError = () => showFeedback(feedback,
-          'Couldn’t open the print dialog. Try Print from your browser menu.', 'error', button);
-        if (typeof window.print !== 'function') {
-          showError();
-          return;
-        }
-
-        openingPrint = true;
-        showFeedback(feedback, 'Opening print dialog… Choose Save as PDF in your browser.', 'pending');
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          clearTimeout(restoreTitleTimer);
-          document.title = 'David-Robertson-Resume';
-          try {
-            window.print();
-            const saved = state.rememberSuggestions && readRecord(key);
-            if (saved?.rememberSuggestions === true) {
-              const now = Date.now();
-              const requests = recentRequests(saved.pdfRequests, now);
-              requests.push(now);
-              persistPreferences({ pdfRequests: requests.slice(-2) }, saved);
-            }
-            showFeedback(feedback, 'Print requested.', 'success', button);
-            restoreTitleTimer = setTimeout(restoreTitle, 1500);
-          } catch {
-            restoreTitle();
-            showError();
-          } finally {
-            openingPrint = false;
-          }
-        }));
-      });
-    }
-
+    // ── Mobile horizontal #proof-rail drag + snap ─────────
     function bindRail(rail) {
+      if (!rail) return;
       const cards = Array.from(rail.children);
       const controls = rail.nextElementSibling;
       const previous = controls.querySelector('[data-rail-step="-1"]');
@@ -2170,20 +2018,6 @@
         rail.removeAttribute('data-snapping');
       }
 
-      // Evaluate cubic-bezier(0.2, 0.8, 0.2, 1) at the elapsed fraction.
-      function snapEase(progress) {
-        let low = 0;
-        let high = 1;
-        for (let i = 0; i < 10; i++) {
-          const t = (low + high) / 2;
-          const x = 0.6 * (1 - t) * t + t ** 3;
-          if (x < progress) low = t;
-          else high = t;
-        }
-        const t = (low + high) / 2;
-        return 2.4 * (1 - t) ** 2 * t + 3 * (1 - t) * t ** 2 + t ** 3;
-      }
-
       function snap(index, resistance = 0) {
         stopSnap();
         clearTimeout(scrollTimer);
@@ -2204,12 +2038,9 @@
         if (resistance) rail.setAttribute('data-rebounding', '');
         const start = performance.now();
         const tick = now => {
-          const progress = (now - start) / 160;
-          if (progress >= 1) {
-            finish();
-            return;
-          }
-          const eased = snapEase(progress);
+          const progress = Math.min(1, (now - start) / 160);
+          if (progress >= 1) { finish(); return; }
+          const eased = 1 - (1 - progress) ** 3;
           rail.scrollLeft = from + (to - from) * eased;
           if (resistance) rail.style.setProperty('--rail-resistance', resistance * (1 - eased) + 'px');
           frame = requestAnimationFrame(tick);
@@ -2237,7 +2068,6 @@
 
       rail.addEventListener('pointerdown', event => {
         if (!rail.hasAttribute('data-enhanced') || !event.isPrimary || event.button !== 0) return;
-        // Capture only after horizontal intent, so vertical touch gestures stay native.
         drag = { id: event.pointerId, x: event.clientX, y: event.clientY, active: false };
       });
 
@@ -2246,10 +2076,7 @@
         const dx = event.clientX - drag.x;
         const dy = event.clientY - drag.y;
         if (!drag.active) {
-          if (Math.abs(dy) >= 6 && Math.abs(dy) >= Math.abs(dx)) {
-            drag = undefined;
-            return;
-          }
+          if (Math.abs(dy) >= 6 && Math.abs(dy) >= Math.abs(dx)) { drag = undefined; return; }
           if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(dy)) return;
           stopSnap();
           rail.removeAttribute('data-rebounding');
@@ -2281,7 +2108,6 @@
       rail.addEventListener('pointerup', endDrag);
       rail.addEventListener('pointercancel', endDrag);
       rail.addEventListener('lostpointercapture', event => {
-        // Touch implicitly captures on the card before the rail takes capture.
         if (event.target === rail) endDrag(event);
       });
       rail.addEventListener('pointerleave', event => {
