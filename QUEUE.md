@@ -277,6 +277,15 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-023** (P2) Publish the December 26 Field Note on the mirror
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-26T08:06:19-05:00`
+  - `lease_until:` `2026-12-26T10:06:19-05:00`
+  - `branch_or_pr:` `verify/avbd-field-note-062`
+  - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
+  - `notes:` December 26, 2026. Preserve all earlier editions and the December 25 gap.
+
 - [ ] **Q-022** (P2) Publish the December 25 Field Note on the mirror
   - `status:` `claimed`
   - `claimed_by:` `codex:air`
