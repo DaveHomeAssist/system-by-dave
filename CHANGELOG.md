@@ -1,5 +1,9 @@
 # Changelog
 
+## December 27, 2026. Field Note 063
+
+Sharp line. Blurry ball. Adjust shutter angle, recording rate and ball speed in a tennis replay. Switch off brightness matching to see how a shorter exposure affects the picture.
+
 ## December 26, 2026. Field Note 062
 
 Who stole ten minutes? Compare the source clock with the lobby screen. Adjust the TV and the incoming feed separately to find out which one cut off the leading digit.

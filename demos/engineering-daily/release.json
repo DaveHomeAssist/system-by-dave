@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "8c86d2bc86094ea8d9b3274a5a253b8930e337a821c52b05321b96c973608d25",
-  "publicSha256": "7fd14e22847c6d4e3a0d3378544a5481f386c9ccf131568cc7a03c0e0fd6c9a6",
-  "editions": 9,
+  "sourceSha256": "3d104ba3a260cf404d399914b09fcc3c86ea091ca6d47e5c5c1b8803c3987208",
+  "publicSha256": "15acd00df03cdf8c17a9a86b39522b81ff0ff5b646340f4188c784271f14012d",
+  "editions": 10,
   "files": [
+    {
+      "name": "Edition 063.svg",
+      "id": 63,
+      "date": "2026-12-27",
+      "title": "Sharp line. Blurry ball.",
+      "sha256": "fc3170481f56a2f09bd7f614f6b28797d6349aba0c8bd09272459293f2c6ad35"
+    },
+    {
+      "name": "Edition 063.png",
+      "id": 63,
+      "date": "2026-12-27",
+      "title": "Sharp line. Blurry ball.",
+      "sha256": "132ce935bc9121e9fe8cbb07f46c07c2a7e51b937829e5c3af2ccfbaf1a5b10e"
+    },
     {
       "name": "Edition 062.svg",
       "id": 62,

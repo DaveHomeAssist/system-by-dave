@@ -403,6 +403,19 @@ tr:has(.entry[aria-pressed="true"]) {background:var(--surface-raised)}
 .overscanView :is(select,button):focus-visible{outline:3px solid #ffef7b;outline-offset:2px}
 @container(max-width:340px){.osControls{grid-template-columns:1fr}.osProof{grid-template-columns:40% minmax(0,1fr)}}
 @media print{.overscanView{display:none!important}}
+.serveView{container-type:inline-size;color:#fff5d9;background:#061835;text-align:left;font:650 16px/1.35 var(--sans)}
+.serveView canvas{display:block;width:100%;height:auto;aspect-ratio:960/304}
+.shStrip,.shFoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:3cqw 4cqw;gap:8px 16px}
+.shTime,.shMove{font:850 clamp(16px,4.3cqw,26px)/1.15 var(--sans);color:#e9ff39}
+.shMetrics{background:#132d5a;color:#fff;font:650 clamp(14px,3cqw,18px)/1.3 var(--sans)}
+.shControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4cqw 4cqw 1cqw}
+.shControls label{display:grid;min-width:0;align-content:space-between;gap:5px;color:#fff5d9;font:690 clamp(14px,3cqw,17px)/1.25 var(--sans)}
+.shControls select,.shFoot button{appearance:auto;cursor:pointer;width:100%;min-height:46px;min-width:0;padding:6px;background:#11264a;color:white;border:1px solid #92afc3;font:650 16px var(--sans);border-radius:4px}
+.shFoot button{width:auto;min-width:77px;background:#e9ff39;color:#061835}
+.shFoot p{margin:0;flex:1 1 195px;color:white;font:600 clamp(15px,3.3cqw,18px)/1.4 var(--sans)}
+.serveView :is(select,button):focus-visible{outline:3px solid #ffef7b;outline-offset:3px}
+@container(max-width:358px){.shControls{grid-template-columns:1fr}}
+@media print{.serveView{display:none!important}}
 
 
 
@@ -1108,7 +1121,36 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
   <div class="osFoot"><p role="status"></p><button type="button">Reset</button></div>
 </div>
 </template>
+<template id="serveLesson">
+<div class="serveView">
+  <div class="shStrip"><strong class="shTime"></strong><span class="shMove"></span></div>
+  <canvas width="960" height="304" role="img" aria-label="Paused tennis replay"></canvas>
+  <div class="shStrip shMetrics"><span class="shSpeed"></span><span class="shLight"></span></div>
+  <div class="shControls"></div>
+  <div class="shFoot"><p role="status"></p><button type="button">Reset</button></div>
+</div>
+</template>
 <script id="archive-data" type="application/json">[
+  {
+    "id": 63,
+    "date": "2026-12-27",
+    "track": "Cameras, switchers, scalers, and capture systems",
+    "trackShort": "Cameras & processing",
+    "title": "Sharp line. Blurry ball.",
+    "fact": "Pause the serve. The court line is sharp, but the ball is a streak. At 60 fps, a 180° shutter gives the ball 1/120 second to move in each frame. At 22.5°, it gets just 1/960 second.",
+    "why": "You can refocus all day and still get that streak. A shorter exposure cuts the distance the ball travels while the camera collects light. It also costs you three stops in this example.",
+    "takeaway": "During warmups, lock the replay camera at 60 fps. Try 22.5° instead of 180°. Check exposure, then pause another serve. Look for a shorter streak beside the same sharp line. If the line is soft too, check focus and camera shake.",
+    "sourceLabel": "RED · V-RAPTOR XL 8K VV Operation Guide · 955-0203, V1.6, Rev. A · Shutter and exposure conversions",
+    "sourceUrl": "https://docs.red.com/955-0203/955-0203_V1.6%20Rev-A%20RED%20PS,%20V-RAPTOR%20XL%208K%20VV%20Operation%20Guide%20HTML/Content/4_Menus/a_Image_LUT/03_Shutter.htm",
+    "basis": "Exposure time equals shutter angle divided by 360 and by recording fps. This simulation moves a 204 px ball sideways at a steady speed. At 240 ball widths per second it travels 408 px or 51 px during the two exposures. The crops match brightness so you can compare motion. Select Fixed lighting to see the light loss with the same lens settings.",
+    "current": true,
+    "illustration": {
+      "interactive": "serve",
+      "viewBox": "0 0 240 266",
+      "body": "\u003cg transform=\"translate(0 0)\">\u003ctext x=\"120\" y=\"18\" text-anchor=\"middle\">180° · 1/120 s\u003c/text>\u003crect x=\"9\" y=\"28\" width=\"222\" height=\"79\" fill=\"#10205d\"/>\u003cpath d=\"M214 28L185 107\" fill=\"none\" stroke=\"#fff5d9\" stroke-width=\"9\"/>\u003cpath d=\"M68.2 47H149.8a20 20 0 0 1 0 40H68.2a20 20 0 0 1 0-40\" fill=\"#abba5b\"/>\u003ctext x=\"120\" y=\"124\" text-anchor=\"middle\">408 px of travel\u003c/text>\u003c/g>\u003cg transform=\"translate(0 133)\">\u003ctext x=\"120\" y=\"18\" text-anchor=\"middle\">22.5° · 1/960 s\u003c/text>\u003crect x=\"9\" y=\"28\" width=\"222\" height=\"79\" fill=\"#10205d\"/>\u003cpath d=\"M214 28L185 107\" fill=\"none\" stroke=\"#fff5d9\" stroke-width=\"9\"/>\u003cpath d=\"M103.9 47H114.1a20 20 0 0 1 0 40H103.9a20 20 0 0 1 0-40\" fill=\"#e7fa3a\"/>\u003cpath d=\"M94 54Q113 68 91 77M126 55Q105 68 126 80\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/>\u003ctext x=\"120\" y=\"124\" text-anchor=\"middle\">51 px of travel\u003c/text>\u003c/g>",
+      "caption": "Watch the white line as you shorten the shutter. Then stop the ball. How much does shutter angle change its shape now?"
+    }
+  },
   {
     "id": 62,
     "date": "2026-12-26",
@@ -1121,7 +1163,7 @@ noscript {position:fixed;inset:0;z-index:200;background:var(--surface);color:var
     "sourceLabel": "Sony · BRAVIA i-Manual · Screen (for inputs other than a PC) · Display Area and Full Pixel availability · April 25, 2011",
     "sourceUrl": "https://helpguide.sony.net/gbmig/ADXQ1001/eng/EX420_DS_u26/st_screenotpc.html",
     "basis": "Sony specifies 1080i or 1080p video with Screen Format or Wide Mode set to Full. This example crops 5% per edge, or 96 pixels at the left of a 1920 × 1080 frame. The crop amount is illustrative. Other models and inputs vary.",
-    "current": true,
+    "current": false,
     "illustration": {
       "interactive": "overscan",
       "viewBox": "0 0 240 270",
@@ -2663,6 +2705,152 @@ const overscanView = (() => {
   return {mount,save,restore};
 })();
 
+function shutterCourt() {
+  // Coordinates are image pixels in a tight replay crop. One ball spans 204 pixels.
+  const width=960, height=304, diameter=204, cx=425, cy=height/2;
+  const surface=new Uint8ClampedArray(width*height*4);
+  const strip=diameter+6, stride=4*(strip+1);
+  const prefix=new Float64Array(height*stride);
+  const srgb=new Uint8ClampedArray(65536);
+  for(let i=0;i<srgb.length;i++) {
+    const v=i/65535;
+    srgb[i]=255*(v<=.0031308 ? v*12.92 : 1.055*v**(1/2.4)-.055);
+  }
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const norm=c=>c<=10 ? c/3294.6 : ((c+14.025)/269.025)**2.4;
+  const table=Float64Array.from({length:256},(_,i)=>norm(i));
+  let seed=6291;
+  const noise=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  for(let y=0;y<height;y++) {
+    for(let x=0;x<width;x++){
+      const i=4*(y*width+x);
+      const grit=(noise()-.5)*19+(noise()<.045 ? 20 : 0);
+      const k=1.08-.18*y/height-.24*((x-cx)/width)**2;
+      const line=clamp(27-Math.abs(x-939+.40*y)+(noise()-.5)*3);
+      surface[i]=(8+grit)*k+213*line;
+      surface[i+1]=(31+grit)*k+186*line;
+      surface[i+2]=(95+grit*1.5)*k+96*line;
+      surface[i+3]=255;
+    }
+    for(let x=0;x<strip;x++){
+      const u=(x+.5-strip/2)/(diameter/2),v=(y+.5-cy)/(diameter/2);
+      const r=Math.hypot(u,v),z=Math.sqrt(Math.max(0,1-r*r));
+      const alpha=clamp((1-r)*66+.5+(noise()-.5)*2.8);
+      const i=y*stride+4*x;
+      const a=u*.866+v*.5,b=v*.866-u*.5;
+      const curve=Math.abs(a)-(.36+.69*b*b);
+      const seam=clamp((.062-Math.abs(curve))*75);
+      const rim=clamp((r-.87)*9);
+      const light=clamp(-.36*u-.63*v+.69*z);
+      const nap=(noise()-.45)*.28+(noise()<.13 ? .13 : 0);
+      const shade=.26+.72*light+rim*.32+nap;
+      const paint=[.58+.25*light,1.05,.005+.028*light];
+      for(let c=0;c<3;c++){
+        const rgb=clamp(shade*paint[c]*(1-seam)+(.69+.31*light)*seam+rim*.045);
+        prefix[i+4+c]=prefix[i+c]+rgb*alpha;
+      }
+      prefix[i+7]=prefix[i+3]+alpha;
+    }
+  }
+  function frame(rate,angle,speed,match=true){
+    const seconds=angle/(360*rate), travel=seconds*speed*diameter;
+    const exposure=seconds*120;
+    const gain=match ? 1 : exposure;
+    const data=new Uint8ClampedArray(surface.length);
+    // Box exposure of a translating matte. Integrate RGB and coverage separately in linear light.
+    const span=Math.max(1,travel);
+    for(let y=0;y<height;y++){
+      const row=stride*y;
+      for(let x=0;x<width;x++){
+        const center=x-cx+strip/2+.5;
+        const left=Math.min(strip,Math.max(0,center-span/2));
+        const right=Math.min(strip,Math.max(0,center+span/2));
+        const lo=Math.min(strip-1,Math.floor(left)), hi=Math.min(strip-1,Math.floor(right));
+        const l=row+lo*4,h=row+hi*4, dl=left-lo,dh=right-hi;
+        const i=4*(y*width+x);
+        let sky=1;
+        for(let c=3;c>=0;c--) {
+          const integral=right<=left ? 0 :
+            (prefix[h+c]+(prefix[h+4+c]-prefix[h+c])*dh-prefix[l+c]-(prefix[l+4+c]-prefix[l+c])*dl)/span;
+          if(c===3){sky=1-integral;data[i+c]=255;}
+          else data[i+c]=srgb[Math.round(65535*clamp(gain*(integral+sky*table[surface[i+c]])))];
+        }
+      }
+    }
+    return {data,width,height,travel,seconds,exposure};
+  }
+  return {frame,diameter,width,height};
+}
+const serveView = (() => {
+  const fields = [
+    ['shAngle','Shutter angle',[['180','180°'],['22.5','22.5°'],['45','45°'],['90','90°']]],
+    ['shRate','Record rate',[['60','60 fps'],['50','50 fps'],['120','120 fps']]],
+    ['shMotion','Ball speed',[['240','Serve'],['120','Half speed'],['0','Stopped']]],
+    ['shLevel','Brightness',[['match','Matched'],['fixed','Fixed lighting']]]
+  ];
+  const state = {};
+  function restore(route) {
+    for (const [key,,options] of fields) {
+      const value = route.get(key);
+      state[key] = options.some(([v]) => v === value) ? value : options[0][0];
+    }
+  }
+  function save(route) {
+    for (const [key,,options] of fields) {
+      if (state[key] !== options[0][0]) route.set(key,state[key]);
+    }
+  }
+  restore(new URLSearchParams());
+  function mount(figure,caption) {
+    const host = document.getElementById('serveLesson').content.firstElementChild.cloneNode(true);
+    const controls = host.querySelector('.shControls');
+    const output = host.querySelector('[role=status]');
+    const canvas = host.querySelector('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) return false;
+    const court = shutterCourt();
+    function paint() {
+      for (const menu of controls.querySelectorAll('select')) menu.value = state[menu.name];
+      const angle=Number(state.shAngle), rate=Number(state.shRate), speed=Number(state.shMotion);
+      const match=state.shLevel==='match';
+      const {data,width,height,travel,seconds,exposure}=court.frame(rate,angle,speed,match);
+      context.putImageData(new ImageData(data,width,height),0,0);
+      const fraction = '1/'+Math.round(1/seconds)+' s';
+      const distance = Number(travel.toFixed(2))+' px';
+      const stops=Number(Math.log2(exposure).toFixed(2));
+      const delta=stops===0 ? 'Reference exposure' : Math.abs(stops)+(Math.abs(stops)===1 ? ' stop ' : ' stops ')+(stops<0 ? 'less' : 'more')+' light';
+      const shape=speed===0 ? 'Stopped ball. Its shape stays the same.' :
+        travel>=court.diameter ? 'The ball leaves a streak. The line stays sharp.' :
+        'The ball has a shorter smear. The line stays sharp.';
+      canvas.setAttribute('aria-label',shape+' Travel during exposure, '+distance+'. '+fraction+'.');
+      host.querySelector('.shTime').textContent=fraction;
+      host.querySelector('.shMove').textContent='Ball travel · '+distance;
+      host.querySelector('.shLight').textContent=delta;
+      host.querySelector('.shSpeed').textContent=speed+' ball widths/s';
+      host.dataset.travel=String(travel);
+      host.dataset.exposure=String(exposure);
+      output.textContent=shape+' '+(match ? 'Brightness matched.' : stops<0 ? 'Less light reaches the sensor.' : 'More light reaches the sensor.');
+      if(!match && !stops) output.textContent=shape+' Reference brightness.';
+      host.dataset.ready='true';
+    }
+    for (const [key,label,options] of fields) {
+      const field = document.createElement('label');
+      const menu = document.createElement('select');
+      field.textContent = label;
+      menu.name = key;
+      for (const [value,text] of options) menu.add(new Option(text,value));
+      menu.onchange = () => { state[key]=menu.value; paint(); queueNavigation('replace'); };
+      field.append(menu);
+      controls.append(field);
+    }
+    host.querySelector('button').onclick = () => { restore(new URLSearchParams()); paint(); queueNavigation('replace'); };
+    figure.insertBefore(host,caption);
+    paint();
+    return true;
+  }
+  return {mount,save,restore};
+})();
+
     const renderIllustration = (fact) => {
       const figure = document.getElementById("editionIllustration");
       stopIllustrationMotion();
@@ -2744,6 +2932,9 @@ const overscanView = (() => {
         overscanView.mount(figure,caption);
         svg.setAttribute("hidden", "");
         figure.dataset.monitor = "true";
+      } else if (drawing?.interactive === "serve" && serveView.mount(figure,caption)) {
+        svg.setAttribute("hidden", "");
+        figure.dataset.monitor = "true";
       } else if (alternate) {
         const toggle = document.createElement("button");
         toggle.type = "button";
@@ -2819,6 +3010,7 @@ function navigationHash() {
   if(selected?.illustration?.interactive==="blend") blendView.save(state);
   if(selected?.illustration?.interactive==="proxy") proxyView.save(state);
   if(selected?.illustration?.interactive==="overscan") overscanView.save(state);
+  if(selected?.illustration?.interactive==="serve") serveView.save(state);
   if(window.signalLab) {
     state.set("model",document.getElementById("labMode").value);
     state.set("panel",document.getElementById("signalLab").dataset.page);
@@ -2865,6 +3057,7 @@ function restoreNavigation() {
   blendView.restore(route);
   proxyView.restore(route);
   overscanView.restore(route);
+  serveView.restore(route);
   calendarPage=Math.max(0,Math.min(30,Number.parseInt(route.get("daypage"),10)||0));calendarPageMonth=calendarMonth;calendarPageSelection=route.has('daypage')?(fact?.date||''):'';
   filter=tracks.includes(route.get("category"))?route.get("category"):"all";
   search=(route.get("search")||"").slice(0,300).toLowerCase().trim();
