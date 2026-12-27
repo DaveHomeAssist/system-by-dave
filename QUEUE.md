@@ -277,6 +277,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-025** (P1) Publish seven Cross-Pollinate gardens starting December 27 UTC
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T08:28:37-05:00`
+  - `lease_until:` `2026-12-27T10:28:37-05:00`
+  - `branch_or_pr:` `verify/seven-gardens-dec27`
+  - `done_when:` Verify Pages, dated clues and prior progress on the canonical puzzle route.
+
 - [ ] **Q-024** (P2) Publish the December 27 Field Note on the mirror
   - `status:` `claimed`
   - `claimed_by:` `codex:air`
