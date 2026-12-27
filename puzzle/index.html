@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WZitFJueSjSXgLaXe7eHNPasCb87y965lICUprbMsFI='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mQQYOHxJhAvj3N0g8CtBQDcepF3PYP96pMXq4hSLS78='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{cursor:default;opacity:.37}
 [hidden]{display:none!important}
-.shell{box-sizing:border-box;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.shell{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
 .topbar{height:62px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 max(var(--gap),calc((100vw - 1500px)/2));gap:8px}
 .brand,.top-actions{display:flex;align-items:center;gap:10px}
 .brand{font:700 clamp(17px,2vw,23px) var(--serif);letter-spacing:-.035em;white-space:nowrap;min-width:0}
@@ -811,6 +811,9 @@ YES|RSVP that reserves a seat|speech
   function authoredPuzzle(index, transpose, day2, book) {
     const edition = editions[index];
     const rows = transpose ? edition.map((_, col) => edition.map((row) => row[col]).join("")) : edition;
+    return puzzleFromRows(rows, day2, book, String(index));
+  }
+  function puzzleFromRows(rows, day2, book, index = day2) {
     const { size, soil, slots, byCell } = extractGrid(rows.map((row) => row.replace(/[A-Z]/g, ".")));
     const letters = rows.join("").split("").map((letter) => letter === "#" ? "" : letter);
     const entries2 = slots.map((slot2) => {
@@ -834,6 +837,537 @@ YES|RSVP that reserves a seat|speech
     }
     return { size, soil, slots, entries: entries2, letters, seed: starter.id, pairs, day: day2 };
   }
+
+  // src/construction/seven.json
+  var seven_default = [
+    {
+      day: "Monday",
+      rows: [
+        "#BALI######",
+        "#ONES##CHAD",
+        "#OTTO##HALE",
+        "#MIST##ELSE",
+        "####OAKWOOD",
+        "####PIE####",
+        "ALCHEMY####",
+        "MORE##HERO#",
+        "EVER##OVAL#",
+        "NEWS##LEND#",
+        "######ENDS#"
+      ],
+      links: [
+        "BOOM:BALI:tourism",
+        "ELSE:ALSO:grammar",
+        "ALCHEMY:ISOTOPE:elements",
+        "LEND:RAND:finance",
+        "NEWS:CREW:broadcast"
+      ],
+      easy: [
+        "BALI",
+        "MIST",
+        "OVAL",
+        "CREW",
+        "HALO",
+        "NEWS",
+        "AMEN",
+        "EVEN",
+        "RAND"
+      ],
+      clues: {
+        BALI: "Indonesian island just east of Java",
+        ONES: "What a teller might break a fin into",
+        CHAD: "What a hole punch leaves behind, or a country",
+        OTTO: "Palindromic emperor crowned in 962",
+        HALE: "Sound in body, as in an alliterative pairing",
+        MIST: "What a greenhouse nozzle might produce",
+        ELSE: "What follows \u201Cor\u201D when the alternative goes unsaid",
+        OAKWOOD: "Timber a cooper might toast for a bourbon barrel (3,4)",
+        PIE: "Chart served in slices?",
+        ALCHEMY: "Old pursuit in which success would have depressed the price of gold",
+        MORE: "Request that costs a workhouse boy his place",
+        HERO: "One may be dressed in oil and vinegar or a cape",
+        EVER: "At any point in recorded memory",
+        OVAL: "Shape of a running track",
+        NEWS: "It can break without making a sound",
+        LEND: "Extend for a term, as credit",
+        ENDS: "They meet when the budget just works",
+        AMEN: "Last word from the congregation",
+        BOOM: "It may extend over a cast without appearing on camera",
+        LOVE: "What a double fault may leave you at",
+        ANTI: "Prefix that puts you in opposition",
+        CREW: "Eight who face the way they came, plus a cox",
+        LETS: "Replays ordered by a cord, sometimes",
+        HERS: "Half of a matching towel set, traditionally",
+        ISOTOPE: "One of a family sharing a number but differing in mass",
+        AIM: "Point of an exercise",
+        KEYHOLE: "Small opening for a lock picker\u2019s view",
+        CHEW: "Work on a tough problem, with \u201Con\u201D",
+        EVEN: "How opponents may get after a slight",
+        HALO: "Ring in a saint\u2019s portrait",
+        RAND: "Currency in a Cape Town till",
+        ALSO: "In addition",
+        OLDS: "Early auto pioneer Ransom E. ___",
+        DEED: "Title document that may change hands at closing"
+      }
+    },
+    {
+      day: "Tuesday",
+      rows: [
+        "######ALMA#",
+        "SLAB##DEAR#",
+        "TOFU##VALE#",
+        "ERAS##IRIS#",
+        "PERHAPS####",
+        "####RIO####",
+        "####STREAMS",
+        "#ACNE##PLEA",
+        "#SHUN##ITEM",
+        "#KIKI##COKE",
+        "#SPEC######"
+      ],
+      links: [
+        "ALMA:ADVISOR:campus",
+        "ERAS:LORE:history",
+        "IRIS:ARES:olympus",
+        "SPEC:CHIP:electronics",
+        "STREAMS:EPIC:cinema"
+      ],
+      easy: [
+        "ALMA",
+        "TOFU",
+        "PLEA",
+        "CHIP",
+        "LEAR",
+        "IRIS",
+        "ARES",
+        "EPIC",
+        "ALTO"
+      ],
+      clues: {
+        ALMA: "___ mater, a school remembered fondly",
+        SLAB: "Cold resting place in a morgue",
+        DEAR: "High at the counter, close to the heart",
+        TOFU: "Bean curd that can be silken",
+        VALE: "Low point in a pastoral composition",
+        ERAS: "Ages that can be named for a single individual",
+        IRIS: "It regulates what a pupil lets through",
+        PERHAPS: "Commitment avoided in a single word",
+        RIO: "Brazilian city known for its Carnival, for short",
+        STREAMS: "Runs without a physical copy in the player",
+        ACNE: "Problem that may come to a head before prom",
+        PLEA: "What a defendant enters at arraignment",
+        SHUN: "Give a conspicuously wide berth to",
+        ITEM: "Couple of interest to a columnist",
+        KIKI: "Miyazaki flier whose deliveries go by broom",
+        COKE: "Fuel made by heating coal out of contact with air",
+        SPEC: "On ___, at the writer\u2019s own risk",
+        STEP: "Small part of a flight, or of a program",
+        LORE: "Stock of stories passed down without a will",
+        ASKS: "Quotes opposite bids in a trader\u2019s book",
+        AFAR: "From ___, the safest way to admire a volcano",
+        CHIP: "It may be cashed in after a long night at the table",
+        BUSH: "One might be beaten about without getting to the point",
+        NUKE: "Give a plate a quick spin, informally",
+        ARSENIC: "Element with a notorious role in inheritance plots",
+        PIT: "Place below the stage where a conductor works",
+        ADVISOR: "Someone who might help you choose a major (ends in or)",
+        LEAR: "Shakespeare king who divides his realm",
+        EPIC: "Story on the scale of the Odyssey",
+        MALI: "One of the countries where the Niger makes a great bend",
+        ALTO: "Voice just below soprano in a choir",
+        ARES: "War god on the Greek side of the family tree",
+        MEEK: "Unlikely heirs to a very large estate, with \u201Cthe\u201D",
+        SAME: "What a diner orders by pointing to a companion\u2019s plate, with \u201Cthe\u201D"
+      }
+    },
+    {
+      day: "Wednesday",
+      rows: [
+        "#BETA##TEAS",
+        "#EYES##RARE",
+        "#GRAS##URGE",
+        "#SEMI##STUD",
+        "####SWATHES",
+        "####TAG####",
+        "IMPASSE####",
+        "NOEL##LAMA#",
+        "CORE##EXAM#",
+        "USER##SLIP#",
+        "REST##SENS#"
+      ],
+      links: [
+        "BETA:TEAM:testing",
+        "RARE:EARTH:elements",
+        "SWATHES:SEEDS:fields",
+        "IMPASSE:PERES:diplomacy",
+        "EXAM:MAIN:school"
+      ],
+      easy: [
+        "RARE",
+        "STUD",
+        "CORE",
+        "ALERT",
+        "EARTH",
+        "AMPS",
+        "TRUST"
+      ],
+      clues: {
+        BETA: "Second character to appear in Athens",
+        TEAS: "They may be high or loose",
+        EYES: "Sizes up from across the room",
+        RARE: "Still red when it reaches the table",
+        GRAS: "Fat in a French Tuesday",
+        URGE: "Drive that requires no vehicle",
+        SEMI: "Round that cuts a field to two, informally",
+        STUD: "Support hidden behind plaster",
+        SWATHES: "Broad strips, as of freshly cut grass",
+        TAG: "Label that might be removed before a gift changes hands",
+        IMPASSE: "Point at which neither negotiating party will budge",
+        NOEL: "Name shared by a carol and the playwright Coward",
+        LAMA: "Title in a high order on the Tibetan plateau",
+        CORE: "What a sampler takes from deep in the ice",
+        EXAM: "It may account for half a course grade",
+        USER: "One who may be active without getting up",
+        SLIP: "Place to put in, or what a tongue might do",
+        REST: "Silent direction from a composer",
+        SENS: "Ottawa skaters, to fans",
+        INCUR: "Run up, as costs",
+        BEGS: "Does what a dog may learn to do for a treat",
+        MOOSE: "Browser with a bell and a pair of paddles",
+        EYRE: "Governess whose surname sounds like something she might put on in the plural",
+        PERES: "Israeli president who shared the 1994 Peace Prize",
+        TEAM: "Drafting body that also fields questions about trades",
+        ALERT: "Message that lights up a phone",
+        ASSISTS: "Points earned without putting the puck in the net",
+        WAS: "Occupied a position in the past",
+        AGELESS: "Like Dorian Gray to those outside his attic",
+        TRUST: "Something broken by a breach, or formed by a will",
+        AXLE: "Turner between two tired companions?",
+        EARTH: "Ground in a British plug",
+        MAIN: "Line whose break could close a street",
+        ARGUE: "Have words, or put them to work in court",
+        AMPS: "Stage equipment or a measure of its draw, briefly",
+        SEEDS: "Numbers assigned before the first serve"
+      }
+    },
+    {
+      day: "Thursday",
+      rows: [
+        "SCAMS######",
+        "TORAH##CHAI",
+        "ULTRA##HIND",
+        "BASED##IDOL",
+        "####OBSCENE",
+        "####WAY####",
+        "MARTYRS####",
+        "OBEY##TENTH",
+        "SLAP##ERASE",
+        "TELE##MINAS",
+        "######SCARS"
+      ],
+      links: [
+        "SCAMS:SHADOWY:deception",
+        "HIND:HIDE:animal",
+        "IDOL:IDLE:homophones",
+        "TENTH:TSAR:history",
+        "TELE:TYPE:communication"
+      ],
+      easy: [
+        "TORAH",
+        "OBEY",
+        "HIDE",
+        "HIND",
+        "IDOL",
+        "IDLE",
+        "NANA"
+      ],
+      clues: {
+        SCAMS: "Pitches in which the mark does all the paying",
+        TORAH: "Scroll carried around a synagogue",
+        CHAI: "Cup that may come with a cardamom pod",
+        ULTRA: "Race with a marathon somewhere before the finish, for short",
+        HIND: "Back, as a pair on all fours",
+        BASED: "Operating out of, with \u201Cin\u201D",
+        IDOL: "Object of worship with feet of clay",
+        OBSCENE: "Beyond all decency, as a sum of money",
+        WAY: "What a will is said to find",
+        MARTYRS: "People who make a cause of their own suffering",
+        OBEY: "Follow to the letter",
+        TENTH: "Position of the first runner outside single digits",
+        SLAP: "Sound effect delivered with an open palm",
+        ERASE: "Take out without leaving a hole in the paper",
+        TELE: "Lead for a distant vision or a prompt on camera",
+        MINAS: "___ Gerais, state containing Belo Horizonte",
+        SCARS: "Records of old cuts that need no turntable",
+        STUB: "What a smoker or a ticket holder may keep",
+        MOST: "What a superlative gets with a long adjective",
+        COLA: "Mixer named for a nut, with a change of initial",
+        ABLE: "Fit to serve at sea, in a rating",
+        ARTS: "What the fine and the liberal have in common",
+        REAL: "Currency that can be exchanged in S\xE3o Paulo",
+        MARE: "Female that could be in foal",
+        TYPE: "Sort of character found in a printer\u2019s case?",
+        SHADOWY: "Dimly perceived, like a figure in fog",
+        BAR: "Measure that may contain four beats",
+        SYSTEMS: "They can be nervous or solar",
+        CHIC: "Fashionable in a manner borrowed from French",
+        ERIC: "First name of the Python who repeatedly asks if a man\u2019s wife is a goer",
+        HIDE: "Leather before tanning",
+        NANA: "Nurse whose charges leave by the window in a Barrie play",
+        ANON: "Soon, to a bard, or unsigned, briefly",
+        TSAR: "Old title for Nicholas II",
+        IDLE: "Run without getting anywhere, as a motor",
+        HESS: "US fuel brand on green and white holiday toy trucks"
+      }
+    },
+    {
+      day: "Friday",
+      rows: [
+        "######MISTS",
+        "OWNS##UNTIL",
+        "DROP##SCARE",
+        "DIVA##THREW",
+        "STAMINA####",
+        "####DON####",
+        "####ENGAGED",
+        "GAMMA##COMA",
+        "ARIEL##TRIM",
+        "PENAL##SETS",
+        "SADLY######"
+      ],
+      links: [
+        "MISTS:STAR:night",
+        "OWNS:WRIT:law",
+        "STAMINA:MUSTANG:endurance",
+        "ENGAGED:ACTS:theater",
+        "SETS:ACTS:stage"
+      ],
+      easy: [
+        "THREW",
+        "GAMMA",
+        "SETS",
+        "ACTS",
+        "AREA",
+        "STAR",
+        "SPAM"
+      ],
+      clues: {
+        MISTS: "Veils that may lift as the morning wears on",
+        OWNS: "Has title to, or utterly defeats in slang",
+        UNTIL: "Word that puts an expiration date on a promise",
+        DROP: "Let go of, as a class or a hint",
+        SCARE: "Brief alarm an underdog might give a favorite",
+        DIVA: "Someone who may have a rider longer than her set list",
+        THREW: "Lost deliberately, as a fight",
+        STAMINA: "What a closer needs less of than a starting pitcher",
+        DON: "Put on, as academic robes",
+        ENGAGED: "Spoken for, or in gear",
+        GAMMA: "Letter between beta and delta in the Greek alphabet",
+        COMA: "Cloud around a comet\u2019s nucleus, or a state of deep unconsciousness",
+        ARIEL: "Servant promised liberty after one last tempest",
+        TRIM: "Get rid of a little off the top",
+        PENAL: "Describing a code with sentences but no paragraphs required?",
+        SETS: "Hardens, as an adhesive",
+        SADLY: "More\u2019s the pity",
+        ODDS: "Prices that change as money comes in at the track",
+        GAPS: "Openings in a line of defense",
+        WRIT: "Paper that carries the weight of the court",
+        AREA: "Quantity unchanged by shearing a rectangle into a parallelogram",
+        NOVA: "A sudden rise to stellar prominence?",
+        MIND: "Object to, as a request phrased politely",
+        SPAM: "Unwanted correspondence with a canned namesake",
+        MEAL: "What a mill makes of grain",
+        IDEALLY: "In the best of all possible worlds",
+        NON: "French refusal that can precede a sequitur in English",
+        MUSTANG: "Free spirit Ford put a price on in 1964",
+        INCH: "Move very slowly, with \u201Calong\u201D",
+        ACTS: "They may bring down a house or pass through one",
+        STAR: "One might have a trailer before the picture opens",
+        GORE: "Name above Lieberman on a 2000 ticket",
+        TIRE: "Wear out, or what wears out on the road",
+        EMIT: "Send out, as a signal",
+        SLEW: "Large number, or put to the sword",
+        DAMS: "They hold things back or give birth on a farm"
+      }
+    },
+    {
+      day: "Saturday",
+      rows: [
+        "STEMS##LOST",
+        "WIDOW##ALOE",
+        "AMINO##BILL",
+        "METAL##EVIL",
+        "####LAWLESS",
+        "####EVE####",
+        "CHANNEL####",
+        "HULU##CABAL",
+        "AMOR##OPERA",
+        "SINS##MEDIC",
+        "EDGE##ESSAY"
+      ],
+      links: [
+        "WIDOW:EDIT:printing",
+        "ALOE:OLIVE:plants",
+        "METAL:TIME:music",
+        "CHANNEL:SWOLLEN:water",
+        "OPERA:ARIA:musicstage"
+      ],
+      easy: [
+        "ALOE",
+        "OLIVE",
+        "OPERA",
+        "ARIA",
+        "AMINO",
+        "HULU",
+        "MONA"
+      ],
+      clues: {
+        STEMS: "Stops the flow of, or parts of a bouquet",
+        LOST: "At sea even with dry feet",
+        WIDOW: "Last line of a paragraph stranded atop a new page",
+        ALOE: "Gel source on a sunny windowsill",
+        AMINO: "Word before acid in a discussion of building blocks",
+        BILL: "One might be killed in committee",
+        METAL: "Heavy follower at a loud show",
+        EVIL: "What a famous trio declines to acknowledge",
+        LAWLESS: "Without a functioning civil authority, as a frontier town",
+        EVE: "A date with expectations, perhaps the last of December",
+        CHANNEL: "Give direction to, as energy or funds",
+        HULU: "Four-letter streaming home of The Bear in the US",
+        CABAL: "Small circle with a big secret",
+        AMOR: "Subject of Virgil\u2019s \u201Cvincit omnia,\u201D in his language",
+        OPERA: "Work whose opening may be heard before anyone on stage is seen",
+        SINS: "Capital offenses in a list of seven",
+        MEDIC: "One who may dress a private in the field",
+        EDGE: "Small lead, or where it can all go over",
+        ESSAY: "Try that might run to several pages",
+        SWAM: "Went from wall to wall without touching the floor, perhaps",
+        CHASE: "What a printer locks a form into, or a pursuit",
+        TIME: "What a thief may take and then do",
+        HUMID: "Like air that slows the work of a clothesline",
+        EDIT: "Change a sentence without a judge",
+        ALONG: "Following the course of, as a riverbank",
+        MONA: "First name behind the glass in the Salle des \xC9tats",
+        NURSE: "Tend carefully, as a grievance",
+        SWOLLEN: "Like a river after the thaw",
+        AVE: "Greeting in a prayer to Mary",
+        WELCOME: "It can be worn out without getting off the mat",
+        LABEL: "What a recording artist might sign with",
+        APES: "Does an unoriginal impression of",
+        OLIVE: "Martini garnish that may conceal a pimento",
+        BEDS: "Where some sleepers or perennials are tucked in",
+        SOLIS: "Sun\u2019s, in the Latin name for Sunday, dies ___",
+        ARIA: "Big number for one in a foreign tongue, often",
+        TELLS: "Unconscious giveaways at a poker table",
+        LACY: "Worked with many an opening, as a collar"
+      }
+    },
+    {
+      day: "Sunday",
+      rows: [
+        "ALAS##ACTOR",
+        "DENT##RHINO",
+        "MAKE##RANTS",
+        "ISLE##ARGOS",
+        "THEREBY####",
+        "####AYE####",
+        "####REDUCED",
+        "ACHES##SORE",
+        "LOUGH##ACRE",
+        "BINGO##GOOD",
+        "ANGST##EARS"
+      ],
+      links: [
+        "DENT:ANKLE:injury",
+        "RHINO:ARRAYED:armor",
+        "MAKE:STEER:cars",
+        "BINGO:COIN:games",
+        "GOOD:DEEDS:virtue",
+        "EARS:USAGE:language"
+      ],
+      easy: [
+        "RHINO",
+        "USAGE",
+        "ROSS",
+        "ARRAYED",
+        "GOOD",
+        "DEEDS",
+        "LEASH"
+      ],
+      clues: {
+        ALAS: "Lament buried in the final assessment?",
+        ACTOR: "One whose work may involve both blocking and striking a pose",
+        DENT: "Impression left among garden tools?",
+        RHINO: "Thick-skinned grazer with a horn of keratin, briefly",
+        MAKE: "Question on a car form answered before model",
+        RANTS: "Goes off at length with no clear destination?",
+        ISLE: "Small piece surrounded by the Spanish main, perhaps",
+        ARGOS: "Ancient Greek city that gave its name to a British catalogue retailer",
+        THEREBY: "By that means, tucked inside \u201Cget there by noon\u201D",
+        AYE: "Voice vote in favor",
+        REDUCED: "Down to tears or down in price",
+        ACHES: "Longs painfully, with \u201Cfor\u201D",
+        SORE: "Touchy, as a subject best avoided",
+        LOUGH: "Irish lake, as in ___ Neagh",
+        ACRE: "Land measure tucked into lilac reserves?",
+        BINGO: "Cry on completing a line, or hitting on the right idea",
+        GOOD: "Sound, as a reason or a night\u2019s sleep",
+        ANGST: "Unease concealed in a gang story?",
+        EARS: "They may pop in a plane or grow in a field",
+        ADMIT: "Let through or let on",
+        ALBA: "Scotland in Scottish Gaelic",
+        LEASH: "Line a walker may be pulled over, or by",
+        COIN: "Invent, as a term that may enter circulation",
+        ANKLE: "Place for a monitoring device or a small turn for the worse",
+        HUNG: "Split in a way that can lead to a second trial",
+        STEER: "Head in a particular direction, or a head of cattle",
+        EGGS: "Things often beaten before being folded",
+        EARSHOT: "Range hidden where one hears hot gossip?",
+        BYE: "Pass that costs a player a chance to play in round one",
+        ARRAYED: "Drawn up in ranks",
+        CHAR: "Fish that can be prepared by doing this to its skin",
+        USAGE: "What a dictionary documents rather than dictates",
+        TING: "High note from a spoon against a glass",
+        COCOA: "Dutch treatment may take some of its acidity away",
+        ONTO: "Aware of, as a scheme",
+        ERROR: "It may put an opposing player on base at no cost to his average",
+        ROSS: "Seamstress of flag lore",
+        DEEDS: "Records of transfers, or things done"
+      }
+    }
+  ];
+
+  // src/construction/compiled.ts
+  function compile({ day: day2, rows, links, clues, easy }) {
+    const book = new Map(Object.entries(clues).map(([answer, clue]) => [answer, { answer, clue: String(clue), tags: [] }]));
+    for (const link of links) {
+      const [a, b, tag] = link.split(":");
+      if (!tag || !book.has(a) || !book.has(b)) throw new Error(`Invalid link ${link}`);
+      book.get(a).tags.push(tag);
+      book.get(b).tags.push(tag);
+    }
+    const puzzle2 = puzzleFromRows(rows, day2, book);
+    puzzle2.seed = puzzle2.slots.findIndex((slot2) => slot2.direction === "Across" && slot2.cells.includes(Math.floor(puzzle2.letters.length / 2)));
+    if (book.size !== puzzle2.entries.length || puzzle2.pairs.length !== links.length) {
+      throw new Error(`${day2}: check clues and seed crossings`);
+    }
+    return { puzzle: puzzle2, easy: easy.map((word) => puzzle2.entries.findIndex((e) => e.answer === word)) };
+  }
+  var compiled = seven_default.map(compile);
+  var gardens = compiled.map((item) => item.puzzle);
+
+  // src/issue-week.ts
+  var release = /* @__PURE__ */ new Map([
+    ["2026-12-27", 6],
+    ["2026-12-28", 0],
+    ["2026-12-29", 1],
+    ["2026-12-30", 2],
+    ["2026-12-31", 3],
+    ["2027-01-01", 4],
+    ["2027-01-02", 5]
+  ]);
+  var weekIndex = (day2) => release.get(day2);
+  var hasSecondGrid = (day2) => day2 === "2026-11-27" || release.has(day2);
 
   // src/garden.ts
   var reach = 3;
@@ -1167,6 +1701,8 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     return scheduledNine[(offset - priorLarge) % scheduledNine.length];
   }
   function gridSizeForDay(day2) {
+    const index = weekIndex(day2);
+    if (index !== void 0) return gardens[index].size;
     const choice = scheduledGarden(day2);
     return choice?.[0] === "edition" ? editionSize(choice[1]) : template.length;
   }
@@ -1210,6 +1746,11 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
   };
   function puzzleForDay(day2, firstGrid2 = false) {
+    const index = weekIndex(day2);
+    if (!firstGrid2 && index !== void 0) return { ...gardens[index], day: day2 };
+    return rotationForDay(day2, firstGrid2);
+  }
+  function rotationForDay(day2, firstGrid2 = false) {
     const choice = firstGrid2 && day2 === secondGridDate ? void 0 : scheduledGarden(day2);
     const puzzle2 = choice?.[0] === "edition" ? authoredPuzzle(choice[1], choice[2], day2, clueBookForEdition(choice[1])) : legacyPuzzle(day2, choice?.[1], choice?.[2]);
     if (planSeeds(puzzle2).length < 4) throw new Error(`No reachable seeds for ${day2}`);
@@ -1371,6 +1912,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var text = (id, value) => {
     byId(id).textContent = value;
   };
+  var week = true ? void 0 : void 0;
   var today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
   var canvas = byId("garden");
   var tiles = byId("tiles");
@@ -1417,7 +1959,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var tileNodes = [];
   var clueNodes = /* @__PURE__ */ new Map();
   var slideDirections = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
-  var day = today;
+  var day = week?.[0].day ?? today;
   var firstGrid = false;
   var challenge = false;
   var attempt = "original";
@@ -1434,6 +1976,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var idleCap = 6e4;
   var lastAction = Date.now();
   function read(key) {
+    if (week) key = `preview:seven:v1:${key}`;
     if (sessionSaves.has(key)) return sessionSaves.get(key) ?? null;
     try {
       return localStorage.getItem(key);
@@ -1442,6 +1985,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
   }
   function store(key, data) {
+    if (week) key = `preview:seven:v1:${key}`;
     try {
       localStorage.setItem(key, data);
       sessionSaves.delete(key);
@@ -1452,7 +1996,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var originalKey = () => {
     const dateKey = `cross-pollinate:v1:${day}`;
     if (challenge) return `${dateKey}:challenge-2`;
-    return day === secondGridDate && !firstGrid ? `${dateKey}:new-grid` : dateKey;
+    return hasSecondGrid(day) && !firstGrid ? `${dateKey}:new-grid` : dateKey;
   };
   var viewKey = () => `${originalKey()}:view`;
   var replayKey = () => `${originalKey()}:replay`;
@@ -1473,6 +2017,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var solveSeconds = () => Math.max(1, Math.round((garden.ms ?? 0) / 1e3));
   var solveClock = () => `${Math.floor(solveSeconds() / 60)}:${String(solveSeconds() % 60).padStart(2, "0")}`;
   function sendTime() {
+    if (week) return;
     const token = read(playerKey);
     if (!reporting_default.solveUrl || !token || attempt !== "original" || garden.sent || !garden.ms || garden.solved.length !== puzzle.slots.length) return;
     const finished = garden;
@@ -1500,20 +2045,21 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     if (puzzle) draw();
   }
   function dateAtOffset(offset) {
+    if (week) return week[week.findIndex((item) => item.day === day) + offset]?.day ?? "";
     const date = /* @__PURE__ */ new Date(`${day}T12:00:00Z`);
     date.setUTCDate(date.getUTCDate() + offset);
     return date.toISOString().slice(0, 10);
   }
   function stepDate(offset) {
     const date = dateAtOffset(offset);
-    if (date <= today) openDay(date);
+    if (week ? date : date <= today) openDay(date);
   }
   var formatSize = (size) => `${size}\xD7${size}`;
   function previewDate() {
     const valid = dateInput.validity.valid;
     const extra = valid && hasChallengeGrid(dateInput.value);
-    text("date-preview", valid ? `${formatSize(gridSizeForDay(dateInput.value))} crossword${extra ? ", plus a harder challenge grid" : ""}` : "Choose today or an earlier date.");
-    const twoGrids = valid && dateInput.value === secondGridDate;
+    const twoGrids = valid && hasSecondGrid(dateInput.value);
+    text("date-preview", twoGrids ? "Open the new garden or resume the first grid with its own saves." : valid ? `${formatSize(gridSizeForDay(dateInput.value))} crossword${extra ? ", plus a harder challenge grid" : ""}` : "Choose today or an earlier date.");
     byId("open-puzzle").disabled = !valid;
     text("open-puzzle", twoGrids ? "Open new grid" : "Open puzzle");
     byId("open-first-grid").hidden = !twoGrids;
@@ -1523,18 +2069,20 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     for (const [id, offset, label] of [["prev", -1, "Previous garden"], ["next", 1, "Next garden"]]) {
       const date = dateAtOffset(offset);
       const button = byId(id);
-      const size = gridSizeForDay(date);
-      button.disabled = date > today;
+      const size = week ? puzzle.size : gridSizeForDay(date);
+      button.disabled = week ? !date : date > today;
       text(`${id}-size`, button.disabled ? "" : formatSize(size));
       button.setAttribute("aria-label", button.disabled ? label : `${label}, ${size} by ${size}`);
     }
   }
   function openDay(value, useFirstGrid = false, useChallenge = false) {
+    const candidate = week?.find((item) => item.day === value);
+    if (week && !candidate) return;
     day = value;
-    firstGrid = useFirstGrid && day === secondGridDate;
+    firstGrid = useFirstGrid && hasSecondGrid(day);
     challenge = useChallenge && hasChallengeGrid(day);
     attempt = read(viewKey()) === "replay" ? "replay" : "original";
-    puzzle = challenge ? challengeForDay(day) : puzzleForDay(day, firstGrid);
+    puzzle = candidate ?? (challenge ? challengeForDay(day) : puzzleForDay(day, firstGrid));
     tiles.style.setProperty("--grid-size", String(puzzle.size));
     document.querySelector("main").dataset.gridSize = String(puzzle.size);
     garden = restore();
@@ -1543,15 +2091,15 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     availableKinds = new Set(puzzle.slots.map((item) => plantKind(item.cells.length)));
     byId("plant-collection").style.setProperty("--types", String(availableKinds.size));
     const center = Math.floor(puzzle.soil.length / 2);
-    const throughCenter = puzzle.slots.find((candidate) => candidate.id !== puzzle.seed && candidate.cells.includes(center));
-    slot = [throughCenter, ...puzzle.slots].find((candidate) => candidate && !garden.solved.includes(candidate.id)) ?? puzzle.slots[puzzle.seed];
+    const throughCenter = puzzle.slots.find((candidate2) => candidate2.id !== puzzle.seed && candidate2.cells.includes(center));
+    slot = [throughCenter, ...puzzle.slots].find((candidate2) => candidate2 && !garden.solved.includes(candidate2.id)) ?? puzzle.slots[puzzle.seed];
     focus = slot.cells.find((cell) => !locked(puzzle, garden, cell)) ?? slot.cells[0];
     clueDirection = slot.direction;
     selectedSeed = "";
-    text("day-caption", `${challenge ? "CHALLENGE" : firstGrid ? "FIRST GRID" : value === today ? "TODAY" : "ARCHIVE"} \xB7 ${formatSize(puzzle.size)}`);
-    text("day-label", dateFormat.format(/* @__PURE__ */ new Date(`${day}T12:00:00Z`)));
+    text("day-caption", week ? "PREVIEW \xB7 11\xD711" : `${challenge ? "CHALLENGE" : firstGrid ? "FIRST GRID" : value === today ? "TODAY" : "ARCHIVE"} \xB7 ${formatSize(puzzle.size)}`);
+    text("day-label", week ? day : dateFormat.format(/* @__PURE__ */ new Date(`${day}T12:00:00Z`)));
     updateDateArrows();
-    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
+    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasSecondGrid(day) && !firstGrid ? "New garden. Tap the date to return to the first grid." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
     buildTiles();
     fillClues();
     update();
@@ -1849,6 +2397,23 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   });
   dateInput.max = today;
   byId("choose-date").addEventListener("click", () => {
+    if (week) {
+      const form = byId("date-form");
+      form.replaceChildren(form.querySelector(".modal-top"));
+      for (const item of week) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = item.day === day ? "primary" : "quiet";
+        button.textContent = item.day;
+        button.onclick = () => {
+          picker.close();
+          openDay(item.day);
+        };
+        form.append(button);
+      }
+      picker.showModal();
+      return;
+    }
     dateInput.value = day;
     previewDate();
     picker.showModal();
@@ -1863,9 +2428,9 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     openDay(dateInput.value);
   });
   byId("open-first-grid").addEventListener("click", () => {
-    if (dateInput.value !== secondGridDate) return;
+    if (!hasSecondGrid(dateInput.value)) return;
     picker.close();
-    openDay(secondGridDate, true);
+    openDay(dateInput.value, true);
   });
   byId("open-challenge-grid").addEventListener("click", () => {
     if (!hasChallengeGrid(dateInput.value)) return;
@@ -1894,7 +2459,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   directionButtons.forEach((button) => button.addEventListener("click", () => changeDirection(button.dataset.direction)));
   slideButtons.forEach((button) => button.addEventListener("click", () => throwSeed(button.dataset.slide)));
   setTheme(read("cross-pollinate:theme") === "dark");
-  var linkParts = location.hash.slice(1).split("&");
+  var linkParts = week ? [] : location.hash.slice(1).split("&");
   var playerLink = linkParts.find((part) => part.startsWith("player="))?.slice(7);
   if (playerLink && /^[0-9a-f]{16,64}$/.test(playerLink)) store(playerKey, playerLink);
   var linkedChallenge = linkParts.includes("challenge") ? latestChallengeDate(today) : void 0;

@@ -1,5 +1,9 @@
 # Changelog
 
+## December 27, 2026. Seven new Cross-Pollinate gardens
+
+A new 11×11 puzzle opens each day through January 2 UTC. Use Open first grid in the date picker to return to earlier progress.
+
 ## December 27, 2026. Field Note 063
 
 Sharp line. Blurry ball. Adjust shutter angle, recording rate and ball speed in a tennis replay. Switch off brightness matching to see how a shorter exposure affects the picture.
