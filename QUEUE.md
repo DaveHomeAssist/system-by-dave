@@ -285,14 +285,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
   - `branch_or_pr:` `verify/seven-gardens-dec27`
   - `done_when:` Verify Pages, dated clues and prior progress on the canonical puzzle route.
 
-- [ ] **Q-024** (P2) Publish the December 27 Field Note on the mirror
-  - `status:` `claimed`
+- [x] **Q-024** (P2) Publish the December 27 Field Note on the mirror
+  - `status:` `done`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2026-12-27T08:03:27-05:00`
   - `lease_until:` `2026-12-27T10:03:27-05:00`
   - `branch_or_pr:` `verify/avbd-field-note-063`
   - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
-  - `notes:` December 27, 2026. Preserve all earlier editions and the December 25 gap.
+  - `notes:` 2026-12-27. Verified 063 on both sites, including the interactive reader and all story hashes. [PR 752](https://github.com/DaveHomeAssist/system-by-dave/pull/752) merged as `4524d23823b3453ec992ca2a270af1a06f7051da`.
 
 - [x] **Q-023** (P2) Publish the December 26 Field Note on the mirror
   - `status:` `done`
