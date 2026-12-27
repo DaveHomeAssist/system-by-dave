@@ -40,6 +40,8 @@ In 061, compare two NDI Studio Monitor receivers using the same camera. Change L
 
 In 062, pause on 10:00. A 5% crop per edge removes 96 source pixels at the left. The 1 ends at pixel 86 and the 0 starts at 126. Change Display Area to Full Pixel on the illustrated BRAVIA with 1080p video and Wide Mode set to Full. Check the 1 and all four marks. Cropping the feed before it reaches the TV defeats this fix. Moving the clock inward can hide the loss. Test all 36 combinations, reset, shared state and print. The crop amounts are illustrative.
 
+In 063, a locked camera at 60 fps shows a tennis ball beside a sharp court line in the replay crop. At 240 ball widths per second the ball travels two widths during a 180° exposure. Try 22.5° and the ball travels a quarter of its width. Verify 1/120 s and 1/960 s, the cost of three stops, the stationary control and the two brightness modes. Test all 72 combinations, reset, link restoration and the print diagram. This is a linear light simulation with constant horizontal speed.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.
