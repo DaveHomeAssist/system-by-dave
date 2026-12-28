@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iUfvfg0Wmli1nvGl/QYhNV4m8b2ssc9zEu9HOe9CXuU='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gQ2cnXFmtVqEHpKD+IT531NwKxroGvx77Y9+p+SOOeg='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -406,6 +406,13 @@ dialog::backdrop{background:#111a13a0}
       <button class="quiet" type="button" id="open-first-grid" hidden>Open first grid</button>
       <button class="quiet" type="button" id="open-challenge-grid" hidden>Open challenge grid</button>
     </div>
+  </form>
+</dialog>
+<dialog id="sharing" aria-labelledby="sharing-heading">
+  <form method="dialog" class="help-content">
+    <h2 id="sharing-heading">Private solve times</h2>
+    <p id="sharing-message" role="status"></p>
+    <button class="primary">Back to the garden</button>
   </form>
 </dialog>
 <dialog id="instructions">
@@ -2143,25 +2150,62 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   }
   var solveSeconds = () => Math.max(1, Math.round((garden.ms ?? 0) / 1e3));
   var solveClock = () => `${Math.floor(solveSeconds() / 60)}:${String(solveSeconds() % 60).padStart(2, "0")}`;
-  function sendTime() {
-    if (week) return;
+  var pendingKey = "cross-pollinate:pending-times:v1";
+  var sending = /* @__PURE__ */ new Set();
+  function pending() {
+    try {
+      const value = JSON.parse(read(pendingKey) || "{}");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch {
+      return {};
+    }
+  }
+  async function postTime(token, payload) {
+    const response = await fetch(reporting_default.solveUrl, {
+      method: "POST",
+      keepalive: true,
+      redirect: "error",
+      credentials: "omit",
+      body: JSON.stringify({ ...payload, token })
+    });
+    return response.status === 204;
+  }
+  function flushTimes() {
+    if (week || !reporting_default.solveUrl) return;
     const token = read(playerKey);
-    if (!reporting_default.solveUrl || !token || attempt !== "original" || garden.sent || !garden.ms || garden.solved.length !== puzzle.slots.length) return;
-    const finished = garden;
-    const key = saveKey();
-    const body = JSON.stringify({
-      token,
+    if (!token) return;
+    for (const [key, report] of Object.entries(pending())) {
+      if (sending.has(key) || !/^cross-pollinate:v1:\d{4}-\d{2}-\d{2}(:new-grid|:challenge-2)?$/.test(key)) continue;
+      sending.add(key);
+      postTime(token, report).then((accepted) => {
+        if (!accepted || read(playerKey) !== token) return;
+        const saved = read(key);
+        if (saved) {
+          const state = JSON.parse(saved);
+          state.sent = true;
+          store(key, JSON.stringify(state));
+        }
+        if (key === saveKey()) garden.sent = true;
+        const remaining = pending();
+        delete remaining[key];
+        store(pendingKey, JSON.stringify(remaining));
+      }).catch(() => {
+      }).finally(() => sending.delete(key));
+    }
+  }
+  function sendTime() {
+    if (week || !reporting_default.solveUrl || !read(playerKey) || attempt !== "original" || garden.sent || !garden.ms || garden.solved.length !== puzzle.slots.length) return;
+    const queue = pending();
+    queue[saveKey()] = {
       day,
       grid: challenge ? "challenge" : firstGrid ? "first" : "daily",
       size: puzzle.size,
       clues: puzzle.slots.length,
       seconds: solveSeconds(),
       hints: garden.hints.length
-    });
-    fetch(reporting_default.solveUrl, { method: "POST", mode: "no-cors", keepalive: true, body }).then(() => {
-      finished.sent = true;
-      store(key, JSON.stringify(finished));
-    }).catch(() => void 0);
+    };
+    store(pendingKey, JSON.stringify(queue));
+    flushTimes();
   }
   function setTheme(dark) {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -2497,7 +2541,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     byId("keyboard").append(line);
   }
   document.addEventListener("keydown", (event) => {
-    if (help.open || picker.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (help.open || picker.open || byId("sharing").open || event.altKey || event.ctrlKey || event.metaKey) return;
     const boardFocused = event.target instanceof Element && event.target.closest("#tiles");
     const direction = slideDirections[event.key];
     if (direction && selectedSeed) {
@@ -2593,10 +2637,40 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   slideButtons.forEach((button) => button.addEventListener("click", () => throwSeed(button.dataset.slide)));
   setTheme(read("cross-pollinate:theme") === "dark");
   var linkParts = week ? [] : location.hash.slice(1).split("&");
-  var playerLink = linkParts.find((part) => part.startsWith("player="))?.slice(7);
-  if (playerLink && /^[0-9a-f]{16,64}$/.test(playerLink)) store(playerKey, playerLink);
+  async function connectPlayer() {
+    if (week) return;
+    const parts = location.hash.slice(1).split("&");
+    const token = parts.find((part) => part.startsWith("player="))?.slice(7);
+    if (!token) return;
+    const rest = parts.filter((part) => !part.startsWith("player=")).join("&");
+    history.replaceState(history.state, "", location.pathname + location.search + (rest ? "#" + rest : ""));
+    const dialog = byId("sharing");
+    if (!dialog.open) dialog.showModal();
+    text("sharing-message", "Checking the private link\u2026");
+    try {
+      if (/^[0-9a-f]{16,64}$/.test(token) && await postTime(token, { check: true })) {
+        store(playerKey, token);
+        text("sharing-message", sessionSaves.has(playerKey) ? "This browser cannot save setup. Open the private link in a regular browser tab." : "Solve sharing is on. Original solve times and hint counts will be shared with Dave from this browser. Replays stay private.");
+        sendTime();
+        flushTimes();
+        return;
+      }
+    } catch {
+    }
+    text("sharing-message", "Could not verify the link. Check your connection and open the private link again.");
+  }
   var linkedChallenge = linkParts.includes("challenge") ? latestChallengeDate(today) : void 0;
   openDay(linkedChallenge ?? day, false, Boolean(linkedChallenge));
+  if (!week) {
+    void connectPlayer();
+    flushTimes();
+    window.addEventListener("hashchange", connectPlayer);
+    window.addEventListener("online", flushTimes);
+    window.addEventListener("pageshow", flushTimes);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) flushTimes();
+    });
+  }
   new ResizeObserver(draw).observe(byId("board"));
   var hooks = window;
   hooks.render_game_to_text = () => JSON.stringify({
