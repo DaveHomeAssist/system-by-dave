@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DuykJcLgrUzsUTCId5aKYIS3lBqW0+JD0G4QFjhq3pQ='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oj0Dmpgiin5hAQ3wF0PS3oVJhVXnLuv1qGdr3/stO6U='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -96,7 +96,14 @@ canvas,.tiles{position:absolute;inset:0;width:100%;height:100%}
 .current-top>div{position:absolute;top:4px;right:5px;display:flex;gap:3px}
 .current-top>span{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .current-top button,.plain-icon{background:transparent;border:1px solid var(--line);border-radius:6px;width:44px;height:44px;font:21px/.8 var(--serif)}
-#current-clue{font:700 clamp(16px,2vw,23px)/1.15 var(--serif);margin:2px 0 5px;overflow-wrap:anywhere}
+#clue-reader .help-content{display:flex;flex-direction:column;max-height:calc(85dvh - 2.5rem)}
+#reader-clue{min-height:0;overflow-y:auto}
+@media(max-height:500px){#clue-reader{padding:6px;max-height:96dvh}#clue-reader .help-content{padding:4px;max-height:calc(96dvh - 16px)}}
+#clue-reader h2{font:700 1rem var(--sans);color:var(--green);margin:0}
+#reader-clue{font:700 max(24px,1.5rem)/1.3 var(--serif);margin:14px 0 22px;overflow-wrap:anywhere}
+#clue-reader button{min-height:44px;width:100%;white-space:normal}
+#current-label::after{content:' ↗';font-weight:700}
+#current-clue{display:block;width:100%;text-align:left;background:transparent;border:0;padding:0;font:700 clamp(16px,2vw,23px)/1.15 var(--serif);margin:2px 0 5px;overflow-wrap:anywhere}
 #current-answer{color:var(--muted);font-size:11px}
 .clues{flex:1;display:flex;min-height:0;flex-direction:column;overflow:hidden}
 .clue-top{padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -366,7 +373,7 @@ dialog::backdrop{background:#111a13a0}
 }
 @media (max-width:350px) and (max-height:590px) and (orientation:portrait){
  .shell .sidebar:not(.show-clues) .current{min-height:71px}
- .shell .sidebar .keyboard{min-height:103px}
+ .shell .sidebar .keyboard{min-height:109px;gap:2px}
 }
 @media (min-width:351px) and (max-width:720px) and (orientation:portrait) and (max-height:700px){
  #current-clue{font-size:17px}
@@ -430,7 +437,7 @@ dialog::backdrop{background:#111a13a0}
       <div class="sidebar">
         <section class="current" aria-label="Selected clue">
           <div class="current-top"><span id="current-label"></span><div><button id="previous-clue" aria-label="Previous unsolved clue">‹</button><button id="next-clue" aria-label="Next unsolved clue">›</button></div></div>
-          <div id="current-clue"></div>
+          <button type="button" id="current-clue" aria-haspopup="dialog" title="Read full clue"></button>
           <div id="current-answer" aria-label="Answer length"></div>
         </section>
         <section id="seed-panel" class="seed-panel" aria-label="Wildcard actions" hidden>
@@ -453,6 +460,13 @@ dialog::backdrop{background:#111a13a0}
     <footer><div class="garden-notices"><span id="vine-notice" role="status" aria-live="polite" aria-atomic="true"></span><span id="notice" role="status" aria-live="polite"></span></div><span class="desktop-tip">Type to fill · Space switches direction · Arrows move</span></footer>
   </main>
 </div>
+<dialog id="clue-reader" aria-labelledby="reader-label" aria-describedby="reader-clue">
+  <form method="dialog" class="help-content">
+    <h2 id="reader-label"></h2>
+    <p id="reader-clue"></p>
+    <button class="primary">Back to the garden</button>
+  </form>
+</dialog>
 <dialog id="garden-picker" aria-labelledby="garden-picker-title">
   <form method="dialog" class="help-content" id="date-form">
     <div class="modal-top"><h2 id="garden-picker-title">Choose a garden</h2><button type="button" class="quiet" id="close-picker" aria-label="Close date picker">×</button></div>
@@ -486,7 +500,7 @@ dialog::backdrop{background:#111a13a0}
   <form method="dialog" class="help-content">
     <div class="modal-top"><h2>How to play</h2><button class="quiet" aria-label="Close instructions">×</button></div>
     <ol>
-      <li>The center word is planted for you. Select a tile or clue and type your answer. Squares with a sprig are garden soil. On a phone, tap Clues to put the keys away and tap a square to type again. Tap a tile again, or press Space, to switch between Across and Down.</li>
+      <li>The center word is planted for you. Select a tile or clue and type your answer. Tap the current clue to read it in full. Squares with a sprig are garden soil. On a phone, tap Clues to put the keys away and tap a square to type again. Tap a tile again, or press Space, to switch between Across and Down.</li>
       <li>Correct answers bloom automatically. Answers of eight or more letters grow vines that can reveal one letter in a nearby clue. Solve two crossing answers with a shared theme to earn a golden wildcard seed.</li>
       <li>Select a seed in the soil and plant it to reveal one letter in a nearby unsolved clue. The arrows slide it across soil until an edge or obstacle stops it. A move must leave a clue within reach.</li>
     </ol>
@@ -3138,8 +3152,15 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
     byId("keyboard").append(line);
   }
+  var reader = byId("clue-reader");
+  byId("current-clue").addEventListener("click", () => {
+    text("reader-label", slot.number + " " + slot.direction + " \xB7 " + slot.cells.length + " letters");
+    text("reader-clue", puzzle.entries[slot.id].clue);
+    reader.showModal();
+    reader.scrollTop = 0;
+  });
   document.addEventListener("keydown", (event) => {
-    if (help.open || picker.open || byId("sharing").open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (reader.open || help.open || picker.open || byId("sharing").open || event.altKey || event.ctrlKey || event.metaKey) return;
     const boardFocused = event.target instanceof Element && event.target.closest("#tiles");
     const direction = slideDirections[event.key];
     if (direction && selectedSeed) {
