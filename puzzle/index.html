@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JhDa3e6BwJjCuZAvkYGrmXPQXbgnzKUV1R5t8BLgEg4='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8Kg0JibiTpfb4TtLWc/XId87ESOhEjYSQXvFOwTxEzo='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -79,6 +79,10 @@ canvas,.tiles{position:absolute;inset:0;width:100%;height:100%}
 .tile.revealed .letter{color:#7c442f}
 .tile:disabled{opacity:1}
 .tile.seed-tile{color:#fff0bf}
+.tile .letter{display:block;transform:scale(var(--unzoom,1))}
+.tile .number{transform:scale(var(--unzoom,1));transform-origin:0 0}
+.key-row button span{display:block;pointer-events:none;transform:scale(min(1,calc(var(--unzoom,1) * 1.35)))}
+.text-probe{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;font-size:100px;line-height:1}
 .bed-foot{justify-content:start;flex-wrap:wrap;font-size:10px;gap:clamp(9px,1.6vw,22px);color:#e5e9d1}
 .bed-foot span{display:flex;align-items:center;gap:5px}
 .legend{width:8px;height:8px;border-radius:50%;display:inline-block;background:#b6cc88}
@@ -235,7 +239,7 @@ dialog::backdrop{background:#111a13a0}
 @media (max-width:720px) and (orientation:portrait), (any-pointer:coarse) and (orientation:landscape) and (max-height:500px){
  .tile[data-cell]{container-type:size}
  .tile .number{top:6%;left:9%;font-size:29cqh!important}
- .tile .letter{position:absolute;top:31%;line-height:1;left:0;width:100%;text-align:center;font-size:67cqh!important}
+ .tile .letter{position:absolute;top:31%;line-height:1;left:0;width:100%;text-align:center;font-size:67cqh!important;transform-origin:50% 0}
  .key-row button{line-height:1}
 }
 @media (max-width:720px) and (orientation:portrait) and (min-aspect-ratio:1/2){
@@ -1437,6 +1441,304 @@ YES|RSVP that reserves a seat|speech
     }
   ];
 
+  // src/construction/open-week.json
+  var open_week_default = [
+    {
+      day: "Monday",
+      rows: [
+        "####LACE###",
+        "####INHALES",
+        "####EYESORE",
+        "######RECON",
+        "#####NUDIST",
+        "####LAB####",
+        "GOSSIP#####",
+        "EXACT######",
+        "REGATTA####",
+        "SNARLED####",
+        "###FEED####"
+      ],
+      links: [
+        "GOSSIP:SAGA:stories",
+        "LACE:CHERUB:decoration",
+        "RECON:LOCI:places",
+        "FEED:SCARF:eating",
+        "INHALES:EASED:relief"
+      ],
+      easy: [
+        "LACE",
+        "EXACT",
+        "FEED",
+        "OXEN",
+        "TEE",
+        "EROS",
+        "SCARF"
+      ],
+      clues: {
+        LACE: "Material that can be made on a pillow with bobbins",
+        INHALES: "Takes in a whole room\u2019s atmosphere?",
+        EYESORE: "What a neighborhood beautification committee might want screened",
+        RECON: "Advance look behind the lines, informally",
+        NUDIST: "Camper who can pack particularly light?",
+        LAB: "Place where a culture may change overnight",
+        GOSSIP: "It gets around even if its subjects stay home",
+        EXACT: "Demand and get, as a heavy price",
+        REGATTA: "Meet where a shell might take a beating",
+        SNARLED: "Growled, or got into a tangle",
+        FEED: "What you scroll through at breakfast or scatter at the barn",
+        GERS: "Felt homes on the Mongolian steppe, to locals",
+        OXEN: "Draft team often seen in a yoke",
+        SAGA: "Long story that might begin in Iceland",
+        SCARF: "Wolf down, or something wound around",
+        LIE: "What a golfer checks before choosing a club",
+        LITTLE: "Hardly at all, as in \u201CI ___ suspected\u201D",
+        ANY: "Even one will do",
+        NAP: "Just a few minutes of sleep may leave a cheek creased",
+        TEE: "Small support driven into the ground before a drive",
+        CHERUB: "Winged child in a ceiling painting",
+        ADD: "Do a column of figures",
+        EASED: "Let up, as a strain",
+        LOCI: "Sets of points satisfying given conditions",
+        EROS: "Greek counterpart of Cupid",
+        SENT: "Moved to the other side of the outbox"
+      }
+    },
+    {
+      day: "Tuesday",
+      rows: [
+        "###STAY####",
+        "OBSCURE####",
+        "RETORTS####",
+        "CLOWN######",
+        "SAPLING####",
+        "####PEN####",
+        "####SWALLOW",
+        "######WAIVE",
+        "####SKINNED",
+        "####RENDERS",
+        "####INGS###"
+      ],
+      links: [
+        "CLOWN:SCOWL:expression",
+        "SAPLING:TURNIPS:growing",
+        "OBSCURE:ART:gallery",
+        "SWALLOW:LANDS:flight",
+        "RENDERS:LINE:drawing"
+      ],
+      easy: [
+        "CLOWN",
+        "SAPLING",
+        "ORCS",
+        "TURNIPS",
+        "LINE",
+        "SCOWL"
+      ],
+      clues: {
+        STAY: "Order that can give a condemned person more time",
+        OBSCURE: "Hide in plain sight, or hard to make out",
+        RETORTS: "Comebacks with a second life in a chemistry class",
+        CLOWN: "Performer who might be paid to take a pie",
+        SAPLING: "Future source of shade, currently tied to a stake",
+        PEN: "Where a writer might keep the pigs?",
+        SWALLOW: "Do what pride and a pill might both require",
+        WAIVE: "Let go of, as a fee",
+        SKINNED: "Scraped, as a knee on a sliding runner",
+        RENDERS: "Delivers, as a verdict, or melts down, as fat",
+        INGS: "Danny who scored for Southampton and Aston Villa",
+        ORCS: "Fantasy foot soldiers in the service of Sauron",
+        BELA: "Lugosi who made a cape menacing",
+        STOP: "Aperture setting, after F",
+        SCOWL: "Look that turns down at the corners",
+        TURNIPS: "Roots proverbially short on blood",
+        SRI: "Honorific at the beginning of an island nation\u2019s name",
+        ART: "Something a fence might move out of a gallery",
+        NEW: "Unfamiliar, or fresh off the press",
+        KEN: "Range of knowledge, especially when exceeded",
+        YES: "Word that may come with a nod",
+        GNAWING: "Persistent, like a doubt with teeth",
+        LANDS: "Touches down, or brings in a big client",
+        LINE: "What a forgetful performer might call for",
+        OVER: "Across the plate, or past the finish",
+        WEDS: "Joins two parties with a few words"
+      }
+    },
+    {
+      day: "Wednesday",
+      rows: [
+        "####MASHA##",
+        "####ASHAMED",
+        "####CHATEAU",
+        "######DENSE",
+        "#####HORDES",
+        "####RAW####",
+        "GLARES#####",
+        "OASIS######",
+        "FISSURE####",
+        "FREEMAN####",
+        "##TREND####"
+      ],
+      links: [
+        "GLARES:LAIR:predator",
+        "OASIS:ASSET:resources",
+        "TREND:RISER:increase",
+        "CHATEAU:SHADOW:architecture",
+        "HORDES:HATER:crowd"
+      ],
+      easy: [
+        "ASHAMED",
+        "OASIS",
+        "TREND",
+        "ASSET",
+        "MAC",
+        "GLARES"
+      ],
+      clues: {
+        MASHA: "Russian diminutive of Maria paired with a bear in a cartoon",
+        ASHAMED: "Unable to meet someone\u2019s gaze after a misdeed",
+        CHATEAU: "Estate whose name may be followed by a vintage",
+        DENSE: "Like fog or a reader who misses the point",
+        HORDES: "What a turnstile operator might face after the gates open",
+        RAW: "As yet unedited, like some footage",
+        GLARES: "Looks that could turn a room chilly",
+        OASIS: "Green spot that might prove a mirage",
+        FISSURE: "Opening in a rock or a party",
+        FREEMAN: "Morgan who played a prisoner called Red",
+        TREND: "Direction indicated by a series of points",
+        GOFF: "Jared who quarterbacked the Rams in Super Bowl LIII",
+        LAIR: "Hideaway for a villain or a wolf",
+        ASSET: "Something on the left of a conventional balance sheet",
+        RISER: "Part of a flight that no one steps on",
+        MAC: "British raincoat, for short",
+        RESUME: "Pick up again, or what might get you picked for a job",
+        ASH: "What a fire can make of a tree with the same name",
+        HAS: "Keeps in one\u2019s possession",
+        RAN: "Turned up in print, as a story",
+        SHADOW: "Double that can grow taller toward evening",
+        END: "What a loose thread may have",
+        HATER: "Critic unlikely to be won over, in slang",
+        AMEND: "Change the wording of a motion",
+        EASE: "Facility that comes with practice",
+        DUES: "Price of belonging"
+      }
+    },
+    {
+      day: "Thursday",
+      rows: [
+        "##ABHOR####",
+        "BALLADS####",
+        "OUTAGES####",
+        "ORANG######",
+        "SARCASM####",
+        "####RAY####",
+        "####DISCUSS",
+        "######TONAL",
+        "####UTERINE",
+        "####PIRATED",
+        "####STYLE##"
+      ],
+      links: [
+        "BALLADS:ODE:verse",
+        "SARCASM:BOOS:disapproval",
+        "DISCUSS:MYSTERY:bookclub",
+        "TONAL:CORAL:color",
+        "OUTAGES:RSS:news"
+      ],
+      easy: [
+        "OUTAGES",
+        "AURA",
+        "BLANC",
+        "CORAL",
+        "RSS"
+      ],
+      clues: {
+        ABHOR: "Have no stomach for at all",
+        BALLADS: "Stories passed from singer to singer",
+        OUTAGES: "Interruptions that can leave a whole city in the dark",
+        ORANG: "Ape in a shortened name meaning person in Malay",
+        SARCASM: "Praise delivered with a knife in it",
+        RAY: "Line with a beginning but no other end",
+        DISCUSS: "Talk over, as a proposal",
+        TONAL: "Like a language in which pitch can change a word\u2019s meaning",
+        UTERINE: "Relating to the first home a person occupies",
+        PIRATED: "Lifted on the high seas or copied without permission",
+        STYLE: "What a house manual sets for a publication",
+        BOOS: "Reviews delivered without a single word, from the cheap seats",
+        AURA: "Warning some people get before a migraine",
+        ALTAR: "Place to exchange promises before witnesses",
+        BLANC: "White on a French wine label",
+        HAGGARD: "Drawn from lack of sleep, or Merle of country music",
+        UPS: "Raises, as the stakes",
+        ODE: "Lines addressed to something that rarely replies",
+        SAI: "Okinawan weapon with three prongs",
+        TIT: "Small British bird that may be blue or great",
+        RSS: "Feed format for a blog reader, briefly",
+        MYSTERY: "Section of a bookshop where a body is almost expected",
+        CORAL: "Reef builder or a shade of pink",
+        UNITE: "Bring into a single body",
+        SANE: "Of sound judgment",
+        SLED: "Vehicle whose runners get nowhere on dry pavement"
+      }
+    },
+    {
+      day: "Friday",
+      rows: [
+        "####HAMLETS",
+        "####ANAEMIA",
+        "####HARMONY",
+        "######TOTES",
+        "#####WINE##",
+        "####TON####",
+        "##TURN#####",
+        "CURLY######",
+        "ONETIME####",
+        "ETERNAL####",
+        "DOSAGES####"
+      ],
+      links: [
+        "HAMLETS:EMOTE:theater",
+        "WINE:LEMON:acidity",
+        "HARMONY:MARTIN:music",
+        "TURN:TREES:autumn",
+        "CURLY:TRYING:comedy"
+      ],
+      easy: [
+        "WINE",
+        "COED",
+        "ANA",
+        "LEMON",
+        "HARMONY"
+      ],
+      clues: {
+        HAMLETS: "Small settlements that sound like a casting call for Danish princes",
+        ANAEMIA: "British diagnosis when the count comes up short on red cells",
+        HARMONY: "What a barbershop might produce without cutting a thing",
+        TOTES: "Carries by hand, or canvas bags at a farmers market",
+        WINE: "Something given time to breathe after coming out of a cellar",
+        TON: "An awful lot to lift",
+        TURN: "Moment in the spotlight, or a change for the worse",
+        CURLY: "Stooge whose nickname was at odds with his shaved head",
+        ONETIME: "Former, as a rival now on the same ticket",
+        ETERNAL: "Like the flame at a memorial, by intention",
+        DOSAGES: "Amounts that may vary by body weight on a label",
+        COED: "Like a school that abandoned single sex admission, briefly",
+        UNTO: "Old preposition before \u201Citself\u201D in a phrase about a law",
+        TREES: "Drives a quarry up a trunk",
+        ULTRA: "Beyond the usual limits, as a prefix",
+        HAH: "Short sound of triumph or disbelief",
+        TRYING: "Making an effort, or making patience necessary",
+        ANA: "Santa ___, a city or a wind",
+        WON: "Took the pot, or what might be in it in Seoul",
+        MAE: "West with a reputation for double meanings",
+        MARTIN: "Dean who shared a bill with Jerry Lewis",
+        ELS: "Elevated trains, to city commuters",
+        LEMON: "Purchase that spends more time in the shop than on the road, in slang",
+        EMOTE: "Play to the back row, perhaps too much",
+        TINE: "Point of contact with a pitchfork",
+        SAYS: "Maintains, without necessarily providing evidence"
+      }
+    }
+  ];
+
   // src/construction/compiled.ts
   function compile({ day: day2, rows, links, clues, easy }) {
     const book = new Map(Object.entries(clues).map(([answer, clue]) => [answer, { answer, clue: String(clue), tags: [] }]));
@@ -1455,6 +1757,7 @@ YES|RSVP that reserves a seat|speech
   }
   var compiled = seven_default.map(compile);
   var gardens = compiled.map((item) => item.puzzle);
+  var openGardens = open_week_default.map((issue) => compile(issue).puzzle);
 
   // src/construction/dec27.json
   var dec27_default = {
@@ -1543,6 +1846,7 @@ YES|RSVP that reserves a seat|speech
     ["2027-01-03", 6]
   ]);
   var weekIndex = (day2) => release.get(day2);
+  var revisedWeekday = (day2) => (release.get(day2) ?? 7) < 5;
   var hasSecondGrid = (day2) => day2 === "2026-11-27" || release.has(day2);
 
   // src/garden.ts
@@ -1922,9 +2226,11 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       ASSURE: "Give one\u2019s word to"
     }
   };
-  function puzzleForDay(day2, firstGrid2 = false) {
+  function puzzleForDay(day2, firstGrid2 = false, retired2 = false) {
     const index = weekIndex(day2);
-    if (!firstGrid2 && index !== void 0) return { ...gardens2[index], day: day2 };
+    if (!firstGrid2 && index !== void 0) {
+      return { ...(revisedWeekday(day2) && !retired2 ? openGardens : gardens2)[index], day: day2 };
+    }
     return rotationForDay(day2, firstGrid2);
   }
   function rotationForDay(day2, firstGrid2 = false) {
@@ -2090,7 +2396,8 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     byId(id).textContent = value;
   };
   var week = true ? void 0 : void 0;
-  var today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  var now = /* @__PURE__ */ new Date();
+  var today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
   var canvas = byId("garden");
   var tiles = byId("tiles");
   var clueList = byId("clues");
@@ -2139,6 +2446,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var day = week?.[0].day ?? today;
   var firstGrid = false;
   var challenge = false;
+  var retired = false;
   var attempt = "original";
   var puzzle;
   var garden;
@@ -2173,11 +2481,18 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var originalKey = () => {
     const dateKey = `cross-pollinate:v1:${day}`;
     if (challenge) return `${dateKey}:challenge-2`;
-    return hasSecondGrid(day) && !firstGrid ? `${dateKey}:new-grid` : dateKey;
+    if (!hasSecondGrid(day) || firstGrid) return dateKey;
+    return revisedWeekday(day) && !retired ? `${dateKey}:open-grid` : `${dateKey}:new-grid`;
   };
   var viewKey = () => `${originalKey()}:view`;
   var replayKey = () => `${originalKey()}:replay`;
   var saveKey = () => attempt === "replay" ? replayKey() : originalKey();
+  function startedRetired() {
+    if (!revisedWeekday(day)) return false;
+    const old = puzzleForDay(day, false, true);
+    const saved = readGardenSave(old, read(`cross-pollinate:v1:${day}:new-grid`));
+    return Boolean(saved && saved.ink.filter(Boolean).length > old.slots[old.seed].cells.length);
+  }
   function restore() {
     return readGardenSave(puzzle, read(saveKey())) ?? newGarden(puzzle);
   }
@@ -2185,11 +2500,11 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     store(saveKey(), JSON.stringify(garden));
   }
   function countTime() {
-    const now = Date.now();
+    const now2 = Date.now();
     if (garden.solved.length < puzzle.slots.length) {
-      garden.ms = (garden.ms ?? 0) + Math.min(Math.max(now - lastAction, 0), idleCap);
+      garden.ms = (garden.ms ?? 0) + Math.min(Math.max(now2 - lastAction, 0), idleCap);
     }
-    lastAction = now;
+    lastAction = now2;
   }
   var solveSeconds = () => Math.max(1, Math.round((garden.ms ?? 0) / 1e3));
   var solveClock = () => `${Math.floor(solveSeconds() / 60)}:${String(solveSeconds() % 60).padStart(2, "0")}`;
@@ -2218,7 +2533,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const token = read(playerKey);
     if (!token) return;
     for (const [key, report] of Object.entries(pending())) {
-      if (sending.has(key) || !/^cross-pollinate:v1:\d{4}-\d{2}-\d{2}(:new-grid|:challenge-2)?$/.test(key)) continue;
+      if (sending.has(key) || !/^cross-pollinate:v1:\d{4}-\d{2}-\d{2}(:new-grid|:open-grid|:challenge-2)?$/.test(key)) continue;
       sending.add(key);
       postTime(token, report).then((accepted) => {
         if (!accepted || read(playerKey) !== token) return;
@@ -2295,8 +2610,9 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     day = value;
     firstGrid = useFirstGrid && hasSecondGrid(day);
     challenge = useChallenge && hasChallengeGrid(day);
+    retired = !week && !challenge && !firstGrid && startedRetired();
     attempt = read(viewKey()) === "replay" ? "replay" : "original";
-    puzzle = candidate ?? (challenge ? challengeForDay(day) : puzzleForDay(day, firstGrid));
+    puzzle = candidate ?? (challenge ? challengeForDay(day) : puzzleForDay(day, firstGrid, retired));
     tiles.style.setProperty("--grid-size", String(puzzle.size));
     document.querySelector("main").dataset.gridSize = String(puzzle.size);
     garden = restore();
@@ -2576,7 +2892,9 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     line.className = "key-row";
     for (const char of row) {
       const key = document.createElement("button");
-      key.textContent = char;
+      const glyph = document.createElement("span");
+      glyph.textContent = char;
+      key.append(glyph);
       if (char === "\u232B") key.setAttribute("aria-label", "Backspace");
       key.addEventListener("click", () => char === "\u232B" ? erase() : writeLetter(char));
       line.append(key);
@@ -2715,6 +3033,15 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     });
   }
   new ResizeObserver(draw).observe(byId("board"));
+  var textProbe = document.createElement("span");
+  textProbe.className = "text-probe";
+  textProbe.textContent = "A";
+  textProbe.setAttribute("aria-hidden", "true");
+  document.body.append(textProbe);
+  new ResizeObserver(() => {
+    const zoom = textProbe.offsetHeight / 100;
+    document.documentElement.style.setProperty("--unzoom", String(zoom > 1.02 ? 1 / zoom : 1));
+  }).observe(textProbe);
   var hooks = window;
   hooks.render_game_to_text = () => JSON.stringify({
     mode: garden.solved.length === puzzle.slots.length ? "won" : "playing",

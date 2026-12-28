@@ -1,5 +1,9 @@
 # Changelog
 
+## December 27, 2026. Cross-Pollinate phone review fixes
+
+The December 28 to January 1 gardens use open diagonal grids, the puzzle changes at your own midnight and large system text no longer pushes letters out of their squares. A board you already started keeps its shape and your letters.
+
 ## December 27, 2026. Seven new Cross-Pollinate gardens
 
 A new 11×11 puzzle opens each day through January 2 UTC. Use Open first grid in the date picker to return to earlier progress.
