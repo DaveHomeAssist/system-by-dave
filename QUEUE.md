@@ -277,6 +277,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-028** (P1) Publish five revised Cross-Pollinate gardens
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T22:16:49-05:00`
+  - `lease_until:` `2026-12-28T00:16:49-05:00`
+  - `branch_or_pr:` `verify/garden-new-year`
+  - `done_when:` Verify dated clues, archive, saves and reporting on the published build.
+
 - [ ] **Q-027** (P1) Confirm private Cross-Pollinate solve reporting
   - `status:` `claimed`
   - `claimed_by:` `codex:air`
