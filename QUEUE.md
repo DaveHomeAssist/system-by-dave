@@ -277,6 +277,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-029** (P1) Protect Cross-Pollinate saves across tabs
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-28T01:13:10-05:00`
+  - `lease_until:` `2026-12-28T03:13:10-05:00`
+  - `branch_or_pr:` `verify/puzzle-durable-saves`
+  - `done_when:` Verify offline recovery, concurrent letters, wildcard seeds, replay and reporting against the published build.
+
 - [ ] **Q-028** (P1) Publish five revised Cross-Pollinate gardens
   - `status:` `claimed`
   - `claimed_by:` `codex:air`
