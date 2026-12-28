@@ -1,5 +1,9 @@
 # Changelog
 
+## December 28, 2026. Cross-Pollinate on short phones
+
+Short phone screens show the garden, the clue and the keys together with larger clue numbers. Home, Tools, help and the theme button are in the Clues view there.
+
 ## December 27, 2026. Cross-Pollinate phone review fixes
 
 The December 28 to January 1 gardens use open diagonal grids, the puzzle changes at your own midnight and large system text no longer pushes letters out of their squares. A board you already started keeps its shape and your letters.
