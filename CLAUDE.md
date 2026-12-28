@@ -1,6 +1,6 @@
 # CLAUDE.md: System by Dave
 
-**Task queue:** the shared work queue is [`QUEUE.md`](QUEUE.md) (Matrix SBD 2-week queue).
+**Task queue:** the shared work queue is [`QUEUE.md`](QUEUE.md) (Matrix SBD 2-week queue). Each task is also a row in `DB | Agent Work Queue` in Dave's Notion, the one task list for every agent: add, claim and close the row to match, with the date, the result and a commit or PR link.
 Claim tasks there per `/home/box/Dave/queues/CLAIM-PROTOCOL.md` before starting work.
 
 Project orientation for coding sessions in this repository. Read this file to
@@ -65,6 +65,9 @@ handoffs.
 - `js/sbd-nav.js`, `js/av-suite-context.js`, `js/sbd-handoff.js`: shared AV
   navigation, show context, and cross-tool handoff behavior
 - `apps/shared/av-console/`: shared panel-console workspace used by AV consoles (`docs/av-console.md`)
+- `apps/shared/projector-control/`: projector drivers, control engine and operator panel (its
+  `README.md`). `apps/projctl/` carries generated copies: edit the component, then run
+  `node scripts/sync_projector_control.mjs`
 - `apps/av-suite/`: React/TypeScript source for the AV Suite shell; `av/` is its
   generated artifact (one console; `docs/av-suite-shell.md`)
 - `apps/<family>/src/pack.tsx`: each application's panel pack (contract in

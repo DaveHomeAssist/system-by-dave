@@ -34,4 +34,4 @@ The title character is part of the family: marketing uses an em dash, operator t
 
 ## Release gate
 
-`npm run verify:public-consistency` checks sitemap metadata, Prompt Lab claims and labels, agent destinations, required external links, AV counts, Davai naming, privacy statements, the public shell contract, and skip-link coverage. Exceptions must be explicit in that verifier and documented here.
+`npm run verify:public-consistency` checks sitemap metadata, Prompt Lab claims and labels, agent destinations, required external links, AV counts, Davai naming, privacy statements, the public shell contract, and skip-link coverage. Exceptions must be explicit in that verifier and documented here. The readable Field Notes mirror at `/demos/engineering-daily/` stays out of this sitemap. Its metadata still receives the same checks against the canonical blog at `/blog/` on the AV by Dave domain.

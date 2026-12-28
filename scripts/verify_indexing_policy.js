@@ -129,8 +129,10 @@ if (sitemapRoutes.has('/av-search/result/') || (fs.existsSync(path.join(ROOT, 'a
 // all deleted files); Field Kit went with them, so there is one count.
 // Rehearsal Capture left this repository on 2026-12-15 (run-review/ and the pinned
 // upstream viewer, 2 unlisted routes); its systembydave.com URLs stay redirect stubs.
-// 160 on main plus the one noindex housevideo-home/ front door source.
-const expectedUnlisted = 161;
+// Field Notes remains readable here. Only the AV blog owns the canonical URL.
+if (sitemapRoutes.has('/demos/engineering-daily/')) fail('The Field Notes mirror must stay out of the sitemap.');
+// 162 on main plus the one noindex housevideo-home/ front door source.
+const expectedUnlisted = 163;
 if (unlisted.length !== expectedUnlisted) fail(`Expected ${expectedUnlisted} tracked routes outside the sitemap; found ${unlisted.length}.`);
 SBD_REGISTRY.tools.filter((tool) => tool.tag === 'Application').forEach((tool) => {
   const route = `/${tool.href}`;

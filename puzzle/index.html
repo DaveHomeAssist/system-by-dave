@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WZitFJueSjSXgLaXe7eHNPasCb87y965lICUprbMsFI='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oj0Dmpgiin5hAQ3wF0PS3oVJhVXnLuv1qGdr3/stO6U='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{cursor:default;opacity:.37}
 [hidden]{display:none!important}
-.shell{box-sizing:border-box;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.shell{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
 .topbar{height:62px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 max(var(--gap),calc((100vw - 1500px)/2));gap:8px}
 .brand,.top-actions{display:flex;align-items:center;gap:10px}
 .brand{font:700 clamp(17px,2vw,23px) var(--serif);letter-spacing:-.035em;white-space:nowrap;min-width:0}
@@ -79,6 +79,10 @@ canvas,.tiles{position:absolute;inset:0;width:100%;height:100%}
 .tile.revealed .letter{color:#7c442f}
 .tile:disabled{opacity:1}
 .tile.seed-tile{color:#fff0bf}
+.tile .letter{display:block;transform:scale(var(--unzoom,1))}
+.tile .number{transform:scale(var(--unzoom,1));transform-origin:0 0}
+.key-row button span{display:block;pointer-events:none;transform:scale(min(1,calc(var(--unzoom,1) * 1.35)))}
+.text-probe{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;font-size:100px;line-height:1}
 .bed-foot{justify-content:start;flex-wrap:wrap;font-size:10px;gap:clamp(9px,1.6vw,22px);color:#e5e9d1}
 .bed-foot span{display:flex;align-items:center;gap:5px}
 .legend{width:8px;height:8px;border-radius:50%;display:inline-block;background:#b6cc88}
@@ -92,7 +96,14 @@ canvas,.tiles{position:absolute;inset:0;width:100%;height:100%}
 .current-top>div{position:absolute;top:4px;right:5px;display:flex;gap:3px}
 .current-top>span{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .current-top button,.plain-icon{background:transparent;border:1px solid var(--line);border-radius:6px;width:44px;height:44px;font:21px/.8 var(--serif)}
-#current-clue{font:700 clamp(16px,2vw,23px)/1.15 var(--serif);margin:2px 0 5px;overflow-wrap:anywhere}
+#clue-reader .help-content{display:flex;flex-direction:column;max-height:calc(85dvh - 2.5rem)}
+#reader-clue{min-height:0;overflow-y:auto}
+@media(max-height:500px){#clue-reader{padding:6px;max-height:96dvh}#clue-reader .help-content{padding:4px;max-height:calc(96dvh - 16px)}}
+#clue-reader h2{font:700 1rem var(--sans);color:var(--green);margin:0}
+#reader-clue{font:700 max(24px,1.5rem)/1.3 var(--serif);margin:14px 0 22px;overflow-wrap:anywhere}
+#clue-reader button{min-height:44px;width:100%;white-space:normal}
+#current-label::after{content:' ↗';font-weight:700}
+#current-clue{display:block;width:100%;text-align:left;background:transparent;border:0;padding:0;font:700 clamp(16px,2vw,23px)/1.15 var(--serif);margin:2px 0 5px;overflow-wrap:anywhere}
 #current-answer{color:var(--muted);font-size:11px}
 .clues{flex:1;display:flex;min-height:0;flex-direction:column;overflow:hidden}
 .clue-top{padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -135,15 +146,21 @@ dialog::backdrop{background:#111a13a0}
 .help-content li{margin-bottom:10px}
 @media (min-width:2100px){.topbar{padding-inline:max(var(--gap),calc((100vw - 1720px)/2))} main{max-width:1720px}.play{grid-template-columns:minmax(0,1.45fr) minmax(460px,1fr)}.clue-list button{font-size:16px;padding-block:12px}}
 @media (max-width:720px) and (orientation:portrait){
- .topbar{height:46px}.mark{width:28px;height:28px;font-size:21px}.wide-label,.desktop-tip{display:none}.quiet{min-height:44px}
- main{gap:7px;padding:7px 8px 0}.eyebrow{font-size:8px;margin-bottom:3px;width:0;min-width:100%}.mast{gap:4px;padding-inline:2px;align-items:center;min-width:0;flex-wrap:wrap}.mast>div:first-child{flex:1 1 auto;min-width:0}h1{font-size:clamp(20px,6.2vw,30px);overflow-wrap:anywhere}
- .date-box{gap:0;padding:2px;margin-left:auto;max-width:100%}#choose-date{min-width:72px;flex:0 1 auto;overflow:hidden}.date-box span{font-size:6px}.date-box strong{font-size:12px}.day-btn{min-width:44px;height:44px}
- .play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,1.6fr) minmax(200px,1fr);gap:7px}
- .bed{border-radius:11px;padding:6px 9px;gap:3px}.bed-top{font-size:13px}.bed-foot{gap:8px;font-size:9px}
- .sidebar{gap:4px}.current{padding:4px 103px 4px 10px;border-radius:9px;flex:none}.current-top>span{font-size:8px}
- #current-clue{font-size:16px;margin:0 0 2px}#current-answer{font-size:9px}
+ /* Keep the grid tied to phone width. The page can scroll on short screens. */
+ .shell{display:block;overflow-y:auto}
+ .topbar{height:44px;padding-inline:6px}
+ .mark{width:28px;height:28px;font-size:21px}
+ .wide-label,.desktop-tip,.mast>div:first-child,.day-btn small{display:none}
+ main{height:auto;position:relative;margin:0 auto;padding:2px 4px 4px;gap:3px}
+ .mast{align-items:center;min-width:0}
+ .date-box{gap:0;padding:0;border:0;background:none;max-width:calc(100% - 88px)}
+ #choose-date{min-width:0;padding-inline:2px}
+ .date-box span{font-size:8px}.date-box strong{font-size:12px}.day-btn{min-width:44px;height:44px}
+ .play{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:4px}
+ .bed{border-radius:11px}
+ .sidebar{gap:4px}.current{padding:4px 103px 4px 10px;border-radius:9px}
  .clues{display:none}.clue-top{padding:3px 8px}.clue-top h2{font-size:17px}.clue-list button{padding-block:5px}
- .mobile-nav{display:flex;justify-content:center;gap:18px;flex-shrink:0}
+ .mobile-nav{display:flex}
  .keyboard{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;gap:3px}
  .key-row{display:flex;justify-content:center;width:100%;gap:3px;flex:1;min-height:0;max-height:43px}
  .key-row button{flex:1 1 0;width:auto;min-width:0;min-height:0;border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:0;font-size:clamp(11px,4vw,16px);font-weight:750}
@@ -151,7 +168,7 @@ dialog::backdrop{background:#111a13a0}
  .sidebar.show-clues .clues{display:flex}.sidebar.show-clues .keyboard{display:none}
  .sidebar:has(.seed-panel:not([hidden])) .keyboard,.sidebar:has(.seed-panel:not([hidden])) .clues{display:none}
  .seed-panel{flex:1;min-height:0;padding:4px 8px}
- footer{min-height:19px;font-size:9px}
+ footer{min-height:19px}
 }
 @media (max-height:700px) and (orientation:landscape){
  .topbar{height:44px}main{padding-top:7px;gap:6px}.eyebrow{margin-bottom:3px}h1{font-size:clamp(25px,5vw,49px)}footer{min-height:18px}
@@ -183,17 +200,189 @@ dialog::backdrop{background:#111a13a0}
  .directions button{min-height:44px}
 }
 
-@media (max-width:720px) and (max-height:650px) and (orientation:portrait){
- main[data-grid-size="11"]{gap:4px}
- main[data-grid-size="11"] .play{grid-template-rows:minmax(0,1fr) 166px;gap:5px}
- main[data-grid-size="11"] .bed{padding-block:4px;gap:2px}
- main[data-grid-size="11"] .keyboard{gap:2px}
-}
-
 @media (max-height:500px) and (orientation:landscape){
  main[data-grid-size="11"]{gap:4px;padding-top:4px}
  main[data-grid-size="11"] .bed{padding-block:3px;gap:2px}
 }
+
+/* Reserve all three rows while longer clues scroll independently. */
+@media (max-width:720px) and (orientation:portrait), (any-pointer:coarse) and (orientation:landscape){
+ .current{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto minmax(0,1fr);column-gap:6px;align-items:center;flex:1 1 0;min-height:0}
+ #current-answer{grid-area:1/2;text-align:right}
+ #current-clue{grid-area:2/1/3/3;max-height:100%;margin:0;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+ .keyboard{flex:0 0 clamp(116px,17dvh,135px)}
+ .key-row button{touch-action:manipulation}
+ .sidebar:has(.seed-panel:not([hidden])) .current,.sidebar.show-clues .current{flex:0 1 80px}
+}
+@media (any-pointer:coarse) and (max-height:500px) and (orientation:landscape){
+ .current{padding:3px 103px 3px 7px}
+ .current-top>span,#current-answer{font-size:9px}
+}
+
+@media (max-width:720px) and (orientation:portrait){
+ .bed{position:relative;display:flex;flex-direction:column;gap:2px;padding:2px 3px 3px}
+ .board-wrap{width:100%;aspect-ratio:1;flex:none}
+ .bed-top{min-height:18px;padding-inline:5px}
+ .bed-top>span:first-child{display:none}
+ .bed-foot{position:absolute;top:4px;right:8px}
+ .bed-foot span:not(#seed-count){display:none}
+ #seed-count::before{content:'✦ ';color:#f0bb93}
+ .bed:has(#replay:not([hidden])) .bed-foot{display:none}
+ .mobile-nav{position:absolute;top:2px;right:5px;gap:0}
+ .mobile-nav button{border:1px solid var(--line);background:var(--panel);font-size:13px;min-width:68px;padding-inline:5px;color:var(--green)}
+ .mobile-nav button[aria-pressed=true]{display:none}
+ .sidebar .current,.sidebar.show-clues .current,.sidebar:has(.seed-panel:not([hidden])) .current{flex:none;height:clamp(68px,calc(100dvh - 100vw - 254px),112px)}
+ .sidebar.show-clues .current{height:auto;min-height:68px;grid-template-rows:auto auto}
+ .sidebar.show-clues #current-clue{max-height:none}
+ .sidebar.show-clues .clues{flex:none;height:clamp(140px,calc(100dvh - 100vw - 230px),350px)}
+ .sidebar .seed-panel{flex:none}
+ .current-top>span,#current-answer{font-size:10px;letter-spacing:0}
+ #current-clue{font-size:18px}
+ .key-row button{font-size:17px}
+ footer{font-size:12px;padding:0 5px}
+}
+
+/* Keep the number and letter in separate bands inside each square. */
+@media (max-width:720px) and (orientation:portrait), (any-pointer:coarse) and (orientation:landscape) and (max-height:500px){
+ .tile[data-cell]{container-type:size}
+ .tile .number{top:4%;left:7%;font-size:max(10px,36cqh)!important}
+ .tile .letter{position:absolute;top:34%;line-height:1;left:0;width:100%;text-align:center;font-size:64cqh!important;transform-origin:50% 0}
+ .key-row button{line-height:1}
+}
+@media (max-width:720px) and (orientation:portrait) and (min-aspect-ratio:1/2){
+ .shell{display:flex;flex-direction:column}
+ .topbar{order:1;flex:none}
+ main{flex:none}
+}
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:500px){
+ .shell{display:flex;flex-direction:column;overflow:auto}
+ .topbar{order:1;flex:none}
+ .wide-label,.desktop-tip,.mast>div:first-child,.bed-foot,.bed-top>span:first-child{display:none}
+ main,main[data-grid-size="11"]{position:relative;flex:none;height:auto;margin:0;padding:3px;gap:3px;--side:min(49%,calc(100dvh - 6px))}
+ .play{grid-template-columns:var(--side) minmax(0,1fr);gap:6px;height:calc(100dvh - 6px)}
+ .mast{position:absolute;top:3px;left:calc(var(--side) + 8px)}
+ .date-box{gap:0;padding:0;border:none;background:none}
+ .day-btn{min-width:44px;height:44px}
+ #choose-date{min-width:0}
+ .day-btn small{display:none}
+ .date-box strong{font-size:13px}
+ .date-box span{font-size:8px}
+ .bed,main[data-grid-size="11"] .bed{padding:2px;gap:0;grid-template-rows:auto minmax(0,1fr);border-radius:10px}
+ .bed-top{justify-content:center}
+ .sidebar{padding-top:47px;gap:4px}
+ .mobile-nav{position:absolute;top:3px;right:4px}
+ .mobile-nav button{border:1px solid var(--line);background:var(--panel);font-size:13px}
+ .mobile-nav button[aria-pressed=true]{display:none}
+ .keyboard{flex-basis:clamp(114px,39dvh,138px)}
+ #current-clue{font-size:18px}
+ .key-row button{width:auto;flex:1;min-width:0}
+ .key-row:last-child button:last-child{flex-grow:1.5}
+ .sidebar:has(.seed-panel:not([hidden])) .current{display:none}
+ .seed-panel{overflow:auto}
+}
+
+@media (max-width:350px) and (orientation:portrait){
+ .date-box strong{font-size:10px}
+ .date-box span{font-size:6px;letter-spacing:0}
+ .mobile-nav button{font-size:11px}
+ .sidebar .current{height:68px}
+ .bed-top{min-height:14px}
+ #seed-count,#completion{font-size:9px}
+ .key-row button{font-size:15px}
+}
+
+@media (max-width:350px) and (max-height:590px) and (orientation:portrait){
+ main{padding-top:0;gap:1px}
+ .play,.sidebar{gap:2px}
+ .bed{padding-inline:6px}
+ .board-wrap{max-width:max(89vw,calc(100dvh - 270px));align-self:center}
+ .current-top>span,#current-answer{font-size:9px}
+ #current-clue{font-size:16px}
+}
+
+@media (max-width:720px) and (orientation:portrait), (any-pointer:coarse) and (orientation:landscape) and (max-height:500px){
+ .day-btn{padding:0}
+ #current-answer{white-space:nowrap;overflow-x:auto}
+ #current-clue{align-self:center}
+ .current-top>span{white-space:nowrap}
+ .clue-list button{min-height:44px;font-size:16px}
+ .clue-top{flex-wrap:wrap}
+ .directions{max-width:100%}
+ .directions button{padding-inline:6px}
+ .bed-actions{max-width:100%}
+ #replay{white-space:normal}
+ .key-row button{overflow:hidden}
+ .current-top button{line-height:1}
+}
+
+/* A replay must have the same writing space as the original attempt. */
+@media (max-width:720px) and (orientation:portrait){
+ main:has(#replay[data-attempt=replay]){padding-bottom:52px}
+ .bed:has(#replay[data-attempt=replay]){position:static}
+ #replay[data-attempt=replay]{position:absolute;bottom:4px;left:5px;background:var(--green);color:var(--panel)}
+}
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:500px){
+ #garden-picker{max-height:96dvh;padding:6px}
+ #date-form{padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+ #date-form .modal-top,#date-form .date-actions{grid-column:1/-1}
+ #date-form label,#garden-date{grid-column:1;margin:0}
+ #date-preview{grid-column:2;grid-row:2/4;align-self:center;margin:0;font-size:13px}
+ #date-form h2{font-size:18px}
+}
+
+/* Short portrait phones: the garden, clue and keys share one screen. The garden only narrows when
+   the height cannot hold it, and the site bar moves into the Clues view. */
+@media (max-width:720px) and (max-height:700px) and (orientation:portrait), (min-width:380px) and (max-width:720px) and (max-height:760px) and (orientation:portrait){
+ .shell{display:flex;flex-direction:column;--reserve:272px}
+ .shell:has(#replay:not([hidden])){--reserve:310px}
+ .shell .topbar{display:none}
+ .shell:has(.sidebar.show-clues) .topbar{display:flex}
+ .shell main{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding-bottom:2px}
+ .shell .mast,.shell .bed{flex:none}
+ .shell .play{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+ .shell .board-wrap{width:min(100%,calc(100dvh - var(--reserve)));max-width:none;align-self:center}
+ .shell .sidebar{flex:1 1 0;min-height:0}
+ .shell .sidebar .current{flex:1 1 0;height:auto;min-height:62px}
+ .shell .sidebar.show-clues .current{flex:0 1 auto;max-height:68px}
+ .shell .sidebar.show-clues .clues{flex:1 1 0;height:auto;min-height:44px}
+ .shell .sidebar .seed-panel{flex:none}
+ .shell .sidebar .keyboard{flex-shrink:1;min-height:112px}
+ .shell footer{flex:none;height:19px;min-height:19px;overflow-y:auto;overscroll-behavior:contain}
+ .shell .sidebar.show-clues~footer,.shell main:has(.sidebar.show-clues) footer{display:none}
+ .shell main:has(#replay[data-attempt=replay]){padding-bottom:2px}
+ .shell main:has(#replay[data-attempt=replay]) footer{height:44px;min-height:44px;margin-left:126px}
+}
+
+/* Short landscape phones: notices and the site bar sit in the clue column instead of below the fold. */
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:500px){
+ .shell{--column:calc(min(49vw,calc(100dvh - 6px)) + 8px)}
+ .shell main,.shell main[data-grid-size="11"]{gap:0}
+ .shell main footer{position:absolute;left:var(--column);right:4px;bottom:2px;height:19px;min-height:0;padding:0;overflow-y:auto;overscroll-behavior:contain}
+ .shell .sidebar{padding-bottom:20px}
+ .shell .topbar{display:none}
+ .shell:has(.sidebar.show-clues) .topbar{display:flex;position:fixed;left:var(--column);right:4px;bottom:0;height:44px}
+ .shell:has(.sidebar.show-clues) footer{display:none}
+ .shell .sidebar.show-clues{padding-bottom:46px}
+}
+
+/* Keep the opening clue clear of the keys without narrowing the garden. */
+@media (max-width:720px) and (max-height:700px) and (orientation:portrait), (any-pointer:coarse) and (max-height:320px) and (orientation:landscape){
+ .sidebar .current{padding:2px 96px 2px 6px}
+ .current-top>div{right:2px;gap:2px}
+ #current-clue{font-size:16px;line-height:1.08}
+}
+@media (max-width:350px) and (max-height:590px) and (orientation:portrait){
+ .shell .sidebar:not(.show-clues) .current{min-height:71px}
+ .shell .sidebar .keyboard{min-height:109px;gap:2px}
+}
+@media (min-width:351px) and (max-width:720px) and (orientation:portrait) and (max-height:700px){
+ #current-clue{font-size:17px}
+}
+
+#backup-panel{font-size:max(16px,1rem);grid-column:1/-1;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+#backup-panel summary{cursor:pointer;font-weight:700;padding-block:10px}
+#backup-panel button{font-size:inherit;min-height:44px;width:100%;margin-bottom:6px;white-space:normal}
+#backup-panel p{margin:6px 0 12px}
 
 .sbd-skip-link{position:absolute;inset:2px auto auto 2px;transform:translateY(-120%);z-index:3;background:var(--panel);color:var(--ink);padding:12px;border:2px solid var(--accent);border-radius:6px}
 .sbd-skip-link:focus{transform:none}
@@ -248,7 +437,7 @@ dialog::backdrop{background:#111a13a0}
       <div class="sidebar">
         <section class="current" aria-label="Selected clue">
           <div class="current-top"><span id="current-label"></span><div><button id="previous-clue" aria-label="Previous unsolved clue">‹</button><button id="next-clue" aria-label="Next unsolved clue">›</button></div></div>
-          <div id="current-clue"></div>
+          <button type="button" id="current-clue" aria-haspopup="dialog" title="Read full clue"></button>
           <div id="current-answer" aria-label="Answer length"></div>
         </section>
         <section id="seed-panel" class="seed-panel" aria-label="Wildcard actions" hidden>
@@ -265,12 +454,19 @@ dialog::backdrop{background:#111a13a0}
           <ul id="plant-collection"></ul>
         </section>
         <section id="keyboard" class="keyboard" aria-label="On-screen keyboard"></section>
-        <div class="mobile-nav"><button id="keys-view" aria-pressed="true">Keyboard</button><button id="clues-view" aria-pressed="false">Clues</button></div>
+        <div class="mobile-nav"><button id="keys-view" aria-pressed="true" aria-label="Keyboard">Keys</button><button id="clues-view" aria-pressed="false">Clues</button></div>
       </div>
     </div>
     <footer><div class="garden-notices"><span id="vine-notice" role="status" aria-live="polite" aria-atomic="true"></span><span id="notice" role="status" aria-live="polite"></span></div><span class="desktop-tip">Type to fill · Space switches direction · Arrows move</span></footer>
   </main>
 </div>
+<dialog id="clue-reader" aria-labelledby="reader-label" aria-describedby="reader-clue">
+  <form method="dialog" class="help-content">
+    <h2 id="reader-label"></h2>
+    <p id="reader-clue"></p>
+    <button class="primary">Back to the garden</button>
+  </form>
+</dialog>
 <dialog id="garden-picker" aria-labelledby="garden-picker-title">
   <form method="dialog" class="help-content" id="date-form">
     <div class="modal-top"><h2 id="garden-picker-title">Choose a garden</h2><button type="button" class="quiet" id="close-picker" aria-label="Close date picker">×</button></div>
@@ -282,13 +478,29 @@ dialog::backdrop{background:#111a13a0}
       <button class="quiet" type="button" id="open-first-grid" hidden>Open first grid</button>
       <button class="quiet" type="button" id="open-challenge-grid" hidden>Open challenge grid</button>
     </div>
+    <details id="backup-panel">
+      <summary>Back up or restore progress</summary>
+      <p>Save your letters, times and replays in a file. Keep it private. Solve sharing stays on this device.</p>
+      <button type="button" id="backup-download" class="primary">Download backup</button>
+      <button type="button" id="backup-browse" class="quiet">Choose a backup</button>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      <p role="status" id="backup-result"></p>
+      <button type="button" id="backup-confirm" class="primary" hidden>Add missing games</button>
+    </details>
+  </form>
+</dialog>
+<dialog id="sharing" aria-labelledby="sharing-heading">
+  <form method="dialog" class="help-content">
+    <h2 id="sharing-heading">Private solve times</h2>
+    <p id="sharing-message" role="status"></p>
+    <button class="primary">Back to the garden</button>
   </form>
 </dialog>
 <dialog id="instructions">
   <form method="dialog" class="help-content">
     <div class="modal-top"><h2>How to play</h2><button class="quiet" aria-label="Close instructions">×</button></div>
     <ol>
-      <li>The center word is planted for you. Select a tile or clue and type your answer. Tap a tile again, or press Space, to switch between Across and Down.</li>
+      <li>The center word is planted for you. Select a tile or clue and type your answer. Tap the current clue to read it in full. Squares with a sprig are garden soil. On a phone, tap Clues to put the keys away and tap a square to type again. Tap a tile again, or press Space, to switch between Across and Down.</li>
       <li>Correct answers bloom automatically. Answers of eight or more letters grow vines that can reveal one letter in a nearby clue. Solve two crossing answers with a shared theme to earn a golden wildcard seed.</li>
       <li>Select a seed in the soil and plant it to reveal one letter in a nearby unsolved clue. The arrows slide it across soil until an edge or obstacle stops it. A move must leave a clue within reach.</li>
     </ol>
@@ -588,10 +800,12 @@ YEW|Evergreen with red cups surrounding its seeds
     const { size, soil, slots } = extractGrid(rows);
     const starter = slots.find((slot2) => slot2.cells.length === anchor.length && slot2.cells.includes(Math.floor(soil.length / 2)));
     const first = bank.find((entry) => entry.answer === anchor);
+    const opening = slots.find((slot2) => slot2.direction === "Across");
+    const blockedOpenings = new Set(options.previousOpenings?.slice(-28));
     const minimumPairs = options.minimumPairs ?? 4;
     const nodeBudget = options.nodeBudget ?? 2e4;
     const timeoutMs = options.timeoutMs ?? 2e3;
-    if (!starter || !first || options.excludedFromStarter?.has(first.answer)) {
+    if (!starter || !first || starter === opening && blockedOpenings.has(anchor) || options.excludedFromStarter?.has(first.answer)) {
       return { puzzle: null, nodes: 0, elapsedMs: performance.now() - started, stoppedBy: "unsatisfiable" };
     }
     const index = new WordIndex(bank);
@@ -645,6 +859,7 @@ YEW|Evergreen with red cups surrounding its seeds
       for (const slot3 of slots) {
         if (entries2[slot3.id]) continue;
         let matches = index.match(slot3.cells.map((cell) => letters[cell]), used);
+        if (slot3 === opening) matches = matches.filter((entry) => !blockedOpenings.has(entry.answer));
         const unplacedTargets = [...targetAnswers].filter((answer) => !used.has(answer));
         const fittingTargets = matches.filter((entry) => unplacedTargets.includes(entry.answer) && targetCanUse(slot3));
         if (fittingTargets.length) matches = fittingTargets;
@@ -811,6 +1026,9 @@ YES|RSVP that reserves a seat|speech
   function authoredPuzzle(index, transpose, day2, book) {
     const edition = editions[index];
     const rows = transpose ? edition.map((_, col) => edition.map((row) => row[col]).join("")) : edition;
+    return puzzleFromRows(rows, day2, book, String(index));
+  }
+  function puzzleFromRows(rows, day2, book, index = day2) {
     const { size, soil, slots, byCell } = extractGrid(rows.map((row) => row.replace(/[A-Z]/g, ".")));
     const letters = rows.join("").split("").map((letter) => letter === "#" ? "" : letter);
     const entries2 = slots.map((slot2) => {
@@ -834,6 +1052,879 @@ YES|RSVP that reserves a seat|speech
     }
     return { size, soil, slots, entries: entries2, letters, seed: starter.id, pairs, day: day2 };
   }
+
+  // src/construction/seven.json
+  var seven_default = [
+    {
+      day: "Monday",
+      rows: [
+        "#BALI######",
+        "#ONES##CHAD",
+        "#OTTO##HALE",
+        "#MIST##ELSE",
+        "####OAKWOOD",
+        "####PIE####",
+        "ALCHEMY####",
+        "MORE##HERO#",
+        "EVER##OVAL#",
+        "NEWS##LEND#",
+        "######ENDS#"
+      ],
+      links: [
+        "BOOM:BALI:tourism",
+        "ELSE:ALSO:grammar",
+        "ALCHEMY:ISOTOPE:elements",
+        "LEND:RAND:finance",
+        "NEWS:CREW:broadcast"
+      ],
+      easy: [
+        "BALI",
+        "MIST",
+        "OVAL",
+        "CREW",
+        "HALO",
+        "NEWS",
+        "AMEN",
+        "EVEN",
+        "RAND"
+      ],
+      clues: {
+        BALI: "Indonesian island just east of Java",
+        ONES: "What a teller might break a fin into",
+        CHAD: "What a hole punch leaves behind, or a country",
+        OTTO: "Palindromic emperor crowned in 962",
+        HALE: "Sound in body, as in an alliterative pairing",
+        MIST: "What a greenhouse nozzle might produce",
+        ELSE: "What follows \u201Cor\u201D when the alternative goes unsaid",
+        OAKWOOD: "Timber a cooper might toast for a bourbon barrel (3,4)",
+        PIE: "Chart served in slices?",
+        ALCHEMY: "Old pursuit in which success would have depressed the price of gold",
+        MORE: "Request that costs a workhouse boy his place",
+        HERO: "One may be dressed in oil and vinegar or a cape",
+        EVER: "At any point in recorded memory",
+        OVAL: "Shape of a running track",
+        NEWS: "It can break without making a sound",
+        LEND: "Extend for a term, as credit",
+        ENDS: "They meet when the budget just works",
+        AMEN: "Last word from the congregation",
+        BOOM: "It may extend over a cast without appearing on camera",
+        LOVE: "What a double fault may leave you at",
+        ANTI: "Prefix that puts you in opposition",
+        CREW: "Eight who face the way they came, plus a cox",
+        LETS: "Replays ordered by a cord, sometimes",
+        HERS: "Half of a matching towel set, traditionally",
+        ISOTOPE: "One of a family sharing a number but differing in mass",
+        AIM: "Point of an exercise",
+        KEYHOLE: "Small opening for a lock picker\u2019s view",
+        CHEW: "Work on a tough problem, with \u201Con\u201D",
+        EVEN: "How opponents may get after a slight",
+        HALO: "Ring in a saint\u2019s portrait",
+        RAND: "Currency in a Cape Town till",
+        ALSO: "In addition",
+        OLDS: "Early auto pioneer Ransom E. ___",
+        DEED: "Title document that may change hands at closing"
+      }
+    },
+    {
+      day: "Tuesday",
+      rows: [
+        "######ALMA#",
+        "SLAB##DEAR#",
+        "TOFU##VALE#",
+        "ERAS##IRIS#",
+        "PERHAPS####",
+        "####RIO####",
+        "####STREAMS",
+        "#ACNE##PLEA",
+        "#SHUN##ITEM",
+        "#KIKI##COKE",
+        "#SPEC######"
+      ],
+      links: [
+        "ALMA:ADVISOR:campus",
+        "ERAS:LORE:history",
+        "IRIS:ARES:olympus",
+        "SPEC:CHIP:electronics",
+        "STREAMS:EPIC:cinema"
+      ],
+      easy: [
+        "IRIS",
+        "ARES",
+        "EPIC",
+        "ALTO",
+        "CHIP",
+        "SPEC",
+        "KIKI",
+        "ACNE"
+      ],
+      clues: {
+        ALMA: "First half of a school song\u2019s Latin designation",
+        SLAB: "Thick slice of marble a counter might start with",
+        DEAR: "Costly to buy, or precious to keep",
+        TOFU: "It can come in a block and still be silken",
+        VALE: "Low point in a pastoral composition",
+        ERAS: "Ages that can be named for a single individual",
+        IRIS: "It regulates what a pupil lets through",
+        PERHAPS: "Commitment avoided in a single word",
+        RIO: "Brazilian city known for its Carnival, for short",
+        STREAMS: "Runs without a physical copy in the player",
+        ACNE: "Problem that may come to a head before prom",
+        PLEA: "It can be changed before sentencing",
+        SHUN: "Give a conspicuously wide berth to",
+        ITEM: "Couple of interest to a columnist",
+        KIKI: "Miyazaki flier whose deliveries go by broom",
+        COKE: "Fuel made by heating coal out of contact with air",
+        SPEC: "On ___, at the writer\u2019s own risk",
+        STEP: "Small part of a flight, or of a program",
+        LORE: "Stock of stories passed down without a will",
+        ASKS: "Quotes opposite bids in a trader\u2019s book",
+        AFAR: "From ___, the safest way to admire a volcano",
+        CHIP: "It may be cashed in after a long night at the table",
+        BUSH: "One might be beaten about without getting to the point",
+        NUKE: "Give a plate a quick spin, informally",
+        ARSENIC: "Element with a notorious role in inheritance plots",
+        PIT: "Place below the stage where a conductor works",
+        ADVISOR: "Someone who might help you choose a major (ends in or)",
+        LEAR: "Father who gives away a kingdom but expects to keep a hundred knights",
+        EPIC: "Story on the scale of the Odyssey",
+        MALI: "One of the countries where the Niger makes a great bend",
+        ALTO: "Voice that often reads the bottom line on a choir\u2019s treble staff",
+        ARES: "War god on the Greek side of the family tree",
+        MEEK: "Unlikely heirs to a very large estate, with \u201Cthe\u201D",
+        SAME: "What a diner orders by pointing to a companion\u2019s plate, with \u201Cthe\u201D"
+      }
+    },
+    {
+      day: "Wednesday",
+      rows: [
+        "#BETA##TEAS",
+        "#EYES##RARE",
+        "#GRAS##URGE",
+        "#SEMI##STUD",
+        "####SWATHES",
+        "####TAG####",
+        "IMPASSE####",
+        "NOEL##LAMA#",
+        "CORE##EXAM#",
+        "USER##SLIP#",
+        "REST##SENS#"
+      ],
+      links: [
+        "BETA:TEAM:testing",
+        "RARE:EARTH:elements",
+        "SWATHES:SEEDS:fields",
+        "IMPASSE:PERES:diplomacy",
+        "EXAM:MAIN:school"
+      ],
+      easy: [
+        "RARE",
+        "STUD",
+        "CORE",
+        "ALERT",
+        "EARTH",
+        "AMPS",
+        "TRUST"
+      ],
+      clues: {
+        BETA: "Second character to appear in Athens",
+        TEAS: "They may be high or loose",
+        EYES: "Sizes up from across the room",
+        RARE: "Still red when it reaches the table",
+        GRAS: "Fat in a French Tuesday",
+        URGE: "Drive that requires no vehicle",
+        SEMI: "Round that cuts a field to two, informally",
+        STUD: "Support hidden behind plaster",
+        SWATHES: "Broad strips, as of freshly cut grass",
+        TAG: "Label that might be removed before a gift changes hands",
+        IMPASSE: "Point at which neither negotiating party will budge",
+        NOEL: "Name shared by a carol and the playwright Coward",
+        LAMA: "Title in a high order on the Tibetan plateau",
+        CORE: "What a sampler takes from deep in the ice",
+        EXAM: "It may account for half a course grade",
+        USER: "One who may be active without getting up",
+        SLIP: "Place to put in, or what a tongue might do",
+        REST: "Silent direction from a composer",
+        SENS: "Ottawa skaters, to fans",
+        INCUR: "Run up, as costs",
+        BEGS: "Does what a dog may learn to do for a treat",
+        MOOSE: "Browser with a bell and a pair of paddles",
+        EYRE: "Governess whose surname sounds like something she might put on in the plural",
+        PERES: "Israeli president who shared the 1994 Peace Prize",
+        TEAM: "Drafting body that also fields questions about trades",
+        ALERT: "Message that lights up a phone",
+        ASSISTS: "Points earned without putting the puck in the net",
+        WAS: "Occupied a position in the past",
+        AGELESS: "Like Dorian Gray to those outside his attic",
+        TRUST: "Something broken by a breach, or formed by a will",
+        AXLE: "Turner between two tired companions?",
+        EARTH: "Ground in a British plug",
+        MAIN: "Line whose break could close a street",
+        ARGUE: "Have words, or put them to work in court",
+        AMPS: "Stage equipment or a measure of its draw, briefly",
+        SEEDS: "Numbers assigned before the first serve"
+      }
+    },
+    {
+      day: "Thursday",
+      rows: [
+        "SCAMS######",
+        "TORAH##CHAI",
+        "ULTRA##HIND",
+        "BASED##IDOL",
+        "####OBSCENE",
+        "####WAY####",
+        "MARTYRS####",
+        "OBEY##TENTH",
+        "SLAP##ERASE",
+        "TELE##MINAS",
+        "######SCARS"
+      ],
+      links: [
+        "SCAMS:SHADOWY:deception",
+        "HIND:HIDE:animal",
+        "IDOL:IDLE:homophones",
+        "TENTH:TSAR:history",
+        "TELE:TYPE:communication"
+      ],
+      easy: [
+        "TORAH",
+        "CHAI",
+        "HIND",
+        "MINAS",
+        "OBEY",
+        "IDOL",
+        "HIDE"
+      ],
+      clues: {
+        SCAMS: "Pitches in which the mark does all the paying",
+        TORAH: "Scroll carried around a synagogue",
+        CHAI: "Order that amounts to \u201Ctea tea\u201D if you add \u201Ctea\u201D",
+        ULTRA: "Race with a marathon somewhere before the finish, for short",
+        HIND: "Red deer that will never grow a stag\u2019s rack",
+        BASED: "Operating out of, with \u201Cin\u201D",
+        IDOL: "One with a following that may border on worship",
+        OBSCENE: "Indecent, as a fortune amassed overnight",
+        WAY: "What a will is said to find",
+        MARTYRS: "Figures who may do more for a cause after dying for it",
+        OBEY: "Follow a rule or a ruler",
+        TENTH: "Equal share for one musician in a double quintet",
+        SLAP: "Sound effect delivered with an open palm",
+        ERASE: "Take out without leaving a hole in the paper",
+        TELE: "Lead for a distant vision or a prompt on camera",
+        MINAS: "___ Gerais, state containing Belo Horizonte",
+        SCARS: "Records of old cuts that need no turntable",
+        STUB: "What a smoker or a ticket holder may keep",
+        MOST: "What a superlative gets with a long adjective",
+        COLA: "Mixer named for a nut, with a change of initial",
+        ABLE: "Fit to serve at sea, in a rating",
+        ARTS: "What the fine and the liberal have in common",
+        REAL: "Currency that can be exchanged in S\xE3o Paulo",
+        MARE: "One who might be expecting at a stud farm",
+        TYPE: "Sort of character found in a printer\u2019s case?",
+        SHADOWY: "Dimly perceived, like a figure in fog",
+        BAR: "Measure that may contain four beats",
+        SYSTEMS: "They can be nervous or solar",
+        CHIC: "Fashionable in a manner borrowed from French",
+        ERIC: "First name of the Python who repeatedly asks if a man\u2019s wife is a goer",
+        HIDE: "What a tanner takes in, or a fugitive may do",
+        NANA: "Nurse whose charges leave by the window in a Barrie play",
+        ANON: "Soon, to a bard, or unsigned, briefly",
+        TSAR: "Imperial title starting like tsunami",
+        IDLE: "Between jobs, yet still burning fuel?",
+        HESS: "US fuel brand on green and white holiday toy trucks"
+      }
+    },
+    {
+      day: "Friday",
+      rows: [
+        "######MISTS",
+        "OWNS##UNTIL",
+        "DROP##SCARE",
+        "DIVA##THREW",
+        "STAMINA####",
+        "####DON####",
+        "####ENGAGED",
+        "GAMMA##COMA",
+        "ARIEL##TRIM",
+        "PENAL##SETS",
+        "SADLY######"
+      ],
+      links: [
+        "MISTS:STAR:night",
+        "OWNS:WRIT:law",
+        "STAMINA:MUSTANG:endurance",
+        "ENGAGED:ACTS:theater",
+        "SETS:ACTS:stage"
+      ],
+      easy: [
+        "DIVA",
+        "ARIEL",
+        "GAMMA",
+        "SETS",
+        "ACTS"
+      ],
+      clues: {
+        MISTS: "Things that roll in and make the distance disappear",
+        OWNS: "Has the title, even if the bank holds the note",
+        UNTIL: "Word that puts an expiration date on a promise",
+        DROP: "What a social climber might do to a name",
+        SCARE: "Something a paper tiger might still give you",
+        DIVA: "One who might demand top billing and hit high notes",
+        THREW: "Sent flying, or made sure of losing",
+        STAMINA: "What getting a second wind restores",
+        DON: "Put on, as academic robes",
+        ENGAGED: "Spoken for, or in gear",
+        GAMMA: "Kind of ray named for the third Greek letter",
+        COMA: "Hazy head of a celestial visitor",
+        ARIEL: "Spirit whose freedom hangs on a final performance for Prospero",
+        TRIM: "Take a little off the top, or put edging on a dress",
+        PENAL: "Like some transportation to Australia long ago",
+        SETS: "Changes of scenery may require several",
+        SADLY: "More\u2019s the pity",
+        ODDS: "Line that moves before anyone scores",
+        GAPS: "What time off might leave on r\xE9sum\xE9s",
+        WRIT: "Order that might be served without a side",
+        AREA: "Quantity unchanged by shearing a rectangle into a parallelogram",
+        NOVA: "A sudden rise to stellar prominence?",
+        MIND: "Watch, as the space between a carriage and a platform",
+        SPAM: "Folder that might swallow an invitation whole",
+        MEAL: "What a mill makes of grain",
+        IDEALLY: "In the best of all possible worlds",
+        NON: "French refusal that can precede a sequitur in English",
+        MUSTANG: "Free spirit Ford put a price on in 1964",
+        INCH: "Give this much and risk losing a mile, they say",
+        ACTS: "They may bring down a house or pass through one",
+        STAR: "One might have a trailer before the picture opens",
+        GORE: "Name above Lieberman on a 2000 ticket",
+        TIRE: "One of four that may be rotated but stay on the same vehicle",
+        EMIT: "Send out into the world, as a distress call",
+        SLEW: "Large number, or put to the sword",
+        DAMS: "They hold things back or give birth on a farm"
+      }
+    },
+    {
+      day: "Saturday",
+      rows: [
+        "####ALFA###",
+        "####REACTOR",
+        "####METHANE",
+        "######HENCE",
+        "#####DODGED",
+        "####BUM####",
+        "STUDIO#####",
+        "LYSIS######",
+        "ERECTED####",
+        "DESERVE####",
+        "###DOES####"
+      ],
+      links: [
+        "STUDIO:DUO:recording",
+        "METHANE:REED:wetland",
+        "ALFA:ARM:signals",
+        "DODGED:ACHED:boxing",
+        "ERECTED:TYRE:architecture"
+      ],
+      easy: [
+        "STUDIO",
+        "DUO",
+        "ALFA",
+        "EVE"
+      ],
+      clues: {
+        ALFA: "It comes just before a cheer in the language of a control tower",
+        REACTOR: "Place where a chain of events is kept under control by rods",
+        METHANE: "Fuel that may be collected where a city puts its refuse",
+        HENCE: "Bridge from grounds to a conclusion",
+        DODGED: "Left hanging, as a pointed question",
+        BUM: "Cadge, as a ride from a friend",
+        STUDIO: "Home for one, or for a whole company of players",
+        LYSIS: "Breakdown that leaves a cell in no condition to divide",
+        ERECTED: "Raised, as a monument paid for by a subscription",
+        DESERVE: "Rate, as a second look",
+        DOES: "Forest mothers, or a way to start a question about a single person",
+        SLED: "Vehicle that goes downhill when its runners are doing well",
+        TYRE: "Ancient Lebanese port that might go flat in London",
+        USES: "Ends to which means might be put",
+        DICED: "Gambled with fate, or made a hash of a potato, in part",
+        ARM: "Set for a trip, as a motion detector",
+        BISTRO: "Little Paris establishment where a course may end with a note",
+        LEE: "Where a sailor might find a break without going ashore",
+        DUO: "Two who might share a single billing",
+        EVE: "One who came before the fall, or the night before a ball",
+        FATHOM: "Get, as the point of a line marked off every six feet?",
+        DES: "Opening of a capital on the Raccoon River",
+        ACHED: "Was sore, or sorely wanted, with \u201Cfor\u201D",
+        TANG: "A little bite, or the bit of a blade hidden in the handle",
+        ONCE: "First count when a lot is about to go",
+        REED: "Player in a pit, by what vibrates in the mouthpiece"
+      }
+    },
+    {
+      day: "Sunday",
+      rows: [
+        "FACTUAL####",
+        "ARRANGE####",
+        "CRAMPED####",
+        "EASEL######",
+        "#SHRUB#####",
+        "####GUT####",
+        "#####THINS#",
+        "######WRAPS",
+        "####ANAEMIA",
+        "####KERNELS",
+        "####ATTESTS"
+      ],
+      links: [
+        "EASEL:FACE:portrait",
+        "SHRUB:TAMER:garden",
+        "ARRANGE:ARRAS:decor",
+        "WRAPS:SPILT:secrets",
+        "ATTESTS:NAMES:legal"
+      ],
+      easy: [
+        "IRENE",
+        "AKA",
+        "EASEL",
+        "FACE"
+      ],
+      clues: {
+        FACTUAL: "Like the basis a novelist may take considerable liberties with",
+        ARRANGE: "Give the horns a new part, perhaps, without changing the tune",
+        CRAMPED: "Did a number on someone\u2019s style, or suddenly seized up",
+        EASEL: "Support for a sitter\u2019s likeness, rarely for the sitter",
+        SHRUB: "Box in which a bird may make its home, with no lid or hinges",
+        GUT: "Take the heart out of, as a bill before passage",
+        THINS: "Lets a little more light through, as a crown with the years",
+        WRAPS: "Finishes shooting, or keeps things under these until the premiere",
+        ANAEMIA: "What may leave a Londoner pale after a loss of red cells",
+        KERNELS: "Bits of truth that can survive a good roasting?",
+        ATTESTS: "Puts one\u2019s name behind a statement, with \u201Cto\u201D",
+        FACE: "What a bluff might save, or what a bluff might present to a climber",
+        ARRAS: "What came between Hamlet and the man he mistook for a king",
+        CRASH: "Enter without leave, or quit without warning",
+        TAMER: "Less likely to bite, or one who hopes to make it so",
+        UNPLUG: "Go off the grid for a while, or let the bathwater out",
+        AGE: "What a good port may do better than the sailor drinking it",
+        LED: "Was ahead when the last hand began, or opened it",
+        BUT: "Word that can take back much of the praise that came before",
+        AKA: "Bridge between two identities in a file, briefly",
+        NET: "What a player at the baseline tries to clear and a striker tries to find",
+        THWART: "Prevent from getting anywhere, or a seat that goes across a boat",
+        IRENE: "Adler who bested a Baker Street resident, familiarly",
+        NAMES: "Puts the finger on, or what a reluctant witness may refuse to give",
+        SPILT: "Lost over the side of a cup in London, in the spelling that rhymes with guilt",
+        SASS: "Give a parent a little too much back"
+      }
+    }
+  ];
+
+  // src/construction/open-week.json
+  var open_week_default = [
+    {
+      day: "Monday",
+      rows: [
+        "####LACE###",
+        "####INHALES",
+        "####EYESORE",
+        "######RECON",
+        "#####NUDIST",
+        "####LAB####",
+        "GOSSIP#####",
+        "EXACT######",
+        "REGATTA####",
+        "SNARLED####",
+        "###FEED####"
+      ],
+      links: [
+        "GOSSIP:SAGA:stories",
+        "LACE:CHERUB:decoration",
+        "RECON:LOCI:places",
+        "FEED:SCARF:eating",
+        "INHALES:EASED:relief"
+      ],
+      easy: [
+        "LACE",
+        "EXACT",
+        "FEED",
+        "OXEN",
+        "TEE",
+        "EROS",
+        "SCARF"
+      ],
+      clues: {
+        LACE: "Material that can be made on a pillow with bobbins",
+        INHALES: "Takes in a whole room\u2019s atmosphere?",
+        EYESORE: "What a neighborhood beautification committee might want screened",
+        RECON: "Advance look behind the lines, informally",
+        NUDIST: "Camper who can pack particularly light?",
+        LAB: "Place where a culture may change overnight",
+        GOSSIP: "It gets around even if its subjects stay home",
+        EXACT: "Demand and get, as a heavy price",
+        REGATTA: "Meet where a shell might take a beating",
+        SNARLED: "Growled, or got into a tangle",
+        FEED: "What you scroll through at breakfast or scatter at the barn",
+        GERS: "Felt homes on the Mongolian steppe, to locals",
+        OXEN: "Draft team often seen in a yoke",
+        SAGA: "Long story that might begin in Iceland",
+        SCARF: "Wolf down, or something wound around",
+        LIE: "What a golfer checks before choosing a club",
+        LITTLE: "Hardly at all, as in \u201CI ___ suspected\u201D",
+        ANY: "Even one will do",
+        NAP: "Just a few minutes of sleep may leave a cheek creased",
+        TEE: "Small support driven into the ground before a drive",
+        CHERUB: "Winged child in a ceiling painting",
+        ADD: "Do a column of figures",
+        EASED: "Let up, as a strain",
+        LOCI: "Sets of points satisfying given conditions",
+        EROS: "Greek counterpart of Cupid",
+        SENT: "Moved to the other side of the outbox"
+      }
+    },
+    {
+      day: "Tuesday",
+      rows: [
+        "###STAY####",
+        "OBSCURE####",
+        "RETORTS####",
+        "CLOWN######",
+        "SAPLING####",
+        "####PEN####",
+        "####SWALLOW",
+        "######WAIVE",
+        "####SKINNED",
+        "####RENDERS",
+        "####INGS###"
+      ],
+      links: [
+        "CLOWN:SCOWL:expression",
+        "SAPLING:TURNIPS:growing",
+        "OBSCURE:ART:gallery",
+        "SWALLOW:LANDS:flight",
+        "RENDERS:LINE:drawing"
+      ],
+      easy: [
+        "CLOWN",
+        "SAPLING",
+        "ORCS",
+        "TURNIPS",
+        "LINE",
+        "SCOWL"
+      ],
+      clues: {
+        STAY: "Order that can give a condemned person more time",
+        OBSCURE: "Hide in plain sight, or hard to make out",
+        RETORTS: "Comebacks with a second life in a chemistry class",
+        CLOWN: "Performer who might be paid to take a pie",
+        SAPLING: "Future source of shade, currently tied to a stake",
+        PEN: "Where a writer might keep the pigs?",
+        SWALLOW: "Do what pride and a pill might both require",
+        WAIVE: "Let go of, as a fee",
+        SKINNED: "Scraped, as a knee on a sliding runner",
+        RENDERS: "Delivers, as a verdict, or melts down, as fat",
+        INGS: "Danny who scored for Southampton and Aston Villa",
+        ORCS: "Fantasy foot soldiers in the service of Sauron",
+        BELA: "Lugosi who made a cape menacing",
+        STOP: "Aperture setting, after F",
+        SCOWL: "Look that turns down at the corners",
+        TURNIPS: "Roots proverbially short on blood",
+        SRI: "Honorific at the beginning of an island nation\u2019s name",
+        ART: "Something a fence might move out of a gallery",
+        NEW: "Unfamiliar, or fresh off the press",
+        KEN: "Range of knowledge, especially when exceeded",
+        YES: "Word that may come with a nod",
+        GNAWING: "Persistent, like a doubt with teeth",
+        LANDS: "Touches down, or brings in a big client",
+        LINE: "What a forgetful performer might call for",
+        OVER: "Across the plate, or past the finish",
+        WEDS: "Joins two parties with a few words"
+      }
+    },
+    {
+      day: "Wednesday",
+      rows: [
+        "####MASHA##",
+        "####ASHAMED",
+        "####CHATEAU",
+        "######DENSE",
+        "#####HORDES",
+        "####RAW####",
+        "GLARES#####",
+        "OASIS######",
+        "FISSURE####",
+        "FREEMAN####",
+        "##TREND####"
+      ],
+      links: [
+        "GLARES:LAIR:predator",
+        "OASIS:ASSET:resources",
+        "TREND:RISER:increase",
+        "CHATEAU:SHADOW:architecture",
+        "HORDES:HATER:crowd"
+      ],
+      easy: [
+        "ASHAMED",
+        "OASIS",
+        "TREND",
+        "ASSET",
+        "MAC",
+        "GLARES"
+      ],
+      clues: {
+        MASHA: "Russian diminutive of Maria paired with a bear in a cartoon",
+        ASHAMED: "Unable to meet someone\u2019s gaze after a misdeed",
+        CHATEAU: "Estate whose name may be followed by a vintage",
+        DENSE: "Like fog or a reader who misses the point",
+        HORDES: "What a turnstile operator might face after the gates open",
+        RAW: "As yet unedited, like some footage",
+        GLARES: "Looks that could turn a room chilly",
+        OASIS: "Green spot that might prove a mirage",
+        FISSURE: "Opening in a rock or a party",
+        FREEMAN: "Morgan who played a prisoner called Red",
+        TREND: "Direction indicated by a series of points",
+        GOFF: "Jared who quarterbacked the Rams in Super Bowl LIII",
+        LAIR: "Hideaway for a villain or a wolf",
+        ASSET: "Something on the left of a conventional balance sheet",
+        RISER: "Part of a flight that no one steps on",
+        MAC: "British raincoat, for short",
+        RESUME: "Pick up again, or what might get you picked for a job",
+        ASH: "What a fire can make of a tree with the same name",
+        HAS: "Keeps in one\u2019s possession",
+        RAN: "Turned up in print, as a story",
+        SHADOW: "Double that can grow taller toward evening",
+        END: "What a loose thread may have",
+        HATER: "Critic unlikely to be won over, in slang",
+        AMEND: "Change the wording of a motion",
+        EASE: "Facility that comes with practice",
+        DUES: "Price of belonging"
+      }
+    },
+    {
+      day: "Thursday",
+      rows: [
+        "##ABHOR####",
+        "BALLADS####",
+        "OUTAGES####",
+        "ORANG######",
+        "SARCASM####",
+        "####RAY####",
+        "####DISCUSS",
+        "######TONAL",
+        "####UTERINE",
+        "####PIRATED",
+        "####STYLE##"
+      ],
+      links: [
+        "BALLADS:ODE:verse",
+        "SARCASM:BOOS:disapproval",
+        "DISCUSS:MYSTERY:bookclub",
+        "TONAL:CORAL:color",
+        "OUTAGES:RSS:news"
+      ],
+      easy: [
+        "OUTAGES",
+        "AURA",
+        "BLANC",
+        "CORAL",
+        "RSS"
+      ],
+      clues: {
+        ABHOR: "Have no stomach for at all",
+        BALLADS: "Stories passed from singer to singer",
+        OUTAGES: "Interruptions that can leave a whole city in the dark",
+        ORANG: "Ape in a shortened name meaning person in Malay",
+        SARCASM: "Praise delivered with a knife in it",
+        RAY: "Line with a beginning but no other end",
+        DISCUSS: "Talk over, as a proposal",
+        TONAL: "Like a language in which pitch can change a word\u2019s meaning",
+        UTERINE: "Relating to the first home a person occupies",
+        PIRATED: "Lifted on the high seas or copied without permission",
+        STYLE: "What a house manual sets for a publication",
+        BOOS: "Reviews delivered without a single word, from the cheap seats",
+        AURA: "Warning some people get before a migraine",
+        ALTAR: "Place to exchange promises before witnesses",
+        BLANC: "White on a French wine label",
+        HAGGARD: "Drawn from lack of sleep, or Merle of country music",
+        UPS: "Raises, as the stakes",
+        ODE: "Lines addressed to something that rarely replies",
+        SAI: "Okinawan weapon with three prongs",
+        TIT: "Small British bird that may be blue or great",
+        RSS: "Feed format for a blog reader, briefly",
+        MYSTERY: "Section of a bookshop where a body is almost expected",
+        CORAL: "Reef builder or a shade of pink",
+        UNITE: "Bring into a single body",
+        SANE: "Of sound judgment",
+        SLED: "Vehicle whose runners get nowhere on dry pavement"
+      }
+    },
+    {
+      day: "Friday",
+      rows: [
+        "####HAMLETS",
+        "####ANAEMIA",
+        "####HARMONY",
+        "######TOTES",
+        "#####WINE##",
+        "####TON####",
+        "##TURN#####",
+        "CURLY######",
+        "ONETIME####",
+        "ETERNAL####",
+        "DOSAGES####"
+      ],
+      links: [
+        "HAMLETS:EMOTE:theater",
+        "WINE:LEMON:acidity",
+        "HARMONY:MARTIN:music",
+        "TURN:TREES:autumn",
+        "CURLY:TRYING:comedy"
+      ],
+      easy: [
+        "WINE",
+        "COED",
+        "ANA",
+        "LEMON",
+        "HARMONY"
+      ],
+      clues: {
+        HAMLETS: "Small settlements that sound like a casting call for Danish princes",
+        ANAEMIA: "British diagnosis when the count comes up short on red cells",
+        HARMONY: "What a barbershop might produce without cutting a thing",
+        TOTES: "Carries by hand, or canvas bags at a farmers market",
+        WINE: "Something given time to breathe after coming out of a cellar",
+        TON: "An awful lot to lift",
+        TURN: "Moment in the spotlight, or a change for the worse",
+        CURLY: "Stooge whose nickname was at odds with his shaved head",
+        ONETIME: "Former, as a rival now on the same ticket",
+        ETERNAL: "Like the flame at a memorial, by intention",
+        DOSAGES: "Amounts that may vary by body weight on a label",
+        COED: "Like a school that abandoned single sex admission, briefly",
+        UNTO: "Old preposition before \u201Citself\u201D in a phrase about a law",
+        TREES: "Drives a quarry up a trunk",
+        ULTRA: "Beyond the usual limits, as a prefix",
+        HAH: "Short sound of triumph or disbelief",
+        TRYING: "Making an effort, or making patience necessary",
+        ANA: "Santa ___, a city or a wind",
+        WON: "Took the pot, or what might be in it in Seoul",
+        MAE: "West with a reputation for double meanings",
+        MARTIN: "Dean who shared a bill with Jerry Lewis",
+        ELS: "Elevated trains, to city commuters",
+        LEMON: "Purchase that spends more time in the shop than on the road, in slang",
+        EMOTE: "Play to the back row, perhaps too much",
+        TINE: "Point of contact with a pitchfork",
+        SAYS: "Maintains, without necessarily providing evidence"
+      }
+    }
+  ];
+
+  // src/construction/compiled.ts
+  function compile({ day: day2, rows, links, clues, easy }) {
+    const book = new Map(Object.entries(clues).map(([answer, clue]) => [answer, { answer, clue: String(clue), tags: [] }]));
+    for (const link of links) {
+      const [a, b, tag] = link.split(":");
+      if (!tag || !book.has(a) || !book.has(b)) throw new Error(`Invalid link ${link}`);
+      book.get(a).tags.push(tag);
+      book.get(b).tags.push(tag);
+    }
+    const puzzle2 = puzzleFromRows(rows, day2, book);
+    puzzle2.seed = puzzle2.slots.findIndex((slot2) => slot2.direction === "Across" && slot2.cells.includes(Math.floor(puzzle2.letters.length / 2)));
+    if (book.size !== puzzle2.entries.length || puzzle2.pairs.length !== links.length) {
+      throw new Error(`${day2}: check clues and seed crossings`);
+    }
+    return { puzzle: puzzle2, easy: easy.map((word) => puzzle2.entries.findIndex((e) => e.answer === word)) };
+  }
+  var compiled = seven_default.map(compile);
+  var gardens = compiled.map((item) => item.puzzle);
+  var openGardens = open_week_default.map((issue) => compile(issue).puzzle);
+
+  // src/construction/dec27.json
+  var dec27_default = {
+    day: "Sunday",
+    rows: [
+      "ALAS##ACTOR",
+      "DENT##RHINO",
+      "MAKE##RANTS",
+      "ISLE##ARGOS",
+      "THEREBY####",
+      "####AYE####",
+      "####REDUCED",
+      "ACHES##SORE",
+      "LOUGH##ACRE",
+      "BINGO##GOOD",
+      "ANGST##EARS"
+    ],
+    links: [
+      "DENT:ANKLE:injury",
+      "RHINO:ARRAYED:armor",
+      "MAKE:STEER:cars",
+      "BINGO:COIN:games",
+      "GOOD:DEEDS:virtue",
+      "EARS:USAGE:language"
+    ],
+    easy: [
+      "RHINO",
+      "USAGE",
+      "ROSS",
+      "ARRAYED",
+      "GOOD",
+      "DEEDS",
+      "LEASH"
+    ],
+    clues: {
+      ALAS: "Lament buried in the final assessment?",
+      ACTOR: "One whose work may involve both blocking and striking a pose",
+      DENT: "Impression left among garden tools?",
+      RHINO: "Thick-skinned grazer with a horn of keratin, briefly",
+      MAKE: "Question on a car form answered before model",
+      RANTS: "Goes off at length with no clear destination?",
+      ISLE: "Small piece surrounded by the Spanish main, perhaps",
+      ARGOS: "Ancient Greek city that gave its name to a British catalogue retailer",
+      THEREBY: "By that means, tucked inside \u201Cget there by noon\u201D",
+      AYE: "Voice vote in favor",
+      REDUCED: "Down to tears or down in price",
+      ACHES: "Longs painfully, with \u201Cfor\u201D",
+      SORE: "Touchy, as a subject best avoided",
+      LOUGH: "Irish lake, as in ___ Neagh",
+      ACRE: "Land measure tucked into lilac reserves?",
+      BINGO: "Cry on completing a line, or hitting on the right idea",
+      GOOD: "Sound, as a reason or a night\u2019s sleep",
+      ANGST: "Unease concealed in a gang story?",
+      EARS: "They may pop in a plane or grow in a field",
+      ADMIT: "Let through or let on",
+      ALBA: "Scotland in Scottish Gaelic",
+      LEASH: "Line a walker may be pulled over, or by",
+      COIN: "Invent, as a term that may enter circulation",
+      ANKLE: "Place for a monitoring device or a small turn for the worse",
+      HUNG: "Split in a way that can lead to a second trial",
+      STEER: "Head in a particular direction, or a head of cattle",
+      EGGS: "Things often beaten before being folded",
+      EARSHOT: "Range hidden where one hears hot gossip?",
+      BYE: "Pass that costs a player a chance to play in round one",
+      ARRAYED: "Drawn up in ranks",
+      CHAR: "Fish that can be prepared by doing this to its skin",
+      USAGE: "What a dictionary documents rather than dictates",
+      TING: "High note from a spoon against a glass",
+      COCOA: "Dutch treatment may take some of its acidity away",
+      ONTO: "Aware of, as a scheme",
+      ERROR: "It may put an opposing player on base at no cost to his average",
+      ROSS: "Seamstress of flag lore",
+      DEEDS: "Records of transfers, or things done"
+    }
+  };
+
+  // src/issue-week.ts
+  var release = /* @__PURE__ */ new Map([
+    ["2026-12-27", 7],
+    ["2026-12-28", 0],
+    ["2026-12-29", 1],
+    ["2026-12-30", 2],
+    ["2026-12-31", 3],
+    ["2027-01-01", 4],
+    ["2027-01-02", 5],
+    ["2027-01-03", 6]
+  ]);
+  var weekIndex = (day2) => release.get(day2);
+  var revisedWeekday = (day2) => (release.get(day2) ?? 7) < 5;
+  var hasSecondGrid = (day2) => day2 === "2026-11-27" || release.has(day2);
 
   // src/garden.ts
   var reach = 3;
@@ -959,6 +2050,7 @@ YES|RSVP that reserves a seat|speech
   }
 
   // src/bank.ts
+  var gardens2 = [...gardens, compile(dec27_default).puzzle];
   var template = ["##...####", "##...####", "##...####", "###...###", "###...###", "###...###", "####...##", "####...##", "####...##"];
   var wideTemplate = ["#....####", "#....####", "#....####", "###...###", "###...###", "###...###", "####....#", "####....#", "####....#"];
   var packs = [
@@ -1167,6 +2259,8 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     return scheduledNine[(offset - priorLarge) % scheduledNine.length];
   }
   function gridSizeForDay(day2) {
+    const index = weekIndex(day2);
+    if (index !== void 0) return gardens2[index].size;
     const choice = scheduledGarden(day2);
     return choice?.[0] === "edition" ? editionSize(choice[1]) : template.length;
   }
@@ -1209,7 +2303,14 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       ASSURE: "Give one\u2019s word to"
     }
   };
-  function puzzleForDay(day2, firstGrid2 = false) {
+  function puzzleForDay(day2, firstGrid2 = false, retired2 = false) {
+    const index = weekIndex(day2);
+    if (!firstGrid2 && index !== void 0) {
+      return { ...(revisedWeekday(day2) && !retired2 ? openGardens : gardens2)[index], day: day2 };
+    }
+    return rotationForDay(day2, firstGrid2);
+  }
+  function rotationForDay(day2, firstGrid2 = false) {
     const choice = firstGrid2 && day2 === secondGridDate ? void 0 : scheduledGarden(day2);
     const puzzle2 = choice?.[0] === "edition" ? authoredPuzzle(choice[1], choice[2], day2, clueBookForEdition(choice[1])) : legacyPuzzle(day2, choice?.[1], choice?.[2]);
     if (planSeeds(puzzle2).length < 4) throw new Error(`No reachable seeds for ${day2}`);
@@ -1219,6 +2320,73 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       ...puzzle2,
       entries: puzzle2.entries.map((entry) => Object.hasOwn(overrides, entry.answer) ? { ...entry, clue: overrides[entry.answer] } : entry)
     };
+  }
+
+  // src/backup.ts
+  var prefix = "cross-pollinate:v1:";
+  var attemptKey = /^cross-pollinate:v1:(\d{4}-\d\d-\d\d)(:open-grid|:new-grid|:challenge-2)?(:replay)?$/;
+  var invalid = () => {
+    throw Error("Invalid garden backup");
+  };
+  function boardForKey(key) {
+    const match = attemptKey.exec(key);
+    if (!match || match[0] !== key) return invalid();
+    const [, day2, variant] = match;
+    if (new Date(day2).toISOString().slice(0, 10) !== day2) return invalid();
+    if (variant === ":challenge-2" && hasChallengeGrid(day2)) return challengeForDay(day2);
+    if (variant === ":open-grid" && revisedWeekday(day2)) return puzzleForDay(day2);
+    if (variant === ":new-grid" && hasSecondGrid(day2)) return puzzleForDay(day2, false, true);
+    if (!variant) return puzzleForDay(day2, true);
+    return invalid();
+  }
+  function portable(board, value) {
+    const g = readGardenSave(board, JSON.stringify(value));
+    if (!g || !Number.isSafeInteger(g.ms ?? 0) || (g.ms ?? 0) < 0 || !g.ink.every((x) => typeof x === "string") || !g.solved.every(Number.isInteger) || !g.hints.every(Number.isInteger) || new Set(g.hints).size !== g.hints.length || !g.seeds.every((s) => Number.isInteger(s.cell)) || board.slots.some((s) => g.solved.includes(s.id) !== s.cells.every((i) => g.ink[i] === board.letters[i]))) return invalid();
+    const fresh = newGarden(board);
+    fresh.ink = g.ink.slice();
+    fresh.solved = g.solved.slice();
+    fresh.hints = g.hints.slice();
+    fresh.ms = g.ms ?? 0;
+    fresh.plants = g.plants.map(({ slot: slot2, bridge }) => ({
+      slot: slot2,
+      kind: plantKind(board.slots[slot2].cells.length),
+      ...bridge === void 0 ? {} : { bridge }
+    }));
+    fresh.seeds.forEach((s, i) => {
+      s.cell = g.seeds[i].cell;
+      s.spent = g.seeds[i].spent;
+    });
+    return fresh;
+  }
+  function backup(keys, snapshot) {
+    const attempts = [];
+    const skipped = /* @__PURE__ */ new Set();
+    for (const key of new Set(keys.filter((k) => k.startsWith(prefix)).map((k) => k.split(":move:")[0]))) {
+      const match = attemptKey.exec(key);
+      if (!match) continue;
+      try {
+        const board = boardForKey(key);
+        const raw = snapshot(key, board);
+        if (!raw) return invalid();
+        attempts.push({ key, garden: portable(board, JSON.parse(raw)) });
+      } catch {
+        skipped.add(match[1]);
+      }
+    }
+    return { file: { format: "Cross-Pollinate/1", attempts }, skipped: [...skipped].sort() };
+  }
+  function parseBackup(raw) {
+    const file = JSON.parse(raw);
+    if (file?.format !== "Cross-Pollinate/1" || !Array.isArray(file.attempts) || !file.attempts.length) return invalid();
+    const seen = /* @__PURE__ */ new Set();
+    return file.attempts.map(({ key, garden: garden2 }) => {
+      if (typeof key !== "string" || seen.has(key)) return invalid();
+      seen.add(key);
+      const board = boardForKey(key);
+      const clean = portable(board, garden2);
+      if (clean.solved.length === board.slots.length) clean.restored = true;
+      return { key, garden: clean };
+    });
   }
 
   // src/renderer.ts
@@ -1239,10 +2407,10 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const bound = pace * puzzle2.size;
     ctx.setTransform(width / bound, 0, 0, width / bound, 0, 0);
     ctx.clearRect(0, 0, bound, bound);
+    const middle = (puzzle2.size - 1) / 2;
     const flowers = garden2.ink.map(() => []);
     garden2.plants.forEach((plant) => puzzle2.slots[plant.slot].cells.forEach((cell) => flowers[cell].push(plant.kind)));
     const wildcards = new Map(garden2.seeds.filter((seed) => activeSeed(puzzle2, garden2, seed)).map((seed) => [seed.cell, seed]));
-    const dark = document.documentElement.dataset.theme === "dark";
     function ellipse(x, y, w, h, angle, color) {
       ctx.beginPath();
       ctx.ellipse(x, y, w, h, angle, 0, Math.PI * 2);
@@ -1270,22 +2438,19 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
         const highlighted = slot2.cells.includes(cell);
         const seed = wildcards.get(cell);
         const selected = focus2 === cell && !selectedSeed2;
-        const crown = dark ? "#343c2d" : "#394732";
+        const center = Math.abs(row - middle) <= 1 && Math.abs(col - middle) <= 1;
+        const path = Math.abs(row - middle) <= 1 || Math.abs(col - middle) <= 1;
+        const paper = center ? "#faefda" : path ? "#d4e2cc" : "#fff7e4";
         ctx.beginPath();
         ctx.roundRect(x + 2.5, y + 2.5, 95, 95, 10);
-        ctx.fillStyle = recessed ? crown : hinted ? "#f5d3af" : kinds.length ? "#cfddac" : highlighted ? "#ecdfb6" : "#faf3dd";
+        ctx.fillStyle = seed ? "#394732" : hinted ? "#f5d3af" : kinds.length ? "#c1dc9d" : highlighted ? "#ffda82" : paper;
         ctx.fill();
         if (selected) {
-          ctx.lineWidth = 5;
-          ctx.strokeStyle = "#c77454";
+          ctx.lineWidth = 7;
+          ctx.strokeStyle = "#ad4324";
           ctx.stroke();
         }
         if (recessed) {
-          for (let i = 0; i < 20; i++) {
-            const dotX = x + 9 + rng() * 82;
-            const dotY = y + 9 + rng() * 82;
-            ellipse(dotX, dotY, 0.7 + rng() * 1.8, 0.8, 0, i % 2 ? "#202d2175" : "#89916b53");
-          }
           if (seed) {
             const pulse = (Math.sin(time2 / 430 + cell) + 1) / 2;
             ellipse(x + 50, y + 50, 32 + pulse * 3, 32 + pulse * 3, 0, "#c5933f40");
@@ -1298,18 +2463,21 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
               ctx.lineWidth = 4;
               ctx.stroke();
             }
-          } else if (rng() > 0.46) {
-            const px = x + 30 + rng() * 39;
-            const py = y + 31 + rng() * 40;
-            const color = "#657552";
+          } else {
+            ctx.save();
+            ctx.translate(x + 50, y + 50);
+            ctx.rotate((rng() - 0.5) * 1.6);
+            ctx.scale(0.83, 0.83);
+            ctx.strokeStyle = "#74896a";
+            ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.moveTo(px - 6, py + 11);
-            ctx.quadraticCurveTo(px + 1, py + 1, px + 4, py - 10);
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 2;
+            ctx.moveTo(0, 28);
+            ctx.quadraticCurveTo(-4, 0, 3, -22);
             ctx.stroke();
-            ellipse(px + 7, py - 9, 8, 3, -0.65, color);
-            ellipse(px - 3, py, 7, 3, 0.6, color);
+            ellipse(-12, 6, 15, 7, 0.72, "#819975");
+            ellipse(10, -2, 14, 7, -0.68, "#759071");
+            ellipse(3, -18, 11, 6, -1.22, "#92a577");
+            ctx.restore();
           }
         } else {
           if (highlighted && !selected) {
@@ -1347,7 +2515,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       ctx.beginPath();
       ctx.moveTo(sx, sy);
       ctx.quadraticCurveTo(curveX, curveY, tx, ty);
-      ctx.strokeStyle = "#a6c17e";
+      ctx.strokeStyle = "#53724b";
       ctx.lineWidth = 3;
       ctx.stroke();
       for (let step = 1; step <= 5; step++) {
@@ -1371,7 +2539,9 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var text = (id, value) => {
     byId(id).textContent = value;
   };
-  var today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  var week = true ? void 0 : void 0;
+  var now = /* @__PURE__ */ new Date();
+  var today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
   var canvas = byId("garden");
   var tiles = byId("tiles");
   var clueList = byId("clues");
@@ -1417,9 +2587,10 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var tileNodes = [];
   var clueNodes = /* @__PURE__ */ new Map();
   var slideDirections = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
-  var day = today;
+  var day = week?.[0].day ?? today;
   var firstGrid = false;
   var challenge = false;
+  var retired = false;
   var attempt = "original";
   var puzzle;
   var garden;
@@ -1434,6 +2605,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var idleCap = 6e4;
   var lastAction = Date.now();
   function read(key) {
+    if (week) key = `preview:${PREVIEW_ID}:v1:${key}`;
     if (sessionSaves.has(key)) return sessionSaves.get(key) ?? null;
     try {
       return localStorage.getItem(key);
@@ -1442,6 +2614,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
   }
   function store(key, data) {
+    if (week) key = `preview:${PREVIEW_ID}:v1:${key}`;
     try {
       localStorage.setItem(key, data);
       sessionSaves.delete(key);
@@ -1452,44 +2625,194 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var originalKey = () => {
     const dateKey = `cross-pollinate:v1:${day}`;
     if (challenge) return `${dateKey}:challenge-2`;
-    return day === secondGridDate && !firstGrid ? `${dateKey}:new-grid` : dateKey;
+    if (!hasSecondGrid(day) || firstGrid) return dateKey;
+    return revisedWeekday(day) && !retired ? `${dateKey}:open-grid` : `${dateKey}:new-grid`;
   };
   var viewKey = () => `${originalKey()}:view`;
   var replayKey = () => `${originalKey()}:replay`;
   var saveKey = () => attempt === "replay" ? replayKey() : originalKey();
-  function restore() {
-    return readGardenSave(puzzle, read(saveKey())) ?? newGarden(puzzle);
+  function startedRetired() {
+    if (!revisedWeekday(day)) return false;
+    const old = puzzleForDay(day, false, true);
+    const saved = readGardenSave(old, read(`cross-pollinate:v1:${day}:new-grid`));
+    return Boolean(saved && saved.ink.filter(Boolean).length > old.slots[old.seed].cells.length);
   }
-  function save() {
-    store(saveKey(), JSON.stringify(garden));
+  var loadedSave = null;
+  function refreshSave(target) {
+    const raw = readProgress();
+    if (raw === loadedSave) return true;
+    const latest = readGardenSave(puzzle, raw);
+    if (!latest) {
+      status("The saved garden changed. Reopen the puzzle before editing.");
+      return false;
+    }
+    const current = currentSeed();
+    const canUseSeed = target === void 0 && current && latest.seeds.some((seed) => seed.id === current.id && seed.cell === current.cell && activeSeed(puzzle, latest, seed));
+    const safe = canUseSeed || target !== void 0 && latest.ink[target] === garden.ink[target] && !locked(puzzle, latest, target) && !latest.solved.includes(slot.id);
+    garden = latest;
+    loadedSave = raw;
+    lastAction = Date.now();
+    if (!canUseSeed) selectedSeed = "";
+    update();
+    if (!safe) status("Progress updated from another tab. Check the garden before editing.");
+    return safe;
+  }
+  function restore() {
+    loadedSave = readProgress();
+    return readGardenSave(puzzle, loadedSave) ?? newGarden(puzzle);
+  }
+  function pendingMoves(key) {
+    try {
+      return Object.keys(localStorage).filter((k) => k.startsWith(key + ":move:")).sort();
+    } catch {
+      return [];
+    }
+  }
+  function folded(key, board, moves) {
+    let raw = read(key);
+    for (const id of moves) {
+      const data = read(id);
+      if (!data) continue;
+      try {
+        const { before, after, cell, seedId, direction } = JSON.parse(data);
+        const next = readGardenSave(board, after);
+        if (!next) continue;
+        if (raw === before) {
+          raw = after;
+          continue;
+        }
+        const saved = readGardenSave(board, raw);
+        const old = before === null ? newGarden(board) : readGardenSave(board, before);
+        if (!saved || !old) continue;
+        if (seedId) {
+          const seed = saved.seeds.find((item) => item.id === seedId);
+          const original = old.seeds.find((item) => item.id === seedId);
+          if (!seed || !original || seed.cell !== original.cell || !activeSeed(board, old, original) || !activeSeed(board, saved, seed)) continue;
+          if (direction) {
+            const destination = slideDestination(board, saved, seed, direction);
+            if (destination === null || next.seeds.find((item) => item.id === seedId)?.cell !== destination) continue;
+            seed.cell = destination;
+          } else if (!plantSeed(board, saved, seed)) continue;
+        } else {
+          if (cell === void 0 || !Number.isInteger(cell) || cell < 0 || cell >= saved.ink.length || board.soil[cell] || saved.ink[cell] !== old.ink[cell] || locked(board, saved, cell)) continue;
+          saved.ink[cell] = next.ink[cell];
+          collectBlooms(board, saved);
+        }
+        saved.ms = Math.max(saved.ms ?? 0, next.ms ?? 0);
+        raw = JSON.stringify(saved);
+      } catch {
+        continue;
+      }
+    }
+    return raw;
+  }
+  function compact(key, board) {
+    void navigator.locks.request(key, () => {
+      const moves = pendingMoves(key);
+      const raw = folded(key, board, moves);
+      if (!moves.length || !raw) return;
+      localStorage.setItem(key, raw);
+      for (const id of moves) localStorage.removeItem(id);
+    }).catch(() => {
+    });
+  }
+  function readProgress() {
+    const key = saveKey();
+    if (week || !navigator.locks) return read(key);
+    const moves = pendingMoves(key);
+    if (!moves.length) return read(key);
+    compact(key, puzzle);
+    return folded(key, puzzle, moves);
+  }
+  var sequence = 0;
+  function save(cell, seedId, direction) {
+    const key = saveKey();
+    const after = JSON.stringify(garden);
+    if (!week && navigator.locks) {
+      try {
+        const tail = pendingMoves(key).at(-1);
+        sequence = Math.max(sequence, Number(tail?.split(":").at(-2)) || 0) + 1;
+        const id = key + ":move:" + String(sequence).padStart(12, "0") + ":" + crypto.randomUUID();
+        localStorage.setItem(id, JSON.stringify({ before: loadedSave, after, cell, seedId, direction }));
+        loadedSave = after;
+        compact(key, puzzle);
+        return;
+      } catch {
+      }
+    }
+    loadedSave = after;
+    store(key, after);
   }
   function countTime() {
-    const now = Date.now();
+    const now2 = Date.now();
     if (garden.solved.length < puzzle.slots.length) {
-      garden.ms = (garden.ms ?? 0) + Math.min(Math.max(now - lastAction, 0), idleCap);
+      garden.ms = (garden.ms ?? 0) + Math.min(Math.max(now2 - lastAction, 0), idleCap);
     }
-    lastAction = now;
+    lastAction = now2;
   }
   var solveSeconds = () => Math.max(1, Math.round((garden.ms ?? 0) / 1e3));
   var solveClock = () => `${Math.floor(solveSeconds() / 60)}:${String(solveSeconds() % 60).padStart(2, "0")}`;
-  function sendTime() {
+  var pendingKey = "cross-pollinate:pending-times:v1";
+  var sending = /* @__PURE__ */ new Set();
+  function pending() {
+    try {
+      const value = JSON.parse(read(pendingKey) || "{}");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch {
+      return {};
+    }
+  }
+  async function postTime(token, payload) {
+    const response = await fetch(reporting_default.solveUrl, {
+      method: "POST",
+      keepalive: true,
+      redirect: "error",
+      credentials: "omit",
+      body: JSON.stringify({ ...payload, token })
+    });
+    return response.status === 204;
+  }
+  function flushTimes() {
+    if (week || !reporting_default.solveUrl) return;
     const token = read(playerKey);
-    if (!reporting_default.solveUrl || !token || attempt !== "original" || garden.sent || !garden.ms || garden.solved.length !== puzzle.slots.length) return;
-    const finished = garden;
-    const key = saveKey();
-    const body = JSON.stringify({
-      token,
+    if (!token) return;
+    for (const [key, report] of Object.entries(pending())) {
+      if (sending.has(key) || !/^cross-pollinate:v1:\d{4}-\d{2}-\d{2}(:new-grid|:open-grid|:challenge-2)?$/.test(key)) continue;
+      sending.add(key);
+      postTime(token, report).then(async (accepted) => {
+        if (!accepted) return;
+        const acknowledge = () => {
+          if (read(playerKey) !== token) return;
+          const saved = read(key);
+          if (saved) {
+            const state = JSON.parse(saved);
+            state.sent = true;
+            store(key, JSON.stringify(state));
+          }
+          if (key === saveKey()) garden.sent = true;
+          const remaining = pending();
+          delete remaining[key];
+          store(pendingKey, JSON.stringify(remaining));
+        };
+        if (navigator.locks) await navigator.locks.request(key, acknowledge);
+        else acknowledge();
+      }).catch(() => {
+      }).finally(() => sending.delete(key));
+    }
+  }
+  function sendTime() {
+    if (week || !reporting_default.solveUrl || !read(playerKey) || attempt !== "original" || garden.sent || garden.restored || !garden.ms || garden.solved.length !== puzzle.slots.length) return;
+    const queue = pending();
+    queue[saveKey()] = {
       day,
       grid: challenge ? "challenge" : firstGrid ? "first" : "daily",
       size: puzzle.size,
       clues: puzzle.slots.length,
       seconds: solveSeconds(),
       hints: garden.hints.length
-    });
-    fetch(reporting_default.solveUrl, { method: "POST", mode: "no-cors", keepalive: true, body }).then(() => {
-      finished.sent = true;
-      store(key, JSON.stringify(finished));
-    }).catch(() => void 0);
+    };
+    store(pendingKey, JSON.stringify(queue));
+    flushTimes();
   }
   function setTheme(dark) {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -1500,20 +2823,21 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     if (puzzle) draw();
   }
   function dateAtOffset(offset) {
+    if (week) return week[week.findIndex((item) => item.day === day) + offset]?.day ?? "";
     const date = /* @__PURE__ */ new Date(`${day}T12:00:00Z`);
     date.setUTCDate(date.getUTCDate() + offset);
     return date.toISOString().slice(0, 10);
   }
   function stepDate(offset) {
     const date = dateAtOffset(offset);
-    if (date <= today) openDay(date);
+    if (week ? date : date <= today) openDay(date);
   }
   var formatSize = (size) => `${size}\xD7${size}`;
   function previewDate() {
     const valid = dateInput.validity.valid;
     const extra = valid && hasChallengeGrid(dateInput.value);
-    text("date-preview", valid ? `${formatSize(gridSizeForDay(dateInput.value))} crossword${extra ? ", plus a harder challenge grid" : ""}` : "Choose today or an earlier date.");
-    const twoGrids = valid && dateInput.value === secondGridDate;
+    const twoGrids = valid && hasSecondGrid(dateInput.value);
+    text("date-preview", twoGrids ? "Open the new garden or resume the first grid with its own saves." : valid ? `${formatSize(gridSizeForDay(dateInput.value))} crossword${extra ? ", plus a harder challenge grid" : ""}` : "Choose today or an earlier date.");
     byId("open-puzzle").disabled = !valid;
     text("open-puzzle", twoGrids ? "Open new grid" : "Open puzzle");
     byId("open-first-grid").hidden = !twoGrids;
@@ -1523,18 +2847,21 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     for (const [id, offset, label] of [["prev", -1, "Previous garden"], ["next", 1, "Next garden"]]) {
       const date = dateAtOffset(offset);
       const button = byId(id);
-      const size = gridSizeForDay(date);
-      button.disabled = date > today;
+      const size = week ? puzzle.size : gridSizeForDay(date);
+      button.disabled = week ? !date : date > today;
       text(`${id}-size`, button.disabled ? "" : formatSize(size));
       button.setAttribute("aria-label", button.disabled ? label : `${label}, ${size} by ${size}`);
     }
   }
   function openDay(value, useFirstGrid = false, useChallenge = false) {
+    const candidate = week?.find((item) => item.day === value);
+    if (week && !candidate) return;
     day = value;
-    firstGrid = useFirstGrid && day === secondGridDate;
+    firstGrid = useFirstGrid && hasSecondGrid(day);
     challenge = useChallenge && hasChallengeGrid(day);
+    retired = !week && !challenge && !firstGrid && startedRetired();
     attempt = read(viewKey()) === "replay" ? "replay" : "original";
-    puzzle = challenge ? challengeForDay(day) : puzzleForDay(day, firstGrid);
+    puzzle = candidate ?? (challenge ? challengeForDay(day) : puzzleForDay(day, firstGrid, retired));
     tiles.style.setProperty("--grid-size", String(puzzle.size));
     document.querySelector("main").dataset.gridSize = String(puzzle.size);
     garden = restore();
@@ -1543,15 +2870,15 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     availableKinds = new Set(puzzle.slots.map((item) => plantKind(item.cells.length)));
     byId("plant-collection").style.setProperty("--types", String(availableKinds.size));
     const center = Math.floor(puzzle.soil.length / 2);
-    const throughCenter = puzzle.slots.find((candidate) => candidate.id !== puzzle.seed && candidate.cells.includes(center));
-    slot = [throughCenter, ...puzzle.slots].find((candidate) => candidate && !garden.solved.includes(candidate.id)) ?? puzzle.slots[puzzle.seed];
+    const throughCenter = puzzle.slots.find((candidate2) => candidate2.id !== puzzle.seed && candidate2.cells.includes(center));
+    slot = [throughCenter, ...puzzle.slots].find((candidate2) => candidate2 && !garden.solved.includes(candidate2.id)) ?? puzzle.slots[puzzle.seed];
     focus = slot.cells.find((cell) => !locked(puzzle, garden, cell)) ?? slot.cells[0];
     clueDirection = slot.direction;
     selectedSeed = "";
-    text("day-caption", `${challenge ? "CHALLENGE" : firstGrid ? "FIRST GRID" : value === today ? "TODAY" : "ARCHIVE"} \xB7 ${formatSize(puzzle.size)}`);
-    text("day-label", dateFormat.format(/* @__PURE__ */ new Date(`${day}T12:00:00Z`)));
+    text("day-caption", week ? "PREVIEW \xB7 11\xD711" : `${challenge ? "CHALLENGE" : firstGrid ? "FIRST GRID" : value === today ? "TODAY" : "ARCHIVE"} \xB7 ${formatSize(puzzle.size)}`);
+    text("day-label", week ? day : dateFormat.format(/* @__PURE__ */ new Date(`${day}T12:00:00Z`)));
     updateDateArrows();
-    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
+    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasSecondGrid(day) && !firstGrid ? "Tap the date for the first grid." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
     buildTiles();
     fillClues();
     update();
@@ -1584,6 +2911,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
         const options = puzzle.slots.filter((candidate) => candidate.cells.includes(cell));
         const current = options.find((candidate) => candidate.direction === slot.direction);
         const next = cell === focus && !selectedSeed ? options.find((candidate) => candidate !== current) : current;
+        setMobileView(false);
         choose(next ?? options[0], cell, true);
       });
       tiles.append(tile);
@@ -1635,6 +2963,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   function update() {
     showVineBonus();
     const replay = byId("replay");
+    replay.dataset.attempt = attempt;
     replay.hidden = attempt === "original" && garden.solved.length !== puzzle.slots.length;
     if (!replay.hidden) replay.textContent = attempt === "replay" ? "Original solve" : read(replayKey()) ? "Resume replay" : "Replay";
     text("attempt-label", attempt === "replay" ? "Garden replay" : "Garden bed");
@@ -1649,9 +2978,13 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       count.textContent = String(grown);
     }
     text("species-count", `${new Set(garden.plants.map((plant) => plant.kind)).size} of ${availableKinds.size} grown`);
-    text("seed-count", `${active.length} available`);
+    text("seed-count", `${active.length} seed${active.length === 1 ? "" : "s"}`);
     text("current-label", `${slot.number} ${slot.direction}`);
-    text("current-clue", puzzle.entries[slot.id].clue);
+    const clue = byId("current-clue");
+    if (clue.textContent !== puzzle.entries[slot.id].clue) {
+      clue.textContent = puzzle.entries[slot.id].clue;
+      clue.scrollTop = 0;
+    }
     text("current-answer", `${slot.cells.length} letters${garden.solved.includes(slot.id) ? " \xB7 In bloom" : ""}`);
     byId("next-clue").disabled = won;
     byId("previous-clue").disabled = won;
@@ -1699,8 +3032,8 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     if (seed) {
       const target = puzzle.slots[seed.target];
       const tag = sharedTag(puzzle.entries[seed.parents[0]], puzzle.entries[seed.parents[1]])?.split("/").at(-1);
-      const clue = !garden.solved.includes(target.id) && target.cells.some((cell) => !locked(puzzle, garden, cell));
-      text("seed-target", `${tag ? `Shared theme: ${tag}. ` : ""}${clue ? `Targets ${target.number} ${target.direction} when in reach.` : "Reveals a letter in a nearby clue."}`);
+      const clue2 = !garden.solved.includes(target.id) && target.cells.some((cell) => !locked(puzzle, garden, cell));
+      text("seed-target", `${tag ? `Shared theme: ${tag}. ` : ""}${clue2 ? `Targets ${target.number} ${target.direction} when in reach.` : "Reveals a letter in a nearby clue."}`);
       for (const button of slideButtons) button.disabled = slideDestination(puzzle, garden, seed, button.dataset.slide) === null;
     }
     draw();
@@ -1721,7 +3054,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const pos = slot.cells.indexOf(focus);
     const editable = slot.cells.filter((cell) => !locked(puzzle, garden, cell));
     const target = editable.includes(focus) ? focus : slot.cells.slice(pos + 1).find((cell) => editable.includes(cell) && !garden.ink[cell]) ?? editable.find((cell) => !garden.ink[cell]) ?? editable[0];
-    if (target === void 0) return;
+    if (target === void 0 || !refreshSave(target)) return;
     const oldSeeds = garden.seeds.filter((seed) => activeSeed(puzzle, garden, seed)).length;
     countTime();
     garden.ink[target] = letter;
@@ -1731,7 +3064,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const forward = slot.cells.slice(slot.cells.indexOf(target) + 1).find((cell) => !locked(puzzle, garden, cell) && !garden.ink[cell]);
     const remaining = slot.cells.find((cell) => !locked(puzzle, garden, cell) && !garden.ink[cell]);
     focus = forward ?? remaining ?? target;
-    save();
+    save(target);
     sendTime();
     update();
     tileNodes[focus]?.focus({ preventScroll: true });
@@ -1740,12 +3073,12 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const offset = slot.cells.indexOf(focus);
     const editable = (cell) => !locked(puzzle, garden, cell);
     const target = editable(focus) && garden.ink[focus] ? focus : slot.cells.slice(0, offset).reverse().find(editable);
-    if (target === void 0) return;
+    if (target === void 0 || !refreshSave(target)) return;
     countTime();
     garden.ink[target] = "";
     focus = target;
     status("");
-    save();
+    save(target);
     update();
     tileNodes[focus]?.focus({ preventScroll: true });
   }
@@ -1769,6 +3102,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     if (candidate) choose(candidate, candidate.cells.includes(focus) ? focus : void 0);
   }
   function throwSeed(direction) {
+    if (!refreshSave()) return;
     const seed = currentSeed();
     if (!seed) return;
     const destination = slideDestination(puzzle, garden, seed, direction);
@@ -1779,11 +3113,12 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     countTime();
     seed.cell = destination;
     status(`Seed slid to row ${Math.floor(destination / puzzle.size) + 1}, column ${destination % puzzle.size + 1}.`);
-    save();
+    save(void 0, seed.id, direction);
     update();
     tiles.querySelector(`[data-seed="${seed.id}"]`)?.focus({ preventScroll: true });
   }
   function useSeed() {
+    if (!refreshSave()) return;
     const seed = currentSeed();
     if (!seed) return;
     countTime();
@@ -1792,7 +3127,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       status("There are no unrevealed letters within reach.");
       return;
     }
-    save();
+    save(void 0, seed.id);
     sendTime();
     choose(hint.target, hint.cell, true);
     if (garden.solved.length === puzzle.slots.length) status(wonMessage());
@@ -1808,15 +3143,24 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     line.className = "key-row";
     for (const char of row) {
       const key = document.createElement("button");
-      key.textContent = char;
+      const glyph = document.createElement("span");
+      glyph.textContent = char;
+      key.append(glyph);
       if (char === "\u232B") key.setAttribute("aria-label", "Backspace");
       key.addEventListener("click", () => char === "\u232B" ? erase() : writeLetter(char));
       line.append(key);
     }
     byId("keyboard").append(line);
   }
+  var reader = byId("clue-reader");
+  byId("current-clue").addEventListener("click", () => {
+    text("reader-label", slot.number + " " + slot.direction + " \xB7 " + slot.cells.length + " letters");
+    text("reader-clue", puzzle.entries[slot.id].clue);
+    reader.showModal();
+    reader.scrollTop = 0;
+  });
   document.addEventListener("keydown", (event) => {
-    if (help.open || picker.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (reader.open || help.open || picker.open || byId("sharing").open || event.altKey || event.ctrlKey || event.metaKey) return;
     const boardFocused = event.target instanceof Element && event.target.closest("#tiles");
     const direction = slideDirections[event.key];
     if (direction && selectedSeed) {
@@ -1849,6 +3193,23 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   });
   dateInput.max = today;
   byId("choose-date").addEventListener("click", () => {
+    if (week) {
+      const form = byId("date-form");
+      form.replaceChildren(form.querySelector(".modal-top"));
+      for (const item of week) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = item.day === day ? "primary" : "quiet";
+        button.textContent = item.day;
+        button.onclick = () => {
+          picker.close();
+          openDay(item.day);
+        };
+        form.append(button);
+      }
+      picker.showModal();
+      return;
+    }
     dateInput.value = day;
     previewDate();
     picker.showModal();
@@ -1863,9 +3224,9 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     openDay(dateInput.value);
   });
   byId("open-first-grid").addEventListener("click", () => {
-    if (dateInput.value !== secondGridDate) return;
+    if (!hasSecondGrid(dateInput.value)) return;
     picker.close();
-    openDay(secondGridDate, true);
+    openDay(dateInput.value, true);
   });
   byId("open-challenge-grid").addEventListener("click", () => {
     if (!hasChallengeGrid(dateInput.value)) return;
@@ -1894,12 +3255,51 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   directionButtons.forEach((button) => button.addEventListener("click", () => changeDirection(button.dataset.direction)));
   slideButtons.forEach((button) => button.addEventListener("click", () => throwSeed(button.dataset.slide)));
   setTheme(read("cross-pollinate:theme") === "dark");
-  var linkParts = location.hash.slice(1).split("&");
-  var playerLink = linkParts.find((part) => part.startsWith("player="))?.slice(7);
-  if (playerLink && /^[0-9a-f]{16,64}$/.test(playerLink)) store(playerKey, playerLink);
+  var linkParts = week ? [] : location.hash.slice(1).split("&");
+  async function connectPlayer() {
+    if (week) return;
+    const parts = location.hash.slice(1).split("&");
+    const token = parts.find((part) => part.startsWith("player="))?.slice(7);
+    if (!token) return;
+    const rest = parts.filter((part) => !part.startsWith("player=")).join("&");
+    history.replaceState(history.state, "", location.pathname + location.search + (rest ? "#" + rest : ""));
+    const dialog = byId("sharing");
+    if (!dialog.open) dialog.showModal();
+    text("sharing-message", "Checking the private link\u2026");
+    try {
+      if (/^[0-9a-f]{16,64}$/.test(token) && await postTime(token, { check: true })) {
+        store(playerKey, token);
+        text("sharing-message", sessionSaves.has(playerKey) ? "This browser cannot save setup. Open the private link in a regular browser tab." : "Solve sharing is on. Original solve times and hint counts will be shared with Dave from this browser. Replays stay private.");
+        sendTime();
+        flushTimes();
+        return;
+      }
+    } catch {
+    }
+    text("sharing-message", "Could not verify the link. Check your connection and open the private link again.");
+  }
   var linkedChallenge = linkParts.includes("challenge") ? latestChallengeDate(today) : void 0;
   openDay(linkedChallenge ?? day, false, Boolean(linkedChallenge));
+  if (!week) {
+    void connectPlayer();
+    flushTimes();
+    window.addEventListener("hashchange", connectPlayer);
+    window.addEventListener("online", flushTimes);
+    window.addEventListener("pageshow", flushTimes);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) flushTimes();
+    });
+  }
   new ResizeObserver(draw).observe(byId("board"));
+  var textProbe = document.createElement("span");
+  textProbe.className = "text-probe";
+  textProbe.textContent = "A";
+  textProbe.setAttribute("aria-hidden", "true");
+  document.body.append(textProbe);
+  new ResizeObserver(() => {
+    const zoom = textProbe.offsetHeight / 100;
+    document.documentElement.style.setProperty("--unzoom", String(zoom > 1.02 ? 1 / zoom : 1));
+  }).observe(textProbe);
   var hooks = window;
   hooks.render_game_to_text = () => JSON.stringify({
     mode: garden.solved.length === puzzle.slots.length ? "won" : "playing",
@@ -1930,6 +3330,112 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     time += ms;
     draw();
   };
+  if (!week) {
+    let clearPreview2 = function() {
+      preview = [];
+      confirm.hidden = true;
+      file.value = "";
+      result.textContent = "";
+    };
+    clearPreview = clearPreview2;
+    const panel = byId("backup-panel");
+    const result = byId("backup-result");
+    const file = byId("backup-file");
+    const confirm = byId("backup-confirm");
+    const download = byId("backup-download");
+    const browse = byId("backup-browse");
+    let preview = [];
+    picker.addEventListener("close", () => {
+      panel.open = false;
+      clearPreview2();
+    });
+    download.onclick = () => {
+      clearPreview2();
+      try {
+        const keys = new Set(sessionSaves.keys());
+        try {
+          for (const key of Object.keys(localStorage)) keys.add(key);
+        } catch {
+          if (!keys.size) throw Error("Storage unavailable");
+        }
+        const { file: data, skipped } = backup(
+          [...keys],
+          (key, board) => folded(key, board, pendingMoves(key))
+        );
+        const warning = skipped.length ? " Could not include all saves for " + skipped.join(", ") + "." : "";
+        if (!data.attempts.length) {
+          result.textContent = warning ? "No readable games." + warning : "Play a garden first to create a save.";
+          return;
+        }
+        const link = document.createElement("a");
+        link.download = "Garden-" + today + ".json";
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 6e4);
+        result.textContent = "Check Downloads for " + link.download + ". Keep a copy off this device." + warning;
+      } catch {
+        result.textContent = "Could not make a complete backup. Your current saves are unchanged.";
+      }
+    };
+    browse.onclick = () => {
+      clearPreview2();
+      file.click();
+    };
+    file.onchange = async () => {
+      const selected = file.files?.[0];
+      if (!selected) return;
+      try {
+        const raw = await selected.text();
+        if (file.files?.[0] !== selected) return;
+        preview = parseBackup(raw);
+        result.textContent = preview.length + (preview.length === 1 ? " saved game found." : " saved games found.") + " Only missing games will be added.";
+        confirm.hidden = false;
+      } catch {
+        clearPreview2();
+        result.textContent = "This file is damaged or incompatible. Nothing was imported.";
+      }
+    };
+    confirm.onclick = async () => {
+      const items = preview;
+      clearPreview2();
+      let count = 0;
+      let kept = 0;
+      let conflicts = 0;
+      const added = /* @__PURE__ */ new Set();
+      const exists = (key) => read(key) !== null || pendingMoves(key).length > 0;
+      download.disabled = browse.disabled = true;
+      try {
+        for (const { key, garden: value } of items) {
+          const add = () => {
+            if (exists(key)) {
+              kept++;
+              return;
+            }
+            const root = key.replace(/:replay$/, "");
+            const alternate = root.endsWith(":open-grid") ? root.replace(/:open-grid$/, ":new-grid") : root.endsWith(":new-grid") ? root.replace(/:new-grid$/, ":open-grid") : "";
+            if (alternate && (exists(alternate) || exists(alternate + ":replay"))) {
+              conflicts++;
+              return;
+            }
+            localStorage.setItem(key, JSON.stringify(value));
+            added.add(key);
+            count++;
+          };
+          if (navigator.locks) await navigator.locks.request(key, add);
+          else add();
+        }
+        result.textContent = "Added " + count + ". Kept " + kept + " existing." + (conflicts ? " Skipped " + conflicts + " from another grid version. Keep your file." : " Choose a date to play.");
+      } catch {
+        result.textContent = "Added " + count + " before storage failed. Keep the file and try again.";
+      } finally {
+        download.disabled = browse.disabled = false;
+        if (added.has(saveKey()) || !firstGrid && !challenge && added.has(`cross-pollinate:v1:${day}:new-grid`)) {
+          openDay(day, firstGrid, challenge);
+        }
+      }
+    };
+  }
+  var clearPreview;
 })();
 
 ;if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});

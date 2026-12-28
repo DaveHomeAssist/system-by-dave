@@ -64,7 +64,7 @@ STATIC_PAGES = [
     # avbydave.com stickers page (indexable, like erosynmusic.com/stickers/).
     ("stickers/", "monthly", "0.5"),
     ("demos/", "weekly", "0.8"),
-    ("demos/engineering-daily/", "daily", "0.7"),
+    # The Field Notes mirror points to the AV blog, which owns its sitemap entry.
     ("demos/frame-sync.html", "monthly", "0.8"),
     ("demos/fault-finding.html", "monthly", "0.8"),
     # avbydave.com's Field Kit: listed only once checkout is live (field_kit_checkout_live).

@@ -1,0 +1,20 @@
+{
+  "name": "@system-by-dave/projector-control",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Projector drivers, control engine and operator panel for a venue app",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./drivers": "./src/drivers/index.js",
+    "./osc": "./src/osc.js",
+    "./panel/*": "./src/panel/*"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node ../../../scripts/sync_projector_control.mjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

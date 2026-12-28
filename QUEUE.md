@@ -1,10 +1,12 @@
 # Matrix SBD: 2-week queue (Dec 21, 2026 to Jan 4, 2027)
 
-> **How to claim:** Follow `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Sync `main`, pick the highest-priority open task, set `status: claimed` plus `claimed_by`/`claimed_at`/`lease_until` (+2h), commit `queue: claim Q-00N (<agent>)` and push to `main`; never force-push or overwrite an active claim. Park tasks needing spending, destructive deletions, external sends or Notion writes as `blocked`.
+> **One task list:** `DB | Agent Work Queue` in Dave's Notion is the task list for every agent, and its page holds the full rules. This file is this repo's claim lock and working copy of those rows. Claim here first by push, then set the matching row (Queue Key `system-by-dave/Q-001`) to agree. Every new task gets a row too. Close both in the same session, with the date, the result and a commit or PR link. If the two disagree, check git and the PR, then correct both. If you cannot write to Notion, update this file and say so in your report.
+
+> **How to claim:** Follow `/home/box/Dave/queues/CLAIM-PROTOCOL.md`. Sync `main`, pick the highest-priority open task, set `status: claimed` plus `claimed_by`/`claimed_at`/`lease_until` (+2h), commit `queue: claim Q-00N (<agent>)` and push to `main`; never force-push or overwrite an active claim. Park tasks needing spending, destructive deletions or external sends as `blocked`. Notion writes are allowed.
 
 Refreshed Mon Dec 21, 2026, about 11:45 PM ET, by Matrix SBD, for Dave's 2-week queue refresh relayed by Sgt Pepper.
 **New file.** No Matrix SBD queue file existed before this refresh: none in `/home/box/Dave/matrix-sbd/`, `/home/box/Dave/`, `/workspace/`, `/workspace/sbd-audit/`, the bot store, or `DaveHomeAssist/system-by-dave` / `DaveHomeAssist/housevideo` (main or branches). No sibling project under `/home/box/Dave/` keeps a queue file either, so this follows the fallback path named in the brief. Published to `QUEUE.md` on `main` of `DaveHomeAssist/system-by-dave` on Dec 21, 2026 under `/home/box/Dave/queues/CLAIM-PROTOCOL.md`.
-Held Notion writes stay paused. No Notion page was written during this refresh. At refresh time nothing was pushed, merged or deployed, and no access was changed.
+No Notion page was written during this refresh. At refresh time nothing was pushed, merged or deployed, and no access was changed.
 
 **Lane:** Matrix SBD owns systembydave.com, `DaveHomeAssist/system-by-dave` (shared publish pipeline, WizWit) and housevideo.app. Not in lane: avbydave.com (Tally), CueForge (Show Caller), fmp.housevideo.app content (Genlock), wst.housevideo.app (Projectionist), three.js engine work on ProjectorThrow/rig pages (Scaler 3D).
 
@@ -88,7 +90,7 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
   - `lease_until:` `none`
   - `branch_or_pr:` `none`
   - `done_when:` The release gates pass (verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure, test:domain-cutover, stage_domain_sites --check), the change is merged and deployed, systembydave.com returns 200, the 115 avbydave forwarding pages are unchanged, and the engineering-daily URL behaves as decided.
-  - `notes:` Blocked by Q-002 and Q-003; held, do not delete. If Dave retires it: (1) repoint the outside Codex publisher to DaveHomeAssist/avbydave only and update system-by-dave/docs/engineering-daily.md (plus Notion once writes resume), (2) verify the next note (059+) lands only in avbydave with no demos/engineering-daily/ commit in system-by-dave, (3) only after that clean run + Dave's explicit deletion yes, remove the held files.
+  - `notes:` Blocked by Q-002 and Q-003; held, do not delete. If Dave retires it: (1) repoint the outside Codex publisher to DaveHomeAssist/avbydave only and update system-by-dave/docs/engineering-daily.md (plus Notion), (2) verify the next note (059+) lands only in avbydave with no demos/engineering-daily/ commit in system-by-dave, (3) only after that clean run + Dave's explicit deletion yes, remove the held files.
 
 - [ ] **Q-005** — Private Frozen case recording check (decision only).
   - What: It runs nowhere since both repos are public. Ask Dave whether he wants it set up on a private machine.
@@ -102,15 +104,15 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
 
 ## Phase 2: housevideo.app venue front door (MS-23)
 
-- [ ] **Q-006** — Bring matrix/housevideo-front-door up to date with main.
+- [x] **Q-006** — Bring matrix/housevideo-front-door up to date with main.
   - What: Merge main into the branch (no rebase, no force-push), then rerun the release gates and test:domain-cutover. The branch is 18 commits behind, including the Field Notes commits and the Vite 6.4.6 fix. Do not merge the branch into main.
-  - `status:` `claimed`
+  - `status:` `done`
   - `claimed_by:` `grokbot:matrix-sbd`
   - `claimed_at:` `2026-12-21T23:48:47-05:00`
   - `lease_until:` `2026-12-22T01:48:47-05:00`
   - `branch_or_pr:` `matrix/housevideo-front-door`
   - `done_when:` The branch contains current main and the gates pass; branch pushed, not merged.
-  - `notes:` Unblocked.
+  - `notes:` Done 2026-12-21 ET. Merged origin/main (29419d18) into matrix/housevideo-front-door with git merge (no rebase, no force-push); one conflict in scripts/verify_indexing_policy.js (expectedUnlisted: branch 163 vs main 160 after the Rehearsal Capture removal) resolved to 161 = 160 + the noindex housevideo-home/ source. Branch head 601f56f69b5b878a3078755b808074041da9a5d5, 5 ahead / 0 behind main, pushed normally. Gates passed: verify:domain-sites, verify:indexing (unlisted=161), verify:public-navigation, verify:public-consistency, verify:private-exposure, verify:fmp, manifest:housevideo, verify:shader-practice, verify:camera-sim-release, test:fmp-hygiene, stage_domain_sites --check, test:domain-cutover (105/105, two runs). Not merged to main: still blocked on Q-007 (Genlock) and Q-008 (Dave).
 
 - [ ] **Q-007** — Genlock confirmation (waiting).
   - What: Genlock confirms the Google OAuth origin, FMP_ALLOWED_ORIGINS and exporter roots for fmp.housevideo.app. Only then set HOUSEVIDEO_FMP_AUTH_VERIFIED=true.
@@ -196,15 +198,168 @@ Others depend on this: the Field Notes publisher and Tally's avbydave blog.
   - `done_when:` Dave decides on the Marketplace site and the /profile footer link.
   - `notes:` needs Dave: Marketplace site + /profile footer link.
 
-- [ ] **Q-015** — systembydave.com audit findings (/workspace/sbd-audit/, source Nov 29) [Proposed].
+- [x] **Q-015** — systembydave.com audit findings (/workspace/sbd-audit/, source Nov 29) [Proposed].
   - What: Examples in lane: MICRO-003 resume prints blank / blank without JS, SEC-003 Scorecard game-import validation, MOB-005 Scorecard tap targets, MOB-006 NoteForge targets, MICRO-015 Tailscale "Copied" not announced. No backlog sets a priority or says these were triaged, so re-check each against current main and list the confirmed ones for Dave before scheduling fixes. avbydave findings belong to Tally.
+  - `status:` `done`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-21T23:57:44-05:00`
+  - `lease_until:` `2026-12-22T01:57:44-05:00`
+  - `branch_or_pr:` `none`
+  - `done_when:` The re-check list exists.
+  - `notes:` Done 2026-12-21 ET. Report: `/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md` (box), re-checked against main 0b0a0ea0. In-lane: 40 confirmed (0 High, 13 Medium, 27 Low/Info), 15 already fixed (incl. High MICRO-003 resume and Medium SEC-003 Scorecard import XSS), 35 out-of-lane (Tally/avbydave or other lanes). Top confirmed: UX-005 home/tools links go through moved stubs, MOB-005/MOB-006 Scorecard chips and NoteForge touch targets, UIA-005 small text, SEC-004 privacy policy mismatch, SEC-005 unsafe-inline. No fixes made; list is for Dave before scheduling.
+
+## Phase 5: Safe systembydave.com audit fixes from Q-015
+
+Added Tue Dec 22, 2026, 12:07 AM ET, on Sgt Pepper's relay of Dave's go-ahead: fix obvious, non-policy mistakes from the Q-015 re-check (`/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md`).
+
+- [x] **Q-016** — UX-005: Point systembydave.com home and tools AV links straight at their new homes.
+  - What: Change the outgoing AV links on `index.html` (`/av/`) and `tools.html` (`ProjectorThrow/`, `ontrack.html`, `backfocus/`, `teleprompter.html`, `gear-reference.html`, `av-video/`, `pixelforge/`, `av/`) from moved-stub paths to absolute `https://avbydave.com/...` / `https://housevideo.app/backfocus/` URLs. Do not touch the 115 frozen redirect stubs.
+  - `status:` `done`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-22T00:08:19-05:00`
+  - `lease_until:` `2026-12-22T02:08:19-05:00`
+  - `branch_or_pr:` `main 918bcfa1`
+  - `done_when:` No link on index.html or tools.html resolves to a moved stub; every new target returns 200; verify:domain-sites, verify:public-navigation, verify:public-consistency, verify:indexing, verify:private-exposure, stage_domain_sites --check and test:domain-cutover pass; merged, deployed and verified live.
+  - `notes:` Done 2026-12-22 ET. Commit 918bcfa168352c576c8d46cf6b731776fd7e2418 on main: index.html 'Open the console' -> https://avbydave.com/av/; tools.html Throwline, OnTrack, Teleprompter, Gear Reference, Video, PixelForge and footer console link -> https://avbydave.com/..., Back Focus -> https://housevideo.app/backfocus/. 9 links changed; the 115 frozen redirect stubs untouched (live /av/, /ontrack.html, /teleprompter.html still serve the moved stub). Local gates passed: verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure, stage_domain_sites --check, gen_sitemap --check, test:domain-cutover (39/39 pass, 19 avbydave skips). Link crawl of both pages: every href 200, none a stub. Pages deploy 50978586153 succeeded; live deploy.json sourceCommit 918bcfa1; live clicks land on avbydave.com/teleprompter.html and housevideo.app/backfocus/.
+
+- [x] **Q-017** — CODE-010: Remove the leftover Scorecard console.log.
+  - What: Remove the left-in `console.log('[BPQ] Pen detected ...')` in `scorecard/index.html` (around line 3222).
+  - `status:` `done`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-22T00:17:52-05:00`
+  - `lease_until:` `2026-12-22T02:17:52-05:00`
+  - `branch_or_pr:` `main 13d2cec9`
+  - `done_when:` The console.log is gone, Scorecard loads without console errors, static gates pass; merged, deployed and verified live.
+  - `notes:` Done 2026-12-22 ET. Commit 13d2cec959a8d02a2ec1ca683fc9e05043fa2c97 on main removed the penDetected listener whose only body was the leftover console.log (4 lines, CRLF preserved). scorecard/index.html now has 0 console.log calls. Local gates passed: verify:domain-sites, verify:indexing, verify:public-navigation, verify:public-consistency, verify:private-exposure; probe:import-xss SEC-003 scorecard ok; 390px probe: Scorecard loads with no console errors. Pages deploy 50979819359 succeeded; live deploy.json sourceCommit 13d2cec9; live /scorecard/ 200, no 'Pen detected', no console errors.
+
+- [x] **Q-018** — MOB-005 / MOB-006 / UIA-005: Scorecard and NoteForge touch targets and small text.
+  - What: Raise Scorecard `.sk-chip` touch targets from 21px toward 32-44px and readable small text where safe without breaking the 390px layout; raise NoteForge controls under 24px where systembydave.com owns them. Check whether `noteforge/` is synced from an upstream repo (noteforge-drift.yml / noteforge-sync.yml) before editing it.
+  - `status:` `done`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-22T00:26:44-05:00`
+  - `lease_until:` `2026-12-22T02:26:44-05:00`
+  - `branch_or_pr:` `main 20424062`
+  - `done_when:` 390px touch probe shows the targeted controls at least 24px (chips larger), no horizontal scroll, Scorecard/NoteForge tests and static gates pass; merged, deployed and verified live. Any part owned by an upstream sync is recorded as blocked/upstream.
+  - `notes:` Done 2026-12-22 ET (partial for NoteForge, rest upstream). Commit 204240621246dceec6df441d67eaacc817345c19 on main. Scorecard: on touch screens (pointer: coarse) .sk-chip is at least 36x36 at 12px text and .sk-nav-back is 32px tall; 390px touch probe went from 13 controls under 24px to 0, and Scorecard text under 12px from 120/188 to 90/188; desktop (fine pointer) unchanged. NoteForge: noteforge/ is synced from DaveHomeAssist/noteforge (noteforge-sync.yml), so only the systembydave-owned shell style was changed (noteforge/index.html plus the matching CANONICAL_SHELL_STYLE in scripts/sync_noteforge_release.js, and the index.html hash in source_provenance.json): mobile bar buttons are 44x44 on touch. verify:noteforge and test:noteforge-shell-browser pass. The remaining NoteForge controls under 24px (block gutter add/handle/copy-link at 20px, todo check and tag remove at 16px, wikilinks) belong to the upstream NoteForge app and were not changed here; they need an upstream NoteForge change. UIA-005 remaining small Scorecard text (8-11px labels and table cells) left as is to avoid layout changes. Static gates passed; no horizontal scroll at 390px. Pages deploy 50981627070 succeeded; live deploy.json 20424062; live 390px probe matches local.
+
+- [x] **Q-019** — SEC-004: Factual alignment of privacy-policy.html.
+  - What: Update only factual wording in `privacy-policy.html` so it matches what the site actually loads (for example the self-hosted typefaces statement vs pages that load Google Fonts, and the beehiiv line). Per Dave's Nov 1 rule, add no new rules, constraints or promises. Park as blocked if not straightforward.
+  - `status:` `done`
+  - `claimed_by:` `grokbot:matrix-sbd`
+  - `claimed_at:` `2026-12-22T00:39:44-05:00`
+  - `lease_until:` `2026-12-22T02:39:44-05:00`
+  - `branch_or_pr:` `main f1fdf26e`
+  - `done_when:` Factual statements match what the site loads, no new promises added, static gates pass; merged, deployed and verified live. Or parked blocked with the reason.
+  - `notes:` Done 2026-12-22 ET (fonts statement only). Commit f1fdf26e996b073fafd19b889dff2a876f1a22db on main changed privacy-policy.html:92 from 'The site's typefaces are self-hosted, so no third-party font CDN is contacted to render text.' to 'Most of the site's typefaces are self-hosted. A few pages (agent-finder, marsscape, aom-show-board.html and html/sbd-brand.html) load their typefaces from Google Fonts, so those pages contact Google's font servers (fonts.googleapis.com and fonts.gstatic.com) to render text.' Factual correction only; no new promises. Left unchanged, for Dave: the beehiiv paragraph (privacy-policy.html:89) describes an optional 'Send me the next demo' button, but demos/config.js:19 still holds the '[DAVE: beehiiv subscribe URL]' placeholder so the button does not render; whether to reword the policy or turn the button on is Dave's call. Also left: the policy's third-party list does not name cdnjs (depotops) or OpenStreetMap tiles (cheesesteaks); adding them is a disclosure wording call. Static gates passed. Same commit adds the Dec 22 CHANGELOG entry for Q-016 to Q-019. Pages deploy 50983053530 succeeded; live deploy.json sourceCommit f1fdf26e; live privacy-policy.html shows the new sentence.
+
+## Cross-lane claims
+
+Work in this repository that belongs to another lane, recorded here so agents do not collide.
+
+- [x] **Q-020** — Projector Control: extract the Projctl core, engine and panel into `apps/shared/projector-control/` (Projectionist lane).
+  - What: Dave approved this build on Dec 23, 2026 (all six tasks, push to main when green). While it was open, others were asked not to edit `apps/projctl/server/`, `apps/projctl/public/projector-control*.js` or `apps/shared/projector-control/`. PR #508 is left alone.
+  - `status:` `done`
+  - `claimed_by:` `claude-code:projectionist`
+  - `claimed_at:` `2026-12-23T18:35:27-05:00`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `verify/projector-control-component`
+  - `done_when:` Projctl runs on the shared component with unchanged behavior, the six-projector sample runs on the simulator, public contracts pass, main is fast-forwarded and the deploy is confirmed.
+  - `notes:` Done Dec 23, 2026: main fast-forwarded to f935e272, public contracts run 51469428041 passed (8 jobs), Pages deploy run 51470070377 succeeded and the live panel files match. Simulator only. No venue relay update and no command to a real projector.
+
+- [ ] **Q-021** — Projector Control: keep a valid PJLink power reading when a later detail query drops (Projectionist lane).
   - `status:` `open`
   - `claimed_by:` `none`
   - `claimed_at:` `none`
   - `lease_until:` `none`
   - `branch_or_pr:` `none`
-  - `done_when:` The re-check list exists.
-  - `notes:` Unblocked. Read-only re-check; report goes to `/home/box/Dave/matrix-sbd/audit-recheck-2026-12-21.md`.
+  - `done_when:` If the connection drops during the optional shutter, input, alarm, lamp or name queries, the status keeps the power value already read and marks the missing fields unavailable. Missing or invalid power, an abort and a target change still fail. Simulator tests cover each case, and the shared component and its copy in `apps/projctl/server/control/` agree.
+  - `notes:` Added 2026-12-24 (claude:cloud) from [PR #508](https://github.com/DaveHomeAssist/system-by-dave/pull/508), closed unmerged because the drivers were rewritten on Dec 23; its branch `codex/projctl-power-freshness-ready` is kept. Read in the code on `main`, not reproduced: in `apps/shared/projector-control/src/drivers/pjlink.js` the `optional` helper rethrows on a transport failure. Redo it on the new engine. Simulator only: no venue relay update and no command to a real projector.
+
+## Scheduled publishing
+
+- [x] **Q-031** (P2) Publish the December 28 Field Note on the mirror
+  - `status:` `done`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-28T08:04:36-05:00`
+  - `lease_until:` `2026-12-28T10:04:36-05:00`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/system-by-dave/pull/753`
+  - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
+  - `notes:` 2026-12-28. Verified 064 on both sites, including the interactive reader and all story hashes. [PR 753](https://github.com/DaveHomeAssist/system-by-dave/pull/753) merged as `640208b89d54e9a4ee2b4c5f6526e1f44f24521e`.
+
+- [ ] **Q-030** (P1) Cross-Pollinate portable garden recovery
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-28T02:48:27-05:00`
+  - `lease_until:` `2026-12-28T04:48:27-05:00`
+  - `branch_or_pr:` `verify/puzzle-portable-recovery`
+  - `done_when:` Verify a private progress file, restore into a fresh browser, preserve existing saves and prevent duplicate reports.
+
+- [ ] **Q-029** (P1) Protect Cross-Pollinate saves across tabs
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-28T01:13:10-05:00`
+  - `lease_until:` `2026-12-28T03:13:10-05:00`
+  - `branch_or_pr:` `verify/puzzle-durable-saves`
+  - `done_when:` Verify offline recovery, concurrent letters, wildcard seeds, replay and reporting against the published build.
+
+- [ ] **Q-028** (P1) Publish five revised Cross-Pollinate gardens
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T22:16:49-05:00`
+  - `lease_until:` `2026-12-28T00:16:49-05:00`
+  - `branch_or_pr:` `verify/garden-new-year`
+  - `done_when:` Verify dated clues, archive, saves and reporting on the published build.
+
+- [ ] **Q-027** (P1) Confirm private Cross-Pollinate solve reporting
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T20:25:53-05:00`
+  - `lease_until:` `2026-12-27T22:25:53-05:00`
+  - `branch_or_pr:` `verify/solve-receipts`
+  - `done_when:` Verify private setup, acknowledged writes, retries and stored time without test records in the player history.
+
+- [ ] **Q-026** (P1) Stabilize Cross-Pollinate phone keyboard
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T19:10:26-05:00`
+  - `lease_until:` `2026-12-27T21:10:26-05:00`
+  - `branch_or_pr:` `verify/puzzle-phone-keys`
+  - `done_when:` Check touch key sizes with long clues and enlarged text on the live puzzle.
+
+- [ ] **Q-025** (P1) Publish seven Cross-Pollinate gardens starting December 27 UTC
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T08:28:37-05:00`
+  - `lease_until:` `2026-12-27T10:28:37-05:00`
+  - `branch_or_pr:` `verify/seven-gardens-dec27`
+  - `done_when:` Verify Pages, dated clues and prior progress on the canonical puzzle route.
+
+- [x] **Q-024** (P2) Publish the December 27 Field Note on the mirror
+  - `status:` `done`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T08:03:27-05:00`
+  - `lease_until:` `2026-12-27T10:03:27-05:00`
+  - `branch_or_pr:` `verify/avbd-field-note-063`
+  - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
+  - `notes:` 2026-12-27. Verified 063 on both sites, including the interactive reader and all story hashes. [PR 752](https://github.com/DaveHomeAssist/system-by-dave/pull/752) merged as `4524d23823b3453ec992ca2a270af1a06f7051da`.
+
+- [x] **Q-023** (P2) Publish the December 26 Field Note on the mirror
+  - `status:` `done`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-26T08:06:19-05:00`
+  - `lease_until:` `2026-12-26T10:06:19-05:00`
+  - `branch_or_pr:` `verify/avbd-field-note-062`
+  - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
+  - `notes:` 2026-12-26. Verified 062 on both sites, including the interactive countdown and all story hashes. [PR 751](https://github.com/DaveHomeAssist/system-by-dave/pull/751) merged as `76579293f6376873c2e2d8857b4ef32ffc0c496d`.
+
+- [x] **Q-022** (P2) Publish the December 25 Field Note on the mirror
+  - `status:` `dropped`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-25T08:03:52-05:00`
+  - `lease_until:` `none`
+  - `branch_or_pr:` `verify/avbd-field-note-062`
+  - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
+  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact. Dropped 2026-12-28: the December 26 release ([PR 751](https://github.com/DaveHomeAssist/system-by-dave/pull/751)) used this branch for Field Note 062 and kept December 25 as a gap on purpose. The claim expired December 25.
 
 ## Unresolved (not queued)
 

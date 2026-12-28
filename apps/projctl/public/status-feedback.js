@@ -1,3 +1,4 @@
+// Generated from apps/shared/projector-control/src/panel/status-feedback.js by scripts/sync_projector_control.mjs. Edit that file, not this copy.
 // A successful poll does not mean every optional field was reported.
 // Consumers can show a cached value, but must label it separately from current state.
 export function fieldFeedback(projector, field, connection) {

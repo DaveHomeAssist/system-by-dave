@@ -1,5 +1,57 @@
 # Changelog
 
+## December 28, 2026. Field Note 064
+
+Who outlined LIVE? Compare the same airshow frame under two alpha interpretations and check a drawn outline before sending the file back to graphics.
+
+## December 28, 2026. Portable garden backups
+
+Open the Cross-Pollinate date picker to download a private progress file or add missing games from a backup. The file leaves out solve sharing credentials. Existing games stay in place. Short phone screens keep the opening clue and date tip visible without narrowing the garden. Tap a clue to open a larger reading view.
+
+## December 28, 2026. Cross-Pollinate save recovery
+
+The garden now recovers pending letters and wildcard moves when tabs close offline. A stale tab checks for newer progress before editing a saved puzzle.
+
+## December 28, 2026. Cross-Pollinate on short phones
+
+Short phone screens show the garden, the clue and the keys together with larger clue numbers. Home, Tools, help and the theme button are in the Clues view there.
+
+## December 27, 2026. Cross-Pollinate phone review fixes
+
+The December 28 to January 1 gardens use open diagonal grids, the puzzle changes at your own midnight and large system text no longer pushes letters out of their squares. A board you already started keeps its shape and your letters.
+
+## December 27, 2026. Seven new Cross-Pollinate gardens
+
+A new 11×11 puzzle opens each day through January 2 UTC. Use Open first grid in the date picker to return to earlier progress.
+
+## December 27, 2026. Field Note 063
+
+Sharp line. Blurry ball. Adjust shutter angle, recording rate and ball speed in a tennis replay. Switch off brightness matching to see how a shorter exposure affects the picture.
+
+## December 26, 2026. Field Note 062
+
+Who stole ten minutes? Compare the source clock with the lobby screen. Adjust the TV and the incoming feed separately to find out which one cut off the leading digit.
+
+## December 24, 2026. Field Note 061
+
+“Cam 2, you’re soft.” Are you sure? Compare the same eye on two NDI monitors before asking the operator to change focus. Switch Low Bandwidth independently and check the microphone grille at the same magnification.
+
+## December 23, 2026. Projector Control becomes a shared component
+
+The projector drivers, control engine and operator panel inside Projctl are now a component other venue apps can use, in `apps/shared/projector-control/`. It works with any number of zones, or none, in any time zone. A six-projector example runs on the simulator. Projctl now runs on the engine and panel, with its screens, rig files, cue addresses and API replies unchanged. Schedules, temperature, health reports and the all-four power run stay in Projctl. The relay at the venue has not been updated.
+
+## December 23, 2026. Field Note 060
+
+Who put a stripe on the whale? Try each projector’s edge blend in the reader, check the join on gray and switch to the grid to spot a shifted picture. The new story card shows what changes when both edges fade.
+
+## December 22, 2026. Field Note 059
+
+Did you hear the clap before the sticks touched? Step through an ATEM Mini sync check. Change the picture lag, Mic 1 delay and frame rate. The slate and waveform show when the clap lands. The story card compares the recorded frames before and after adding three frames of delay. The mirror now uses the blog’s canonical URL and share image so the two exporters produce the same release receipt. Only the canonical blog belongs in a sitemap. The mirror keeps its full metadata checks.
+
+## December 22, 2026. systembydave.com audit fixes
+
+The home page's "Open the console" button and the Tools page cards for Throwline, OnTrack, Teleprompter, Gear Reference, Video and PixelForge, plus its footer console link, now link straight to avbydave.com, and the Back Focus card links straight to housevideo.app/backfocus/. Before, each went through a systembydave.com page that only says it has moved. Those forwarding pages are unchanged. The leftover "Pen detected" console message is gone from Ballpark Scorecard. On touch screens, Scorecard's guided-play chips are at least 36 by 36 pixels with 12 pixel labels, and its in-app back link is 32 pixels tall; NoteForge's mobile bar buttons are 44 by 44 pixels, set in the systembydave shell so the next NoteForge sync keeps them. The privacy policy no longer says every typeface is self-hosted: it now says most are, and names the pages that load Google Fonts.
+
 ## December 21, 2026. Field Note 058
 
 Why is the moon an egg? Change the pixel aspect of a widescreen playback loop and watch the moon go round. Compare the 1440 and 1920 versions on a 16:9 monitor and see how Stretch can hide a playback error. The story card shows both shapes at the same height.

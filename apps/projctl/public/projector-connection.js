@@ -1,9 +1,11 @@
+// Generated from apps/shared/projector-control/src/panel/projector-connection.js by scripts/sync_projector_control.mjs. Edit that file, not this copy.
 // Display freshness and recovery only; never changes targets or starts a retry.
 import { feedbackAge } from './status-feedback.js';
-const eastern = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
+const HOST_TIME_ZONE = 'America/New_York';
 const timestamp = value => typeof value === 'number' ? (Number.isFinite(value) && Math.abs(value) <= 8.64e15 ? value : NaN) : typeof value === 'string' ? Date.parse(value) : NaN;
-const time = value => Number.isFinite(timestamp(value)) ? eastern.format(new Date(timestamp(value))) : null;
-export function createConnectionMonitor() {
+export function createConnectionMonitor({ timeZone = HOST_TIME_ZONE } = {}) {
+  const clock = new Intl.DateTimeFormat('en-US', { timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
+  const time = value => Number.isFinite(timestamp(value)) ? clock.format(new Date(timestamp(value))) : null;
   const history = new Map();
   return (projector, relayConnected, pollIntervalMs = 5000, now = Date.now()) => {
     const s = projector?.status || {}, c = s.connection || {};

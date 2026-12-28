@@ -1389,6 +1389,12 @@ body {
   .sk-btn { min-height: 44px; font-size: 12px; }
   .sk-nav-back, .sk-nav-venue { font-size: 12px; }
 }
+
+/* Touch targets: guided-play chips and the in-app back link (MOB-005, 2026-12-22). */
+@media (pointer: coarse) {
+  .sk-chip { min-height: 36px; min-width: 36px; padding: 6px 10px; font-size: 12px; }
+  .sk-nav-back { display: inline-flex; align-items: center; min-height: 32px; }
+}
 </style>
 <link rel="stylesheet" href="../css/sbd-public-nav.css">
 </head>
@@ -3217,10 +3223,6 @@ document.getElementById('btn-finish').addEventListener('click', finalizeGame);
 document.getElementById('btn-setup').addEventListener('click', runSetup);
 document.getElementById('view-away-btn').addEventListener('click', () => setViewSide('away'));
 document.getElementById('view-home-btn').addEventListener('click', () => setViewSide('home'));
-
-document.addEventListener('penDetected', () => {
-  console.log('[BPQ] Pen detected — ink overlay ready for Phase 2');
-});
 
 window.render_game_to_text = function renderGameToText() {
   return JSON.stringify({

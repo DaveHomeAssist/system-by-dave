@@ -1,10 +1,94 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "da09b21174d2cf1864307277433ce7d1f6af7efbc8f34f33efad7f3972b4b40d",
-  "publicSha256": "496da28fece9550384244b72fe4c4865a7dbfd77f1e08cb4e2d45b849d8755c5",
-  "editions": 5,
+  "sourceSha256": "a522f5c4fa23d91d13efd7679cc40cf8b204077b6736d345cd92c13d38933f6a",
+  "publicSha256": "e0bfb512f8617f5c90733ff52f3e98d86eb562c08e0d487a4e838022c3a54cf4",
+  "editions": 11,
   "files": [
+    {
+      "name": "Edition 064.svg",
+      "id": 64,
+      "date": "2026-12-28",
+      "title": "Who outlined LIVE?",
+      "sha256": "47d1dfeb91ef363fdfef1d6d86282e6ba47aeee2744bcb0bddb635a5aa34a1aa"
+    },
+    {
+      "name": "Edition 064.png",
+      "id": 64,
+      "date": "2026-12-28",
+      "title": "Who outlined LIVE?",
+      "sha256": "9a4447b6760328dfa22f470f5804efcbc35543277cb1fa94b3df363fa7ef4b69"
+    },
+    {
+      "name": "Edition 063.svg",
+      "id": 63,
+      "date": "2026-12-27",
+      "title": "Sharp line. Blurry ball.",
+      "sha256": "fc3170481f56a2f09bd7f614f6b28797d6349aba0c8bd09272459293f2c6ad35"
+    },
+    {
+      "name": "Edition 063.png",
+      "id": 63,
+      "date": "2026-12-27",
+      "title": "Sharp line. Blurry ball.",
+      "sha256": "132ce935bc9121e9fe8cbb07f46c07c2a7e51b937829e5c3af2ccfbaf1a5b10e"
+    },
+    {
+      "name": "Edition 062.svg",
+      "id": 62,
+      "date": "2026-12-26",
+      "title": "Who stole ten minutes?",
+      "sha256": "4cca8c341cb980078ee20c16a4058b5da83cc4a3a3253046c0ad5a5921d2ca49"
+    },
+    {
+      "name": "Edition 062.png",
+      "id": 62,
+      "date": "2026-12-26",
+      "title": "Who stole ten minutes?",
+      "sha256": "5ec1d46055980002e634f917e219b8bef797c39146fa06d647661183c4dd9aa0"
+    },
+    {
+      "name": "Edition 061.svg",
+      "id": 61,
+      "date": "2026-12-24",
+      "title": "“Cam 2, you’re soft.” Are you sure?",
+      "sha256": "87afbdceb7660ea08ee10f6383b6b3193fe839cb5c29fe6af90715a90d7978ae"
+    },
+    {
+      "name": "Edition 061.png",
+      "id": 61,
+      "date": "2026-12-24",
+      "title": "“Cam 2, you’re soft.” Are you sure?",
+      "sha256": "18863dadac14d8f4654990babca8ec0eed222fe1a8f7998dfc31350a4eb99979"
+    },
+    {
+      "name": "Edition 060.svg",
+      "id": 60,
+      "date": "2026-12-23",
+      "title": "Who put a stripe on the whale?",
+      "sha256": "6620a217bbfa7b75f0299b8732605fe56c9c80f6dcdbd60224ca4e68d4dc7b6b"
+    },
+    {
+      "name": "Edition 060.png",
+      "id": 60,
+      "date": "2026-12-23",
+      "title": "Who put a stripe on the whale?",
+      "sha256": "9100b4c51b244c13903bb448b90054bdc871e9db7bcb146f678f7e56652e3d69"
+    },
+    {
+      "name": "Edition 059.svg",
+      "id": 59,
+      "date": "2026-12-22",
+      "title": "Did you hear the clap before the sticks touched?",
+      "sha256": "c96dbf7e8a7c138d3c14accd889c71a50b7e8cb81cde6c403af76829570c9b20"
+    },
+    {
+      "name": "Edition 059.png",
+      "id": 59,
+      "date": "2026-12-22",
+      "title": "Did you hear the clap before the sticks touched?",
+      "sha256": "f925ac18830ecf4c171ee66396dd449fd0369f79d8b117359bc0b6503ae3c46c"
+    },
     {
       "name": "Edition 058.svg",
       "id": 58,

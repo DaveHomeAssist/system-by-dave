@@ -1,32 +1,31 @@
-// Projector control component, shared by the role pages. It draws one card per lane and one
-// "All lanes" card, and sends two kinds of command: power and shutter. Every action takes two
-// steps. Power off uses the relay's own confirmation; the others arm on the page.
+// Generated from apps/shared/projector-control/src/panel/projector-control.js by scripts/sync_projector_control.mjs. Edit that file, not this copy.
+// Projector control panel. It draws one card per zone and one card for all zones, for any number of
+// zones, and sends two kinds of command: power and shutter. Every action takes two steps. Power off
+// uses the relay's own confirmation; the others arm on the page. It never opens a connection itself.
 //
-// "Turn all on" and "Turn all off" do not send commands from the page. They start the relay's
-// one all-four run, which every page reads, so a second press anywhere meets the run in progress.
+//   const panel = createProjectorPanel({ root, zones, timeZone, labels, post, run, suggest });
+//   panel.render({ snapshot, connected });          // snapshot from engine.view() or an app's relay
+//   panel.render({ views, lock, local, run });      // or views the page already made with zoneViews()
 //
-//   const control = createProjectorControl({ root, pick, runRoot, post, run, announce });
-//   control.render({ views, lock, local, run });   // views from laneViews(); run from GET api/power-run
-//
-// post(body) sends POST api/command and resolves to { status, body }; it rejects when no answer came.
-// run is { plan(direction), start(direction, confirm), stop() }, each resolving to { status, body }.
-import { LANES } from './lanes.js';
+// post(body) sends one command and resolves to { status, body }, where body is what
+// engine.request(body) returned; it rejects when no answer came.
+// run is optional: an app's one shared power run for every zone, as { plan(direction),
+// start(direction, confirm), stop() }, each resolving to { status, body }. With it, the all-zones
+// power buttons start that run, which every page reads, so a second press anywhere meets the run in
+// progress. Without it, they send one command per zone.
+// suggest is optional: (views, { lock, run, now }) => { direction, text } highlights a run button
+// and says why. A suggestion never presses a button, arms one or starts a timer.
+import { HOST } from './projector-control-host.js';
+import { panelZones, gridShape } from './control/zones.js';
+import { createConnectionMonitor } from './projector-connection.js';
 import { ACTIONS, ACTION_IDS, ALL, CONFIRM_MS, RELAY_CONFIRM_MS, GUARD_MS, REPORT_MS, DEFAULT_POLICY,
-  actionState, sharedReason, groupState, groupSummary, targetsText, skippedText, clockShort, list, lower, suggestRun, runSummary, powerLook, shutterLook, pendingShutter } from './projector-control-model.js';
+  actionState, sharedReason, groupState, groupSummary, targetsText, skippedText, clockShort, list, lower, panelWords, zoneViews, runSummary, powerLook, shutterLook, pendingShutter } from './projector-control-model.js';
 
 const WITHDRAWN_MS = 20000; // a withdrawn confirm clears itself; a refusal stays until the next action
 const DONE_MS = 60000;
 const NOTE_MS = 15000;
 const RUN_SHOWN_MS = 15 * 60000; // a finished run's banner stays this long
 const LIVE_PHASES = ['armed', 'asking', 'relay-armed', 'sending', 'waiting'];
-const KEYS = [...Object.keys(LANES), ALL];
-export const RUN_LABELS = Object.freeze({
-  buttons: Object.freeze({ on: 'Turn all on', off: 'Turn all off' }), stop: 'Stop the run',
-  running: Object.freeze({ on: 'Turning all four on', off: 'Turning all four off' }),
-  done: Object.freeze({ on: 'All four on', off: 'Safe to leave the building' }),
-  attention: Object.freeze({ on: 'Not all four on', off: 'Not safe to leave yet' }),
-  stopped: 'Run stopped', interrupted: 'Run interrupted',
-});
 const STEP_MARK = { pending: '·', checking: '…', sending: '…', sent: '…', striking: '…', watching: '…', fault: '!', reported: '✓', already: '✓', failed: '!', unreported: '!', none: '!' };
 
 function el(tag, attrs = {}, text) {
@@ -41,71 +40,89 @@ const reveal = (node, visible) => { if (node.hidden === visible) node.hidden = !
 const no = reason => ({ enabled: false, reason, note: '', ready: [], skipped: [] });
 
 // onRunStarted(direction) is told when this page started a run (another page's run does not call it).
-export function createProjectorControl({ root, pick = null, runRoot = null, post, run: runHooks = null, rows = ['power', 'shutter'], selected: firstShown = 'A',
+export function createProjectorPanel({ root, zones: hostZones = HOST.zones, timeZone = HOST.timeZone, labels = HOST.labels, linkCautions = HOST.linkCautions, suggest = HOST.suggest,
+  pick = null, runRoot = null, post, run: runHooks = null, rows = ['power', 'shutter'], selected: firstShown = null,
   announce = () => {}, relayNow = () => Date.now(), policy = DEFAULT_POLICY, sharedNote = '', onRunStarted = () => {}, compactPower = false, onPreview = () => {} }) {
+  const fixed = panelZones(hostZones), monitor = createConnectionMonitor({ timeZone });
   const cards = new Map(), ops = new Map(), notes = new Map();
   const ids = ACTION_IDS.filter(id => rows.includes(ACTIONS[id].row));
-  let views = [], lock = null, selected = KEYS.includes(firstShown) ? firstShown : 'A';
+  let zones = null, keys = [], words, views = [], lock = null, chosen = firstShown, selected = null;
   let runState; // undefined: not read yet. null: this relay has no run. Otherwise { active, run }.
-  const options = () => ({ lock, policy });
+  const options = () => ({ lock, policy, labels });
+  const clock = value => clockShort(value, timeZone);
   const viewOf = lane => views.find(view => view.lane === lane);
-  const where = key => key === ALL ? 'all lanes' : `lane ${key}`;
+  const where = key => key === ALL ? words.allZones : `${words.zone} ${key}`;
   const isRun = (key, id) => !!runHooks && key === ALL && ACTIONS[id].cmd === 'power';
   const runActive = () => !!runState?.active;
-  const verbOf = (key, id) => isRun(key, id) ? RUN_LABELS.buttons[ACTIONS[id].arg ? 'on' : 'off'] : ACTIONS[id].verb;
+  const verbOf = (key, id) => isRun(key, id) ? words.run.buttons[ACTIONS[id].arg ? 'on' : 'off'] : ACTIONS[id].verb;
 
-  // ---- Build once; later renders only change text and attributes, so focus survives.
-  for (const key of compactPower ? [ALL, ...KEYS.filter(key => key !== ALL)] : KEYS) {
-    const isLane = key !== ALL;
-    const card = el('article', { class: 'pc-card', 'data-lane': key, 'data-tone': 'off', 'data-reach': 'connecting', 'data-phase': 'idle', 'aria-labelledby': `pc-${key}-name` });
-    const name = el('h3', { class: 'pc-name', id: `pc-${key}-name` });
-    if (isLane) name.append(el('span', { class: 'pc-sr' }, `Lane ${key}, `), LANES[key].target); else name.textContent = compactPower ? 'All four projectors' : 'All lanes';
-    const model = el('p', { class: 'pc-model' });
-    const head = el('header', { class: 'pc-head' });
-    head.append(el('span', { class: 'pc-letter', 'aria-hidden': 'true' }, isLane ? key : 'All'), name, model);
-    const state = el('p', { class: 'pc-state', ...(compactPower && !isLane ? { role: 'status' } : {}) }), fresh = el('p', { class: 'pc-fresh' });
-    const facts = el('dl', { class: 'pc-facts' }), fact = {};
-    for (const [id, label] of isLane ? [['shutter', 'Shutter'], ['input', 'Input'], ['pattern', 'Pattern'], ['link', 'Control link']] : [['lit', 'Lit'], ['closed', 'Shutters closed']]) {
-      const wrap = el('div', { class: 'pc-fact', 'data-fact': id }), value = el('dd');
-      wrap.append(el('dt', {}, label), value);
-      facts.append(wrap);
-      fact[id] = { wrap, value };
-    }
-    const alarm = el('p', { class: 'pc-alarm', hidden: '' });
-    const actions = el('div', { class: 'pc-actions' }), buttons = {};
-    for (const row of compactPower && isLane ? [] : rows) {
-      const title = row === 'power' ? 'Power' : 'Shutter';
-      const group = el('div', { class: 'pc-row', role: 'group', 'data-row': row, 'aria-label': `${title}, ${where(key)}` });
-      group.append(el('span', { class: 'pc-row__label', 'aria-hidden': 'true' }, title));
-      for (const id of ids.filter(item => ACTIONS[item].row === row)) {
-        // aria-disabled, not disabled: a blocked button stays reachable so its reason can be read and tapped for.
-        buttons[id] = el('button', { type: 'button', class: 'pc-btn', 'data-act': id, 'aria-disabled': 'true' }, isRun(key, id) ? verbOf(key, id) : ACTIONS[id].label);
-        if (isRun(key, id)) mark(group, 'data-run', '');
-        group.append(buttons[id]);
+  // ---- Built once for these zones; later renders only change text and attributes, so focus survives.
+  // A rig with no zones is drawn from its projectors, so its cards are rebuilt when that list changes.
+  function build(next) {
+    for (const { card, picker } of cards.values()) { card.remove(); picker?.remove(); }
+    cards.clear();
+    zones = next; words = panelWords(zones.length, labels);
+    keys = [...zones.map(zone => zone.id), ALL];
+    for (const key of ops.keys()) if (!keys.includes(key)) ops.delete(key);
+    selected = keys.includes(chosen) ? chosen : keys[0];
+    const shape = gridShape(zones.length);
+    for (const [name, value] of [['--pc-cols', shape.cols], ['--pc-rows', shape.rows], ['--pc-mid-cols', shape.midCols], ['--pc-mid-rows', shape.midRows]]) root.style.setProperty(name, value);
+    pick?.style.setProperty('--pc-picks', shape.picks);
+    for (const key of compactPower ? [ALL, ...keys.filter(key => key !== ALL)] : keys) {
+      const isLane = key !== ALL, zone = zones.find(item => item.id === key);
+      const nameId = `pc-${/^[\w-]+$/.test(key) ? key : `zone-${keys.indexOf(key)}`}-name`;
+      const card = el('article', { class: 'pc-card', 'data-lane': key, 'data-tone': 'off', 'data-reach': 'connecting', 'data-phase': 'idle', 'aria-labelledby': nameId });
+      if (zone?.color) card.style.setProperty('--lane-accent', zone.color);
+      const name = el('h3', { class: 'pc-name', id: nameId });
+      if (isLane) name.append(el('span', { class: 'pc-sr' }, `${words.Zone} ${key}, `), zone.label); else name.textContent = compactPower ? words.AllProjectors : words.AllZones;
+      const model = el('p', { class: 'pc-model' });
+      const head = el('header', { class: 'pc-head' });
+      head.append(el('span', { class: 'pc-letter', 'aria-hidden': 'true' }, isLane ? key : 'All'), name, model);
+      const state = el('p', { class: 'pc-state', ...(compactPower && !isLane ? { role: 'status' } : {}) }), fresh = el('p', { class: 'pc-fresh' });
+      const facts = el('dl', { class: 'pc-facts' }), fact = {};
+      for (const [id, label] of isLane ? [['shutter', 'Shutter'], ['input', 'Input'], ['pattern', 'Pattern'], ['link', 'Control link']] : [['lit', 'Lit'], ['closed', 'Shutters closed']]) {
+        const wrap = el('div', { class: 'pc-fact', 'data-fact': id }), value = el('dd');
+        wrap.append(el('dt', {}, label), value);
+        facts.append(wrap);
+        fact[id] = { wrap, value };
       }
-      actions.append(group);
+      const alarm = el('p', { class: 'pc-alarm', hidden: '' });
+      const actions = el('div', { class: 'pc-actions' }), buttons = {};
+      for (const row of compactPower && isLane ? [] : rows) {
+        const title = row === 'power' ? 'Power' : 'Shutter';
+        const group = el('div', { class: 'pc-row', role: 'group', 'data-row': row, 'aria-label': `${title}, ${where(key)}` });
+        group.append(el('span', { class: 'pc-row__label', 'aria-hidden': 'true' }, title));
+        for (const id of ids.filter(item => ACTIONS[item].row === row)) {
+          // aria-disabled, not disabled: a blocked button stays reachable so its reason can be read and tapped for.
+          buttons[id] = el('button', { type: 'button', class: 'pc-btn', 'data-act': id, 'aria-disabled': 'true' }, isRun(key, id) ? verbOf(key, id) : ACTIONS[id].label);
+          if (isRun(key, id)) mark(group, 'data-run', '');
+          group.append(buttons[id]);
+        }
+        actions.append(group);
+      }
+      const confirm = el('div', { class: 'pc-confirm', hidden: '' }), confirmText = el('p', { class: 'pc-confirm__text' });
+      const go = el('button', { type: 'button', class: 'pc-btn pc-btn--confirm', 'data-act': 'confirm' });
+      const stop = el('button', { type: 'button', class: 'pc-btn pc-btn--quiet', 'data-act': 'cancel' }, 'Cancel');
+      confirm.append(confirmText, go, stop);
+      const msg = el('p', { class: 'pc-msg', 'data-kind': 'info' });
+      const inner = el('div', { class: 'pc-card__in' }); // the card is a size container, so its layout lives one level in
+      inner.append(head, state, fresh, facts, alarm, actions, confirm, msg);
+      card.append(inner);
+      root.append(card);
+      let picker = null;
+      if (pick) {
+        picker = el('button', { type: 'button', class: 'pc-pick', 'data-pick': key, 'data-tone': 'off', 'aria-pressed': 'false' });
+        picker.append(el('span', { class: 'pc-pick__key' }, isLane ? key : 'All'), el('span', { class: 'pc-pick__word' }));
+        pick.append(picker);
+      }
+      cards.set(key, { card, model, state, fresh, fact, alarm, actions, buttons, confirm, confirmText, go, stop, msg, picker });
     }
-    const confirm = el('div', { class: 'pc-confirm', hidden: '' }), confirmText = el('p', { class: 'pc-confirm__text' });
-    const go = el('button', { type: 'button', class: 'pc-btn pc-btn--confirm', 'data-act': 'confirm' });
-    const stop = el('button', { type: 'button', class: 'pc-btn pc-btn--quiet', 'data-act': 'cancel' }, 'Cancel');
-    confirm.append(confirmText, go, stop);
-    const msg = el('p', { class: 'pc-msg', 'data-kind': 'info' });
-    const inner = el('div', { class: 'pc-card__in' }); // the card is a size container, so its layout lives one level in
-    inner.append(head, state, fresh, facts, alarm, actions, confirm, msg);
-    card.append(inner);
-    root.append(card);
-    let picker = null;
-    if (pick) {
-      picker = el('button', { type: 'button', class: 'pc-pick', 'data-pick': key, 'data-tone': 'off', 'aria-pressed': 'false' });
-      picker.append(el('span', { class: 'pc-pick__key' }, isLane ? key : 'All'), el('span', { class: 'pc-pick__word' }));
-      pick.append(picker);
-    }
-    cards.set(key, { card, model, state, fresh, fact, alarm, actions, buttons, confirm, confirmText, go, stop, msg, picker });
   }
+  build(fixed);
   // The run banner: the same words on every page, because every page reads the same run.
   const banner = runRoot && runHooks ? (() => {
     const title = el('strong', { class: 'pc-run__title' }), text = el('span', { class: 'pc-run__text' }), steps = el('ol', { class: 'pc-run__steps', 'aria-label': 'Units in order' });
-    const stop = el('button', { type: 'button', class: 'pc-btn pc-run__stop', 'data-run': 'stop' }, RUN_LABELS.stop);
+    const stop = el('button', { type: 'button', class: 'pc-btn pc-run__stop', 'data-run': 'stop' }, words.run.stop);
     // A finished run's summary, to pass on with the time. Read only; Copy only copies it.
     const summary = el('p', { class: 'pc-run__summary', hidden: '' });
     const copy = el('button', { type: 'button', class: 'pc-btn pc-btn--quiet pc-run__copy', 'data-run': 'copy', hidden: '' }, 'Copy');
@@ -123,15 +140,15 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     const reported = lanes('reported'), names = items => list(items.map(target => target.lane));
     for (const word of new Set(reported.map(target => target.reportedAs))) {
       const these = reported.filter(target => target.reportedAs === word);
-      parts.push(single ? `Reported ${UP[word]} at ${clockShort(these[0].at)}.` : `${names(these)} reported ${UP[word]}`);
+      parts.push(single ? `Reported ${UP[word]} at ${clock(these[0].at)}.` : `${names(these)} reported ${UP[word]}`);
     }
     if (lanes('accepted').length) parts.push(single ? `Sent. Waiting for ${op.key} to report ${want}.` : `${names(lanes('accepted'))} sent, waiting for the report`);
     if (lanes('timeout').length) parts.push(single ? `Sent, but not reported ${want}. Check by eye.` : `${names(lanes('timeout'))} sent, not reported ${want}: check by eye`);
     for (const target of lanes('refused')) parts.push(single ? `Not done: ${target.detail}` : `${target.lane} not done: ${target.detail}`);
-    if (lanes('unsure').length) parts.push(single ? 'No answer from the relay. Check the lane by eye.' : `${names(lanes('unsure'))} no answer from the relay: check by eye`);
+    if (lanes('unsure').length) parts.push(single ? `No answer from the relay. Check the ${words.zone} by eye.` : `${names(lanes('unsure'))} no answer from the relay: check by eye`);
     if (lanes('expired').length) parts.push(single ? 'Confirm expired at the relay. Nothing sent.' : `${names(lanes('expired'))} confirm expired, nothing sent`);
     const text = parts.join(' · ');
-    return op.finishedAt && !(single && reported.length) ? `${clockShort(op.finishedAt)} · ${action.verb}: ${text}` : text;
+    return op.finishedAt && !(single && reported.length) ? `${clock(op.finishedAt)} · ${action.verb}: ${text}` : text;
   }
   function finish(op, phase, message, { sticky = false } = {}) {
     op.finishedAt = relayNow();
@@ -143,13 +160,13 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
   // ---- What is offered right now
   function laneState(view, id) {
     const state = actionState(view, id, options());
-    return state.enabled && runActive() && ACTIONS[id].cmd === 'power' ? no('An all-four run is in progress.') : state;
+    return state.enabled && runActive() && ACTIONS[id].cmd === 'power' ? no(`${words.aRun === 'power run' ? 'A' : 'An'} ${words.aRun} is in progress.`) : state;
   }
   function allState(id) {
     if (!isRun(ALL, id)) return groupState(views, id, options());
     if (views.some(view => view.reach === 'connecting') || runState === undefined) return no('Waiting for the relay.');
-    if (!views.some(view => view.reach === 'live')) return no(views[0]?.reach === 'relay-offline' ? 'Relay not answering. Check by eye.' : 'No lane is answering the relay.');
-    if (runState === null) return no('This relay has no all-four run.');
+    if (!views.some(view => view.reach === 'live')) return no(views[0]?.reach === 'relay-offline' ? 'Relay not answering. Check by eye.' : `No ${words.zone} is answering the relay.`);
+    if (runState === null) return no(`This relay has no ${words.aRun}.`);
     if (runActive()) return no('A run is already in progress.');
     if (lock === null) return no('Show Lock not read.');
     if (compactPower && lock) return no('Blind mode. Live power is locked.');
@@ -228,7 +245,7 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     if (action.relayConfirm) { op.phase = 'asking'; op.message = 'Checking with the relay. Nothing sent to the projector.'; render(); ask(op); return; }
     render();
     cards.get(key).go.focus();
-    announce(`Confirm ${action.verb.toLowerCase()} on ${key === ALL ? `lanes ${targetsText(targets)}` : `lane ${key}`} within ${CONFIRM_MS / 1000} seconds. Nothing sent yet.`);
+    announce(`Confirm ${action.verb.toLowerCase()} on ${key === ALL ? `${words.zones} ${targetsText(targets)}` : `${words.zone} ${key}`} within ${CONFIRM_MS / 1000} seconds. Nothing sent yet.`);
   }
   // Power off, step one: the relay checks each target and returns a one-use confirmation. Nothing reaches a projector.
   async function ask(op) {
@@ -241,10 +258,10 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     Object.assign(op, { phase: 'relay-armed', armedAt: startedAt, readyAt: Date.now(), window: RELAY_CONFIRM_MS, message: '' });
     render();
     cards.get(op.key).go.focus();
-    announce(`The relay is ready. Confirm ${action.verb.toLowerCase()} on ${op.key === ALL ? `lanes ${targetsText(op.targets.filter(target => target.status === 'ready'))}` : `lane ${op.key}`} within 3 seconds.`);
+    announce(`The relay is ready. Confirm ${action.verb.toLowerCase()} on ${op.key === ALL ? `${words.zones} ${targetsText(op.targets.filter(target => target.status === 'ready'))}` : `${words.zone} ${op.key}`} within 3 seconds.`);
   }
 
-  // ---- The all-four run. Step one asks the relay what the run would do; step two starts it there.
+  // ---- The shared run. Step one asks the relay what the run would do; step two starts it there.
   const adopt = body => { if (body && 'run' in body) runState = { active: !!body.active, run: body.run }; };
   async function planRun(id) {
     const direction = ACTIONS[id].arg ? 'on' : 'off', startedAt = Date.now();
@@ -264,7 +281,7 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
       window: Math.max(3000, (Number(reply.body.expiresInMs) || 10000) - 1000), message: '' });
     render();
     cards.get(ALL).go.focus();
-    announce(`The relay is ready. Confirm ${lower(RUN_LABELS.buttons[direction])} within ${Math.round(op.window / 1000)} seconds. Nothing sent yet.`);
+    announce(`The relay is ready. Confirm ${lower(words.run.buttons[direction])} within ${Math.round(op.window / 1000)} seconds. Nothing sent yet.`);
   }
   async function startRun(op) {
     op.phase = 'sending'; op.message = 'Starting the run in the relay.';
@@ -272,7 +289,7 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     cards.get(ALL).buttons[op.action].focus();
     let reply;
     try { reply = await runHooks.start(op.direction, op.token); } catch { reply = null; }
-    if (reply && reply.status >= 200 && reply.status < 300) { ops.delete(ALL); adopt(reply.body); announce(`${RUN_LABELS.running[op.direction]}. Every page shows this run.`); onRunStarted(op.direction); }
+    if (reply && reply.status >= 200 && reply.status < 300) { ops.delete(ALL); adopt(reply.body); announce(`${words.run.running[op.direction]}. Every page shows this run.`); onRunStarted(op.direction); }
     else if (reply?.status === 409 && reply.body?.run) { ops.delete(ALL); adopt(reply.body); note(ALL, 'A run is already in progress.'); }
     else finish(op, 'error', reply ? `Not started: ${reply.status === 401 ? 'signed out. Sign in again.' : reply.body?.error || `the relay refused it (${reply.status})`}` : 'No answer from the relay. Check whether a run started.', { sticky: true });
     render();
@@ -281,7 +298,7 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     if (!runActive()) return;
     let reply;
     try { reply = await runHooks.stop(); } catch { reply = null; }
-    if (reply && reply.status >= 200 && reply.status < 300) adopt(reply.body); else note(ALL, 'The relay did not answer the stop. Check each lane.');
+    if (reply && reply.status >= 200 && reply.status < 300) adopt(reply.body); else note(ALL, `The relay did not answer the stop. Check each ${words.zone}.`);
     render();
   }
 
@@ -321,7 +338,7 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
   root.addEventListener('keydown', event => { if (event.repeat && event.target.closest?.('button[data-act]')) event.preventDefault(); }); // a held key is one press
   pick?.addEventListener('click', event => {
     const button = event.target.closest('button[data-pick]');
-    if (button) { selected = button.dataset.pick; render(); }
+    if (button) { selected = chosen = button.dataset.pick; render(); }
   });
   banner?.stop.addEventListener('click', stopRun);
   // Copy the summary: the clipboard where the page may use it, otherwise select it for the device's own copy.
@@ -348,9 +365,9 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     if (armed) {
       const action = ACTIONS[op.action], left = Math.max(0, Math.ceil((op.armedAt + op.window - local) / 1000));
       if (op.run) {
-        put(nodes.go, compactPower ? `Confirm ${op.direction}` : `Confirm: ${lower(RUN_LABELS.buttons[op.direction])} (${left})`);
+        put(nodes.go, compactPower ? `Confirm ${op.direction}` : `Confirm: ${lower(words.run.buttons[op.direction])} (${left})`);
         const order = op.plan.map(step => step.lane).join(', '), detail = op.plan.map(step => `${step.lane} ${lower(String(step.note || ''))}`).join(' · ');
-        put(nodes.confirmText, [compactPower ? `Turn ${op.direction} all four projectors? Confirm within ${left} s.` : 'The relay is ready. Nothing sent yet.', order ? `One run, in order ${order}.` : '', detail ? `${detail}.` : '', sharedNote].filter(Boolean).join(' '));
+        put(nodes.confirmText, [compactPower ? `Turn ${op.direction} ${words.allProjectors}? Confirm within ${left} s.` : 'The relay is ready. Nothing sent yet.', order ? `One run, in order ${order}.` : '', detail ? `${detail}.` : '', sharedNote].filter(Boolean).join(' '));
       } else {
         const going = op.targets.filter(target => phase === 'armed' || target.status === 'ready');
         put(nodes.go, `Confirm ${action.verb.toLowerCase()} ${key === ALL ? targetsText(going) : key} (${left})`);
@@ -394,10 +411,10 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     reveal(runRoot, shown);
     if (!shown) return null;
     const kind = run.state === 'running' ? 'running' : run.state === 'done' ? 'done' : run.state === 'attention' ? 'attention' : run.state === 'interrupted' ? 'interrupted' : 'stopped';
-    const title = kind === 'running' ? RUN_LABELS.running[run.direction] : kind === 'done' ? run.banner || RUN_LABELS.done[run.direction] : kind === 'attention' ? RUN_LABELS.attention[run.direction] : RUN_LABELS[kind];
+    const title = kind === 'running' ? words.run.running[run.direction] : kind === 'done' ? run.banner || words.run.done[run.direction] : kind === 'attention' ? words.run.attention[run.direction] : words.run[kind];
     const steps = Array.isArray(run.steps) ? run.steps : [];
     const live = steps.find(step => ['checking', 'sending', 'sent', 'striking', 'fault'].includes(step.state)) || steps.find(step => step.state === 'watching');
-    const ended = clockShort(run.endedAt);
+    const ended = clock(run.endedAt);
     const text = kind === 'running' ? (live ? `${live.lane} · ${live.surface}: ${live.note}` : run.message || 'Starting')
       : `${run.message || ''}${ended ? ` ${kind === 'done' ? 'Finished' : 'Ended'} ${ended}.` : ''}`.trim();
     mark(runRoot, 'data-state', kind);
@@ -406,7 +423,7 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     put(banner.text, text);
     mark(banner.text, 'title', text);
     reveal(banner.stop, kind === 'running');
-    const summary = kind === 'running' ? '' : runSummary(run, views);
+    const summary = kind === 'running' ? '' : runSummary(run, views, { count: zones.length, timeZone, labels });
     put(banner.summary, summary);
     reveal(banner.summary, !!summary);
     reveal(banner.copy, !!summary);
@@ -423,7 +440,12 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     if (wanted.some((chip, index) => banner.steps.children[index] !== chip)) banner.steps.replaceChildren(...wanted);
     return run;
   }
-  function render({ views: nextViews, lock: nextLock, local = Date.now(), run: nextRun } = {}) {
+  function render({ snapshot, connected = true, everConnected = connected || !!snapshot, views: nextViews, lock: nextLock, local = Date.now(), run: nextRun } = {}) {
+    if (snapshot !== undefined) {
+      nextViews = zoneViews(snapshot, { zones: fixed, labels, timeZone, linkCautions, relayConnected: connected, everConnected, monitor, now: relayNow() });
+      nextLock = connected && typeof snapshot?.lock === 'boolean' ? snapshot.lock : null;
+    }
+    if (nextViews && !fixed.length && nextViews.map(view => `${view.lane}\n${view.surface}`).join('\n') !== zones.map(zone => `${zone.id}\n${zone.label}`).join('\n')) build(nextViews.map(view => ({ id: view.lane, label: view.surface })));
     if (nextViews) {
       views = nextViews; lock = nextLock ?? null;
       if (compactPower && lock !== false && ops.get(ALL)?.phase === 'asking') ops.delete(ALL);
@@ -458,7 +480,7 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
       reveal(nodes.alarm, !!(view.alarm || view.caution));
       put(nodes.alarm, view.alarm ? `${view.alarm.text} reported` : view.caution || '');
       mark(nodes.alarm, 'data-kind', view.alarm ? 'alarm' : view.caution ? 'caution' : null);
-      // A lit lane with a closed shutter is dark on stage: its Open button is the way back, so it stands out.
+      // A lit zone with a closed shutter is dark on stage: its Open button is the way back, so it stands out.
       const dark = rows.includes('shutter') && view.reach === 'live' && view.lit && view.shutter === 'closed';
       if (nodes.buttons['shutter-open']) mark(nodes.buttons['shutter-open'], 'data-recover', dark ? '' : null);
       const step = stepOf(view.lane);
@@ -466,51 +488,51 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
       const { busy, op } = renderOp(view.lane, nodes, local, fallback);
       renderButtons(view.lane, nodes, id => laneState(view, id), busy, op);
     }
-    // All lanes
+    // All zones
     const nodes = cards.get(ALL), summary = groupSummary(views), states = Object.fromEntries(ids.map(id => [id, allState(id)]));
     const reasons = new Set(ids.map(id => states[id].enabled ? '' : states[id].reason));
     const connecting = views.some(view => view.reach === 'connecting'), down = views.length > 0 && views.every(view => view.reach === 'relay-offline');
     mark(nodes.card, 'data-tone', connecting ? 'off' : !summary.reading ? 'eye' : summary.lit === summary.total ? 'ok' : 'attention');
     mark(nodes.card, 'data-reach', connecting ? 'connecting' : down ? 'relay-offline' : 'live');
-    put(nodes.model, runHooks ? 'One run, shared by every page' : 'One command per lane');
+    put(nodes.model, runHooks ? 'One run, shared by every page' : `One command per ${words.zone}`);
     const missing = views.filter(view => view.reach !== 'live' || !['on', 'off', 'warming', 'cooling'].includes(view.power));
-    const allOff = views.length === 4 && views.every(view => view.reach === 'live' && view.power === 'off');
-    const allOn = views.length === 4 && views.every(view => view.reach === 'live' && view.power === 'on');
+    const allOff = views.length > 0 && views.every(view => view.reach === 'live' && view.power === 'off');
+    const allOn = views.length > 0 && views.every(view => view.reach === 'live' && view.power === 'on');
     const cooling = views.some(view => view.reach === 'live' && view.power === 'cooling');
     const warming = views.some(view => view.reach === 'live' && view.power === 'warming');
     const plain = connecting || !views.length ? 'Connecting to the relay'
       : down ? 'Relay not responding'
-      : runState?.active ? RUN_LABELS.running[run.direction]
-      : missing.length ? `Check lane ${missing.map(view => view.lane).join(', ')}`
+      : runState?.active ? words.run.running[run.direction]
+      : missing.length ? `Check ${words.zone} ${missing.map(view => view.lane).join(', ')}`
       : cooling ? 'Cooling · Keep mains power on'
       : warming ? 'Warming up'
-      : allOff ? 'All four projectors are off'
-      : allOn ? 'All four projectors are on' : `${summary.lit} of 4 projectors on`;
+      : allOff ? `${words.AllProjectors} are off`
+      : allOn ? `${words.AllProjectors} are on` : `${summary.lit} of ${summary.total} projectors on`;
     put(nodes.state, compactPower ? plain : connecting ? 'CONNECTING' : `${summary.reading} OF ${summary.total} READING`);
     if (compactPower) reveal(runRoot, !!run && (runState.active || run.state !== 'done' || (run.direction === 'off' ? allOff : allOn)) && !runRoot.hidden);
     put(nodes.fresh, lock === true ? 'Show Lock is on' : lock === false ? 'Show Lock is off' : 'Show Lock not read');
     put(nodes.fact.lit.value, `${summary.lit} of ${summary.total}`);
     put(nodes.fact.closed.value, summary.reading ? String(summary.closed) : 'Not reported');
     // A suggested run is highlighted and explained, never pressed. Only an offered button is suggested.
-    const hint = runHooks && !compactPower ? suggestRun(views, { lock, run: runState, now: relayNow() }) : null;
+    const hint = runHooks && suggest && !compactPower ? suggest(views, { lock, run: runState, now: relayNow() }) : null;
     const hinted = hint && ids.find(id => isRun(ALL, id) && (ACTIONS[id].arg ? 'on' : 'off') === hint.direction && states[id].enabled);
     const reason = compactPower && lock === true ? 'Both buttons preview the sequence.' : compactPower && missing.length && !connecting && !down ? 'Check the missing readings with the show lead.' : reasons.size === 1 ? [...reasons][0] : '';
-    const { busy, op } = renderOp(ALL, nodes, local, runState?.active ? `${RUN_LABELS.running[run.direction]}. Started ${clockShort(run.startedAt)}.` : reason || (hinted ? hint.text : ''));
+    const { busy, op } = renderOp(ALL, nodes, local, runState?.active ? `${words.run.running[run.direction]}. Started ${clock(run.startedAt)}.` : reason || (hinted ? hint.text : ''));
     renderButtons(ALL, nodes, id => states[id], busy, op);
     for (const id of ids.filter(item => isRun(ALL, item))) {
       const button = nodes.buttons[id], on = id === hinted && !busy;
       mark(button, 'data-suggest', on ? '' : null);
       if (on) mark(button, 'aria-label', `${button.getAttribute('aria-label')}, suggested: ${hint.text}`);
     }
-    // Picker: one card at a time on a small screen. It carries each lane's state as a word.
-    for (const key of KEYS) {
+    // Picker: one card at a time on a small screen. It carries each zone's state as a word.
+    for (const key of keys) {
       const item = cards.get(key), view = viewOf(key);
       mark(item.card, 'data-selected', key === selected ? '' : null);
       if (!item.picker) continue;
       const tone = key === ALL ? nodes.card.dataset.tone : view?.tone || 'off', word = key === ALL ? `${summary.lit}/${summary.total}` : view?.word || '';
       mark(item.picker, 'data-tone', tone);
       mark(item.picker, 'aria-pressed', String(key === selected));
-      mark(item.picker, 'aria-label', key === ALL ? `All lanes: ${summary.lit} of ${summary.total} lit` : `Lane ${key}, ${LANES[key].target}: ${view?.headline || 'no reading'}`);
+      mark(item.picker, 'aria-label', key === ALL ? `${words.AllZones}: ${summary.lit} of ${summary.total} lit` : `${words.Zone} ${key}, ${zones.find(zone => zone.id === key).label}: ${view?.headline || 'no reading'}`);
       put(item.picker.lastChild, word);
     }
   }
@@ -519,7 +541,7 @@ export function createProjectorControl({ root, pick = null, runRoot = null, post
     render,
     stop: () => stopRun(),
     get run() { return runState; },
-    select(key) { if (KEYS.includes(key)) { selected = key; render(); } },
+    select(key) { if (keys.includes(key)) { selected = chosen = key; render(); } },
     get selected() { return selected; },
     // Escape withdraws whatever is armed. Returns true when something was.
     cancelArmed() { let any = false; for (const key of [...ops.keys()]) any = cancel(key) || any; return any; },

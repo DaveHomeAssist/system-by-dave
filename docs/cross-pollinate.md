@@ -6,11 +6,16 @@ playtest preview. The page includes up-front site navigation, a skip link,
 social metadata, and a CSP pinning the inline game script.
 
 The build owner is the Cross-Pollinate repository. The export was built
-from revision `c8b6410039a19f04f67b6cce6e99be295ea7f400` with
+from revision `f32a1b692cc448aa919813a89ead96ccb925aa74` with
 `npm run build -- --system-by-dave`. Copy the whole `dist/system-by-dave/`
 folder into `puzzle/` for updates: `index.html`, `manifest.webmanifest`,
 `sw.js` and `icons/`. Changes to the game or its hosted markup belong in the
 source repository.
+
+Seven 11×11 gardens open from December 27, 2026 through January 2, 2027
+UTC. Choose the date and select Open first grid to resume an earlier
+attempt. The new puzzles keep separate Original and Replay progress.
+The usual rotation resumes January 3.
 
 The December 4 to 6 regular issues have harder clues selected by UTC date.
 The original grids and saved attempts are unchanged.

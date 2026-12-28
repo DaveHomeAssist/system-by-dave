@@ -36,6 +36,11 @@ const CANONICAL_SHELL_STYLE = `<style data-noteforge-sbd-shell>
     .sbd-site-return ~ .app { height: calc(100vh - 92px); height: calc(100dvh - 92px); }
     .sbd-site-return ~ .app .sidebar { top: 44px; }
   }
+  /* Touch targets: mobile bar buttons (MOB-006, 2026-12-22). Block gutter controls belong to the NoteForge app itself. */
+  @media (pointer: coarse) {
+    .mobile-bar button,
+    .mobile-bar .nav-controls .btn { min-width: 44px; min-height: 44px; }
+  }
 </style>`;
 const BREADCRUMB = `<nav class="sbd-site-return" aria-label="Breadcrumb">
   <a href="/">System by Dave</a>

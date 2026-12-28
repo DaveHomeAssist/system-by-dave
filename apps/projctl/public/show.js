@@ -3,7 +3,7 @@
 // two-step confirm, and the relay's one all-four power run. Input, pattern, lens, schedules and
 // Show Lock are not reachable from this file. Nothing here sends MIDI.
 import { createConnectionMonitor } from './projector-connection.js';
-import { createProjectorControl } from './projector-control.js';
+import { createProjectorPanel } from './projector-control.js';
 import { createKnow } from './show-know.js';
 import { createNightTimeline } from './night-timeline.js';
 import { STATE_WORDS, STATE_MARKS, SETUP_WORDS, SETUP_MARKS, laneViews, buildChecks, verdictOf, setupCheck, setupBlocked,
@@ -85,7 +85,7 @@ function previewPower(direction) {
 preview?.querySelector('button').addEventListener('click', () => preview.close());
 
 // Both pages use the same run controller. Only the Power page presents lanes as status rows.
-const control = createProjectorControl({ root: $('#pc-root'), pick: ROLE === 'power' ? null : $('#pc-pick'), runRoot: $('#pc-run'),
+const control = createProjectorPanel({ root: $('#pc-root'), pick: ROLE === 'power' ? null : $('#pc-pick'), runRoot: $('#pc-run'),
   post: body => postJson('api/command', body), run: runHooks, announce: say, relayNow,
   rows: ROLE === 'power' ? ['power'] : ['power', 'shutter'], selected: ROLE === 'power' ? 'ALL' : 'A',
   compactPower: ROLE === 'power', onPreview: previewPower,
