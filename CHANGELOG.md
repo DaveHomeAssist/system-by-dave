@@ -1,5 +1,9 @@
 # Changelog
 
+## December 28, 2026. Field Note 064
+
+Who outlined LIVE? Compare the same airshow frame under two alpha interpretations and check a drawn outline before sending the file back to graphics.
+
 ## December 28, 2026. Portable garden backups
 
 Open the Cross-Pollinate date picker to download a private progress file or add missing games from a backup. The file leaves out solve sharing credentials. Existing games stay in place. Short phone screens keep the opening clue and date tip visible without narrowing the garden. Tap a clue to open a larger reading view.
