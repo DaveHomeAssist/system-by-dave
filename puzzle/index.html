@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mQQYOHxJhAvj3N0g8CtBQDcepF3PYP96pMXq4hSLS78='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cMsap/mNdfV6S4odKeMksh2zMiRMIQYpsqoVVGfsc5Y='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -138,7 +138,7 @@ dialog::backdrop{background:#111a13a0}
  .topbar{height:46px}.mark{width:28px;height:28px;font-size:21px}.wide-label,.desktop-tip{display:none}.quiet{min-height:44px}
  main{gap:7px;padding:7px 8px 0}.eyebrow{font-size:8px;margin-bottom:3px;width:0;min-width:100%}.mast{gap:4px;padding-inline:2px;align-items:center;min-width:0;flex-wrap:wrap}.mast>div:first-child{flex:1 1 auto;min-width:0}h1{font-size:clamp(20px,6.2vw,30px);overflow-wrap:anywhere}
  .date-box{gap:0;padding:2px;margin-left:auto;max-width:100%}#choose-date{min-width:72px;flex:0 1 auto;overflow:hidden}.date-box span{font-size:6px}.date-box strong{font-size:12px}.day-btn{min-width:44px;height:44px}
- .play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,1.6fr) minmax(200px,1fr);gap:7px}
+ .play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(252px,33dvh,278px);gap:7px}
  .bed{border-radius:11px;padding:6px 9px;gap:3px}.bed-top{font-size:13px}.bed-foot{gap:8px;font-size:9px}
  .sidebar{gap:4px}.current{padding:4px 103px 4px 10px;border-radius:9px;flex:none}.current-top>span{font-size:8px}
  #current-clue{font-size:16px;margin:0 0 2px}#current-answer{font-size:9px}
@@ -185,7 +185,7 @@ dialog::backdrop{background:#111a13a0}
 
 @media (max-width:720px) and (max-height:650px) and (orientation:portrait){
  main[data-grid-size="11"]{gap:4px}
- main[data-grid-size="11"] .play{grid-template-rows:minmax(0,1fr) 166px;gap:5px}
+ main[data-grid-size="11"] .play{grid-template-rows:minmax(0,1fr) 236px;gap:5px}
  main[data-grid-size="11"] .bed{padding-block:4px;gap:2px}
  main[data-grid-size="11"] .keyboard{gap:2px}
 }
@@ -193,6 +193,23 @@ dialog::backdrop{background:#111a13a0}
 @media (max-height:500px) and (orientation:landscape){
  main[data-grid-size="11"]{gap:4px;padding-top:4px}
  main[data-grid-size="11"] .bed{padding-block:3px;gap:2px}
+}
+
+/* Reserve all three rows while longer clues scroll independently. */
+@media (max-width:720px) and (orientation:portrait), (any-pointer:coarse) and (orientation:landscape){
+ .current{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto minmax(0,1fr);column-gap:6px;align-items:center;flex:1 1 0;min-height:0}
+ #current-answer{grid-area:1/2;text-align:right}
+ #current-clue{grid-area:2/1/3/3;max-height:100%;margin:0;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+ .keyboard{flex:0 0 clamp(114px,17dvh,135px)}
+ .key-row button{touch-action:manipulation}
+ .sidebar:has(.seed-panel:not([hidden])) .current,.sidebar.show-clues .current{flex:0 1 80px}
+}
+@media (any-pointer:coarse) and (max-height:500px) and (orientation:landscape){
+ .eyebrow{display:none}h1{font-size:24px}
+ .keyboard{flex-basis:clamp(92px,28dvh,132px)}
+ .current{padding:3px 103px 3px 7px}
+ #current-clue{font-size:16px;margin:0}
+ .current-top>span,#current-answer{font-size:9px}
 }
 
 .sbd-skip-link{position:absolute;inset:2px auto auto 2px;transform:translateY(-120%);z-index:3;background:var(--panel);color:var(--ink);padding:12px;border:2px solid var(--accent);border-radius:6px}
@@ -588,10 +605,12 @@ YEW|Evergreen with red cups surrounding its seeds
     const { size, soil, slots } = extractGrid(rows);
     const starter = slots.find((slot2) => slot2.cells.length === anchor.length && slot2.cells.includes(Math.floor(soil.length / 2)));
     const first = bank.find((entry) => entry.answer === anchor);
+    const opening = slots.find((slot2) => slot2.direction === "Across");
+    const blockedOpenings = new Set(options.previousOpenings?.slice(-28));
     const minimumPairs = options.minimumPairs ?? 4;
     const nodeBudget = options.nodeBudget ?? 2e4;
     const timeoutMs = options.timeoutMs ?? 2e3;
-    if (!starter || !first || options.excludedFromStarter?.has(first.answer)) {
+    if (!starter || !first || starter === opening && blockedOpenings.has(anchor) || options.excludedFromStarter?.has(first.answer)) {
       return { puzzle: null, nodes: 0, elapsedMs: performance.now() - started, stoppedBy: "unsatisfiable" };
     }
     const index = new WordIndex(bank);
@@ -645,6 +664,7 @@ YEW|Evergreen with red cups surrounding its seeds
       for (const slot3 of slots) {
         if (entries2[slot3.id]) continue;
         let matches = index.match(slot3.cells.map((cell) => letters[cell]), used);
+        if (slot3 === opening) matches = matches.filter((entry) => !blockedOpenings.has(entry.answer));
         const unplacedTargets = [...targetAnswers].filter((answer) => !used.has(answer));
         const fittingTargets = matches.filter((entry) => unplacedTargets.includes(entry.answer) && targetCanUse(slot3));
         if (fittingTargets.length) matches = fittingTargets;
@@ -1976,7 +1996,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var idleCap = 6e4;
   var lastAction = Date.now();
   function read(key) {
-    if (week) key = `preview:seven:v1:${key}`;
+    if (week) key = `preview:${PREVIEW_ID}:v1:${key}`;
     if (sessionSaves.has(key)) return sessionSaves.get(key) ?? null;
     try {
       return localStorage.getItem(key);
@@ -1985,7 +2005,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
   }
   function store(key, data) {
-    if (week) key = `preview:seven:v1:${key}`;
+    if (week) key = `preview:${PREVIEW_ID}:v1:${key}`;
     try {
       localStorage.setItem(key, data);
       sessionSaves.delete(key);
@@ -2199,7 +2219,11 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     text("species-count", `${new Set(garden.plants.map((plant) => plant.kind)).size} of ${availableKinds.size} grown`);
     text("seed-count", `${active.length} available`);
     text("current-label", `${slot.number} ${slot.direction}`);
-    text("current-clue", puzzle.entries[slot.id].clue);
+    const clue = byId("current-clue");
+    if (clue.textContent !== puzzle.entries[slot.id].clue) {
+      clue.textContent = puzzle.entries[slot.id].clue;
+      clue.scrollTop = 0;
+    }
     text("current-answer", `${slot.cells.length} letters${garden.solved.includes(slot.id) ? " \xB7 In bloom" : ""}`);
     byId("next-clue").disabled = won;
     byId("previous-clue").disabled = won;
@@ -2247,8 +2271,8 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     if (seed) {
       const target = puzzle.slots[seed.target];
       const tag = sharedTag(puzzle.entries[seed.parents[0]], puzzle.entries[seed.parents[1]])?.split("/").at(-1);
-      const clue = !garden.solved.includes(target.id) && target.cells.some((cell) => !locked(puzzle, garden, cell));
-      text("seed-target", `${tag ? `Shared theme: ${tag}. ` : ""}${clue ? `Targets ${target.number} ${target.direction} when in reach.` : "Reveals a letter in a nearby clue."}`);
+      const clue2 = !garden.solved.includes(target.id) && target.cells.some((cell) => !locked(puzzle, garden, cell));
+      text("seed-target", `${tag ? `Shared theme: ${tag}. ` : ""}${clue2 ? `Targets ${target.number} ${target.direction} when in reach.` : "Reveals a letter in a nearby clue."}`);
       for (const button of slideButtons) button.disabled = slideDestination(puzzle, garden, seed, button.dataset.slide) === null;
     }
     draw();
