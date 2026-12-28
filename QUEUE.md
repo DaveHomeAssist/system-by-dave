@@ -277,6 +277,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-027** (P1) Confirm private Cross-Pollinate solve reporting
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T20:25:53-05:00`
+  - `lease_until:` `2026-12-27T22:25:53-05:00`
+  - `branch_or_pr:` `verify/solve-receipts`
+  - `done_when:` Verify private setup, acknowledged writes, retries and stored time without test records in the player history.
+
 - [ ] **Q-026** (P1) Stabilize Cross-Pollinate phone keyboard
   - `status:` `claimed`
   - `claimed_by:` `codex:air`
