@@ -1,5 +1,9 @@
 # Changelog
 
+## December 28, 2026. Portable garden backups
+
+Open the Cross-Pollinate date picker to download a private progress file or add missing games from a backup. The file leaves out solve sharing credentials. Existing games stay in place.
+
 ## December 28, 2026. Cross-Pollinate save recovery
 
 The garden now recovers pending letters and wildcard moves when tabs close offline. A stale tab checks for newer progress before editing a saved puzzle.

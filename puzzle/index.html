@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PBsBi5FPrsO6FzdOM2+XfgIJ6td0I/ZjzCEbJvzkVuw='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WsIsNZGqGQ8TJUbAsKL50NGP1P4ju/iz3IzdW/H/duA='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -357,6 +357,10 @@ dialog::backdrop{background:#111a13a0}
  .shell:has(.sidebar.show-clues) footer{display:none}
  .shell .sidebar.show-clues{padding-bottom:46px}
 }
+#backup-panel{font-size:max(16px,1rem);grid-column:1/-1;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+#backup-panel summary{cursor:pointer;font-weight:700;padding-block:10px}
+#backup-panel button{font-size:inherit;min-height:44px;width:100%;margin-bottom:6px;white-space:normal}
+#backup-panel p{margin:6px 0 12px}
 
 .sbd-skip-link{position:absolute;inset:2px auto auto 2px;transform:translateY(-120%);z-index:3;background:var(--panel);color:var(--ink);padding:12px;border:2px solid var(--accent);border-radius:6px}
 .sbd-skip-link:focus{transform:none}
@@ -445,6 +449,15 @@ dialog::backdrop{background:#111a13a0}
       <button class="quiet" type="button" id="open-first-grid" hidden>Open first grid</button>
       <button class="quiet" type="button" id="open-challenge-grid" hidden>Open challenge grid</button>
     </div>
+    <details id="backup-panel">
+      <summary>Back up or restore progress</summary>
+      <p>Save your letters, times and replays in a file. Keep it private. Solve sharing stays on this device.</p>
+      <button type="button" id="backup-download" class="primary">Download backup</button>
+      <button type="button" id="backup-browse" class="quiet">Choose a backup</button>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      <p role="status" id="backup-result"></p>
+      <button type="button" id="backup-confirm" class="primary" hidden>Add missing games</button>
+    </details>
   </form>
 </dialog>
 <dialog id="sharing" aria-labelledby="sharing-heading">
@@ -2280,6 +2293,73 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     };
   }
 
+  // src/backup.ts
+  var prefix = "cross-pollinate:v1:";
+  var attemptKey = /^cross-pollinate:v1:(\d{4}-\d\d-\d\d)(:open-grid|:new-grid|:challenge-2)?(:replay)?$/;
+  var invalid = () => {
+    throw Error("Invalid garden backup");
+  };
+  function boardForKey(key) {
+    const match = attemptKey.exec(key);
+    if (!match || match[0] !== key) return invalid();
+    const [, day2, variant] = match;
+    if (new Date(day2).toISOString().slice(0, 10) !== day2) return invalid();
+    if (variant === ":challenge-2" && hasChallengeGrid(day2)) return challengeForDay(day2);
+    if (variant === ":open-grid" && revisedWeekday(day2)) return puzzleForDay(day2);
+    if (variant === ":new-grid" && hasSecondGrid(day2)) return puzzleForDay(day2, false, true);
+    if (!variant) return puzzleForDay(day2, true);
+    return invalid();
+  }
+  function portable(board, value) {
+    const g = readGardenSave(board, JSON.stringify(value));
+    if (!g || !Number.isSafeInteger(g.ms ?? 0) || (g.ms ?? 0) < 0 || !g.ink.every((x) => typeof x === "string") || !g.solved.every(Number.isInteger) || !g.hints.every(Number.isInteger) || new Set(g.hints).size !== g.hints.length || !g.seeds.every((s) => Number.isInteger(s.cell)) || board.slots.some((s) => g.solved.includes(s.id) !== s.cells.every((i) => g.ink[i] === board.letters[i]))) return invalid();
+    const fresh = newGarden(board);
+    fresh.ink = g.ink.slice();
+    fresh.solved = g.solved.slice();
+    fresh.hints = g.hints.slice();
+    fresh.ms = g.ms ?? 0;
+    fresh.plants = g.plants.map(({ slot: slot2, bridge }) => ({
+      slot: slot2,
+      kind: plantKind(board.slots[slot2].cells.length),
+      ...bridge === void 0 ? {} : { bridge }
+    }));
+    fresh.seeds.forEach((s, i) => {
+      s.cell = g.seeds[i].cell;
+      s.spent = g.seeds[i].spent;
+    });
+    return fresh;
+  }
+  function backup(keys, snapshot) {
+    const attempts = [];
+    const skipped = /* @__PURE__ */ new Set();
+    for (const key of new Set(keys.filter((k) => k.startsWith(prefix)).map((k) => k.split(":move:")[0]))) {
+      const match = attemptKey.exec(key);
+      if (!match) continue;
+      try {
+        const board = boardForKey(key);
+        const raw = snapshot(key, board);
+        if (!raw) return invalid();
+        attempts.push({ key, garden: portable(board, JSON.parse(raw)) });
+      } catch {
+        skipped.add(match[1]);
+      }
+    }
+    return { file: { format: "Cross-Pollinate/1", attempts }, skipped: [...skipped].sort() };
+  }
+  function parseBackup(raw) {
+    const file = JSON.parse(raw);
+    if (file?.format !== "Cross-Pollinate/1" || !Array.isArray(file.attempts) || !file.attempts.length) return invalid();
+    const seen = /* @__PURE__ */ new Set();
+    return file.attempts.map(({ key, garden: garden2 }) => {
+      if (typeof key !== "string" || seen.has(key)) return invalid();
+      seen.add(key);
+      const board = boardForKey(key);
+      const clean = portable(board, garden2);
+      if (clean.solved.length === board.slots.length) clean.restored = true;
+      return { key, garden: clean };
+    });
+  }
+
   // src/renderer.ts
   var palettes = {
     clover: ["#608847", "#82a957"],
@@ -2692,7 +2772,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
   }
   function sendTime() {
-    if (week || !reporting_default.solveUrl || !read(playerKey) || attempt !== "original" || garden.sent || !garden.ms || garden.solved.length !== puzzle.slots.length) return;
+    if (week || !reporting_default.solveUrl || !read(playerKey) || attempt !== "original" || garden.sent || garden.restored || !garden.ms || garden.solved.length !== puzzle.slots.length) return;
     const queue = pending();
     queue[saveKey()] = {
       day,
@@ -3214,6 +3294,112 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     time += ms;
     draw();
   };
+  if (!week) {
+    let clearPreview2 = function() {
+      preview = [];
+      confirm.hidden = true;
+      file.value = "";
+      result.textContent = "";
+    };
+    clearPreview = clearPreview2;
+    const panel = byId("backup-panel");
+    const result = byId("backup-result");
+    const file = byId("backup-file");
+    const confirm = byId("backup-confirm");
+    const download = byId("backup-download");
+    const browse = byId("backup-browse");
+    let preview = [];
+    picker.addEventListener("close", () => {
+      panel.open = false;
+      clearPreview2();
+    });
+    download.onclick = () => {
+      clearPreview2();
+      try {
+        const keys = new Set(sessionSaves.keys());
+        try {
+          for (const key of Object.keys(localStorage)) keys.add(key);
+        } catch {
+          if (!keys.size) throw Error("Storage unavailable");
+        }
+        const { file: data, skipped } = backup(
+          [...keys],
+          (key, board) => folded(key, board, pendingMoves(key))
+        );
+        const warning = skipped.length ? " Could not include all saves for " + skipped.join(", ") + "." : "";
+        if (!data.attempts.length) {
+          result.textContent = warning ? "No readable games." + warning : "Play a garden first to create a save.";
+          return;
+        }
+        const link = document.createElement("a");
+        link.download = "Garden-" + today + ".json";
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 6e4);
+        result.textContent = "Check Downloads for " + link.download + ". Keep a copy off this device." + warning;
+      } catch {
+        result.textContent = "Could not make a complete backup. Your current saves are unchanged.";
+      }
+    };
+    browse.onclick = () => {
+      clearPreview2();
+      file.click();
+    };
+    file.onchange = async () => {
+      const selected = file.files?.[0];
+      if (!selected) return;
+      try {
+        const raw = await selected.text();
+        if (file.files?.[0] !== selected) return;
+        preview = parseBackup(raw);
+        result.textContent = preview.length + (preview.length === 1 ? " saved game found." : " saved games found.") + " Only missing games will be added.";
+        confirm.hidden = false;
+      } catch {
+        clearPreview2();
+        result.textContent = "This file is damaged or incompatible. Nothing was imported.";
+      }
+    };
+    confirm.onclick = async () => {
+      const items = preview;
+      clearPreview2();
+      let count = 0;
+      let kept = 0;
+      let conflicts = 0;
+      const added = /* @__PURE__ */ new Set();
+      const exists = (key) => read(key) !== null || pendingMoves(key).length > 0;
+      download.disabled = browse.disabled = true;
+      try {
+        for (const { key, garden: value } of items) {
+          const add = () => {
+            if (exists(key)) {
+              kept++;
+              return;
+            }
+            const root = key.replace(/:replay$/, "");
+            const alternate = root.endsWith(":open-grid") ? root.replace(/:open-grid$/, ":new-grid") : root.endsWith(":new-grid") ? root.replace(/:new-grid$/, ":open-grid") : "";
+            if (alternate && (exists(alternate) || exists(alternate + ":replay"))) {
+              conflicts++;
+              return;
+            }
+            localStorage.setItem(key, JSON.stringify(value));
+            added.add(key);
+            count++;
+          };
+          if (navigator.locks) await navigator.locks.request(key, add);
+          else add();
+        }
+        result.textContent = "Added " + count + ". Kept " + kept + " existing." + (conflicts ? " Skipped " + conflicts + " from another grid version. Keep your file." : " Choose a date to play.");
+      } catch {
+        result.textContent = "Added " + count + " before storage failed. Keep the file and try again.";
+      } finally {
+        download.disabled = browse.disabled = false;
+        if (added.has(saveKey()) || !firstGrid && !challenge && added.has(`cross-pollinate:v1:${day}:new-grid`)) {
+          openDay(day, firstGrid, challenge);
+        }
+      }
+    };
+  }
+  var clearPreview;
 })();
 
 ;if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
