@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "3d104ba3a260cf404d399914b09fcc3c86ea091ca6d47e5c5c1b8803c3987208",
-  "publicSha256": "15acd00df03cdf8c17a9a86b39522b81ff0ff5b646340f4188c784271f14012d",
-  "editions": 10,
+  "sourceSha256": "a522f5c4fa23d91d13efd7679cc40cf8b204077b6736d345cd92c13d38933f6a",
+  "publicSha256": "e0bfb512f8617f5c90733ff52f3e98d86eb562c08e0d487a4e838022c3a54cf4",
+  "editions": 11,
   "files": [
+    {
+      "name": "Edition 064.svg",
+      "id": 64,
+      "date": "2026-12-28",
+      "title": "Who outlined LIVE?",
+      "sha256": "47d1dfeb91ef363fdfef1d6d86282e6ba47aeee2744bcb0bddb635a5aa34a1aa"
+    },
+    {
+      "name": "Edition 064.png",
+      "id": 64,
+      "date": "2026-12-28",
+      "title": "Who outlined LIVE?",
+      "sha256": "9a4447b6760328dfa22f470f5804efcbc35543277cb1fa94b3df363fa7ef4b69"
+    },
     {
       "name": "Edition 063.svg",
       "id": 63,

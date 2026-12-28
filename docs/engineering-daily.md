@@ -42,6 +42,8 @@ In 062, pause on 10:00. A 5% crop per edge removes 96 source pixels at the left.
 
 In 063, a locked camera at 60 fps shows a tennis ball beside a sharp court line in the replay crop. At 240 ball widths per second the ball travels two widths during a 180° exposure. Try 22.5° and the ball travels a quarter of its width. Verify 1/120 s and 1/960 s, the cost of three stops, the stationary control and the two brightness modes. Test all 72 combinations, reset, link restoration and the print diagram. This is a linear light simulation with constant horizontal speed.
 
+In 064, check the white LIVE lettering over a blue sky. The file is premultiplied against black. Read it as Straight to see the dark rim. Read it as Black matte to clear the rim while the opaque center stays white. The model composites normalized channels and clips to white. At half opacity the incorrect import contributes 25% white instead of 50%. Hard edges and a solid black line are controls. Verify all 36 file, interpretation, artwork and background combinations, reset, route restoration and print.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.
