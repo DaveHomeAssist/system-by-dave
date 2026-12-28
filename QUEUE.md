@@ -277,6 +277,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-026** (P1) Stabilize Cross-Pollinate phone keyboard
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-27T19:10:26-05:00`
+  - `lease_until:` `2026-12-27T21:10:26-05:00`
+  - `branch_or_pr:` `verify/puzzle-phone-keys`
+  - `done_when:` Check touch key sizes with long clues and enlarged text on the live puzzle.
+
 - [ ] **Q-025** (P1) Publish seven Cross-Pollinate gardens starting December 27 UTC
   - `status:` `claimed`
   - `claimed_by:` `codex:air`
