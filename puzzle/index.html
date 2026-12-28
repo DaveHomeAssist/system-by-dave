@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WsIsNZGqGQ8TJUbAsKL50NGP1P4ju/iz3IzdW/H/duA='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DuykJcLgrUzsUTCId5aKYIS3lBqW0+JD0G4QFjhq3pQ='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -227,7 +227,7 @@ dialog::backdrop{background:#111a13a0}
  .sidebar .current,.sidebar.show-clues .current,.sidebar:has(.seed-panel:not([hidden])) .current{flex:none;height:clamp(68px,calc(100dvh - 100vw - 254px),112px)}
  .sidebar.show-clues .current{height:auto;min-height:68px;grid-template-rows:auto auto}
  .sidebar.show-clues #current-clue{max-height:none}
- .sidebar.show-clues .clues{flex:none;height:clamp(150px,calc(100dvh - 100vw - 206px),350px)}
+ .sidebar.show-clues .clues{flex:none;height:clamp(140px,calc(100dvh - 100vw - 230px),350px)}
  .sidebar .seed-panel{flex:none}
  .current-top>span,#current-answer{font-size:10px;letter-spacing:0}
  #current-clue{font-size:18px}
@@ -357,6 +357,21 @@ dialog::backdrop{background:#111a13a0}
  .shell:has(.sidebar.show-clues) footer{display:none}
  .shell .sidebar.show-clues{padding-bottom:46px}
 }
+
+/* Keep the opening clue clear of the keys without narrowing the garden. */
+@media (max-width:720px) and (max-height:700px) and (orientation:portrait), (any-pointer:coarse) and (max-height:320px) and (orientation:landscape){
+ .sidebar .current{padding:2px 96px 2px 6px}
+ .current-top>div{right:2px;gap:2px}
+ #current-clue{font-size:16px;line-height:1.08}
+}
+@media (max-width:350px) and (max-height:590px) and (orientation:portrait){
+ .shell .sidebar:not(.show-clues) .current{min-height:71px}
+ .shell .sidebar .keyboard{min-height:103px}
+}
+@media (min-width:351px) and (max-width:720px) and (orientation:portrait) and (max-height:700px){
+ #current-clue{font-size:17px}
+}
+
 #backup-panel{font-size:max(16px,1rem);grid-column:1/-1;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
 #backup-panel summary{cursor:pointer;font-weight:700;padding-block:10px}
 #backup-panel button{font-size:inherit;min-height:44px;width:100%;margin-bottom:6px;white-space:normal}
@@ -2849,7 +2864,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     text("day-caption", week ? "PREVIEW \xB7 11\xD711" : `${challenge ? "CHALLENGE" : firstGrid ? "FIRST GRID" : value === today ? "TODAY" : "ARCHIVE"} \xB7 ${formatSize(puzzle.size)}`);
     text("day-label", week ? day : dateFormat.format(/* @__PURE__ */ new Date(`${day}T12:00:00Z`)));
     updateDateArrows();
-    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasSecondGrid(day) && !firstGrid ? "New garden. Tap the date to return to the first grid." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
+    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasSecondGrid(day) && !firstGrid ? "Tap the date for the first grid." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
     buildTiles();
     fillClues();
     update();
