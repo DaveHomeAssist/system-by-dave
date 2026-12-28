@@ -277,6 +277,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-030** (P1) Cross-Pollinate portable garden recovery
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-28T02:48:27-05:00`
+  - `lease_until:` `2026-12-28T04:48:27-05:00`
+  - `branch_or_pr:` `verify/puzzle-portable-recovery`
+  - `done_when:` Verify a private progress file, restore into a fresh browser, preserve existing saves and prevent duplicate reports.
+
 - [ ] **Q-029** (P1) Protect Cross-Pollinate saves across tabs
   - `status:` `claimed`
   - `claimed_by:` `codex:air`
