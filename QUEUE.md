@@ -277,6 +277,15 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-031** (P2) Publish the December 28 Field Note on the mirror
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2026-12-28T08:04:36-05:00`
+  - `lease_until:` `2026-12-28T10:04:36-05:00`
+  - `branch_or_pr:` `verify/avbd-field-note-064`
+  - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
+  - `notes:` December 28, 2026. Preserve all earlier editions and the December 25 gap.
+
 - [ ] **Q-030** (P1) Cross-Pollinate portable garden recovery
   - `status:` `claimed`
   - `claimed_by:` `codex:air`
