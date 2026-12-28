@@ -14,13 +14,14 @@
 <meta property="og:title" content="House Video | Bring your venue into the system">
 <meta property="og:description" content="House Video is a venue-by-venue operations ecosystem for house video crews. Talk to Dave about onboarding your venue.">
 <meta property="og:url" content="https://housevideo.app/">
-<meta property="og:image" content="https://housevideo.app/housevideo-home/og.png">
+<meta property="og:image" content="https://housevideo.app/housevideo-home/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="House Video: bring your venue into the House Video system. One home per venue.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="House Video | Bring your venue into the system">
 <meta name="twitter:description" content="House Video is a venue-by-venue operations ecosystem for house video crews. Talk to Dave about onboarding your venue.">
-<meta name="twitter:image" content="https://housevideo.app/housevideo-home/og.png">
+<meta name="twitter:image" content="https://housevideo.app/housevideo-home/og-image.png">
 <meta name="theme-color" content="#eee8df">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -87,6 +88,13 @@ ul.get strong{color:var(--text);display:block}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:640px){.wrap{padding:0 18px}.hero{padding:44px 18px 36px}section{padding:40px 0}.cta{padding:28px 20px}nav.main{display:none}.btn{justify-content:center}header.top .btn{padding:8px 14px;width:auto}.hero .actions .btn,.venue .links .btn{width:100%}}
+.diagram{margin:32px 0 0;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:28px 28px 18px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram svg.tall{display:none;max-width:420px;margin:0 auto}
+.diagram figcaption{font:500 12px var(--mono);color:var(--muted);margin-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.venue-photo{margin:-22px -22px 4px;border-radius:14px 14px 0 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.venue-photo img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+@media (max-width:760px){.diagram svg.wide{display:none}.diagram svg.tall{display:block}.diagram{padding:18px 14px 14px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -127,6 +135,31 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <article class="card"><span class="tag">03 · WALK BEFORE DOORS</span><h3>Preshow walk</h3><p>Check the displays, capture faults, and export a reviewed report. Works offline; nothing sends automatically.</p></article>
       <article class="card"><span class="tag">04 · KNOW THE GEAR</span><h3>Equipment references</h3><p>Guides and 3D models for the cameras, switcher and controllers in the house.</p></article>
     </div>
+    <figure class="diagram" aria-labelledby="diagram-cap">
+      <svg xmlns="http://www.w3.org/2000/svg" class="hvd-root wide" viewBox="0 0 1120 580" role="img" aria-labelledby="hvd-wide-t"><title id="hvd-wide-t">One home per venue: the same four parts, house reference, operator workflows, preshow walk and equipment references, build one site for each venue on its own housevideo.app address. Freedom Mortgage Pavilion is live; your venue is next in line.</title><style>
+.hvd-root{--hvd-surface:#fffcf7;--hvd-surface2:#f7f2ea;--hvd-line:#d6cabc;--hvd-text:#211d1a;--hvd-text2:#4e463f;--hvd-muted:#62594f;--hvd-accent:#9e432b;--hvd-on:#fffaf4}
+@media (prefers-color-scheme:dark){.hvd-root{--hvd-surface:#1e1914;--hvd-surface2:#262019;--hvd-line:#3c3329;--hvd-text:#f1e9df;--hvd-text2:#cfc3b5;--hvd-muted:#b3a698;--hvd-accent:#e08a69;--hvd-on:#1a0f0a}}
+.hvd-root .bx{fill:var(--hvd-surface);stroke:var(--hvd-line);stroke-width:1.5}
+.hvd-root .bxd{fill:none;stroke:var(--hvd-accent);stroke-width:1.5;stroke-dasharray:6 5}
+.hvd-root .bxf{fill:none;stroke:var(--hvd-line);stroke-width:1.5;stroke-dasharray:4 5}
+.hvd-root .house{fill:var(--hvd-surface);stroke:var(--hvd-accent);stroke-width:2.5;stroke-linejoin:round}
+.hvd-root .wire{fill:none;stroke:var(--hvd-accent);stroke-width:1.6;opacity:.55}
+.hvd-root .dot{fill:var(--hvd-accent)}
+.hvd-root .rule{stroke:var(--hvd-line);stroke-width:1.5}
+.hvd-root .k{font:600 11.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;fill:var(--hvd-accent)}
+.hvd-root .km{font:500 11.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;fill:var(--hvd-muted)}
+.hvd-root .m{font:500 14px 'JetBrains Mono',ui-monospace,monospace;fill:var(--hvd-text)}
+.hvd-root .ms{font:500 12.5px 'JetBrains Mono',ui-monospace,monospace;fill:var(--hvd-muted)}
+.hvd-root .h{font:400 22px 'DM Serif Display',Georgia,serif;fill:var(--hvd-text)}
+.hvd-root .hl{font:400 26px 'DM Serif Display',Georgia,serif;fill:var(--hvd-text)}
+.hvd-root .p{font:400 14.5px 'DM Sans',-apple-system,'Segoe UI',sans-serif;fill:var(--hvd-text2)}
+.hvd-root .pill{fill:var(--hvd-accent)}
+.hvd-root .pillt{font:700 10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;fill:var(--hvd-on)}
+.hvd-root .mk{fill:var(--hvd-accent)} .hvd-root .mkp{fill:var(--hvd-on)}
+</style><text x="0" y="18" class="k">THE SAME PARTS</text><rect x="1" y="36" width="318" height="122" rx="14" class="bx"/><text x="22" y="66" class="k">01 · KNOW THE HOUSE</text><text x="22" y="96" class="h">House reference</text><text x="22" y="122" class="p">Displays, rack, sources</text><text x="22" y="142" class="p">and site plan for the room</text><rect x="1" y="170" width="318" height="122" rx="14" class="bx"/><text x="22" y="200" class="k">02 · RUN THE SHOW</text><text x="22" y="230" class="h">Operator workflows</text><text x="22" y="256" class="p">Camera workflows by position,</text><text x="22" y="276" class="p">build to strike</text><rect x="1" y="304" width="318" height="122" rx="14" class="bx"/><text x="22" y="334" class="k">03 · WALK BEFORE DOORS</text><text x="22" y="364" class="h">Preshow walk</text><text x="22" y="390" class="p">Check displays, capture faults,</text><text x="22" y="410" class="p">export a reviewed report</text><rect x="1" y="438" width="318" height="122" rx="14" class="bx"/><text x="22" y="468" class="k">04 · KNOW THE GEAR</text><text x="22" y="498" class="h">Equipment references</text><text x="22" y="524" class="p">Guides and 3D models for</text><text x="22" y="544" class="p">cameras, switcher, controllers</text><text x="560" y="18" class="k" text-anchor="middle">ONE HOME PER VENUE</text><path class="house" d="M560 96 L700 206 V560 H420 V206 Z"/><g transform="translate(530 196) scale(0.9375)"><rect width="64" height="64" rx="14" class="mk"/><path class="mkp" d="M32 12.5 52 29.5V51.5H12V29.5Z"/><path class="mk" d="M27 33.2v13.6L38.8 40Z"/></g><text x="560" y="290" class="km" text-anchor="middle">EACH VENUE GETS</text><text x="560" y="322" class="hl" text-anchor="middle">Its own site</text><text x="560" y="350" class="m" text-anchor="middle">venue.housevideo.app</text><line x1="452" y1="374" x2="668" y2="374" class="rule"/><circle cx="470" cy="399" r="3.5" class="dot"/><text x="484" y="404" class="p">House reference</text><circle cx="470" cy="427" r="3.5" class="dot"/><text x="484" y="432" class="p">Operator workflows</text><circle cx="470" cy="455" r="3.5" class="dot"/><text x="484" y="460" class="p">Preshow walk</text><circle cx="470" cy="483" r="3.5" class="dot"/><text x="484" y="488" class="p">Equipment references</text><text x="560" y="532" class="ms" text-anchor="middle">one address for the crew</text><path class="wire" d="M320 97.0 C372 97.0 368 250 420 250"/><circle cx="320" cy="97.0" r="4" class="dot"/><circle cx="420" cy="250" r="4" class="dot"/><path class="wire" d="M320 231.0 C372 231.0 368 330 420 330"/><circle cx="320" cy="231.0" r="4" class="dot"/><circle cx="420" cy="330" r="4" class="dot"/><path class="wire" d="M320 365.0 C372 365.0 368 410 420 410"/><circle cx="320" cy="365.0" r="4" class="dot"/><circle cx="420" cy="410" r="4" class="dot"/><path class="wire" d="M320 499.0 C372 499.0 368 490 420 490"/><circle cx="320" cy="499.0" r="4" class="dot"/><circle cx="420" cy="490" r="4" class="dot"/><text x="800" y="18" class="k">EVERY VENUE, ITS OWN HOME</text><rect x="800" y="36" width="319" height="162" rx="14" class="bx"/><rect x="822" y="56" width="58" height="22" rx="11" class="pill"/><text x="851" y="71" class="pillt" text-anchor="middle">LIVE</text><text x="822" y="112" class="h">Freedom Mortgage</text><text x="822" y="138" class="h">Pavilion</text><text x="822" y="172" class="m">housevideo.app/fmp/</text><rect x="800.75" y="215.75" width="317.5" height="160.5" rx="14" class="bxd"/><text x="822" y="251" class="k">NEXT IN LINE</text><text x="822" y="291" class="h">Your venue</text><text x="822" y="319" class="p">Your room, on its own subdomain.</text><text x="822" y="351" class="m">yourvenue.housevideo.app</text><rect x="800.75" y="394.75" width="317.5" height="160.5" rx="14" class="bxf"/><text x="822" y="430" class="km">AND THE NEXT</text><text x="822" y="470" class="h">Every venue after</text><text x="822" y="498" class="p">Same parts, shaped to</text><text x="822" y="518" class="p">that room.</text><path class="wire" d="M700 300 C752 300 748 117.0 800 117.0"/><circle cx="700" cy="300" r="4" class="dot"/><circle cx="800" cy="117.0" r="4" class="dot"/><path class="wire" d="M700 390 C752 390 748 296.0 800 296.0"/><circle cx="700" cy="390" r="4" class="dot"/><circle cx="800" cy="296.0" r="4" class="dot"/><path class="wire" d="M700 480 C752 480 748 475.0 800 475.0"/><circle cx="700" cy="480" r="4" class="dot"/><circle cx="800" cy="475.0" r="4" class="dot"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" class="hvd-root tall" viewBox="0 0 360 1178" role="img" aria-labelledby="hvd-tall-t"><title id="hvd-tall-t">One home per venue: the same four parts, house reference, operator workflows, preshow walk and equipment references, build one site for each venue on its own housevideo.app address. Freedom Mortgage Pavilion is live; your venue is next in line.</title><text x="0" y="18" class="k">THE SAME PARTS</text><rect x="1" y="34" width="358" height="78" rx="12" class="bx"/><text x="18" y="62" class="k">01 · KNOW THE HOUSE</text><text x="18" y="92" class="h">House reference</text><rect x="1" y="122" width="358" height="78" rx="12" class="bx"/><text x="18" y="150" class="k">02 · RUN THE SHOW</text><text x="18" y="180" class="h">Operator workflows</text><rect x="1" y="210" width="358" height="78" rx="12" class="bx"/><text x="18" y="238" class="k">03 · WALK BEFORE DOORS</text><text x="18" y="268" class="h">Preshow walk</text><rect x="1" y="298" width="358" height="78" rx="12" class="bx"/><text x="18" y="326" class="k">04 · KNOW THE GEAR</text><text x="18" y="356" class="h">Equipment references</text><path class="wire" d="M180 394 V424"/><circle cx="180" cy="394" r="4" class="dot"/><circle cx="180" cy="424" r="4" class="dot"/><text x="180" y="452" class="k" text-anchor="middle">ONE HOME PER VENUE</text><path class="house" d="M180 466 L330 566 V796 H30 V566 Z"/><g transform="translate(152 536) scale(0.875)"><rect width="64" height="64" rx="14" class="mk"/><path class="mkp" d="M32 12.5 52 29.5V51.5H12V29.5Z"/><path class="mk" d="M27 33.2v13.6L38.8 40Z"/></g><text x="180" y="626" class="km" text-anchor="middle">EACH VENUE GETS</text><text x="180" y="658" class="hl" text-anchor="middle">Its own site</text><text x="180" y="686" class="m" text-anchor="middle">venue.housevideo.app</text><line x1="62" y1="710" x2="298" y2="710" class="rule"/><text x="180" y="742" class="p" text-anchor="middle">All four parts, one address</text><text x="180" y="766" class="ms" text-anchor="middle">for the whole crew</text><path class="wire" d="M180 808 V842"/><circle cx="180" cy="808" r="4" class="dot"/><circle cx="180" cy="842" r="4" class="dot"/><text x="0" y="864" class="k">EVERY VENUE, ITS OWN HOME</text><rect x="1" y="880" width="358" height="104" rx="12" class="bx"/><rect x="18" y="896" width="54" height="20" rx="10" class="pill"/><text x="45" y="910" class="pillt" text-anchor="middle">LIVE</text><text x="18" y="946" class="h">Freedom Mortgage Pavilion</text><text x="18" y="970" class="m">housevideo.app/fmp/</text><rect x="1.75" y="994.75" width="356.5" height="88.5" rx="12" class="bxd"/><text x="18" y="1022" class="k">NEXT IN LINE</text><text x="18" y="1052" class="h">Your venue</text><text x="18" y="1074" class="m">yourvenue.housevideo.app</text><rect x="1.75" y="1094.75" width="356.5" height="80.5" rx="12" class="bxf"/><text x="18" y="1124" class="h">Every venue after</text><text x="18" y="1152" class="p">Same parts, shaped to that room.</text></svg>
+      <figcaption id="diagram-cap"><span>The same four parts build one site per venue, each on its own address.</span><a href="/housevideo-home/house-video-system-diagram.png">Full-size diagram (PNG)</a></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -160,6 +193,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <p class="intro">Each venue lives on its own subdomain.</p>
     <div class="grid">
       <article class="card venue">
+        <figure class="venue-photo"><img src="/housevideo-home/fmp-venue-card.jpg" width="1200" height="630" alt="Freedom Mortgage Pavilion: digital menu displays on the exterior concession wall, from a preshow walk on September 5, 2026" loading="lazy"></figure>
         <span class="tag">VENUE · LIVE</span>
         <h3>Freedom Mortgage Pavilion</h3>
         <p>Camera workflows by position, 3D gear models, the house board and a camera simulator.</p>

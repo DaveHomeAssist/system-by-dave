@@ -30,7 +30,7 @@ import { FIELD_KIT_PAGE, stagedFieldKitPage } from './field_kit_launch.mjs';
 
 // AV by Dave's own privacy policy source (docs/ is never published on systembydave.com).
 const AVBYDAVE_PRIVACY_SOURCE = 'docs/avbydave/privacy-policy.src';
-import { stampFavicons } from './favicon_links.mjs';
+import { FAVICON_FILES, stampFavicons } from './favicon_links.mjs';
 import { applyManagedSiteMirrors } from './managed_site_mirrors.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -904,6 +904,14 @@ function stageSite(site, closed, policy, options) {
   writeFile(dir, 'CNAME', `${site.domain}\n`);
   writeFile(dir, '.nojekyll', '');
   stampFavicons(dir);
+  // A site may serve its own tab and home-screen icons in place of the shared root
+  // artwork (housevideo.app since 2026-12-28). Each entry maps a shared icon name to
+  // the repository file published under that name at the site root.
+  for (const [name, source] of Object.entries(site.icons || {})) {
+    if (!FAVICON_FILES.includes(name)) throw new Error(`${site.id} icons names ${name}, which is not one of ${FAVICON_FILES.join(', ')}.`);
+    if (!fs.existsSync(abs(source))) throw new Error(`${site.id} icon source ${source} does not exist.`);
+    fs.copyFileSync(abs(source), path.join(dir, name));
+  }
   const hashes = {};
   const listing = [];
   const walk = (base, prefix) => {

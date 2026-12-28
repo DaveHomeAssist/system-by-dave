@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Fails when a public HTML page is missing the shared favicon links, or when
 // the root icon files are absent or favicon.svg no longer matches the pinned
-// artwork (formerly av-home/favicon.svg, which moved with avbydave.com).
+// artwork. Since 2026-12-28 that is the System by Dave "SD" mark; the AV by Dave
+// artwork it replaced moved with avbydave.com. housevideo.app carries its own
+// icons ("icons" in scripts/domain-sites.json).
 import { createRequire } from 'node:module';
 const legacyRedirectPages = createRequire(import.meta.url)('./domain_sites_lib.js').legacyRedirectPages;
 import fs from 'node:fs';
@@ -22,7 +24,7 @@ const failures = [];
 const fail = (message) => failures.push(message);
 
 import crypto from 'node:crypto';
-const FAVICON_SVG_SHA256 = 'deb23813972ebe44f4b886fa842c74836dcd8bed7c49c3585288164b0fd4378c';
+const FAVICON_SVG_SHA256 = 'fc2d1dea47b8010df24634783d5e073c31b6fbc9325d693ca3813c8f1911dfce';
 for (const name of FAVICON_FILES) {
   const file = path.join(ROOT, name);
   if (!fs.existsSync(file) || fs.statSync(file).size < 32) fail(`missing root icon ${name}`);
