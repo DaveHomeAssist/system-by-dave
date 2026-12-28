@@ -327,14 +327,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
   - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
   - `notes:` 2026-12-26. Verified 062 on both sites, including the interactive countdown and all story hashes. [PR 751](https://github.com/DaveHomeAssist/system-by-dave/pull/751) merged as `76579293f6376873c2e2d8857b4ef32ffc0c496d`.
 
-- [ ] **Q-022** (P2) Publish the December 25 Field Note on the mirror
-  - `status:` `claimed`
+- [x] **Q-022** (P2) Publish the December 25 Field Note on the mirror
+  - `status:` `dropped`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2026-12-25T08:03:52-05:00`
-  - `lease_until:` `2026-12-25T10:03:52-05:00`
+  - `lease_until:` `none`
   - `branch_or_pr:` `verify/avbd-field-note-062`
   - `done_when:` Match the release manifest, current reader and linked card to the AV blog.
-  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact.
+  - `notes:` Daily release for December 25, 2026. Keep earlier releases intact. Dropped 2026-12-28: the December 26 release ([PR 751](https://github.com/DaveHomeAssist/system-by-dave/pull/751)) used this branch for Field Note 062 and kept December 25 as a gap on purpose. The claim expired December 25.
 
 ## Unresolved (not queued)
 
