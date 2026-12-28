@@ -5,7 +5,7 @@
   "sites": [
     {
       "id": "housevideo",
-      "name": "FMP Video Operations",
+      "name": "House Video",
       "domain": "housevideo.app",
       "repository": "DaveHomeAssist/housevideo",
       "deployKeySecret": "HOUSEVIDEO_DEPLOY_KEY",
@@ -13,8 +13,9 @@
         "camera-sim"
       ],
       "cutover": true,
-      "home": "/fmp/",
+      "home": "/",
       "pages": [
+        "housevideo-home/",
         "fmp/",
         "fmp-index/",
         "switcher/",
@@ -55,7 +56,8 @@
         "indexedDB": [
           "fmpPhotosV1"
         ]
-      }
+      },
+      "landingPage": "housevideo-home/index.html"
     },
     {
       "id": "housevideo-walk",

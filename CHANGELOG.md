@@ -1,5 +1,9 @@
 # Changelog
 
+## December 28, 2026. House Video front door on housevideo.app
+
+housevideo.app/ now shows the House Video front door instead of forwarding to /fmp/. FMP Video Operations, its reference pages and the camera simulator stay on housevideo.app at their current paths, so FMP sign-in is unchanged; the move to fmp.housevideo.app waits for the FMP auth check. The front door points FMP users to /fmp/ and the preshow walk to walk.housevideo.app, and its contact is avbydave@gmail.com.
+
 ## December 28, 2026. Field Note 064
 
 Who outlined LIVE? Compare the same airshow frame under two alpha interpretations and check a drawn outline before sending the file back to graphics.
