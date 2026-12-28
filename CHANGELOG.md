@@ -1,5 +1,9 @@
 # Changelog
 
+## December 28, 2026. Cross-Pollinate save recovery
+
+The garden now recovers pending letters and wildcard moves when tabs close offline. A stale tab checks for newer progress before editing a saved puzzle.
+
 ## December 28, 2026. Cross-Pollinate on short phones
 
 Short phone screens show the garden, the clue and the keys together with larger clue numbers. Home, Tools, help and the theme button are in the Clues view there.

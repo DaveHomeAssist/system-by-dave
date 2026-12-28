@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8Kg0JibiTpfb4TtLWc/XId87ESOhEjYSQXvFOwTxEzo='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PBsBi5FPrsO6FzdOM2+XfgIJ6td0I/ZjzCEbJvzkVuw='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -2528,11 +2528,111 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const saved = readGardenSave(old, read(`cross-pollinate:v1:${day}:new-grid`));
     return Boolean(saved && saved.ink.filter(Boolean).length > old.slots[old.seed].cells.length);
   }
-  function restore() {
-    return readGardenSave(puzzle, read(saveKey())) ?? newGarden(puzzle);
+  var loadedSave = null;
+  function refreshSave(target) {
+    const raw = readProgress();
+    if (raw === loadedSave) return true;
+    const latest = readGardenSave(puzzle, raw);
+    if (!latest) {
+      status("The saved garden changed. Reopen the puzzle before editing.");
+      return false;
+    }
+    const current = currentSeed();
+    const canUseSeed = target === void 0 && current && latest.seeds.some((seed) => seed.id === current.id && seed.cell === current.cell && activeSeed(puzzle, latest, seed));
+    const safe = canUseSeed || target !== void 0 && latest.ink[target] === garden.ink[target] && !locked(puzzle, latest, target) && !latest.solved.includes(slot.id);
+    garden = latest;
+    loadedSave = raw;
+    lastAction = Date.now();
+    if (!canUseSeed) selectedSeed = "";
+    update();
+    if (!safe) status("Progress updated from another tab. Check the garden before editing.");
+    return safe;
   }
-  function save() {
-    store(saveKey(), JSON.stringify(garden));
+  function restore() {
+    loadedSave = readProgress();
+    return readGardenSave(puzzle, loadedSave) ?? newGarden(puzzle);
+  }
+  function pendingMoves(key) {
+    try {
+      return Object.keys(localStorage).filter((k) => k.startsWith(key + ":move:")).sort();
+    } catch {
+      return [];
+    }
+  }
+  function folded(key, board, moves) {
+    let raw = read(key);
+    for (const id of moves) {
+      const data = read(id);
+      if (!data) continue;
+      try {
+        const { before, after, cell, seedId, direction } = JSON.parse(data);
+        const next = readGardenSave(board, after);
+        if (!next) continue;
+        if (raw === before) {
+          raw = after;
+          continue;
+        }
+        const saved = readGardenSave(board, raw);
+        const old = before === null ? newGarden(board) : readGardenSave(board, before);
+        if (!saved || !old) continue;
+        if (seedId) {
+          const seed = saved.seeds.find((item) => item.id === seedId);
+          const original = old.seeds.find((item) => item.id === seedId);
+          if (!seed || !original || seed.cell !== original.cell || !activeSeed(board, old, original) || !activeSeed(board, saved, seed)) continue;
+          if (direction) {
+            const destination = slideDestination(board, saved, seed, direction);
+            if (destination === null || next.seeds.find((item) => item.id === seedId)?.cell !== destination) continue;
+            seed.cell = destination;
+          } else if (!plantSeed(board, saved, seed)) continue;
+        } else {
+          if (cell === void 0 || !Number.isInteger(cell) || cell < 0 || cell >= saved.ink.length || board.soil[cell] || saved.ink[cell] !== old.ink[cell] || locked(board, saved, cell)) continue;
+          saved.ink[cell] = next.ink[cell];
+          collectBlooms(board, saved);
+        }
+        saved.ms = Math.max(saved.ms ?? 0, next.ms ?? 0);
+        raw = JSON.stringify(saved);
+      } catch {
+        continue;
+      }
+    }
+    return raw;
+  }
+  function compact(key, board) {
+    void navigator.locks.request(key, () => {
+      const moves = pendingMoves(key);
+      const raw = folded(key, board, moves);
+      if (!moves.length || !raw) return;
+      localStorage.setItem(key, raw);
+      for (const id of moves) localStorage.removeItem(id);
+    }).catch(() => {
+    });
+  }
+  function readProgress() {
+    const key = saveKey();
+    if (week || !navigator.locks) return read(key);
+    const moves = pendingMoves(key);
+    if (!moves.length) return read(key);
+    compact(key, puzzle);
+    return folded(key, puzzle, moves);
+  }
+  var sequence = 0;
+  function save(cell, seedId, direction) {
+    const key = saveKey();
+    const after = JSON.stringify(garden);
+    if (!week && navigator.locks) {
+      try {
+        const tail = pendingMoves(key).at(-1);
+        sequence = Math.max(sequence, Number(tail?.split(":").at(-2)) || 0) + 1;
+        const id = key + ":move:" + String(sequence).padStart(12, "0") + ":" + crypto.randomUUID();
+        localStorage.setItem(id, JSON.stringify({ before: loadedSave, after, cell, seedId, direction }));
+        loadedSave = after;
+        compact(key, puzzle);
+        return;
+      } catch {
+      }
+    }
+    loadedSave = after;
+    store(key, after);
   }
   function countTime() {
     const now2 = Date.now();
@@ -2570,18 +2670,23 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     for (const [key, report] of Object.entries(pending())) {
       if (sending.has(key) || !/^cross-pollinate:v1:\d{4}-\d{2}-\d{2}(:new-grid|:open-grid|:challenge-2)?$/.test(key)) continue;
       sending.add(key);
-      postTime(token, report).then((accepted) => {
-        if (!accepted || read(playerKey) !== token) return;
-        const saved = read(key);
-        if (saved) {
-          const state = JSON.parse(saved);
-          state.sent = true;
-          store(key, JSON.stringify(state));
-        }
-        if (key === saveKey()) garden.sent = true;
-        const remaining = pending();
-        delete remaining[key];
-        store(pendingKey, JSON.stringify(remaining));
+      postTime(token, report).then(async (accepted) => {
+        if (!accepted) return;
+        const acknowledge = () => {
+          if (read(playerKey) !== token) return;
+          const saved = read(key);
+          if (saved) {
+            const state = JSON.parse(saved);
+            state.sent = true;
+            store(key, JSON.stringify(state));
+          }
+          if (key === saveKey()) garden.sent = true;
+          const remaining = pending();
+          delete remaining[key];
+          store(pendingKey, JSON.stringify(remaining));
+        };
+        if (navigator.locks) await navigator.locks.request(key, acknowledge);
+        else acknowledge();
       }).catch(() => {
       }).finally(() => sending.delete(key));
     }
@@ -2840,7 +2945,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const pos = slot.cells.indexOf(focus);
     const editable = slot.cells.filter((cell) => !locked(puzzle, garden, cell));
     const target = editable.includes(focus) ? focus : slot.cells.slice(pos + 1).find((cell) => editable.includes(cell) && !garden.ink[cell]) ?? editable.find((cell) => !garden.ink[cell]) ?? editable[0];
-    if (target === void 0) return;
+    if (target === void 0 || !refreshSave(target)) return;
     const oldSeeds = garden.seeds.filter((seed) => activeSeed(puzzle, garden, seed)).length;
     countTime();
     garden.ink[target] = letter;
@@ -2850,7 +2955,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const forward = slot.cells.slice(slot.cells.indexOf(target) + 1).find((cell) => !locked(puzzle, garden, cell) && !garden.ink[cell]);
     const remaining = slot.cells.find((cell) => !locked(puzzle, garden, cell) && !garden.ink[cell]);
     focus = forward ?? remaining ?? target;
-    save();
+    save(target);
     sendTime();
     update();
     tileNodes[focus]?.focus({ preventScroll: true });
@@ -2859,12 +2964,12 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const offset = slot.cells.indexOf(focus);
     const editable = (cell) => !locked(puzzle, garden, cell);
     const target = editable(focus) && garden.ink[focus] ? focus : slot.cells.slice(0, offset).reverse().find(editable);
-    if (target === void 0) return;
+    if (target === void 0 || !refreshSave(target)) return;
     countTime();
     garden.ink[target] = "";
     focus = target;
     status("");
-    save();
+    save(target);
     update();
     tileNodes[focus]?.focus({ preventScroll: true });
   }
@@ -2888,6 +2993,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     if (candidate) choose(candidate, candidate.cells.includes(focus) ? focus : void 0);
   }
   function throwSeed(direction) {
+    if (!refreshSave()) return;
     const seed = currentSeed();
     if (!seed) return;
     const destination = slideDestination(puzzle, garden, seed, direction);
@@ -2898,11 +3004,12 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     countTime();
     seed.cell = destination;
     status(`Seed slid to row ${Math.floor(destination / puzzle.size) + 1}, column ${destination % puzzle.size + 1}.`);
-    save();
+    save(void 0, seed.id, direction);
     update();
     tiles.querySelector(`[data-seed="${seed.id}"]`)?.focus({ preventScroll: true });
   }
   function useSeed() {
+    if (!refreshSave()) return;
     const seed = currentSeed();
     if (!seed) return;
     countTime();
@@ -2911,7 +3018,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       status("There are no unrevealed letters within reach.");
       return;
     }
-    save();
+    save(void 0, seed.id);
     sendTime();
     choose(hint.target, hint.cell, true);
     if (garden.solved.length === puzzle.slots.length) status(wonMessage());
