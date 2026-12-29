@@ -1,5 +1,7 @@
 # Launch analytics events
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/launch/analytics.md).
+
 > The frame-sync demo is now `demos/frame-sync.html` (PR #360), whose optional
 > Umami events are configured in `demos/config.js` and documented in
 > `demos/README.md`. The `js/sbd-events.js` dispatcher below now serves only the

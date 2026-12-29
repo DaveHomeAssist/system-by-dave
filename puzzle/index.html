@@ -372,8 +372,9 @@ dialog::backdrop{background:#111a13a0}
  #current-clue{font-size:16px;line-height:1.08}
 }
 @media (max-width:350px) and (max-height:590px) and (orientation:portrait){
- .shell .sidebar:not(.show-clues) .current{min-height:71px}
- .shell .sidebar .keyboard{min-height:109px;gap:2px}
+ /* Three 36px key rows and their two gaps. The clue box takes what is left, so it gives way when large text grows the garden footer. */
+ .shell .sidebar:not(.show-clues) .current{min-height:56px;padding-block:0}
+ .shell .sidebar .keyboard{min-height:112px;gap:2px}
 }
 @media (min-width:351px) and (max-width:720px) and (orientation:portrait) and (max-height:700px){
  #current-clue{font-size:17px}

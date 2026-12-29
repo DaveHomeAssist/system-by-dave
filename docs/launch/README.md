@@ -1,5 +1,7 @@
 # AV by Dave launch: frame-sync demo
 
+> The Field Kit and its config moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15 and are maintained [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/launch/README.md). The demo, email and Reel parts still apply here.
+
 The reversible, on-site parts of the frame-sync Reel launch (launch brief §2–§6).
 Analytics and the email form stay off. Field Kit checkout is open; the switch
 is `fieldKit.checkoutOpen` in `js/sbd-launch-config.js` (`checkout.md`).

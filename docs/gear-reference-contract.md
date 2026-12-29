@@ -1,5 +1,7 @@
 # Gear Reference contract
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/gear-reference-contract.md).
+
 The Gear Reference publishes equipment sheets from `data/gear/`. This file
 documents the vocabulary and structure those sheets use, and the invariants
 `scripts/verify_gear_reference.js` enforces on every release.

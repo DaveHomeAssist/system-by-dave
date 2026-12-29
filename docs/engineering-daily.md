@@ -44,6 +44,8 @@ In 063, a locked camera at 60 fps shows a tennis ball beside a sharp court line 
 
 In 064, check the white LIVE lettering over a blue sky. The file is premultiplied against black. Read it as Straight to see the dark rim. Read it as Black matte to clear the rim while the opaque center stays white. The model composites normalized channels and clips to white. At half opacity the incorrect import contributes 25% white instead of 50%. Hard edges and a solid black line are controls. Verify all 36 file, interpretation, artwork and background combinations, reset, route restoration and print.
 
+In 065, compare two identical copies of one vocal at the same level and timing. With B reversed, both inputs peak at −18 dBFS while the mono sum cancels. Switch B to Normal. The summed peak is now −12 dBFS rounded. The simulation uses a pulse sampled at 48 kHz and adds the channels without attenuation. Changing B leaves the A only output unchanged. Verify all 54 combinations of polarity, routing, trim and delay, plus reset, link restoration and print.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.

@@ -1,5 +1,7 @@
 # AV console workspace
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/av-console.md).
+
 ## Suite definition of done
 
 **Revised 2026-10-13:** the [AV Suite shell brief](av-suite-shell.md) replaces the paragraph below. One `/av/` console hosts every application as a panel pack; `/av-video/` is no longer the host and the embedded full-application panels are removed.

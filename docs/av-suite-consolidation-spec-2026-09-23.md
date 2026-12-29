@@ -1,5 +1,7 @@
 # Revised AV Suite: consolidation specification
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The current sources are the [console contract](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/av-suite-shell.md) and the [governing roadmap](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/roadmap.md). Do not work from this document.
+
 > Historical snapshot, superseded by the [maintained consolidation plan](av-suite-consolidation-spec.md) on 2026-10-01. Its Workbook host, seven-workspace and equipment-pilot statements are not current product or deployment authority. Retained for provenance; do not execute from this copy.
 
 **Status:** Proposed product and migration specification, 2026-09-23. This document describes the target experience and delivery gates; it does not claim that the remaining workspaces are implemented. The equipment-model pilot described below is already live.

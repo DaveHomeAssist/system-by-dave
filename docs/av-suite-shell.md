@@ -1,5 +1,7 @@
 # AV Suite shell: one console
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/av-suite-shell.md).
+
 **Date:** October 13, 2026
 **Status:** Slice A delivered (direction, hold). Slice B delivered in source on 2026-10-13: the shell at `/av/`, eight panel packs, specialist embed mode, Document panels, shell probe; publication and live acceptance follow its pull request. Slice C delivered in source on 2026-10-13: the console is the avbydave.com home and opens on an empty Workspace view; `av-suite.html`, both landing pages, the historical tool index and the 34 sheet pages are redirect stubs; the Toolbox code, Toolbox families and their probes are removed. The eight original family routes now redirect to `/av/?app=<pack>`; retained builds stay in ignored `apps/<family>/dist/` for source regression tests. On 2026-10-15 Dave confirmed the specialist panels stay (see the October 15 ruling below). Supersedes the
 [console snapshot Rail](av-suite-console-snapshot-rail.md) as the definition of
