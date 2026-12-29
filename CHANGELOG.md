@@ -1,5 +1,9 @@
 # Changelog
 
+## December 29, 2026. Cross-Pollinate's missed Monday
+
+If you were served Monday's garden on Sunday evening, Monday now opens a puzzle you have not seen, and your Sunday board stays in the date picker. A game left open loads the new day when you come back to it.
+
 ## December 28, 2026. House Video front door on housevideo.app
 
 housevideo.app/ now shows the House Video front door instead of forwarding to /fmp/. FMP Video Operations, its reference pages and the camera simulator stay on housevideo.app at their current paths, so FMP sign-in is unchanged; the move to fmp.housevideo.app waits for the FMP auth check. The front door points FMP users to /fmp/ and the preshow walk to walk.housevideo.app, and its contact is avbydave@gmail.com.
