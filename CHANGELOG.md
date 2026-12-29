@@ -1,5 +1,9 @@
 # Changelog
 
+## December 29, 2026. Cross-Pollinate board shapes
+
+December 27 has a new open garden, and the boards with four offset arms are no longer offered, including the November 28 challenge and Sunday night's board. Saved letters stay on the device.
+
 ## December 29, 2026. Cross-Pollinate's missed Monday
 
 If you were served Monday's garden on Sunday evening, Monday now opens a puzzle you have not seen, and your Sunday board stays in the date picker. A game left open loads the new day when you come back to it.

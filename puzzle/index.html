@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ztSVx6CFpwYduAGwPN93C6OCWkapgnwgxNoVN7uJlLY='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SaTsDFKdyE9wU3FFG4bOkBISlP+GdBljP4SR9xYF1TM='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cross-pollinate-times.systembydave.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Solve the daily garden crossword, grow plants and use wildcard seeds for a nearby clue.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://systembydave.com/puzzle/">
@@ -476,7 +476,6 @@ dialog::backdrop{background:#111a13a0}
     <div class="date-actions">
       <button class="primary" id="open-puzzle">Open puzzle</button>
       <button class="quiet" type="button" id="open-first-grid" hidden>Open first grid</button>
-      <button class="quiet" type="button" id="open-early-board" hidden>Open Sunday night’s board</button>
       <button class="quiet" type="button" id="open-challenge-grid" hidden>Open challenge grid</button>
     </div>
     <details id="backup-panel">
@@ -1817,6 +1816,66 @@ YES|RSVP that reserves a seat|speech
     }
   ];
 
+  // src/construction/dec27-open.json
+  var dec27_open_default = {
+    day: "Sunday",
+    rows: [
+      "####AMBROSE",
+      "####PARADOX",
+      "####TREMOLO",
+      "######APRON",
+      "####CATS###",
+      "####UGH####",
+      "###BRAE####",
+      "OPERA######",
+      "RELATES####",
+      "BELIEVE####",
+      "SLENDER####"
+    ],
+    links: [
+      "TREMOLO:SOLO:music",
+      "OPERA:BRAIN:composition",
+      "APRON:RAMPS:access",
+      "CATS:CURATED:exhibit",
+      "RELATES:ELLE:stories"
+    ],
+    easy: [
+      "APRON",
+      "ELLE",
+      "BRAIN",
+      "CATS",
+      "CURATED"
+    ],
+    clues: {
+      AMBROSE: "Bierce who put a devil on the reference shelf",
+      PARADOX: "Statement that seems to defeat itself, as in \u201Cless is more\u201D",
+      TREMOLO: "Rapid repetition of a note that gives it a shiver",
+      APRON: "Part of a stage that projects beyond the curtain",
+      CATS: "They may have nine lives or a long run in the West End",
+      UGH: "Review that comes from the gut",
+      BRAE: "Hill slope in a Scottish song",
+      OPERA: "Where a dying declaration can take several minutes to deliver",
+      RELATES: "Tells a story, or sees a connection",
+      BELIEVE: "Buy what someone is selling, figuratively",
+      SLENDER: "Like a lead of one vote or a chance in a hundred",
+      ORBS: "Globes that may be topped by crosses in coronation portraits",
+      PEEL: "Banana covering that sounds like a burst of bells",
+      ELLE: "She in a French fashion magazine\u2019s title",
+      BRAIN: "Organ with two hemispheres and no equator",
+      APT: "Well chosen, or likely",
+      CURATED: "Selected and arranged with a particular audience in mind",
+      MAR: "Spoil the surface of",
+      AGA: "Title of an Ottoman officer, or a cast iron cooker",
+      EVE: "Last stretch before a holiday, perhaps",
+      BREATHE: "What a runner and a decanted red both need to do",
+      SER: "To be, in Spanish, when stating one\u2019s identity",
+      RAMPS: "Inclines that can take a driver up or down",
+      ODOR: "Evidence of a leak that needs no light to detect",
+      SOLO: "Passage for a single featured player",
+      EXON: "Segment retained in mature RNA after splicing"
+    }
+  };
+
   // src/construction/compiled.ts
   function compile({ day: day2, rows, links, clues, easy }) {
     const book = new Map(Object.entries(clues).map(([answer, clue]) => [answer, { answer, clue: String(clue), tags: [] }]));
@@ -1836,6 +1895,7 @@ YES|RSVP that reserves a seat|speech
   var compiled = seven_default.map(compile);
   var gardens = compiled.map((item) => item.puzzle);
   var openGardens = open_week_default.map((issue) => compile(issue).puzzle);
+  var openSunday = compile(dec27_open_default).puzzle;
 
   // src/construction/dec27.json
   var dec27_default = {
@@ -1924,7 +1984,10 @@ YES|RSVP that reserves a seat|speech
     ["2027-01-03", 6]
   ]);
   var weekIndex = (day2) => release.get(day2);
-  var revisedWeekday = (day2) => (release.get(day2) ?? 7) < 5;
+  var revisedDay = (day2) => {
+    const index = release.get(day2);
+    return index !== void 0 && (index < 5 || index === 7);
+  };
   var hasSecondGrid = (day2) => day2 === "2026-11-27" || release.has(day2);
 
   // src/garden.ts
@@ -2271,7 +2334,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   }
   var challengeEntries = readClues(challengeClues);
   var hasChallengeGrid = (day2) => day2 === challengeGridDate;
-  var latestChallengeDate = (today2) => challengeGridDate <= today2 ? challengeGridDate : void 0;
+  var offersChallenge = () => false;
   function challengeForDay(day2) {
     if (!hasChallengeGrid(day2)) throw new Error(`No challenge grid for ${day2}`);
     const puzzle2 = authoredPuzzle(challengeEdition, false, day2, challengeEntries);
@@ -2304,10 +2367,11 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       ASSURE: "Give one\u2019s word to"
     }
   };
-  function puzzleForDay(day2, firstGrid2 = false, retired2 = false) {
+  function puzzleForDay(day2, firstGrid2 = false, retired = false) {
     const index = weekIndex(day2);
     if (!firstGrid2 && index !== void 0) {
-      return { ...(revisedWeekday(day2) && !retired2 ? openGardens : gardens2)[index], day: day2 };
+      const open = index === 7 ? openSunday : openGardens[index];
+      return { ...revisedDay(day2) && !retired ? open : gardens2[index], day: day2 };
     }
     return rotationForDay(day2, firstGrid2);
   }
@@ -2335,7 +2399,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const [, day2, variant] = match;
     if (new Date(day2).toISOString().slice(0, 10) !== day2) return invalid();
     if (variant === ":challenge-2" && hasChallengeGrid(day2)) return challengeForDay(day2);
-    if (variant === ":open-grid" && revisedWeekday(day2)) return puzzleForDay(day2);
+    if (variant === ":open-grid" && revisedDay(day2)) return puzzleForDay(day2);
     if (variant === ":new-grid" && hasSecondGrid(day2)) return puzzleForDay(day2, false, true);
     if (!variant) return puzzleForDay(day2, true);
     return invalid();
@@ -2595,7 +2659,6 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var day = week?.[0].day ?? today;
   var firstGrid = false;
   var challenge = false;
-  var retired = false;
   var attempt = "original";
   var puzzle;
   var garden;
@@ -2631,13 +2694,13 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     const dateKey = `cross-pollinate:v1:${day}`;
     if (challenge) return `${dateKey}:challenge-2`;
     if (!hasSecondGrid(day) || firstGrid) return dateKey;
-    return revisedWeekday(day) && !retired ? `${dateKey}:open-grid` : `${dateKey}:new-grid`;
+    return revisedDay(day) ? `${dateKey}:open-grid` : `${dateKey}:new-grid`;
   };
   var viewKey = () => `${originalKey()}:view`;
   var replayKey = () => `${originalKey()}:replay`;
   var saveKey = () => attempt === "replay" ? replayKey() : originalKey();
-  function startedRetired(date = day) {
-    if (!revisedWeekday(date)) return false;
+  function startedRetired(date) {
+    if (!revisedDay(date)) return false;
     const old = puzzleForDay(date, false, true);
     const saved = readGardenSave(old, read(`cross-pollinate:v1:${date}:new-grid`));
     return Boolean(saved && saved.ink.filter(Boolean).length > old.slots[old.seed].cells.length);
@@ -2840,14 +2903,13 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   var formatSize = (size) => `${size}\xD7${size}`;
   function previewDate() {
     const valid = dateInput.validity.valid;
-    const extra = valid && hasChallengeGrid(dateInput.value);
+    const extra = valid && offersChallenge(dateInput.value);
     const twoGrids = valid && hasSecondGrid(dateInput.value);
     text("date-preview", twoGrids ? "Open the new garden or resume the first grid with its own saves." : valid ? `${formatSize(gridSizeForDay(dateInput.value))} crossword${extra ? ", plus a harder challenge grid" : ""}` : "Choose today or an earlier date.");
     byId("open-puzzle").disabled = !valid;
     text("open-puzzle", twoGrids ? "Open new grid" : "Open puzzle");
     byId("open-first-grid").hidden = !twoGrids;
     byId("open-challenge-grid").hidden = !extra;
-    byId("open-early-board").hidden = !(dateInput.value === earlyDay && startedRetired(earlyDay));
   }
   function updateDateArrows() {
     for (const [id, offset, label] of [["prev", -1, "Previous garden"], ["next", 1, "Next garden"]]) {
@@ -2859,16 +2921,14 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       button.setAttribute("aria-label", button.disabled ? label : `${label}, ${size} by ${size}`);
     }
   }
-  function openDay(value, useFirstGrid = false, useChallenge = false, useEarlyBoard = false) {
+  function openDay(value, useFirstGrid = false, useChallenge = false) {
     const candidate = week?.find((item) => item.day === value);
     if (week && !candidate) return;
     day = value;
     firstGrid = useFirstGrid && hasSecondGrid(day);
-    challenge = useChallenge && hasChallengeGrid(day);
-    const started = !week && !challenge && !firstGrid && startedRetired();
-    retired = started && (day !== earlyDay || useEarlyBoard);
+    challenge = useChallenge && offersChallenge(day);
     attempt = read(viewKey()) === "replay" ? "replay" : "original";
-    puzzle = candidate ?? (challenge ? challengeForDay(day) : puzzleForDay(day, firstGrid, retired));
+    puzzle = candidate ?? (challenge ? challengeForDay(day) : puzzleForDay(day, firstGrid));
     tiles.style.setProperty("--grid-size", String(puzzle.size));
     document.querySelector("main").dataset.gridSize = String(puzzle.size);
     garden = restore();
@@ -2886,7 +2946,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     text("day-label", week ? day : dateFormat.format(/* @__PURE__ */ new Date(`${day}T12:00:00Z`)));
     updateDateArrows();
     const missedMonday = !week && value === today && value === "2026-12-29" && startedRetired(earlyDay);
-    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : missedMonday ? "Monday has a new puzzle: tap \u2039." : started && !retired && day === earlyDay ? "Sunday\u2019s board is saved under the date." : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasSecondGrid(day) && !firstGrid ? "Tap the date for the first grid." : hasChallengeGrid(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
+    status(attempt === "replay" && garden.solved.length === 1 ? "Your original solve is saved. This is a separate replay." : garden.solved.length > 1 ? "" : missedMonday ? "Monday has a new puzzle: tap \u2039." : challenge ? "Challenge grid: watch for double meanings and use crossings. The center word is planted." : hasSecondGrid(day) && !firstGrid ? "Tap the date for the first grid." : offersChallenge(day) ? "The center word is planted. Want it harder? Tap the date for the challenge grid." : "The center word is planted for you.");
     buildTiles();
     fillClues();
     update();
@@ -3046,7 +3106,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
     draw();
   }
-  var wonMessage = () => `Garden complete${garden.ms ? ` in ${solveClock()}` : ""}! ` + (hasChallengeGrid(day) && !challenge ? "Ready for more? Tap the date for the challenge grid." : "Every clue is in bloom.");
+  var wonMessage = () => `Garden complete${garden.ms ? ` in ${solveClock()}` : ""}! ` + (offersChallenge(day) && !challenge ? "Ready for more? Tap the date for the challenge grid." : "Every clue is in bloom.");
   function reportGrowth(count, oldSeeds) {
     const newSeeds = garden.seeds.filter((seed) => activeSeed(puzzle, garden, seed)).length - oldSeeds;
     if (garden.solved.length === puzzle.slots.length) status(wonMessage());
@@ -3197,7 +3257,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
   });
   byId("replay").addEventListener("click", () => {
     store(viewKey(), attempt === "original" ? "replay" : "original");
-    openDay(day, firstGrid, challenge, retired);
+    openDay(day, firstGrid, challenge);
   });
   dateInput.max = today;
   byId("choose-date").addEventListener("click", () => {
@@ -3236,12 +3296,8 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     picker.close();
     openDay(dateInput.value, true);
   });
-  byId("open-early-board").addEventListener("click", () => {
-    picker.close();
-    openDay(earlyDay, false, false, true);
-  });
   byId("open-challenge-grid").addEventListener("click", () => {
-    if (!hasChallengeGrid(dateInput.value)) return;
+    if (!offersChallenge(dateInput.value)) return;
     const date = dateInput.value;
     picker.close();
     openDay(date, false, true);
@@ -3290,8 +3346,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
     }
     text("sharing-message", "Could not verify the link. Check your connection and open the private link again.");
   }
-  var linkedChallenge = linkParts.includes("challenge") ? latestChallengeDate(today) : void 0;
-  openDay(linkedChallenge ?? day, false, Boolean(linkedChallenge));
+  openDay(day);
   if (!week) {
     void connectPlayer();
     flushTimes();
@@ -3448,7 +3503,7 @@ WRY|Like a remark delivered with an arched eyebrow|speech emotion
       } finally {
         download.disabled = browse.disabled = false;
         if (added.has(saveKey()) || !firstGrid && !challenge && added.has(`cross-pollinate:v1:${day}:new-grid`)) {
-          openDay(day, firstGrid, challenge, retired);
+          openDay(day, firstGrid, challenge);
         }
       }
     };
