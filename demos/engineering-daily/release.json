@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "a522f5c4fa23d91d13efd7679cc40cf8b204077b6736d345cd92c13d38933f6a",
-  "publicSha256": "e0bfb512f8617f5c90733ff52f3e98d86eb562c08e0d487a4e838022c3a54cf4",
-  "editions": 11,
+  "sourceSha256": "e7a32eeee9b32fb3e683e63b776f08e167a9b1a91b92a577f203457db955a9d8",
+  "publicSha256": "c99fb6ce1dcd5acdbfe303058706a3b67b0fd26991ab253d10d192c974103133",
+  "editions": 12,
   "files": [
+    {
+      "name": "Edition 065.svg",
+      "id": 65,
+      "date": "2026-12-29",
+      "title": "Two feeds. Dead mono.",
+      "sha256": "0ad2edb926133c3b1a41d0f0e9fa02bef2ec02eea9dbe264f76ff7920f01281b"
+    },
+    {
+      "name": "Edition 065.png",
+      "id": 65,
+      "date": "2026-12-29",
+      "title": "Two feeds. Dead mono.",
+      "sha256": "123b3fa86facd0a83e481eff8a46acd56d0dffdc1e47c3ad0704062c8f780827"
+    },
     {
       "name": "Edition 064.svg",
       "id": 64,
