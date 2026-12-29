@@ -1,5 +1,9 @@
 # Changelog
 
+## December 29, 2026. Field Note 065
+
+Two feeds. Dead mono. Trace a missing vocal on the mono bus using two active input meters, polarity, trim and delay.
+
 ## December 29, 2026. The Philly prototype, old cover removed
 
 The prototype at `/thephilly/` no longer names or shows the first special edition. Its cover slot shows The Philly logo, as thephilly.com does.
