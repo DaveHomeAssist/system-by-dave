@@ -101,7 +101,7 @@ canvas,.tiles{position:absolute;inset:0;width:100%;height:100%}
 @media(max-height:500px){#clue-reader{padding:6px;max-height:96dvh}#clue-reader .help-content{padding:4px;max-height:calc(96dvh - 16px)}}
 #clue-reader h2{font:700 1rem var(--sans);color:var(--green);margin:0}
 #reader-clue{font:700 max(24px,1.5rem)/1.3 var(--serif);margin:14px 0 22px;overflow-wrap:anywhere}
-#clue-reader button{min-height:44px;width:100%;white-space:normal}
+#clue-reader button{flex-shrink:0;min-height:44px;width:100%;white-space:normal}
 #current-label::after{content:' ↗';font-weight:700}
 #current-clue{display:block;width:100%;text-align:left;background:transparent;border:0;padding:0;font:700 clamp(16px,2vw,23px)/1.15 var(--serif);margin:2px 0 5px;overflow-wrap:anywhere}
 #current-answer{color:var(--muted);font-size:11px}
