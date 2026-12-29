@@ -1,5 +1,7 @@
 # AV bounded workspace foundation
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/av-workspace.md).
+
 The first consumers are [Throwline Stage 3D](../ProjectorThrow/Stage3D.html) and the [LED Wall Calculator](../led-wall-calculator.html). Their existing calculation models, scene intents, storage keys and canonical result nodes remain authoritative. This release does not migrate the rest of the suite.
 
 [Workspace tokens](../design/av-workspace.tokens.json) define minimum touch size, input text size, spacing, safe insets and minimum pane width. [Shared styles](../css/av-workspace.css) and the [view controller](../js/av-workspace.js) use those tokens. Specialist palette and typography remain owned by each existing product. The pane threshold is derived from two minimum panes, rather than a separate collection of mobile breakpoints.

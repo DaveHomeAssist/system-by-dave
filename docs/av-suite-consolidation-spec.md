@@ -1,5 +1,7 @@
 # AV Suite consolidation: Toolbox and focused applications
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The current sources are the [console contract](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/av-suite-shell.md) and the [governing roadmap](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/roadmap.md). Do not work from this document.
+
 **Implementation update 2026-10-05:** [AV Video](../av-video/) combines Signal Flow and Video Patch as one standalone application launched from Toolbox, with optional modules and its own versioned document. See [the implemented workflow](av-video.md). Cross-application document linking remains deferred; it is not a prerequisite for this independently saved route-and-patch slice. The October 3 Displays & Projection slice adds destination records, explicit route links and lossless imports from Display Plan and Projection Plan. The October 5 Cameras/Playback slice adds ordered records, operator status actions, route links and two lossless imports. Stream Plan and Record Log remain planned; release proof is tracked in the existing next-steps records. Full capability and operator acceptance, and legacy entry retirement, remain open.
 
 **Shell decision 2026-10-13:** one `/av/` console replaces Toolbox and the per-application consoles; the 34 legacy sheet pages are retired. See the [AV Suite shell brief](av-suite-shell.md).

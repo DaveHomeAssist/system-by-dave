@@ -1,5 +1,7 @@
 # Learn contract
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/kb-contract.md).
+
 Learn is the AV by Dave article library at `avbydave.com/learn/`. It is free,
 venue-neutral and sourced. The console's Learn group opens it first, and every
 article is a console search result.

@@ -1,5 +1,7 @@
 # AV Suite consolidation: Stage 0 inventory and migration safety
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/av-suite-consolidation-stage0.md).
+
 **State:** In progress, 2026-09-23. The release sequence and acceptance criteria remain in the [consolidation specification](av-suite-consolidation-spec.md). No legacy route or saved record has been retired.
 
 ## Product direction, clarified October 2

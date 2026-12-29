@@ -1,5 +1,7 @@
 # Teleprompter phone remote
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/teleprompter-remote.md).
+
 The Teleprompter (`teleprompter.html`, published at avbydave.com/teleprompter.html)
 can be driven by a remote. The remote is the same page opened with `?remote=1`.
 It can run in another window of the same browser (always available) or on a

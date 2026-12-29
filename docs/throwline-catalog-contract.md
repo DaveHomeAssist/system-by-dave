@@ -1,5 +1,7 @@
 # Throwline pilot catalog contract
 
+> **Superseded.** AV by Dave moved to [`DaveHomeAssist/avbydave`](https://github.com/DaveHomeAssist/avbydave) on 2026-12-15. The maintained copy of this document is [there](https://github.com/DaveHomeAssist/avbydave/blob/main/docs/throwline-catalog-contract.md).
+
 `ProjectorThrow/data/throwline-pilot-catalog.v1.json` holds the projector and
 lens data Throwline plans from. This file documents the vocabularies that data
 uses and the invariants `scripts/verify_throwline_release.js` enforces.
