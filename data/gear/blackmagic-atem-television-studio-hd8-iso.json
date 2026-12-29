@@ -46,9 +46,9 @@
     },
     {
       "id": "bmd-manual",
-      "label": "Manufacturer · ATEM Television Studio Switchers Installation and Operation Manual, June 2026 — https://documents.blackmagicdesign.com/UserManuals/ATEM_Television_Studio_HD_Manual.pdf (English pp. 3-193; accessed 2026-09-22)",
+      "label": "Manufacturer · ATEM Television Studio Switchers Installation and Operation Manual, June 2026, https://documents.blackmagicdesign.com/UserManuals/ATEM_Television_Studio_HD_Manual.pdf (English pp. 3-193; accessed 2026-09-22)",
       "kind": "manufacturer",
-      "reference": "ATEM Television Studio Switchers Installation and Operation Manual, June 2026 — https://documents.blackmagicdesign.com/UserManuals/ATEM_Television_Studio_HD_Manual.pdf (English pp. 3-193; accessed 2026-09-22)",
+      "reference": "ATEM Television Studio Switchers Installation and Operation Manual, June 2026, https://documents.blackmagicdesign.com/UserManuals/ATEM_Television_Studio_HD_Manual.pdf (English pp. 3-193; accessed 2026-09-22)",
       "scope": "Panel behaviour, lamp states, LCD menu navigation, transitions, keyers, talkback and the Fairlight audio mixer. Covers HD8, HD8 ISO and 4K8; 4K8-only controls are excluded here."
     }
   ],

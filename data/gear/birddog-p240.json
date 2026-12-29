@@ -129,7 +129,7 @@
                 "id": "p240.pan-axis",
                 "label": "Pan axis",
                 "kind": "axis",
-                "description": "Rotates the upper assembly horizontally, ±350 degrees of continuous travel at up to 150 degrees per second. Never turn the head by hand while the camera is powered — the guide warns this can damage the drive.",
+                "description": "Rotates the upper assembly horizontally, ±350 degrees of continuous travel at up to 150 degrees per second. Never turn the head by hand while the camera is powered. The guide warns this can damage the drive.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "birddog-techspec"
@@ -181,7 +181,7 @@
                 "id": "p240.camera-id",
                 "label": "Rear illuminated camera ID",
                 "kind": "display",
-                "description": "Illuminated rear number built from the supplied 0-9 silicone plugs. It is changed by hand, which means it can disagree with the input the camera is patched to — worth checking whenever cameras are re-patched.",
+                "description": "Illuminated rear number built from the supplied 0-9 silicone plugs. It is changed by hand, which means it can disagree with the input the camera is patched to, so it is worth checking whenever cameras are re-patched.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "birddog-overview",

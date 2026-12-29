@@ -208,7 +208,7 @@
       "label": "CH1 · Scene 1",
       "category": "CCU strip 1",
       "kind": "button",
-      "purpose": "Recalls scene file 1 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 1 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -225,7 +225,7 @@
       "label": "CH1 · Scene 2",
       "category": "CCU strip 1",
       "kind": "button",
-      "purpose": "Recalls scene file 2 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 2 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -242,7 +242,7 @@
       "label": "CH1 · Scene 3",
       "category": "CCU strip 1",
       "kind": "button",
-      "purpose": "Recalls scene file 3 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 3 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -259,7 +259,7 @@
       "label": "CH1 · Scene 4",
       "category": "CCU strip 1",
       "kind": "button",
-      "purpose": "Recalls scene file 4 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 4 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -276,7 +276,7 @@
       "label": "CH1 · Scene 5",
       "category": "CCU strip 1",
       "kind": "button",
-      "purpose": "Recalls scene file 5 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 5 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -446,7 +446,7 @@
       "label": "CH1 · White R",
       "category": "CCU strip 1",
       "kind": "knob",
-      "purpose": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance — it trims the red channel at the bright end of the picture.",
+      "purpose": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance. It trims the red channel at the bright end of the picture.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -548,7 +548,7 @@
       "label": "CH1 · Black / flare",
       "category": "CCU strip 1",
       "kind": "knob",
-      "purpose": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows — so the same three knobs cover two tonal regions depending on whether this button is held.",
+      "purpose": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows, so the same three knobs cover two tonal regions depending on whether this button is held.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -653,7 +653,7 @@
       "label": "CH1 · Coarse",
       "category": "CCU strip 1",
       "kind": "knob",
-      "purpose": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right — from then on the joystick cannot go past that ceiling.",
+      "purpose": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right. From then on the joystick cannot go past that ceiling.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -687,7 +687,7 @@
       "label": "CH1 · Auto iris",
       "category": "CCU strip 1",
       "kind": "button",
-      "purpose": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget — it responds to whatever is in frame at the moment you press it.",
+      "purpose": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget. It responds to whatever is in frame at the moment you press it.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -772,7 +772,7 @@
       "label": "CH2 · Scene 1",
       "category": "CCU strip 2",
       "kind": "button",
-      "purpose": "Recalls scene file 1 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 1 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -789,7 +789,7 @@
       "label": "CH2 · Scene 2",
       "category": "CCU strip 2",
       "kind": "button",
-      "purpose": "Recalls scene file 2 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 2 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -806,7 +806,7 @@
       "label": "CH2 · Scene 3",
       "category": "CCU strip 2",
       "kind": "button",
-      "purpose": "Recalls scene file 3 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 3 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -823,7 +823,7 @@
       "label": "CH2 · Scene 4",
       "category": "CCU strip 2",
       "kind": "button",
-      "purpose": "Recalls scene file 4 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 4 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -840,7 +840,7 @@
       "label": "CH2 · Scene 5",
       "category": "CCU strip 2",
       "kind": "button",
-      "purpose": "Recalls scene file 5 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 5 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1010,7 +1010,7 @@
       "label": "CH2 · White R",
       "category": "CCU strip 2",
       "kind": "knob",
-      "purpose": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance — it trims the red channel at the bright end of the picture.",
+      "purpose": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance. It trims the red channel at the bright end of the picture.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1112,7 +1112,7 @@
       "label": "CH2 · Black / flare",
       "category": "CCU strip 2",
       "kind": "knob",
-      "purpose": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows — so the same three knobs cover two tonal regions depending on whether this button is held.",
+      "purpose": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows, so the same three knobs cover two tonal regions depending on whether this button is held.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1217,7 +1217,7 @@
       "label": "CH2 · Coarse",
       "category": "CCU strip 2",
       "kind": "knob",
-      "purpose": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right — from then on the joystick cannot go past that ceiling.",
+      "purpose": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right. From then on the joystick cannot go past that ceiling.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1251,7 +1251,7 @@
       "label": "CH2 · Auto iris",
       "category": "CCU strip 2",
       "kind": "button",
-      "purpose": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget — it responds to whatever is in frame at the moment you press it.",
+      "purpose": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget. It responds to whatever is in frame at the moment you press it.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1336,7 +1336,7 @@
       "label": "CH3 · Scene 1",
       "category": "CCU strip 3",
       "kind": "button",
-      "purpose": "Recalls scene file 1 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 1 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1353,7 +1353,7 @@
       "label": "CH3 · Scene 2",
       "category": "CCU strip 3",
       "kind": "button",
-      "purpose": "Recalls scene file 2 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 2 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1370,7 +1370,7 @@
       "label": "CH3 · Scene 3",
       "category": "CCU strip 3",
       "kind": "button",
-      "purpose": "Recalls scene file 3 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 3 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1387,7 +1387,7 @@
       "label": "CH3 · Scene 4",
       "category": "CCU strip 3",
       "kind": "button",
-      "purpose": "Recalls scene file 4 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 4 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1404,7 +1404,7 @@
       "label": "CH3 · Scene 5",
       "category": "CCU strip 3",
       "kind": "button",
-      "purpose": "Recalls scene file 5 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 5 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1574,7 +1574,7 @@
       "label": "CH3 · White R",
       "category": "CCU strip 3",
       "kind": "knob",
-      "purpose": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance — it trims the red channel at the bright end of the picture.",
+      "purpose": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance. It trims the red channel at the bright end of the picture.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1676,7 +1676,7 @@
       "label": "CH3 · Black / flare",
       "category": "CCU strip 3",
       "kind": "knob",
-      "purpose": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows — so the same three knobs cover two tonal regions depending on whether this button is held.",
+      "purpose": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows, so the same three knobs cover two tonal regions depending on whether this button is held.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1781,7 +1781,7 @@
       "label": "CH3 · Coarse",
       "category": "CCU strip 3",
       "kind": "knob",
-      "purpose": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right — from then on the joystick cannot go past that ceiling.",
+      "purpose": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right. From then on the joystick cannot go past that ceiling.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1815,7 +1815,7 @@
       "label": "CH3 · Auto iris",
       "category": "CCU strip 3",
       "kind": "button",
-      "purpose": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget — it responds to whatever is in frame at the moment you press it.",
+      "purpose": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget. It responds to whatever is in frame at the moment you press it.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1900,7 +1900,7 @@
       "label": "CH4 · Scene 1",
       "category": "CCU strip 4",
       "kind": "button",
-      "purpose": "Recalls scene file 1 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 1 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1917,7 +1917,7 @@
       "label": "CH4 · Scene 2",
       "category": "CCU strip 4",
       "kind": "button",
-      "purpose": "Recalls scene file 2 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 2 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1934,7 +1934,7 @@
       "label": "CH4 · Scene 3",
       "category": "CCU strip 4",
       "kind": "button",
-      "purpose": "Recalls scene file 3 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 3 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1951,7 +1951,7 @@
       "label": "CH4 · Scene 4",
       "category": "CCU strip 4",
       "kind": "button",
-      "purpose": "Recalls scene file 4 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 4 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -1968,7 +1968,7 @@
       "label": "CH4 · Scene 5",
       "category": "CCU strip 4",
       "kind": "button",
-      "purpose": "Recalls scene file 5 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+      "purpose": "Recalls scene file 5 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -2138,7 +2138,7 @@
       "label": "CH4 · White R",
       "category": "CCU strip 4",
       "kind": "knob",
-      "purpose": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance — it trims the red channel at the bright end of the picture.",
+      "purpose": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance. It trims the red channel at the bright end of the picture.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -2240,7 +2240,7 @@
       "label": "CH4 · Black / flare",
       "category": "CCU strip 4",
       "kind": "knob",
-      "purpose": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows — so the same three knobs cover two tonal regions depending on whether this button is held.",
+      "purpose": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows, so the same three knobs cover two tonal regions depending on whether this button is held.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -2345,7 +2345,7 @@
       "label": "CH4 · Coarse",
       "category": "CCU strip 4",
       "kind": "knob",
-      "purpose": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right — from then on the joystick cannot go past that ceiling.",
+      "purpose": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right. From then on the joystick cannot go past that ceiling.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [
@@ -2379,7 +2379,7 @@
       "label": "CH4 · Auto iris",
       "category": "CCU strip 4",
       "kind": "button",
-      "purpose": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget — it responds to whatever is in frame at the moment you press it.",
+      "purpose": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget. It responds to whatever is in frame at the moment you press it.",
       "confidence": "Documented",
       "geometry_status": "photo_approximation",
       "source_ids": [

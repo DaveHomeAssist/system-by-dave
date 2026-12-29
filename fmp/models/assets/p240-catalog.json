@@ -78,7 +78,7 @@
       "label": "Pan axis",
       "category": "Motion",
       "kind": "axis",
-      "purpose": "Rotates the upper assembly horizontally, ±350 degrees of continuous travel at up to 150 degrees per second. Never turn the head by hand while the camera is powered — the guide warns this can damage the drive.",
+      "purpose": "Rotates the upper assembly horizontally, ±350 degrees of continuous travel at up to 150 degrees per second. Never turn the head by hand while the camera is powered. The guide warns this can damage the drive.",
       "confidence": "Documented",
       "geometry_status": "documented_motion",
       "source_ids": [
@@ -147,7 +147,7 @@
       "label": "Rear illuminated camera ID",
       "category": "Tally",
       "kind": "display",
-      "purpose": "Illuminated rear number built from the supplied 0-9 silicone plugs. It is changed by hand, which means it can disagree with the input the camera is patched to — worth checking whenever cameras are re-patched.",
+      "purpose": "Illuminated rear number built from the supplied 0-9 silicone plugs. It is changed by hand, which means it can disagree with the input the camera is patched to, so it is worth checking whenever cameras are re-patched.",
       "confidence": "Documented",
       "geometry_status": "photo_grounded",
       "source_ids": [

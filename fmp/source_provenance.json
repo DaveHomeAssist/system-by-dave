@@ -29,7 +29,7 @@
     "index.html": "815dc44ad1734dab185ea5cff6b59f469bc19e9803a33e49807159646b0737bd",
     "mail.js": "fe07a45a7b6d11537a05f44f5349b4b1e4407f4891fb3a8037377a5ccba0022a",
     "models/assets/atem-hd8-iso-0.js": "a7b138d09313c7b7ae5d846ec9dd63bbcbf12d624b46ef5124797dd04c569a15",
-    "models/assets/atem-hd8-iso-1.js": "c8e396eb457048488a10e71169fe4b9ebdcbda72e48007a52438285d46fe836d",
+    "models/assets/atem-hd8-iso-1.js": "ef9326bce7d5446d5431e3ebe2ca67085afc3e5bf9b2c048aeb4fd180c2a2b40",
     "models/assets/atem-hd8-iso-2.js": "9522a9a48a91bd93509c000b64d31f3203da0bc9a189190a16476f68ccfb6054",
     "models/assets/atem-hd8-iso-3.js": "69cdd89f9d3a294cdec5a05ef3f508a225c814ea158e626380a775f1e2711c40",
     "models/assets/atem-hd8-iso.css": "4b0b5e3a59684bf01cb4d65f814825b7aec43ba2e3125b173d832c17e7c85743",
@@ -40,16 +40,16 @@
     "models/assets/bench-core.js": "6e245bffe2c2c9e3b63ecb6a4d5bc5bc44a016ddcb4bb3404908129a564e0cbf",
     "models/assets/bench.css": "65a67e8b7fe645e32cb87fd601e0bc3fafc63a5f97198a3a64673cb02f64372b",
     "models/assets/ccu4-0.js": "7005192118347731f670b3e860e9ce5ab74e32e724ffa9c5c715c8266123121b",
-    "models/assets/ccu4-catalog.json": "473ae898a06575db8d57c0dedb57e60a6fc4810dad63a3a6efb6d6a3e4bde851",
+    "models/assets/ccu4-catalog.json": "71fda0202d09246557be5dd8a6b5c113951f19cef910977fb4bdc556da6054b1",
     "models/assets/equipment-switcher.css": "fac7db76fe814c660b6f1f08c813239875bab87377b15246cd0a56eecfadb5ce",
     "models/assets/equipment-switcher.js": "157aa8172a7ddc76d90d82386999d646eeb2f74b8b2131df814475e2f084627e",
     "models/assets/model-shell.css": "3e74e5c1b2d575db2f7a48b5fe7c1f477723f3cb6d2a406804f3daa8a44bc839",
     "models/assets/model-shell.js": "74b43475c2654acbe70dfd9c386ae3dc627df32c73aa4259d100f5079cf1a15f",
     "models/assets/p240-0.js": "4e07d4b2e0877535129aa6a604a44f17a4083330b62dbc53bbbff033e69bc742",
-    "models/assets/p240-catalog.json": "ac9b1dde8a9f9f548daf58d69e39bb0df4a0aabcdc55b396001d4c293466497e",
-    "models/atem-hd8-iso.html": "b6fcd21954371338c3881241ebb06a9014a36e17778575e3ea5c682a95adfd5b",
-    "models/ccu4.html": "e35f1d381d29027cc38e99a2258832ce96fb4bc175e8395c844d7abe4bb232f3",
-    "models/p240.html": "2363eeeae957995cc19d1ee6ee2747464a6932b80112f265261f373efcb65a16",
+    "models/assets/p240-catalog.json": "32b7f2fc128772665402043f82ac8185a8913f87482203520efb1157279b9017",
+    "models/atem-hd8-iso.html": "b5e0b37bde130d0b304b867924cfb8de75c5af895bcdfbec47653f388e1a5f2e",
+    "models/ccu4.html": "e00d0d5b2a14975b03f090ae9eedde008bac8b5010dcf1f88e341de59d7226eb",
+    "models/p240.html": "4d5d6ba1682d9a5e5c7d8bdb6501e20b5dacd25f9a0fdb8965dc57a5b0241a99",
     "models/previews/atem.png": "358d668b8a93c27631a5aa13a4cedd87ee53f10bae5680e10561f3c0fb00885f",
     "models/previews/ccu4.png": "848a3b49440d427a0b1b4ac470c05b647e44d59cf9b9433a7244b0184bb12ed4",
     "models/previews/p240.png": "324c6df8c143a71bd21563898adad7f8bb0f1a131b90d487d78b2f206e78057d",
@@ -92,5 +92,5 @@
     "theme.js": "34276e275d44d4380407b996455291bfcca9cc4a9a4ef81b632534b00fc1747a",
     "walk/index.html": "156b0f0945696e9b7e63e266caca959c4f68d363454f2d663d52e6ec2db4a925"
   },
-  "artifactSha256": "cac4cf6a15f29d771e0aa0fadd3b49d6ac472f293ce89fe16a9badfe27d4fe07"
+  "artifactSha256": "bf98fe8414a68e3fba50f2f69f441086ece80bd2b1ea0572bba9f31edf3c5735"
 }

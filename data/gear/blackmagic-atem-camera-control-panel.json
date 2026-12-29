@@ -205,7 +205,7 @@
                 "id": "ccu4.ch1.scene1",
                 "label": "CH1 · Scene 1",
                 "kind": "button",
-                "description": "Recalls scene file 1 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 1 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -216,7 +216,7 @@
                 "id": "ccu4.ch1.scene2",
                 "label": "CH1 · Scene 2",
                 "kind": "button",
-                "description": "Recalls scene file 2 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 2 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -227,7 +227,7 @@
                 "id": "ccu4.ch1.scene3",
                 "label": "CH1 · Scene 3",
                 "kind": "button",
-                "description": "Recalls scene file 3 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 3 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -238,7 +238,7 @@
                 "id": "ccu4.ch1.scene4",
                 "label": "CH1 · Scene 4",
                 "kind": "button",
-                "description": "Recalls scene file 4 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 4 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -249,7 +249,7 @@
                 "id": "ccu4.ch1.scene5",
                 "label": "CH1 · Scene 5",
                 "kind": "button",
-                "description": "Recalls scene file 5 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 5 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -359,7 +359,7 @@
                 "id": "ccu4.ch1.white-r",
                 "label": "CH1 · White R",
                 "kind": "knob",
-                "description": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance — it trims the red channel at the bright end of the picture.",
+                "description": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance. It trims the red channel at the bright end of the picture.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -425,7 +425,7 @@
                 "id": "ccu4.ch1.flare",
                 "label": "CH1 · Black / flare",
                 "kind": "knob",
-                "description": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows — so the same three knobs cover two tonal regions depending on whether this button is held.",
+                "description": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows, so the same three knobs cover two tonal regions depending on whether this button is held.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -492,7 +492,7 @@
                 "id": "ccu4.ch1.coarse",
                 "label": "CH1 · Coarse",
                 "kind": "knob",
-                "description": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right — from then on the joystick cannot go past that ceiling.",
+                "description": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right. From then on the joystick cannot go past that ceiling.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -514,7 +514,7 @@
                 "id": "ccu4.ch1.auto-iris",
                 "label": "CH1 · Auto iris",
                 "kind": "button",
-                "description": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget — it responds to whatever is in frame at the moment you press it.",
+                "description": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget. It responds to whatever is in frame at the moment you press it.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -574,7 +574,7 @@
                 "id": "ccu4.ch2.scene1",
                 "label": "CH2 · Scene 1",
                 "kind": "button",
-                "description": "Recalls scene file 1 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 1 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -585,7 +585,7 @@
                 "id": "ccu4.ch2.scene2",
                 "label": "CH2 · Scene 2",
                 "kind": "button",
-                "description": "Recalls scene file 2 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 2 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -596,7 +596,7 @@
                 "id": "ccu4.ch2.scene3",
                 "label": "CH2 · Scene 3",
                 "kind": "button",
-                "description": "Recalls scene file 3 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 3 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -607,7 +607,7 @@
                 "id": "ccu4.ch2.scene4",
                 "label": "CH2 · Scene 4",
                 "kind": "button",
-                "description": "Recalls scene file 4 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 4 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -618,7 +618,7 @@
                 "id": "ccu4.ch2.scene5",
                 "label": "CH2 · Scene 5",
                 "kind": "button",
-                "description": "Recalls scene file 5 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 5 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -728,7 +728,7 @@
                 "id": "ccu4.ch2.white-r",
                 "label": "CH2 · White R",
                 "kind": "knob",
-                "description": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance — it trims the red channel at the bright end of the picture.",
+                "description": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance. It trims the red channel at the bright end of the picture.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -794,7 +794,7 @@
                 "id": "ccu4.ch2.flare",
                 "label": "CH2 · Black / flare",
                 "kind": "knob",
-                "description": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows — so the same three knobs cover two tonal regions depending on whether this button is held.",
+                "description": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows, so the same three knobs cover two tonal regions depending on whether this button is held.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -861,7 +861,7 @@
                 "id": "ccu4.ch2.coarse",
                 "label": "CH2 · Coarse",
                 "kind": "knob",
-                "description": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right — from then on the joystick cannot go past that ceiling.",
+                "description": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right. From then on the joystick cannot go past that ceiling.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -883,7 +883,7 @@
                 "id": "ccu4.ch2.auto-iris",
                 "label": "CH2 · Auto iris",
                 "kind": "button",
-                "description": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget — it responds to whatever is in frame at the moment you press it.",
+                "description": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget. It responds to whatever is in frame at the moment you press it.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -943,7 +943,7 @@
                 "id": "ccu4.ch3.scene1",
                 "label": "CH3 · Scene 1",
                 "kind": "button",
-                "description": "Recalls scene file 1 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 1 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -954,7 +954,7 @@
                 "id": "ccu4.ch3.scene2",
                 "label": "CH3 · Scene 2",
                 "kind": "button",
-                "description": "Recalls scene file 2 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 2 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -965,7 +965,7 @@
                 "id": "ccu4.ch3.scene3",
                 "label": "CH3 · Scene 3",
                 "kind": "button",
-                "description": "Recalls scene file 3 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 3 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -976,7 +976,7 @@
                 "id": "ccu4.ch3.scene4",
                 "label": "CH3 · Scene 4",
                 "kind": "button",
-                "description": "Recalls scene file 4 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 4 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -987,7 +987,7 @@
                 "id": "ccu4.ch3.scene5",
                 "label": "CH3 · Scene 5",
                 "kind": "button",
-                "description": "Recalls scene file 5 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 5 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1097,7 +1097,7 @@
                 "id": "ccu4.ch3.white-r",
                 "label": "CH3 · White R",
                 "kind": "knob",
-                "description": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance — it trims the red channel at the bright end of the picture.",
+                "description": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance. It trims the red channel at the bright end of the picture.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1163,7 +1163,7 @@
                 "id": "ccu4.ch3.flare",
                 "label": "CH3 · Black / flare",
                 "kind": "knob",
-                "description": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows — so the same three knobs cover two tonal regions depending on whether this button is held.",
+                "description": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows, so the same three knobs cover two tonal regions depending on whether this button is held.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1230,7 +1230,7 @@
                 "id": "ccu4.ch3.coarse",
                 "label": "CH3 · Coarse",
                 "kind": "knob",
-                "description": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right — from then on the joystick cannot go past that ceiling.",
+                "description": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right. From then on the joystick cannot go past that ceiling.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1252,7 +1252,7 @@
                 "id": "ccu4.ch3.auto-iris",
                 "label": "CH3 · Auto iris",
                 "kind": "button",
-                "description": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget — it responds to whatever is in frame at the moment you press it.",
+                "description": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget. It responds to whatever is in frame at the moment you press it.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1312,7 +1312,7 @@
                 "id": "ccu4.ch4.scene1",
                 "label": "CH4 · Scene 1",
                 "kind": "button",
-                "description": "Recalls scene file 1 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 1 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 1 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1323,7 +1323,7 @@
                 "id": "ccu4.ch4.scene2",
                 "label": "CH4 · Scene 2",
                 "kind": "button",
-                "description": "Recalls scene file 2 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 2 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 2 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1334,7 +1334,7 @@
                 "id": "ccu4.ch4.scene3",
                 "label": "CH4 · Scene 3",
                 "kind": "button",
-                "description": "Recalls scene file 3 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 3 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 3 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1345,7 +1345,7 @@
                 "id": "ccu4.ch4.scene4",
                 "label": "CH4 · Scene 4",
                 "kind": "button",
-                "description": "Recalls scene file 4 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 4 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 4 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1356,7 +1356,7 @@
                 "id": "ccu4.ch4.scene5",
                 "label": "CH4 · Scene 5",
                 "kind": "button",
-                "description": "Recalls scene file 5 for this camera — every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
+                "description": "Recalls scene file 5 for this camera, restoring every stored setting at once: shutter, master gain, white balance, colour balance and bars. To write the slot instead, press STORE first, then this button. If recall-all is enabled on the LCD home screen, pressing this recalls each CCU’s own scene 5 on every camera at once, including the camera currently on air, so the manual advises enabling recall-all only for a planned setup and turning it straight off again.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1466,7 +1466,7 @@
                 "id": "ccu4.ch4.white-r",
                 "label": "CH4 · White R",
                 "kind": "knob",
-                "description": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance — it trims the red channel at the bright end of the picture.",
+                "description": "Red content of the gain, meaning the highlights. Despite sitting near the white balance controls this is not white balance. It trims the red channel at the bright end of the picture.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1532,7 +1532,7 @@
                 "id": "ccu4.ch4.flare",
                 "label": "CH4 · Black / flare",
                 "kind": "knob",
-                "description": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows — so the same three knobs cover two tonal regions depending on whether this button is held.",
+                "description": "Reaches the gamma, meaning the mid tones. Hold this button down and turn the black RGB knobs, and they trim the mid tones instead of the shadows, so the same three knobs cover two tonal regions depending on whether this button is held.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1599,7 +1599,7 @@
                 "id": "ccu4.ch4.coarse",
                 "label": "CH4 · Coarse",
                 "kind": "knob",
-                "description": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right — from then on the joystick cannot go past that ceiling.",
+                "description": "Caps how far the iris can open, so an over-exposed picture cannot reach air. Set it by opening the iris fully, then bringing coarse down until exposure is right. From then on the joystick cannot go past that ceiling.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
@@ -1621,7 +1621,7 @@
                 "id": "ccu4.ch4.auto-iris",
                 "label": "CH4 · Auto iris",
                 "kind": "button",
-                "description": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget — it responds to whatever is in frame at the moment you press it.",
+                "description": "Runs an automatic exposure on a lens with electronic iris control. It is a starting point rather than a set-and-forget. It responds to whatever is in frame at the moment you press it.",
                 "evidence": "Documented",
                 "sourceRefs": [
                   "blackmagic-manual",
