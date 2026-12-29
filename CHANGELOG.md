@@ -1,5 +1,9 @@
 # Changelog
 
+## December 29, 2026. The Philly prototype, old cover removed
+
+The prototype at `/thephilly/` no longer names or shows the first special edition. Its cover slot shows The Philly logo, as thephilly.com does.
+
 ## December 29, 2026. Cross-Pollinate board shapes
 
 December 27 has a new open garden, and the boards with four offset arms are no longer offered, including the November 28 challenge and Sunday night's board. Saved letters stay on the device.
