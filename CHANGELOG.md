@@ -1,5 +1,9 @@
 # Changelog
 
+## December 29, 2026. The Philly prototype, old cover removed
+
+The prototype at `/thephilly/` no longer names or shows the first special edition. Its cover slot shows The Philly logo, as thephilly.com does.
+
 ## December 29, 2026. Cross-Pollinate's missed Monday
 
 If you were served Monday's garden on Sunday evening, Monday now opens a puzzle you have not seen, and your Sunday board stays in the date picker. A game left open loads the new day when you come back to it.
