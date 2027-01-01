@@ -46,6 +46,8 @@ In 064, check the white LIVE lettering over a blue sky. The file is premultiplie
 
 In 065, compare two identical copies of one vocal at the same level and timing. With B reversed, both inputs peak at −18 dBFS while the mono sum cancels. Switch B to Normal. The summed peak is now −12 dBFS rounded. The simulation uses a pulse sampled at 48 kHz and adds the channels without attenuation. Changing B leaves the A only output unchanged. Verify all 54 combinations of polarity, routing, trim and delay, plus reset, link restoration and print.
 
+In 066, the graphics app sends BGR bytes into an RGB input. Swap red and blue once to turn a blue strawberry red. The center patch stays green. A gray ramp conceals the error. Verify all 24 combinations of app order, input order, swap and test image. Check reset, saved links and the printed comparison.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.
