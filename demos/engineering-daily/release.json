@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "e7a32eeee9b32fb3e683e63b776f08e167a9b1a91b92a577f203457db955a9d8",
-  "publicSha256": "c99fb6ce1dcd5acdbfe303058706a3b67b0fd26991ab253d10d192c974103133",
-  "editions": 12,
+  "sourceSha256": "57093c153d7252e32927515d4e2bd56e138889988d8033a75ab457008db447b8",
+  "publicSha256": "e88130d7a3598583f53303561debab993e32897115b38a58f1d27e6d80a7c73d",
+  "editions": 13,
   "files": [
+    {
+      "name": "Edition 066.svg",
+      "id": 66,
+      "date": "2027-01-01",
+      "title": "Nice blueberry.",
+      "sha256": "2c51165f6563471cd4a1cd4d85db121e7b4eb9b9732d7c0eae01676599b9185d"
+    },
+    {
+      "name": "Edition 066.png",
+      "id": 66,
+      "date": "2027-01-01",
+      "title": "Nice blueberry.",
+      "sha256": "9564a6575f124ae93b65bcfd56f5323ac4dae4c0b60fdc304879751e77beb524"
+    },
     {
       "name": "Edition 065.svg",
       "id": 65,

@@ -1,5 +1,9 @@
 # Changelog
 
+## January 1, 2027. Field Note 066
+
+Nice blueberry. Test a red and blue channel swap with a strawberry, three color patches and a gray ramp.
+
 ## December 29, 2026. Field Note 065
 
 Two feeds. Dead mono. Trace a missing vocal on the mono bus using two active input meters, polarity, trim and delay.
