@@ -105,9 +105,10 @@ export function pjlinkDriver({ host, port = 4352, password = '', timeoutMs = 500
   // 'end' is delivered after the reply's 'data'. A zero timer lets the close be
   // seen first, so a one-reply projector is not written to again.
   const letCloseArrive = () => new Promise(resolve => setTimeout(resolve, 0));
-  async function runQuery(commands, { signal } = {}) {
+  // Replies go into `out` as they arrive, so a caller that passes its own map keeps those read
+  // before a failure.
+  async function runQuery(commands, { signal, out = new Map() } = {}) {
     throwIfAborted(signal);
-    const out = new Map();
     let pending = commands.slice(), retriedFresh = false;
     while (pending.length) {
       let session = live && !live.dead ? live : null;
@@ -174,7 +175,8 @@ export function pjlinkDriver({ host, port = 4352, password = '', timeoutMs = 500
   return {
     kind: 'pjlink',
     lensJog: { axes: [], speeds: [], mode: 'unsupported', stop: false, positionReadback: false },
-    getStatus({ signal } = {}) {
+    // `onDropout(error)` tells a caller with another link that the connection was lost after power was read.
+    getStatus({ signal, onDropout } = {}) {
       return inTurn(async () => {
         // Read power independently: standby projectors may stop answering the
         // other queries while still providing a valid power state.
@@ -185,15 +187,18 @@ export function pjlinkDriver({ host, port = 4352, password = '', timeoutMs = 500
           if (entry.error) throw entry.error;
           return entry.value;
         };
-        const optional = async (fn, fallback) => { try { return await fn(); } catch (error) { throwIfAborted(signal); if (transportFailure(error)) throw error; return fallback; } };
+        const optional = async (fn, fallback) => { try { return await fn(); } catch { throwIfAborted(signal); return fallback; } };
         const power = await read('POWR ?');
         if (!Object.hasOwn(powerMap, power)) throw new Error('Invalid PJLink power status');
         const s = { power: powerMap[power], online: true, errors: null, lightHours: null, name: null };
         if (power !== '1') {
           return { ...s, shutter: SHUTTER.UNKNOWN, input: null, pattern: null };
         }
-        const details = await runQuery(['AVMT ?', 'INPT ?', 'ERST ?', 'LAMP ?', 'NAME ?'], { signal });
-        for (const [command, result] of details) got.set(command, result);
+        // Power is already known here. If the connection drops now, keep it and every detail that
+        // did arrive; the rest stay unknown until the next poll. A cancelled poll, a wrong password
+        // or a malformed reply is not a dropout and still fails.
+        try { await runQuery(['AVMT ?', 'INPT ?', 'ERST ?', 'LAMP ?', 'NAME ?'], { signal, out: got }); }
+        catch (error) { throwIfAborted(signal); if (!transportFailure(error)) throw error; onDropout?.(error); }
         s.shutter = await optional(async () => { const value = await read('AVMT ?'); if (!['10', '11', '20', '21', '30', '31'].includes(value)) throw new Error('Invalid PJLink shutter status'); return value === '11' || value === '31' ? SHUTTER.CLOSED : SHUTTER.OPEN; }, SHUTTER.UNKNOWN);
         s.input = await optional(async () => { const value = await read('INPT ?'); if (!/^[1-6][1-9]$/.test(value)) throw new Error('Invalid PJLink input status'); return value; }, null);
         await optional(async () => { const value = await read('ERST ?'); if (!/^[012]{6}$/.test(value)) throw new Error('Invalid PJLink alarm status'); const [fan, lamp, temp, cover, filter, other] = [...value].map(Number); s.errors = { fan, lamp, temp, cover, filter, other }; });

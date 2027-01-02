@@ -14,7 +14,10 @@ Failure retries wait 5, then 10, then at most 15 seconds (using the configured
 poll interval if it is longer). A complete poll has a ten-second deadline;
 optional telemetry cannot keep a failed poll alive indefinitely. Successful
 feedback resets the retry delay. Unsupported optional properties remain
-unavailable rather than hiding an otherwise reachable projector.
+unavailable rather than hiding an otherwise reachable projector. If a PJLink
+connection drops after the power reply, the poll keeps that power value and any
+detail already received; the rest are unavailable until the next poll. Missing or
+invalid power, a cancelled poll and a changed target still fail.
 
 The UI keeps the last successful values visibly marked as last known and
 disables controls when device feedback is absent or stale. A new successful

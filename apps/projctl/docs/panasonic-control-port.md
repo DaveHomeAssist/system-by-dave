@@ -29,6 +29,9 @@ for a projector whose PJLink answers.
 - **PJLink first.** While PJLink answers, status and commands are exactly as before.
 - **Fallback.** When a PJLink status read fails and the control port answers, the driver reads power
   (`QPW`) and shutter (`QSH`) there, and marks the status `controlLink: "control-port"`.
+- **Lost part way.** If PJLink gives power and then drops, the control port is read the same way. If
+  the control port does not answer either, the power PJLink gave is kept and what it did not send is
+  unknown. A retry that drops part way does not return the link to PJLink.
 - **Commands follow the link.** While on the control port, power is `PON` / `POF` and shutter is
   `OSH:1` / `OSH:0`. A command is sent once, on one link, after the relay's usual write guard.
 - **Warming and cooling.** The lamp control status query (`Q$S`) separates warming and cooling from

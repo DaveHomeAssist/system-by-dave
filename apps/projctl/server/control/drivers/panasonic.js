@@ -147,8 +147,8 @@ export function panasonicDriver({ host, port = 1024, pjlinkPort = 4352, pjlinkRe
     throwIfAborted(signal);
     return status;
   }
-  async function pjlinkStatus(signal) {
-    const s = await pj.getStatus({ signal });
+  async function pjlinkStatus(signal, onDropout) {
+    const s = await pj.getStatus({ signal, onDropout });
     s.controlLink = 'pjlink';
     if (s.power !== 'on') return s;
     try { s.pattern = await native('QTS', { signal }); } catch { throwIfAborted(signal); s.pattern = null; }
@@ -168,18 +168,22 @@ export function panasonicDriver({ host, port = 1024, pjlinkPort = 4352, pjlinkRe
         // Read the control port first so feedback stays fresh, then see whether PJLink is back.
         const status = await controlPortStatus(signal);
         if (now() < pjlinkRetryAt) return status;
-        try { const full = await pjlinkStatus(signal); link = 'pjlink'; return full; }
+        try { const full = await pjlinkStatus(signal, error => { throw error; }); link = 'pjlink'; return full; }
         catch { if (!signal?.aborted) pjlinkRetryAt = now() + pjlinkRetryMs; return status; }
       }
-      try { return await pjlinkStatus(signal); }
-      catch (pjlinkError) {
-        throwIfAborted(signal);
-        // PJLink did not answer. If the control port does, the projector is reachable there.
-        let status;
-        try { status = await controlPortStatus(signal); } catch { throwIfAborted(signal); throw pjlinkError; }
-        link = 'control-port'; pjlinkRetryAt = now() + pjlinkRetryMs;
-        return status;
-      }
+      let partial = null, pjlinkError = null;
+      try {
+        const status = await pjlinkStatus(signal, error => { pjlinkError = error; });
+        if (!pjlinkError) return status;
+        partial = status;
+      } catch (error) { pjlinkError = error; }
+      throwIfAborted(signal);
+      // PJLink did not answer, or was lost after it gave power. If the control port answers, the
+      // projector is reachable there. If not, a power reading PJLink did give still stands.
+      let status;
+      try { status = await controlPortStatus(signal); } catch { throwIfAborted(signal); if (partial) return partial; throw pjlinkError; }
+      link = 'control-port'; pjlinkRetryAt = now() + pjlinkRetryMs;
+      return status;
     },
     // Power and shutter follow the link that is currently answering. A command is sent once, on one link.
     async power(on, options) {

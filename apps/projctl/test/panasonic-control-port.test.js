@@ -38,7 +38,7 @@ async function controlPort(t, initial = {}) {
 // once, as a projector does when another controller already has its one session; 'silent' never speaks.
 async function pjlinkPort(t, mode = 'answer') {
   const values = { POWR: '1', AVMT: '30', INPT: '31', ERST: '000000', LAMP: '10 1', NAME: 'fixture' };
-  const state = { mode, connections: 0, lines: [], values };
+  const state = { mode, connections: 0, lines: [], values, dropAt: null };
   const sockets = new Set();
   const server = net.createServer((socket) => {
     state.connections += 1;
@@ -54,6 +54,7 @@ async function pjlinkPort(t, mode = 'answer') {
         const line = text.slice(0, index); text = text.slice(index + 1);
         state.lines.push(line);
         const name = line.slice(2, 6);
+        if (name === state.dropAt) { socket.end(); return; } // lost part way through a poll
         if (!line.endsWith('?')) { if (name === 'POWR') values.POWR = line.slice(7); if (name === 'AVMT') values.AVMT = line.slice(7); }
         socket.write(line.endsWith('?') ? `%1${name}=${values[name]}\r` : `%1${name}=OK\r`);
       }
@@ -187,4 +188,28 @@ test('when neither link answers the poll fails, and nothing is reported', async 
   // It then dies mid-run: the poll fails rather than returning an old reading.
   native.down = true;
   await assert.rejects(driver.getStatus());
+});
+
+test('PJLink lost part way through a poll: the control port still supplies power and shutter', async (t) => {
+  const { driver, native, pj, clock } = await rig(t, { control: { shutter: '1' } });
+  pj.dropAt = 'AVMT';
+  const status = await driver.getStatus();
+  assert.deepEqual([status.power, status.shutter, status.controlLink], ['on', 'closed', 'control-port']);
+  assert.equal(driver.controlLink, 'control-port');
+  // A retry that only gets as far as power does not take PJLink back.
+  clock.at += PJLINK_RETRY_MS;
+  const retried = await driver.getStatus();
+  assert.deepEqual([retried.shutter, driver.controlLink], ['closed', 'control-port']);
+  pj.dropAt = null; clock.at += PJLINK_RETRY_MS;
+  const back = await driver.getStatus();
+  assert.deepEqual([back.shutter, back.input, driver.controlLink], ['open', '31', 'pjlink']);
+  assert.ok(native.lines.every((line) => line.startsWith('Q')) && pj.lines.every((line) => line.endsWith('?')), 'only queries were sent');
+});
+
+test('PJLink lost part way through a poll with no control port: the power it read is kept', async (t) => {
+  const { driver, pj } = await rig(t, { control: { down: true } });
+  pj.dropAt = 'INPT';
+  const status = await driver.getStatus();
+  assert.deepEqual([status.power, status.online, status.shutter, status.input, status.errors, status.controlLink], ['on', true, 'open', null, null, 'pjlink']);
+  assert.equal(driver.controlLink, 'pjlink', 'a control port that did not answer is not chosen');
 });
