@@ -267,11 +267,11 @@ Work in this repository that belongs to another lane, recorded here so agents do
   - `notes:` Done Dec 23, 2026: main fast-forwarded to f935e272, public contracts run 51469428041 passed (8 jobs), Pages deploy run 51470070377 succeeded and the live panel files match. Simulator only. No venue relay update and no command to a real projector.
 
 - [ ] **Q-021** — Projector Control: keep a valid PJLink power reading when a later detail query drops (Projectionist lane).
-  - `status:` `open`
-  - `claimed_by:` `none`
-  - `claimed_at:` `none`
-  - `lease_until:` `none`
-  - `branch_or_pr:` `none`
+  - `status:` `claimed`
+  - `claimed_by:` `claude:cloud`
+  - `claimed_at:` `2027-01-01T23:11:24-05:00`
+  - `lease_until:` `2027-01-02T01:11:24-05:00`
+  - `branch_or_pr:` `verify/pjlink-power-kept`
   - `done_when:` If the connection drops during the optional shutter, input, alarm, lamp or name queries, the status keeps the power value already read and marks the missing fields unavailable. Missing or invalid power, an abort and a target change still fail. Simulator tests cover each case, and the shared component and its copy in `apps/projctl/server/control/` agree.
   - `notes:` Added 2026-12-24 (claude:cloud) from [PR #508](https://github.com/DaveHomeAssist/system-by-dave/pull/508), closed unmerged because the drivers were rewritten on Dec 23; its branch `codex/projctl-power-freshness-ready` is kept. Read in the code on `main`, not reproduced: in `apps/shared/projector-control/src/drivers/pjlink.js` the `optional` helper rethrows on a transport failure. Redo it on the new engine. Simulator only: no venue relay update and no command to a real projector.
 
