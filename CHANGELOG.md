@@ -1,5 +1,9 @@
 # Changelog
 
+## January 2, 2027. Field Note 067
+
+Why does the 7 have teeth? Compare the same racing freeze with both fields visible and with one field retained. Change field order and motion to see which moment survives.
+
 ## January 1, 2027. PJLink keeps its power reading when a connection drops
 
 If a PJLink projector answers the power query and the connection then drops, Projector Control now keeps that power value and any detail already received, and marks the rest unavailable until the next poll. Before, the whole reading was thrown away and the projector showed as offline. Panasonic projectors still move to their control port when PJLink drops, as before. Tested on stand-in projectors only. The relay at the venue has not been updated.

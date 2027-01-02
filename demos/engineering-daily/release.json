@@ -1,10 +1,24 @@
 {
   "schema": 1,
   "collection": "field-notes",
-  "sourceSha256": "57093c153d7252e32927515d4e2bd56e138889988d8033a75ab457008db447b8",
-  "publicSha256": "e88130d7a3598583f53303561debab993e32897115b38a58f1d27e6d80a7c73d",
-  "editions": 13,
+  "sourceSha256": "f4151cbc382aecb2d5479c000a91554caa3d580d38c89093b40b59f4c340f938",
+  "publicSha256": "19180cfbb20ca8e4298271b98d26ffeb5758c2c4e6a1efa5d508db5cab5dbbdf",
+  "editions": 14,
   "files": [
+    {
+      "name": "Edition 067.svg",
+      "id": 67,
+      "date": "2027-01-02",
+      "title": "Why does the 7 have teeth?",
+      "sha256": "1e9e00e4d6f022daa391e6e0e74d0762e786a2be3bf86ba4e0cfbbada4e0bb38"
+    },
+    {
+      "name": "Edition 067.png",
+      "id": 67,
+      "date": "2027-01-02",
+      "title": "Why does the 7 have teeth?",
+      "sha256": "b6758a1938c18f01321d66a99724fad1c69b489fe50e487782c3bcfd9ac3a53e"
+    },
     {
       "name": "Edition 066.svg",
       "id": 66,

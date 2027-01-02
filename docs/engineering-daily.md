@@ -48,6 +48,8 @@ In 065, compare two identical copies of one vocal at the same level and timing. 
 
 In 066, the graphics app sends BGR bytes into an RGB input. Swap red and blue once to turn a blue strawberry red. The center patch stays green. A gray ramp conceals the error. Verify all 24 combinations of app order, input order, swap and test image. Check reset, saved links and the printed comparison.
 
+In 067, freeze on the 7. Alternate rows put it nine pixels apart. In a progressive Premiere sequence, Always Deinterlace keeps the upper field by default. Reverse Field Dominance selects the lower field instead. The example averages retained neighbors to fill missing rows. Test all 32 combinations of travel, field order, processing and reversal. Check the parked car, reset, saved link and print.
+
 ## Export and verify
 
 1. Run the collection's private illustration, calendar, dashboard, navigation and Signal Lab verifiers on an approved runner. Discover the full input. Render every SVG, check the caption, inspect the actual bitmap and stage the candidate PNG before navigation. Additional dates for same-day and paging tests are synthetic fixtures only. Keep screenshots and review notes private.
