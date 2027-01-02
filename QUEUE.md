@@ -277,6 +277,15 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
+- [ ] **Q-035** (P2) Publish the January 2 Field Note on the mirror
+  - `status:` `claimed`
+  - `claimed_by:` `codex:air`
+  - `claimed_at:` `2027-01-02T13:23:34-05:00`
+  - `lease_until:` `2027-01-02T15:23:34-05:00`
+  - `branch_or_pr:` `verify/avbd-067-20270102`
+  - `done_when:` Match the blog records and story files and verify the served mirror receipt.
+  - `notes:` January 2, 2027. Preserve the existing date gaps and all published Field Notes.
+
 - [x] **Q-034** (P2) Publish the January 1 Field Note on the mirror
   - `status:` `done`
   - `claimed_by:` `codex:air`
