@@ -277,14 +277,14 @@ Work in this repository that belongs to another lane, recorded here so agents do
 
 ## Scheduled publishing
 
-- [ ] **Q-035** (P2) Publish the January 2 Field Note on the mirror
-  - `status:` `claimed`
+- [x] **Q-035** (P2) Publish the January 2 Field Note on the mirror
+  - `status:` `done`
   - `claimed_by:` `codex:air`
   - `claimed_at:` `2027-01-02T13:23:34-05:00`
   - `lease_until:` `2027-01-02T15:23:34-05:00`
-  - `branch_or_pr:` `verify/avbd-067-20270102`
+  - `branch_or_pr:` `https://github.com/DaveHomeAssist/system-by-dave/pull/759`
   - `done_when:` Match the blog records and story files and verify the served mirror receipt.
-  - `notes:` January 2, 2027. Preserve the existing date gaps and all published Field Notes.
+  - `notes:` 2027-01-02. Verified 067 on both sites, the source, two field positions, parked control and all 28 story files per site. Retired readers and card paths remain unavailable. [PR 759](https://github.com/DaveHomeAssist/system-by-dave/pull/759) merged at `42ff8df9252fd68ba6934399cfaa8a2611a9525d`. [Pages 53341362863](https://github.com/DaveHomeAssist/system-by-dave/actions/runs/53341362863) passed. Matched the live mirror receipt to the blog export.
 
 - [x] **Q-034** (P2) Publish the January 1 Field Note on the mirror
   - `status:` `done`
